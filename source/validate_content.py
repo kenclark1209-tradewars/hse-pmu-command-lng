@@ -224,7 +224,7 @@ print('PASS v5.5 detail data: 59 source forms (internal HTML anchors + .docx pat
 # v5.8: standalone forms split from each document, procedure flowcharts
 # extracted from content, interactive org mindmap. All older assertions
 # above (24 form-link keys / 59 forms, 12 data-URI flowcharts) stay as-is.
-assert D['release'].get('uiVersion')=='V5.11 · 08/12/2026', 'release uiVersion must be V5.11'
+assert D['release'].get('uiVersion')=='V5.11.1 · 08/12/2026', 'release uiVersion must be V5.11.1'
 SF=D['nsrpStandaloneForms']
 assert len(SF)==23, len(SF)
 assert sum(len(v) for v in SF.values())==63
@@ -259,10 +259,10 @@ assert OC['budget']['summary']['total_36_months']==44800
 assert {'A2','A3','A4','A5','A7','A8','A9','A10','A11','A12','A13'}<={r['code'] for r in OC['chartA']['roles']}, 'mindmap branches'
 assert 'mod-org-mindmap' in _tpl and 'orgmind-toggle' in _tpl and 'orgmind-expand-all' in _tpl and 'orgmind-collapse-all' in _tpl
 assert 'nsrpStandaloneForms' in _tpl and 'nsrpFlowchartData' in _tpl and 'mod-nsrp-forms-index' in _tpl
-assert 'V5.11 · 08/12/2026' in _tpl and 'V5.10.2 · 08/12/2026' not in _tpl
+assert 'V5.11.1 · 08/12/2026' in _tpl and 'V5.11 · 08/12/2026' not in _tpl
 assert 'function fitMindmap()' in _tpl, 'fitMindmap must exist in template'
 assert '&amp;amp;' not in _tpl, 'no literal double-escaped &amp; in template'
-print('PASS v5.11: 63 standalone forms (23 docs, 58 ok / 1 unverified / 3 reference / 1 created), 59 flowcharts (48 with steps / 11 with reason, 385 steps), mindmap tree from orgChart, UI V5.11')
+print('PASS v5.11.1: 63 standalone forms (23 docs, 58 ok / 1 unverified / 3 reference / 1 created), 59 flowcharts (48 with steps / 11 with reason, 385 steps), mindmap tree from orgChart, UI V5.11.1')
 
 # v5.11: 6 file PowerPoint đào tạo + tích hợp bài giảng vào thư viện + Sơ đồ A/B cây ngang.
 import re as _re
@@ -286,7 +286,16 @@ assert _re.search(r'\.mm-node\{[^}]*overflow-wrap:break-word[^}]*\}',_tpl), 'mm-
 assert 'orgtree' not in _tpl, 'vertical orgtree must be gone'
 assert 'Sơ đồ khu vực' in _tpl and 'mod-org-chart-a' in _tpl and 'mod-org-chart-b' in _tpl
 assert "querySelectorAll('.mindmap')" in _tpl, 'fitMindmap must loop over all mindmap trees'
-print('PASS v5.11: 6 pptx decks, training integrated into library detail pages, decks grid kept with pptx downloads, org charts A/B horizontal, mindmap wrap fix, UI V5.11')
+print('PASS v5.11.1: 6 pptx decks, training integrated into library detail pages, decks grid kept with pptx downloads, org charts A/B horizontal, mindmap wrap fix, UI V5.11.1')
+
+# v5.11.1: mindmap + Sơ đồ A thu gọn nhánh sâu mặc định để vừa khung; safe center khi tràn.
+assert 'justify-content:safe center' in _tpl, 'mindmap rows must use safe center'
+assert 'orgMindmap:{A2:true}' in _tpl, 'mindmap must start with A2 collapsed'
+assert "orgChartA:{'a-A2':true}" in _tpl, 'chart A must start with a-A2 collapsed'
+assert 'function mmNodeFor(' in _tpl and "'a-'+r.code" in _tpl, 'chart A must use the interactive node component with a- keys'
+assert 'mmStaticNode' in _tpl, 'chart B still uses the static node component'
+assert 'Nhánh Vận hành (A2) thu gọn mặc định' in _tpl, 'mindmap caption must state the default collapse'
+print('PASS v5.11.1: mindmap + chart A start with A2 collapsed (initial tree ~2.220px, scale ~0,66), safe center on overflow, chart B still static, UI V5.11.1')
 
 # v5.9 (phần 3): 6 bộ bài giảng trình chiếu đào tạo — 101 slide, 59 slide
 # tài liệu phủ đủ 59 tài liệu thư viện, mỗi tài liệu đúng 1 slide.

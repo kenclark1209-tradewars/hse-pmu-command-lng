@@ -202,7 +202,7 @@ body{font-size:14px;line-height:1.62}h1,h2,h3,h4{letter-spacing:-.018em}h1{font-
 .mindmap>ul{width:max-content;margin:0 auto}
 .mindmap.mm-fit{overflow:hidden}
 .mindmap.mm-fit>ul{transform-origin:top center}
-.mindmap ul{display:flex;justify-content:center;list-style:none;margin:0;padding:20px 0 0;position:relative}
+.mindmap ul{display:flex;justify-content:center;justify-content:safe center;list-style:none;margin:0;padding:20px 0 0;position:relative}
 .mindmap>ul{padding-top:0}
 .mindmap ul::before{content:'';position:absolute;top:0;left:50%;width:1px;height:20px;background:var(--line)}
 .mindmap>ul::before{display:none}
@@ -301,11 +301,11 @@ body.deck-open .chatbot-widget{display:none!important}
 <aside class="sidebar" aria-label="Điều hướng chính">
   <div class="brand"><div class="mark" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z"/><path d="m8.5 12 2.4 2.4 4.8-5"/></svg></div><div class="brand-copy"><b>HSE PMU</b><small>COMMAND CENTER</small><span class="brand-credit">Created by: <strong>NGUYỄN THẮNG</strong></span></div></div><div class="project-identity"><span class="project-dot"></span><div><b>LNG NGHI SƠN</b><small>Owner-side HSE</small></div></div>
   <nav class="nav" id="nav"></nav>
-  <div class="sidebottom"><div class="bubble">KHUNG QUẢN TRỊ ĐỀ XUẤT</div><div class="caption">V5.11 · 08/12/2026</div><div class="offline-line"><span></span>Hoạt động ngoại tuyến</div></div>
+  <div class="sidebottom"><div class="bubble">KHUNG QUẢN TRỊ ĐỀ XUẤT</div><div class="caption">V5.11.1 · 08/12/2026</div><div class="offline-line"><span></span>Hoạt động ngoại tuyến</div></div>
 </aside>
 <div class="workarea">
   <header class="topbar"><div class="topbarleft"><button class="home-link" data-view="dashboard" aria-label="Về tổng quan HSE PMU COMMAND">HSE PMU COMMAND</button><div class="breadcrumb"><span>Workspace</span><span class="crumb-sep">/</span><strong id="crumb">Tổng quan</strong></div><span class="brand-credit compact-credit">Created by: <strong>NGUYỄN THẮNG</strong></span></div><div class="topactions"><button class="search-trigger" id="globalSearchToggle" data-action="global-search" aria-expanded="false" aria-controls="globalSearchPanel" title="Tìm kiếm toàn hệ thống"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Tìm nhanh</span><kbd>/</kbd></button><button class="btn mode-toggle" id="modeToggle" data-action="toggle-mode" aria-pressed="true" title="Chuyển giữa trình chiếu và làm việc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span id="modeLabel">Trình chiếu</span></button><button class="iconbtn" id="themeToggle" title="Chuyển giao diện sáng/tối" aria-label="Chuyển giao diện sáng tối"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button><button class="iconbtn" data-action="fullscreen" title="Toàn màn hình" aria-label="Toàn màn hình"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5m0 8v5h-5M3 16v5h5"/></svg></button><button class="iconbtn work-only" data-action="export" title="Xuất dữ liệu quản trị" aria-label="Xuất dữ liệu quản trị"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/></svg></button></div><section class="global-search-panel" id="globalSearchPanel" hidden aria-label="Tìm kiếm toàn hệ thống"><div class="search-head"><label for="globalSearchInput"><b>Tìm trong HSE PMU COMMAND</b></label><button class="iconbtn" data-action="close-search" aria-label="Đóng tìm kiếm"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><input type="search" class="field" id="globalSearchInput" placeholder="Tìm ĐTM, PCCC, Rollover, PSSR, CR04..." autocomplete="off"><div id="globalSearchResults" class="global-results" aria-live="polite"></div></section></header>
-  <main class="main" id="maincontent" tabindex="-1"><div id="app"></div><div class="topnotice">HSE PMU Command • V5.11 · 08/12/2026 • Created by: <b>NGUYỄN THẮNG</b> • Cơ sở tham chiếu 25/11/2026. Cần xác minh hồ sơ, pháp luật và phân quyền trước khi áp dụng.</div></main>
+  <main class="main" id="maincontent" tabindex="-1"><div id="app"></div><div class="topnotice">HSE PMU Command • V5.11.1 · 08/12/2026 • Created by: <b>NGUYỄN THẮNG</b> • Cơ sở tham chiếu 25/11/2026. Cần xác minh hồ sơ, pháp luật và phân quyền trước khi áp dụng.</div></main>
 </div>
 </div>
 <div class="chatbot-widget" id="chatbotWidget">
@@ -330,7 +330,7 @@ const src=id=>DATA.sources.find(x=>x.id===id);const task=id=>DATA.tasks.find(x=>
 const storageKey='hse_owner_pmu_playbook_v1';
 function load(){try{let x=JSON.parse(localStorage.getItem(storageKey)||'{}');return x&&typeof x==='object'?x:{}}catch(e){return {}}}
 let saved=load();if(!saved.tasks||typeof saved.tasks!=='object')saved.tasks={};if(!saved.cases)saved.cases={};if(!saved.context)saved.context={};if(!saved.templateChecks||typeof saved.templateChecks!=='object')saved.templateChecks={};if(!saved.ownerMilestones||typeof saved.ownerMilestones!=='object')saved.ownerMilestones={};if(!saved.riskPractice||typeof saved.riskPractice!=='object'||Array.isArray(saved.riskPractice))saved.riskPractice={};
-let ui={view:'dashboard',phase:'all',area:'all',query:'',sourceDomain:'all',sourceQuery:'',selected:DATA.tasks[0].id,template:DATA.templates[0].id,case:DATA.scenarios[0].id,casePhase:'all',caseDifficulty:'all',caseUntried:'all',caseQuery:'',glossaryQuery:'',ownerDecision:0,ownerStage:0,ownerLegal:0,riskPhase:'all',riskGroup:'all',riskSystem:'all',riskQuery:'',nsrpGroup:'all',nsrpQuery:'',nsrpDetail:'',nsrpAnchor:'',nsrpFormQuery:'',nsrpFormDoc:'all',orgMindmap:{},riskId:DATA.criticalRisks[0].id,executive:true,searchOpen:false,globalQuery:'',raciFocus:'all',raciWork:8,sourceKind:'all',glossaryLetter:'all',revealCase:'',techSelected:'',deck:'',slide:0,deckQuiz:{}};
+let ui={view:'dashboard',phase:'all',area:'all',query:'',sourceDomain:'all',sourceQuery:'',selected:DATA.tasks[0].id,template:DATA.templates[0].id,case:DATA.scenarios[0].id,casePhase:'all',caseDifficulty:'all',caseUntried:'all',caseQuery:'',glossaryQuery:'',ownerDecision:0,ownerStage:0,ownerLegal:0,riskPhase:'all',riskGroup:'all',riskSystem:'all',riskQuery:'',nsrpGroup:'all',nsrpQuery:'',nsrpDetail:'',nsrpAnchor:'',nsrpFormQuery:'',nsrpFormDoc:'all',orgMindmap:{A2:true},orgChartA:{'a-A2':true},riskId:DATA.criticalRisks[0].id,executive:true,searchOpen:false,globalQuery:'',raciFocus:'all',raciWork:8,sourceKind:'all',glossaryLetter:'all',revealCase:'',techSelected:'',deck:'',slide:0,deckQuiz:{}};
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(saved));return true}catch(e){alert('Trình duyệt không cho phép lưu trên thiết bị này. Hãy Xuất tiến độ ra JSON trước khi đóng.');return false}}
 function getprogress(id){return saved.tasks[id]||{status:'not_started',note:'',evidence:'',owner:'',due:''}}
 function statuselem(st){let s=STATUS[st]||STATUS.not_started;return `<span class="tag ${s[1]}">${esc(s[0])}</span>`}
@@ -615,6 +615,12 @@ function orgMindmapNodeKeys(){
  keys.push('budget');
  return [...new Set(keys)];
 }
+/* V5.11.1: nút cây mindmap dùng chung cho mindmap tương tác và Sơ đồ A (trạng thái thu gọn riêng theo key; cây A dùng tiền tố 'a-'). */
+function mmNodeFor(mm,key,code,title,meta,duty,children,cls){
+ let has=children&&children.length>0,col=!!mm[key];
+ let toggle=has?`<button class="mm-toggle" type="button" data-action="orgmind-toggle" data-node="${esc(key)}" aria-expanded="${!col}" aria-label="${col?'Mở':'Thu gọn'} nhánh">${col?'+':'–'}</button>`:'<span class="mm-toggle mm-leaf" aria-hidden="true">·</span>';
+ return `<li><span class="mm-node${cls?' '+cls:''}"><span class="mm-head">${code?`<span class="mm-code">${esc(code)}</span>`:''}${meta?`<span class="mm-count">${esc(meta)}</span>`:''}${toggle}</span><b>${esc(title)}</b>${duty?`<span class="mm-duty">${esc(duty)}</span>`:''}</span>${has&&!col?`<ul>${children.join('')}</ul>`:''}</li>`;
+}
 function orgMindmapHtml(){
  let O=DATA.orgChart,A=O.chartA,B=O.chartB,bd=O.budget,mm=ui.orgMindmap||{};
  let roles=A.roles,kids=code=>roles.filter(r=>String(r.reports_to).split(' ')[0]===code);
@@ -622,11 +628,7 @@ function orgMindmapHtml(){
  let totalTy=bd.summary.total_36_months/1000,lo=Math.floor(totalTy*1.1),hi=Math.ceil(totalTy*1.1);
  let totalStr=String(totalTy).replace('.',','),provStr=String(Math.round(totalTy*0.1*10)/10).replace('.',',');
  let famMap={A1:'lead',A2:'lead',A4:'ops',A5:'ops',A6:'ops',A3:'spec',A7:'spec',A8:'spec',A9:'spec',A10:'spec',A11:'sup',A12:'sup',A13:'sup'};
- function mmNode(key,code,title,meta,duty,children,cls){
-  let has=children&&children.length>0,col=!!mm[key];
-  let toggle=has?`<button class="mm-toggle" type="button" data-action="orgmind-toggle" data-node="${esc(key)}" aria-expanded="${!col}" aria-label="${col?'Mở':'Thu gọn'} nhánh">${col?'+':'–'}</button>`:'<span class="mm-toggle mm-leaf" aria-hidden="true">·</span>';
-  return `<li><span class="mm-node${cls?' '+cls:''}"><span class="mm-head"><span class="mm-code">${esc(code)}</span>${meta?`<span class="mm-count">${esc(meta)}</span>`:''}${toggle}</span><b>${esc(title)}</b>${duty?`<span class="mm-duty">${esc(duty)}</span>`:''}</span>${has&&!col?`<ul>${children.join('')}</ul>`:''}</li>`;
- }
+ function mmNode(key,code,title,meta,duty,children,cls){return mmNodeFor(mm,key,code,title,meta,duty,children,cls)}
  function roleNode(r){
   let sub=kids(r.code).map(roleNode);
   if(r.code==='A5')sub=sub.concat(B.zones.map(z=>mmNode(z.code,z.code,z.name_vi,zoneStaff(z),z.scope,[],'fam-ops')));
@@ -640,7 +642,7 @@ function orgMindmapHtml(){
  let budget=mmNode('budget','NS','Ngân sách & nhân lực','Ước tính · 36 tháng','',budgetKids,'budget');
  let a1=roles.find(r=>r.code==='A1');
  let center=mmNode('A1','A1',a1.title_vi,'Ban HSE · '+A.peak_headcount+' người cao điểm · Báo cáo Giám đốc Dự án',a1.duty||'',kids('A1').map(roleNode).concat([budget]),'center fam-lead');
- return `<section class="module-panel" id="mod-org-mindmap"><div class="sectionrow"><h3>Sơ đồ tổ chức HSSE — Mindmap tương tác</h3><span class="caption">Tự co vừa khung · Bấm [+]/[–] để thu/mở từng nhánh</span></div><p class="muted">Mindmap vẽ lại từ Sơ đồ A (Ban HSE), Sơ đồ B (5 khu vực) và ngân sách bên dưới — không đổi số liệu. Sơ đồ A và Sơ đồ B vẽ dạng cây ngang ngay sau mục này, bảng chi tiết giữ nguyên bên dưới.</p><div class="mm-legend"><span class="mm-leg-lead"><i></i>Lãnh đạo Ban HSE</span><span class="mm-leg-ops"><i></i>Vận hành hiện trường</span><span class="mm-leg-spec"><i></i>Chuyên môn kỹ thuật</span><span class="mm-leg-sup"><i></i>Hỗ trợ & cộng đồng</span><span class="mm-leg-budget"><i></i>Ngân sách & nhân lực</span></div><div class="mindmap"><ul>${center}</ul></div><div class="btnrow" style="margin-top:12px"><button class="btn small" data-action="orgmind-expand-all">Mở tất cả nhánh</button><button class="btn small" data-action="orgmind-collapse-all">Thu gọn tất cả</button><button class="btn small" data-scroll="mod-org-chart-a">Xem Sơ đồ A — Ban HSE ↓</button><button class="btn small" data-scroll="mod-org-chart-b">Xem Sơ đồ B — Khu vực ↓</button></div></section>`;
+ return `<section class="module-panel" id="mod-org-mindmap"><div class="sectionrow"><h3>Sơ đồ tổ chức HSSE — Mindmap tương tác</h3><span class="caption">Nhánh Vận hành (A2) thu gọn mặc định để vừa khung · Bấm [+] để mở từng nhánh, cây tự co vừa khung</span></div><p class="muted">Mindmap vẽ lại từ Sơ đồ A (Ban HSE), Sơ đồ B (5 khu vực) và ngân sách bên dưới — không đổi số liệu. Sơ đồ A và Sơ đồ B vẽ dạng cây ngang ngay sau mục này, bảng chi tiết giữ nguyên bên dưới.</p><div class="mm-legend"><span class="mm-leg-lead"><i></i>Lãnh đạo Ban HSE</span><span class="mm-leg-ops"><i></i>Vận hành hiện trường</span><span class="mm-leg-spec"><i></i>Chuyên môn kỹ thuật</span><span class="mm-leg-sup"><i></i>Hỗ trợ & cộng đồng</span><span class="mm-leg-budget"><i></i>Ngân sách & nhân lực</span></div><div class="mindmap"><ul>${center}</ul></div><div class="btnrow" style="margin-top:12px"><button class="btn small" data-action="orgmind-expand-all">Mở tất cả nhánh</button><button class="btn small" data-action="orgmind-collapse-all">Thu gọn tất cả</button><button class="btn small" data-scroll="mod-org-chart-a">Xem Sơ đồ A — Ban HSE ↓</button><button class="btn small" data-scroll="mod-org-chart-b">Xem Sơ đồ B — Khu vực ↓</button></div></section>`;
 }
 function nsrpDetailView(x){
  let L=DATA.nsrpLibrary,sib=nsrpSiblings(x),anchor=ui.nsrpAnchor||'';
@@ -698,7 +700,7 @@ function nsrplibrary(){
  if(detail)return nsrpDetailView(detail);
  if(ui.nsrpDetail)ui.nsrpDetail='';
  let filtered=L.items.filter(x=>(ui.nsrpGroup==='all'||x.group===ui.nsrpGroup)&&(!ui.nsrpQuery||(x.title+' '+x.id+' '+libCode(x.id)+' '+x.code+' '+x.docCode+' '+x.group).toLocaleLowerCase('vi').includes(ui.nsrpQuery.toLocaleLowerCase('vi'))));return header('Thư viện tham chiếu','Thư viện quy trình thi công — 59 tài liệu LNG','Quy trình an toàn thi công, sức khỏe, môi trường và xã hội do Nguyễn Bá Thắng soạn thảo riêng cho Dự án LNG Nghi Sơn. Mục riêng, tách khỏi 35 quy trình BQLDA. Bấm “Xem” ở mỗi tài liệu để đọc toàn văn, biểu mẫu và lưu đồ ngay trong site.')+`<section class="module-panel" id="mod-nsrp-intro"><div class="callout"><strong>Trạng thái: ${esc(L.status)} · Người soạn: ${esc(L.author)} · ${esc(L.updated)}</strong><p>${esc(L.intro)}</p></div><div class="detailsection"><h3>Ghi chú áp dụng</h3><ul class="bullets">${L.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></section><section class="module-panel" id="mod-nsrp-index"><div class="sectionrow"><h3>Danh mục tài liệu</h3><span class="caption">${filtered.length}/${L.items.length} tài liệu · ${L.items.reduce((n,x)=>n+x.pages,0)} trang gốc</span></div><div class="filterarea"><input class="field small" id="nsrpSearch" type="search" placeholder="Tìm tên, mã tài liệu..." value="${esc(ui.nsrpQuery)}" aria-label="Tìm quy trình thi công"><select id="nsrpGroup" class="field small" aria-label="Lọc nhóm">${['all',...groups].map(g=>`<option value="${esc(g)}" ${ui.nsrpGroup===g?'selected':''}>${g==='all'?'Tất cả 6 nhóm':esc(g)}</option>`).join('')}</select><span class="tag">${filtered.length} kết quả</span></div>${groups.filter(g=>ui.nsrpGroup==='all'||ui.nsrpGroup===g).map(g=>{let rows=filtered.filter(x=>x.group===g);if(!rows.length)return '';return `<h3 style="margin-top:18px">${esc(g)} · ${rows.length} tài liệu</h3><div class="tablewrap"><table class="datatable"><thead><tr><th>Mã QT</th><th>Tên tiếng Việt</th><th>Mã gốc</th><th>Trang</th><th>Toàn văn</th><th>Quy trình BQLDA liên quan</th><th>Chi tiết</th></tr></thead><tbody>${rows.map(x=>`<tr><td class="mono">${esc(libCode(x.id))}</td><td>${esc(x.title)}${x.note?`<br><span class="caption">${esc(x.note)}</span>`:''}</td><td class="mono">${esc(x.docCode)}</td><td>${x.pages}</td><td><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Đọc HTML ↗</a></td><td>${(x.relatedTasks||[]).map(t=>`<button class="btn small" data-task="${esc(t)}">${esc(t)}</button>`).join(' ')||'<span class="caption">—</span>'}</td><td><button class="btn small" data-nsrpdetail="${esc(x.id)}">Xem →</button>${nsrpDeckTag(x)}</td></tr>`).join('')}</tbody></table></div>`}).join('')||'<div class="empty">Không có tài liệu phù hợp. Đổi bộ lọc hoặc từ khóa.</div>'}</section>${nsrpFormsIndexHtml()}<div class="callout" style="margin-top:18px"><strong>Quay lại quy trình BQLDA:</strong> 35 quy trình của chủ đầu tư giữ nguyên tại mục riêng — <button class="btn small" data-view="playbooks">Mở Quy trình BQLDA (35) →</button></div>`}
-/* V5.11: cây ngang tĩnh tái dùng component mindmap (.mm-node) cho Sơ đồ A/B. */
+/* V5.11: cây ngang tĩnh tái dùng component mindmap (.mm-node) cho Sơ đồ B. V5.11.1: Sơ đồ A dùng cây tương tác mmNodeFor (key 'a-'); Sơ đồ B vẫn tĩnh. */
 function mmStaticNode(n){
  let kids=(n.children||[]).map(mmStaticNode).join('');
  let head=`<span class="mm-head">${n.code?`<span class="mm-code">${esc(n.code)}</span>`:''}${n.meta?`<span class="mm-count">${esc(n.meta)}</span>`:''}</span>`;
@@ -709,11 +711,12 @@ function orgchart(){
  const vnd=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
  const a1=A.roles.find(r=>r.code==='A1');
  const famMapA={A1:'lead',A2:'lead',A4:'ops',A5:'ops',A6:'ops',A3:'spec',A7:'spec',A8:'spec',A9:'spec',A10:'spec',A11:'sup',A12:'sup',A13:'sup'};
- function roleTree(r){
-  let kids=A.roles.filter(x=>String(x.reports_to).split(' ')[0]===r.code);
-  return {code:r.code,title:r.title_vi,meta:r.count+' người',duty:r.duty||'',cls:'fam-'+(famMapA[r.code]||'sup'),dotted:!!r.dotted_line,children:kids.map(roleTree)};
+ let mmA=ui.orgChartA||{};
+ function aRoleNode(r){
+  let sub=A.roles.filter(x=>String(x.reports_to).split(' ')[0]===r.code).map(aRoleNode);
+  return mmNodeFor(mmA,'a-'+r.code,r.code,r.title_vi,r.count+' người',r.duty||'',sub,'fam-'+(famMapA[r.code]||'sup')+(r.dotted_line?' dotted':''));
  }
- let aTreeHtml=mmStaticNode({code:'',title:'Giám đốc Dự án',meta:'Project Director',duty:'',cls:'center fam-lead',children:[roleTree(a1)]});
+ let aTreeHtml=mmNodeFor(mmA,'a-PD','','Giám đốc Dự án','Project Director','',[aRoleNode(a1)],'center fam-lead');
  let zoneStaff=z=>z.owner_staff.site_officers===0?'Trưởng khu vực 1 (phối hợp Chuyên viên SKNN A8 + Cán bộ SCO A13)':'Trưởng khu vực '+z.owner_staff.zone_lead+' + '+z.owner_staff.site_officers+' cán bộ hiện trường';
  let bTreeHtml=mmStaticNode({code:'',title:'5 khu vực thi công',meta:'Z1–Z5',duty:'',cls:'center fam-ops',children:B.zones.map(z=>({code:z.code,title:z.name_vi,meta:zoneStaff(z),duty:z.scope+(z.key_risks&&z.key_risks.length?' · Rủi ro chính: '+z.key_risks.join('; '):''),cls:'fam-ops'}))});
  return header('Tổ chức bộ máy HSSE','Sơ đồ tổ chức HSSE — Ban HSE chủ đầu tư','Ban HSE của chủ đầu tư tổ chức theo nguyên tắc chủ đầu tư bảo đảm, nhà thầu thực thi: 23 người ở cao điểm cho 3.000 công nhân (Ước tính), 5 khu vực theo rủi ro, mỗi khu vực một Trưởng HSSE chịu trách nhiệm duy nhất.')+
@@ -901,7 +904,7 @@ if(action?.startsWith('source-kind-')){let k=action.slice(12);let kinds=[...new 
 if(action?.startsWith('glossary-letter-')){let l=action.slice(16);ui.glossaryLetter=l==='all'?'all':l;render();return}
 if(action==='nsrp-reader'){ui.nsrpAnchor=el.dataset.anchor||'';render();$('#nsrp-reader')?.scrollIntoView({behavior:'smooth',block:'start'});return}
 if(action==='nsrp-back'){ui.nsrpDetail='';ui.nsrpAnchor='';goto('nsrplibrary');return}
-if(action==='orgmind-toggle'){let k=el.dataset.node;if(k){ui.orgMindmap[k]=!ui.orgMindmap[k];render()}return}
+if(action==='orgmind-toggle'){let k=el.dataset.node;if(k){let st=k.indexOf('a-')===0?(ui.orgChartA||(ui.orgChartA={})):(ui.orgMindmap||(ui.orgMindmap={}));st[k]=!st[k];render()}return}
 if(action==='orgmind-expand-all'){ui.orgMindmap={};render();return}
 if(action==='orgmind-collapse-all'){let o={};for(let k of orgMindmapNodeKeys())o[k]=true;ui.orgMindmap=o;render();return}
 if(action==='global-search'){ui.searchOpen?closeGlobalSearch(true):openGlobalSearch();return}
@@ -1087,7 +1090,7 @@ function chatbotClose(){chatbotOpen=false;let p=document.getElementById('chatbot
 function chatbotToggle(){chatbotOpen?chatbotClose():chatbotOpenPanel();}
 function chatbotSend(){let inp=document.getElementById('chatbotInput');if(!inp)return;let q=String(inp.value||'').trim();if(!q)return;chatbotAddMsg('user',esc(q));inp.value='';chatbotAddMsg('bot',chatbotRenderAnswer(chatbotAnswer(q)));}
 function chatbotAsk(q){if(!chatbotOpen)chatbotOpenPanel();let inp=document.getElementById('chatbotInput');if(inp)inp.value=q;chatbotSend();}
-window.HSE_CHATBOT={search:chatbotSearch,answer:chatbotAnswer,version:'V5.11'};
+window.HSE_CHATBOT={search:chatbotSearch,answer:chatbotAnswer,version:'V5.11.1'};
 
 render();
 })();

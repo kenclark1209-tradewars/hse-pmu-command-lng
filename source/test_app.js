@@ -240,7 +240,7 @@ assert.strictEqual(Object.keys(data.nsrpFlowcharts).length,12,"12 real flowchart
 assert.strictEqual(data.hsseForms.length,49,"49 PMU forms");
 assert.strictEqual(Object.keys(data.procForms).length,56,"56 procedure-form mappings");
 assert.strictEqual(Object.values(data.procForms).reduce((n,v)=>n+v.length,0),123,"123 PMU form references");
-assert(html.includes('V5.11 · 08/12/2026'),"V5.11 label in sidebar/footer");
+assert(html.includes('V5.11.1 · 08/12/2026'),"V5.11.1 label in sidebar/footer");
 const TOOLKIT_V18='https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip';
 assert(html.includes(TOOLKIT_V18),"Toolkit ZIP linked at v18 URL");
 assert.strictEqual(html.split(TOOLKIT_V18).length-1,2,"Toolkit ZIP linked exactly twice (detail links + forms section)");
@@ -312,7 +312,7 @@ console.log("PASS V5.5: internal HTML reader/forms/data-URI flowcharts, Word but
 // V5.8: standalone forms per document, procedure flowcharts, library-wide
 // form index with filters, interactive org mindmap. The generic management
 // frame now only remains for the 11 documents without extractable steps.
-assert.strictEqual(data.release.uiVersion,'V5.11 · 08/12/2026',"release uiVersion V5.11");
+assert.strictEqual(data.release.uiVersion,'V5.11.1 · 08/12/2026',"release uiVersion V5.11.1");
 assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n,v)=>n+v.length,0),63,"63 standalone forms");
 assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length,23,"23 docs with standalone forms");
 assert.strictEqual(Object.keys(data.nsrpFlowchartData).length,59,"59 flowchart records");
@@ -360,27 +360,41 @@ assert(elements['#app'].innerHTML.includes('~44,8 tỷ + dự phòng 10%'));
 assert(elements['#app'].innerHTML.includes('mod-org-chart-a'),'old chart A table kept below mindmap');
 assert(elements['#app'].innerHTML.includes('mod-org-chart-b'),'old chart B table kept below mindmap');
 // V5.11: Sơ đồ A/B vẽ cây ngang bằng component mindmap; Z1 có ở cả mindmap lẫn cây B tĩnh.
+// V5.11.1: mindmap và cây A thu gọn nhánh A2 mặc định để vừa khung — Z1/A4 chỉ hiện khi mở nhánh.
 const z1count=()=>(elements['#app'].innerHTML.match(/<span class="mm-code">Z1<\/span>/g)||[]).length;
 const a1count=()=>(elements['#app'].innerHTML.match(/<span class="mm-code">A1<\/span>/g)||[]).length;
+const a4count=()=>(elements['#app'].innerHTML.match(/<span class="mm-code">A4<\/span>/g)||[]).length;
 assert(!elements['#app'].innerHTML.includes('class="orgtree"'),'no vertical orgtree left');
 assert(elements['#app'].innerHTML.includes('Sơ đồ báo cáo'),'chart A reporting tree present');
 assert(elements['#app'].innerHTML.includes('Giám đốc Dự án'),'chart A root is the Project Director');
 assert(elements['#app'].innerHTML.includes('Sơ đồ khu vực'),'chart B zone tree present');
 assert(a1count()>=2,'A1 node in both mindmap and chart A tree');
-assert(z1count()===2,'Z1 in both mindmap and chart B tree');
+assert(z1count()===1,'initial: mindmap A2 collapsed, only chart B Z1 shows');
+assert(a4count()===0,'initial: A4 hidden under collapsed A2 in both mindmap and chart A');
+assert(elements['#app'].innerHTML.includes('data-node="A2" aria-expanded="false"'),'A2 starts collapsed in the mindmap');
+assert(elements['#app'].innerHTML.includes('data-node="a-A2" aria-expanded="false"'),'a-A2 starts collapsed in chart A');
+assert(elements['#app'].innerHTML.includes('Nhánh Vận hành (A2) thu gọn mặc định'),'mindmap caption states the default collapse');
 assert(elements['#app'].innerHTML.includes('mm-node fam-sup dotted'),'A13 dotted-line role keeps dashed border');
 assert(html.includes("querySelectorAll('.mindmap')"),'fitMindmap loops over all mindmap trees');
-click({action:'orgmind-toggle',node:'A2'});
-assert(elements['#app'].innerHTML.includes('data-node="A2" aria-expanded="false"'),'A2 toggle shows collapsed state');
-assert(z1count()===1,'collapsing A2 hides the mindmap Z1 (chart B Z1 stays)');
+assert(html.includes('justify-content:safe center'),'mindmap rows use safe center so overflow never hides the left side');
 click({action:'orgmind-toggle',node:'A2'});
 assert(elements['#app'].innerHTML.includes('data-node="A2" aria-expanded="true"'),'A2 toggle shows expanded state');
-assert(z1count()===2,'reopening A2 restores the mindmap Z1');
+assert(z1count()===2,'opening mindmap A2 shows the mindmap Z1 (chart B Z1 stays)');
+assert(a4count()===1,'opening mindmap A2 shows mindmap A4 (chart A A4 stays hidden)');
+click({action:'orgmind-toggle',node:'a-A2'});
+assert(elements['#app'].innerHTML.includes('data-node="a-A2" aria-expanded="true"'),'a-A2 toggle shows expanded state');
+assert(a4count()===2,'opening chart A a-A2 shows chart A A4 too');
+assert(z1count()===2,'chart A toggle does not touch mindmap zones');
+click({action:'orgmind-toggle',node:'a-A2'});
+assert(a4count()===1,'closing chart A a-A2 hides chart A A4 again');
+click({action:'orgmind-toggle',node:'A2'});
+assert(z1count()===1,'closing mindmap A2 hides the mindmap Z1 again');
 click({action:'orgmind-collapse-all'});
 assert(z1count()===1,'collapse-all hides mindmap zones (chart B Z1 stays)');
 assert(elements['#app'].innerHTML.includes('data-node="A1" aria-expanded="false"'),'collapse-all collapses the centre node too');
 click({action:'orgmind-expand-all'});
 assert(z1count()===2,'expand-all restores the mindmap Z1');
+console.log("PASS V5.11.1: mindmap + chart A start with A2 collapsed, independent a- keys, safe center, toggles show/hide zones");
 // V5.10.1: mindmap tự co vừa khung + sửa escape 2 lần làm hiện "&amp;" nguyên văn.
 assert(html.includes('function fitMindmap()'),'fitMindmap present');
 assert(html.includes("try{fitMindmap()}catch(e){}"),'render calls fitMindmap');
@@ -445,7 +459,7 @@ console.log("PASS V5.9 decks: 6 decks, 101 slides (16/17/16/14/19/19), 59 doc sl
 
 // V5.10: chatbot Thắng Nguyễn — tìm kiếm phía client, không gọi API.
 const CHATBOT=context.window.HSE_CHATBOT;assert(CHATBOT,'chatbot exposed on window');
-assert.strictEqual(CHATBOT.version,'V5.11');
+assert.strictEqual(CHATBOT.version,'V5.11.1');
 function chatTop(q){let r=CHATBOT.search(q);assert(Array.isArray(r)&&r.length>0,'chatbot result for '+q);return r[0]}
 assert.strictEqual(chatTop('Quy trình làm việc trên cao ở tài liệu nào?').rec.id,'NSRP-0510');
 assert.strictEqual(chatTop('Biểu mẫu JSA ở đâu?').rec.kind,'form');
