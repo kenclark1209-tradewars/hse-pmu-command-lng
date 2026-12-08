@@ -130,3 +130,33 @@ for n in T["notes"]:
     assert n["tasks"] and set(n["tasks"]).issubset(task_ids)
 assert len({g[0] for g in D["glossary"]})==len(D["glossary"])
 print("PASS 15 educational LNG topics, glossary and references")
+
+# v5.5: detail view data — reader forms, flowcharts, PMU forms, Toolkit ZIP.
+from pathlib import Path as _P
+_ROOT=_P(__file__).resolve().parent.parent
+assert len(D['nsrpFormLinks'])==24
+assert sum(len(v.get('forms',[])) for v in D['nsrpFormLinks'].values())==59
+for _id,_v in D['nsrpFormLinks'].items():
+    assert _id in lib_ids, _id
+    for _f in _v.get('forms',[]):
+        assert _f['url'].startswith('https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/') and _f['file'].endswith('.html') and _f['viewPage'].startswith('p'), _f
+assert len(D['nsrpFlowcharts'])==12
+for _id,_v in D['nsrpFlowcharts'].items():
+    assert _id in lib_ids, _id
+    assert (_ROOT/_v['image']).exists(), _v['image']
+    assert _v['caption'] and (_v['page'] is None or _v['page']>0)
+assert len(D['hsseForms'])==49 and len({f['code'] for f in D['hsseForms']})==49
+assert len(D['procForms'])==56 and sum(len(v) for v in D['procForms'].values())==123
+_hsse={f['code'] for f in D['hsseForms']}
+assert all(c in _hsse for v in D['procForms'].values() for c in v)
+assert {x['code'] for x in L['items']} <= set(D['procForms'])
+assert (_ROOT/'assets'/'HSSE-PMU-Toolkit.zip').stat().st_size>1000000
+def _walk(o,path=''):
+    if isinstance(o,dict):
+        for k,v in o.items(): _walk(v,path+'/'+k)
+    elif isinstance(o,list):
+        for i,v in enumerate(o): _walk(v,path+'/'+str(i))
+    elif isinstance(o,str) and 'NSRP' in o:
+        assert path.endswith('/id') or path.endswith('/url') or 'nsrpLink' in path, (path,o[:80])
+_walk(D)
+print('PASS v5.5 detail data: 59 downloadable source forms, 12 flowcharts, 49 PMU forms / 56 mappings, Toolkit ZIP present, LNG display labels')

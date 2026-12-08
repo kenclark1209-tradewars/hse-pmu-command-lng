@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.5 — 2026-12-08
+- Trang chi tiết cho cả 59 tài liệu: đọc toàn văn ngay trong site bằng trình đọc nhúng (`?embed=1`, neo `#pN`; port từ trình đọc v18) kèm link dự phòng "Mở tài liệu trong thẻ riêng"; tài liệu nhiều phiên bản (0811, 0990) có dropdown chọn phiên bản.
+- Mục Biểu mẫu trên trang chi tiết: 59 link "Tải biểu mẫu" đã kiểm kê từ thư viện (19 tài liệu có, 40 còn lại ghi rõ không có biểu mẫu riêng — không dựng mẫu giả); 49 mẫu Ban QLDA (56 ánh xạ, 123 tham chiếu) + file HSSE-PMU-Toolkit.zip (1,75 MB) copy từ v18 để tải trọn bộ Word/Excel.
+- Mục Lưu đồ: 12 ảnh lưu đồ thật trích từ file .docx gốc (2,39 MB) kèm chú thích + link nhảy tới đúng trang trong trình đọc; 47 tài liệu còn lại dùng khung lưu đồ quản lý đề xuất 4 bước, ghi rõ không phải lưu đồ gốc.
+- Đổi toàn bộ nhãn hiển thị NSRP → LNG (ID nội bộ NSRP-xxxx và URL thư viện giữ nguyên); nhãn phiên bản giao diện lên V5.5 · 08/12/2026.
+- 59 file Word gốc (28,52 MB) chưa đưa vào repo — chờ phê duyệt kho riêng hse-pmu-lng-documents.
+
 ## 5.4 — 2026-12-08
 - Thêm 59 tài liệu an toàn thi công NSRP đã dịch sang tiếng Việt (1.315 trang, 6 nhóm) thành MỤC RIÊNG "Thư viện quy trình thi công", có tìm kiếm, lọc nhóm, liên kết mở bản dịch tab mới và trạng thái "Chưa ban hành — bản tham chiếu" (người soạn Nguyễn Bá Thắng, 12/2026).
 - GIỮ NGUYÊN toàn bộ 35 quy trình BQLDA (P0–P4) trong mục riêng "Quy trình BQLDA (35)": không xóa, không thay, không đổi ID, tiêu đề hay nội dung nào; chỉ thêm liên kết chéo.

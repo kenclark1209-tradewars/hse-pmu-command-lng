@@ -10887,14 +10887,14 @@
     ]
   },
   "nsrpLibrary": {
-    "title": "Thư viện quy trình thi công — NSRP chuyển đổi cho LNG Nghi Sơn",
+    "title": "Thư viện quy trình thi công — chuyển đổi cho LNG Nghi Sơn",
     "updated": "12/2026",
     "author": "Nguyễn Bá Thắng",
     "status": "Chưa ban hành — bản tham chiếu",
-    "intro": "59 tài liệu an toàn thi công, sức khỏe, môi trường và xã hội đã dịch sang tiếng Việt từ bộ hồ sơ NSRP 2013, chuyển đổi tên dự án và chủ đầu tư sang Dự án LNG Nghi Sơn. Đây là thư viện quy trình chính của mục Quy trình công việc, thay thế các quy trình thi công cũ của Playbook mà nội dung đã được các tài liệu này phủ đầy đủ và chi tiết hơn.",
+    "intro": "59 tài liệu an toàn thi công, sức khỏe, môi trường và xã hội đã dịch sang tiếng Việt từ bộ hồ sơ gốc năm 2013, chuyển đổi tên dự án và chủ đầu tư sang Dự án LNG Nghi Sơn. Thư viện nằm ở mục riêng, không thay thế 35 quy trình BQLDA; dùng làm tài liệu tham chiếu thi công cho BQLDA và nhà thầu.",
     "notes": [
       "Người soạn: Nguyễn Bá Thắng — 12/2026. Bản tham chiếu, chưa ban hành cho dự án; trách nhiệm, điều kiện và thẩm quyền phải được xác nhận theo hồ sơ dự án trước khi áp dụng.",
-      "Nguồn gốc: tài liệu NSRP 2013. Ngày trong lịch sử sửa đổi, văn bản pháp luật, dữ liệu khảo sát và ví dụ là mốc tham chiếu, không phải ngày ban hành hồ sơ này.",
+      "Nguồn: tài liệu gốc năm 2013 đã chuyển đổi cho Dự án LNG Nghi Sơn, 12/2026. Ngày trong lịch sử sửa đổi, văn bản pháp luật, dữ liệu khảo sát và ví dụ là mốc tham chiếu, không phải ngày ban hành hồ sơ này.",
       "Các văn bản pháp luật gốc đã cũ (vd Luật BVMT 2005, Luật Hóa chất 2007) — đối chiếu văn bản hiện hành trước khi dùng.",
       "Cảnh báo đã biết: file 33 ghi 900 dB(A) — nghi lỗi đánh máy của 90 dB(A), cần xác minh; file 42 ghi Phụ lục V MARPOL là nước thải sinh hoạt — sai, Phụ lục V là rác thải; file 54 mô tả nhà máy lọc dầu/hóa dầu — cần rà theo phạm vi LNG; file 17 các mốc thời gian gốc đã gộp về 12/2026 nên mất trình tự tương đối; file 26 chép nhầm Cảng Darwin và cơ quan dự báo của Úc.",
       "Số điện thoại khẩn cấp và danh bạ liên hệ trong một số tài liệu là số gốc 2013 hoặc để trống — cập nhật theo danh bạ hiện hành, không dùng số cũ."
@@ -11585,5 +11585,1081 @@
         "relatedTasks": []
       }
     ]
+  },
+  "hsseForms": [
+    {
+      "code": "G01",
+      "title": "Quy chế và ủy quyền HSSE",
+      "group": "Tiếp nhận và tổ chức"
+    },
+    {
+      "code": "G02",
+      "title": "Ma trận trách nhiệm theo quyết định",
+      "group": "Tiếp nhận và tổ chức"
+    },
+    {
+      "code": "G03",
+      "title": "Kế hoạch nhân sự và bố trí nhân lực",
+      "group": "Tiếp nhận và tổ chức"
+    },
+    {
+      "code": "G04",
+      "title": "Kế hoạch HSSE 90 ngày",
+      "group": "Tiếp nhận và tổ chức"
+    },
+    {
+      "code": "G05",
+      "title": "Danh mục tài liệu kiểm soát",
+      "group": "Tiếp nhận và tổ chức"
+    },
+    {
+      "code": "G06",
+      "title": "Sổ nghĩa vụ và mốc nghiệm thu",
+      "group": "Tiếp nhận và tổ chức"
+    },
+    {
+      "code": "C01",
+      "title": "Đánh giá năng lực nhà thầu",
+      "group": "Quản lý EPC và nhà thầu phụ"
+    },
+    {
+      "code": "C02",
+      "title": "Đối chiếu hệ thống Ban QLDA và EPC",
+      "group": "Quản lý EPC và nhà thầu phụ"
+    },
+    {
+      "code": "C03",
+      "title": "Rà soát sẵn sàng huy động",
+      "group": "Quản lý EPC và nhà thầu phụ"
+    },
+    {
+      "code": "C04",
+      "title": "Đánh giá hiệu quả nhà thầu",
+      "group": "Quản lý EPC và nhà thầu phụ"
+    },
+    {
+      "code": "W01",
+      "title": "Bản đồ công việc sáu tuần",
+      "group": "Lập kế hoạch và kiểm soát thi công"
+    },
+    {
+      "code": "W02",
+      "title": "Rà soát biện pháp và JSA",
+      "group": "Lập kế hoạch và kiểm soát thi công"
+    },
+    {
+      "code": "W03",
+      "title": "Kiểm tra hệ thống giấy phép làm việc",
+      "group": "Lập kế hoạch và kiểm soát thi công"
+    },
+    {
+      "code": "W04",
+      "title": "Điều phối công việc đồng thời",
+      "group": "Lập kế hoạch và kiểm soát thi công"
+    },
+    {
+      "code": "W05",
+      "title": "Kiểm tra san lấp và giao thông",
+      "group": "Lập kế hoạch và kiểm soát thi công"
+    },
+    {
+      "code": "W06",
+      "title": "Kiểm tra đào đất",
+      "group": "Lập kế hoạch và kiểm soát thi công"
+    },
+    {
+      "code": "W07",
+      "title": "Giàn giáo và làm việc trên cao",
+      "group": "Lập kế hoạch và kiểm soát thi công"
+    },
+    {
+      "code": "W08",
+      "title": "Kiểm tra công tác nâng",
+      "group": "Lập kế hoạch và kiểm soát thi công"
+    },
+    {
+      "code": "W09",
+      "title": "Dụng cụ cầm tay và điện tạm",
+      "group": "Lập kế hoạch và kiểm soát thi công"
+    },
+    {
+      "code": "W10",
+      "title": "Không gian hạn chế",
+      "group": "Lập kế hoạch và kiểm soát thi công"
+    },
+    {
+      "code": "W11",
+      "title": "Cô lập năng lượng",
+      "group": "Lập kế hoạch và kiểm soát thi công"
+    },
+    {
+      "code": "W12",
+      "title": "Công việc nóng và cháy nổ",
+      "group": "Lập kế hoạch và kiểm soát thi công"
+    },
+    {
+      "code": "W13",
+      "title": "Thử áp và năng lượng tích trữ",
+      "group": "Lập kế hoạch và kiểm soát thi công"
+    },
+    {
+      "code": "W14",
+      "title": "Công tác trên và ven mặt nước",
+      "group": "Lập kế hoạch và kiểm soát thi công"
+    },
+    {
+      "code": "W15",
+      "title": "Ca đêm và thời tiết bất lợi",
+      "group": "Lập kế hoạch và kiểm soát thi công"
+    },
+    {
+      "code": "W16",
+      "title": "Sổ rủi ro trọng yếu",
+      "group": "Lập kế hoạch và kiểm soát thi công"
+    },
+    {
+      "code": "W17",
+      "title": "Dừng việc và xác minh trước làm lại",
+      "group": "Lập kế hoạch và kiểm soát thi công"
+    },
+    {
+      "code": "T01",
+      "title": "Ma trận năng lực và đào tạo",
+      "group": "Năng lực và tham gia của người lao động"
+    },
+    {
+      "code": "T02",
+      "title": "Hội nhập và phổ biến trước ca",
+      "group": "Năng lực và tham gia của người lao động"
+    },
+    {
+      "code": "T03",
+      "title": "Chương trình an toàn theo vấn đề",
+      "group": "Năng lực và tham gia của người lao động"
+    },
+    {
+      "code": "I01",
+      "title": "Thông báo sự cố ban đầu",
+      "group": "Sự cố, kiểm tra và báo cáo"
+    },
+    {
+      "code": "I02",
+      "title": "Điều tra và bài học",
+      "group": "Sự cố, kiểm tra và báo cáo"
+    },
+    {
+      "code": "I03",
+      "title": "Sổ hành động và xác minh hiệu lực",
+      "group": "Sự cố, kiểm tra và báo cáo"
+    },
+    {
+      "code": "I04",
+      "title": "Nhật ký kiểm tra hiện trường",
+      "group": "Sự cố, kiểm tra và báo cáo"
+    },
+    {
+      "code": "I05",
+      "title": "Báo cáo ca và bàn giao",
+      "group": "Sự cố, kiểm tra và báo cáo"
+    },
+    {
+      "code": "I06",
+      "title": "Biên bản họp tuần Ban QLDA và EPC",
+      "group": "Sự cố, kiểm tra và báo cáo"
+    },
+    {
+      "code": "I07",
+      "title": "Báo cáo tháng cho Giám đốc",
+      "group": "Sự cố, kiểm tra và báo cáo"
+    },
+    {
+      "code": "I08",
+      "title": "Kế hoạch đánh giá hệ thống",
+      "group": "Sự cố, kiểm tra và báo cáo"
+    },
+    {
+      "code": "E01",
+      "title": "Kế hoạch và đánh giá diễn tập",
+      "group": "Ứng cứu, sức khỏe và môi trường"
+    },
+    {
+      "code": "E02",
+      "title": "Theo dõi phơi nhiễm và sức khỏe nghề nghiệp",
+      "group": "Ứng cứu, sức khỏe và môi trường"
+    },
+    {
+      "code": "E03",
+      "title": "Kiểm tra môi trường và chất thải",
+      "group": "Ứng cứu, sức khỏe và môi trường"
+    },
+    {
+      "code": "E04",
+      "title": "Quản lý hóa chất và tràn đổ",
+      "group": "Ứng cứu, sức khỏe và môi trường"
+    },
+    {
+      "code": "S01",
+      "title": "Phương án trực và bàn giao an ninh",
+      "group": "An ninh công trường"
+    },
+    {
+      "code": "S02",
+      "title": "Đăng ký ra vào và ngoại lệ",
+      "group": "An ninh công trường"
+    },
+    {
+      "code": "S03",
+      "title": "Kiểm soát tài sản ra cổng",
+      "group": "An ninh công trường"
+    },
+    {
+      "code": "S04",
+      "title": "Sự việc an ninh và phản ánh",
+      "group": "An ninh công trường"
+    },
+    {
+      "code": "P01",
+      "title": "Rà soát an toàn trước khởi động",
+      "group": "Chạy thử và bàn giao"
+    },
+    {
+      "code": "P02",
+      "title": "Quản lý thay đổi",
+      "group": "Chạy thử và bàn giao"
+    },
+    {
+      "code": "P03",
+      "title": "Hồ sơ bàn giao và tồn đọng",
+      "group": "Chạy thử và bàn giao"
+    }
+  ],
+  "procForms": {
+    "0250": [
+      "C02",
+      "C03"
+    ],
+    "0004": [
+      "G01",
+      "G02",
+      "G04"
+    ],
+    "0001": [
+      "G04",
+      "W16",
+      "I04"
+    ],
+    "0100": [
+      "W02",
+      "T02"
+    ],
+    "0110": [
+      "W02",
+      "T02"
+    ],
+    "0210": [
+      "T01",
+      "T02"
+    ],
+    "0230": [
+      "I04",
+      "I03"
+    ],
+    "0120": [
+      "I01",
+      "I02",
+      "I03"
+    ],
+    "0130": [
+      "E01",
+      "I05"
+    ],
+    "0240": [
+      "W02",
+      "T02",
+      "I04"
+    ],
+    "0300": [
+      "W05",
+      "I04"
+    ],
+    "0301": [
+      "W01",
+      "W05"
+    ],
+    "0302": [
+      "W14",
+      "W04"
+    ],
+    "0305": [
+      "I04",
+      "I03"
+    ],
+    "0310": [
+      "E02",
+      "I04"
+    ],
+    "0170": [
+      "W02",
+      "E03"
+    ],
+    "0400": [
+      "W07",
+      "I04"
+    ],
+    "0405": [
+      "W04",
+      "I04"
+    ],
+    "0410": [
+      "W09",
+      "I03"
+    ],
+    "0425": [
+      "C03",
+      "W05",
+      "I04"
+    ],
+    "0430": [
+      "W09",
+      "W11"
+    ],
+    "0450": [
+      "E04",
+      "E02"
+    ],
+    "0510": [
+      "W07",
+      "W02"
+    ],
+    "0515": [
+      "W14",
+      "E01"
+    ],
+    "0520": [
+      "W10",
+      "W03"
+    ],
+    "0530": [
+      "W08",
+      "W04"
+    ],
+    "0540": [
+      "W12",
+      "W03"
+    ],
+    "0545": [
+      "W02",
+      "W03",
+      "I04"
+    ],
+    "0550": [
+      "E04",
+      "I04"
+    ],
+    "0560": [
+      "W02",
+      "E02"
+    ],
+    "0590": [
+      "E03",
+      "I04"
+    ],
+    "0700": [
+      "S01",
+      "S02",
+      "S03",
+      "S04"
+    ],
+    "0810": [
+      "E02",
+      "I07"
+    ],
+    "0811": [
+      "E02",
+      "W02"
+    ],
+    "0160": [
+      "E04",
+      "I01",
+      "I03"
+    ],
+    "0903": [
+      "E03",
+      "E02"
+    ],
+    "0905": [
+      "E03",
+      "E02"
+    ],
+    "0910": [
+      "E03",
+      "E04"
+    ],
+    "0911": [
+      "W13",
+      "E03"
+    ],
+    "0912": [
+      "E03",
+      "W14"
+    ],
+    "0916": [
+      "E03",
+      "W04"
+    ],
+    "0918": [
+      "E03",
+      "W14"
+    ],
+    "0920": [
+      "E03",
+      "I08"
+    ],
+    "0930": [
+      "E03",
+      "I04"
+    ],
+    "0935": [
+      "E03",
+      "I04"
+    ],
+    "0940": [
+      "E03",
+      "G05"
+    ],
+    "0501": [
+      "I04",
+      "I03"
+    ],
+    "0951": [
+      "S04",
+      "I03"
+    ],
+    "0960": [
+      "G03",
+      "T01"
+    ],
+    "0972": [
+      "S04",
+      "I03"
+    ],
+    "0973": [
+      "S04",
+      "I03"
+    ],
+    "0975": [
+      "C01",
+      "I08"
+    ],
+    "0980": [
+      "S04",
+      "I06"
+    ],
+    "0990": [
+      "C01",
+      "T01",
+      "I08"
+    ],
+    "0991": [
+      "S04",
+      "I03"
+    ],
+    "0001-11": [
+      "W03",
+      "W04",
+      "P01"
+    ]
+  },
+  "nsrpFormLinks": {
+    "NSRP-0100": {
+      "forms": [
+        {
+          "name": "Phiếu phân tích an toàn công việc (JSA)",
+          "pages": "Trang 21 · Điền các ô có sẵn và in",
+          "viewPage": "p21",
+          "file": "QT-0100V-BM01-p21.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0100V_A_0010/QT-0100V-BM01-p21.html"
+        },
+        {
+          "name": "Ví dụ phiếu JSA đã hoàn thành",
+          "pages": "Trang 22–23 · Ví dụ đã điền, dùng để đối chiếu",
+          "viewPage": "p22",
+          "file": "QT-0100V-BM02-p22-23.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0100V_A_0010/QT-0100V-BM02-p22-23.html"
+        },
+        {
+          "name": "Mẫu JSA của nhà thầu",
+          "pages": "Trang 24 · Điền các ô có sẵn và in",
+          "viewPage": "p24",
+          "file": "QT-0100V-BM03-p24.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0100V_A_0010/QT-0100V-BM03-p24.html"
+        },
+        {
+          "name": "Bảng kiểm JSA",
+          "pages": "Trang 25–26 · Điền các ô có sẵn và in",
+          "viewPage": "p25",
+          "file": "QT-0100V-BM04-p25-26.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0100V_A_0010/QT-0100V-BM04-p25-26.html"
+        },
+        {
+          "name": "Biên bản họp SWMS/JSA",
+          "pages": "Trang 27 · Điền các ô có sẵn và in",
+          "viewPage": "p27",
+          "file": "QT-0100V-BM05-p27.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0100V_A_0010/QT-0100V-BM05-p27.html"
+        },
+        {
+          "name": "Mẫu trình bày biện pháp thi công an toàn",
+          "pages": "Trang 28–29 · Điền các ô có sẵn và in",
+          "viewPage": "p28",
+          "file": "QT-0100V-BM06-p28-29.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0100V_A_0010/QT-0100V-BM06-p28-29.html"
+        }
+      ]
+    },
+    "NSRP-0120": {
+      "forms": [
+        {
+          "name": "Phiếu xác định các yếu tố nguyên nhân",
+          "pages": "Trang 25–26 · Điền các ô có sẵn và in",
+          "viewPage": "p25",
+          "file": "QT-0120V-BM01-p25-26.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0120V_0_0010/QT-0120V-BM01-p25-26.html"
+        },
+        {
+          "name": "Phiếu thông báo sự cố ban đầu",
+          "pages": "Trang 27–28 · Điền các ô có sẵn và in",
+          "viewPage": "p27",
+          "file": "QT-0120V-BM02-p27-28.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0120V_0_0010/QT-0120V-BM02-p27-28.html"
+        },
+        {
+          "name": "Mẫu khai báo tai nạn lao động",
+          "pages": "Trang 31 · Điền các ô có sẵn và in",
+          "viewPage": "p31",
+          "file": "QT-0120V-BM03-p31.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0120V_0_0010/QT-0120V-BM03-p31.html"
+        },
+        {
+          "name": "Mẫu quyết định thành lập đoàn điều tra · cấp Sở",
+          "pages": "Trang 32 · Mẫu tham chiếu để xem hoặc in",
+          "viewPage": "p32",
+          "file": "QT-0120V-BM04-p32.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0120V_0_0010/QT-0120V-BM04-p32.html"
+        },
+        {
+          "name": "Mẫu quyết định thành lập đoàn điều tra · cấp Bộ",
+          "pages": "Trang 33 · Mẫu tham chiếu để xem hoặc in",
+          "viewPage": "p33",
+          "file": "QT-0120V-BM05-p33.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0120V_0_0010/QT-0120V-BM05-p33.html"
+        },
+        {
+          "name": "Mẫu biên bản lấy lời khai",
+          "pages": "Trang 34–35 · Mẫu tham chiếu để xem hoặc in",
+          "viewPage": "p34",
+          "file": "QT-0120V-BM06-p34-35.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0120V_0_0010/QT-0120V-BM06-p34-35.html"
+        },
+        {
+          "name": "Mẫu biên bản điều tra · tai nạn nhẹ hoặc nặng",
+          "pages": "Trang 36–37 · Mẫu tham chiếu để xem hoặc in",
+          "viewPage": "p36",
+          "file": "QT-0120V-BM07-p36-37.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0120V_0_0010/QT-0120V-BM07-p36-37.html"
+        },
+        {
+          "name": "Mẫu biên bản điều tra · tai nạn nặng hoặc chết người",
+          "pages": "Trang 38–39 · Mẫu tham chiếu để xem hoặc in",
+          "viewPage": "p38",
+          "file": "QT-0120V-BM08-p38-39.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0120V_0_0010/QT-0120V-BM08-p38-39.html"
+        },
+        {
+          "name": "Mẫu biên bản họp công bố kết quả điều tra",
+          "pages": "Trang 40–41 · Mẫu tham chiếu để xem hoặc in",
+          "viewPage": "p40",
+          "file": "QT-0120V-BM09-p40-41.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0120V_0_0010/QT-0120V-BM09-p40-41.html"
+        },
+        {
+          "name": "Sổ thống kê tai nạn lao động năm",
+          "pages": "Trang 42 · Điền các ô có sẵn và in",
+          "viewPage": "p42",
+          "file": "QT-0120V-BM10-p42.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0120V_0_0010/QT-0120V-BM10-p42.html"
+        },
+        {
+          "name": "Mẫu báo cáo tổng hợp · cấp cơ sở",
+          "pages": "Trang 43 · Mẫu tham chiếu để xem hoặc in",
+          "viewPage": "p43",
+          "file": "QT-0120V-BM11-p43.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0120V_0_0010/QT-0120V-BM11-p43.html"
+        },
+        {
+          "name": "Mẫu báo cáo tổng hợp · cấp tỉnh, thành phố",
+          "pages": "Trang 44 · Mẫu tham chiếu để xem hoặc in",
+          "viewPage": "p44",
+          "file": "QT-0120V-BM12-p44.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0120V_0_0010/QT-0120V-BM12-p44.html"
+        }
+      ]
+    },
+    "NSRP-0210": {
+      "forms": [
+        {
+          "name": "Mẫu ma trận đào tạo",
+          "pages": "Trang 17 · Mẫu tham chiếu để xem hoặc in",
+          "viewPage": "p17",
+          "file": "QT-0210V-BM01-p17.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0210V_0_0010/QT-0210V-BM01-p17.html"
+        },
+        {
+          "name": "Mẫu thẻ an toàn lao động",
+          "pages": "Trang 18 · Điền các ô có sẵn và in",
+          "viewPage": "p18",
+          "file": "QT-0210V-BM02-p18.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0210V_0_0010/QT-0210V-BM02-p18.html"
+        }
+      ]
+    },
+    "NSRP-0300": {
+      "forms": [
+        {
+          "name": "Phiếu phê duyệt lái xe · ví dụ",
+          "pages": "Trang 26 · Điền các ô có sẵn và in",
+          "viewPage": "p26",
+          "file": "QT-0300V-BM01-p26.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0300V_0_0010/QT-0300V-BM01-p26.html"
+        },
+        {
+          "name": "Bảng kiểm hằng ngày · xe hạng nhẹ",
+          "pages": "Trang 29 · Điền các ô có sẵn và in",
+          "viewPage": "p29",
+          "file": "QT-0300V-BM02-p29.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0300V_0_0010/QT-0300V-BM02-p29.html"
+        },
+        {
+          "name": "Bảng kiểm · xe chở hàng hạng nặng",
+          "pages": "Trang 30 · Điền các ô có sẵn và in",
+          "viewPage": "p30",
+          "file": "QT-0300V-BM03-p30.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0300V_0_0010/QT-0300V-BM03-p30.html"
+        },
+        {
+          "name": "Yêu cầu vận chuyển và xác nhận của lái xe",
+          "pages": "Trang 31 · Điền các ô có sẵn và in",
+          "viewPage": "p31",
+          "file": "QT-0300V-BM04-p31.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0300V_0_0010/QT-0300V-BM04-p31.html"
+        }
+      ]
+    },
+    "NSRP-0305": {
+      "forms": [
+        {
+          "name": "Bảng kiểm văn phòng công trường",
+          "pages": "Trang 6 · Điền các ô có sẵn và in",
+          "viewPage": "p6",
+          "file": "QT-0305V-BM01-p06.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0305V_A_0010/QT-0305V-BM01-p06.html"
+        }
+      ]
+    },
+    "NSRP-0425": {
+      "forms": [
+        {
+          "name": "Phiếu kiểm tra máy và thiết bị",
+          "pages": "Trang 35–36 · Điền các ô có sẵn và in",
+          "viewPage": "p35",
+          "file": "QT-0425V-BM01-p35-36.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0425V_A_0010/QT-0425V-BM01-p35-36.html"
+        },
+        {
+          "name": "Phiếu kiểm tra cần trục",
+          "pages": "Trang 37–38 · Điền các ô có sẵn và in",
+          "viewPage": "p37",
+          "file": "QT-0425V-BM02-p37-38.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0425V_A_0010/QT-0425V-BM02-p37-38.html"
+        },
+        {
+          "name": "Phiếu kiểm tra xe nâng hàng",
+          "pages": "Trang 39–40 · Điền các ô có sẵn và in",
+          "viewPage": "p39",
+          "file": "QT-0425V-BM03-p39-40.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0425V_A_0010/QT-0425V-BM03-p39-40.html"
+        },
+        {
+          "name": "Phiếu kiểm tra sàn nâng người di động",
+          "pages": "Trang 41–42 · Điền các ô có sẵn và in",
+          "viewPage": "p41",
+          "file": "QT-0425V-BM04-p41-42.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0425V_A_0010/QT-0425V-BM04-p41-42.html"
+        },
+        {
+          "name": "Phiếu kiểm tra thiết bị khoan di động",
+          "pages": "Trang 43–45 · Điền các ô có sẵn và in",
+          "viewPage": "p43",
+          "file": "QT-0425V-BM05-p43-45.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0425V_A_0010/QT-0425V-BM05-p43-45.html"
+        },
+        {
+          "name": "Phiếu kiểm tra máy phát điện, máy hàn, cụm đèn, máy nén khí",
+          "pages": "Trang 46–47 · Điền các ô có sẵn và in",
+          "viewPage": "p46",
+          "file": "QT-0425V-BM06-p46-47.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0425V_A_0010/QT-0425V-BM06-p46-47.html"
+        },
+        {
+          "name": "Phiếu kiểm tra xe nhẹ dưới 4,5 tấn",
+          "pages": "Trang 48–49 · Điền các ô có sẵn và in",
+          "viewPage": "p48",
+          "file": "QT-0425V-BM07-p48-49.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0425V_A_0010/QT-0425V-BM07-p48-49.html"
+        },
+        {
+          "name": "Phiếu nội quy HSSE cho lái xe tải",
+          "pages": "Trang 50 · Điền các ô có sẵn và in",
+          "viewPage": "p50",
+          "file": "QT-0425V-BM08-p50.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0425V_A_0010/QT-0425V-BM08-p50.html"
+        }
+      ]
+    },
+    "NSRP-0450": {
+      "forms": [
+        {
+          "name": "Phiếu đánh giá COSHH",
+          "pages": "Trang 22–24 · Điền các ô có sẵn và in",
+          "viewPage": "p22",
+          "file": "QT-0450V-BM01-p22-24.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0450V_0_0010/QT-0450V-BM01-p22-24.html"
+        },
+        {
+          "name": "Phiếu đề nghị thông báo hóa chất/vật liệu nguy hại",
+          "pages": "Trang 25–26 · Điền các ô có sẵn và in",
+          "viewPage": "p25",
+          "file": "QT-0450V-BM02-p25-26.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0450V_0_0010/QT-0450V-BM02-p25-26.html"
+        },
+        {
+          "name": "Mẫu ghi nhãn vật liệu nguy hại · ví dụ",
+          "pages": "Trang 27 · Mẫu tham chiếu để xem hoặc in",
+          "viewPage": "p27",
+          "file": "QT-0450V-BM03-p27.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0450V_0_0010/QT-0450V-BM03-p27.html"
+        }
+      ]
+    },
+    "NSRP-0400": {
+      "forms": [
+        {
+          "name": "Các mẫu thẻ giàn giáo (Scafftag)",
+          "pages": "Trang 32 · Điền các ô có sẵn và in",
+          "viewPage": "p32",
+          "file": "QT-0400V-BM01-p32.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0400V_A_0010/QT-0400V-BM01-p32.html"
+        },
+        {
+          "name": "Sổ đăng ký và bảng kiểm giàn giáo",
+          "pages": "Trang 33–34 · Điền các ô có sẵn và in",
+          "viewPage": "p33",
+          "file": "QT-0400V-BM02-p33-34.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0400V_A_0010/QT-0400V-BM02-p33-34.html"
+        }
+      ]
+    },
+    "NSRP-0430": {
+      "forms": [
+        {
+          "name": "Sổ theo dõi thử nghiệm điện và gắn thẻ",
+          "pages": "Trang 15 · Điền các ô có sẵn và in",
+          "viewPage": "p15",
+          "file": "QT-0430V-BM01-p15.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0430V_A_0010/QT-0430V-BM01-p15.html"
+        },
+        {
+          "name": "Sổ kiểm tra và thử nghiệm RCD",
+          "pages": "Trang 16 · Điền các ô có sẵn và in",
+          "viewPage": "p16",
+          "file": "QT-0430V-BM02-p16.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0430V_A_0010/QT-0430V-BM02-p16.html"
+        }
+      ]
+    },
+    "NSRP-0520": {
+      "forms": [
+        {
+          "name": "Giấy phép vào không gian hạn chế và bảng kiểm",
+          "pages": "Trang 21 · Điền các ô có sẵn và in",
+          "viewPage": "p21",
+          "file": "QT-0520V-BM01-p21.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0520V_A_0010/QT-0520V-BM01-p21.html"
+        },
+        {
+          "name": "Sổ giám sát và kiểm tra khí quyển",
+          "pages": "Trang 22 · Điền các ô có sẵn và in",
+          "viewPage": "p22",
+          "file": "QT-0520V-BM02-p22.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0520V_A_0010/QT-0520V-BM02-p22.html"
+        },
+        {
+          "name": "Sổ theo dõi người vào/ra",
+          "pages": "Trang 23 · Điền các ô có sẵn và in",
+          "viewPage": "p23",
+          "file": "QT-0520V-BM03-p23.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0520V_A_0010/QT-0520V-BM03-p23.html"
+        }
+      ]
+    },
+    "NSRP-0530": {
+      "forms": [
+        {
+          "name": "Phiếu kiểm tra giàn khoan/xe bánh xích (theo nội dung mẫu gốc)",
+          "pages": "Trang 39–41 · Điền các ô có sẵn và in",
+          "viewPage": "p39",
+          "file": "QT-0530V-BM01-p39-41.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0530V_A_0010/QT-0530V-BM01-p39-41.html"
+        },
+        {
+          "name": "Phiếu nâng hằng ngày",
+          "pages": "Trang 42 · Điền các ô có sẵn và in",
+          "viewPage": "p42",
+          "file": "QT-0530V-BM02-p42.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0530V_A_0010/QT-0530V-BM02-p42.html"
+        },
+        {
+          "name": "Phiếu đánh giá ca nâng",
+          "pages": "Trang 43 và phần chữ ký ở trang 44 · Điền các ô có sẵn và in",
+          "viewPage": "p43",
+          "file": "QT-0530V-BM03-p43.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0530V_A_0010/QT-0530V-BM03-p43.html"
+        },
+        {
+          "name": "Phiếu ca nâng cần lập phương án kỹ thuật",
+          "pages": "Trang 44–46 · Điền các ô có sẵn và in",
+          "viewPage": "p44",
+          "file": "QT-0530V-BM04-p44-46.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0530V_A_0010/QT-0530V-BM04-p44-46.html"
+        },
+        {
+          "name": "Phiếu kiểm tra xếp và dỡ hàng",
+          "pages": "Trang 47 · Điền các ô có sẵn và in",
+          "viewPage": "p47",
+          "file": "QT-0530V-BM05-p47.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0530V_A_0010/QT-0530V-BM05-p47.html"
+        }
+      ]
+    },
+    "NSRP-0810": {
+      "forms": [
+        {
+          "name": "Bảng câu hỏi đánh giá sức khỏe · ví dụ",
+          "pages": "Trang 26–27 · Điền các ô có sẵn và in",
+          "viewPage": "p26",
+          "file": "QT-0810V-BM01-p26-27.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0810V_0_0010/QT-0810V-BM01-p26-27.html"
+        },
+        {
+          "name": "Mẫu khám sức khỏe · phần nhân viên y tế",
+          "pages": "Trang 28 · Điền các ô có sẵn và in",
+          "viewPage": "p28",
+          "file": "QT-0810V-BM02-p28.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0810V_0_0010/QT-0810V-BM02-p28.html"
+        }
+      ]
+    },
+    "NSRP-0916": {
+      "forms": [
+        {
+          "name": "Báo cáo công việc thi công hằng ngày",
+          "pages": "Trang 24 · Điền các ô có sẵn và in",
+          "viewPage": "p24",
+          "file": "QT-0916V-BM01-p24.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0916V_0_0010/QT-0916V-BM01-p24.html"
+        },
+        {
+          "name": "Bảng kiểm hằng ngày · nạo vét",
+          "pages": "Trang 25 · Điền các ô có sẵn và in",
+          "viewPage": "p25",
+          "file": "QT-0916V-BM02-p25.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0916V_0_0010/QT-0916V-BM02-p25.html"
+        }
+      ]
+    },
+    "NSRP-0920": {
+      "forms": [
+        {
+          "name": "Bảng kiểm đánh giá chất thải",
+          "pages": "Trang 35–36 · Điền các ô có sẵn và in",
+          "viewPage": "p35",
+          "file": "QT-0920V-BM01-p35-36.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0920V_0_0010/QT-0920V-BM01-p35-36.html"
+        }
+      ]
+    },
+    "NSRP-0960": {
+      "forms": [
+        {
+          "name": "Lịch đào tạo đầu vào cho người lao động",
+          "pages": "Trang 10 · Mẫu tham chiếu để xem hoặc in",
+          "viewPage": "p10",
+          "file": "QT-0960V-BM01-p10.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0960V_0_0010/QT-0960V-BM01-p10.html"
+        },
+        {
+          "name": "Bảng dự báo nhu cầu lao động địa phương · ví dụ",
+          "pages": "Trang 11 · Mẫu tham chiếu để xem hoặc in",
+          "viewPage": "p11",
+          "file": "QT-0960V-BM02-p11.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0960V_0_0010/QT-0960V-BM02-p11.html"
+        }
+      ]
+    },
+    "NSRP-0973": {
+      "forms": [
+        {
+          "name": "Phiếu khiếu nại của cộng đồng",
+          "pages": "Trang 11 · Mẫu tham chiếu để xem hoặc in",
+          "viewPage": "p11",
+          "file": "QT-0973V-BM01-p11.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0973V_0_0010/QT-0973V-BM01-p11.html"
+        }
+      ]
+    },
+    "NSRP-0975": {
+      "forms": [
+        {
+          "name": "Phiếu thông tin nhà cung cấp",
+          "pages": "Trang 11 · Mẫu tham chiếu để xem hoặc in",
+          "viewPage": "p11",
+          "file": "QT-0975V-BM01-p11.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0975V_0_0010/QT-0975V-BM01-p11.html"
+        }
+      ]
+    },
+    "NSRP-0990-2": {
+      "forms": [
+        {
+          "name": "Mẫu hợp đồng lao động · hồ sơ lịch sử",
+          "pages": "Trang 1–5 · Mẫu tham chiếu để xem hoặc in",
+          "viewPage": "p1",
+          "file": "QT-0990V-BM01-p01-05.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0990V_0_0020/QT-0990V-BM01-p01-05.html"
+        }
+      ]
+    },
+    "NSRP-0991": {
+      "forms": [
+        {
+          "name": "Phiếu khiếu nại của người lao động",
+          "pages": "Trang 8 · Mẫu tham chiếu để xem hoặc in",
+          "viewPage": "p8",
+          "file": "QT-0991V-BM01-p08.html",
+          "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0991V_0_0010/QT-0991V-BM01-p08.html"
+        }
+      ]
+    },
+    "NSRP-0700": {
+      "note": "Phụ lục 2 mô tả các trường của Phiếu đưa vật tư ra dự án nhưng không đính kèm mẫu trống. Không dựng mẫu giả định."
+    },
+    "NSRP-0811": {
+      "note": "Báo cáo đánh giá rủi ro của đơn vị chuyên môn; không tách sơ đồ ứng cứu theo địa điểm thành biểu mẫu dự án."
+    },
+    "NSRP-0811-2": {
+      "note": "Báo cáo đánh giá rủi ro của đơn vị chuyên môn; không tách sơ đồ ứng cứu theo địa điểm thành biểu mẫu dự án."
+    },
+    "NSRP-0903": {
+      "note": "Phụ lục 4 ghi sổ theo dõi 'Sẽ xây dựng'; không có mẫu gốc để tải."
+    },
+    "NSRP-0940": {
+      "note": "Các bảng này là hồ sơ quan trắc tham chiếu, không phải biểu mẫu trống."
+    }
+  },
+  "nsrpFlowcharts": {
+    "NSRP-0100": {
+      "image": "assets/flowcharts/0100-swms-jsa.png",
+      "caption": "Hình 1 — Sơ đồ luồng tài liệu SWMS & JSA (trang gốc 9).",
+      "page": 9,
+      "english": true,
+      "note": "Ảnh gốc tiếng Anh (đã crop bỏ logo gốc). Nội dung tiếng Việt nằm trong thân tài liệu."
+    },
+    "NSRP-0110": {
+      "image": "assets/flowcharts/0110-start.png",
+      "caption": "Hình 1 — Lưu đồ công việc START (trang gốc 6).",
+      "page": 6,
+      "english": true,
+      "note": "Ảnh gốc tiếng Anh; nội dung đã phiên âm đầy đủ tại Mục 5.1 trong tài liệu."
+    },
+    "NSRP-0130": {
+      "image": "assets/flowcharts/0130-bao-dong.png",
+      "caption": "Hình 3: Các hành động ứng phó ban đầu khi nghe còi báo động chung của công trường.",
+      "page": 23,
+      "english": true,
+      "note": "Ảnh gốc tiếng Anh (đã cắt bỏ tiêu đề trang và logo). Nội dung phiên âm trong thân tài liệu."
+    },
+    "NSRP-0811-2": {
+      "image": "assets/flowcharts/0811-merp.jpg",
+      "caption": "Sơ đồ Kế hoạch ứng phó khẩn cấp y tế (MERP).",
+      "page": 94,
+      "english": false,
+      "note": "Sơ đồ gốc có một số ô trống (<Insert>) chờ Chủ đầu tư/đơn vị y tế điền — giữ nguyên, không tự điền."
+    },
+    "NSRP-0918": {
+      "image": "assets/flowcharts/0918-nao-vet.png",
+      "caption": "Hình 1 — Tiến trình giám sát tác động nạo vét tới môi trường sống biển và san hô: trước, trong và sau khi nạo vét.",
+      "page": null,
+      "english": false,
+      "note": "Dạng biên: tiến trình 3 giai đoạn (trước/trong/sau nạo vét), không ghi bộ phận thực hiện từng bước."
+    },
+    "NSRP-0930": {
+      "image": "assets/flowcharts/0930-thuc-vat.png",
+      "caption": "Hình 2 — Lưu đồ chương trình giám sát hệ thực vật trên cạn (giai đoạn thi công).",
+      "page": null,
+      "english": false,
+      "note": "Vẽ lại bằng tiếng Việt, tổng hợp từ Mục 8, 9, 10; tài liệu gốc không có lưu đồ sẵn."
+    },
+    "NSRP-0935": {
+      "image": "assets/flowcharts/0935-dong-vat.png",
+      "caption": "Hình 3 — Lưu đồ giám sát, tuân thủ và kiểm toán hệ động vật trên cạn (giai đoạn thi công).",
+      "page": null,
+      "english": false,
+      "note": "Vẽ lại bằng tiếng Việt từ Mục 8, 9; tài liệu gốc không có lưu đồ sẵn."
+    },
+    "NSRP-0951": {
+      "image": "assets/flowcharts/0951-tac-dong-xa-hoi.png",
+      "caption": "Hình 1 — Lưu đồ báo cáo nội bộ và giám sát tác động xã hội.",
+      "page": null,
+      "english": false,
+      "note": "Vẽ lại theo Mục 8 và Mục 9.2."
+    },
+    "NSRP-0960": {
+      "image": "assets/flowcharts/0960-uu-tien-lao-dong.png",
+      "caption": "Hình 1 — Thứ tự ưu tiên lựa chọn lao động địa phương (vẽ lại theo Mục 5.1).",
+      "page": null,
+      "english": false,
+      "note": "Dạng biên: thứ tự ưu tiên, không phải quy trình nhiều bước/bộ phận."
+    },
+    "NSRP-0972": {
+      "image": "assets/flowcharts/0972-boi-thuong.png",
+      "caption": "Hình 1 — Lưu đồ quản lý khiếu nại cộng đồng và bồi thường (Phụ lục 2 — vẽ lại bằng tiếng Việt theo sơ đồ gốc; các ô màu vàng là các bước liên quan đến bồi thường).",
+      "page": null,
+      "english": false,
+      "note": "Vẽ lại bằng tiếng Việt theo sơ đồ gốc."
+    },
+    "NSRP-0973": {
+      "image": "assets/flowcharts/0973-khieu-nai.png",
+      "caption": "Hình 1 — Lưu đồ cơ chế khiếu nại (Phụ lục 1 — vẽ lại bằng tiếng Việt theo sơ đồ gốc).",
+      "page": null,
+      "english": false,
+      "note": "Vẽ lại bằng tiếng Việt theo sơ đồ gốc."
+    },
+    "NSRP-0975": {
+      "image": "assets/flowcharts/0975-mua-sam.png",
+      "caption": "Hình 1 — Lưu đồ quy trình mua sắm địa phương (Mục 6.1–6.7 và giám sát tại Mục 8).",
+      "page": null,
+      "english": false,
+      "note": "Vẽ lại bằng tiếng Việt theo nội dung Mục 6 và Mục 8."
+    }
   }
 }
