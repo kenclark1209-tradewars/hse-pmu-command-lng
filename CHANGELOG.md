@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.9 — 2026-12-08
+- Mindmap tổ chức HSSE vẽ lại thành cây ngang chuyên nghiệp: Trưởng ban HSE (A1) ở đỉnh, các nhánh tỏa xuống theo đúng báo cáo (A2 Phó ban → A4/A5/A11/A12, A5 → A6 + 5 khu vực Z1–Z5), đường nối rõ từng cấp, mã màu theo nhóm (Lãnh đạo / Vận hành hiện trường / Chuyên môn kỹ thuật / Hỗ trợ & cộng đồng / Ngân sách), mỗi thẻ ghi mã, chức danh, số người và nhiệm vụ chính, nút [+]/[–] thu/mở nhánh giữ nguyên, có chú giải màu và nút mở/thu tất cả. Không đổi số liệu (23 người, 5 khu vực, ~45 tỷ + dự phòng 10% ≈ 50 tỷ); Sơ đồ A/B dạng bảng giữ nguyên.
+- "Created by: NGUYỄN THẮNG" làm nổi bật: huy hiệu viền nhấn ở logo sidebar, ở thanh công cụ trên cùng và ở chân trang (dòng ghi phiên bản) — tên viết hoa, đậm, màu nhấn.
+- Khôi phục 2 biểu mẫu bị sót trong kiểm kê v5.8 (0110 Phiếu đánh giá START — Phụ lục 6, gồm bảng trường thông tin + bảng 19 tiêu chí chấm Tốt/TB/Kém; 0230 Mẫu thư cảnh cáo — Phụ lục 3): tổng thành 62 biểu mẫu riêng từ 22/59 tài liệu, 37 tài liệu còn lại ghi rõ không có mẫu. Số biểu mẫu hiển thị trên slide bài giảng của 0110/0230 tự cập nhật theo dữ liệu này.
+- Bài giảng trình chiếu đào tạo: 6 bộ theo 6 nhóm tài liệu (M1–M6), 101 slide (G1 16, G2 17, G3 16, G4 14, G5 19, G6 19); mỗi tài liệu có đúng 1 slide (59/59) với mục đích, rủi ro/kiểm soát chính, các bước chính + vai trò và số biểu mẫu riêng kèm nút xem trang chi tiết. Mở từ mục "Bài giảng trình chiếu" trong Đào tạo 59 quy trình (nút "Mở bài giảng →", trình chiếu toàn màn hình, nút Trước/Sau, phím →/←/Space/Esc, nút Toàn màn hình và In bài giảng — in ra toàn bộ slide, mỗi slide một trang). Mỗi bộ có 2 tình huống huấn luyện mang nhãn "Ví dụ huấn luyện — số liệu minh họa, không phải hồ sơ thật của dự án" và kiểm tra cuối buổi bấm chọn đáp án có giải thích; rời khỏi mục Đào tạo thì trình chiếu tự đóng.
+
 ## 5.8.1 — 2026-12-08
 - Sửa lỗi điều hướng: khi đang ở trang chi tiết một tài liệu, bấm nút "Thư viện quy trình thi công" ở thanh bên chỉ cuộn lên đầu trang chi tiết mà không quay về danh mục (do chi tiết vẫn giữ trạng thái chọn trong cùng mục Thư viện). Nay bấm nút này sẽ xóa trạng thái chi tiết rồi mới chuyển về danh mục.
 
