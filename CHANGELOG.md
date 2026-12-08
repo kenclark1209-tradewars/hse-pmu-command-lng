@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.10 — 2026-12-08
+- Mẫu trống 0903: tạo `S-000-1654-0903-Form-01-so-dang-ky-giam-sat-chat-luong-khong-khi.docx` (khổ ngang A4, bảng 13 cột theo đúng 12 nội dung tối thiểu nêu tại Mục 9 của tài liệu, 15 dòng trống để điền tay; ghi rõ trong file là mẫu trống tạo mới vì Phụ lục 4 gốc ghi sổ này “(sẽ được lập)”, không có mẫu gốc để tách). Tổng thành 63 biểu mẫu riêng từ 23/59 tài liệu (58 đã kiểm tra / 1 chưa xác minh / 3 bảng tham chiếu / 1 mẫu tạo mới); 36 tài liệu còn lại ghi rõ không có mẫu. Số biểu mẫu trên slide bài giảng của 0903 tự cập nhật theo dữ liệu.
+- Chatbot “Thắng Nguyễn” tích hợp trong app: widget nổi góc dưới-phải (nút tròn mở panel chat), khung nhập + 3 câu hỏi gợi ý, hiển thị tin nhắn, nút đóng; hoạt động ở cả 2 chế độ Trình chiếu/Làm việc, responsive mobile, ẩn khi in và khi đang mở bài giảng toàn màn hình. Chạy hoàn toàn phía client, không gọi API: chỉ mục trong bộ nhớ dựng từ dữ liệu sẵn có của site (59 tài liệu, biểu mẫu, lưu đồ, 6 bộ bài giảng, sơ đồ tổ chức + ngân sách, ma trận đào tạo, pháp lý, 35 quy trình BQLDA), chấm điểm trùng khớp kiểu BM25 đơn giản, trả về tối đa 3 kết quả kèm nguồn (mã LNG-xxxx + tên) và nút mở đúng trang chi tiết. Không tìm thấy trong dữ liệu thì nói thẳng “không có trong tài liệu của dự án” và gợi ý câu hỏi khác; không trả lời chuyện ngoài tài liệu. Nhãn phiên bản lên V5.10 · 08/12/2026.
+
 ## 5.9.1 — 2026-12-08
 - Sửa lỗi hiển thị tên tác giả của v5.9: huy hiệu "Created by: NGUYỄN THẮNG" ở thanh công cụ trên cùng bị CSS `display:none` ở màn hình rộng nên không thấy (chỉ hiện khi màn hình hẹp ≤960px); nay hiện ở mọi cỡ màn hình. Huy hiệu ở sidebar bị cắt thành "NGUYỄN TH…" do không đủ chỗ trên một dòng; nay cho xuống 2 dòng để đọc đủ tên. Nhãn phiên bản lên V5.9.1 · 08/12/2026. Không đổi nội dung khác.
 

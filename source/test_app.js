@@ -240,7 +240,7 @@ assert.strictEqual(Object.keys(data.nsrpFlowcharts).length,12,"12 real flowchart
 assert.strictEqual(data.hsseForms.length,49,"49 PMU forms");
 assert.strictEqual(Object.keys(data.procForms).length,56,"56 procedure-form mappings");
 assert.strictEqual(Object.values(data.procForms).reduce((n,v)=>n+v.length,0),123,"123 PMU form references");
-assert(html.includes('V5.9.1 · 08/12/2026'),"V5.9.1 label in sidebar/footer");
+assert(html.includes('V5.10 · 08/12/2026'),"V5.10 label in sidebar/footer");
 const TOOLKIT_V18='https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip';
 assert(html.includes(TOOLKIT_V18),"Toolkit ZIP linked at v18 URL");
 assert.strictEqual(html.split(TOOLKIT_V18).length-1,2,"Toolkit ZIP linked exactly twice (detail links + forms section)");
@@ -299,16 +299,16 @@ console.log("PASS V5.5: internal HTML reader/forms/data-URI flowcharts, Word but
 // V5.8: standalone forms per document, procedure flowcharts, library-wide
 // form index with filters, interactive org mindmap. The generic management
 // frame now only remains for the 11 documents without extractable steps.
-assert.strictEqual(data.release.uiVersion,'V5.9.1 · 08/12/2026',"release uiVersion V5.9.1");
-assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n,v)=>n+v.length,0),62,"62 standalone forms");
-assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length,22,"22 docs with standalone forms");
+assert.strictEqual(data.release.uiVersion,'V5.10 · 08/12/2026',"release uiVersion V5.10");
+assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n,v)=>n+v.length,0),63,"63 standalone forms");
+assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length,23,"23 docs with standalone forms");
 assert.strictEqual(Object.keys(data.nsrpFlowchartData).length,59,"59 flowchart records");
 assert.strictEqual(Object.values(data.nsrpFlowchartData).filter(v=>v.steps.length).length,48,"48 flowcharts with steps");
 assert.strictEqual(Object.values(data.nsrpFlowchartData).filter(v=>!v.steps.length).length,11,"11 without steps, each with a reason");
 assert.strictEqual(Object.values(data.nsrpFlowchartData).reduce((n,v)=>n+v.steps.length,0),385,"385 flowchart steps");
 click({action:'nsrp-back'}); // back to the library list (clears the lingering NSRP-0530 detail from the V5.5 block)
 assert(elements['#app'].innerHTML.includes('Tra cứu biểu mẫu'),'library-wide form index present');
-assert(elements['#app'].innerHTML.includes('62 mẫu riêng'));
+assert(elements['#app'].innerHTML.includes('63 mẫu riêng'));
 assert(!/NSRP/.test(visibleText(elements['#app'].innerHTML)),'No NSRP in library visible text incl. form index');
 handlers.input({target:{id:'nsrpFormSearch',value:'JSA'}});
 assert(elements['#app'].innerHTML.includes('Mẫu biểu JSA'),'form search finds JSA form');
@@ -357,7 +357,7 @@ assert(!elements['#app'].innerHTML.includes('<span class="mm-code">Z1</span>'));
 assert(elements['#app'].innerHTML.includes('data-node="A1" aria-expanded="false"'),'collapse-all collapses the centre node too');
 click({action:'orgmind-expand-all'});
 assert(elements['#app'].innerHTML.includes('<span class="mm-code">Z1</span>'));
-console.log("PASS V5.9.1: 62 standalone forms / 22 docs, 59 flowcharts (48 steps / 11 reasons, 385 steps), form index filters, mindmap tree + collapse/expand, old charts kept");
+console.log("PASS V5.10: 63 standalone forms / 23 docs, 59 flowcharts (48 steps / 11 reasons, 385 steps), form index filters, mindmap tree + collapse/expand, old charts kept");
 
 // V5.9 (phần 3): 6 bộ bài giảng trình chiếu trong mục Đào tạo — 101 slide,
 // 59 slide tài liệu phủ đủ 59 tài liệu thư viện, trình chiếu toàn màn hình
@@ -406,3 +406,30 @@ assert(elements['#app'].innerHTML.includes('1/16'));
 click({action:'deck-close'});
 assert(!elements['#app'].innerHTML.includes('deck-overlay'),'deck close button closes the overlay');
 console.log("PASS V5.9 decks: 6 decks, 101 slides (16/17/16/14/19/19), 59 doc slides, case labels, quiz answers, overlay nav/keyboard/close-on-leave");
+
+// V5.10: chatbot Thắng Nguyễn — tìm kiếm phía client, không gọi API.
+const CHATBOT=context.window.HSE_CHATBOT;assert(CHATBOT,'chatbot exposed on window');
+assert.strictEqual(CHATBOT.version,'V5.10');
+function chatTop(q){let r=CHATBOT.search(q);assert(Array.isArray(r)&&r.length>0,'chatbot result for '+q);return r[0]}
+assert.strictEqual(chatTop('Quy trình làm việc trên cao ở tài liệu nào?').rec.id,'NSRP-0510');
+assert.strictEqual(chatTop('Biểu mẫu JSA ở đâu?').rec.kind,'form');
+assert.strictEqual(chatTop('Biểu mẫu JSA ở đâu?').rec.id,'NSRP-0100');
+assert.strictEqual(chatTop('Ban HSE có bao nhiêu người?').rec.kind,'org');
+assert.strictEqual(chatTop('Đào tạo làm việc trên cao bao lâu?').rec.id,'NSRP-0510');
+assert.strictEqual(chatTop('Mở tài liệu LNG-0510').rec.id,'NSRP-0510');
+let stopA=CHATBOT.answer('Ai có quyền dừng việc khi thấy không an toàn?');assert.strictEqual(stopA.kind,'answer');assert.strictEqual(stopA.results[0].id,'NSRP-0001');assert(stopA.results.some(r=>r.id==='deck-g1'));assert(stopA.results.some(r=>r.id==='ND16_20'));
+let noneA=CHATBOT.answer('món ăn ngon ở Nghi Sơn');assert.strictEqual(noneA.kind,'none');
+let oosA=CHATBOT.answer('lương HSE manager bao nhiêu');assert.strictEqual(oosA.kind,'oos');
+let formA=CHATBOT.answer('Biểu mẫu Sổ đăng ký giám sát chất lượng không khí ở đâu?');assert.strictEqual(formA.kind,'answer');assert.strictEqual(formA.results[0].id,'NSRP-0903');
+assert(html.includes('chatbotPanel')&&html.includes('id="chatbotFab"')&&html.includes('Thắng Nguyễn'));
+assert(!/phỏng vấn|ứng viên|tuyển dụng|cuộc gọi nhân sự|LILAMA|27\/11/.test(html),'forbidden words in built HTML');
+console.log("PASS V5.10 chatbot: search returns expected docs/forms/org/training, stop-work intent, none/oos handling, widget present");
+
+// V5.10: slide 0903 trong deck G5 tự hiện 1 biểu mẫu riêng, ghi rõ là mẫu trống tạo mới.
+click({deck:'deck-g5'});
+click({action:'deck-next'});click({action:'deck-next'});click({action:'deck-next'});click({action:'deck-next'});
+assert(elements['#app'].innerHTML.includes('LNG-0903'),'deck G5 slide 0903');
+assert(elements['#app'].innerHTML.includes('1 biểu mẫu riêng'),'0903 deck slide shows 1 form');
+assert(elements['#app'].innerHTML.includes('mẫu trống tạo mới'),'0903 deck slide says the form is newly created');
+click({action:'deck-close'});
+console.log("PASS V5.10 deck 0903: slide shows 1 standalone form, marked as newly created");

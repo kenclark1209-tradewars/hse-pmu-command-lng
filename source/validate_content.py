@@ -220,19 +220,19 @@ print('PASS v5.5 detail data: 59 source forms (internal HTML anchors + .docx pat
 # v5.8: standalone forms split from each document, procedure flowcharts
 # extracted from content, interactive org mindmap. All older assertions
 # above (24 form-link keys / 59 forms, 12 data-URI flowcharts) stay as-is.
-assert D['release'].get('uiVersion')=='V5.9.1 · 08/12/2026', 'release uiVersion must be V5.9.1'
+assert D['release'].get('uiVersion')=='V5.10 · 08/12/2026', 'release uiVersion must be V5.10'
 SF=D['nsrpStandaloneForms']
-assert len(SF)==22, len(SF)
-assert sum(len(v) for v in SF.values())==62
+assert len(SF)==23, len(SF)
+assert sum(len(v) for v in SF.values())==63
 assert set(SF)<=lib_ids, 'standalone form keys must be library ids'
 from collections import Counter as _Counter
-assert _Counter(f['status'] for v in SF.values() for f in v)=={'ok':58,'unverified':1,'reference':3}, '58 ok / 1 unverified / 3 reference'
+assert _Counter(f['status'] for v in SF.values() for f in v)=={'ok':58,'unverified':1,'reference':3,'created':1}, '58 ok / 1 unverified / 3 reference / 1 created'
 for _id,_forms in SF.items():
     for _f in _forms:
         assert set(_f)=={'formId','name','file','status','note','plRef'}, _f
         assert _f['file'].startswith('assets/forms/') and _f['file'].endswith('.docx'), _f
         assert (_ROOT/'assets'/'forms'/Path(_f['file']).name).is_file(), _f['file']
-        assert _f['status'] in ('ok','unverified','reference')
+        assert _f['status'] in ('ok','unverified','reference','created')
         assert _f['name'] and 'S-000-1654' in _f['file']
 FD=D['nsrpFlowchartData']
 assert len(FD)==59 and set(FD)==lib_ids, 'flowchart data must cover all 59 library ids'
@@ -255,8 +255,8 @@ assert OC['budget']['summary']['total_36_months']==44800
 assert {'A2','A3','A4','A5','A7','A8','A9','A10','A11','A12','A13'}<={r['code'] for r in OC['chartA']['roles']}, 'mindmap branches'
 assert 'mod-org-mindmap' in _tpl and 'orgmind-toggle' in _tpl and 'orgmind-expand-all' in _tpl and 'orgmind-collapse-all' in _tpl
 assert 'nsrpStandaloneForms' in _tpl and 'nsrpFlowchartData' in _tpl and 'mod-nsrp-forms-index' in _tpl
-assert 'V5.9.1 · 08/12/2026' in _tpl and 'V5.9 · 08/12/2026' not in _tpl
-print('PASS v5.9.1: 62 standalone forms (22 docs, 58 ok / 1 unverified / 3 reference), 59 flowcharts (48 with steps / 11 with reason, 385 steps), mindmap tree from orgChart, UI V5.9.1')
+assert 'V5.10 · 08/12/2026' in _tpl and 'V5.9.1 · 08/12/2026' not in _tpl
+print('PASS v5.10: 63 standalone forms (23 docs, 58 ok / 1 unverified / 3 reference / 1 created), 59 flowcharts (48 with steps / 11 with reason, 385 steps), mindmap tree from orgChart, UI V5.10')
 
 # v5.9 (phần 3): 6 bộ bài giảng trình chiếu đào tạo — 101 slide, 59 slide
 # tài liệu phủ đủ 59 tài liệu thư viện, mỗi tài liệu đúng 1 slide.
@@ -285,4 +285,7 @@ for _d in TD:
 assert sorted(_deck_docs)==sorted(lib_ids) and len(_deck_docs)==59, 'decks must cover all 59 library docs exactly once'
 assert not re.search(r'phỏng vấn|ứng viên|tuyển dụng|cuộc gọi nhân sự|LILAMA|27/11', json.dumps(TD,ensure_ascii=False), re.I)
 assert 'mod-tr-decks' in _tpl and 'deck-overlay' in _tpl and 'data-deck=' in _tpl and 'deckQuiz' in _tpl
+assert 'chatbotPanel' in _tpl and 'chatbotFab' in _tpl and 'chatbotInput' in _tpl and 'HSE_CHATBOT' in _tpl and 'chatbot-widget' in _tpl, 'chatbot widget must be present'
+assert not re.search(r'phỏng vấn|ứng viên|tuyển dụng|cuộc gọi nhân sự|LILAMA|27/11', _tpl, re.I), 'forbidden words in template (incl. chatbot strings)'
+print('PASS v5.10 chatbot: widget + client-side search present, no forbidden words in template')
 print('PASS v5.9 decks: 6 decks, 101 slides, 59 doc slides covering all 59 library docs, case labels + quiz answers valid')
