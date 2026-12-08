@@ -155,8 +155,8 @@ assert(JSON.parse(store.hse_owner_pmu_playbook_v1).riskPractice.CR04,'Existing r
 console.log("PASS V5.1: 11 workspace headers, governance, timeline, gate map, RACI focus, library filters, template workspace, read-only scenario reference and glossary index");
 
 // Author credit is visible in the full sidebar and compact topbar.
-assert(html.includes('<span class="brand-credit">Created by: <strong>Nguyễn Thắng</strong></span>'));
-assert(html.includes('<span class="brand-credit compact-credit">Created by: <strong>Nguyễn Thắng</strong></span>'));
+assert(html.includes('<span class="brand-credit">Created by: <strong>NGUYỄN THẮNG</strong></span>'));
+assert(html.includes('<span class="brand-credit compact-credit">Created by: <strong>NGUYỄN THẮNG</strong></span>'));
 console.log("PASS author attribution: desktop and compact branding");
 
 // V5.2 visual diagrams and links; read-only navigation does not alter local records.
@@ -240,7 +240,7 @@ assert.strictEqual(Object.keys(data.nsrpFlowcharts).length,12,"12 real flowchart
 assert.strictEqual(data.hsseForms.length,49,"49 PMU forms");
 assert.strictEqual(Object.keys(data.procForms).length,56,"56 procedure-form mappings");
 assert.strictEqual(Object.values(data.procForms).reduce((n,v)=>n+v.length,0),123,"123 PMU form references");
-assert(html.includes('V5.8 · 08/12/2026'),"V5.8 label in sidebar/footer");
+assert(html.includes('V5.9 · 08/12/2026'),"V5.9 label in sidebar/footer");
 const TOOLKIT_V18='https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip';
 assert(html.includes(TOOLKIT_V18),"Toolkit ZIP linked at v18 URL");
 assert.strictEqual(html.split(TOOLKIT_V18).length-1,2,"Toolkit ZIP linked exactly twice (detail links + forms section)");
@@ -299,16 +299,16 @@ console.log("PASS V5.5: internal HTML reader/forms/data-URI flowcharts, Word but
 // V5.8: standalone forms per document, procedure flowcharts, library-wide
 // form index with filters, interactive org mindmap. The generic management
 // frame now only remains for the 11 documents without extractable steps.
-assert.strictEqual(data.release.uiVersion,'V5.8 · 08/12/2026',"release uiVersion V5.8");
-assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n,v)=>n+v.length,0),60,"60 standalone forms");
-assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length,20,"20 docs with standalone forms");
+assert.strictEqual(data.release.uiVersion,'V5.9 · 08/12/2026',"release uiVersion V5.9");
+assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n,v)=>n+v.length,0),62,"62 standalone forms");
+assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length,22,"22 docs with standalone forms");
 assert.strictEqual(Object.keys(data.nsrpFlowchartData).length,59,"59 flowchart records");
 assert.strictEqual(Object.values(data.nsrpFlowchartData).filter(v=>v.steps.length).length,48,"48 flowcharts with steps");
 assert.strictEqual(Object.values(data.nsrpFlowchartData).filter(v=>!v.steps.length).length,11,"11 without steps, each with a reason");
 assert.strictEqual(Object.values(data.nsrpFlowchartData).reduce((n,v)=>n+v.steps.length,0),385,"385 flowchart steps");
 click({action:'nsrp-back'}); // back to the library list (clears the lingering NSRP-0530 detail from the V5.5 block)
 assert(elements['#app'].innerHTML.includes('Tra cứu biểu mẫu'),'library-wide form index present');
-assert(elements['#app'].innerHTML.includes('60 mẫu riêng'));
+assert(elements['#app'].innerHTML.includes('62 mẫu riêng'));
 assert(!/NSRP/.test(visibleText(elements['#app'].innerHTML)),'No NSRP in library visible text incl. form index');
 handlers.input({target:{id:'nsrpFormSearch',value:'JSA'}});
 assert(elements['#app'].innerHTML.includes('Mẫu biểu JSA'),'form search finds JSA form');
@@ -338,21 +338,71 @@ assert(elements['#app'].innerHTML.includes('Lý do không vẽ được lưu đ�
 click({view:'orgchart'});
 assert(elements['#app'].innerHTML.includes('mod-org-mindmap'),'mindmap section present');
 assert(elements['#app'].innerHTML.includes('Mindmap tương tác'));
-assert(elements['#app'].innerHTML.includes('A2 · Phó Trưởng ban HSE'));
-assert(elements['#app'].innerHTML.includes('Z1 · Cảng &amp; công trình biển'));
+assert(elements['#app'].innerHTML.includes('<span class="mm-code">A2</span>'),'mindmap tree node code chip');
+assert(elements['#app'].innerHTML.includes('Phó Trưởng ban HSE'));
+assert(elements['#app'].innerHTML.includes('mm-legend'),'mindmap colour legend present');
+assert(elements['#app'].innerHTML.includes('<span class="mm-code">Z1</span>'));
 assert(elements['#app'].innerHTML.includes('Ngân sách &amp; nhân lực'));
 assert(elements['#app'].innerHTML.includes('~44,8 tỷ + dự phòng 10%'));
 assert(elements['#app'].innerHTML.includes('mod-org-chart-a'),'old chart A table kept below mindmap');
 assert(elements['#app'].innerHTML.includes('mod-org-chart-b'),'old chart B table kept below mindmap');
 click({action:'orgmind-toggle',node:'A2'});
 assert(elements['#app'].innerHTML.includes('data-node="A2" aria-expanded="false"'),'A2 toggle shows collapsed state');
-assert(!elements['#app'].innerHTML.includes('Z1 · Cảng &amp; công trình biển'),'collapsing A2 hides its branches (zones under A5)');
+assert(!elements['#app'].innerHTML.includes('<span class="mm-code">Z1</span>'),'collapsing A2 hides its branches (zones under A5)');
 click({action:'orgmind-toggle',node:'A2'});
 assert(elements['#app'].innerHTML.includes('data-node="A2" aria-expanded="true"'),'A2 toggle shows expanded state');
-assert(elements['#app'].innerHTML.includes('Z1 · Cảng &amp; công trình biển'),'reopening A2 restores its branches');
+assert(elements['#app'].innerHTML.includes('<span class="mm-code">Z1</span>'),'reopening A2 restores its branches');
 click({action:'orgmind-collapse-all'});
-assert(!elements['#app'].innerHTML.includes('Z1 · Cảng &amp; công trình biển'));
+assert(!elements['#app'].innerHTML.includes('<span class="mm-code">Z1</span>'));
 assert(elements['#app'].innerHTML.includes('data-node="A1" aria-expanded="false"'),'collapse-all collapses the centre node too');
 click({action:'orgmind-expand-all'});
-assert(elements['#app'].innerHTML.includes('Z1 · Cảng &amp; công trình biển'));
-console.log("PASS V5.8: 60 standalone forms / 20 docs, 59 flowcharts (48 steps / 11 reasons, 385 steps), form index filters, mindmap collapse/expand, old charts kept");
+assert(elements['#app'].innerHTML.includes('<span class="mm-code">Z1</span>'));
+console.log("PASS V5.9: 62 standalone forms / 22 docs, 59 flowcharts (48 steps / 11 reasons, 385 steps), form index filters, mindmap tree + collapse/expand, old charts kept");
+
+// V5.9 (phần 3): 6 bộ bài giảng trình chiếu trong mục Đào tạo — 101 slide,
+// 59 slide tài liệu phủ đủ 59 tài liệu thư viện, trình chiếu toàn màn hình
+// với điều hướng nút/bàn phím, kiểm tra cuối buổi bấm chọn đáp án, rời khỏi
+// mục Đào tạo thì đóng trình chiếu và quay lại không tự mở lại.
+assert.strictEqual(data.trainingDecks.length,6,"6 training decks");
+assert.deepStrictEqual(data.trainingDecks.map(d=>d.id),['deck-g1','deck-g2','deck-g3','deck-g4','deck-g5','deck-g6']);
+assert.deepStrictEqual(data.trainingDecks.map(d=>d.module),['M1','M2','M3','M4','M5','M6']);
+assert.strictEqual(data.trainingDecks.reduce((n,d)=>n+d.slides.length,0),101,"101 deck slides");
+assert.deepStrictEqual(data.trainingDecks.map(d=>d.slides.length),[16,17,16,14,19,19],"slides per deck");
+const deckDocs=data.trainingDecks.flatMap(d=>d.slides.filter(s=>s.kind==='doc').map(s=>s.doc));
+assert.strictEqual(deckDocs.length,59);assert.strictEqual(new Set(deckDocs).size,59);
+assert(deckDocs.every(id=>libIds.has(id)),"every deck doc slide maps to a library document");
+const CASE_LABEL='Ví dụ huấn luyện — số liệu minh họa, không phải hồ sơ thật của dự án';
+for(const d of data.trainingDecks){
+ assert(d.slides.every(s=>s.kind!=='case'||s.label===CASE_LABEL),"case label on "+d.id);
+ for(const s of d.slides.filter(s=>s.kind==='quiz'))for(const q of s.questions)assert(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length,"quiz answer in range "+d.id);
+}
+click({view:'training'});
+assert(elements['#app'].innerHTML.includes('Bài giảng trình chiếu'));
+assert(elements['#app'].innerHTML.includes('data-deck="deck-g1"'));
+assert(elements['#app'].innerHTML.includes('101 slide'));
+assert(elements['#app'].innerHTML.includes('mod-tr-decks'));
+click({deck:'deck-g5'});
+assert(elements['#app'].innerHTML.includes('deck-overlay'));
+assert(elements['#app'].innerHTML.includes('1/19'));
+assert(elements['#app'].innerHTML.includes('Môi trường'));
+click({action:'deck-next'});
+assert(elements['#app'].innerHTML.includes('2/19'));
+assert(elements['#app'].innerHTML.includes('Mục tiêu buổi học'));
+handlers.keydown({key:'ArrowRight',preventDefault(){},target:{tagName:'BODY'}});
+assert(elements['#app'].innerHTML.includes('3/19'));
+handlers.keydown({key:'ArrowLeft',preventDefault(){},target:{tagName:'BODY'}});
+assert(elements['#app'].innerHTML.includes('2/19'));
+for(let i=0;i<16;i++)click({action:'deck-next'});
+assert(elements['#app'].innerHTML.includes('18/19'));
+assert(elements['#app'].innerHTML.includes('Kiểm tra cuối buổi'));
+click({deckQuiz:'0:0'});
+assert(elements['#app'].innerHTML.includes('deck-quiz-feedback'),'quiz answer shows feedback');
+click({view:'dashboard'});
+assert(!elements['#app'].innerHTML.includes('deck-overlay'),'leaving training closes the deck');
+click({view:'training'});
+assert(!elements['#app'].innerHTML.includes('deck-overlay'),'returning to training must not reopen the deck');
+click({deck:'deck-g1'});
+assert(elements['#app'].innerHTML.includes('1/16'));
+click({action:'deck-close'});
+assert(!elements['#app'].innerHTML.includes('deck-overlay'),'deck close button closes the overlay');
+console.log("PASS V5.9 decks: 6 decks, 101 slides (16/17/16/14/19/19), 59 doc slides, case labels, quiz answers, overlay nav/keyboard/close-on-leave");

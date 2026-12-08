@@ -1,12 +1,12 @@
 # HSE PMU COMMAND · LNG — Khung quản trị HSE chủ đầu tư
 
-Ứng dụng tham chiếu và quản trị HSE phía Ban Quản lý dự án LNG, xây dựng theo vòng đời dự án và dữ liệu công khai về LNG Nghi Sơn. **Phiên bản giao diện 5.8 · 08/12/2026**.
+Ứng dụng tham chiếu và quản trị HSE phía Ban Quản lý dự án LNG, xây dựng theo vòng đời dự án và dữ liệu công khai về LNG Nghi Sơn. **Phiên bản giao diện 5.9 · 08/12/2026**.
 
 Đây là khung quản trị đề xuất độc lập, chưa phải hệ thống, quy trình hoặc hồ sơ đã được Trung Nam hay chủ đầu tư phê duyệt. Cần đối chiếu hồ sơ dự án, luật hiện hành, thiết kế, hợp đồng và phân quyền trước khi áp dụng. Không nhập dữ liệu mật vào bản công khai.
 
 ## Biểu mẫu riêng, lưu đồ theo quy trình & mindmap tổ chức V5.8
 
-- Biểu mẫu riêng từng tài liệu: 60 file Word tách từ phụ lục của 20/59 tài liệu (assets/forms/ — 56 đã kiểm tra, 1 chưa xác minh, 3 bảng tham chiếu), tải được từ trang chi tiết từng tài liệu và từ mục mới "Tra cứu biểu mẫu toàn thư viện" (lọc theo tài liệu, tìm theo mã/tên). 39 tài liệu không có mẫu ghi rõ không có biểu mẫu riêng.
+- Biểu mẫu riêng từng tài liệu: 62 file Word tách từ phụ lục của 22/59 tài liệu (assets/forms/ — 58 đã kiểm tra, 1 chưa xác minh, 3 bảng tham chiếu; 2 mẫu 0110/0230 khôi phục sau rà soát 08/12), tải được từ trang chi tiết từng tài liệu và từ mục mới "Tra cứu biểu mẫu toàn thư viện" (lọc theo tài liệu, tìm theo mã/tên). 37 tài liệu không có mẫu ghi rõ không có biểu mẫu riêng.
 - Lưu đồ theo quy trình: 48/59 tài liệu có lưu đồ trích từ nội dung (385 bước, ghi rõ vai trò chịu trách nhiệm / yêu cầu / phê duyệt từng bước); 12 tài liệu có ảnh lưu đồ thật giữ ảnh ở trên, lưu đồ mới ở dưới; 11 tài liệu không vẽ được giữ khung cũ kèm lý do.
 - Mindmap tổ chức HSSE: sơ đồ tương tác thu/mở nhánh (Ban HSE trung tâm; các nhánh Phó ban, An toàn quy trình, Giấy phép/SIMOPS, Trưởng khu vực Z1–Z5, Môi trường, Y tế, Đào tạo, Dữ liệu/Báo cáo, Hành chính, An ninh, Cộng đồng, ngân sách/nhân lực) với đúng số liệu cũ (23 người, 5 khu vực, ~45 tỷ + dự phòng 10% ≈ 50 tỷ); Sơ đồ A/B dạng bảng giữ nguyên ngay sau mindmap.
 
@@ -18,6 +18,7 @@
 
 - Mục Sidebar mới "Sơ đồ tổ chức HSSE": Sơ đồ A — Ban HSE chủ đầu tư tại công trường (23 người ở cao điểm, Trưởng HSSE khu vực báo cáo cho Phó Trưởng ban); Sơ đồ B — HSSE theo 5 khu vực thi công; lập luận trình bày trước hội đồng (câu trả lời 60 giây + 5 điểm + câu hỏi có thể gặp); ngân sách vận hành bộ máy (Ước tính, 36 tháng ~45 tỷ + dự phòng 10% ≈ 50 tỷ, khoảng 0,08% tổng mức đầu tư); lộ trình tăng quy mô GĐ 0–3. Quyền dừng việc của chủ đầu tư dẫn theo Nghị định 207/2026/NĐ-CP Điều 16 khoản 20.
 - Mục Sidebar mới "Đào tạo 59 quy trình": ma trận đào tạo đủ 59 quy trình theo 6 nhóm (đối tượng, hình thức, thời lượng, ôn tập, đánh giá — ngưỡng đạt kiểm tra viết ≥ 80%), trình tự đào tạo, lộ trình 30–60–90 ngày, đề cương 6 mô-đun M1–M6, hồ sơ/năng lực/đào tạo lại và đối chiếu huấn luyện ATVSLĐ 6 nhóm theo Nghị định 44/2016/NĐ-CP.
+- Bài giảng trình chiếu đào tạo (V5.9): 6 bộ theo 6 nhóm tài liệu (M1–M6), 101 slide, mỗi tài liệu đúng 1 slide (59/59) với mục đích, rủi ro/kiểm soát chính, các bước chính + vai trò và số biểu mẫu riêng; mở toàn màn hình từ mục "Bài giảng trình chiếu" trong Đào tạo, có tình huống huấn luyện mang nhãn ví dụ minh họa và kiểm tra cuối buổi bấm chọn đáp án.
 - Đổi wording thư viện: bỏ hẳn từ "bản dịch" — 59 tài liệu là tài liệu do Nguyễn Bá Thắng soạn thảo riêng cho Dự án LNG Nghi Sơn; nhãn "Tài liệu đã dịch"/"Bản dịch" đổi thành "Tài liệu"/"Soạn thảo"; tiêu đề cột "Bản dịch" đổi thành "Toàn văn". Nội dung 59 tài liệu, 35 quy trình BQLDA, biểu mẫu, lưu đồ và liên kết không đổi.
 
 ## Trang chi tiết tài liệu thi công LNG V5.5
