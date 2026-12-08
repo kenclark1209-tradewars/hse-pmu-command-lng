@@ -240,7 +240,7 @@ assert.strictEqual(Object.keys(data.nsrpFlowcharts).length,12,"12 real flowchart
 assert.strictEqual(data.hsseForms.length,49,"49 PMU forms");
 assert.strictEqual(Object.keys(data.procForms).length,56,"56 procedure-form mappings");
 assert.strictEqual(Object.values(data.procForms).reduce((n,v)=>n+v.length,0),123,"123 PMU form references");
-assert(html.includes('V5.10 · 08/12/2026'),"V5.10 label in sidebar/footer");
+assert(html.includes('V5.10.1 · 08/12/2026'),"V5.10.1 label in sidebar/footer");
 const TOOLKIT_V18='https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip';
 assert(html.includes(TOOLKIT_V18),"Toolkit ZIP linked at v18 URL");
 assert.strictEqual(html.split(TOOLKIT_V18).length-1,2,"Toolkit ZIP linked exactly twice (detail links + forms section)");
@@ -299,7 +299,7 @@ console.log("PASS V5.5: internal HTML reader/forms/data-URI flowcharts, Word but
 // V5.8: standalone forms per document, procedure flowcharts, library-wide
 // form index with filters, interactive org mindmap. The generic management
 // frame now only remains for the 11 documents without extractable steps.
-assert.strictEqual(data.release.uiVersion,'V5.10 · 08/12/2026',"release uiVersion V5.10");
+assert.strictEqual(data.release.uiVersion,'V5.10.1 · 08/12/2026',"release uiVersion V5.10.1");
 assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n,v)=>n+v.length,0),63,"63 standalone forms");
 assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length,23,"23 docs with standalone forms");
 assert.strictEqual(Object.keys(data.nsrpFlowchartData).length,59,"59 flowchart records");
@@ -357,7 +357,14 @@ assert(!elements['#app'].innerHTML.includes('<span class="mm-code">Z1</span>'));
 assert(elements['#app'].innerHTML.includes('data-node="A1" aria-expanded="false"'),'collapse-all collapses the centre node too');
 click({action:'orgmind-expand-all'});
 assert(elements['#app'].innerHTML.includes('<span class="mm-code">Z1</span>'));
-console.log("PASS V5.10: 63 standalone forms / 23 docs, 59 flowcharts (48 steps / 11 reasons, 385 steps), form index filters, mindmap tree + collapse/expand, old charts kept");
+// V5.10.1: mindmap tự co vừa khung + sửa escape 2 lần làm hiện "&amp;" nguyên văn.
+assert(html.includes('function fitMindmap()'),'fitMindmap present');
+assert(html.includes("try{fitMindmap()}catch(e){}"),'render calls fitMindmap');
+assert(html.includes("window.addEventListener('resize'"),'resize refits mindmap');
+assert(!elements['#app'].innerHTML.includes('&amp;amp;'),'no double-escaped &amp; in mindmap');
+assert(elements['#app'].innerHTML.includes('Sức khỏe nghề nghiệp &amp; Y tế'),'A8 title renders a plain &');
+console.log("PASS V5.10.1 mindmap fit + single escape");
+console.log("PASS V5.10.1: 63 standalone forms / 23 docs, 59 flowcharts (48 steps / 11 reasons, 385 steps), form index filters, mindmap tree + collapse/expand, old charts kept");
 
 // V5.9 (phần 3): 6 bộ bài giảng trình chiếu trong mục Đào tạo — 101 slide,
 // 59 slide tài liệu phủ đủ 59 tài liệu thư viện, trình chiếu toàn màn hình
@@ -409,7 +416,7 @@ console.log("PASS V5.9 decks: 6 decks, 101 slides (16/17/16/14/19/19), 59 doc sl
 
 // V5.10: chatbot Thắng Nguyễn — tìm kiếm phía client, không gọi API.
 const CHATBOT=context.window.HSE_CHATBOT;assert(CHATBOT,'chatbot exposed on window');
-assert.strictEqual(CHATBOT.version,'V5.10');
+assert.strictEqual(CHATBOT.version,'V5.10.1');
 function chatTop(q){let r=CHATBOT.search(q);assert(Array.isArray(r)&&r.length>0,'chatbot result for '+q);return r[0]}
 assert.strictEqual(chatTop('Quy trình làm việc trên cao ở tài liệu nào?').rec.id,'NSRP-0510');
 assert.strictEqual(chatTop('Biểu mẫu JSA ở đâu?').rec.kind,'form');

@@ -208,6 +208,9 @@ body{font-size:14px;line-height:1.62}h1,h2,h3,h4{letter-spacing:-.018em}h1{font-
 .mm-leg-sup i{background:var(--faint)}
 .mm-leg-budget i{background:var(--amber)}
 .mindmap{overflow:auto;padding:16px 6px 20px}
+.mindmap>ul{width:max-content;margin:0 auto}
+.mindmap.mm-fit{overflow:hidden}
+.mindmap.mm-fit>ul{transform-origin:top center}
 .mindmap ul{display:flex;justify-content:center;list-style:none;margin:0;padding:20px 0 0;position:relative}
 .mindmap>ul{padding-top:0}
 .mindmap ul::before{content:'';position:absolute;top:0;left:50%;width:1px;height:20px;background:var(--line)}
@@ -306,11 +309,11 @@ body.deck-open .chatbot-widget{display:none!important}
 <aside class="sidebar" aria-label="Điều hướng chính">
   <div class="brand"><div class="mark" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z"/><path d="m8.5 12 2.4 2.4 4.8-5"/></svg></div><div class="brand-copy"><b>HSE PMU</b><small>COMMAND CENTER</small><span class="brand-credit">Created by: <strong>NGUYỄN THẮNG</strong></span></div></div><div class="project-identity"><span class="project-dot"></span><div><b>LNG NGHI SƠN</b><small>Owner-side HSE</small></div></div>
   <nav class="nav" id="nav"></nav>
-  <div class="sidebottom"><div class="bubble">KHUNG QUẢN TRỊ ĐỀ XUẤT</div><div class="caption">V5.10 · 08/12/2026</div><div class="offline-line"><span></span>Hoạt động ngoại tuyến</div></div>
+  <div class="sidebottom"><div class="bubble">KHUNG QUẢN TRỊ ĐỀ XUẤT</div><div class="caption">V5.10.1 · 08/12/2026</div><div class="offline-line"><span></span>Hoạt động ngoại tuyến</div></div>
 </aside>
 <div class="workarea">
   <header class="topbar"><div class="topbarleft"><button class="home-link" data-view="dashboard" aria-label="Về tổng quan HSE PMU COMMAND">HSE PMU COMMAND</button><div class="breadcrumb"><span>Workspace</span><span class="crumb-sep">/</span><strong id="crumb">Tổng quan</strong></div><span class="brand-credit compact-credit">Created by: <strong>NGUYỄN THẮNG</strong></span></div><div class="topactions"><button class="search-trigger" id="globalSearchToggle" data-action="global-search" aria-expanded="false" aria-controls="globalSearchPanel" title="Tìm kiếm toàn hệ thống"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Tìm nhanh</span><kbd>/</kbd></button><button class="btn mode-toggle" id="modeToggle" data-action="toggle-mode" aria-pressed="true" title="Chuyển giữa trình chiếu và làm việc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span id="modeLabel">Trình chiếu</span></button><button class="iconbtn" id="themeToggle" title="Chuyển giao diện sáng/tối" aria-label="Chuyển giao diện sáng tối"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button><button class="iconbtn" data-action="fullscreen" title="Toàn màn hình" aria-label="Toàn màn hình"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5m0 8v5h-5M3 16v5h5"/></svg></button><button class="iconbtn work-only" data-action="export" title="Xuất dữ liệu quản trị" aria-label="Xuất dữ liệu quản trị"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/></svg></button></div><section class="global-search-panel" id="globalSearchPanel" hidden aria-label="Tìm kiếm toàn hệ thống"><div class="search-head"><label for="globalSearchInput"><b>Tìm trong HSE PMU COMMAND</b></label><button class="iconbtn" data-action="close-search" aria-label="Đóng tìm kiếm"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><input type="search" class="field" id="globalSearchInput" placeholder="Tìm ĐTM, PCCC, Rollover, PSSR, CR04..." autocomplete="off"><div id="globalSearchResults" class="global-results" aria-live="polite"></div></section></header>
-  <main class="main" id="maincontent" tabindex="-1"><div id="app"></div><div class="topnotice">HSE PMU Command • V5.10 · 08/12/2026 • Created by: <b>NGUYỄN THẮNG</b> • Cơ sở tham chiếu 25/11/2026. Cần xác minh hồ sơ, pháp luật và phân quyền trước khi áp dụng.</div></main>
+  <main class="main" id="maincontent" tabindex="-1"><div id="app"></div><div class="topnotice">HSE PMU Command • V5.10.1 · 08/12/2026 • Created by: <b>NGUYỄN THẮNG</b> • Cơ sở tham chiếu 25/11/2026. Cần xác minh hồ sơ, pháp luật và phân quyền trước khi áp dụng.</div></main>
 </div>
 </div>
 <div class="chatbot-widget" id="chatbotWidget">
@@ -634,8 +637,8 @@ function orgMindmapHtml(){
  }
  function roleNode(r){
   let sub=kids(r.code).map(roleNode);
-  if(r.code==='A5')sub=sub.concat(B.zones.map(z=>mmNode(z.code,z.code,esc(z.name_vi),esc(zoneStaff(z)),esc(z.scope),[],'fam-ops')));
-  return mmNode(r.code,r.code,esc(r.title_vi),r.count+' người'+(r.dotted_line?' · Nét đứt, phối hợp HR':''),esc(r.duty||''),sub,'fam-'+(famMap[r.code]||'sup'));
+  if(r.code==='A5')sub=sub.concat(B.zones.map(z=>mmNode(z.code,z.code,z.name_vi,zoneStaff(z),z.scope,[],'fam-ops')));
+  return mmNode(r.code,r.code,r.title_vi,r.count+' người'+(r.dotted_line?' · Nét đứt, phối hợp HR':''),r.duty||'',sub,'fam-'+(famMap[r.code]||'sup'));
  }
  let budgetKids=[
   mmNode('budget-staff','NS','Nhân sự cao điểm: '+A.peak_headcount+' người','Ban HSE chủ đầu tư','',[],'fam-sup'),
@@ -644,8 +647,8 @@ function orgMindmapHtml(){
  ];
  let budget=mmNode('budget','NS','Ngân sách & nhân lực','Ước tính · 36 tháng','',budgetKids,'budget');
  let a1=roles.find(r=>r.code==='A1');
- let center=mmNode('A1','A1',esc(a1.title_vi),'Ban HSE · '+A.peak_headcount+' người cao điểm · Báo cáo Giám đốc Dự án',esc(a1.duty||''),kids('A1').map(roleNode).concat([budget]),'center fam-lead');
- return `<section class="module-panel" id="mod-org-mindmap"><div class="sectionrow"><h3>Sơ đồ tổ chức HSSE — Mindmap tương tác</h3><span class="caption">Bấm [+]/[–] để thu/mở từng nhánh · Cuộn ngang để xem toàn bộ sơ đồ</span></div><p class="muted">Mindmap vẽ lại từ Sơ đồ A (Ban HSE), Sơ đồ B (5 khu vực) và ngân sách bên dưới — không đổi số liệu. Sơ đồ A và Sơ đồ B dạng bảng vẫn giữ nguyên ngay sau mục này.</p><div class="mm-legend"><span class="mm-leg-lead"><i></i>Lãnh đạo Ban HSE</span><span class="mm-leg-ops"><i></i>Vận hành hiện trường</span><span class="mm-leg-spec"><i></i>Chuyên môn kỹ thuật</span><span class="mm-leg-sup"><i></i>Hỗ trợ & cộng đồng</span><span class="mm-leg-budget"><i></i>Ngân sách & nhân lực</span></div><div class="mindmap"><ul>${center}</ul></div><div class="btnrow" style="margin-top:12px"><button class="btn small" data-action="orgmind-expand-all">Mở tất cả nhánh</button><button class="btn small" data-action="orgmind-collapse-all">Thu gọn tất cả</button><button class="btn small" data-scroll="mod-org-chart-a">Xem dạng bảng: Sơ đồ A — Ban HSE ↓</button><button class="btn small" data-scroll="mod-org-chart-b">Xem dạng bảng: Sơ đồ B — Khu vực ↓</button></div></section>`;
+ let center=mmNode('A1','A1',a1.title_vi,'Ban HSE · '+A.peak_headcount+' người cao điểm · Báo cáo Giám đốc Dự án',a1.duty||'',kids('A1').map(roleNode).concat([budget]),'center fam-lead');
+ return `<section class="module-panel" id="mod-org-mindmap"><div class="sectionrow"><h3>Sơ đồ tổ chức HSSE — Mindmap tương tác</h3><span class="caption">Tự co vừa khung · Bấm [+]/[–] để thu/mở từng nhánh</span></div><p class="muted">Mindmap vẽ lại từ Sơ đồ A (Ban HSE), Sơ đồ B (5 khu vực) và ngân sách bên dưới — không đổi số liệu. Sơ đồ A và Sơ đồ B dạng bảng vẫn giữ nguyên ngay sau mục này.</p><div class="mm-legend"><span class="mm-leg-lead"><i></i>Lãnh đạo Ban HSE</span><span class="mm-leg-ops"><i></i>Vận hành hiện trường</span><span class="mm-leg-spec"><i></i>Chuyên môn kỹ thuật</span><span class="mm-leg-sup"><i></i>Hỗ trợ & cộng đồng</span><span class="mm-leg-budget"><i></i>Ngân sách & nhân lực</span></div><div class="mindmap"><ul>${center}</ul></div><div class="btnrow" style="margin-top:12px"><button class="btn small" data-action="orgmind-expand-all">Mở tất cả nhánh</button><button class="btn small" data-action="orgmind-collapse-all">Thu gọn tất cả</button><button class="btn small" data-scroll="mod-org-chart-a">Xem dạng bảng: Sơ đồ A — Ban HSE ↓</button><button class="btn small" data-scroll="mod-org-chart-b">Xem dạng bảng: Sơ đồ B — Khu vực ↓</button></div></section>`;
 }
 function nsrpDetailView(x){
  let L=DATA.nsrpLibrary,sib=nsrpSiblings(x),anchor=ui.nsrpAnchor||'';
@@ -831,7 +834,21 @@ function jumpTo(value){
 function updateViewMode(){document.documentElement.setAttribute('data-view-mode',ui.executive?'executive':'work');$('#modeLabel').textContent=ui.executive?'Trình chiếu':'Làm việc';$('#modeToggle').setAttribute?.('aria-pressed',String(ui.executive));$('#modeToggle').title=ui.executive?'Đang ở chế độ trình chiếu. Bấm để mở chế độ làm việc.':'Đang ở chế độ làm việc. Bấm để chuyển sang trình chiếu.'}
 function fullscreen(){try{if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen()?.catch?.(()=>{});return}if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen()?.catch?.(()=>alert('Trình duyệt không cho phép toàn màn hình. Trên máy tính có thể dùng F11.'));return}}catch{}alert('Trình duyệt chưa hỗ trợ toàn màn hình tại đây. Trên máy tính có thể dùng F11.')}
 let lastRenderedView='';
-function render(){updateViewMode();try{document.body?.classList?.toggle('deck-open',!!ui.deck)}catch{}navrender();let app=$('#app');if(!app)return;const selectors=['.tasklist','.owner-scroll','.scroll-catalog','.template-catalog'];const offsets=lastRenderedView===ui.view?selectors.map(s=>app.querySelector?.(s)?.scrollTop||0):[];let fn={dashboard,ownerstart,ownerplan,ownerlegal,criticalrisk,playbooks,nsrplibrary,orgchart,training,gates,raci,legal,templates,scenarios,glossary}[ui.view]||dashboard;app.innerHTML=fn();offsets.forEach((v,i)=>{let list=app.querySelector?.(selectors[i]);if(list)list.scrollTop=v});lastRenderedView=ui.view}
+function fitMindmap(){
+  let wrap=document.querySelector('.mindmap');
+  if(!wrap)return;
+  let root=wrap.querySelector(':scope > ul');
+  if(!root)return;
+  root.style.transform='';wrap.style.height='';wrap.classList.remove('mm-fit','mm-scroll');
+  let avail=wrap.clientWidth,natural=wrap.scrollWidth;
+  if(!avail||!natural||natural<=avail)return;
+  let s=avail/natural;
+  if(s<0.55){wrap.classList.add('mm-scroll');return}
+  wrap.classList.add('mm-fit');
+  root.style.transform='scale('+s+')';
+  wrap.style.height=Math.ceil(root.offsetHeight*s)+'px';
+}
+function render(){updateViewMode();try{document.body?.classList?.toggle('deck-open',!!ui.deck)}catch{}navrender();let app=$('#app');if(!app)return;const selectors=['.tasklist','.owner-scroll','.scroll-catalog','.template-catalog'];const offsets=lastRenderedView===ui.view?selectors.map(s=>app.querySelector?.(s)?.scrollTop||0):[];let fn={dashboard,ownerstart,ownerplan,ownerlegal,criticalrisk,playbooks,nsrplibrary,orgchart,training,gates,raci,legal,templates,scenarios,glossary}[ui.view]||dashboard;app.innerHTML=fn();offsets.forEach((v,i)=>{let list=app.querySelector?.(selectors[i]);if(list)list.scrollTop=v});lastRenderedView=ui.view;try{fitMindmap()}catch(e){}}
 function revealDetail(selector){const el=$('#app')?.querySelector?.(selector);if(!el)return;const rect=el.getBoundingClientRect?.();if(window.matchMedia?.('(max-width:760px)')?.matches||(rect&&rect.top<75))el.scrollIntoView({behavior:'auto',block:'start'})}
 function goto(view){closeGlobalSearch();if(view!=='training'){ui.deck='';ui.slide=0;ui.deckQuiz={}}ui.view=view;render();window.scrollTo({top:0,behavior:'instant'})}
 function openTask(id){ui.phase='all';ui.area='all';ui.query='';ui.selected=id;goto('playbooks')}
@@ -902,6 +919,7 @@ if(action==='save-template-review'){
 }
 if(action==='save-progress'){let id=ui.selected;if(!task(id))return;let status=$('#progressStatus')?.value||'not_started',owner=$('#progressOwner')?.value||'',due=$('#progressDue')?.value||'',evidence=$('#progressEvidence')?.value?.trim()||'',note=$('#progressNote')?.value?.trim()||'';if(status==='verified'&&!evidence&&!note){alert('Muốn đánh dấu Đã kiểm chứng, cần ghi bằng chứng hoặc ghi chú xác minh.');return}if(status==='na'&&note.length<10){alert('Khi chọn Không áp dụng, hãy ghi lý do (ít nhất 10 ký tự).');return}saved.tasks[id]={status,owner,due,evidence,note,updated:new Date().toISOString()};persist();render();let f=$('#saveResult');if(f)f.textContent='✓ Đã lưu';return}}
 document.addEventListener('click',handleClick);
+let mmResizeT=null;if(typeof window!=='undefined'&&typeof window.addEventListener==='function')window.addEventListener('resize',()=>{clearTimeout(mmResizeT);mmResizeT=setTimeout(()=>{try{fitMindmap()}catch(e){}},120)});
 document.addEventListener('change',e=>{let id=e.target.id;if(id==='visualRaciWork'){const i=Number(e.target.value);if(Number.isInteger(i)&&DATA.raci[i]){ui.raciWork=i;render();$('#visualRaciWork')?.focus()}return}if(id==='nsrpVersionSelect'){ui.nsrpDetail=e.target.value;ui.nsrpAnchor='';render();return}
 let filters={riskPhase:'riskPhase',riskGroup:'riskGroup',riskSystem:'riskSystem',taskPhase:'phase',taskArea:'area',sourceDomain:'sourceDomain',casePhase:'casePhase',caseDifficulty:'caseDifficulty',caseUntried:'caseUntried',nsrpGroup:'nsrpGroup',nsrpFormDoc:'nsrpFormDoc'};if(filters[id]){ui[filters[id]]=e.target.value;if(id==='riskSystem'&&ui.riskSystem!=='all'){ui.riskPhase='P5';ui.riskGroup='all'}if(id==='riskPhase'&&ui.riskPhase!=='P5')ui.riskSystem='all';if(id==='riskGroup')ui.riskSystem='all';render()}});
 document.addEventListener('input',e=>{let id=e.target.id;if(id==='globalSearchInput'){ui.globalQuery=e.target.value;renderGlobalResults();return}let keys={riskSearch:'riskQuery',taskSearch:'query',sourceSearch:'sourceQuery',glossarySearch:'glossaryQuery',caseSearch:'caseQuery',nsrpSearch:'nsrpQuery',nsrpFormSearch:'nsrpFormQuery'};if(keys[id]){ui[keys[id]]=e.target.value;let position=e.target.selectionStart;render();let x=$('#'+id);if(x){x.focus();try{x.setSelectionRange(position,position)}catch{}}}});
@@ -1055,7 +1073,7 @@ function chatbotClose(){chatbotOpen=false;let p=document.getElementById('chatbot
 function chatbotToggle(){chatbotOpen?chatbotClose():chatbotOpenPanel();}
 function chatbotSend(){let inp=document.getElementById('chatbotInput');if(!inp)return;let q=String(inp.value||'').trim();if(!q)return;chatbotAddMsg('user',esc(q));inp.value='';chatbotAddMsg('bot',chatbotRenderAnswer(chatbotAnswer(q)));}
 function chatbotAsk(q){if(!chatbotOpen)chatbotOpenPanel();let inp=document.getElementById('chatbotInput');if(inp)inp.value=q;chatbotSend();}
-window.HSE_CHATBOT={search:chatbotSearch,answer:chatbotAnswer,version:'V5.10'};
+window.HSE_CHATBOT={search:chatbotSearch,answer:chatbotAnswer,version:'V5.10.1'};
 
 render();
 })();
