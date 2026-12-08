@@ -7210,7 +7210,7 @@
   "criticalRisks": 44,
   "criticalControls": 132,
   "operationalRisks": 16,
-  "uiVersion": "V5.9.1 · 08/12/2026"
+  "uiVersion": "V5.10 · 08/12/2026"
  },
  "criticalRiskGuide": {
   "asOf": "25/11/2026",
@@ -15014,6 +15014,16 @@
     "status": "ok",
     "note": "",
     "plRef": "PL1 (phần 2) (tr. 28)"
+   }
+  ],
+  "NSRP-0903": [
+   {
+    "formId": "Form-01",
+    "name": "Sổ đăng ký giám sát chất lượng không khí (mẫu trống)",
+    "file": "assets/forms/S-000-1654-0903-Form-01-so-dang-ky-giam-sat-chat-luong-khong-khi.docx",
+    "status": "created",
+    "note": "Mẫu trống tạo mới 08/12 từ 12 nội dung tối thiểu nêu tại Mục 9 của tài liệu; Phụ lục 4 gốc ghi sổ này \"(sẽ được lập)\", không có mẫu gốc để tách.",
+    "plRef": "Phụ lục 4"
    }
   ],
   "NSRP-0916": [
