@@ -240,7 +240,7 @@ assert.strictEqual(Object.keys(data.nsrpFlowcharts).length,12,"12 real flowchart
 assert.strictEqual(data.hsseForms.length,49,"49 PMU forms");
 assert.strictEqual(Object.keys(data.procForms).length,56,"56 procedure-form mappings");
 assert.strictEqual(Object.values(data.procForms).reduce((n,v)=>n+v.length,0),123,"123 PMU form references");
-assert(html.includes('V5.10.2 · 08/12/2026'),"V5.10.2 label in sidebar/footer");
+assert(html.includes('V5.11 · 08/12/2026'),"V5.11 label in sidebar/footer");
 const TOOLKIT_V18='https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip';
 assert(html.includes(TOOLKIT_V18),"Toolkit ZIP linked at v18 URL");
 assert.strictEqual(html.split(TOOLKIT_V18).length-1,2,"Toolkit ZIP linked exactly twice (detail links + forms section)");
@@ -250,15 +250,24 @@ click({view:'nsrplibrary'});
 assert(elements['#app'].innerHTML.includes('LNG-0530'));
 assert(elements['#app'].innerHTML.includes('S-000-1654-0530'));
 assert(!/NSRP/.test(visibleText(elements['#app'].innerHTML)),'No NSRP in library visible text');
+assert(elements['#app'].innerHTML.includes('M1 · Bài giảng'),'library rows show the training module tag');
 click({nsrpdetail:'NSRP-0100'});
 assert(elements['#app'].innerHTML.includes('proc-frame'));
-// V5.10.2: biểu mẫu lên đầu trang chi tiết (trước trình đọc toàn văn).
-assert(elements['#app'].innerHTML.indexOf('id="mod-nsrp-forms"')<elements['#app'].innerHTML.indexOf('id="mod-nsrp-reader"'),'forms section before reader on detail page');
+// V5.11: bài giảng tích hợp vào trang chi tiết — biểu mẫu 01, bài giảng 02, trình đọc 03.
+assert(elements['#app'].innerHTML.indexOf('id="mod-nsrp-forms"')<elements['#app'].innerHTML.indexOf('id="mod-nsrp-training"'),'forms before training on detail page');
+assert(elements['#app'].innerHTML.indexOf('id="mod-nsrp-training"')<elements['#app'].innerHTML.indexOf('id="mod-nsrp-reader"'),'training before reader on detail page');
 assert(elements['#app'].innerHTML.includes('<h3>01 · Biểu mẫu</h3>'),'forms is section 01');
-assert(elements['#app'].innerHTML.includes('<h3>02 · Nội dung toàn văn</h3>'),'reader is section 02');
+assert(elements['#app'].innerHTML.includes('<h3>02 · Bài giảng đào tạo</h3>'),'training is section 02');
+assert(elements['#app'].innerHTML.includes('<h3>03 · Nội dung toàn văn</h3>'),'reader is section 03');
+assert(elements['#app'].innerHTML.includes('assets/decks/M1-he-thong-va-nha-thau.pptx'),'detail training section links the deck pptx');
+assert(elements['#app'].innerHTML.includes('Mở bài giảng →'),'detail training section has open-deck button');
 assert(elements['#app'].innerHTML.includes('docs/procedures/S-000-1654-0100V_A_0010.html'));
 assert(elements['#app'].innerHTML.includes('Mở tài liệu trong thẻ riêng'));
 assert(elements['#app'].innerHTML.includes('Tải file Word'));
+// v5.11 fix: nút "Tải file Word" ở mục "Biểu mẫu trong tài liệu nguồn" tải đúng file Word riêng của mẫu đó, không tải cả quy trình.
+assert((elements['#app'].innerHTML.match(/S-000-1654-0100-Form-01-mau-bieu-jsa\.docx/g)||[]).length===2,'source-form download links the standalone form file (also listed in the standalone section)');
+assert(elements['#app'].innerHTML.includes('không phải toàn bộ quy trình'),'source-forms intro says the download is the form file only');
+assert(!elements['#app'].innerHTML.includes('tải đúng file .docx gốc của tài liệu này'),'old full-document download wording is gone');
 assert(elements['#app'].innerHTML.includes('assets/documents/S-000-1654-0100V_A_0010.docx'));
 assert(elements['#app'].innerHTML.includes('class="proc-flow-img"'),'flowchart img rendered on detail page');
 assert(elements['#app'].innerHTML.includes('src="data:image/png;base64,'),'flowchart is an embedded PNG data URI, not a file path');
@@ -303,7 +312,7 @@ console.log("PASS V5.5: internal HTML reader/forms/data-URI flowcharts, Word but
 // V5.8: standalone forms per document, procedure flowcharts, library-wide
 // form index with filters, interactive org mindmap. The generic management
 // frame now only remains for the 11 documents without extractable steps.
-assert.strictEqual(data.release.uiVersion,'V5.10.2 · 08/12/2026',"release uiVersion V5.10.2");
+assert.strictEqual(data.release.uiVersion,'V5.11 · 08/12/2026',"release uiVersion V5.11");
 assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n,v)=>n+v.length,0),63,"63 standalone forms");
 assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length,23,"23 docs with standalone forms");
 assert.strictEqual(Object.keys(data.nsrpFlowchartData).length,59,"59 flowchart records");
@@ -350,17 +359,28 @@ assert(elements['#app'].innerHTML.includes('Ngân sách &amp; nhân lực'));
 assert(elements['#app'].innerHTML.includes('~44,8 tỷ + dự phòng 10%'));
 assert(elements['#app'].innerHTML.includes('mod-org-chart-a'),'old chart A table kept below mindmap');
 assert(elements['#app'].innerHTML.includes('mod-org-chart-b'),'old chart B table kept below mindmap');
+// V5.11: Sơ đồ A/B vẽ cây ngang bằng component mindmap; Z1 có ở cả mindmap lẫn cây B tĩnh.
+const z1count=()=>(elements['#app'].innerHTML.match(/<span class="mm-code">Z1<\/span>/g)||[]).length;
+const a1count=()=>(elements['#app'].innerHTML.match(/<span class="mm-code">A1<\/span>/g)||[]).length;
+assert(!elements['#app'].innerHTML.includes('class="orgtree"'),'no vertical orgtree left');
+assert(elements['#app'].innerHTML.includes('Sơ đồ báo cáo'),'chart A reporting tree present');
+assert(elements['#app'].innerHTML.includes('Giám đốc Dự án'),'chart A root is the Project Director');
+assert(elements['#app'].innerHTML.includes('Sơ đồ khu vực'),'chart B zone tree present');
+assert(a1count()>=2,'A1 node in both mindmap and chart A tree');
+assert(z1count()===2,'Z1 in both mindmap and chart B tree');
+assert(elements['#app'].innerHTML.includes('mm-node fam-sup dotted'),'A13 dotted-line role keeps dashed border');
+assert(html.includes("querySelectorAll('.mindmap')"),'fitMindmap loops over all mindmap trees');
 click({action:'orgmind-toggle',node:'A2'});
 assert(elements['#app'].innerHTML.includes('data-node="A2" aria-expanded="false"'),'A2 toggle shows collapsed state');
-assert(!elements['#app'].innerHTML.includes('<span class="mm-code">Z1</span>'),'collapsing A2 hides its branches (zones under A5)');
+assert(z1count()===1,'collapsing A2 hides the mindmap Z1 (chart B Z1 stays)');
 click({action:'orgmind-toggle',node:'A2'});
 assert(elements['#app'].innerHTML.includes('data-node="A2" aria-expanded="true"'),'A2 toggle shows expanded state');
-assert(elements['#app'].innerHTML.includes('<span class="mm-code">Z1</span>'),'reopening A2 restores its branches');
+assert(z1count()===2,'reopening A2 restores the mindmap Z1');
 click({action:'orgmind-collapse-all'});
-assert(!elements['#app'].innerHTML.includes('<span class="mm-code">Z1</span>'));
+assert(z1count()===1,'collapse-all hides mindmap zones (chart B Z1 stays)');
 assert(elements['#app'].innerHTML.includes('data-node="A1" aria-expanded="false"'),'collapse-all collapses the centre node too');
 click({action:'orgmind-expand-all'});
-assert(elements['#app'].innerHTML.includes('<span class="mm-code">Z1</span>'));
+assert(z1count()===2,'expand-all restores the mindmap Z1');
 // V5.10.1: mindmap tự co vừa khung + sửa escape 2 lần làm hiện "&amp;" nguyên văn.
 assert(html.includes('function fitMindmap()'),'fitMindmap present');
 assert(html.includes("try{fitMindmap()}catch(e){}"),'render calls fitMindmap');
@@ -368,7 +388,7 @@ assert(html.includes("window.addEventListener('resize'"),'resize refits mindmap'
 assert(!elements['#app'].innerHTML.includes('&amp;amp;'),'no double-escaped &amp; in mindmap');
 assert(elements['#app'].innerHTML.includes('Sức khỏe nghề nghiệp &amp; Y tế'),'A8 title renders a plain &');
 console.log("PASS V5.10.1 mindmap fit + single escape");
-console.log("PASS V5.10.2: 63 standalone forms / 23 docs, 59 flowcharts (48 steps / 11 reasons, 385 steps), form index filters, mindmap tree + collapse/expand, old charts kept");
+console.log("PASS V5.11: 63 standalone forms / 23 docs, 59 flowcharts (48 steps / 11 reasons, 385 steps), form index filters, mindmap tree + collapse/expand, org charts A/B horizontal, old tables kept");
 
 // V5.9 (phần 3): 6 bộ bài giảng trình chiếu trong mục Đào tạo — 101 slide,
 // 59 slide tài liệu phủ đủ 59 tài liệu thư viện, trình chiếu toàn màn hình
@@ -394,6 +414,9 @@ assert(elements['#app'].innerHTML.includes('101 slide'));
 assert(elements['#app'].innerHTML.includes('mod-tr-decks'));
 // V5.10.2: 6 bộ bài giảng lên đầu mục đào tạo (trước ma trận 59 dòng).
 assert(elements['#app'].innerHTML.indexOf('id="mod-tr-decks"')<elements['#app'].innerHTML.indexOf('id="mod-tr-matrix"'),'decks before matrix in training view');
+// V5.11: lưới deck giữ nguyên, mỗi deck card có nút tải pptx.
+assert(elements['#app'].innerHTML.includes('Tải PowerPoint'),'deck cards offer the pptx download');
+assert(elements['#app'].innerHTML.includes('assets/decks/M1-he-thong-va-nha-thau.pptx'),'deck card links the M1 pptx');
 click({deck:'deck-g5'});
 assert(elements['#app'].innerHTML.includes('deck-overlay'));
 assert(elements['#app'].innerHTML.includes('1/19'));
@@ -422,7 +445,7 @@ console.log("PASS V5.9 decks: 6 decks, 101 slides (16/17/16/14/19/19), 59 doc sl
 
 // V5.10: chatbot Thắng Nguyễn — tìm kiếm phía client, không gọi API.
 const CHATBOT=context.window.HSE_CHATBOT;assert(CHATBOT,'chatbot exposed on window');
-assert.strictEqual(CHATBOT.version,'V5.10.2');
+assert.strictEqual(CHATBOT.version,'V5.11');
 function chatTop(q){let r=CHATBOT.search(q);assert(Array.isArray(r)&&r.length>0,'chatbot result for '+q);return r[0]}
 assert.strictEqual(chatTop('Quy trình làm việc trên cao ở tài liệu nào?').rec.id,'NSRP-0510');
 assert.strictEqual(chatTop('Biểu mẫu JSA ở đâu?').rec.kind,'form');
@@ -431,6 +454,9 @@ assert.strictEqual(chatTop('Ban HSE có bao nhiêu người?').rec.kind,'org');
 assert.strictEqual(chatTop('Đào tạo làm việc trên cao bao lâu?').rec.id,'NSRP-0510');
 assert.strictEqual(chatTop('Mở tài liệu LNG-0510').rec.id,'NSRP-0510');
 let stopA=CHATBOT.answer('Ai có quyền dừng việc khi thấy không an toàn?');assert.strictEqual(stopA.kind,'answer');assert.strictEqual(stopA.results[0].id,'NSRP-0001');assert(stopA.results.some(r=>r.id==='deck-g1'));assert(stopA.results.some(r=>r.id==='ND16_20'));
+mk('#chatbotInput').value='Ai có quyền dừng việc khi thấy không an toàn?';
+click({action:'chatbot-send'});
+assert(elements['#chatbotMessages'].innerHTML.includes('assets/decks/M1-he-thong-va-nha-thau.pptx'),'chatbot deck result links the pptx download');
 let noneA=CHATBOT.answer('món ăn ngon ở Nghi Sơn');assert.strictEqual(noneA.kind,'none');
 let oosA=CHATBOT.answer('lương HSE manager bao nhiêu');assert.strictEqual(oosA.kind,'oos');
 let formA=CHATBOT.answer('Biểu mẫu Sổ đăng ký giám sát chất lượng không khí ở đâu?');assert.strictEqual(formA.kind,'answer');assert.strictEqual(formA.results[0].id,'NSRP-0903');

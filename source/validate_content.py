@@ -161,9 +161,13 @@ _lib_by_id={_x['id']:_x for _x in L['items']}
 for _id,_v in D['nsrpFormLinks'].items():
     assert _id in lib_ids, _id
     _html=(_ROOT/'docs'/'procedures'/(_lib_by_id[_id]['docCode']+'.html')).read_text(encoding='utf-8')
+    _stands={_s['file'] for _s in D.get('nsrpStandaloneForms',{}).get(_id,[])}
     for _f in _v.get('forms',[]):
         assert _f['docx']==f"assets/documents/{_lib_by_id[_id]['docCode']}.docx", _f
-        assert all(_b not in json.dumps(_f) for _b in ('chatgpt'+'.site','thu-vien'+'-rieng')) and 'viewPage' not in _f and 'file' not in _f, _f
+        assert all(_b not in json.dumps(_f) for _b in ('chatgpt'+'.site','thu-vien'+'-rieng')) and 'viewPage' not in _f, _f
+        # v5.11 fix: nút "Tải file Word" của biểu mẫu nguồn phải tải đúng file Word riêng của mẫu đó, không tải cả quy trình.
+        assert _f.get('file') in _stands, _f
+        assert (_ROOT/_f['file']).is_file(), _f
         assert not _f['anchor'] or ('id="'+_f['anchor']+'"') in _html, _f
 assert len(D['nsrpFlowcharts'])==12
 import base64 as _b64
@@ -220,7 +224,7 @@ print('PASS v5.5 detail data: 59 source forms (internal HTML anchors + .docx pat
 # v5.8: standalone forms split from each document, procedure flowcharts
 # extracted from content, interactive org mindmap. All older assertions
 # above (24 form-link keys / 59 forms, 12 data-URI flowcharts) stay as-is.
-assert D['release'].get('uiVersion')=='V5.10.2 · 08/12/2026', 'release uiVersion must be V5.10.2'
+assert D['release'].get('uiVersion')=='V5.11 · 08/12/2026', 'release uiVersion must be V5.11'
 SF=D['nsrpStandaloneForms']
 assert len(SF)==23, len(SF)
 assert sum(len(v) for v in SF.values())==63
@@ -255,10 +259,34 @@ assert OC['budget']['summary']['total_36_months']==44800
 assert {'A2','A3','A4','A5','A7','A8','A9','A10','A11','A12','A13'}<={r['code'] for r in OC['chartA']['roles']}, 'mindmap branches'
 assert 'mod-org-mindmap' in _tpl and 'orgmind-toggle' in _tpl and 'orgmind-expand-all' in _tpl and 'orgmind-collapse-all' in _tpl
 assert 'nsrpStandaloneForms' in _tpl and 'nsrpFlowchartData' in _tpl and 'mod-nsrp-forms-index' in _tpl
-assert 'V5.10.2 · 08/12/2026' in _tpl and 'V5.10.1 · 08/12/2026' not in _tpl
+assert 'V5.11 · 08/12/2026' in _tpl and 'V5.10.2 · 08/12/2026' not in _tpl
 assert 'function fitMindmap()' in _tpl, 'fitMindmap must exist in template'
 assert '&amp;amp;' not in _tpl, 'no literal double-escaped &amp; in template'
-print('PASS v5.10.2: 63 standalone forms (23 docs, 58 ok / 1 unverified / 3 reference / 1 created), 59 flowcharts (48 with steps / 11 with reason, 385 steps), mindmap tree from orgChart, UI V5.10.2')
+print('PASS v5.11: 63 standalone forms (23 docs, 58 ok / 1 unverified / 3 reference / 1 created), 59 flowcharts (48 with steps / 11 with reason, 385 steps), mindmap tree from orgChart, UI V5.11')
+
+# v5.11: 6 file PowerPoint đào tạo + tích hợp bài giảng vào thư viện + Sơ đồ A/B cây ngang.
+import re as _re
+for _dk in D['trainingDecks']:
+    assert _dk.get('pptx','').startswith('assets/decks/') and _dk['pptx'].endswith('.pptx'), _dk['id']
+    _pp=_ROOT/_dk['pptx']
+    assert _pp.is_file(), _dk['pptx']
+    assert _pp.stat().st_size==_dk['pptxBytes'], (_dk['id'], _dk['pptxBytes'])
+    assert set(_dk)=={'audience','duration','group','groupIndex','id','module','moduleTitle','slides','title','pptx','pptxBytes'}, _dk['id']
+# Detail page order: 01 forms < 02 training < 03 reader.
+assert _tpl.index('id="mod-nsrp-forms"')<_tpl.index('id="mod-nsrp-training"')<_tpl.index('id="mod-nsrp-reader"'), 'detail order forms < training < reader'
+assert '02 · Bài giảng đào tạo' in _tpl and 'Tải file PowerPoint (.pptx)' in _tpl
+# Training library grid kept, each deck card offers the pptx download.
+assert 'mod-tr-decks' in _tpl and 'Tải PowerPoint (.pptx)' in _tpl
+# Mindmap overflow fix: .mm-count must not force nowrap; .mm-head wraps; .mm-node breaks long words.
+_mm_count=_re.search(r'\.mm-count\{[^}]*\}',_tpl)
+assert _mm_count and 'white-space:nowrap' not in _mm_count.group(0), 'mm-count must wrap'
+assert _re.search(r'\.mm-head\{[^}]*flex-wrap:wrap[^}]*\}',_tpl), 'mm-head must wrap'
+assert _re.search(r'\.mm-node\{[^}]*overflow-wrap:break-word[^}]*\}',_tpl), 'mm-node must break long words'
+# Sơ đồ A/B as horizontal mindmap trees; vertical .orgtree gone; fit covers all trees.
+assert 'orgtree' not in _tpl, 'vertical orgtree must be gone'
+assert 'Sơ đồ khu vực' in _tpl and 'mod-org-chart-a' in _tpl and 'mod-org-chart-b' in _tpl
+assert "querySelectorAll('.mindmap')" in _tpl, 'fitMindmap must loop over all mindmap trees'
+print('PASS v5.11: 6 pptx decks, training integrated into library detail pages, decks grid kept with pptx downloads, org charts A/B horizontal, mindmap wrap fix, UI V5.11')
 
 # v5.9 (phần 3): 6 bộ bài giảng trình chiếu đào tạo — 101 slide, 59 slide
 # tài liệu phủ đủ 59 tài liệu thư viện, mỗi tài liệu đúng 1 slide.
