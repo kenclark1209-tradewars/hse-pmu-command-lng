@@ -220,7 +220,7 @@ print('PASS v5.5 detail data: 59 source forms (internal HTML anchors + .docx pat
 # v5.8: standalone forms split from each document, procedure flowcharts
 # extracted from content, interactive org mindmap. All older assertions
 # above (24 form-link keys / 59 forms, 12 data-URI flowcharts) stay as-is.
-assert D['release'].get('uiVersion')=='V5.10.1 · 08/12/2026', 'release uiVersion must be V5.10.1'
+assert D['release'].get('uiVersion')=='V5.10.2 · 08/12/2026', 'release uiVersion must be V5.10.2'
 SF=D['nsrpStandaloneForms']
 assert len(SF)==23, len(SF)
 assert sum(len(v) for v in SF.values())==63
@@ -255,10 +255,10 @@ assert OC['budget']['summary']['total_36_months']==44800
 assert {'A2','A3','A4','A5','A7','A8','A9','A10','A11','A12','A13'}<={r['code'] for r in OC['chartA']['roles']}, 'mindmap branches'
 assert 'mod-org-mindmap' in _tpl and 'orgmind-toggle' in _tpl and 'orgmind-expand-all' in _tpl and 'orgmind-collapse-all' in _tpl
 assert 'nsrpStandaloneForms' in _tpl and 'nsrpFlowchartData' in _tpl and 'mod-nsrp-forms-index' in _tpl
-assert 'V5.10.1 · 08/12/2026' in _tpl and 'V5.10 · 08/12/2026' not in _tpl
+assert 'V5.10.2 · 08/12/2026' in _tpl and 'V5.10.1 · 08/12/2026' not in _tpl
 assert 'function fitMindmap()' in _tpl, 'fitMindmap must exist in template'
 assert '&amp;amp;' not in _tpl, 'no literal double-escaped &amp; in template'
-print('PASS v5.10.1: 63 standalone forms (23 docs, 58 ok / 1 unverified / 3 reference / 1 created), 59 flowcharts (48 with steps / 11 with reason, 385 steps), mindmap tree from orgChart, UI V5.10.1')
+print('PASS v5.10.2: 63 standalone forms (23 docs, 58 ok / 1 unverified / 3 reference / 1 created), 59 flowcharts (48 with steps / 11 with reason, 385 steps), mindmap tree from orgChart, UI V5.10.2')
 
 # v5.9 (phần 3): 6 bộ bài giảng trình chiếu đào tạo — 101 slide, 59 slide
 # tài liệu phủ đủ 59 tài liệu thư viện, mỗi tài liệu đúng 1 slide.

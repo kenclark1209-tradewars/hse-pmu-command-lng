@@ -240,7 +240,7 @@ assert.strictEqual(Object.keys(data.nsrpFlowcharts).length,12,"12 real flowchart
 assert.strictEqual(data.hsseForms.length,49,"49 PMU forms");
 assert.strictEqual(Object.keys(data.procForms).length,56,"56 procedure-form mappings");
 assert.strictEqual(Object.values(data.procForms).reduce((n,v)=>n+v.length,0),123,"123 PMU form references");
-assert(html.includes('V5.10.1 · 08/12/2026'),"V5.10.1 label in sidebar/footer");
+assert(html.includes('V5.10.2 · 08/12/2026'),"V5.10.2 label in sidebar/footer");
 const TOOLKIT_V18='https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip';
 assert(html.includes(TOOLKIT_V18),"Toolkit ZIP linked at v18 URL");
 assert.strictEqual(html.split(TOOLKIT_V18).length-1,2,"Toolkit ZIP linked exactly twice (detail links + forms section)");
@@ -252,6 +252,10 @@ assert(elements['#app'].innerHTML.includes('S-000-1654-0530'));
 assert(!/NSRP/.test(visibleText(elements['#app'].innerHTML)),'No NSRP in library visible text');
 click({nsrpdetail:'NSRP-0100'});
 assert(elements['#app'].innerHTML.includes('proc-frame'));
+// V5.10.2: biểu mẫu lên đầu trang chi tiết (trước trình đọc toàn văn).
+assert(elements['#app'].innerHTML.indexOf('id="mod-nsrp-forms"')<elements['#app'].innerHTML.indexOf('id="mod-nsrp-reader"'),'forms section before reader on detail page');
+assert(elements['#app'].innerHTML.includes('<h3>01 · Biểu mẫu</h3>'),'forms is section 01');
+assert(elements['#app'].innerHTML.includes('<h3>02 · Nội dung toàn văn</h3>'),'reader is section 02');
 assert(elements['#app'].innerHTML.includes('docs/procedures/S-000-1654-0100V_A_0010.html'));
 assert(elements['#app'].innerHTML.includes('Mở tài liệu trong thẻ riêng'));
 assert(elements['#app'].innerHTML.includes('Tải file Word'));
@@ -299,7 +303,7 @@ console.log("PASS V5.5: internal HTML reader/forms/data-URI flowcharts, Word but
 // V5.8: standalone forms per document, procedure flowcharts, library-wide
 // form index with filters, interactive org mindmap. The generic management
 // frame now only remains for the 11 documents without extractable steps.
-assert.strictEqual(data.release.uiVersion,'V5.10.1 · 08/12/2026',"release uiVersion V5.10.1");
+assert.strictEqual(data.release.uiVersion,'V5.10.2 · 08/12/2026',"release uiVersion V5.10.2");
 assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n,v)=>n+v.length,0),63,"63 standalone forms");
 assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length,23,"23 docs with standalone forms");
 assert.strictEqual(Object.keys(data.nsrpFlowchartData).length,59,"59 flowchart records");
@@ -364,7 +368,7 @@ assert(html.includes("window.addEventListener('resize'"),'resize refits mindmap'
 assert(!elements['#app'].innerHTML.includes('&amp;amp;'),'no double-escaped &amp; in mindmap');
 assert(elements['#app'].innerHTML.includes('Sức khỏe nghề nghiệp &amp; Y tế'),'A8 title renders a plain &');
 console.log("PASS V5.10.1 mindmap fit + single escape");
-console.log("PASS V5.10.1: 63 standalone forms / 23 docs, 59 flowcharts (48 steps / 11 reasons, 385 steps), form index filters, mindmap tree + collapse/expand, old charts kept");
+console.log("PASS V5.10.2: 63 standalone forms / 23 docs, 59 flowcharts (48 steps / 11 reasons, 385 steps), form index filters, mindmap tree + collapse/expand, old charts kept");
 
 // V5.9 (phần 3): 6 bộ bài giảng trình chiếu trong mục Đào tạo — 101 slide,
 // 59 slide tài liệu phủ đủ 59 tài liệu thư viện, trình chiếu toàn màn hình
@@ -388,6 +392,8 @@ assert(elements['#app'].innerHTML.includes('Bài giảng trình chiếu'));
 assert(elements['#app'].innerHTML.includes('data-deck="deck-g1"'));
 assert(elements['#app'].innerHTML.includes('101 slide'));
 assert(elements['#app'].innerHTML.includes('mod-tr-decks'));
+// V5.10.2: 6 bộ bài giảng lên đầu mục đào tạo (trước ma trận 59 dòng).
+assert(elements['#app'].innerHTML.indexOf('id="mod-tr-decks"')<elements['#app'].innerHTML.indexOf('id="mod-tr-matrix"'),'decks before matrix in training view');
 click({deck:'deck-g5'});
 assert(elements['#app'].innerHTML.includes('deck-overlay'));
 assert(elements['#app'].innerHTML.includes('1/19'));
@@ -416,7 +422,7 @@ console.log("PASS V5.9 decks: 6 decks, 101 slides (16/17/16/14/19/19), 59 doc sl
 
 // V5.10: chatbot Thắng Nguyễn — tìm kiếm phía client, không gọi API.
 const CHATBOT=context.window.HSE_CHATBOT;assert(CHATBOT,'chatbot exposed on window');
-assert.strictEqual(CHATBOT.version,'V5.10.1');
+assert.strictEqual(CHATBOT.version,'V5.10.2');
 function chatTop(q){let r=CHATBOT.search(q);assert(Array.isArray(r)&&r.length>0,'chatbot result for '+q);return r[0]}
 assert.strictEqual(chatTop('Quy trình làm việc trên cao ở tài liệu nào?').rec.id,'NSRP-0510');
 assert.strictEqual(chatTop('Biểu mẫu JSA ở đâu?').rec.kind,'form');

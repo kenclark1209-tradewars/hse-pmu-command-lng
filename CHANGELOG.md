@@ -1,5 +1,8 @@
 # Changelog
 
+## 5.10.2 — 2026-12-08
+- Biểu mẫu và bài giảng lên đầu trang: trang chi tiết từng quy trình nay hiện "01 · Biểu mẫu" trước, "02 · Nội dung toàn văn" sau (nút nhảy đầu trang đổi thứ tự tương ứng); mục Đào tạo nay hiện "Bài giảng trình chiếu — 6 bộ · 101 slide" trước ma trận đào tạo 59 dòng (nút nhảy đầu mục đổi thứ tự tương ứng). Không đổi nội dung, số liệu hay đường dẫn. Nhãn phiên bản lên V5.10.2 · 08/12/2026.
+
 ## 5.10.1 — 2026-12-08
 - Mindmap tổ chức HSSE tự co vừa khung: thêm `fitMindmap()` đo chiều rộng thật của cây rồi thu nhỏ theo tỉ lệ để toàn bộ sơ đồ nằm gọn trong khung (tính lại sau mỗi lần thu/mở nhánh và khi đổi cỡ cửa sổ); màn hình hẹp quá thì giữ cuộn ngang như trước. Sửa lỗi chữ "&amp;" hiện nguyên văn trên thẻ mindmap: tiêu đề/nhiệm vụ của các vai trò và khu vực bị escape 2 lần (truyền vào đã escape rồi hàm vẽ escape thêm lần nữa) — nay chỉ escape 1 lần. Nhãn phiên bản lên V5.10.1 · 08/12/2026. Không đổi số liệu.
 
