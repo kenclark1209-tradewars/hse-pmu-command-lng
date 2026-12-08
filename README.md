@@ -1,10 +1,14 @@
 # HSE PMU COMMAND · LNG — Khung quản trị HSE chủ đầu tư
 
-Ứng dụng tham chiếu và quản trị HSE phía Ban Quản lý dự án LNG, xây dựng theo vòng đời dự án và dữ liệu công khai về LNG Nghi Sơn. **Phiên bản giao diện 5.6 · 08/12/2026**.
+Ứng dụng tham chiếu và quản trị HSE phía Ban Quản lý dự án LNG, xây dựng theo vòng đời dự án và dữ liệu công khai về LNG Nghi Sơn. **Phiên bản giao diện 5.7 · 08/12/2026**.
 
 Đây là khung quản trị đề xuất độc lập, chưa phải hệ thống, quy trình hoặc hồ sơ đã được Trung Nam hay chủ đầu tư phê duyệt. Cần đối chiếu hồ sơ dự án, luật hiện hành, thiết kế, hợp đồng và phân quyền trước khi áp dụng. Không nhập dữ liệu mật vào bản công khai.
 
-## Sơ đồ tổ chức HSSE & đào tạo 59 quy trình V5.6
+## Sửa nội dung lọc dầu → LNG và lỗi số liệu V5.7
+
+- File 33 (0590V): 900 dB(A) sửa thành 90 dB(A) — lỗi đánh máy trong bản gốc. File 42 (0912V): Phụ lục V MARPOL sửa thành rác thải từ tàu (nước thải sinh hoạt thuộc Phụ lục IV). File 54 (0980V): Mục 6 viết lại theo phạm vi LNG — cảng tiếp nhận LNG, kho chứa 230.000 m³, tái hóa khí 1,2 triệu tấn/năm, nhà máy điện khí CCGT 1.500 MW, điện bán lên lưới quốc gia. File 17 (0310V): ba mốc nhà ở giữ theo trình tự triển khai Giai đoạn 1–3. Các chỗ lọc dầu lẻ khác ở 0302V, 0700V, 0811-0020, 0903V, 0905V, 0912V cũng đã đổi sang LNG. Tên trạm đo trong tài liệu khảo sát môi trường vẫn giữ theo hạ tầng tiền nhiệm vì đó là dữ liệu khảo sát gốc.
+
+## Sơ đồ tổ chức HSSE & đào tạo 59 quy trình V5.7
 
 - Mục Sidebar mới "Sơ đồ tổ chức HSSE": Sơ đồ A — Ban HSE chủ đầu tư tại công trường (23 người ở cao điểm, Trưởng HSSE khu vực báo cáo cho Phó Trưởng ban); Sơ đồ B — HSSE theo 5 khu vực thi công; lập luận trình bày trước hội đồng (câu trả lời 60 giây + 5 điểm + câu hỏi có thể gặp); ngân sách vận hành bộ máy (Ước tính, 36 tháng ~45 tỷ + dự phòng 10% ≈ 50 tỷ, khoảng 0,08% tổng mức đầu tư); lộ trình tăng quy mô GĐ 0–3. Quyền dừng việc của chủ đầu tư dẫn theo Nghị định 207/2026/NĐ-CP Điều 16 khoản 20.
 - Mục Sidebar mới "Đào tạo 59 quy trình": ma trận đào tạo đủ 59 quy trình theo 6 nhóm (đối tượng, hình thức, thời lượng, ôn tập, đánh giá — ngưỡng đạt kiểm tra viết ≥ 80%), trình tự đào tạo, lộ trình 30–60–90 ngày, đề cương 6 mô-đun M1–M6, hồ sơ/năng lực/đào tạo lại và đối chiếu huấn luyện ATVSLĐ 6 nhóm theo Nghị định 44/2016/NĐ-CP.
