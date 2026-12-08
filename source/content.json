@@ -7210,7 +7210,7 @@
   "criticalRisks": 44,
   "criticalControls": 132,
   "operationalRisks": 16,
-  "uiVersion": "V5.10.2 · 08/12/2026"
+  "uiVersion": "V5.11 · 08/12/2026"
  },
  "criticalRiskGuide": {
   "asOf": "25/11/2026",
@@ -14053,37 +14053,43 @@
      "name": "Phiếu phân tích an toàn công việc (JSA)",
      "pages": "Trang 21 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau",
-     "docx": "assets/documents/S-000-1654-0100V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0100V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0100-Form-01-mau-bieu-jsa.docx"
     },
     {
      "name": "Ví dụ phiếu JSA đã hoàn thành",
      "pages": "Trang 22–23 · Ví dụ đã điền, dùng để đối chiếu",
      "anchor": "bieu-mau-2",
-     "docx": "assets/documents/S-000-1654-0100V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0100V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0100-Form-02-mau-jsa-da-hoan-thanh-vi-du.docx"
     },
     {
      "name": "Mẫu JSA của nhà thầu",
      "pages": "Trang 24 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-3",
-     "docx": "assets/documents/S-000-1654-0100V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0100V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0100-Form-03-mau-bieu-jsa-nha-thau.docx"
     },
     {
      "name": "Bảng kiểm JSA",
      "pages": "Trang 25–26 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-4",
-     "docx": "assets/documents/S-000-1654-0100V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0100V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0100-Form-04-danh-muc-kiem-tra-jsa.docx"
     },
     {
      "name": "Biên bản họp SWMS/JSA",
      "pages": "Trang 27 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-5",
-     "docx": "assets/documents/S-000-1654-0100V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0100V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0100-Form-05-mau-bieu-cuoc-hop-swms-jsa.docx"
     },
     {
      "name": "Mẫu trình bày biện pháp thi công an toàn",
      "pages": "Trang 28–29 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-6",
-     "docx": "assets/documents/S-000-1654-0100V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0100V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0100-Form-06-mau-bien-phap-thi-cong-an-toan.docx"
     }
    ]
   },
@@ -14093,73 +14099,85 @@
      "name": "Phiếu xác định các yếu tố nguyên nhân",
      "pages": "Trang 25–26 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-4",
-     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0120-Form-01-phieu-xac-dinh-yeu-to-nguyen-nhan.docx"
     },
     {
      "name": "Phiếu thông báo sự cố ban đầu",
      "pages": "Trang 27–28 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-5",
-     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0120-Form-02-mau-thong-bao-ban-dau-ve-su-co.docx"
     },
     {
      "name": "Mẫu khai báo tai nạn lao động",
      "pages": "Trang 31 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-6",
-     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0120-Form-03-mau-khai-bao-tai-nan-lao-dong.docx"
     },
     {
      "name": "Mẫu quyết định thành lập đoàn điều tra · cấp Sở",
      "pages": "Trang 32 · Mẫu tham chiếu để xem hoặc in",
      "anchor": "bieu-mau-6",
-     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0120-Form-04-mau-quyet-dinh-thanh-lap-doan-dieu-tra-cap-so.docx"
     },
     {
      "name": "Mẫu quyết định thành lập đoàn điều tra · cấp Bộ",
      "pages": "Trang 33 · Mẫu tham chiếu để xem hoặc in",
      "anchor": "bieu-mau-6",
-     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0120-Form-05-mau-quyet-dinh-thanh-lap-doan-dieu-tra-cap-bo.docx"
     },
     {
      "name": "Mẫu biên bản lấy lời khai",
      "pages": "Trang 34–35 · Mẫu tham chiếu để xem hoặc in",
      "anchor": "bieu-mau-6",
-     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0120-Form-06-mau-bien-ban-lay-loi-khai.docx"
     },
     {
      "name": "Mẫu biên bản điều tra · tai nạn nhẹ hoặc nặng",
      "pages": "Trang 36–37 · Mẫu tham chiếu để xem hoặc in",
      "anchor": "bieu-mau-6",
-     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0120-Form-07-mau-bien-ban-dieu-tra-tnld-nhe-hoac-nang.docx"
     },
     {
      "name": "Mẫu biên bản điều tra · tai nạn nặng hoặc chết người",
      "pages": "Trang 38–39 · Mẫu tham chiếu để xem hoặc in",
      "anchor": "bieu-mau-6",
-     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0120-Form-08-mau-bien-ban-dieu-tra-tnld-nang-hoac-chet-nguoi.docx"
     },
     {
      "name": "Mẫu biên bản họp công bố kết quả điều tra",
      "pages": "Trang 40–41 · Mẫu tham chiếu để xem hoặc in",
      "anchor": "bieu-mau-6",
-     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0120-Form-09-mau-bien-ban-hop-cong-bo-ket-qua-dieu-tra.docx"
     },
     {
      "name": "Sổ thống kê tai nạn lao động năm",
      "pages": "Trang 42 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-6",
-     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0120-Form-10-so-thong-ke-tai-nan-lao-dong-nam.docx"
     },
     {
      "name": "Mẫu báo cáo tổng hợp · cấp cơ sở",
      "pages": "Trang 43 · Mẫu tham chiếu để xem hoặc in",
      "anchor": "bieu-mau-6",
-     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0120-Form-11-mau-bao-cao-tong-hop-tnld-cap-co-so.docx"
     },
     {
      "name": "Mẫu báo cáo tổng hợp · cấp tỉnh, thành phố",
      "pages": "Trang 44 · Mẫu tham chiếu để xem hoặc in",
      "anchor": "bieu-mau-6",
-     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0120V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0120-Form-12-mau-bao-cao-tong-hop-tnld-cap-tinh.docx"
     }
    ]
   },
@@ -14169,13 +14187,15 @@
      "name": "Mẫu ma trận đào tạo",
      "pages": "Trang 17 · Mẫu tham chiếu để xem hoặc in",
      "anchor": "bieu-mau",
-     "docx": "assets/documents/S-000-1654-0210V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0210V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0210-Form-01-ma-tran-dao-tao.docx"
     },
     {
      "name": "Mẫu thẻ an toàn lao động",
      "pages": "Trang 18 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-2",
-     "docx": "assets/documents/S-000-1654-0210V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0210V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0210-Form-02-mau-the-an-toan-lao-dong.docx"
     }
    ]
   },
@@ -14185,25 +14205,29 @@
      "name": "Phiếu phê duyệt lái xe · ví dụ",
      "pages": "Trang 26 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-2",
-     "docx": "assets/documents/S-000-1654-0300V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0300V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0300-Form-01-mau-phe-duyet-lai-xe-vi-du.docx"
     },
     {
      "name": "Bảng kiểm hằng ngày · xe hạng nhẹ",
      "pages": "Trang 29 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-4",
-     "docx": "assets/documents/S-000-1654-0300V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0300V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0300-Form-02-checklist-hang-ngay-xe-nhe.docx"
     },
     {
      "name": "Bảng kiểm · xe chở hàng hạng nặng",
      "pages": "Trang 30 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-5",
-     "docx": "assets/documents/S-000-1654-0300V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0300V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0300-Form-03-checklist-xe-cho-hang-nang.docx"
     },
     {
      "name": "Yêu cầu vận chuyển và xác nhận của lái xe",
      "pages": "Trang 31 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-6",
-     "docx": "assets/documents/S-000-1654-0300V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0300V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0300-Form-04-yeu-cau-cho-hang-xac-nhan-lai-xe.docx"
     }
    ]
   },
@@ -14213,7 +14237,8 @@
      "name": "Bảng kiểm văn phòng công trường",
      "pages": "Trang 6 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau",
-     "docx": "assets/documents/S-000-1654-0305V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0305V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0305-Form-01-bang-kiem-tra-van-phong-tai-cong-truong.docx"
     }
    ]
   },
@@ -14223,49 +14248,57 @@
      "name": "Phiếu kiểm tra máy và thiết bị",
      "pages": "Trang 35–36 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau",
-     "docx": "assets/documents/S-000-1654-0425V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0425V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0425-Form-01-danh-muc-kiem-tra-thiet-bi-may-moc-hang-nang.docx"
     },
     {
      "name": "Phiếu kiểm tra cần trục",
      "pages": "Trang 37–38 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-2",
-     "docx": "assets/documents/S-000-1654-0425V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0425V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0425-Form-02-danh-muc-kiem-tra-can-cau.docx"
     },
     {
      "name": "Phiếu kiểm tra xe nâng hàng",
      "pages": "Trang 39–40 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-3",
-     "docx": "assets/documents/S-000-1654-0425V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0425V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0425-Form-03-danh-muc-kiem-tra-xe-nang-hang.docx"
     },
     {
      "name": "Phiếu kiểm tra sàn nâng người di động",
      "pages": "Trang 41–42 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-4",
-     "docx": "assets/documents/S-000-1654-0425V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0425V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0425-Form-04-danh-muc-kiem-tra-san-cong-tac-nang-nguoi-di-dong.docx"
     },
     {
      "name": "Phiếu kiểm tra thiết bị khoan di động",
      "pages": "Trang 43–45 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-5",
-     "docx": "assets/documents/S-000-1654-0425V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0425V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0425-Form-05-danh-muc-kiem-tra-thiet-bi-khoan-di-dong.docx"
     },
     {
      "name": "Phiếu kiểm tra máy phát điện, máy hàn, cụm đèn, máy nén khí",
      "pages": "Trang 46–47 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-6",
-     "docx": "assets/documents/S-000-1654-0425V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0425V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0425-Form-06-danh-muc-kiem-tra-may-phat-dien-may-han-may-nen-khi.docx"
     },
     {
      "name": "Phiếu kiểm tra xe nhẹ dưới 4,5 tấn",
      "pages": "Trang 48–49 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-7",
-     "docx": "assets/documents/S-000-1654-0425V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0425V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0425-Form-07-danh-muc-kiem-tra-xe-nhe.docx"
     },
     {
      "name": "Phiếu nội quy HSSE cho lái xe tải",
      "pages": "Trang 50 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-8",
-     "docx": "assets/documents/S-000-1654-0425V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0425V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0425-Form-08-quy-tac-hsse-tai-xe-xe-tai.docx"
     }
    ]
   },
@@ -14275,19 +14308,22 @@
      "name": "Phiếu đánh giá COSHH",
      "pages": "Trang 22–24 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau",
-     "docx": "assets/documents/S-000-1654-0450V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0450V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0450-Form-01-phieu-danh-gia-coshh.docx"
     },
     {
      "name": "Phiếu đề nghị thông báo hóa chất/vật liệu nguy hại",
      "pages": "Trang 25–26 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-2",
-     "docx": "assets/documents/S-000-1654-0450V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0450V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0450-Form-02-mau-de-nghi-thong-bao-hoa-chat-nguy-hiem.docx"
     },
     {
      "name": "Mẫu ghi nhãn vật liệu nguy hại · ví dụ",
      "pages": "Trang 27 · Mẫu tham chiếu để xem hoặc in",
      "anchor": "bieu-mau-3",
-     "docx": "assets/documents/S-000-1654-0450V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0450V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0450-Form-03-mau-ghi-nhan-vat-lieu-nguy-hiem.docx"
     }
    ]
   },
@@ -14297,13 +14333,15 @@
      "name": "Các mẫu thẻ giàn giáo (Scafftag)",
      "pages": "Trang 32 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-6",
-     "docx": "assets/documents/S-000-1654-0400V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0400V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0400-Form-01-mau-the-scafftag.docx"
     },
     {
      "name": "Sổ đăng ký và bảng kiểm giàn giáo",
      "pages": "Trang 33–34 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-7",
-     "docx": "assets/documents/S-000-1654-0400V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0400V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0400-Form-02-so-dang-ky-gian-giao-kiem-tra-hang-tuan.docx"
     }
    ]
   },
@@ -14313,13 +14351,15 @@
      "name": "Sổ theo dõi thử nghiệm điện và gắn thẻ",
      "pages": "Trang 15 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau",
-     "docx": "assets/documents/S-000-1654-0430V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0430V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0430-Form-01-so-dang-ky-kiem-tra-thiet-bi-dien-cam-tay.docx"
     },
     {
      "name": "Sổ kiểm tra và thử nghiệm RCD",
      "pages": "Trang 16 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-2",
-     "docx": "assets/documents/S-000-1654-0430V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0430V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0430-Form-02-so-dang-ky-kiem-tra-rcd.docx"
     }
    ]
   },
@@ -14329,19 +14369,22 @@
      "name": "Giấy phép vào không gian hạn chế và bảng kiểm",
      "pages": "Trang 21 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau",
-     "docx": "assets/documents/S-000-1654-0520V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0520V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0520-Form-01-giay-phep-vao-khong-gian-han-che.docx"
     },
     {
      "name": "Sổ giám sát và kiểm tra khí quyển",
      "pages": "Trang 22 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-2",
-     "docx": "assets/documents/S-000-1654-0520V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0520V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0520-Form-02-nhat-ky-giam-sat-thu-khi-quyen.docx"
     },
     {
      "name": "Sổ theo dõi người vào/ra",
      "pages": "Trang 23 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-3",
-     "docx": "assets/documents/S-000-1654-0520V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0520V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0520-Form-03-nhat-ky-vao-ra.docx"
     }
    ]
   },
@@ -14351,31 +14394,36 @@
      "name": "Phiếu kiểm tra giàn khoan/xe bánh xích (theo nội dung mẫu gốc)",
      "pages": "Trang 39–41 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau",
-     "docx": "assets/documents/S-000-1654-0530V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0530V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0530-Form-01-danh-sach-kiem-tra-kiem-dinh-cau.docx"
     },
     {
      "name": "Phiếu nâng hằng ngày",
      "pages": "Trang 42 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-2",
-     "docx": "assets/documents/S-000-1654-0530V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0530V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0530-Form-02-mau-phieu-nang-hang-ngay.docx"
     },
     {
      "name": "Phiếu đánh giá ca nâng",
      "pages": "Trang 43 và phần chữ ký ở trang 44 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-3",
-     "docx": "assets/documents/S-000-1654-0530V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0530V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0530-Form-03-phieu-danh-gia-lan-nang.docx"
     },
     {
      "name": "Phiếu ca nâng cần lập phương án kỹ thuật",
      "pages": "Trang 44–46 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-4",
-     "docx": "assets/documents/S-000-1654-0530V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0530V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0530-Form-04-mau-phieu-nang-ha-bang-thiet-ke.docx"
     },
     {
      "name": "Phiếu kiểm tra xếp và dỡ hàng",
      "pages": "Trang 47 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-5",
-     "docx": "assets/documents/S-000-1654-0530V_A_0010.docx"
+     "docx": "assets/documents/S-000-1654-0530V_A_0010.docx",
+     "file": "assets/forms/S-000-1654-0530-Form-05-danh-sach-kiem-tra-boc-xep-phuong-tien.docx"
     }
    ]
   },
@@ -14385,13 +14433,15 @@
      "name": "Bảng câu hỏi đánh giá sức khỏe · ví dụ",
      "pages": "Trang 26–27 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau",
-     "docx": "assets/documents/S-000-1654-0810V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0810V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0810-Form-01-bang-cau-hoi-suc-khoe.docx"
     },
     {
      "name": "Mẫu khám sức khỏe · phần nhân viên y tế",
      "pages": "Trang 28 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau",
-     "docx": "assets/documents/S-000-1654-0810V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0810V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0810-Form-02-mau-kham-suc-khoe.docx"
     }
    ]
   },
@@ -14401,13 +14451,15 @@
      "name": "Báo cáo công việc thi công hằng ngày",
      "pages": "Trang 24 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-3",
-     "docx": "assets/documents/S-000-1654-0916V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0916V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0916-Form-01-bao-cao-cong-tac-xay-dung-hang-ngay.docx"
     },
     {
      "name": "Bảng kiểm hằng ngày · nạo vét",
      "pages": "Trang 25 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-3",
-     "docx": "assets/documents/S-000-1654-0916V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0916V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0916-Form-02-danh-muc-kiem-tra-hang-ngay-nao-vet.docx"
     }
    ]
   },
@@ -14417,7 +14469,8 @@
      "name": "Bảng kiểm đánh giá chất thải",
      "pages": "Trang 35–36 · Điền các ô có sẵn và in",
      "anchor": "bieu-mau-4",
-     "docx": "assets/documents/S-000-1654-0920V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0920V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0920-Form-01-danh-muc-kiem-tra-danh-gia-chat-thai.docx"
     }
    ]
   },
@@ -14427,13 +14480,15 @@
      "name": "Lịch đào tạo đầu vào cho người lao động",
      "pages": "Trang 10 · Mẫu tham chiếu để xem hoặc in",
      "anchor": "bieu-mau",
-     "docx": "assets/documents/S-000-1654-0960V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0960V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0960-Form-01-lich-dao-tao-hoi-nhap.docx"
     },
     {
      "name": "Bảng dự báo nhu cầu lao động địa phương · ví dụ",
      "pages": "Trang 11 · Mẫu tham chiếu để xem hoặc in",
      "anchor": "bieu-mau-2",
-     "docx": "assets/documents/S-000-1654-0960V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0960V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0960-Form-02-du-kien-tuyen-dung-lao-dong-dia-phuong.docx"
     }
    ]
   },
@@ -14443,7 +14498,8 @@
      "name": "Phiếu khiếu nại của cộng đồng",
      "pages": "Trang 11 · Mẫu tham chiếu để xem hoặc in",
      "anchor": "bieu-mau-2",
-     "docx": "assets/documents/S-000-1654-0973V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0973V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0973-Form-01-mau-don-khieu-nai-cong-dong.docx"
     }
    ]
   },
@@ -14453,7 +14509,8 @@
      "name": "Phiếu thông tin nhà cung cấp",
      "pages": "Trang 11 · Mẫu tham chiếu để xem hoặc in",
      "anchor": "bieu-mau",
-     "docx": "assets/documents/S-000-1654-0975V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0975V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0975-Form-01-phieu-thong-tin-nha-cung-cap.docx"
     }
    ]
   },
@@ -14463,7 +14520,8 @@
      "name": "Mẫu hợp đồng lao động · hồ sơ lịch sử",
      "pages": "Trang 1–5 · Mẫu tham chiếu để xem hoặc in",
      "anchor": "",
-     "docx": "assets/documents/S-000-1654-0990V_0_0020.docx"
+     "docx": "assets/documents/S-000-1654-0990V_0_0020.docx",
+     "file": "assets/forms/S-000-1654-0990-2-Form-01-mau-hop-dong-lao-dong.docx"
     }
    ]
   },
@@ -14473,7 +14531,8 @@
      "name": "Phiếu khiếu nại của người lao động",
      "pages": "Trang 8 · Mẫu tham chiếu để xem hoặc in",
      "anchor": "bieu-mau",
-     "docx": "assets/documents/S-000-1654-0991V_0_0010.docx"
+     "docx": "assets/documents/S-000-1654-0991V_0_0010.docx",
+     "file": "assets/forms/S-000-1654-0991-Form-01-mau-don-khieu-nai-nguoi-lao-dong.docx"
     }
    ]
   },
@@ -19304,7 +19363,9 @@
      "title": "Điểm cần nhớ"
     }
    ],
-   "title": "Bài giảng: Hệ thống & nhà thầu"
+   "title": "Bài giảng: Hệ thống & nhà thầu",
+   "pptx": "assets/decks/M1-he-thong-va-nha-thau.pptx",
+   "pptxBytes": 2161804
   },
   {
    "audience": "Toàn bộ công nhân (PPE, rào chắn, dụng cụ, vệ sinh), lái xe và người vận hành thiết bị, nhân viên văn phòng.",
@@ -19888,7 +19949,9 @@
      "title": "Điểm cần nhớ"
     }
    ],
-   "title": "Bài giảng: Công trường & thiết bị"
+   "title": "Bài giảng: Công trường & thiết bị",
+   "pptx": "assets/decks/M2-cong-truong-va-thiet-bi.pptx",
+   "pptxBytes": 2252349
   },
   {
    "audience": "Chỉ người sẽ làm công việc đó (thợ giàn giáo, thợ điện, thợ hàn, lái cẩu, người buộc cáp, đội không gian hạn chế, đội chụp X-quang, thợ phun hạt mài) và tổ trưởng/giám sát viên của họ.",
@@ -20459,7 +20522,9 @@
      "title": "Điểm cần nhớ"
     }
    ],
-   "title": "Bài giảng: Công tác nguy cơ cao"
+   "title": "Bài giảng: Công tác nguy cơ cao",
+   "pptx": "assets/decks/M3-cong-tac-nguy-co-cao.pptx",
+   "pptxBytes": 2961056
   },
   {
    "audience": "Nhân viên an ninh, nhân viên y tế, quản lý camp, cán bộ HSSE, quản lý BQLDA.",
@@ -20936,7 +21001,9 @@
      "title": "Điểm cần nhớ"
     }
    ],
-   "title": "Bài giảng: An ninh, sức khỏe & y tế"
+   "title": "Bài giảng: An ninh, sức khỏe & y tế",
+   "pptx": "assets/decks/M4-an-ninh-suc-khoe-va-y-te.pptx",
+   "pptxBytes": 1935185
   },
   {
    "id": "deck-g5",
@@ -21650,7 +21717,9 @@
      ],
      "next": "Thực hành phân loại chất thải tại khu vực tập kết và diễn tập tràn đổ với bộ kit thật trước ca làm việc tiếp theo; đội thử áp học thêm 2 giờ thực hành trước đợt thử áp."
     }
-   ]
+   ],
+   "pptx": "assets/decks/M5-moi-truong.pptx",
+   "pptxBytes": 1408667
   },
   {
    "audience": "Toàn bộ công nhân (phát hiện tình cờ, quyền khiếu nại mức nhận biết), quản lý BQLDA, nhân sự, cán bộ cộng đồng (CLO), quản lý nhà thầu",
@@ -22347,7 +22416,9 @@
      "title": "Điểm cần nhớ"
     }
    ],
-   "title": "Bài giảng: Lao động & cộng đồng"
+   "title": "Bài giảng: Lao động & cộng đồng",
+   "pptx": "assets/decks/M6-lao-dong-va-cong-dong.pptx",
+   "pptxBytes": 710192
   }
  ]
 }
