@@ -10896,7 +10896,7 @@
       "Người soạn: Nguyễn Bá Thắng — 12/2026. Bản tham chiếu, chưa ban hành cho dự án; trách nhiệm, điều kiện và thẩm quyền phải được xác nhận theo hồ sơ dự án trước khi áp dụng.",
       "Ngày trong lịch sử sửa đổi, văn bản pháp luật, dữ liệu khảo sát và ví dụ là mốc tham chiếu, không phải ngày ban hành hồ sơ này.",
       "Các văn bản pháp luật gốc đã cũ (vd Luật BVMT 2005, Luật Hóa chất 2007) — đối chiếu văn bản hiện hành trước khi dùng.",
-      "Cảnh báo đã biết: file 33 ghi 900 dB(A) — nghi lỗi đánh máy của 90 dB(A), cần xác minh; file 42 ghi Phụ lục V MARPOL là nước thải sinh hoạt — sai, Phụ lục V là rác thải; file 54 mô tả nhà máy lọc dầu/hóa dầu — cần rà theo phạm vi LNG; file 17 các mốc thời gian gốc đã gộp về 12/2026 nên mất trình tự tương đối; file 26 chép nhầm Cảng Darwin và cơ quan dự báo của Úc.",
+      "Đã hiệu chỉnh 12/2026: file 33 — 900 dB(A) sửa thành 90 dB(A) (lỗi đánh máy); file 42 — Phụ lục V MARPOL là rác thải từ tàu (nước thải sinh hoạt thuộc Phụ lục IV); file 54 — phạm vi nhà máy lọc dầu/hóa dầu viết lại theo phạm vi LNG (cảng tiếp nhận LNG, kho chứa 230.000 m³, tái hóa khí 1,2 triệu tấn/năm, nhà máy điện khí 1.500 MW); file 26 — Cảng Darwin và Cục Khí tượng Úc đổi thành Cảng vụ Nghi Sơn và Trung tâm Dự báo Khí tượng Thủy văn Quốc gia; file 17 — ba mốc nhà ở công nhân giữ theo trình tự triển khai, ngày cụ thể theo tiến độ thi công thực tế. Tên trạm đo trong các tài liệu khảo sát môi trường vẫn giữ theo hạ tầng tiền nhiệm vì đó là dữ liệu khảo sát gốc, không phải phạm vi thi công.",
       "Số điện thoại khẩn cấp và danh bạ liên hệ trong một số tài liệu là số gốc hoặc để trống — cập nhật theo danh bạ hiện hành, không dùng số cũ."
     ],
     "groups": [
