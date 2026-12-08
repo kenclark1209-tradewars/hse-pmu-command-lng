@@ -1,8 +1,14 @@
 # HSE PMU COMMAND · LNG — Khung quản trị HSE chủ đầu tư
 
-Ứng dụng tham chiếu và quản trị HSE phía Ban Quản lý dự án LNG, xây dựng theo vòng đời dự án và dữ liệu công khai về LNG Nghi Sơn. **Phiên bản giao diện 5.7 · 08/12/2026**.
+Ứng dụng tham chiếu và quản trị HSE phía Ban Quản lý dự án LNG, xây dựng theo vòng đời dự án và dữ liệu công khai về LNG Nghi Sơn. **Phiên bản giao diện 5.8 · 08/12/2026**.
 
 Đây là khung quản trị đề xuất độc lập, chưa phải hệ thống, quy trình hoặc hồ sơ đã được Trung Nam hay chủ đầu tư phê duyệt. Cần đối chiếu hồ sơ dự án, luật hiện hành, thiết kế, hợp đồng và phân quyền trước khi áp dụng. Không nhập dữ liệu mật vào bản công khai.
+
+## Biểu mẫu riêng, lưu đồ theo quy trình & mindmap tổ chức V5.8
+
+- Biểu mẫu riêng từng tài liệu: 60 file Word tách từ phụ lục của 20/59 tài liệu (assets/forms/ — 56 đã kiểm tra, 1 chưa xác minh, 3 bảng tham chiếu), tải được từ trang chi tiết từng tài liệu và từ mục mới "Tra cứu biểu mẫu toàn thư viện" (lọc theo tài liệu, tìm theo mã/tên). 39 tài liệu không có mẫu ghi rõ không có biểu mẫu riêng.
+- Lưu đồ theo quy trình: 48/59 tài liệu có lưu đồ trích từ nội dung (385 bước, ghi rõ vai trò chịu trách nhiệm / yêu cầu / phê duyệt từng bước); 12 tài liệu có ảnh lưu đồ thật giữ ảnh ở trên, lưu đồ mới ở dưới; 11 tài liệu không vẽ được giữ khung cũ kèm lý do.
+- Mindmap tổ chức HSSE: sơ đồ tương tác thu/mở nhánh (Ban HSE trung tâm; các nhánh Phó ban, An toàn quy trình, Giấy phép/SIMOPS, Trưởng khu vực Z1–Z5, Môi trường, Y tế, Đào tạo, Dữ liệu/Báo cáo, Hành chính, An ninh, Cộng đồng, ngân sách/nhân lực) với đúng số liệu cũ (23 người, 5 khu vực, ~45 tỷ + dự phòng 10% ≈ 50 tỷ); Sơ đồ A/B dạng bảng giữ nguyên ngay sau mindmap.
 
 ## Sửa nội dung lọc dầu → LNG và lỗi số liệu V5.7
 
