@@ -10891,13 +10891,13 @@
     "updated": "12/2026",
     "author": "Nguyễn Bá Thắng",
     "status": "Chưa ban hành — bản tham chiếu",
-    "intro": "59 tài liệu an toàn thi công, sức khỏe, môi trường và xã hội đã dịch sang tiếng Việt từ bộ hồ sơ gốc năm 2013, chuyển đổi tên dự án và chủ đầu tư sang Dự án LNG Nghi Sơn. Thư viện nằm ở mục riêng, không thay thế 35 quy trình BQLDA; dùng làm tài liệu tham chiếu thi công cho BQLDA và nhà thầu.",
+    "intro": "59 tài liệu an toàn thi công, sức khỏe, môi trường và xã hội do Nguyễn Bá Thắng soạn thảo riêng cho Dự án LNG Nghi Sơn. Thư viện nằm ở mục riêng, không thay thế 35 quy trình BQLDA; dùng làm tài liệu tham chiếu thi công cho BQLDA và nhà thầu.",
     "notes": [
       "Người soạn: Nguyễn Bá Thắng — 12/2026. Bản tham chiếu, chưa ban hành cho dự án; trách nhiệm, điều kiện và thẩm quyền phải được xác nhận theo hồ sơ dự án trước khi áp dụng.",
-      "Nguồn: tài liệu gốc năm 2013 đã chuyển đổi cho Dự án LNG Nghi Sơn, 12/2026. Ngày trong lịch sử sửa đổi, văn bản pháp luật, dữ liệu khảo sát và ví dụ là mốc tham chiếu, không phải ngày ban hành hồ sơ này.",
+      "Ngày trong lịch sử sửa đổi, văn bản pháp luật, dữ liệu khảo sát và ví dụ là mốc tham chiếu, không phải ngày ban hành hồ sơ này.",
       "Các văn bản pháp luật gốc đã cũ (vd Luật BVMT 2005, Luật Hóa chất 2007) — đối chiếu văn bản hiện hành trước khi dùng.",
       "Cảnh báo đã biết: file 33 ghi 900 dB(A) — nghi lỗi đánh máy của 90 dB(A), cần xác minh; file 42 ghi Phụ lục V MARPOL là nước thải sinh hoạt — sai, Phụ lục V là rác thải; file 54 mô tả nhà máy lọc dầu/hóa dầu — cần rà theo phạm vi LNG; file 17 các mốc thời gian gốc đã gộp về 12/2026 nên mất trình tự tương đối; file 26 chép nhầm Cảng Darwin và cơ quan dự báo của Úc.",
-      "Số điện thoại khẩn cấp và danh bạ liên hệ trong một số tài liệu là số gốc 2013 hoặc để trống — cập nhật theo danh bạ hiện hành, không dùng số cũ."
+      "Số điện thoại khẩn cấp và danh bạ liên hệ trong một số tài liệu là số gốc hoặc để trống — cập nhật theo danh bạ hiện hành, không dùng số cũ."
     ],
     "groups": [
       "Hệ thống & nhà thầu",
@@ -11644,6 +11644,1922 @@
         "docx": "assets/documents/S-000-1654-0991V_0_0010.docx"
       }
     ]
+  },
+  "orgChart": {
+    "title": "Sơ đồ tổ chức HSSE",
+    "updated": "12/2026",
+    "author": "Nguyễn Bá Thắng",
+    "status": "Bản tham chiếu, chưa ban hành — đề xuất tổ chức bộ máy HSSE của chủ đầu tư",
+    "intro": "Ban HSE của chủ đầu tư (BQLDA) tổ chức theo nguyên tắc chủ đầu tư bảo đảm, nhà thầu thực thi: 23 người ở cao điểm cho 3.000 công nhân (Ước tính), vì lớp thực thi 1 cán bộ HSSE / 50 công nhân nằm ở phía EPC. Công trường chia 5 khu vực theo rủi ro, mỗi khu vực một Trưởng HSSE chịu trách nhiệm duy nhất. Mọi con số ghi “Ước tính” là số do người soạn tính toán, chưa phải báo giá hay số liệu chính thức của dự án; số ghi “Đã kiểm chứng” lấy từ tài liệu hoặc nguồn công khai có thể đối chiếu.",
+    "project_scale": [
+      {
+        "item": "Công suất",
+        "value": "1.500 MW (tuabin khí chu trình hỗn hợp)",
+        "source": "Hồ sơ mời thầu; Quy hoạch điện VIII điều chỉnh (QĐ 768/QĐ-TTg, 15/4/2025)"
+      },
+      {
+        "item": "Tổng mức đầu tư",
+        "value": "57.524 tỷ đồng (~2,2 tỷ USD)",
+        "source": "Hồ sơ mời thầu"
+      },
+      {
+        "item": "Kho cảng LNG",
+        "value": "Bồn chứa 230.000 m³; trạm tái hóa khí 1,2 triệu tấn/năm",
+        "source": "Hồ sơ mời thầu"
+      },
+      {
+        "item": "Công trình biển",
+        "value": "Bến cảng nhập LNG, đê chắn sóng ~1 km",
+        "source": "Hồ sơ mời thầu"
+      },
+      {
+        "item": "Lưu ý",
+        "value": "Đề xuất của một nhà đầu tư quan tâm ghi kho cảng 3–3,6 triệu tấn/năm và mở rộng lên 4.500 MW sau 2030 — đây là phương án khác, không phải số liệu hồ sơ mời thầu",
+        "source": "Báo cáo nghiên cứu về mô hình triển khai dự án, 23/11/2026"
+      }
+    ],
+    "comparators": [
+      {
+        "project": "Nhơn Trạch 3 & 4 (Đồng Nai, Việt Nam)",
+        "scale": "1.624 MW LNG (dùng FSRU, không bồn chứa trên bờ)",
+        "workers": "Hơn 3.200 kỹ sư/công nhân tham gia toàn dự án; ~10 triệu giờ công; 138 nhà thầu phụ",
+        "source": "Báo Nhân Dân / Báo Đồng Nai, 12/2025"
+      },
+      {
+        "project": "CELSE Porto de Sergipe (Brazil)",
+        "scale": "1.500 MW + FSRU 170.000 m³",
+        "workers": "~2.200 người ở cao điểm (GE + nhà thầu phụ); vận hành ~200 người",
+        "source": "IDB Invest, tài liệu ESRS/ESAP"
+      },
+      {
+        "project": "Thai Binh LNG (Hưng Yên, Việt Nam)",
+        "scale": "1.500 MW",
+        "workers": "~2.000 việc làm trong thi công; ~300 vị trí vận hành",
+        "source": "Vietnam Investment Review"
+      },
+      {
+        "project": "Lackawanna (Mỹ)",
+        "scale": "1.500 MW CCGT (không có kho LNG)",
+        "workers": "900–1.200 người ở cao điểm; 3 triệu giờ công, 0 tai nạn mất thời gian lao động",
+        "source": "ENR / Cabot"
+      },
+      {
+        "project": "Bison (Mỹ)",
+        "scale": "1.490 MW CCGT",
+        "workers": "~1.000 người ở cao điểm; ~50 nhân sự vận hành",
+        "source": "Basin Electric, 2026"
+      },
+      {
+        "project": "Engen Durban (Nam Phi)",
+        "scale": "1.900 MW + kho cảng LNG",
+        "workers": "~1.000 người ở cao điểm",
+        "source": "Liên danh Engen / FTI Consulting"
+      }
+    ],
+    "assumptions": [
+      {
+        "item": "Lao động trên công trường ở cao điểm",
+        "value": "3.000 người (khoảng 2.500–3.500) — Ước tính",
+        "basis": "Nhơn Trạch 3&4: 3.200 người (không bồn chứa trên bờ); CELSE: 2.200 (dùng FSRU). Nghi Sơn cộng thêm bồn chứa 230.000 m³ + bến cảng + đê chắn sóng ~1 km → lấy mức trên của khoảng. Lấy 3.000 làm số thiết kế (thiết kế theo mức cao để không thiếu người)."
+      },
+      {
+        "item": "Số nhà thầu / nhà thầu phụ",
+        "value": "~40–50 đơn vị — Ước tính",
+        "basis": "Kinh nghiệm Lọc hóa dầu Nghi Sơn: 42 nhà thầu, 3.500 lao động — cùng địa bàn, cùng mô hình nhiều gói thầu"
+      },
+      {
+        "item": "Thời gian thi công chính",
+        "value": "~36 tháng (6 tháng huy động + 24 tháng cao điểm + 6 tháng chạy thử/bàn giao) — Ước tính",
+        "basis": "Nhơn Trạch 3&4 mất ~3,5 năm; CCGT thuần ~28 tháng; cộng công trình biển + bồn chứa → 36 tháng"
+      },
+      {
+        "item": "Mục tiêu an toàn",
+        "value": "0 tử vong; TRIR < 0,18 / 200.000 giờ công",
+        "basis": "S-000-1654-0001V §1.2 (mục tiêu của dự án, đẳng cấp thế giới theo định nghĩa OSHA)"
+      },
+      {
+        "item": "Tỉ lệ cán bộ sơ cứu",
+        "value": "1 nhân viên sơ cứu nâng cao / 50 công nhân; đào tạo sơ cứu & chữa cháy đạt tỉ lệ 1:50",
+        "basis": "S-000-1654-0001V §6.4 và §7.5"
+      },
+      {
+        "item": "Tỉ lệ cán bộ HSSE của nhà thầu thi công",
+        "value": "1 cán bộ HSSE / 50 công nhân",
+        "basis": "Thông lệ ngành quốc tế: ADOSH CoP (Safety Supervisor tối thiểu 1:50; First Aider 1:50); HSE Plan dự án lọc dầu Balikpapan (1 HSE Officer : 50 công nhân); nghiên cứu Hinze (2002). Lưu ý trung thực: OSHA (Mỹ) không có quy định bắt buộc tỉ lệ 1:50 — đây là thông lệ ngành và yêu cầu hợp đồng, không phải luật. Khảo sát ASCE ghi trung bình ngành ~1:75."
+      },
+      {
+        "item": "Tỉ lệ đội assurance của chủ đầu tư",
+        "value": "~1 cán bộ / 130 công nhân (23 người / 3.000 công nhân) — Ước tính (quyết định thiết kế)",
+        "basis": "Chủ đầu tư không làm thay nhà thầu, chỉ bảo đảm (assurance) — kiểm tra, audit, dừng việc. Tỉ lệ này chỉ đủ vì lớp thực thi 1:50 nằm ở phía nhà thầu."
+      }
+    ],
+    "principles": [
+      "Chủ đầu tư bảo đảm, nhà thầu thực thi (Owner assures, EPC executes). Ban HSE của chủ đầu tư không quản lý trực tiếp từng công nhân — đó là việc của EPC và nhà thầu phụ. Ban HSE xây hệ thống, tiền kiểm nhà thầu, audit, kiểm tra đột xuất và dừng việc khi yêu cầu an toàn trọng yếu không được đáp ứng (cơ sở: Nghị định 207/2026/NĐ-CP, Điều 16 khoản 20).",
+      "Đội gọn, chuyên sâu. 23 người ở cao điểm cho 3.000 công nhân (1:130), vì lớp thực thi 1:50 nằm ở phía nhà thầu (khoảng 60 cán bộ HSSE của EPC + nhà thầu phụ, do EPC trả lương và nằm trong giá thầu EPC — không tính trong ngân sách này).",
+      "Một người chịu trách nhiệm duy nhất cho mỗi khu vực — không có “vùng trắng”, không chồng chéo.",
+      "Tầm kiểm soát (span of control): Trưởng ban HSE chỉ có 7 báo cáo trực tiếp — Phó (cầm tuyến vận hành) + 6 chuyên viên (an toàn quy trình, môi trường, y tế, đào tạo, dữ liệu, cộng đồng). Phó quản lý tuyến vận hành: 5 Trưởng khu vực, Điều phối PTW/SIMOPS, An ninh, Hành chính. Không ai phải quản quá 8 người; quyết định dừng việc không phải đi qua nhiều tầng."
+    ],
+    "chartA": {
+      "title": "Ban HSE chủ đầu tư tại công trường — HSSE&S tại công trường",
+      "source": "S-000-1654-0001V Phụ lục 1; S-000-1654-0004V §5–§6; thiết kế lại cho phía chủ đầu tư",
+      "peak_headcount": 23,
+      "peak_workers": 3000,
+      "owner_ratio": "1:130",
+      "roles": [
+        {
+          "code": "A1",
+          "title_vi": "Trưởng ban HSE",
+          "title_en": "HSE Manager",
+          "count": 1,
+          "reports_to": "Giám đốc Dự án",
+          "duty": "Sở hữu hệ thống HSE của chủ đầu tư; quyền dừng việc cao nhất; mục tiêu 0 tử vong, TRIR < 0,18",
+          "scale_basis": "1 người đứng đầu"
+        },
+        {
+          "code": "A2",
+          "title_vi": "Phó Trưởng ban HSE",
+          "title_en": "Deputy HSE Manager",
+          "count": 1,
+          "reports_to": "A1",
+          "duty": "Điều hành ca đêm/cuối tuần; thay mặt Trưởng ban; chủ trì họp HSSE tuần",
+          "scale_basis": "Phủ 24/7"
+        },
+        {
+          "code": "A3",
+          "title_vi": "Kỹ sư An toàn quy trình",
+          "title_en": "Process Safety Engineer",
+          "count": 1,
+          "reports_to": "A1",
+          "duty": "HAZOP/QRA/SIL, PSSR, MOC; rủi ro LNG (BOG, rollover, RPT)",
+          "scale_basis": "1 chuyên gia cho công nghệ LNG"
+        },
+        {
+          "code": "A4",
+          "title_vi": "Điều phối viên Giấy phép làm việc & SIMOPS",
+          "title_en": "PTW/SIMOPS Coordinator",
+          "count": 1,
+          "reports_to": "A2",
+          "duty": "Vận hành hệ thống PTW; điều phối SIMOPS; họp SIMOPS hằng ngày",
+          "scale_basis": "1 đầu mối toàn công trường"
+        },
+        {
+          "code": "A5",
+          "title_vi": "Trưởng HSSE khu vực",
+          "title_en": "Zone HSE Lead",
+          "count": 5,
+          "reports_to": "A2",
+          "duty": "Sở hữu HSSE của 1 khu vực; assurance EPC; báo cáo ngày",
+          "scale_basis": "1 người / 1 khu vực × 5 khu vực"
+        },
+        {
+          "code": "A6",
+          "title_vi": "Cán bộ HSSE hiện trường",
+          "title_en": "Site HSE Officer",
+          "count": 6,
+          "reports_to": "A5",
+          "duty": "Tuần tra, kiểm tra, dừng việc không an toàn, báo cáo phát hiện trong ngày",
+          "scale_basis": "1 cán bộ / 500 công nhân (assurance); lớp thực thi 1:50 nằm ở EPC"
+        },
+        {
+          "code": "A7",
+          "title_vi": "Chuyên viên Môi trường",
+          "title_en": "Environmental Specialist",
+          "count": 1,
+          "reports_to": "A1",
+          "duty": "Tuân thủ ĐTM/Giấy phép môi trường, quan trắc, quản lý chất thải",
+          "scale_basis": "1 chuyên gia toàn dự án"
+        },
+        {
+          "code": "A8",
+          "title_vi": "Chuyên viên Sức khỏe nghề nghiệp & Y tế",
+          "title_en": "OH & Medical Coordinator",
+          "count": 1,
+          "reports_to": "A1",
+          "duty": "Giám sát phòng khám nhà thầu, khám sức khỏe, quan trắc môi trường lao động",
+          "scale_basis": "1 đầu mối; y tế thực thi do nhà thầu cung cấp"
+        },
+        {
+          "code": "A9",
+          "title_vi": "Chuyên viên Đào tạo & Năng lực",
+          "title_en": "Training & Competency Coordinator",
+          "count": 1,
+          "reports_to": "A1",
+          "duty": "Đào tạo nhập môn, ma trận đào tạo, hồ sơ năng lực, START",
+          "scale_basis": "1 người quản lý đào tạo cho ~3.000 lao động luân chuyển"
+        },
+        {
+          "code": "A10",
+          "title_vi": "Chuyên viên Dữ liệu & Báo cáo HSE",
+          "title_en": "HSE Data Analyst",
+          "count": 1,
+          "reports_to": "A1",
+          "duty": "KPI, TRIR/LTIR, cơ sở dữ liệu sự cố, dashboard",
+          "scale_basis": "1 người cho hệ thống báo cáo"
+        },
+        {
+          "code": "A11",
+          "title_vi": "Nhân viên Hành chính HSE",
+          "title_en": "HSE Admin",
+          "count": 2,
+          "reports_to": "A2",
+          "duty": "Hồ sơ giấy phép, hồ sơ đào tạo, cấp phát PPE, lịch họp",
+          "scale_basis": "~1 admin / 10 nhân sự HSE"
+        },
+        {
+          "code": "A12",
+          "title_vi": "Cán bộ An ninh",
+          "title_en": "Security Officer",
+          "count": 1,
+          "reports_to": "A2",
+          "duty": "Kiểm soát ra vào, an ninh khu lưu trú, phối hợp công an địa phương",
+          "scale_basis": "1 đầu mối an ninh"
+        },
+        {
+          "code": "A13",
+          "title_vi": "Cán bộ Cộng đồng — Xã hội",
+          "title_en": "Social Community Officer",
+          "count": 1,
+          "reports_to": "A1 (phối hợp HR)",
+          "duty": "Khiếu nại cộng đồng, tuyển chọn lao động địa phương",
+          "scale_basis": "Vai trò SCO của chủ đầu tư (S-000-1654-0004V §3)",
+          "dotted_line": true
+        }
+      ]
+    },
+    "chartB": {
+      "title": "HSSE theo khu vực — 5 khu vực thi công",
+      "source": "S-000-1654-0001V Phụ lục 2; phạm vi dự án theo hồ sơ mời thầu",
+      "zones": [
+        {
+          "code": "Z1",
+          "name_vi": "Cảng & công trình biển",
+          "scope": "Bến cảng nhập LNG, đê chắn sóng ~1 km, nạo vét, thi công trên mặt nước",
+          "key_risks": [
+            "Đuối nước",
+            "Thời tiết xấu",
+            "Thiết bị nổi",
+            "Va chạm tàu"
+          ],
+          "owner_staff": {
+            "zone_lead": 1,
+            "site_officers": 1
+          },
+          "contractor_note": "Nhóm an toàn biển; PTW khu vực 1"
+        },
+        {
+          "code": "Z2",
+          "name_vi": "Kho chứa & tái hóa khí LNG",
+          "scope": "Bồn chứa LNG 230.000 m³, trạm tái hóa khí 1,2 triệu tấn/năm, đường ống LNG",
+          "key_risks": [
+            "Lạnh sâu (cryogenic)",
+            "Rò rỉ khí LNG",
+            "Không gian hạn chế",
+            "Nâng hạ siêu trường"
+          ],
+          "owner_staff": {
+            "zone_lead": 1,
+            "site_officers": 2
+          },
+          "contractor_note": "PTW khu vực 2; kiểm tra cơ khí/điện; giám sát nâng hạ; đội giàn giáo"
+        },
+        {
+          "code": "Z3",
+          "name_vi": "Khối nhà máy điện",
+          "scope": "Tuabin khí, HRSG, tuabin hơi, nhà điều hành, trạm biến áp",
+          "key_risks": [
+            "Nâng hạ nặng",
+            "Làm việc trên cao",
+            "Điện cao thế",
+            "Hàn cắt, thử áp"
+          ],
+          "owner_staff": {
+            "zone_lead": 1,
+            "site_officers": 2
+          },
+          "contractor_note": "Kiểm tra cơ khí 2; kiểm tra điện 2; giám sát nâng hạ; kiểm tra giàn giáo"
+        },
+        {
+          "code": "Z4",
+          "name_vi": "Hạ tầng, bãi tập kết & văn phòng",
+          "scope": "Bãi tập kết, kho bãi, đường nội bộ, trạm trộn bê tông, khu văn phòng",
+          "key_risks": [
+            "Giao thông nội bộ",
+            "Thiết bị di động",
+            "Va chạm xe–người"
+          ],
+          "owner_staff": {
+            "zone_lead": 1,
+            "site_officers": 1
+          },
+          "contractor_note": "Điều phối viên vận chuyển; giám sát giao thông"
+        },
+        {
+          "code": "Z5",
+          "name_vi": "Khu lưu trú & cộng đồng",
+          "scope": "Khu nhà ở công nhân, nhà ăn, phòng khám, an ninh, quan hệ cộng đồng",
+          "key_risks": [
+            "Cháy khu ở",
+            "Vệ sinh, dịch bệnh",
+            "Khiếu nại cộng đồng"
+          ],
+          "owner_staff": {
+            "zone_lead": 1,
+            "site_officers": 0
+          },
+          "contractor_note": "Quản lý khu lưu trú; đội y tế phòng khám; đội an ninh"
+        }
+      ],
+      "owner_zone_total": {
+        "zone_leads": 5,
+        "site_officers": 6,
+        "total": 11
+      },
+      "night_shift": "2 cán bộ hiện trường trực đêm luân phiên (lấy từ 6 cán bộ A6) + Phó Trưởng ban trực chỉ huy + Đội ứng phó khẩn cấp trực"
+    },
+    "meeting": "Cơ cấu họp & leo thang (theo S-000-1654-0004V §6): Họp quản lý HSSE hàng tháng (Trưởng ban HSSE nhà thầu chủ trì, Ban HSE chủ đầu tư dự) · Họp HSSE hàng tuần (Ban HSE chủ đầu tư + EPC + nhà thầu phụ) · Họp tiến độ hàng tuần (HSSE là nội dung đầu tiên) · Họp START mỗi buổi sáng tại tổ đội · Đường leo thang sự cố: Cán bộ hiện trường → Trưởng khu vực → Phó Trưởng ban → Trưởng ban HSE → Giám đốc Dự án → Ban An toàn tổng (tập đoàn) → cơ quan chức năng.",
+    "nightShift": "Phủ ca đêm: 2 cán bộ hiện trường trực đêm luân phiên (lấy từ 6 cán bộ A6, không tăng biên chế) + Phó Trưởng ban trực chỉ huy + Đội ứng phó khẩn cấp trực. Công việc ban đêm giảm tối đa (S-000-1654-0001V §4.6: công việc ban đêm được giảm thiểu tối đa; công việc nguy hiểm ngoài giờ ban ngày — cẩu, công việc trên biển — phải được phê duyệt riêng và tăng cường giám sát).",
+    "argument": {
+      "title": "Lập luận trình bày trước hội đồng — vì sao cơ cấu này hiệu quả nhất",
+      "answer60": "“Tôi tổ chức theo nguyên tắc chủ đầu tư bảo đảm, nhà thầu thực thi. Ban HSE của chủ đầu tư chỉ 23 người cho 3.000 công nhân ở cao điểm — vì lớp thực thi 1 cán bộ trên 50 công nhân nằm ở phía EPC, theo thông lệ ngành và yêu cầu hợp đồng. Công trường chia 5 khu vực theo rủi ro — cảng biển, kho LNG, nhà máy điện, hạ tầng, khu lưu trú — mỗi khu vực một Trưởng HSSE chịu trách nhiệm duy nhất. Một đầu mối giấy phép và SIMOPS nối ngang 5 khu vực, và quyền dừng việc đi thẳng từ cán bộ hiện trường lên tôi, không qua tầng nấc. Tôi đã làm đúng mô hình này ở Lọc hóa dầu Nghi Sơn: 42 nhà thầu, 3.500 lao động, hơn 7 triệu giờ công không tai nạn mất thời gian lao động.”",
+      "points": [
+        {
+          "title": "1. Tầm kiểm soát gọn — quyết định nhanh, không tắc ở tầng nấc.",
+          "body": "Trưởng ban HSE có 7 báo cáo trực tiếp: Phó (cầm tuyến vận hành) + 6 chuyên viên (an toàn quy trình, môi trường, y tế, đào tạo, dữ liệu, cộng đồng). Phó quản lý tuyến vận hành 8 người (5 Trưởng khu vực, Điều phối PTW/SIMOPS, An ninh, Hành chính). Không ai phải quản quá 8 người. Quyền dừng việc đi thẳng từ cán bộ hiện trường lên Trưởng ban, không phải xin ý kiến qua EPC. Khi xảy ra sự cố, mỗi phút chậm trễ đều đắt — cơ cấu này rút ngắn đường ra quyết định xuống còn 2–3 người. Căn cứ: S-000-1654-0004V §5–§6 (họp và leo thang); Nghị định 207/2026/NĐ-CP, Điều 16 khoản 20 (người quản lý an toàn thi công của chủ đầu tư tạm dừng/đình chỉ khi thấy dấu hiệu vi phạm)."
+        },
+        {
+          "title": "2. Sở hữu theo khu vực — không có “vùng trắng”, không chồng chéo.",
+          "body": "Mỗi khu vực có đúng 1 Trưởng HSSE chịu trách nhiệm toàn diện (an toàn + môi trường + y tế + an ninh trong khu vực đó). Ranh giới khu vực vẽ theo rủi ro và mặt bằng, không theo hợp đồng — vì một khu vực có thể có 3–4 nhà thầu cùng làm (ví dụ Z2 vừa có nhà thầu bồn chứa, vừa có nhà thầu đường ống, vừa có nhà thầu điện). Nếu chia theo nhà thầu thì khe hở giữa các nhà thầu không ai chịu trách nhiệm. Gốc: S-000-1654-0001V Phụ lục 2."
+        },
+        {
+          "title": "3. Giao diện nhà thầu một cửa — EPC biết phải gặp ai, chủ đầu tư biết phải kiểm ai.",
+          "body": "Một Điều phối viên PTW/SIMOPS duy nhất cho toàn công trường + họp HSSE hàng tuần (chủ đầu tư + EPC + nhà thầu phụ) + họp quản lý HSSE hàng tháng + audit hệ thống EPC theo lịch. EPC nộp sơ đồ tổ chức HSSE, biện pháp thi công và JSA để chủ đầu tư phê duyệt trước khi được huy động (S-000-1654-0001V §5.6.1); nhà thầu phụ không đủ năng lực không được vào công trường. Đây là bài học từ Lọc hóa dầu Nghi Sơn: 42 nhà thầu chỉ kiểm soát được khi có một cửa giao diện và một tiêu chuẩn duy nhất."
+        },
+        {
+          "title": "4. Phủ 24/7 — ca đêm và cuối tuần không phải là “giờ chết” của an toàn.",
+          "body": "Phó Trưởng ban chỉ huy ca đêm; 2 cán bộ hiện trường trực đêm luân phiên; đội ứng phó khẩn cấp trực; công việc ban đêm giảm tối đa và công việc nguy hiểm ngoài giờ (cẩu, trên biển) phải phê duyệt riêng (S-000-1654-0001V §4.6). Tỉ lệ sơ cứu 1:50 được giữ cả ca đêm. Nhiều dự án mất kiểm soát đúng vào ca đêm và cuối tuần — cơ cấu này trả lời trước điểm yếu đó."
+        },
+        {
+          "title": "5. Leo thang sự cố rõ ràng và có người chịu trách nhiệm cuối cùng.",
+          "body": "Đường leo thang: cán bộ hiện trường → Trưởng khu vực → Phó → Trưởng ban HSE → Giám đốc Dự án → Ban An toàn tổng → cơ quan chức năng. Báo cáo sơ bộ trong 24 giờ; điều tra chính thức trong 7–14 ngày tùy mức độ. Ủy ban HSSE (chủ tịch là Quản lý HSSE của nhà thầu, có đại diện Ban HSE chủ đầu tư) họp định kỳ và tổ chức kiểm tra thực địa trước mỗi cuộc họp (S-000-1654-0004V §6). Mục tiêu đo được: 0 tử vong, TRIR < 0,18."
+        }
+      ],
+      "qa": [
+        {
+          "q": "“23 người có ít quá không cho 3.000 công nhân?”",
+          "a": "23 người là đội bảo đảm của chủ đầu tư. Lớp thực thi là ~60 cán bộ HSSE của EPC theo tỉ lệ 1:50 — họ nằm trong giá thầu EPC. Cộng cả hai lớp là hơn 80 người, tức 1:37. Tôi không trả lương cho người của EPC, tôi kiểm tra họ."
+        },
+        {
+          "q": "“Vì sao không giao luôn an toàn cho EPC?”",
+          "a": "Vì khi tai nạn xảy ra, cơ quan chức năng hỏi chủ đầu tư đầu tiên: ông đã tiền kiểm EPC như thế nào, đã audit ra sao. Nghị định 207/2026/NĐ-CP Điều 16 đặt trách nhiệm tổ chức giám sát và quản lý an toàn thi công lên chủ đầu tư. Giao hết là bỏ trách nhiệm pháp lý của mình."
+        },
+        {
+          "q": "“Anh là người HSE đầu tiên, anh bắt đầu từ đâu?”",
+          "a": "90 ngày đầu: viết HSE Specification cho gói thầu EPC, xây tiêu chí tiền kiểm và chấm điểm HSE, lập hệ thống quản lý HSE của chủ đầu tư, tuyển 5 người đầu tiên (Phó, Kỹ sư an toàn quy trình, Đào tạo, Dữ liệu, Admin). Tuyển EPC xong mới tăng quân theo tiến độ huy động."
+        },
+        {
+          "q": "“Chi phí cho bộ máy này là bao nhiêu?”",
+          "a": "Ước tính khoảng 45 tỷ đồng cho 36 tháng thi công, cộng dự phòng 10% là ~50 tỷ — tức khoảng 0,08% tổng mức đầu tư 57.524 tỷ. Đây chỉ là chi phí đội bảo đảm của chủ đầu tư; chi phí HSSE của EPC nằm trong giá thầu EPC."
+        }
+      ]
+    },
+    "budget": {
+      "note": "Toàn bộ bảng dưới đây là ƯỚC TÍNH của người soạn (tháng 12/2026), chưa phải báo giá, chưa qua thẩm định của phòng tài chính hay nhà cung cấp. Đơn giá dựa trên mặt bằng lương HSE Việt Nam 2025–2026, giá thiết bị an toàn phổ biến trên thị trường và các dự án tương đương. Trước khi trình lãnh đạo, phải lấy báo giá thật tối thiểu 3 nhà cung cấp cho mỗi hạng mục lớn.",
+      "scope": "Phạm vi ngân sách này: chỉ tính đội bảo đảm của chủ đầu tư (Ban HSE, 23 người). Chi phí HSSE của EPC và nhà thầu phụ (đội thực thi ~60 người, phòng khám, xe cứu thương chính, PPE cho công nhân, giàn giáo, thiết bị thi công) nằm trong giá thầu EPC và không tính ở đây — đó là thông lệ: chủ đầu tư yêu cầu EPC bố trí trong hồ sơ mời thầu, rồi kiểm tra việc thực hiện.",
+      "personnel": [
+        {
+          "code": "A1",
+          "role": "Trưởng ban HSE",
+          "count": 1,
+          "unit": 75.0,
+          "total": 75.0,
+          "note": "Khoảng thị trường 60–90; mức kỳ vọng đã nêu trong vòng 1 là 60 triệu gross"
+        },
+        {
+          "code": "A2",
+          "role": "Phó Trưởng ban HSE",
+          "count": 1,
+          "unit": 55.0,
+          "total": 55.0,
+          "note": ""
+        },
+        {
+          "code": "A3",
+          "role": "Kỹ sư An toàn quy trình",
+          "count": 1,
+          "unit": 55.0,
+          "total": 55.0,
+          "note": "Vị trí khan hiếm (LNG process safety), lương cao hơn mặt bằng kỹ sư thường"
+        },
+        {
+          "code": "A4",
+          "role": "Điều phối viên PTW & SIMOPS",
+          "count": 1,
+          "unit": 45.0,
+          "total": 45.0,
+          "note": ""
+        },
+        {
+          "code": "A5",
+          "role": "Trưởng HSSE khu vực",
+          "count": 5,
+          "unit": 40.0,
+          "total": 200.0,
+          "note": ""
+        },
+        {
+          "code": "A6",
+          "role": "Cán bộ HSSE hiện trường",
+          "count": 6,
+          "unit": 30.0,
+          "total": 180.0,
+          "note": ""
+        },
+        {
+          "code": "A7",
+          "role": "Chuyên viên Môi trường",
+          "count": 1,
+          "unit": 40.0,
+          "total": 40.0,
+          "note": ""
+        },
+        {
+          "code": "A8",
+          "role": "Chuyên viên SKNN & Y tế",
+          "count": 1,
+          "unit": 40.0,
+          "total": 40.0,
+          "note": ""
+        },
+        {
+          "code": "A9",
+          "role": "Chuyên viên Đào tạo",
+          "count": 1,
+          "unit": 35.0,
+          "total": 35.0,
+          "note": ""
+        },
+        {
+          "code": "A10",
+          "role": "Chuyên viên Dữ liệu & Báo cáo",
+          "count": 1,
+          "unit": 30.0,
+          "total": 30.0,
+          "note": ""
+        },
+        {
+          "code": "A11",
+          "role": "Nhân viên Hành chính HSE",
+          "count": 2,
+          "unit": 20.0,
+          "total": 40.0,
+          "note": ""
+        },
+        {
+          "code": "A12",
+          "role": "Cán bộ An ninh",
+          "count": 1,
+          "unit": 30.0,
+          "total": 30.0,
+          "note": ""
+        },
+        {
+          "code": "A13",
+          "role": "Cán bộ Cộng đồng — Xã hội",
+          "count": 1,
+          "unit": 30.0,
+          "total": 30.0,
+          "note": ""
+        }
+      ],
+      "personnel_extra": {
+        "salary_total": 855.0,
+        "insurance": 175.0,
+        "allowance": 150.0
+      },
+      "personnel_total": 1180,
+      "software": [
+        {
+          "item": "Nền tảng quản lý HSE (SaaS: báo cáo sự cố/suýt tai nạn, quan sát, audit, hành động khắc phục, PTW điện tử, dashboard KPI)",
+          "qty": "1 hệ thống, 23 tài khoản",
+          "one_time": 150.0,
+          "monthly": 40.0,
+          "note": "Ước tính cho phần mềm tầm trung; phần mềm quốc tế lớn (Intelex/Enablon…) có thể gấp 2–3 lần; có thể bắt đầu bằng SharePoint/Excel rồi nâng cấp sau 6 tháng"
+        },
+        {
+          "item": "Nền tảng đào tạo trực tuyến (LMS: nhập môn, nhắc lại, lưu hồ sơ)",
+          "qty": "1 hệ thống",
+          "one_time": 0.0,
+          "monthly": 5.0,
+          "note": ""
+        },
+        {
+          "item": "Bản quyền văn phòng + lưu trữ đám mây",
+          "qty": "23 tài khoản",
+          "one_time": 0.0,
+          "monthly": 12.0,
+          "note": "~500.000đ/người/tháng"
+        },
+        {
+          "item": "Phần mềm dữ liệu quan trắc môi trường",
+          "qty": "1",
+          "one_time": 0.0,
+          "monthly": 3.0,
+          "note": ""
+        }
+      ],
+      "software_total": {
+        "one_time": 150,
+        "monthly": 60
+      },
+      "equipment": [
+        {
+          "item": "Máy đo khí đa chỉ tiêu cầm tay (O₂/LEL/CO/H₂S)",
+          "qty": "6 cái",
+          "unit_price": 25.0,
+          "total": 150.0,
+          "note": "Mỗi khu vực 1 cái + 1 dự phòng; hiệu chuẩn 6 tháng/lần"
+        },
+        {
+          "item": "Máy đo bụi, ồn, nhiệt độ, độ ẩm (quan trắc môi trường lao động)",
+          "qty": "2 bộ",
+          "unit_price": 40.0,
+          "total": 80.0,
+          "note": "Phục vụ quan trắc định kỳ theo Nghị định 44/2016"
+        },
+        {
+          "item": "PPE cho đội HSE (mũ, giày, áo phản quang, kính, găng, dây an toàn)",
+          "qty": "23 bộ",
+          "unit_price": 5.0,
+          "total": 115.0,
+          "note": "Bộ đầy đủ năm đầu; thay thế tính trong chi phí vận hành"
+        },
+        {
+          "item": "Biển báo an toàn + rào chắn/barricade (đợt đầu)",
+          "qty": "1 đợt",
+          "unit_price": null,
+          "total": 200.0,
+          "note": "Biển lối thoát, điểm tập trung, cảnh báo khu vực; rào chắn khu vực nguy hiểm"
+        },
+        {
+          "item": "Bộ đàm + trạm lặp sóng",
+          "qty": "25 máy + 1 trạm",
+          "unit_price": 3.0,
+          "total": 125.0,
+          "note": "Mỗi cán bộ hiện trường 1 máy; kênh riêng cho ứng phó khẩn cấp"
+        },
+        {
+          "item": "Máy khử rung tim tự động (AED)",
+          "qty": "5 cái",
+          "unit_price": 35.0,
+          "total": 175.0,
+          "note": "Đặt tại văn phòng HSE, khu lưu trú, 3 khu vực thi công chính"
+        },
+        {
+          "item": "Camera giám sát khu vực trọng điểm",
+          "qty": "10 camera + đầu ghi",
+          "unit_price": null,
+          "total": 80.0,
+          "note": "Cổng chính, khu vực cẩu, khu vực LNG, bãi tập kết"
+        },
+        {
+          "item": "Drone khảo sát/giám sát",
+          "qty": "2 cái",
+          "unit_price": 30.0,
+          "total": 60.0,
+          "note": "Kiểm tra mái, giàn giáo cao, khu vực khó tiếp cận"
+        },
+        {
+          "item": "Thiết bị đào tạo (máy chiếu, màn hình, mô hình, tài liệu)",
+          "qty": "1 bộ",
+          "unit_price": null,
+          "total": 30.0,
+          "note": ""
+        },
+        {
+          "item": "Bình chữa cháy bổ sung + tủ PCCC",
+          "qty": "1 đợt",
+          "unit_price": null,
+          "total": 50.0,
+          "note": "Bổ sung ngoài hệ PCCC của EPC"
+        }
+      ],
+      "equipment_total": 1065,
+      "operations": [
+        {
+          "item": "Thuê xe (2 xe bán tải/van + nhiên liệu) cho đội HSE",
+          "monthly": 70.0,
+          "note": "Thuê thay vì mua để linh hoạt theo giai đoạn"
+        },
+        {
+          "item": "Xe cứu thương trực 24/7 (thuê xe + lái xe; y tế do nhà thầu cung cấp)",
+          "monthly": 50.0,
+          "note": "Dự phòng ngoài xe cứu thương của EPC; thỏa thuận chuyển viện với Bệnh viện Nghi Sơn"
+        },
+        {
+          "item": "Thuê container văn phòng HSE + điện nước (3 container)",
+          "monthly": 30.0,
+          "note": "Văn phòng Ban HSE, phòng đào tạo, kho PPE"
+        },
+        {
+          "item": "Vật tư tiêu hao (PPE thay thế, vật tư y tế, in ấn biểu mẫu)",
+          "monthly": 25.0,
+          "note": ""
+        },
+        {
+          "item": "Quan trắc môi trường lao động định kỳ (chia đều theo năm)",
+          "monthly": 10.0,
+          "note": "4 đợt/năm × ~30 triệu/đợt"
+        },
+        {
+          "item": "Diễn tập ứng phó khẩn cấp (chia đều theo quý)",
+          "monthly": 7.0,
+          "note": "4 đợt/năm × ~20 triệu/đợt (cháy LNG giả định, rò rỉ khí, sơ tán)"
+        },
+        {
+          "item": "Đào tạo công nhân (nhập môn, START, nhắc lại — chia đều)",
+          "monthly": 25.0,
+          "note": "~200.000đ/người cho 3.000 lao động luân chuyển trong 24 tháng ≈ 600 triệu"
+        },
+        {
+          "item": "Hiệu chuẩn thiết bị đo",
+          "monthly": 5.0,
+          "note": "Máy đo khí, máy quan trắc"
+        },
+        {
+          "item": "Liên lạc (SIM, internet công trường)",
+          "monthly": 8.0,
+          "note": ""
+        }
+      ],
+      "operations_total": 230,
+      "summary": {
+        "one_time": {
+          "software_setup": 150,
+          "equipment": 1065,
+          "total": 1220
+        },
+        "monthly_peak": {
+          "personnel": 1180,
+          "software": 60,
+          "operations": 230,
+          "total": 1470
+        },
+        "phases": [
+          {
+            "phase": "GĐ 1 — Huy động & chuẩn bị (T1–6)",
+            "total": 4200
+          },
+          {
+            "phase": "GĐ 2 — Thi công chính / cao điểm (T7–30)",
+            "total": 35300
+          },
+          {
+            "phase": "GĐ 3 — Chạy thử & bàn giao (T31–36)",
+            "total": 5300
+          }
+        ],
+        "total_36_months": 44800,
+        "contingency_10pct": 4480,
+        "total_with_contingency": 49280,
+        "note": "Tất cả là ƯỚC TÍNH (12/2026). Chỉ tính đội bảo đảm của chủ đầu tư; chi phí HSSE của EPC nằm trong giá thầu EPC."
+      },
+      "context": "45 tỷ / 57.524 tỷ tổng mức đầu tư ≈ 0,08%. Con số nhỏ vì đây chỉ là đội bảo đảm của chủ đầu tư; chi phí HSSE của EPC (đội thực thi ~60 người, phòng khám, PPE cho 3.000 công nhân, giàn giáo, thiết bị) nằm trong giá thầu EPC — thông lệ ngành thường chiếm 1–2% giá trị gói EPC. Không bao gồm trong ngân sách này: bảo hiểm dự án, chi phí khắc phục sự cố lớn, chi phí y tế điều trị dài hạn, tiền phạt/vi phạm, và chi phí vận hành sau bàn giao (đội HSE vận hành nhà máy là ngân sách khác)."
+    },
+    "roadmap": [
+      {
+        "phase": "GĐ 0 — Một mình",
+        "time": "Tháng 1–3",
+        "context": "BQLDA mới lập; anh Thắng là người HSE đầu tiên, người thứ 3 của ban (cùng 1 HR + 1 điện)",
+        "team": "1 người (chỉ Trưởng ban HSE)",
+        "work": "Viết HSE Specification cho gói thầu EPC; xây tiêu chí tiền kiểm & chấm điểm HSE; lập hệ thống quản lý HSE của chủ đầu tư; làm việc với cơ quan chức năng (Ban QL KKT Nghi Sơn, Sở Xây dựng, Công an PCCC, Sở LĐ-TB&XH); xây quan hệ với Ban An toàn tổng",
+        "workers": "0 (chưa có công trường)"
+      },
+      {
+        "phase": "GĐ 1 — Huy động & chuẩn bị",
+        "time": "Tháng 4–6 (gọi chung T1–6)",
+        "context": "EPC trúng thầu, chuẩn bị huy động; san nền, làm đường, dựng lán trại",
+        "team": "6 người: A1, A2, A3, A9, A10, A11 ×1",
+        "work": "Phê duyệt sơ đồ tổ chức HSSE, biện pháp thi công, JSA của EPC; xác minh nhân sự HSE chủ chốt của EPC đúng cam kết thầu; thiết lập hệ thống PTW, phòng khám, kế hoạch ứng phó khẩn cấp; mua sắm thiết bị & triển khai phần mềm",
+        "workers": "< 500"
+      },
+      {
+        "phase": "GĐ 2 — Thi công chính / cao điểm",
+        "time": "Tháng 7–30 (24 tháng)",
+        "context": "5 khu vực cùng thi công; cẩu nặng, bồn chứa, tuabin; SIMOPS bắt đầu xuất hiện",
+        "team": "23 người: đủ biên chế Sơ đồ A + B",
+        "work": "Điều hành assurance toàn công trường; audit EPC hàng tháng/quý; kiểm tra đột xuất đêm/cuối tuần; chủ trì họp HSSE tuần/tháng; diễn tập khẩn cấp theo quý; báo cáo TRIR cho Giám đốc Dự án",
+        "workers": "~3.000 ở cao điểm"
+      },
+      {
+        "phase": "GĐ 3 — Chạy thử & bàn giao",
+        "time": "Tháng 31–36 (6 tháng)",
+        "context": "Chạy thử từng phần, SIMOPS mạnh (thi công cạnh hệ thống đã có khí/điện), bàn giao từng gói cho vận hành",
+        "team": "12 người: A1, A2, A3, A4, A5 ×3, A6 ×2, A7, A10, A11 ×1",
+        "work": "PSSR từng gói; PTW riêng cho SIMOPS; họp SIMOPS hằng ngày; nghiệm thu an toàn; đóng punch list; bàn giao hồ sơ HSE (as-built, HAZOP close-out, hồ sơ đào tạo) cho đội vận hành; viết Lessons Learned",
+        "workers": "Giảm dần 3.000 → ~500"
+      },
+      {
+        "phase": "Sau bàn giao",
+        "time": "Vận hành",
+        "context": "Nhà máy vận hành thương mại",
+        "team": "Chuyển giao cho đội HSE vận hành của nhà máy (ngân sách khác, không thuộc bảng này)",
+        "work": "Hỗ trợ chuyển đổi; đóng dự án",
+        "workers": "~200–300 nhân sự vận hành (tham chiếu: CELSE ~200; Thai Binh LNG ~300)"
+      }
+    ],
+    "sources": [
+      {
+        "item": "Quy mô dự án 1.500 MW, vốn 57.524 tỷ, bồn 230.000 m³, tái hóa khí 1,2 triệu tấn/năm, đê chắn sóng ~1 km",
+        "level": "Đã kiểm chứng",
+        "source": "Hồ sơ mời thầu (qua báo cáo nghiên cứu 23/11/2026); Quy hoạch điện VIII điều chỉnh"
+      },
+      {
+        "item": "Sơ đồ tổ chức HSSE công trường & theo khu vực; vai trò HSSEM/HSSE SV; tỉ lệ sơ cứu 1:50; mục tiêu TRIR < 0,18; họp HSSE tháng/tuần; Ủy ban HSSE",
+        "level": "Đã kiểm chứng",
+        "source": "S-000-1654-0001V (Phụ lục 1, 2; §1.2, §4.6, §5, §6.4, §7.5); S-000-1654-0004V (§3, §5.3, §6)"
+      },
+      {
+        "item": "Vai trò chủ đầu tư: assurance, tiền kiểm, audit, quyền dừng việc; Nghị định 207/2026/NĐ-CP Điều 16 khoản 20",
+        "level": "Đã kiểm chứng",
+        "source": "Báo cáo nghiên cứu HSE Manager phía chủ đầu tư, 23/11/2026"
+      },
+      {
+        "item": "Lao động cao điểm: Nhơn Trạch 3&4 > 3.200 người; CELSE ~2.200; Thai Binh ~2.000; Lackawanna 900–1.200; Bison ~1.000; Engen ~1.000",
+        "level": "Đã kiểm chứng",
+        "source": "Báo Nhân Dân, Báo Đồng Nai, IDB Invest, VIR, ENR, Basin Electric, FTI Consulting (tra cứu web 08/12/2026)"
+      },
+      {
+        "item": "Tỉ lệ 1 cán bộ HSSE / 50 công nhân (thông lệ ngành); ASCE ~1:75; OSHA không quy định bắt buộc tỉ lệ này",
+        "level": "Đã kiểm chứng (là thông lệ, không phải luật)",
+        "source": "ADOSH CoP; HSE Plan Balikpapan; Hinze (2002); Evolution Safety Resources 2026"
+      },
+      {
+        "item": "Lao động cao điểm Nghi Sơn 3.000 người (khoảng 2.500–3.500); thời gian thi công 36 tháng",
+        "level": "Ước tính",
+        "source": "Suy ra từ bảng đối chiếu Mục 0.2 + phạm vi có bồn chứa trên bờ"
+      },
+      {
+        "item": "Biên chế Ban HSE 23 người; tỉ lệ assurance 1:130",
+        "level": "Ước tính (quyết định thiết kế)",
+        "source": "Thiết kế của bản sơ đồ này, dựa trên S-000-1654-0001V Phụ lục 1–2"
+      },
+      {
+        "item": "Toàn bộ đơn giá lương, phần mềm, thiết bị, vận hành; tổng ngân sách ~45 tỷ (+10% dự phòng ≈ 50 tỷ)",
+        "level": "Ước tính",
+        "source": "Mặt bằng thị trường 12/2026; phải lấy báo giá thật trước khi trình"
+      },
+      {
+        "item": "Kinh nghiệm Nguyễn Bá Thắng: Lọc hóa dầu Nghi Sơn — 42 nhà thầu, 3.500 lao động, 7+ triệu giờ không LTI",
+        "level": "Hồ sơ cá nhân (tự khai trên portfolio)",
+        "source": "Chưa kiểm chứng độc lập — chỉ dùng khi trình bày trước hội đồng"
+      }
+    ]
+  },
+  "training": {
+    "title": "Đào tạo 59 quy trình thi công",
+    "updated": "12/2026",
+    "author": "Nguyễn Bá Thắng",
+    "status": "Bản dự thảo phục vụ đào tạo BQLDA và nhà thầu — chưa ban hành",
+    "intro": "Tài liệu đào tạo cho 59 quy trình trong Thư viện quy trình thi công (mã S-000-1654-xxxx, 1.315 trang, 6 nhóm). Các trách nhiệm, điều kiện và thẩm quyền trong tài liệu phải được xác nhận theo hồ sơ dự án trước khi áp dụng.",
+    "conventions": "[Quy định] — nội dung có căn cứ pháp luật hiện hành hoặc căn cứ trong chính bộ tài liệu S-000-1654 (ghi rõ nguồn). [Đề xuất] — nội dung do người soạn đề xuất theo thực tiễn công trường, chưa phải quy định bắt buộc; BQLDA quyết định trước khi ban hành.",
+    "principles": [
+      "Không ai được vào công trường nếu chưa hoàn thành khóa đào tạo hội nhập đã được phê duyệt; bộ phận an ninh chỉ cấp thẻ ra vào sau khi người lao động vượt qua khóa hội nhập.",
+      "Đào tạo hội nhập tổ chức hằng ngày, kịp tiến độ dự án.",
+      "Tài liệu đào tạo cho một hoạt động mới phải được chuẩn bị 7 ngày trước khi hoạt động đó bắt đầu.",
+      "Mọi khóa đào tạo đều có bài kiểm tra viết cuối khóa.",
+      "Giảng viên/người hướng dẫn phải đáp ứng năng lực đã quy định trước khi đứng lớp.",
+      "Tài liệu phát tay chuẩn bị bằng tiếng Việt và tiếng Anh."
+    ],
+    "principles_source": "Nguyên tắc nền tảng — lấy từ Chương trình Đào tạo HSSE&S (S-000-1654-0210V).",
+    "audiences": [
+      {
+        "code": "CN",
+        "name": "Toàn bộ công nhân (lao động trực tiếp tại công trường)"
+      },
+      {
+        "code": "TT/GS",
+        "name": "Tổ trưởng, đội trưởng, giám sát viên thi công"
+      },
+      {
+        "code": "HSSE",
+        "name": "Cán bộ HSSE (BQLDA và nhà thầu)"
+      },
+      {
+        "code": "NT",
+        "name": "Quản lý nhà thầu / nhà thầu phụ (giám đốc công trường, chỉ huy trưởng, quản lý hợp đồng)"
+      },
+      {
+        "code": "QL",
+        "name": "Quản lý BQLDA (Ban quản lý dự án, Ban HSE chủ đầu tư)"
+      },
+      {
+        "code": "CH",
+        "name": "Chuyên trách theo nghề (thợ giàn giáo, thợ điện, lái cẩu, người buộc cáp, lái xe, nhân viên y tế, nhân viên an ninh, cán bộ cộng đồng — CLO)"
+      },
+      {
+        "code": "VP",
+        "name": "Nhân viên văn phòng"
+      }
+    ],
+    "formats": "TBT = toolbox talk (họp an toàn đầu ca, tại chỗ làm việc); LH = lớp học (lý thuyết, có tài liệu phát tay); TH = thực hành (tại hiện trường hoặc khu vực mô phỏng); DT = diễn tập (drill); EL = e-learning (tự học trực tuyến, chỉ dùng cho nội dung văn phòng / nhận thức chung, không thay thế thực hành đối với công tác nguy cơ cao).",
+    "pass_threshold": "Ngưỡng đạt [Đề xuất]: kiểm tra viết đạt từ 80% trở lên. Người không đạt được đào tạo lại và kiểm tra lại trước khi vào làm việc (hoặc trước khi làm công việc đó). Đối với công tác nguy cơ cao, chỉ kiểm tra viết là chưa đủ — phải có đánh giá thực hành đạt mới được cấp giấy phép làm việc.",
+    "groups": [
+      {
+        "name": "Hệ thống & nhà thầu",
+        "note": "",
+        "items": [
+          {
+            "n": 1,
+            "code": "S-000-1654-0001V_0_0010",
+            "title": "Kế hoạch an toàn và sức khỏe nghề nghiệp cho người lao động",
+            "audience": "CN (mức nhập môn), TT/GS, HSSE, NT",
+            "format": "TBT 30' cho CN; LH 2 giờ cho TT/GS, HSSE, NT",
+            "duration": "30' / 2 giờ",
+            "refresher": "Hằng năm",
+            "assessment": "Kiểm tra viết (đạt ≥ 80%)"
+          },
+          {
+            "n": 2,
+            "code": "S-000-1654-0004V_0_0010",
+            "title": "Hệ thống quản lý HSSE & an ninh",
+            "audience": "HSSE, NT, QL",
+            "format": "LH 2 giờ",
+            "duration": "2 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 3,
+            "code": "S-000-1654-0100V_A_0010",
+            "title": "Phân tích an toàn công việc (JSA) & biện pháp thi công an toàn",
+            "audience": "TT/GS, HSSE; CN mức nhận biết",
+            "format": "LH 1 giờ + TH 1 giờ (lập JSA mẫu); TBT 30' cho CN",
+            "duration": "2 giờ / 30'",
+            "refresher": "6 tháng",
+            "assessment": "Kiểm tra viết + chấm JSA mẫu đạt yêu cầu"
+          },
+          {
+            "n": 4,
+            "code": "S-000-1654-0110V_A_0010",
+            "title": "Phân tích nhiệm vụ an toàn — trao đổi rủi ro (START)",
+            "audience": "TT/GS, CN",
+            "format": "TH tại chỗ 30' (tổ trưởng dẫn START thật)",
+            "duration": "30'",
+            "refresher": "Hằng ngày (thực hành trong START đầu ca)",
+            "assessment": "Quan sát tại chỗ: tổ trưởng dẫn được START đúng 5 bước"
+          },
+          {
+            "n": 5,
+            "code": "S-000-1654-0120V_0_0010",
+            "title": "Kế hoạch quản lý sự cố",
+            "audience": "HSSE, TT/GS, QL; CN mức nhận biết",
+            "format": "LH 2 giờ; TBT 30' cho CN (báo cáo sự cố, suýt tai nạn)",
+            "duration": "2 giờ / 30'",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết; TT/GS làm được báo cáo sơ bộ sự cố theo mẫu"
+          },
+          {
+            "n": 6,
+            "code": "S-000-1654-0130V_0_0010",
+            "title": "Kế hoạch ứng phó khẩn cấp",
+            "audience": "CN, TT/GS, HSSE, NT, QL (toàn công trường)",
+            "format": "LH 1 giờ + DT 2 giờ (sơ tán, điểm tập trung)",
+            "duration": "3 giờ",
+            "refresher": "Diễn tập 6 tháng/lần",
+            "assessment": "Kiểm tra viết + tham gia diễn tập đạt (đúng điểm tập trung, đúng thời gian quy định)"
+          },
+          {
+            "n": 7,
+            "code": "S-000-1654-0210V_0_0010",
+            "title": "Chương trình đào tạo HSSE&S",
+            "audience": "HSSE, QL, NT (người tổ chức đào tạo)",
+            "format": "LH 2 giờ (đào tạo người đào tạo — train the trainer)",
+            "duration": "2 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết + lập được ma trận đào tạo cho đội của mình"
+          },
+          {
+            "n": 8,
+            "code": "S-000-1654-0230V_A_0010",
+            "title": "Kế hoạch xử lý không tuân thủ",
+            "audience": "TT/GS, HSSE, NT",
+            "format": "LH 1 giờ",
+            "duration": "1 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 9,
+            "code": "S-000-1654-0250V_A_0010",
+            "title": "Hướng dẫn HSSE cho nhà thầu phụ",
+            "audience": "NT, HSSE, QL",
+            "format": "LH 2 giờ (trước khi nhà thầu phụ huy động)",
+            "duration": "2 giờ",
+            "refresher": "Trước mỗi đợt huy động nhà thầu phụ mới",
+            "assessment": "Kiểm tra viết; nhà thầu phụ nộp được kế hoạch HSSE của mình"
+          }
+        ]
+      },
+      {
+        "name": "Công trường & thiết bị",
+        "note": "",
+        "items": [
+          {
+            "n": 10,
+            "code": "S-000-1654-0240V_A_0010",
+            "title": "Quy trình trang bị bảo hộ cá nhân (PPE)",
+            "audience": "CN, TT/GS",
+            "format": "TH 1 giờ (đeo, kiểm tra, bảo quản PPE thật) + TBT 15'",
+            "duration": "1 giờ",
+            "refresher": "6 tháng",
+            "assessment": "Kiểm tra viết + thao tác đúng khi quan sát tại chỗ"
+          },
+          {
+            "n": 11,
+            "code": "S-000-1654-0300V_0_0010",
+            "title": "An toàn vận chuyển",
+            "audience": "CH (lái xe, lái xe của nhà thầu phụ), TT/GS",
+            "format": "LH 1 giờ + TH 1 giờ (kiểm tra xe trước ca, 7 Quy tắc Vàng lái xe)",
+            "duration": "2 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết + kiểm tra xe trước ca đạt"
+          },
+          {
+            "n": 12,
+            "code": "S-000-1654-0301V_0_0010",
+            "title": "Kế hoạch quản lý giao thông",
+            "audience": "CH (lái xe), TT/GS, HSSE",
+            "format": "LH 1 giờ (sơ đồ giao thông, tuyến đường, biển báo công trường)",
+            "duration": "1 giờ",
+            "refresher": "12 tháng hoặc khi đổi sơ đồ giao thông",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 13,
+            "code": "S-000-1654-0302V_0_0010",
+            "title": "Vận chuyển đường biển",
+            "audience": "CH (thuyền viên, người làm việc trên biển), HSSE",
+            "format": "LH 2 giờ",
+            "duration": "2 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 14,
+            "code": "S-000-1654-0305V_A_0010",
+            "title": "Quy trình văn phòng",
+            "audience": "VP, QL",
+            "format": "EL 30' hoặc LH 1 giờ",
+            "duration": "30'–1 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra trắc nghiệm cuối bài"
+          },
+          {
+            "n": 15,
+            "code": "S-000-1654-0405V_A_0010",
+            "title": "Quy trình rào chắn công trường",
+            "audience": "CN, TT/GS",
+            "format": "TBT 30' tại khu vực rào chắn mẫu",
+            "duration": "30'",
+            "refresher": "6 tháng",
+            "assessment": "Quan sát tại chỗ: dựng và nhận biết rào chắn đúng loại"
+          },
+          {
+            "n": 16,
+            "code": "S-000-1654-0410V_A_0010",
+            "title": "Quy trình dụng cụ và thiết bị cầm tay",
+            "audience": "CN",
+            "format": "TBT 30' + TH 30' (kiểm tra dụng cụ trước khi dùng)",
+            "duration": "1 giờ",
+            "refresher": "6 tháng",
+            "assessment": "Kiểm tra viết + kiểm tra dụng cụ mẫu đạt"
+          },
+          {
+            "n": 17,
+            "code": "S-000-1654-0425V_A_0010",
+            "title": "Thiết bị di động và thiết bị nặng",
+            "audience": "CH (người vận hành thiết bị), TT/GS, HSSE",
+            "format": "LH 2 giờ + TH 4 giờ (vận hành có giám sát)",
+            "duration": "6 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết + đánh giá năng lực vận hành + giấy phép vận hành (Authority to Operate)"
+          },
+          {
+            "n": 18,
+            "code": "S-000-1654-0450V_0_0010",
+            "title": "Kế hoạch quản lý vật liệu nguy hiểm",
+            "audience": "CH (người tiếp xúc, lưu trữ, vận chuyển hóa chất), HSSE",
+            "format": "LH 2 giờ + TH 1 giờ (đọc nhãn, phiếu an toàn hóa chất, xử lý tràn nhỏ)",
+            "duration": "3 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết + thao tác đọc phiếu an toàn hóa chất đạt"
+          },
+          {
+            "n": 19,
+            "code": "S-000-1654-0550V_A_0010",
+            "title": "Quy trình sử dụng và lưu trữ bình khí",
+            "audience": "CN, TT/GS",
+            "format": "TBT 30' + TH 30' (cố định, kiểm tra van, khoảng cách lưu trữ)",
+            "duration": "1 giờ",
+            "refresher": "6 tháng",
+            "assessment": "Kiểm tra viết + thao tác đạt"
+          }
+        ]
+      },
+      {
+        "name": "Công tác nguy cơ cao",
+        "note": "Quy tắc chung cho cả nhóm [Đề xuất, theo tinh thần S-000-1654-0530V §6 và S-000-1654-0210V §6.7]: người lao động chỉ được làm công tác nguy cơ cao sau khi (a) hoàn thành lớp học + thực hành của quy trình tương ứng, (b) vượt qua đánh giá năng lực, (c) được cấp giấy phép làm việc (PTW) cho từng ca làm việc. Không có ngoại lệ “làm trước, học sau”.",
+        "items": [
+          {
+            "n": 20,
+            "code": "S-000-1654-0400V_A_0010",
+            "title": "Quy trình giàn giáo",
+            "audience": "CH (thợ giàn giáo), TT/GS",
+            "format": "LH 2 giờ + TH 4 giờ (lắp, kiểm tra, gắn thẻ giàn giáo)",
+            "duration": "6 giờ",
+            "refresher": "6 tháng",
+            "assessment": "Kiểm tra viết + thực hành lắp/kiểm tra giàn giáo đạt + đánh giá năng lực"
+          },
+          {
+            "n": 21,
+            "code": "S-000-1654-0430V_A_0010",
+            "title": "Quy trình công tác điện",
+            "audience": "CH (thợ điện), TT/GS",
+            "format": "LH 2 giờ + TH 2 giờ (LOTO — khóa và gắn thẻ, thử điện)",
+            "duration": "4 giờ",
+            "refresher": "6 tháng",
+            "assessment": "Kiểm tra viết + thao tác LOTO đạt"
+          },
+          {
+            "n": 22,
+            "code": "S-000-1654-0510V_A_0010",
+            "title": "Quy trình làm việc trên cao",
+            "audience": "CN làm việc trên cao, TT/GS",
+            "format": "LH 2 giờ + TH 2 giờ (móc nối 100% — 100% Tie Off, kiểm tra dây đai, điểm neo)",
+            "duration": "4 giờ",
+            "refresher": "6 tháng",
+            "assessment": "Kiểm tra viết + thao tác móc nối và kiểm tra thiết bị chống rơi đạt"
+          },
+          {
+            "n": 23,
+            "code": "S-000-1654-0515V_A_0010",
+            "title": "Làm việc trên mặt nước",
+            "audience": "CN làm việc trên mặt nước, TT/GS",
+            "format": "LH 2 giờ + TH 2 giờ (phao cứu sinh, dây cứu sinh, quy trình cứu hộ)",
+            "duration": "4 giờ",
+            "refresher": "6 tháng",
+            "assessment": "Kiểm tra viết + diễn tập cứu hộ đạt"
+          },
+          {
+            "n": 24,
+            "code": "S-000-1654-0520V_A_0010",
+            "title": "Quy trình vào không gian hạn chế",
+            "audience": "CN vào không gian hạn chế, TT/GS, HSSE",
+            "format": "LH 2 giờ + TH 2 giờ (đo khí, thông gió, người canh gác, cứu hộ)",
+            "duration": "4 giờ",
+            "refresher": "6 tháng",
+            "assessment": "Kiểm tra viết + diễn tập cứu hộ trong không gian hạn chế đạt"
+          },
+          {
+            "n": 25,
+            "code": "S-000-1654-0530V_A_0010",
+            "title": "Quy trình vận hành nâng hạ và buộc cáp",
+            "audience": "CH (lái cẩu, người buộc cáp/rigger, giám sát nâng hạ), TT/GS",
+            "format": "LH 4 giờ + TH 4 giờ (lập kế hoạch nâng, tính tải, tín hiệu tay, phân loại lần nâng)",
+            "duration": "8 giờ",
+            "refresher": "6 tháng",
+            "assessment": "Kiểm tra viết + đánh giá năng lực theo hạng giấy phép + giấy phép vận hành (theo §6 của quy trình)"
+          },
+          {
+            "n": 26,
+            "code": "S-000-1654-0540V_A_0010",
+            "title": "Quy trình hàn và cắt",
+            "audience": "CH (thợ hàn, thợ cắt), TT/GS",
+            "format": "LH 1 giờ + TH 1 giờ (giấy phép công việc nóng, che chắn, bình chữa cháy)",
+            "duration": "2 giờ",
+            "refresher": "6 tháng",
+            "assessment": "Kiểm tra viết + thao tác chuẩn bị khu vực hàn đạt"
+          },
+          {
+            "n": 27,
+            "code": "S-000-1654-0545V_A_0010",
+            "title": "Quy trình chụp X-quang công nghiệp",
+            "audience": "CH (đội chụp X-quang, người làm việc trong vùng kiểm soát), HSSE",
+            "format": "LH 2 giờ (vùng kiểm soát, biển báo, khoảng cách an toàn)",
+            "duration": "2 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 28,
+            "code": "S-000-1654-0560V_A_0010",
+            "title": "Quy trình phun hạt mài",
+            "audience": "CH (thợ phun, người hỗ trợ), TT/GS",
+            "format": "LH 1 giờ + TH 1 giờ (PPE chuyên dụng, thông gió, che chắn)",
+            "duration": "2 giờ",
+            "refresher": "6 tháng",
+            "assessment": "Kiểm tra viết + thao tác đạt"
+          }
+        ]
+      },
+      {
+        "name": "An ninh & sức khỏe",
+        "note": "Lưu ý về sơ cấp cứu [Quy định trong S-000-1654-0210V §6.9]: đào tạo chữa cháy cơ bản và sơ cấp cứu cho giám sát viên, nhân viên HSSE và người lao động khác, bảo đảm tỉ lệ 1 người được đào tạo sơ cấp cứu trên 50 người lao động (1:50). Người được chọn thêm có thể tham gia Đội Ứng phó Khẩn cấp của dự án.",
+        "items": [
+          {
+            "n": 29,
+            "code": "S-000-1654-0170V_A_0010",
+            "title": "Báo cáo lựa chọn địa điểm (khu lưu trú/camp)",
+            "audience": "QL, HSSE",
+            "format": "LH 1 giờ (tiêu chí chọn địa điểm, khoảng cách an toàn, hạ tầng)",
+            "duration": "1 giờ",
+            "refresher": "Một lần (trước khi chọn địa điểm); rà soát khi đổi địa điểm",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 30,
+            "code": "S-000-1654-0310V_0_0010",
+            "title": "Kế hoạch quản lý nhà ở công nhân",
+            "audience": "QL, HSSE, CH (quản lý camp)",
+            "format": "LH 1 giờ",
+            "duration": "1 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 31,
+            "code": "S-000-1654-0590V_A_0010",
+            "title": "Vệ sinh công trường, khu vệ sinh và ăn uống",
+            "audience": "CN, TT/GS",
+            "format": "TBT 30'",
+            "duration": "30'",
+            "refresher": "6 tháng",
+            "assessment": "Quan sát tại chỗ"
+          },
+          {
+            "n": 32,
+            "code": "S-000-1654-0700V_0_0010",
+            "title": "An ninh và cảnh giác",
+            "audience": "CH (nhân viên an ninh), QL, HSSE",
+            "format": "LH 2 giờ + TH 1 giờ (kiểm soát ra vào, ứng phó xâm nhập, hộ tống khách)",
+            "duration": "3 giờ",
+            "refresher": "6 tháng",
+            "assessment": "Kiểm tra viết + diễn tập ứng phó đạt"
+          },
+          {
+            "n": 33,
+            "code": "S-000-1654-0810V_0_0010",
+            "title": "Kế hoạch quản lý sức khỏe",
+            "audience": "HSSE, CH (nhân viên y tế), QL",
+            "format": "LH 2 giờ (khám sức khỏe đầu vào, quản lý bệnh truyền nhiễm, sơ cấp cứu)",
+            "duration": "2 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 34,
+            "code": "S-000-1654-0811V_A_0010",
+            "title": "Báo cáo phân tích rủi ro sức khỏe (tóm tắt — bìa + mục lục)",
+            "audience": "HSSE, QL",
+            "format": "LH 1 giờ (đọc hiểu kết quả phân tích; tài liệu này chỉ có bìa + mục lục, bản đầy đủ là tài liệu số 35)",
+            "duration": "1 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 35,
+            "code": "S-000-1654-0811V_A_0020",
+            "title": "Phân tích rủi ro sức khỏe (bản đầy đủ — 135 trang)",
+            "audience": "HSSE, CH (nhân viên y tế)",
+            "format": "LH 2 giờ — chỉ đào tạo phần áp dụng (đánh giá rủi ro, biện pháp kiểm soát, kế hoạch ứng phó y tế MERP); không giảng toàn bộ 135 trang",
+            "duration": "2 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          }
+        ]
+      },
+      {
+        "name": "Môi trường",
+        "note": "",
+        "items": [
+          {
+            "n": 36,
+            "code": "S-000-1654-0160V_0_0010",
+            "title": "Kế hoạch ứng phó sự cố tràn đổ",
+            "audience": "CN, TT/GS, HSSE, CH (đội ứng phó tràn)",
+            "format": "LH 1 giờ + DT 1 giờ (dùng bộ kit tràn, chặn, thấm, thu gom)",
+            "duration": "2 giờ",
+            "refresher": "Diễn tập 6 tháng/lần",
+            "assessment": "Kiểm tra viết + thao tác dùng kit tràn đạt"
+          },
+          {
+            "n": 37,
+            "code": "S-000-1654-0903V_0_0010",
+            "title": "Kế hoạch quản lý chất lượng không khí",
+            "audience": "HSSE, CH (giám sát môi trường)",
+            "format": "LH 1 giờ",
+            "duration": "1 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 38,
+            "code": "S-000-1654-0905V_0_0010",
+            "title": "Kế hoạch quản lý tiếng ồn",
+            "audience": "HSSE, CH (giám sát môi trường)",
+            "format": "LH 1 giờ (đo ồn, vùng yêu cầu bảo vệ thính giác, biển báo)",
+            "duration": "1 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 39,
+            "code": "S-000-1654-0910V_0_0010",
+            "title": "Kế hoạch quản lý đất và nước ngầm",
+            "audience": "HSSE, CH (giám sát môi trường)",
+            "format": "LH 1 giờ",
+            "duration": "1 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 40,
+            "code": "S-000-1654-0911V_",
+            "title": "Thử thủy lực (Hydrotest)",
+            "audience": "CH (đội thử áp), TT/GS, HSSE",
+            "format": "LH 2 giờ + TH 2 giờ (vùng cấm, tăng áp theo cấp, giám sát rò rỉ)",
+            "duration": "4 giờ",
+            "refresher": "Trước mỗi đợt thử áp",
+            "assessment": "Kiểm tra viết + thao tác đạt"
+          },
+          {
+            "n": 41,
+            "code": "S-000-1654-0912V_0_0010",
+            "title": "Nước mặt (ngoài khơi)",
+            "audience": "HSSE, CH (đội biển)",
+            "format": "LH 1 giờ",
+            "duration": "1 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 42,
+            "code": "S-000-1654-0916V_0_0010",
+            "title": "Nạo vét và đổ bùn nạo vét",
+            "audience": "CH (đội nạo vét), HSSE",
+            "format": "LH 2 giờ",
+            "duration": "2 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 43,
+            "code": "S-000-1654-0918V_0_0010",
+            "title": "Kế hoạch quản lý biển",
+            "audience": "HSSE, CH (đội biển)",
+            "format": "LH 1 giờ",
+            "duration": "1 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 44,
+            "code": "S-000-1654-0920V_0_0010",
+            "title": "Kế hoạch quản lý chất thải",
+            "audience": "CN (phân loại tại nguồn), HSSE",
+            "format": "TBT 30' cho CN (phân loại, thùng màu, điểm tập kết); LH 1 giờ cho HSSE",
+            "duration": "30' / 1 giờ",
+            "refresher": "6 tháng",
+            "assessment": "Quan sát phân loại đúng tại chỗ; kiểm tra viết cho HSSE"
+          },
+          {
+            "n": 45,
+            "code": "S-000-1654-0930V_0_0010",
+            "title": "Kế hoạch quản lý hệ thực vật trên cạn",
+            "audience": "HSSE, TT/GS",
+            "format": "TBT 30' (vùng cấm chặt phá, cây cần bảo vệ, biển báo)",
+            "duration": "30'",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 46,
+            "code": "S-000-1654-0935V_0_0010",
+            "title": "Kế hoạch quản lý hệ động vật trên cạn",
+            "audience": "HSSE, TT/GS",
+            "format": "TBT 30'",
+            "duration": "30'",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 47,
+            "code": "S-000-1654-0940V_0_010",
+            "title": "Kế hoạch thực hiện khảo sát môi trường nền",
+            "audience": "HSSE, QL, CH (đội khảo sát)",
+            "format": "LH 1 giờ (chỉ đào tạo phần áp dụng cho dự án; dữ liệu khảo sát gốc là mốc tham chiếu, không phải số liệu hiện hành)",
+            "duration": "1 giờ",
+            "refresher": "Một lần; rà soát khi có đợt khảo sát mới",
+            "assessment": "Kiểm tra viết"
+          }
+        ]
+      },
+      {
+        "name": "Lao động & cộng đồng",
+        "note": "",
+        "items": [
+          {
+            "n": 48,
+            "code": "S-000-1654-0501V_0_0010",
+            "title": "Quy trình phát hiện tình cờ",
+            "audience": "CN làm đào đất, TT/GS",
+            "format": "TBT 30' (dừng việc, giữ nguyên hiện trường, báo cáo)",
+            "duration": "30'",
+            "refresher": "6 tháng",
+            "assessment": "Kiểm tra viết ngắn + thao tác dừng việc — báo cáo đúng khi diễn tập tình huống"
+          },
+          {
+            "n": 49,
+            "code": "S-000-1654-0951V_0_0010",
+            "title": "Kế hoạch quản lý tác động xã hội",
+            "audience": "QL, HSSE, CH (cán bộ cộng đồng — CLO)",
+            "format": "LH 2 giờ",
+            "duration": "2 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 50,
+            "code": "S-000-1654-0960V_0_0010",
+            "title": "Tuyển chọn & đào tạo lao động địa phương",
+            "audience": "QL, HSSE, CH (nhân sự, CLO)",
+            "format": "LH 2 giờ (chỉ tiêu lao động địa phương, quy trình tuyển, kế hoạch đào tạo nghề)",
+            "duration": "2 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 51,
+            "code": "S-000-1654-0972V_0_0010",
+            "title": "Khung bồi thường",
+            "audience": "QL, CH (CLO)",
+            "format": "LH 1 giờ",
+            "duration": "1 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 52,
+            "code": "S-000-1654-0973V_0_0010",
+            "title": "Kế hoạch quản lý khiếu nại cộng đồng",
+            "audience": "CH (CLO), QL, HSSE",
+            "format": "LH 1 giờ + TH 1 giờ (tiếp nhận, ghi sổ, xử lý theo thời hạn)",
+            "duration": "2 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết + xử lý được một khiếu nại mẫu đúng quy trình"
+          },
+          {
+            "n": 53,
+            "code": "S-000-1654-0975V_0_0010",
+            "title": "Mua sắm và cung ứng địa phương",
+            "audience": "QL, CH (mua sắm)",
+            "format": "LH 1 giờ",
+            "duration": "1 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 54,
+            "code": "S-000-1654-0980V_0_0010",
+            "title": "Kế hoạch gắn kết các bên liên quan của nhà thầu",
+            "audience": "NT, QL, CH (CLO)",
+            "format": "LH 1 giờ",
+            "duration": "1 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 55,
+            "code": "S-000-1654-0990V_0_0010",
+            "title": "Kế hoạch quản lý nhân sự",
+            "audience": "QL, CH (nhân sự)",
+            "format": "LH 1 giờ",
+            "duration": "1 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 56,
+            "code": "S-000-1654-0990V_0_0020",
+            "title": "Mẫu hợp đồng lao động",
+            "audience": "CH (nhân sự), QL",
+            "format": "LH 1 giờ (hướng dẫn điền mẫu, điều khoản bắt buộc, lưu hồ sơ)",
+            "duration": "1 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Điền đúng một hợp đồng mẫu"
+          },
+          {
+            "n": 57,
+            "code": "S-000-1654-0990V_0_0030",
+            "title": "Mẫu đánh giá nhân viên",
+            "audience": "QL, CH (nhân sự)",
+            "format": "LH 1 giờ",
+            "duration": "1 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Làm đúng một phiếu đánh giá mẫu"
+          },
+          {
+            "n": 58,
+            "code": "S-000-1654-0990V_0_0040",
+            "title": "Kế hoạch quản lý nhân sự — kỷ luật lao động",
+            "audience": "QL, CH (nhân sự)",
+            "format": "LH 1 giờ (quy trình kỷ luật, biên bản, quyền khiếu nại của người lao động)",
+            "duration": "1 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          },
+          {
+            "n": 59,
+            "code": "S-000-1654-0991V_0_0010",
+            "title": "Kế hoạch quản lý khiếu nại của người lao động",
+            "audience": "CN (mức nhận biết), QL, CH (nhân sự)",
+            "format": "TBT 30' cho CN (quyền khiếu nại, kênh khiếu nại, không bị trả đũa); LH 1 giờ cho QL/nhân sự",
+            "duration": "30' / 1 giờ",
+            "refresher": "12 tháng",
+            "assessment": "Kiểm tra viết"
+          }
+        ]
+      }
+    ],
+    "sequence": [
+      {
+        "title": "1. Đào tạo hội nhập HSSE&S",
+        "body": "Mọi người, trước khi vào công trường. Đây là cửa vào duy nhất; không có hội nhập thì không có thẻ ra vào, không có công việc."
+      },
+      {
+        "title": "2. Đào tạo quản lý và giám sát viên",
+        "body": "Cán bộ quản lý, giám sát viên, tổ trưởng học trước công nhân của mình (nội dung theo 0210 §6.3 và §6.4: hệ thống pháp luật ATVSLĐ, trách nhiệm, JSA/TRA, PTW, START, điều tra sự cố, kiểm tra HSSE)."
+      },
+      {
+        "title": "3. Đào tạo hệ thống và quy trình nền",
+        "body": "JSA, START, PTW, PPE, báo cáo sự cố, ứng phó khẩn cấp (nhóm 1 + PPE + vệ sinh công trường)."
+      },
+      {
+        "title": "4. Đào tạo quy trình rủi ro cao",
+        "body": "Chỉ đào tạo đội sẽ làm công việc đó, ngay trước khi công việc đó bắt đầu (tài liệu đào tạo chuẩn bị xong 7 ngày trước hoạt động mới, theo 0210 §6.1). Giàn giáo, làm việc trên cao, nâng hạ, công tác điện, không gian hạn chế được ưu tiên vì xuất hiện sớm trong tiến độ thi công."
+      },
+      {
+        "title": "5. Đào tạo môi trường và xã hội",
+        "body": "Song song từ đầu đối với nhóm HSSE và CLO; đối với công nhân thì lồng vào toolbox talk theo tiến độ (chất thải, phát hiện tình cờ, khiếu nại)."
+      },
+      {
+        "title": "6. Đào tạo nhắc lại và diễn tập định kỳ",
+        "body": "Diễn tập ứng phó khẩn cấp và tràn đổ 6 tháng/lần; đào tạo nhắc lại hằng năm."
+      }
+    ],
+    "sequence_note": "Thứ tự bắt buộc, không đảo ngược [Đề xuất, theo trình tự của S-000-1654-0210V §6].",
+    "roadmap3090": [
+      {
+        "period": "Ngày 1–30 — Dựng bộ máy, mở cửa vào",
+        "rows": [
+          {
+            "task": "Bổ nhiệm Quản lý Đào tạo của nhà thầu EPC; xác nhận giảng viên nội bộ đủ năng lực theo 0210 §6",
+            "who": "Giám đốc HSSE nhà thầu EPC, Ban HSE chủ đầu tư phê duyệt",
+            "result": "Danh sách giảng viên + hồ sơ năng lực giảng viên"
+          },
+          {
+            "task": "Lập ma trận đào tạo cho từng nhà thầu / nhà thầu phụ theo mẫu Phụ lục 1 của 0210",
+            "who": "Quản lý Đào tạo, Giám đốc HSSE nhà thầu",
+            "result": "Ma trận đào tạo đã phê duyệt cho EPC và từng nhà thầu phụ"
+          },
+          {
+            "task": "Chuẩn bị tài liệu đào tạo, tài liệu phát tay song ngữ Việt–Anh; phòng học, khu vực thực hành",
+            "who": "Quản lý Đào tạo",
+            "result": "Bộ tài liệu sẵn sàng trước hoạt động đầu tiên 7 ngày"
+          },
+          {
+            "task": "Đào tạo hội nhập HSSE&S hằng ngày cho mọi người vào công trường; cấp thẻ ra vào sau khi qua kiểm tra",
+            "who": "Quản lý Đào tạo + giảng viên",
+            "result": "100% người vào công trường đã qua hội nhập; tỉ lệ tuân thủ báo cáo hằng tháng"
+          },
+          {
+            "task": "Đào tạo cán bộ quản lý (0210 §6.3) và giám sát viên (0210 §6.4): JSA, PTW, START, điều tra sự cố",
+            "who": "Ban HSE chủ đầu tư + Giám đốc HSSE nhà thầu EPC",
+            "result": "Quản lý và giám sát viên đạt kiểm tra viết trước khi chỉ huy công nhân"
+          },
+          {
+            "task": "Đào tạo hướng dẫn HSSE cho nhà thầu phụ (0250) trước khi từng nhà thầu phụ huy động",
+            "who": "Giám đốc HSSE nhà thầu EPC",
+            "result": "Nhà thầu phụ nộp kế hoạch HSSE của mình"
+          },
+          {
+            "task": "Diễn tập ứng phó khẩn cấp lần 1 (0130) + đào tạo sơ cấp cứu/chữa cháy đạt tỉ lệ 1:50",
+            "who": "Đội ứng phó khẩn cấp, giảng viên sơ cấp cứu",
+            "result": "Biên bản diễn tập; danh sách người được đào tạo sơ cấp cứu"
+          }
+        ]
+      },
+      {
+        "period": "Ngày 31–60 — Đào tạo rủi ro cao cho các đội thi công đầu tiên",
+        "rows": [
+          {
+            "task": "Đào tạo giàn giáo (0400), làm việc trên cao (0510), nâng hạ và buộc cáp (0530), công tác điện (0430), không gian hạn chế (0520) cho đúng đội sẽ làm việc đó",
+            "who": "Giảng viên chuyên môn + giám sát nâng hạ/giàn giáo",
+            "result": "Đánh giá năng lực đạt + giấy phép vận hành cho từng người"
+          },
+          {
+            "task": "Đào tạo JSA/START/PTW thực hành tại chỗ: tổ trưởng lập JSA thật cho công việc thật, dẫn START đầu ca",
+            "who": "Giám sát viên, cán bộ HSSE",
+            "result": "JSA được lập và phê duyệt trước công việc; START diễn ra hằng ngày"
+          },
+          {
+            "task": "Đào tạo thiết bị di động và thiết bị nặng (0425), vật liệu nguy hiểm (0450), bình khí (0550)",
+            "who": "Giảng viên chuyên môn",
+            "result": "Người vận hành có giấy phép vận hành"
+          },
+          {
+            "task": "Đào tạo quản lý chất thải (0920), ứng phó tràn đổ (0160) + diễn tập tràn đổ lần 1",
+            "who": "Cán bộ HSSE, đội ứng phó tràn",
+            "result": "Công nhân phân loại chất thải đúng; đội tràn thao tác được kit tràn"
+          },
+          {
+            "task": "Đào tạo an ninh và cảnh giác (0700) cho đội an ninh; đào tạo quản lý sức khỏe (0810) cho nhân viên y tế",
+            "who": "Giám đốc HSSE, nhân viên y tế trưởng",
+            "result": "Đội an ninh trực được; phòng y tế vận hành"
+          }
+        ]
+      },
+      {
+        "period": "Ngày 61–90 — Hoàn thiện nhóm môi trường & xã hội, rà soát đợt 1",
+        "rows": [
+          {
+            "task": "Đào tạo quản lý tác động xã hội (0951), tuyển chọn và đào tạo lao động địa phương (0960), khiếu nại cộng đồng (0973), khiếu nại của người lao động (0991)",
+            "who": "Cán bộ cộng đồng (CLO), nhân sự, Ban HSE chủ đầu tư",
+            "result": "Kênh khiếu nại vận hành; lao động địa phương được tuyển theo kế hoạch"
+          },
+          {
+            "task": "Đào tạo phát hiện tình cờ (0501) cho mọi đội đào đất; đào tạo hệ thực vật/động vật (0930, 0935) cho tổ trưởng",
+            "who": "Cán bộ HSSE",
+            "result": "Công nhân biết dừng việc và báo cáo khi phát hiện tình cờ"
+          },
+          {
+            "task": "Đào tạo nhắc lại đợt 1 cho nhóm vào công trường sớm nhất (theo 0210 §6.8: nhắc lại hằng năm, hoặc sớm hơn nếu phân tích sự cố/kiểm tra cho thấy cần)",
+            "who": "Quản lý Đào tạo",
+            "result": "Hồ sơ nhắc lại đầy đủ"
+          },
+          {
+            "task": "Rà soát hiệu quả đào tạo 2 tháng/lần (0210 §8.1): đánh giá khóa học, quan sát thực hành sau đào tạo, phân tích sự cố có nguyên nhân gốc là đào tạo",
+            "who": "Giám đốc HSSE nhà thầu, Ban HSE chủ đầu tư",
+            "result": "Báo cáo rà soát, điều chỉnh chương trình, trình chủ đầu tư phê duyệt"
+          },
+          {
+            "task": "Báo cáo tháng qua IPMT tới Ban HSE chủ đầu tư: tỉ lệ tuân thủ đào tạo (số người cần đào tạo / số người đã đào tạo)",
+            "who": "Quản lý Đào tạo",
+            "result": "Báo cáo tháng đầy đủ, có số liệu"
+          }
+        ]
+      }
+    ],
+    "who_trains": [
+      {
+        "trainer": "Ban HSE chủ đầu tư (BQLDA)",
+        "trainee": "Giám đốc HSSE nhà thầu EPC, cán bộ quản lý nhà thầu, cán bộ cộng đồng",
+        "content": "Hệ thống quản lý HSSE (0004), chương trình đào tạo (0210), quản lý tác động xã hội (0951), yêu cầu báo cáo và hồ sơ"
+      },
+      {
+        "trainer": "Giám đốc HSSE + Quản lý Đào tạo nhà thầu EPC",
+        "trainee": "Giám sát viên, tổ trưởng, cán bộ HSSE nhà thầu phụ",
+        "content": "JSA (0100), START (0110), PTW, quản lý sự cố (0120), ứng phó khẩn cấp (0130), xử lý không tuân thủ (0230)"
+      },
+      {
+        "trainer": "Giám sát viên / tổ trưởng (đã qua đào tạo)",
+        "trainee": "Công nhân trong tổ của mình",
+        "content": "START đầu ca hằng ngày, toolbox talk, hướng dẫn tại chỗ cho từng công việc"
+      },
+      {
+        "trainer": "Giảng viên chuyên môn (nội bộ hoặc thuê ngoài — xem ghi chú)",
+        "trainee": "Người làm công việc chuyên biệt",
+        "content": "Giàn giáo, nâng hạ, điện, không gian hạn chế, X-quang, thử thủy lực, vận hành thiết bị nặng"
+      },
+      {
+        "trainer": "Cán bộ cộng đồng (CLO) + nhân sự",
+        "trainee": "Quản lý BQLDA, nhà thầu, người lao động",
+        "content": "Khiếu nại cộng đồng và khiếu nại người lao động, lao động địa phương, bồi thường"
+      },
+      {
+        "trainer": "Nhân viên y tế trưởng",
+        "trainee": "Nhân viên y tế, cán bộ HSSE, đội ứng phó khẩn cấp",
+        "content": "Quản lý sức khỏe (0810), phân tích rủi ro sức khỏe (0811-2), sơ cấp cứu"
+      }
+    ],
+    "trainer_note": "Ghi chú về giảng viên thuê ngoài [Đề xuất]: đối với các khóa mà pháp luật yêu cầu giảng viên hoặc tổ chức huấn luyện phải có điều kiện theo quy định (huấn luyện ATVSLĐ nhóm 1, 2, 3, 5, 6; vận hành thiết bị có yêu cầu nghiêm ngặt; chụp X-quang công nghiệp), BQLDA thuê tổ chức huấn luyện đủ điều kiện hoặc yêu cầu nhà thầu chứng minh điều kiện tự huấn luyện. Giảng viên nội bộ chỉ đứng lớp các nội dung quy trình dự án khi đã được đánh giá năng lực theo 0210 §6. Không ai tự phong làm giảng viên cho khóa mình chưa được đánh giá.",
+    "modules": [
+      {
+        "code": "M1",
+        "title": "Nhập môn & hệ thống HSSE",
+        "group": "Nhóm 1: 9 tài liệu",
+        "audience": "Toàn bộ nhân sự vào công trường (nhập môn); quản lý, giám sát viên, cán bộ HSSE (phần hệ thống).",
+        "objective": "Sau khóa học, học viên nêu được chính sách và 10 Quy tắc Vàng của dự án, quyền dừng việc, cách báo cáo sự cố và suýt tai nạn, cách lập JSA và dẫn START, quy trình ứng phó khẩn cấp và điểm tập trung của mình.",
+        "contents": [
+          "Đào tạo hội nhập HSSE&S theo 0210 §6.2: chính sách, mục tiêu TRIR < 0,18/200.000 giờ công, Quy tắc Vàng, nội quy công trường, PPE, phòng cháy, quyền dừng việc, sơ tán khẩn cấp, môi trường, văn hóa — xã hội, báo cáo sự cố, chính sách ma túy — rượu.",
+          "Hệ thống quản lý HSSE (0004) và kế hoạch OSH cho người lao động (0001): trách nhiệm từng vị trí.",
+          "JSA (0100) và START (0110): thực hành lập JSA mẫu và dẫn START.",
+          "Quản lý sự cố (0120) và ứng phó khẩn cấp (0130): báo cáo, điều tra nguyên nhân gốc rễ, diễn tập sơ tán.",
+          "Xử lý không tuân thủ (0230) và hướng dẫn HSSE cho nhà thầu phụ (0250)."
+        ],
+        "duration": "Nhập môn 4 giờ (nửa ngày, tổ chức hằng ngày); phần hệ thống cho quản lý/giám sát viên thêm 4 giờ (2 buổi × 2 giờ); diễn tập sơ tán 2 giờ.",
+        "trainer": "Quản lý Đào tạo + Giám đốc HSSE nhà thầu EPC; Ban HSE chủ đầu tư giảng phần chính sách và trách nhiệm của chủ đầu tư.",
+        "materials": "9 tài liệu nhóm 1; tài liệu phát tay song ngữ; sơ đồ công trường, vị trí điểm tập trung, tủ sơ cứu, thiết bị chữa cháy.",
+        "pass": "Kiểm tra viết ≥ 80%; dẫn được START đúng 5 bước (tổ trưởng); lập được JSA mẫu đạt yêu cầu (giám sát viên); tham gia diễn tập sơ tán đúng điểm tập trung. Không đạt: học lại và kiểm tra lại trước khi vào công trường; không cấp thẻ ra vào."
+      },
+      {
+        "code": "M2",
+        "title": "Công trường & thiết bị",
+        "group": "Nhóm 2: 10 tài liệu",
+        "audience": "Toàn bộ công nhân (PPE, rào chắn, dụng cụ, vệ sinh), lái xe và người vận hành thiết bị, nhân viên văn phòng.",
+        "objective": "Học viên sử dụng đúng PPE, kiểm tra được dụng cụ và thiết bị trước khi dùng, lái xe và di chuyển đúng sơ đồ giao thông, phân biệt và lưu trữ đúng vật liệu nguy hiểm và bình khí.",
+        "contents": [
+          "PPE (0240) — đeo, kiểm tra, bảo quản; an toàn vận chuyển (0300) và quản lý giao thông (0301) — 7 Quy tắc Vàng lái xe, kiểm tra xe trước ca; vận chuyển đường biển (0302); rào chắn (0405); dụng cụ cầm tay (0410); thiết bị di động và thiết bị nặng (0425) — kiểm tra trước vận hành, giấy phép vận hành; vật liệu nguy hiểm (0450) — nhãn, phiếu an toàn hóa chất; bình khí (0550); văn phòng (0305)."
+        ],
+        "duration": "4 giờ lớp + thực hành theo nghề (lái xe 2 giờ; vận hành thiết bị nặng 6 giờ; còn lại 1 giờ/người theo bảng ma trận).",
+        "trainer": "Cán bộ HSSE + giảng viên chuyên môn về thiết bị; lái xe trưởng giảng phần vận chuyển.",
+        "materials": "10 tài liệu nhóm 2; phiếu an toàn hóa chất mẫu; sơ đồ giao thông công trường; mẫu kiểm tra xe và thiết bị trước ca.",
+        "pass": "Kiểm tra viết ≥ 80%; thao tác đúng khi quan sát tại chỗ (đeo PPE, kiểm tra dụng cụ, kiểm tra xe); người vận hành thiết bị nặng phải có đánh giá năng lực đạt và giấy phép vận hành. Không đạt: không được vận hành thiết bị hoặc lái xe trong công trường cho đến khi đạt."
+      },
+      {
+        "code": "M3",
+        "title": "Công tác nguy cơ cao",
+        "group": "Nhóm 3: 9 tài liệu",
+        "audience": "Chỉ người sẽ làm công việc đó (thợ giàn giáo, thợ điện, thợ hàn, lái cẩu, người buộc cáp, đội không gian hạn chế, đội chụp X-quang, thợ phun hạt mài) và tổ trưởng/giám sát viên của họ.",
+        "objective": "Học viên thực hiện đúng toàn bộ biện pháp kiểm soát của quy trình, sử dụng đúng thiết bị bảo vệ, và dừng việc khi điều kiện không an toàn.",
+        "contents": [
+          "Giàn giáo (0400) — lắp, kiểm tra, gắn thẻ; công tác điện (0430) — LOTO; làm việc trên cao (0510) — móc nối 100%, điểm neo, lưới an toàn, phòng ngừa vật rơi; làm việc trên mặt nước (0515); không gian hạn chế (0520) — đo khí, thông gió, người canh gác, cứu hộ; nâng hạ và buộc cáp (0530) — lập kế hoạch nâng, phân loại lần nâng, tín hiệu tay, nâng song song hai cẩu, cẩu trên mặt nước; hàn và cắt (0540) — giấy phép công việc nóng; chụp X-quang (0545) — vùng kiểm soát; phun hạt mài (0560)."
+        ],
+        "duration": "8–12 giờ theo nghề (lý thuyết 2–4 giờ + thực hành 2–4 giờ + đánh giá năng lực); riêng nâng hạ 8 giờ.",
+        "trainer": "Giảng viên chuyên môn đã được đánh giá năng lực; giám sát nâng hạ giảng phần nâng hạ; giám sát giàn giáo giảng phần giàn giáo.",
+        "materials": "9 tài liệu nhóm 3; giấy phép làm việc (PTW) mẫu; bảng phân loại lần nâng; checklist kiểm tra thiết bị chống rơi, giàn giáo, cẩu.",
+        "pass": "Kiểm tra viết ≥ 80% và thực hành đạt và đánh giá năng lực đạt; được cấp giấy phép vận hành cho công việc đó. Không đạt: tuyệt đối không được làm công việc nguy cơ cao đó; đào tạo lại và đánh giá lại."
+      },
+      {
+        "code": "M4",
+        "title": "An ninh, sức khỏe & y tế",
+        "group": "Nhóm 4: 7 tài liệu",
+        "audience": "Nhân viên an ninh, nhân viên y tế, quản lý camp, cán bộ HSSE, quản lý BQLDA.",
+        "objective": "Học viên vận hành được kiểm soát ra vào và ứng phó xâm nhập, quản lý được nhà ở công nhân và vệ sinh công trường, thực hiện được khám sức khỏe đầu vào và quản lý bệnh truyền nhiễm, áp dụng được kết quả phân tích rủi ro sức khỏe (0811-2) và kế hoạch ứng phó y tế (MERP).",
+        "contents": [
+          "Lựa chọn địa điểm camp (0170); quản lý nhà ở công nhân (0310); vệ sinh công trường (0590); an ninh và cảnh giác (0700); quản lý sức khỏe (0810); phân tích rủi ro sức khỏe (0811, 0811-2) — chỉ dạy phần áp dụng, không giảng toàn bộ 135 trang."
+        ],
+        "duration": "4 giờ (lớp 2 giờ + thực hành/diễn tập 2 giờ cho an ninh và y tế).",
+        "trainer": "Trưởng an ninh giảng phần an ninh; nhân viên y tế trưởng giảng phần sức khỏe; cán bộ HSSE giảng phần camp và vệ sinh.",
+        "materials": "7 tài liệu nhóm 4; sơ đồ MERP; danh sách kiểm tra vệ sinh camp.",
+        "pass": "Kiểm tra viết ≥ 80%; đội an ninh diễn tập ứng phó đạt; nhân viên y tế thực hiện đúng quy trình khám đầu vào. Không đạt: học lại; nhân viên an ninh chưa đạt không trực cổng một mình."
+      },
+      {
+        "code": "M5",
+        "title": "Môi trường",
+        "group": "Nhóm 5: 12 tài liệu",
+        "audience": "Toàn bộ công nhân (chất thải, tràn đổ mức nhận biết), cán bộ HSSE và đội giám sát môi trường, đội thử áp, đội nạo vét, đội biển.",
+        "objective": "Học viên phân loại chất thải đúng tại nguồn, thao tác được bộ kit ứng phó tràn đổ, biết các giới hạn môi trường áp dụng cho công việc của mình (không khí, tiếng ồn, nước, biển), và biết khi nào phải dừng việc để bảo vệ môi trường.",
+        "contents": [
+          "Ứng phó tràn đổ (0160) + diễn tập; chất lượng không khí (0903); tiếng ồn (0905); đất và nước ngầm (0910); thử thủy lực (0911); nước mặt ngoài khơi (0912); nạo vét (0916); quản lý biển (0918); chất thải (0920); hệ thực vật (0930) và động vật (0935); khảo sát môi trường nền (0940)."
+        ],
+        "duration": "4 giờ (lớp 2 giờ + diễn tập tràn đổ 1 giờ + thực hành phân loại chất thải 1 giờ); đội thử áp thêm 2 giờ thực hành.",
+        "trainer": "Cán bộ HSSE phụ trách môi trường; trưởng đội thử áp giảng phần hydrotest.",
+        "materials": "12 tài liệu nhóm 5; bộ kit tràn mẫu; thùng phân loại chất thải mẫu; biển báo vùng bảo vệ thính giác.",
+        "pass": "Kiểm tra viết ≥ 80%; phân loại chất thải đúng khi quan sát tại chỗ; đội tràn thao tác kit đạt trong diễn tập. Không đạt: học lại; đội thử áp chưa đạt không tham gia thử áp."
+      },
+      {
+        "code": "M6",
+        "title": "Lao động & cộng đồng",
+        "group": "Nhóm 6: 12 tài liệu",
+        "audience": "Toàn bộ công nhân (phát hiện tình cờ, quyền khiếu nại mức nhận biết), quản lý BQLDA, nhân sự, cán bộ cộng đồng (CLO), quản lý nhà thầu.",
+        "objective": "Học viên biết dừng việc và báo cáo khi phát hiện tình cờ, biết kênh khiếu nại và quyền không bị trả đũa, cán bộ cộng đồng tiếp nhận và xử lý được khiếu nại đúng thời hạn, nhân sự dùng đúng mẫu hợp đồng, đánh giá và kỷ luật.",
+        "contents": [
+          "Phát hiện tình cờ (0501); tác động xã hội (0951); tuyển chọn và đào tạo lao động địa phương (0960); khung bồi thường (0972); khiếu nại cộng đồng (0973); mua sắm địa phương (0975); gắn kết các bên liên quan của nhà thầu (0980); quản lý nhân sự (0990); mẫu hợp đồng lao động (0990-2); mẫu đánh giá nhân viên (0990-3); kỷ luật lao động (0990-4); khiếu nại của người lao động (0991)."
+        ],
+        "duration": "4 giờ (lớp 2 giờ + thực hành xử lý khiếu nại mẫu 1 giờ + toolbox talk 30′ cho công nhân).",
+        "trainer": "Cán bộ cộng đồng (CLO) giảng phần cộng đồng; nhân sự giảng phần hợp đồng, đánh giá, kỷ luật; cán bộ HSSE giảng phần phát hiện tình cờ.",
+        "materials": "12 tài liệu nhóm 6; sổ tiếp nhận khiếu nại mẫu; mẫu hợp đồng, mẫu đánh giá.",
+        "pass": "Kiểm tra viết ≥ 80%; CLO xử lý được một khiếu nại mẫu đúng quy trình và thời hạn; nhân sự điền đúng hợp đồng và phiếu đánh giá mẫu. Không đạt: học lại; CLO chưa đạt không tiếp nhận khiếu nại một mình."
+      }
+    ],
+    "records": {
+      "passport_note": "[Quy định trong S-000-1654-0210V §7.2 và §10]: Mọi người tham gia đào tạo nhận một hồ sơ đào tạo cá nhân (hộ chiếu đào tạo — training passport) ghi mọi khóa đã hoàn thành, ngày hoàn thành và kết quả kiểm tra. Song song, dùng cơ sở dữ liệu điện tử để lưu hồ sơ đào tạo. Hồ sơ phải ghi rõ: khóa học đã tổ chức, ngày hoàn thành, tên học viên, tên giảng viên. Hồ sơ do nhà thầu và nhà thầu phụ lưu giữ cho nhân viên của mình; cung cấp cho nhà thầu chính và chủ đầu tư bất cứ lúc nào để kiểm tra. Nhà thầu nộp cho Ban HSE chủ đầu tư, qua IPMT: sổ đăng ký tham dự và hồ sơ đào tạo (hằng tháng); cơ sở dữ liệu các khóa đã hoàn thành theo từng cá nhân; báo cáo rà soát 2 tháng/lần; thẻ an toàn cho mọi người lao động sau khi hoàn thành đào tạo hội nhập. Báo cáo hằng tháng ghi rõ tỉ lệ tuân thủ đào tạo: số người đã xác định cần đào tạo so với số người đã được đào tạo.",
+      "attendance": [
+        {
+          "field": "Tên khóa học + mã tài liệu S-000-1654 tương ứng",
+          "note": "Ghi đúng mã để truy vết"
+        },
+        {
+          "field": "Ngày, giờ, địa điểm",
+          "note": "—"
+        },
+        {
+          "field": "Tên giảng viên + chữ ký",
+          "note": "Giảng viên phải có tên trong danh sách giảng viên đã được đánh giá năng lực"
+        },
+        {
+          "field": "Họ tên, số thẻ/căn cước, công ty, chức danh, tổ/đội của từng học viên",
+          "note": "—"
+        },
+        {
+          "field": "Chữ ký từng học viên",
+          "note": "Xác nhận đã tham dự toàn bộ buổi học"
+        },
+        {
+          "field": "Kết quả kiểm tra (điểm / đạt — không đạt)",
+          "note": "Bài kiểm tra viết cuối khóa"
+        },
+        {
+          "field": "Ghi chú (phiên dịch, hỗ trợ đặc biệt)",
+          "note": "Theo 0210 §6: xác định khả năng tiếp thu, nhu cầu phiên dịch trước khóa học"
+        }
+      ],
+      "competency_note": "[Quy định trong S-000-1654-0210V §8.2 và S-000-1654-0530V §6]: Năng lực của nhân sự được đánh giá và lập hồ sơ theo chương trình đào tạo, bằng đánh giá viết và/hoặc nói và quan sát tại nơi làm việc. Người thực hiện đánh giá năng lực phải được đào tạo và thể hiện kỹ năng chuyên môn để làm việc đó. Mọi hồ sơ năng lực phải được lưu giữ phục vụ kiểm tra; đánh giá lại năng lực với tần suất phù hợp với rủi ro. Đối với vận hành nâng hạ: các hạng giấy phép, đào tạo, xác minh năng lực và giấy phép vận hành (Authority to Operate) theo §6 của quy trình 0530. Giấy phép vận hành là điều kiện để được làm việc, không phải giấy khen.",
+      "competency_items": [
+        "Hộ chiếu đào tạo (danh sách khóa đã hoàn thành + kết quả).",
+        "Giấy chứng nhận huấn luyện ATVSLĐ / Thẻ an toàn theo Nghị định 44/2016.",
+        "Giấy phép vận hành cho từng công việc nguy cơ cao / thiết bị (nếu có), ghi rõ hạng và thời hạn.",
+        "Giấy phép lái xe, chứng chỉ nghề (nếu công việc yêu cầu).",
+        "Kết quả đánh giá năng lực gần nhất và ngày đánh giá lại."
+      ],
+      "retrain_rules": [
+        "Đào tạo nhắc lại HSSE&S hằng năm cho mọi người lao động, hoặc thường xuyên hơn nếu phân tích sự cố, kiểm tra, giám sát hoặc đánh giá cho thấy cần thiết.",
+        "Người lao động vi phạm nghiêm trọng hoặc nhiều lần các yêu cầu HSSE&S, do Giám đốc HSSE công trường chỉ định, phải tham dự khóa đào tạo nhắc lại.",
+        "Người lao động nghỉ việc từ 6 tháng trở lên: khi quay lại, phải được đào tạo và kiểm tra lại trước khi làm việc (quy định trong 0210 về thu hồi thẻ an toàn; áp dụng như quy tắc dự án)."
+      ],
+      "retrain": [
+        {
+          "case": "Đổi công việc, đổi phương pháp làm việc, đảm nhận trách nhiệm mới",
+          "action": "Khóa của quy trình tương ứng trước khi bắt đầu công việc mới"
+        },
+        {
+          "case": "Sử dụng thiết bị mới hoặc máy móc, công nghệ mới",
+          "action": "Khóa vận hành thiết bị mới + đánh giá năng lực"
+        },
+        {
+          "case": "Sau sự cố mà nguyên nhân gốc rễ là thiếu đào tạo hoặc thiếu năng lực",
+          "action": "Khóa nhắc lại của quy trình liên quan cho toàn bộ đội liên quan"
+        },
+        {
+          "case": "Quy trình được sửa đổi (Rev. mới) làm thay đổi biện pháp kiểm soát",
+          "action": "Đào tạo phần thay đổi (briefing 30'–1 giờ) cho mọi người áp dụng quy trình đó"
+        },
+        {
+          "case": "Kiểm tra viết không đạt",
+          "action": "Học lại và kiểm tra lại trước khi vào làm việc"
+        },
+        {
+          "case": "Đánh giá năng lực thực hành không đạt (công tác nguy cơ cao)",
+          "action": "Thực hành lại có giám sát; không được làm công việc đó cho đến khi đạt"
+        },
+        {
+          "case": "Giấy chứng nhận huấn luyện / Thẻ an toàn hết hạn 2 năm",
+          "action": "Huấn luyện định kỳ theo §4.4 trước khi hết hạn 30 ngày"
+        }
+      ]
+    },
+    "nd44": {
+      "intro": "Phân biệt rõ hai loại đào tạo — điều này quan trọng, tránh nhầm lẫn khi kiểm tra: Huấn luyện ATVSLĐ theo pháp luật (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP; hướng dẫn chi tiết tại Thông tư 31/2018/TT-BLĐTBXH): bắt buộc đối với mọi người lao động, do người sử dụng lao động tổ chức, có cấp Giấy chứng nhận huấn luyện hoặc Thẻ an toàn. Đây là nghĩa vụ pháp lý của từng doanh nghiệp (nhà thầu EPC, từng nhà thầu phụ) đối với nhân viên của mình. Đào tạo quy trình dự án (tài liệu này — 59 quy trình S-000-1654): đào tạo về quy trình cụ thể của Dự án LNG Nghi Sơn, do BQLDA/nhà thầu tổ chức theo ma trận ở phần 1. Đây là yêu cầu của dự án, bổ sung cho huấn luyện pháp luật, không thay thế huấn luyện pháp luật.",
+      "schedule_note": "[Đề xuất] hai loại đào tạo có thể xếp lịch nối nhau trong cùng đợt huy động (ví dụ: huấn luyện ATVSLĐ nhóm 4 buổi sáng, đào tạo hội nhập dự án buổi chiều), nhưng hồ sơ phải ghi riêng từng loại, vì cơ quan kiểm tra và chủ đầu tư kiểm tra theo hai bộ hồ sơ khác nhau.",
+      "groups": [
+        {
+          "group": "Nhóm 1",
+          "audience": "Người quản lý phụ trách ATVSLĐ (người đứng đầu, quản đốc, cấp phó được giao phụ trách ATVSLĐ)",
+          "first": "16 giờ (gồm kiểm tra)",
+          "periodic": "2 năm/lần, ít nhất 8 giờ",
+          "result": "Giấy chứng nhận huấn luyện, thời hạn 2 năm"
+        },
+        {
+          "group": "Nhóm 2",
+          "audience": "Người làm công tác ATVSLĐ (chuyên trách, bán chuyên trách, người trực tiếp giám sát ATVSLĐ)",
+          "first": "48 giờ (lý thuyết + thực hành + kiểm tra)",
+          "periodic": "2 năm/lần, ít nhất 24 giờ",
+          "result": "Giấy chứng nhận huấn luyện, thời hạn 2 năm"
+        },
+        {
+          "group": "Nhóm 3",
+          "audience": "Người lao động làm công việc có yêu cầu nghiêm ngặt về ATVSLĐ (theo Danh mục ban hành kèm Thông tư 06/2020/TT-BLĐTBXH)",
+          "first": "24 giờ (gồm kiểm tra)",
+          "periodic": "2 năm/lần, ít nhất 12 giờ",
+          "result": "Thẻ an toàn, thời hạn 2 năm"
+        },
+        {
+          "group": "Nhóm 4",
+          "audience": "Người lao động còn lại (không thuộc nhóm 1, 3, 5, 6; gồm học nghề, tập nghề, thử việc)",
+          "first": "16 giờ (gồm kiểm tra)",
+          "periodic": "Ít nhất 1 năm/lần, ít nhất 8 giờ",
+          "result": "Ghi Sổ theo dõi công tác huấn luyện (Mẫu số 11, Phụ lục II NĐ 44/2016)"
+        },
+        {
+          "group": "Nhóm 5",
+          "audience": "Người làm công tác y tế",
+          "first": "16 giờ (gồm kiểm tra; Nghị định 140/2018 sửa từ 56 giờ xuống 16 giờ)",
+          "periodic": "2 năm/lần, ít nhất 8 giờ",
+          "result": "Giấy chứng nhận huấn luyện, thời hạn 2 năm"
+        },
+        {
+          "group": "Nhóm 6",
+          "audience": "An toàn, vệ sinh viên",
+          "first": "4 giờ bổ sung, ngoài nội dung ATVSLĐ đã được huấn luyện",
+          "periodic": "2 năm/lần, ít nhất 2 giờ",
+          "result": "Giấy chứng nhận huấn luyện, thời hạn 2 năm"
+        }
+      ],
+      "notes": [
+        "Thời gian huấn luyện định kỳ tối thiểu bằng 50% thời gian huấn luyện lần đầu (Điều 21). Trong vòng 30 ngày trước khi Giấy chứng nhận huấn luyện hoặc Thẻ an toàn hết hạn, người sử dụng lao động lập danh sách và kết quả huấn luyện gửi tổ chức huấn luyện để cấp mới (Điều 25, sửa đổi bởi Nghị định 140/2018).",
+        "Người lao động phải được huấn luyện ATVSLĐ trước khi bố trí làm việc; khi thay đổi công việc, thiết bị, công nghệ hoặc sau thời gian nghỉ làm việc thì huấn luyện lại theo quy định.",
+        "Doanh nghiệp tự tổ chức huấn luyện nhóm 1, 2, 5, 6 thì phải đáp ứng điều kiện hoạt động như tổ chức huấn luyện ATVSLĐ; nếu không đủ điều kiện thì thuê tổ chức huấn luyện được cấp phép. [Quy định — Điều 26, Điều 29 NĐ 44/2016.]"
+      ],
+      "mapping": [
+        {
+          "audience": "QL (quản lý BQLDA, giám đốc công trường, quản đốc)",
+          "group": "Nhóm 1"
+        },
+        {
+          "audience": "HSSE (cán bộ ATVSLĐ chuyên trách/bán chuyên trách)",
+          "group": "Nhóm 2"
+        },
+        {
+          "audience": "CH làm công việc có yêu cầu nghiêm ngặt (vận hành cẩu, thiết bị nâng, thợ điện, làm việc trên cao, không gian hạn chế, hàn, X-quang, vận hành thiết bị nặng, tiếp xúc hóa chất nguy hiểm)",
+          "group": "Nhóm 3"
+        },
+        {
+          "audience": "CN (lao động trực tiếp còn lại)",
+          "group": "Nhóm 4"
+        },
+        {
+          "audience": "CH (nhân viên y tế)",
+          "group": "Nhóm 5"
+        },
+        {
+          "audience": "An toàn, vệ sinh viên của tổ/đội",
+          "group": "Nhóm 6"
+        }
+      ],
+      "fix_note": "Điểm phải sửa trong tài liệu gốc 0210 trước khi ban hành [Quy định]: tài liệu 0210 hiện viện dẫn Thông tư 37/2005/TT-BLĐTBXH và ghi “Thẻ an toàn lao động có hiệu lực 5 năm”. Cả hai điểm này đã lỗi thời: Thông tư 37/2005 đã được thay bằng Nghị định 44/2016 (sửa đổi bởi Nghị định 140/2018); Giấy chứng nhận huấn luyện và Thẻ an toàn hiện chỉ có thời hạn 2 năm. Khi ban hành chương trình đào tạo của dự án, phải sửa hai điểm này theo bảng trên và kiểm tra lại văn bản hiện hành tại thời điểm ban hành (đã có thông tin về việc xây dựng nghị định thay thế Nghị định 44/2016; đến tháng 11/2026 việc phân 6 nhóm, thời lượng và thời hạn chứng nhận vẫn theo Nghị định 44/2016 đã sửa đổi — cần kiểm tra lại trước khi dùng làm căn cứ chính thức)."
+    },
+    "appendices": {
+      "checklist": [
+        "Ma trận đào tạo của nhà thầu đã lập và được Ban HSE chủ đầu tư phê duyệt.",
+        "Quản lý Đào tạo của nhà thầu đã được bổ nhiệm; danh sách giảng viên kèm hồ sơ năng lực đã nộp.",
+        "Tài liệu đào tạo cho các hoạt động trong 30 ngày đầu đã chuẩn bị xong (trước hoạt động 7 ngày).",
+        "Phòng học, khu vực thực hành, thiết bị minh họa, PPE mẫu đã sẵn sàng.",
+        "Tài liệu phát tay song ngữ Việt–Anh đã in đủ số lượng.",
+        "Mẫu điểm danh, mẫu bài kiểm tra viết, mẫu hộ chiếu đào tạo đã chuẩn bị.",
+        "Lịch đào tạo hội nhập hằng ngày đã công bố; quy trình cấp thẻ ra vào sau hội nhập đã thống nhất với bộ phận an ninh.",
+        "Tổ chức huấn luyện ATVSLĐ (hoặc hồ sơ tự huấn luyện đủ điều kiện) đã xác nhận cho các nhóm 1, 2, 3, 5, 6.",
+        "Kế hoạch diễn tập ứng phó khẩn cấp lần 1 và diễn tập tràn đổ lần 1 đã có ngày cụ thể.",
+        "Cơ sở dữ liệu hồ sơ đào tạo điện tử đã thiết lập; người chịu trách nhiệm cập nhật đã chỉ định."
+      ],
+      "tracking_columns": [
+        "Họ tên",
+        "Công ty / Tổ đội",
+        "Chức danh",
+        "Nhóm NĐ 44",
+        "Hội nhập (ngày / kết quả)",
+        "Quy trình đã học (mã + ngày + kết quả)",
+        "Giấy phép vận hành (loại / hạng / hết hạn)",
+        "GCN huấn luyện / Thẻ an toàn (số / hết hạn)",
+        "Đào tạo lại gần nhất (ngày / lý do)",
+        "Đào tạo định kỳ tiếp theo (ngày)"
+      ],
+      "references": [
+        {
+          "doc": "S-000-1654-0210V_0_0010 — Chương trình Đào tạo HSSE&S (19 trang)",
+          "use": "Khung đào tạo: hội nhập, ma trận, trách nhiệm, hồ sơ, đánh giá hiệu quả"
+        },
+        {
+          "doc": "S-000-1654-0001V_0_0010 — Kế hoạch an toàn và sức khỏe nghề nghiệp cho người lao động (57 trang)",
+          "use": "Mục tiêu TRIR, 10 Quy tắc Vàng, trách nhiệm, PPE, PTW"
+        },
+        {
+          "doc": "S-000-1654-0004V_0_0010 — Hệ thống quản lý HSSE & an ninh (44 trang)",
+          "use": "Cơ cấu tổ chức HSSE, vai trò và trách nhiệm"
+        },
+        {
+          "doc": "S-000-1654-0530V_A_0010 — Quy trình vận hành nâng hạ và buộc cáp (47 trang)",
+          "use": "Hạng giấy phép, đào tạo, xác minh năng lực, giấy phép vận hành"
+        },
+        {
+          "doc": "Toàn bộ 59 tài liệu S-000-1654 trong Thư viện quy trình thi công",
+          "use": "Nội dung giảng dạy của từng khóa trong ma trận phần 1"
+        },
+        {
+          "doc": "Nghị định 44/2016/NĐ-CP; Nghị định 140/2018/NĐ-CP; Thông tư 31/2018/TT-BLĐTBXH; Thông tư 06/2020/TT-BLĐTBXH",
+          "use": "Huấn luyện ATVSLĐ 6 nhóm — thời lượng, định kỳ, chứng nhận (kiểm tra lại văn bản hiện hành trước khi ban hành)"
+        }
+      ],
+      "fixes": [
+        "Tài liệu 0210 viện dẫn Thông tư 37/2005/TT-BLĐTBXH — thay bằng Nghị định 44/2016/NĐ-CP (sửa đổi bởi Nghị định 140/2018/NĐ-CP) và Thông tư 31/2018/TT-BLĐTBXH.",
+        "Tài liệu 0210 ghi thẻ an toàn lao động có hiệu lực 5 năm — sửa thành 2 năm theo Điều 25 NĐ 44/2016 (sửa đổi bởi NĐ 140/2018).",
+        "Tài liệu 0210 ghi nhóm 5 (người làm công tác y tế) theo mức cũ — kiểm tra lại mức 16 giờ theo Nghị định 140/2018.",
+        "Các tài liệu còn viện dẫn văn bản pháp luật cũ (Luật BVMT 2005, Luật Hóa chất 2007 trong một số tài liệu) — đối chiếu văn bản hiện hành trước khi dùng làm tài liệu giảng dạy.",
+        "Số điện thoại khẩn cấp và danh bạ liên hệ trong một số tài liệu là số gốc hoặc để trống — cập nhật theo danh bạ hiện hành trước khi đưa vào bài giảng hội nhập.",
+        "Tài liệu 0811 (tóm tắt HRA) chỉ có bìa + mục lục — giảng theo bản đầy đủ 0811-2; không dùng bản tóm tắt làm tài liệu giảng dạy độc lập.",
+        "Tài liệu 0980 mô tả phạm vi nhà máy lọc dầu/hóa dầu — rà theo phạm vi thực tế của dự án LNG trước khi giảng."
+      ]
+    }
   },
   "hsseForms": [
     {

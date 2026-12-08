@@ -229,7 +229,7 @@ click({action:'global-search'});handlers.input({target:{id:'globalSearchInput',v
 assert(elements['#globalSearchResults'].innerHTML.includes('LNG-0530'));
 handlers.keydown({key:'Escape',preventDefault(){}});
 click({view:'dashboard'});
-assert(elements['#app'].innerHTML.includes('Tài liệu LNG đã dịch'));
+assert(elements['#app'].innerHTML.includes('Tài liệu LNG'));
 assert(elements['#app'].innerHTML.includes('Quy trình BQLDA'));
 console.log("PASS V5.4: 59 NSRP documents in separate library, 35 PMU procedures unchanged, cross-links live");
 
@@ -240,7 +240,7 @@ assert.strictEqual(Object.keys(data.nsrpFlowcharts).length,12,"12 real flowchart
 assert.strictEqual(data.hsseForms.length,49,"49 PMU forms");
 assert.strictEqual(Object.keys(data.procForms).length,56,"56 procedure-form mappings");
 assert.strictEqual(Object.values(data.procForms).reduce((n,v)=>n+v.length,0),123,"123 PMU form references");
-assert(html.includes('V5.5 · 08/12/2026'),"V5.5 label in sidebar/footer");
+assert(html.includes('V5.6 · 08/12/2026'),"V5.6 label in sidebar/footer");
 const TOOLKIT_V18='https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip';
 assert(html.includes(TOOLKIT_V18),"Toolkit ZIP linked at v18 URL");
 assert.strictEqual(html.split(TOOLKIT_V18).length-1,2,"Toolkit ZIP linked exactly twice (detail links + forms section)");
