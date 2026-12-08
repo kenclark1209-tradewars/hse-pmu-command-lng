@@ -215,3 +215,44 @@ def _walk(o,path=''):
         assert path.endswith('/id') or path.endswith('/url') or 'nsrpLink' in path, (path,o[:80])
 _walk(D)
 print('PASS v5.5 detail data: 59 source forms (internal HTML anchors + .docx paths), 12 data-URI flowcharts with #luu-do anchors, 49 PMU forms / 56 mappings, Toolkit ZIP via v18 URL x2, LNG display labels')
+
+# v5.8: standalone forms split from each document, procedure flowcharts
+# extracted from content, interactive org mindmap. All older assertions
+# above (24 form-link keys / 59 forms, 12 data-URI flowcharts) stay as-is.
+assert D['release'].get('uiVersion')=='V5.8 · 08/12/2026', 'release uiVersion must be V5.8'
+SF=D['nsrpStandaloneForms']
+assert len(SF)==20, len(SF)
+assert sum(len(v) for v in SF.values())==60
+assert set(SF)<=lib_ids, 'standalone form keys must be library ids'
+from collections import Counter as _Counter
+assert _Counter(f['status'] for v in SF.values() for f in v)=={'ok':56,'unverified':1,'reference':3}, '56 ok / 1 unverified / 3 reference'
+for _id,_forms in SF.items():
+    for _f in _forms:
+        assert set(_f)=={'formId','name','file','status','note','plRef'}, _f
+        assert _f['file'].startswith('assets/forms/') and _f['file'].endswith('.docx'), _f
+        assert (_ROOT/'assets'/'forms'/Path(_f['file']).name).is_file(), _f['file']
+        assert _f['status'] in ('ok','unverified','reference')
+        assert _f['name'] and 'S-000-1654' in _f['file']
+FD=D['nsrpFlowchartData']
+assert len(FD)==59 and set(FD)==lib_ids, 'flowchart data must cover all 59 library ids'
+assert len([v for v in FD.values() if v['steps']])==48
+assert len([v for v in FD.values() if not v['steps']])==11
+for _id,_v in FD.items():
+    assert _v['docCode']==_lib_by_id[_id]['docCode'] and _v['title']==_lib_by_id[_id]['title'], _id
+    assert _v['hasRealFlowchartImage']==(_id in D['nsrpFlowcharts']), _id
+    assert [s['n'] for s in _v['steps']]==list(range(1,len(_v['steps'])+1)), _id
+    for _s in _v['steps']:
+        assert all(_s[k] for k in ('title','detail','responsible','requestedBy','approvedBy')), (_id,_s['n'])
+    if not _v['steps']:
+        assert _v.get('reason'), (_id,'empty flowchart must carry a reason')
+assert sum(len(v['steps']) for v in FD.values())==385
+# Mindmap: template renders an interactive pure HTML/CSS/JS mindmap fed by
+# orgChart data (no new numbers); the old chart A/B tables stay below it.
+OC=D['orgChart']
+assert OC['chartA']['peak_headcount']==23 and len(OC['chartB']['zones'])==5
+assert OC['budget']['summary']['total_36_months']==44800
+assert {'A2','A3','A4','A5','A7','A8','A9','A10','A11','A12','A13'}<={r['code'] for r in OC['chartA']['roles']}, 'mindmap branches'
+assert 'mod-org-mindmap' in _tpl and 'orgmind-toggle' in _tpl and 'orgmind-expand-all' in _tpl and 'orgmind-collapse-all' in _tpl
+assert 'nsrpStandaloneForms' in _tpl and 'nsrpFlowchartData' in _tpl and 'mod-nsrp-forms-index' in _tpl
+assert 'V5.8 · 08/12/2026' in _tpl and 'V5.7 · 08/12/2026' not in _tpl
+print('PASS v5.8: 60 standalone forms (20 docs, 56 ok / 1 unverified / 3 reference), 59 flowcharts (48 with steps / 11 with reason, 385 steps), mindmap branches from orgChart, UI V5.8')
