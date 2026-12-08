@@ -5839,6 +5839,81 @@
    "Purging",
    "Thổi đuổi môi chất",
    "Thay thế môi chất theo phương án được duyệt, cần xác minh hiệu quả tại vị trí đại diện; xem LNG03."
+  ],
+  [
+   "LTI",
+   "Lost Time Injury",
+   "Thương tích khiến người lao động mất khả năng làm việc từ ca kế tiếp trở đi; là thành phần chính của các chỉ số TRIR và LTIR. (Nguồn: LNG-0001 §3; LNG-0004 §3.)"
+  ],
+  [
+   "LTIFR",
+   "Lost Time Injury Frequency Rate",
+   "Tần suất thương tích mất thời gian làm việc, tính bằng số vụ LTI trên 1.000.000 giờ công theo quy ước phổ biến của IOGP. Lưu ý: tài liệu của dự án dùng LTIR với mẫu số 200.000 giờ. (Nguồn: chuẩn ngành — IOGP; LNG-0001 §12.2 dùng LTIR.)"
+  ],
+  [
+   "LTIR",
+   "Lost Time Injury Rate",
+   "Tỉ lệ thương tích mất thời gian làm việc, tính bằng số vụ LTI × 200.000 / tổng số giờ công. (Nguồn: LNG-0001 §12.2; LNG-0004 §3.)"
+  ],
+  [
+   "TRIR",
+   "Total Recordable Injury Rate",
+   "Tỉ lệ thương tích phải ghi nhận, tính bằng (tử vong + LTI + ca điều trị y tế + ca làm việc hạn chế) × 200.000 / tổng số giờ công; mục tiêu của dự án là dưới 0,18. (Nguồn: LNG-0001 §1.2 và §12.2.)"
+  ],
+  [
+   "SIL",
+   "Safety Integrity Level",
+   "Mức toàn vẹn an toàn của một chức năng an toàn thiết bị đo (SIF), theo thang SIL 1–4 của IEC 61511; SIL càng cao thì yêu cầu giảm rủi ro càng lớn. (Nguồn: chuẩn ngành — IEC 61511; không có trong 59 tài liệu.)"
+  ],
+  [
+   "LOTO",
+   "Lock-Out / Tag-Out",
+   "Khóa và gắn thẻ: cô lập nguồn năng lượng (điện, áp suất, cơ khí…) bằng khóa và thẻ cảnh báo trước khi làm việc, để thiết bị không bị khởi động ngoài ý muốn. (Nguồn: LNG-0001 §3; LNG-0210 §3.)"
+  ],
+  [
+   "HSE",
+   "Health, Safety and Environment",
+   "Sức khỏe, an toàn và môi trường — lĩnh vực quản lý ba yếu tố này trong mọi hoạt động của dự án. (Nguồn: LNG-0004 §3; LNG-0990 §5.)"
+  ],
+  [
+   "HSSE",
+   "Health, Safety, Security and Environment",
+   "Sức khỏe, an toàn, an ninh và môi trường — HSE cộng thêm an ninh; dạng mở rộng HSSE&S còn gồm xã hội (Social). (Nguồn: LNG-0001 §3; LNG-0990 §5.)"
+  ],
+  [
+   "PMB",
+   "Project Management Board",
+   "Ban quản lý dự án — ban do chủ đầu tư thành lập để quản lý dự án (tương đương BQLDA). (Nguồn: chuẩn ngành; không xuất hiện trong 59 tài liệu.)"
+  ],
+  [
+   "IPMT",
+   "Integrated Project Management Team",
+   "Nhóm Quản lý Dự án Tích hợp — nhóm quản lý dự án chung của chủ đầu tư, đầu mối tiếp nhận báo cáo HSSE từ nhà thầu. (Nguồn: LNG-0120 §3.2; LNG-0210 §3.)"
+  ],
+  [
+   "TBT",
+   "Toolbox Talk",
+   "Họp an toàn đầu ca: buổi trao đổi ngắn trước ca làm việc về mối nguy và biện pháp an toàn của công việc trong ngày. Lưu ý: trong LNG-0916, TBT còn là Tributyltin (hóa chất sơn chống hà). (Nguồn: LNG-0100; LNG-0210 §3.)"
+  ],
+  [
+   "START",
+   "Safety Task Analysis Risk Talk",
+   "Phân tích nhiệm vụ an toàn — trao đổi rủi ro: cuộc họp trước mỗi ca để phân tích nhiệm vụ, nhận diện rủi ro và thống nhất biện pháp kiểm soát. (Nguồn: LNG-0110 §1; LNG-0004 §3.)"
+  ],
+  [
+   "PPE",
+   "Personal Protective Equipment",
+   "Phương tiện bảo vệ cá nhân (mũ, kính, găng tay, giày, dây đai an toàn…), được lựa chọn theo mối nguy và mức rủi ro, là tuyến phòng vệ cuối cùng sau các biện pháp kỹ thuật và quản lý. (Nguồn: LNG-0240 §1; LNG-0001 §3.)"
+  ],
+  [
+   "QCVN",
+   "National Technical Regulation",
+   "Quy chuẩn kỹ thuật quốc gia do cơ quan nhà nước ban hành, bắt buộc áp dụng. (Nguồn: LNG-0910 §4.1; LNG-0903.)"
+  ],
+  [
+   "TCVN",
+   "Vietnamese Standard",
+   "Tiêu chuẩn Việt Nam do cơ quan nhà nước ban hành, làm căn cứ kỹ thuật cho thiết kế, thi công và kiểm tra. (Nguồn: LNG-0940 §3.2; LNG-0920.)"
   ]
  ],
  "ownerFocus": {
@@ -6060,7 +6135,8 @@
     ],
     "people": "Project Director, Legal, Engineering, Planning, Environment, Procurement",
     "decision": "Xin PM xác nhận danh sách 3 ưu tiên và nguồn lực rà chuyên sâu.",
-    "check": "Mỗi blocker có issue ID, evidence/source, accountable owner và next review; không được chỉ ghi “đang xử lý”."
+    "check": "Mỗi blocker có issue ID, evidence/source, accountable owner và next review; không được chỉ ghi “đang xử lý”.",
+    "horizon": "30"
    },
    {
     "code": "D6–D15",
@@ -6080,7 +6156,8 @@
     ],
     "people": "Legal, EIA/Env Consultant, Design, Process Safety, Procurement",
     "decision": "Trình các permit critical-path gaps và đề xuất chuyên gia cần thuê.",
-    "check": "Không gọi HAZOP là tài liệu do HSE tự chấp thuận; phân định study owner và technical authority."
+    "check": "Không gọi HAZOP là tài liệu do HSE tự chấp thuận; phân định study owner và technical authority.",
+    "horizon": "30"
    },
    {
     "code": "D16–D30",
@@ -6100,7 +6177,8 @@
     ],
     "people": "Project Director, PMO, Procurement, Finance, Construction",
     "decision": "Đề nghị phê duyệt framework, RACI, resources và KPI.",
-    "check": "Có template document control, phiên bản, approver, đường dẫn evidence, owner từng action."
+    "check": "Có template document control, phiên bản, approver, đường dẫn evidence, owner từng action.",
+    "horizon": "30"
    },
    {
     "code": "D31–D60",
@@ -6120,7 +6198,8 @@
     ],
     "people": "Procurement, Contracts, Engineering, Process Safety, EPC/consultants (nếu đã có)",
     "decision": "Trình PM/Procurement các điều khoản và điều kiện cần đưa vào hợp đồng.",
-    "check": "Mỗi deliverable có contractual reference, revision, accountable owner và gate."
+    "check": "Mỗi deliverable có contractual reference, revision, accountable owner và gate.",
+    "horizon": "60"
    },
    {
     "code": "D61–D90",
@@ -6140,7 +6219,8 @@
     ],
     "people": "Project Director, Construction/Engineering, EPC, O&M representative",
     "decision": "Xin quyết định xử lý blocker và ngân sách kiểm chứng chuyên gia.",
-    "check": "Không mặc định đã thi công: nhánh công việc phải điều kiện theo tình trạng EPC thực."
+    "check": "Không mặc định đã thi công: nhánh công việc phải điều kiện theo tình trạng EPC thực.",
+    "horizon": "90"
    }
   ],
   "rhythms": [
@@ -7210,7 +7290,7 @@
   "criticalRisks": 44,
   "criticalControls": 132,
   "operationalRisks": 16,
-  "uiVersion": "V5.11.1 · 08/12/2026"
+  "uiVersion": "V5.12 · 09/12/2026"
  },
  "criticalRiskGuide": {
   "asOf": "25/11/2026",
@@ -13121,102 +13201,102 @@
   "sequence_note": "Thứ tự bắt buộc, không đảo ngược [Đề xuất, theo trình tự của S-000-1654-0210V §6].",
   "roadmap3090": [
    {
-    "period": "Ngày 1–30 — Dựng bộ máy, mở cửa vào",
+    "period": "Ngày 1–30 — Tiếp nhận, đánh giá hiện trạng, dựng hệ thống",
     "rows": [
      {
-      "task": "Bổ nhiệm Quản lý Đào tạo của nhà thầu EPC; xác nhận giảng viên nội bộ đủ năng lực theo 0210 §6",
-      "who": "Giám đốc HSSE nhà thầu EPC, Ban HSE chủ đầu tư phê duyệt",
-      "result": "Danh sách giảng viên + hồ sơ năng lực giảng viên"
+      "task": "Tiếp nhận hồ sơ hiện có; lập sổ đăng ký pháp lý, giấy phép và điều kiện theo hạng mục và thời điểm kích hoạt; rà soát kế hoạch HSE của EPC, đối chiếu yêu cầu của chủ đầu tư (LNG-0004, LNG-0001)",
+      "who": "Trưởng ban HSE (A1)",
+      "result": "01 sổ đăng ký pháp lý/giấy phép + 01 gap log liệt kê từng thiếu sót của kế hoạch HSE EPC, có chủ sở hữu và hạn khắc phục"
      },
      {
-      "task": "Lập ma trận đào tạo cho từng nhà thầu / nhà thầu phụ theo mẫu Phụ lục 1 của 0210",
-      "who": "Quản lý Đào tạo, Giám đốc HSSE nhà thầu",
-      "result": "Ma trận đào tạo đã phê duyệt cho EPC và từng nhà thầu phụ"
+      "task": "Tiền kiểm và phê duyệt tổ chức HSE của EPC và nhà thầu phụ: sơ đồ tổ chức HSSE, biện pháp thi công, JSA nộp trước khi huy động; nhà thầu phụ chưa đủ năng lực không được vào công trường (LNG-0001 §5.6.1, LNG-0100, LNG-0250)",
+      "who": "Trưởng ban HSE (A1) + Phó Trưởng ban (A2)",
+      "result": "Danh sách EPC + từng nhà thầu phụ ở trạng thái đã phê duyệt/chưa đạt; 0 nhà thầu phụ huy động khi chưa nộp đủ 3 hồ sơ"
      },
      {
-      "task": "Chuẩn bị tài liệu đào tạo, tài liệu phát tay song ngữ Việt–Anh; phòng học, khu vực thực hành",
-      "who": "Quản lý Đào tạo",
-      "result": "Bộ tài liệu sẵn sàng trước hoạt động đầu tiên 7 ngày"
+      "task": "Thiết lập và vận hành hệ thống giấy phép làm việc (PTW) cho thi công, trước chạy thử và chạy thử; bổ nhiệm Điều phối viên PTW & SIMOPS làm một đầu mối, họp SIMOPS hằng ngày (LNG-0001 §9.2, §5.2; LNG-0004 §6)",
+      "who": "Điều phối viên PTW & SIMOPS (A4)",
+      "result": "Hệ thống PTW vận hành; danh sách người được quyền ký/đóng PTW theo từng loại; biên bản họp SIMOPS hằng ngày từ ngày đầu có thi công đồng thời"
      },
      {
-      "task": "Đào tạo hội nhập HSSE&S hằng ngày cho mọi người vào công trường; cấp thẻ ra vào sau khi qua kiểm tra",
-      "who": "Quản lý Đào tạo + giảng viên",
-      "result": "100% người vào công trường đã qua hội nhập; tỉ lệ tuân thủ báo cáo hằng tháng"
+      "task": "Đào tạo hội nhập HSSE&S hằng ngày cho mọi người vào công trường; cấp thẻ ra vào chỉ sau khi qua kiểm tra; đào tạo quản lý/giám sát viên trước công nhân của mình — JSA, PTW, START, điều tra sự cố (LNG-0210, LNG-0001, LNG-0100, LNG-0110)",
+      "who": "Chuyên viên Đào tạo & Năng lực (A9)",
+      "result": "100% người vào công trường đã qua hội nhập; kiểm tra viết đạt ≥ 80%; tỉ lệ tuân thủ đào tạo báo cáo hằng tháng"
      },
      {
-      "task": "Đào tạo cán bộ quản lý (0210 §6.3) và giám sát viên (0210 §6.4): JSA, PTW, START, điều tra sự cố",
-      "who": "Ban HSE chủ đầu tư + Giám đốc HSSE nhà thầu EPC",
-      "result": "Quản lý và giám sát viên đạt kiểm tra viết trước khi chỉ huy công nhân"
-     },
-     {
-      "task": "Đào tạo hướng dẫn HSSE cho nhà thầu phụ (0250) trước khi từng nhà thầu phụ huy động",
-      "who": "Giám đốc HSSE nhà thầu EPC",
-      "result": "Nhà thầu phụ nộp kế hoạch HSSE của mình"
-     },
-     {
-      "task": "Diễn tập ứng phó khẩn cấp lần 1 (0130) + đào tạo sơ cấp cứu/chữa cháy đạt tỉ lệ 1:50",
-      "who": "Đội ứng phó khẩn cấp, giảng viên sơ cấp cứu",
-      "result": "Biên bản diễn tập; danh sách người được đào tạo sơ cấp cứu"
+      "task": "Thiết lập ứng phó khẩn cấp và y tế: diễn tập ứng phó khẩn cấp lần 1, phòng khám vận hành, bố trí sơ cứu theo tỉ lệ 1 nhân viên sơ cứu nâng cao / 50 công nhân (LNG-0130, LNG-0810, LNG-0001 §6.4 và §7.5)",
+      "who": "Chuyên viên Sức khỏe & Y tế (A8) + Phó Trưởng ban (A2)",
+      "result": "Biên bản diễn tập lần 1; danh sách sơ cứu viên đạt tỉ lệ 1:50; phòng khám có bác sĩ + y tá trực theo LNG-0001 §6.1"
      }
     ]
    },
    {
-    "period": "Ngày 31–60 — Đào tạo rủi ro cao cho các đội thi công đầu tiên",
+    "period": "Ngày 31–60 — Hệ thống chạy, kiểm tra/giám sát, SIMOPS, xử lý vi phạm",
     "rows": [
      {
-      "task": "Đào tạo giàn giáo (0400), làm việc trên cao (0510), nâng hạ và buộc cáp (0530), công tác điện (0430), không gian hạn chế (0520) cho đúng đội sẽ làm việc đó",
-      "who": "Giảng viên chuyên môn + giám sát nâng hạ/giàn giáo",
-      "result": "Đánh giá năng lực đạt + giấy phép vận hành cho từng người"
+      "task": "Đào tạo công việc nguy cơ cao đúng đội sẽ làm việc đó, ngay trước khi công việc bắt đầu: giàn giáo, làm việc trên cao, nâng hạ và buộc cáp, công tác điện, không gian hạn chế (LNG-0400, LNG-0510, LNG-0530, LNG-0430, LNG-0520)",
+      "who": "Chuyên viên Đào tạo & Năng lực (A9)",
+      "result": "Đánh giá năng lực đạt + giấy phép vận hành cho từng người; 0 người làm công việc nguy cơ cao khi chưa đạt"
      },
      {
-      "task": "Đào tạo JSA/START/PTW thực hành tại chỗ: tổ trưởng lập JSA thật cho công việc thật, dẫn START đầu ca",
-      "who": "Giám sát viên, cán bộ HSSE",
-      "result": "JSA được lập và phê duyệt trước công việc; START diễn ra hằng ngày"
+      "task": "Vận hành JSA/START/PTW thực hành tại chỗ: tổ trưởng lập JSA thật cho công việc thật, dẫn START đầu ca hằng ngày; PTW cấp trước khi thi công thực tế (LNG-0100, LNG-0110, LNG-0001)",
+      "who": "Trưởng HSSE khu vực (A5) + Cán bộ hiện trường (A6)",
+      "result": "100% công việc có JSA phê duyệt trước khi bắt đầu; số buổi START/ngày theo tổ đội; tỉ lệ PTW đóng đúng hạn"
      },
      {
-      "task": "Đào tạo thiết bị di động và thiết bị nặng (0425), vật liệu nguy hiểm (0450), bình khí (0550)",
-      "who": "Giảng viên chuyên môn",
-      "result": "Người vận hành có giấy phép vận hành"
+      "task": "Kiểm tra/giám sát hằng ngày + kiểm tra đột xuất đêm/cuối tuần; xử lý vi phạm theo thang kỷ luật (nhắc miệng → cảnh cáo văn bản → cảnh cáo lần cuối), đào tạo lại bắt buộc trong lĩnh vực đã vi phạm (LNG-0230, LNG-0004, LNG-0001)",
+      "who": "Cán bộ hiện trường (A6) + Trưởng HSSE khu vực (A5)",
+      "result": "Số phát hiện kiểm tra theo ngày; tỉ lệ hành động khắc phục đóng đúng hạn; số vụ vi phạm đã xử lý theo thang, có hồ sơ lưu"
      },
      {
-      "task": "Đào tạo quản lý chất thải (0920), ứng phó tràn đổ (0160) + diễn tập tràn đổ lần 1",
-      "who": "Cán bộ HSSE, đội ứng phó tràn",
-      "result": "Công nhân phân loại chất thải đúng; đội tràn thao tác được kit tràn"
+      "task": "Điều phối thi công đồng thời (SIMOPS) giữa các khu vực và gói thầu: họp SIMOPS hằng ngày, rà soát xung đột (cẩu trên biển, công việc nóng cạnh khu vực có khí, nâng hạ song song) trước ca làm việc (LNG-0004 §6, LNG-0001, LNG-0530)",
+      "who": "Điều phối viên PTW & SIMOPS (A4)",
+      "result": "Biên bản họp SIMOPS hằng ngày; số xung đột SIMOPS đã nhận diện và xử lý trước khi thi công; 0 ca thi công đồng thời không có phương án điều phối"
      },
      {
-      "task": "Đào tạo an ninh và cảnh giác (0700) cho đội an ninh; đào tạo quản lý sức khỏe (0810) cho nhân viên y tế",
-      "who": "Giám đốc HSSE, nhân viên y tế trưởng",
-      "result": "Đội an ninh trực được; phòng y tế vận hành"
+      "task": "Vận hành quản lý môi trường và tràn đổ: phân loại chất thải tại nguồn, diễn tập tràn đổ lần 1, quan trắc theo kế hoạch (LNG-0920, LNG-0160, LNG-0903, LNG-0905)",
+      "who": "Chuyên viên Môi trường (A7)",
+      "result": "Biên bản diễn tập tràn đổ lần 1; tỉ lệ phân loại chất thải đúng khi quan sát tại chỗ; kết quả quan trắc đợt đầu"
+     },
+     {
+      "task": "Vận hành an ninh và khu lưu trú: kiểm soát ra vào công trường, an ninh khu lưu trú, vệ sinh công trường và nhà ăn (LNG-0700, LNG-0310, LNG-0590)",
+      "who": "Cán bộ An ninh (A12)",
+      "result": "Hệ thống kiểm soát ra vào vận hành (thẻ chỉ cấp sau hội nhập); biên bản kiểm tra camp/nhà ăn định kỳ; số vụ việc an ninh đã xử lý"
      }
     ]
    },
    {
-    "period": "Ngày 61–90 — Hoàn thiện nhóm môi trường & xã hội, rà soát đợt 1",
+    "period": "Ngày 61–90 — Vận hành ổn định, KPI, báo cáo, cải tiến",
     "rows": [
      {
-      "task": "Đào tạo quản lý tác động xã hội (0951), tuyển chọn và đào tạo lao động địa phương (0960), khiếu nại cộng đồng (0973), khiếu nại của người lao động (0991)",
-      "who": "Cán bộ cộng đồng (CLO), nhân sự, Ban HSE chủ đầu tư",
-      "result": "Kênh khiếu nại vận hành; lao động địa phương được tuyển theo kế hoạch"
+      "task": "Audit hệ thống HSE của EPC đợt 1 (theo lịch audit), kiểm tra việc thực hiện cam kết thầu: nhân sự HSE chủ chốt đúng cam kết, tỉ lệ cán bộ HSSE nhà thầu 1:50, hồ sơ đào tạo và PTW (LNG-0004, LNG-0001, LNG-0210)",
+      "who": "Trưởng ban HSE (A1) + Chuyên viên Dữ liệu & Báo cáo (A10)",
+      "result": "Báo cáo audit đợt 1 + danh sách hành động khắc phục có chủ sở hữu và hạn; tỉ lệ đóng hành động đúng hạn"
      },
      {
-      "task": "Đào tạo phát hiện tình cờ (0501) cho mọi đội đào đất; đào tạo hệ thực vật/động vật (0930, 0935) cho tổ trưởng",
-      "who": "Cán bộ HSSE",
-      "result": "Công nhân biết dừng việc và báo cáo khi phát hiện tình cờ"
+      "task": "Rà soát hiệu quả đào tạo 2 tháng/lần: đánh giá khóa học, quan sát thực hành sau đào tạo, phân tích sự cố có nguyên nhân gốc là đào tạo; đào tạo nhắc lại đợt 1 cho nhóm vào công trường sớm nhất (LNG-0210 §8.1, LNG-0120)",
+      "who": "Chuyên viên Đào tạo & Năng lực (A9)",
+      "result": "Báo cáo rà soát đào tạo, điều chỉnh chương trình, trình chủ đầu tư phê duyệt; hồ sơ nhắc lại đầy đủ"
      },
      {
-      "task": "Đào tạo nhắc lại đợt 1 cho nhóm vào công trường sớm nhất (theo 0210 §6.8: nhắc lại hằng năm, hoặc sớm hơn nếu phân tích sự cố/kiểm tra cho thấy cần)",
-      "who": "Quản lý Đào tạo",
-      "result": "Hồ sơ nhắc lại đầy đủ"
+      "task": "Vận hành hệ thống KPI và báo cáo: TRIR/LTIR, tỉ lệ tuân thủ đào tạo, số suýt tai nạn báo cáo; báo cáo tháng qua IPMT tới Ban HSE chủ đầu tư (LNG-0004 §6.1, LNG-0120, LNG-0210 §7.2/§10)",
+      "who": "Chuyên viên Dữ liệu & Báo cáo (A10)",
+      "result": "Báo cáo tháng có số liệu (TRIR, LTIR, tỉ lệ tuân thủ đào tạo, số suýt tai nạn); dashboard báo cáo ngày/tuần/tháng vận hành"
      },
      {
-      "task": "Rà soát hiệu quả đào tạo 2 tháng/lần (0210 §8.1): đánh giá khóa học, quan sát thực hành sau đào tạo, phân tích sự cố có nguyên nhân gốc là đào tạo",
-      "who": "Giám đốc HSSE nhà thầu, Ban HSE chủ đầu tư",
-      "result": "Báo cáo rà soát, điều chỉnh chương trình, trình chủ đầu tư phê duyệt"
+      "task": "Vận hành ổn định mảng xã hội và lao động: kênh khiếu nại cộng đồng và khiếu nại của người lao động vận hành đúng thời hạn, lao động địa phương theo kế hoạch, đào tạo phát hiện tình cờ cho mọi đội đào đất (LNG-0951, LNG-0973, LNG-0991, LNG-0960, LNG-0501)",
+      "who": "Cán bộ Cộng đồng — Xã hội (A13)",
+      "result": "Sổ tiếp nhận khiếu nại vận hành; thời gian xử lý khiếu nại đúng hạn theo quy trình; 100% đội đào đất đã qua đào tạo phát hiện tình cờ"
      },
      {
-      "task": "Báo cáo tháng qua IPMT tới Ban HSE chủ đầu tư: tỉ lệ tuân thủ đào tạo (số người cần đào tạo / số người đã đào tạo)",
-      "who": "Quản lý Đào tạo",
-      "result": "Báo cáo tháng đầy đủ, có số liệu"
+      "task": "Chuẩn bị sẵn sàng cho giai đoạn cao điểm và chạy thử từng phần: rà soát PSSR/MOC/HAZOP close-out theo tiến độ gói thầu, lập danh sách kiểm tra sẵn sàng cho từng gói trước khi đưa khí/điện vào (LNG-0004, LNG-0001)",
+      "who": "Kỹ sư An toàn quy trình (A3)",
+      "result": "Danh sách kiểm tra sẵn sàng (PSSR) cho từng gói thầu theo tiến độ; số mục HAZOP còn mở và hạn đóng"
+     },
+     {
+      "task": "Cải tiến hệ thống: tổng kết bài học 90 ngày, cập nhật kế hoạch HSE và ma trận đào tạo theo số liệu thật (sự cố, suýt tai nạn, kết quả kiểm tra/audit) (LNG-0004, LNG-0120, LNG-0210)",
+      "who": "Trưởng ban HSE (A1)",
+      "result": "Bản cập nhật kế hoạch HSE + lessons learned 90 ngày, có số liệu trước/sau cho từng thay đổi"
      }
     ]
    }
