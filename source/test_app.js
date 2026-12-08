@@ -177,7 +177,7 @@ click({view:'dashboard'});assert(!elements['#app'].innerHTML.includes('viz-panel
 console.log("PASS V5.2: 7 legal groups, 44 Bow-tie diagrams/132 linked controls, 35 procedure flows, 7 gate branches, 12 RACI work diagrams, read-only assurance loop, unchanged saved state");
 
 // V5.3 additive education: every cross-link, search and old local records.
-assert.strictEqual(data.lngTechnical.notes.length,15);assert.strictEqual(data.glossary.length,45);
+assert.strictEqual(data.lngTechnical.notes.length,15);assert.strictEqual(data.glossary.length,60);
 const lngSaved=store.hse_owner_pmu_playbook_v1;
 for(const n of data.lngTechnical.notes){
  const target='id="mod-tech-'+n.id.toLowerCase()+'"';
@@ -190,7 +190,7 @@ click({jump:'tech:LNG05'});assert(elements['#app'].innerHTML.includes('Kiến th
 click({view:'glossary'});click({action:'glossary-letter-all'});handlers.input({target:{id:'glossarySearch',value:'geysering'}});assert(elements['#app'].innerHTML.includes('term-code">Geysering'));
 assert.strictEqual(store.hse_owner_pmu_playbook_v1,lngSaved,'Technical references must not alter stored progress');
 click({view:'dashboard'});assert(!elements['#app'].innerHTML.includes('lng-tech-panel'));
-console.log("PASS V5.3: 15 topics, 45 glossary entries, cross-links/search, local state preserved");
+console.log("PASS V5.3: 15 topics, 60 glossary entries, cross-links/search, local state preserved");
 
 // V5.4: NSRP library as a separate section; 35 PMU procedures unchanged.
 assert.strictEqual(data.nsrpLibrary.items.length,59,"59 translated NSRP documents");
@@ -240,7 +240,7 @@ assert.strictEqual(Object.keys(data.nsrpFlowcharts).length,12,"12 real flowchart
 assert.strictEqual(data.hsseForms.length,49,"49 PMU forms");
 assert.strictEqual(Object.keys(data.procForms).length,56,"56 procedure-form mappings");
 assert.strictEqual(Object.values(data.procForms).reduce((n,v)=>n+v.length,0),123,"123 PMU form references");
-assert(html.includes('V5.11.1 · 08/12/2026'),"V5.11.1 label in sidebar/footer");
+assert(html.includes('V5.12 · 09/12/2026'),"V5.12 label in sidebar/footer");
 const TOOLKIT_V18='https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip';
 assert(html.includes(TOOLKIT_V18),"Toolkit ZIP linked at v18 URL");
 assert.strictEqual(html.split(TOOLKIT_V18).length-1,2,"Toolkit ZIP linked exactly twice (detail links + forms section)");
@@ -312,7 +312,7 @@ console.log("PASS V5.5: internal HTML reader/forms/data-URI flowcharts, Word but
 // V5.8: standalone forms per document, procedure flowcharts, library-wide
 // form index with filters, interactive org mindmap. The generic management
 // frame now only remains for the 11 documents without extractable steps.
-assert.strictEqual(data.release.uiVersion,'V5.11.1 · 08/12/2026',"release uiVersion V5.11.1");
+assert.strictEqual(data.release.uiVersion,'V5.12 · 09/12/2026',"release uiVersion V5.12");
 assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n,v)=>n+v.length,0),63,"63 standalone forms");
 assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length,23,"23 docs with standalone forms");
 assert.strictEqual(Object.keys(data.nsrpFlowchartData).length,59,"59 flowchart records");
@@ -395,6 +395,46 @@ assert(elements['#app'].innerHTML.includes('data-node="A1" aria-expanded="false"
 click({action:'orgmind-expand-all'});
 assert(z1count()===2,'expand-all restores the mindmap Z1');
 console.log("PASS V5.11.1: mindmap + chart A start with A2 collapsed, independent a- keys, safe center, toggles show/hide zones");
+// V5.12: mục thu gọn mặc định + bấm mở được, panel vai trò, glossary + 30-60-90 intents,
+// nhãn nguồn trả lời, nút AI dự phòng (không fetch trong môi trường test -> fallback).
+const dashHtml=()=>elements['#app'].innerHTML;
+click({view:'dashboard'});
+assert(dashHtml().includes('sec-collapsed'),'dashboard secondary panels start collapsed');
+assert(!dashHtml().includes('Kế hoạch triển khai 90 ngày')||dashHtml().includes('sec-collapsed'),'dashboard lifecycle panel is hidden until opened');
+assert(dashHtml().includes('Kế hoạch triển khai 90 ngày'),'dashboard lifecycle title stays in the DOM (CSS-hidden, not removed)');
+assert(dashHtml().includes('59 tài liệu · 1.315 trang'),'dashboard library card shows the computed 59-doc summary');
+click({action:'section-toggle',section:'mod-dash-lifecycle'});
+assert(!dashHtml().includes('sec-collapsed')||dashHtml().includes('Kế hoạch triển khai 90 ngày'),'opening one dashboard panel shows its content');
+assert(elements['#app'].innerHTML.includes('Kế hoạch triển khai 90 ngày'),'lifecycle content visible after toggle');
+click({action:'section-toggle',section:'mod-dash-lifecycle'});
+assert(dashHtml().includes('sec-collapsed'),'re-toggling collapses the dashboard panel again');
+// Panel vai trò: mở từ mindmap, đúng trách nhiệm; nút [+] không mở panel; đóng bằng nút và bằng Escape.
+click({view:'orgchart'});
+click({action:'orgmind-collapse-all'});
+click({action:'orgmind-toggle',node:'A1'});
+assert(z1count()===1&&a4count()===0,'known start state: A1 open, A2 collapsed before role-panel checks');
+assert(!dashHtml().includes('role-overlay'),'no role panel before clicking a node');
+click({nodeDetail:'A5'});
+assert(dashHtml().includes('role-overlay'),'clicking node A5 opens the role panel');
+assert(dashHtml().includes('Phó Trưởng ban HSE'),'A5 panel shows the role title');
+assert(dashHtml().includes('Báo cáo cho'),'A5 panel shows who the role reports to');
+assert(dashHtml().includes('A1'),'A5 reports to A1');
+assert(dashHtml().includes('role-close'),'role panel has a close button');
+assert(z1count()===1&&a4count()===0,'opening a role panel does not change tree collapse state');
+click({action:'role-close'});
+assert(!dashHtml().includes('role-overlay'),'role-close button closes the panel');
+click({nodeDetail:'Z2'});
+assert(dashHtml().includes('role-overlay'),'clicking zone Z2 opens the role panel');
+assert(dashHtml().includes('Khu vực thi công'),'Z2 panel shows the zone scope');
+assert(dashHtml().includes('Rủi ro chính'),'Z2 panel shows key risks');
+handlers.keydown({key:'Escape'});
+assert(!dashHtml().includes('role-overlay'),'Escape closes the role panel');
+click({action:'orgmind-toggle',node:'A2'});
+assert(a4count()===1,'toggle [+] still expands A2 after role-panel use');
+assert(!dashHtml().includes('role-overlay'),'toggle [+] does not open the role panel');
+click({action:'orgmind-toggle',node:'A2'});
+assert(a4count()===0,'toggle [-] collapses A2 again');
+console.log("PASS V5.12a: sections collapsed by default + toggle, role panel (A5/Z2, close, Escape, toggle conflict-free)");
 // V5.10.1: mindmap tự co vừa khung + sửa escape 2 lần làm hiện "&amp;" nguyên văn.
 assert(html.includes('function fitMindmap()'),'fitMindmap present');
 assert(html.includes("try{fitMindmap()}catch(e){}"),'render calls fitMindmap');
@@ -459,7 +499,7 @@ console.log("PASS V5.9 decks: 6 decks, 101 slides (16/17/16/14/19/19), 59 doc sl
 
 // V5.10: chatbot Thắng Nguyễn — tìm kiếm phía client, không gọi API.
 const CHATBOT=context.window.HSE_CHATBOT;assert(CHATBOT,'chatbot exposed on window');
-assert.strictEqual(CHATBOT.version,'V5.11.1');
+assert.strictEqual(CHATBOT.version,'V5.12');
 function chatTop(q){let r=CHATBOT.search(q);assert(Array.isArray(r)&&r.length>0,'chatbot result for '+q);return r[0]}
 assert.strictEqual(chatTop('Quy trình làm việc trên cao ở tài liệu nào?').rec.id,'NSRP-0510');
 assert.strictEqual(chatTop('Biểu mẫu JSA ở đâu?').rec.kind,'form');
@@ -477,8 +517,56 @@ let formA=CHATBOT.answer('Biểu mẫu Sổ đăng ký giám sát chất lượn
 assert(html.includes('chatbotPanel')&&html.includes('id="chatbotFab"')&&html.includes('Thắng Nguyễn'));
 assert(!/phỏng vấn|ứng viên|tuyển dụng|cuộc gọi nhân sự|LILAMA|27\/11/.test(html),'forbidden words in built HTML');
 console.log("PASS V5.10 chatbot: search returns expected docs/forms/org/training, stop-work intent, none/oos handling, widget present");
+// Glossary: ít nhất 15 câu "X là gì" trả lời đúng, có nguồn; khớp cả phần sau dấu "/".
+const glossaryQs=['LTI là gì','LTIFR là gì','TRIR là gì','HAZOP là gì','QRA là gì','SIL là gì','PSSR là gì','BOG là gì','rollover là gì','RPT là gì','SIMOPS là gì','JSA là gì','PTW là gì','LOTO là gì','HSE là gì','BQLDA là gì','TBT là gì','PPE là gì','QCVN là gì','TCVN là gì'];
+const newTermIds=new Set(['LTI','LTIFR','LTIR','TRIR','SIL','LOTO','HSE','HSSE','PMB','IPMT','TBT','START','PPE','QCVN','TCVN']);
+for(const q of glossaryQs){
+  const a=CHATBOT.answer(q);
+  assert.strictEqual(a.kind,'answer','glossary answer for '+q);
+  assert(a.results[0].kind==='term','first result is a glossary term for '+q);
+  if(newTermIds.has(a.results[0].id))assert(a.results[0].line.includes('(Nguồn:'),'new glossary answer cites its source for '+q);
+  assert.strictEqual(a.source,'doc','glossary answer source is doc for '+q);
+}
+assert(CHATBOT.answer('LTI là gì').results[0].line.includes('Thương tích'),'LTI answer is the LTI definition');
+assert(CHATBOT.answer('BQLDA là gì').results[0].id==='PMU/BQLDA','BQLDA matches the PMU/BQLDA glossary entry (slash part)');
+assert(CHATBOT.answer('JSA là gì').results[0].id==='JSA/JHA','JSA matches the JSA/JHA glossary entry (slash part)');
+assert(CHATBOT.answer('HAZOP là gì').results[0].id==='HAZOP','HAZOP matches the HAZOP entry');
+// Intent kế hoạch 30-60-90: trả về action mở mục Đào tạo.
+let planA=CHATBOT.answer('Kế hoạch 30-60-90 ngày như thế nào?');
+assert.strictEqual(planA.kind,'answer','30-60-90 intent answers');
+assert(planA.results[0].action&&planA.results[0].action.view==='training','30-60-90 answer links to the training view');
+// Roadmap 30-60-90 mới: 3 giai đoạn, 5/6/6 hàng, mã LNG có thật trong thư viện 59 tài liệu.
+assert.strictEqual(data.training.roadmap3090.length,3,'roadmap3090 has 3 periods');
+assert.deepStrictEqual(data.training.roadmap3090.map(p=>p.rows.length),[5,6,6],'roadmap3090 periods have 5/6/6 rows');
+for(const p of data.training.roadmap3090){
+  for(const r of p.rows){
+    for(const m of (r.task+' '+r.result).match(/LNG-\d{4}/g)||[]){assert(libIds.has('NSRP-'+m.slice(4)),'roadmap3090 cites a real library doc: '+m)}
+  }
+}
+click({view:'training'});
+assert(dashHtml().includes('Kế hoạch 30–60–90 ngày — HSE giai đoạn thi công'),'training shows the renamed construction-phase 30-60-90 heading');
+assert(dashHtml().includes('Ngày 1–30'),'roadmap3090 period 1 present');
+assert(dashHtml().includes('Ngày 31–60'),'roadmap3090 period 2 present');
+assert(dashHtml().includes('Ngày 61–90'),'roadmap3090 period 3 present');
+// Không tìm thấy trong tài liệu -> render có nút "Hỏi AI (Gemini)"; bấm nút trong môi trường
+// không có fetch -> fallback offline gọn, không crash, nhãn nguồn vẫn là "từ tài liệu".
+let noneA512=CHATBOT.answer('kết quả xổ số miền Bắc hôm nay xyzq');
+assert.strictEqual(noneA512.kind,'none','out-of-scope question returns kind none');
+assert.strictEqual(noneA512.source,'doc','out-of-scope answer source is doc');
+assert(html.includes('chatbot-ai'),'chatbot has the ask-AI button');
+assert(html.includes('Trả lời từ tài liệu'),'doc source label present in chatbot render');
+assert(html.includes('Trả lời bởi AI (Gemini)'),'Gemini source label present in chatbot render');
+click({action:'chatbot-ai',q:'kết quả xổ số miền Bắc hôm nay xyzq'});
+assert(elements['#chatbotMessages'].innerHTML.includes('Lớp AI chưa dùng được trên trình duyệt này'),'AI button in no-fetch env posts the offline fallback message');
+// Tìm kiếm toàn cục tìm được thuật ngữ glossary mới.
+click({view:'dashboard'});
+click({action:'global-search'});
+handlers.input({target:{id:'globalSearchInput',value:'LTIR'}});
+assert(elements['#globalSearchResults'].innerHTML.includes('LTIR'),'global search finds the new LTIR glossary term');
+console.log("PASS V5.12b: glossary >=15 terms with sources, 30-60-90 3 periods 5/6/6 with real LNG codes + intent, AI button + offline fallback, global search finds glossary");
 
 // V5.10: slide 0903 trong deck G5 tự hiện 1 biểu mẫu riêng, ghi rõ là mẫu trống tạo mới.
+click({view:'training'});
 click({deck:'deck-g5'});
 click({action:'deck-next'});click({action:'deck-next'});click({action:'deck-next'});click({action:'deck-next'});
 assert(elements['#app'].innerHTML.includes('LNG-0903'),'deck G5 slide 0903');

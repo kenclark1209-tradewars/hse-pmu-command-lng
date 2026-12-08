@@ -127,7 +127,7 @@ print("PASS O&M:",len(OP),"new operational risks and 40 related risks")
 # V5.3 independent educational reference layer
 T=D["lngTechnical"]
 assert T["source"]["code"]=="P09-004" and T["source"]["year"]==2025
-assert len(T["notes"])==15 and len(D["glossary"])==45
+assert len(T["notes"])==15 and len(D["glossary"])==60
 unique(T["notes"],"id")
 risk_ids={r["id"] for r in R}
 for n in T["notes"]:
@@ -224,7 +224,7 @@ print('PASS v5.5 detail data: 59 source forms (internal HTML anchors + .docx pat
 # v5.8: standalone forms split from each document, procedure flowcharts
 # extracted from content, interactive org mindmap. All older assertions
 # above (24 form-link keys / 59 forms, 12 data-URI flowcharts) stay as-is.
-assert D['release'].get('uiVersion')=='V5.11.1 · 08/12/2026', 'release uiVersion must be V5.11.1'
+assert D['release'].get('uiVersion')=='V5.12 · 09/12/2026', 'release uiVersion must be V5.12'
 SF=D['nsrpStandaloneForms']
 assert len(SF)==23, len(SF)
 assert sum(len(v) for v in SF.values())==63
@@ -259,7 +259,7 @@ assert OC['budget']['summary']['total_36_months']==44800
 assert {'A2','A3','A4','A5','A7','A8','A9','A10','A11','A12','A13'}<={r['code'] for r in OC['chartA']['roles']}, 'mindmap branches'
 assert 'mod-org-mindmap' in _tpl and 'orgmind-toggle' in _tpl and 'orgmind-expand-all' in _tpl and 'orgmind-collapse-all' in _tpl
 assert 'nsrpStandaloneForms' in _tpl and 'nsrpFlowchartData' in _tpl and 'mod-nsrp-forms-index' in _tpl
-assert 'V5.11.1 · 08/12/2026' in _tpl and 'V5.11 · 08/12/2026' not in _tpl
+assert 'V5.12 · 09/12/2026' in _tpl and 'V5.11.1 · 08/12/2026' not in _tpl
 assert 'function fitMindmap()' in _tpl, 'fitMindmap must exist in template'
 assert '&amp;amp;' not in _tpl, 'no literal double-escaped &amp; in template'
 print('PASS v5.11.1: 63 standalone forms (23 docs, 58 ok / 1 unverified / 3 reference / 1 created), 59 flowcharts (48 with steps / 11 with reason, 385 steps), mindmap tree from orgChart, UI V5.11.1')
@@ -328,3 +328,35 @@ assert 'chatbotPanel' in _tpl and 'chatbotFab' in _tpl and 'chatbotInput' in _tp
 assert not re.search(r'phỏng vấn|ứng viên|tuyển dụng|cuộc gọi nhân sự|LILAMA|27/11', _tpl, re.I), 'forbidden words in template (incl. chatbot strings)'
 print('PASS v5.10 chatbot: widget + client-side search present, no forbidden words in template')
 print('PASS v5.9 decks: 6 decks, 101 slides, 59 doc slides covering all 59 library docs, case labels + quiz answers valid')
+
+# v5.12: glossary 45 -> 60 (15 thuật ngữ mới, mỗi định nghĩa có trích nguồn);
+# roadmap 30-60-90 bám giai đoạn thi công, 3 giai đoạn 5/6/6, chỉ mã LNG có thật;
+# accordion theo trạng thái ui; panel vai trò; bot thuật ngữ + lớp AI Gemini dự phòng.
+assert len(D["glossary"])==60
+_gmap={g[0]:g for g in D["glossary"]}
+for _code in ("LTI","LTIFR","LTIR","TRIR","SIL","LOTO","HSE","HSSE","PMB","IPMT","TBT","START","PPE","QCVN","TCVN"):
+    assert _code in _gmap and "(Nguồn:" in _gmap[_code][2], ("glossary term must cite its source",_code)
+_r3090=D["training"]["roadmap3090"]
+assert len(_r3090)==3 and [len(p["rows"]) for p in _r3090]==[5,6,6], "roadmap3090 must have 3 periods with 5/6/6 rows"
+for _p in _r3090:
+    assert _p["period"].startswith(("Ngày 1–30","Ngày 31–60","Ngày 61–90")), _p["period"]
+    for _r in _p["rows"]:
+        assert _r["task"] and _r["who"] and _r["result"], (_p["period"],_r["task"][:40])
+        for _c in re.findall(r"LNG-\d{4}", _r["task"]+" "+_r["result"]):
+            assert ("NSRP-"+_c[4:]) in lib_ids, ("roadmap3090 cites an unknown doc code",_c)
+assert D["release"]["uiVersion"]=="V5.12 · 09/12/2026"
+assert ".sec-collapsed>:not(.sec-head){display:none}" in _tpl, "collapsible sections must hide body via CSS class"
+assert "roleDetailHtml" in _tpl and "data-node-detail" in _tpl, "role detail panel must exist on mindmap + chart A nodes"
+assert "chatbotGlossaryAnswer" in _tpl and "chatbotPlan3090" in _tpl, "chatbot must have glossary + 30-60-90 intents"
+assert "chatbotAskAI" in _tpl and "Trả lời từ tài liệu" in _tpl and "Trả lời bởi AI (Gemini)" in _tpl, "chatbot must label answer source (doc vs Gemini)"
+assert "mod-tr-plan-0':true" in _tpl, "roadmap3090 period 1 must be open by default, others collapsed"
+# Gemini proxy api/chat.js: tồn tại, đọc key từ env, model chính Flash-Lite, dự phòng Gemma,
+# không chứa key thật (AIza) trong template hay trong chính file.
+_api=_ROOT/"api"/"chat.js"
+assert _api.is_file(), "api/chat.js must exist"
+_api_txt=_api.read_text(encoding="utf-8")
+assert "process.env.GEMINI_API_KEY" in _api_txt, "api/chat.js must read the key from env, never commit it"
+assert "gemini-3.5-flash-lite" in _api_txt and "gemma-4-31b-it" in _api_txt, "Gemini primary must be Flash-Lite, fallback Gemma"
+assert "AIza" not in _api_txt and "AIza" not in _tpl, "no Gemini key material may live in api/chat.js or template.html"
+assert not re.search(r"phỏng vấn|ứng viên|tuyển dụng|cuộc gọi nhân sự|LILAMA|27/11", json.dumps(D,ensure_ascii=False), re.I), "forbidden words in content.json"
+print("PASS v5.12: glossary 60 with sources, roadmap3090 3 periods 5/6/6 with real LNG codes, collapsible sections, role panel, glossary + plan intents, AI source labels, api/chat.js env-key + Flash-Lite/Gemma, no forbidden words")
