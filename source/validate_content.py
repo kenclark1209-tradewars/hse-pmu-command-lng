@@ -21,6 +21,25 @@ phase_ids=unique(D['phases'],'id')
 unique(D['scenarios'],'id')
 unique(D['templates'],'id')
 
+# v5.4: NSRP library is a separate section; 35 PMU procedures unchanged.
+L=D['nsrpLibrary']
+assert L['updated']=='12/2026' and L['author']=='Nguyễn Bá Thắng'
+assert len(L['items'])==59 and len(L['groups'])==6
+lib_ids=unique(L['items'],'id')
+assert sum(x['pages'] for x in L['items'])==1315
+assert all(x['url'].startswith('https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/') and x['pages']>0 and x['group'] in L['groups'] for x in L['items'])
+for t in D['tasks']:
+    assert set(t.get('nsrpLinks',[])).issubset(lib_ids),(t['id'],'nsrpLinks')
+for r in D['criticalRisks']:
+    assert set(r.get('nsrpLinks',[])).issubset(lib_ids),(r['id'],'nsrpLinks')
+for s in D['scenarios']:
+    assert not s.get('nsrpLink') or s['nsrpLink'] in lib_ids,(s['id'],'nsrpLink')
+for n in D['lngTechnical']['notes']:
+    assert set(n.get('nsrpLinks',[])).issubset(lib_ids),(n['id'],'nsrpLinks')
+for it in L['items']:
+    assert set(it.get('relatedTasks',[])).issubset(task_ids),(it['id'],'relatedTasks')
+print('PASS NSRP library:',len(L['items']),'documents,',len(L['groups']),'groups, cross-links valid')
+
 for group in ('tasks','scenarios','templates'):
     for item in D[group]:
         for ref in item.get('refs',[]):

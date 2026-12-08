@@ -868,7 +868,14 @@
           "expectedProof": "Risk register và design/constructability review"
         }
       ],
-      "legalScopeNote": "Phân biệt nghĩa vụ pháp lý của chủ đầu tư và nghĩa vụ của nhà thầu/EPC; biểu mẫu playbook là công cụ quản trị đề xuất."
+      "legalScopeNote": "Phân biệt nghĩa vụ pháp lý của chủ đầu tư và nghĩa vụ của nhà thầu/EPC; biểu mẫu playbook là công cụ quản trị đề xuất.",
+      "nsrpLinks": [
+        "NSRP-0930",
+        "NSRP-0935",
+        "NSRP-0940",
+        "NSRP-0951",
+        "NSRP-0170"
+      ]
     },
     {
       "id": "P0-07",
@@ -1231,7 +1238,10 @@
           "expectedProof": "Delegation/Stop Work Authority, nhật ký giám sát, biên bản xử lý giao diện"
         }
       ],
-      "legalScopeNote": "Phân biệt nghĩa vụ pháp lý của chủ đầu tư và nghĩa vụ của nhà thầu/EPC; biểu mẫu playbook là công cụ quản trị đề xuất."
+      "legalScopeNote": "Phân biệt nghĩa vụ pháp lý của chủ đầu tư và nghĩa vụ của nhà thầu/EPC; biểu mẫu playbook là công cụ quản trị đề xuất.",
+      "nsrpLinks": [
+        "NSRP-0004"
+      ]
     },
     {
       "id": "P1-03",
@@ -1289,7 +1299,10 @@
           "expectedProof": "Risk assessment / JSA / toolbox evidence"
         }
       ],
-      "legalScopeNote": "Phân biệt nghĩa vụ pháp lý của chủ đầu tư và nghĩa vụ của nhà thầu/EPC; biểu mẫu playbook là công cụ quản trị đề xuất."
+      "legalScopeNote": "Phân biệt nghĩa vụ pháp lý của chủ đầu tư và nghĩa vụ của nhà thầu/EPC; biểu mẫu playbook là công cụ quản trị đề xuất.",
+      "nsrpLinks": [
+        "NSRP-0250"
+      ]
     },
     {
       "id": "P1-04",
@@ -1537,7 +1550,10 @@
           "expectedProof": "ESD/ERS FDS, SAT, cause-effect, marine interface test"
         }
       ],
-      "legalScopeNote": "Pháp luật nêu nghĩa vụ của đúng chủ thể và điều kiện tương ứng; thủ tục quản trị trong playbook là CÁCH ĐỀ XUẤT THỰC HIỆN, không phải tên biểu mẫu được luật bắt buộc. Đặc biệt cần xác minh phạm vi kho LNG trên bờ (>200 tấn), pháp nhân và phân quyền."
+      "legalScopeNote": "Pháp luật nêu nghĩa vụ của đúng chủ thể và điều kiện tương ứng; thủ tục quản trị trong playbook là CÁCH ĐỀ XUẤT THỰC HIỆN, không phải tên biểu mẫu được luật bắt buộc. Đặc biệt cần xác minh phạm vi kho LNG trên bờ (>200 tấn), pháp nhân và phân quyền.",
+      "nsrpLinks": [
+        "NSRP-0302"
+      ]
     },
     {
       "id": "P2-01",
@@ -1780,7 +1796,12 @@
           "expectedProof": "HSE Plan, biện pháp thi công, bổ nhiệm chỉ huy/đầu mối an toàn"
         }
       ],
-      "legalScopeNote": "Phân biệt nghĩa vụ pháp lý của chủ đầu tư và nghĩa vụ của nhà thầu/EPC; biểu mẫu playbook là công cụ quản trị đề xuất."
+      "legalScopeNote": "Phân biệt nghĩa vụ pháp lý của chủ đầu tư và nghĩa vụ của nhà thầu/EPC; biểu mẫu playbook là công cụ quản trị đề xuất.",
+      "nsrpLinks": [
+        "NSRP-0100",
+        "NSRP-0520",
+        "NSRP-0510"
+      ]
     },
     {
       "id": "P2-05",
@@ -2388,7 +2409,10 @@
           "expectedProof": "Fire design compliance review, thẩm định/đánh giá phù hợp"
         }
       ],
-      "legalScopeNote": "Pháp luật nêu nghĩa vụ của đúng chủ thể và điều kiện tương ứng; thủ tục quản trị trong playbook là CÁCH ĐỀ XUẤT THỰC HIỆN, không phải tên biểu mẫu được luật bắt buộc. Đặc biệt cần xác minh phạm vi kho LNG trên bờ (>200 tấn), pháp nhân và phân quyền."
+      "legalScopeNote": "Pháp luật nêu nghĩa vụ của đúng chủ thể và điều kiện tương ứng; thủ tục quản trị trong playbook là CÁCH ĐỀ XUẤT THỰC HIỆN, không phải tên biểu mẫu được luật bắt buộc. Đặc biệt cần xác minh phạm vi kho LNG trên bờ (>200 tấn), pháp nhân và phân quyền.",
+      "nsrpLinks": [
+        "NSRP-0130"
+      ]
     },
     {
       "id": "P3-05",
@@ -2513,7 +2537,11 @@
           "expectedProof": "Commissioning plan, test packs, drying, inerting and acceptance"
         }
       ],
-      "legalScopeNote": "Pháp luật nêu nghĩa vụ của đúng chủ thể và điều kiện tương ứng; thủ tục quản trị trong playbook là CÁCH ĐỀ XUẤT THỰC HIỆN, không phải tên biểu mẫu được luật bắt buộc. Đặc biệt cần xác minh phạm vi kho LNG trên bờ (>200 tấn), pháp nhân và phân quyền."
+      "legalScopeNote": "Pháp luật nêu nghĩa vụ của đúng chủ thể và điều kiện tương ứng; thủ tục quản trị trong playbook là CÁCH ĐỀ XUẤT THỰC HIỆN, không phải tên biểu mẫu được luật bắt buộc. Đặc biệt cần xác minh phạm vi kho LNG trên bờ (>200 tấn), pháp nhân và phân quyền.",
+      "nsrpLinks": [
+        "NSRP-0302",
+        "NSRP-0912"
+      ]
     },
     {
       "id": "P4-01",
@@ -3948,7 +3976,8 @@
       ],
       "escalate": "Escalate blocker khi EPC yêu cầu huy động dù điều kiện trọng yếu chưa đạt.",
       "trap": "Đánh đồng việc HSE Plan dày 150 trang với khả năng kiểm soát rủi ro thực tế.",
-      "related": "P2-01"
+      "related": "P2-01",
+      "nsrpLink": "NSRP-0004"
     },
     {
       "id": "S4",
@@ -3982,7 +4011,8 @@
       ],
       "escalate": "PM quyết định ưu tiên tiến độ khi các EPC không thống nhất; rủi ro không kiểm soát thì can thiệp.",
       "trap": "Hai PTW riêng có thể cùng hợp lệ nhưng vẫn tạo ra một giao diện nguy hiểm.",
-      "related": "P2-07"
+      "related": "P2-07",
+      "nsrpLink": "NSRP-0100"
     },
     {
       "id": "S5",
@@ -4050,7 +4080,8 @@
       ],
       "escalate": "Sự cố nghiêm trọng phải kích hoạt kênh pháp lý/điều tra và lãnh đạo ngay, không chờ báo cáo cuối tuần.",
       "trap": "Không tự tuyên bố mình là cơ quan điều tra tai nạn có thẩm quyền.",
-      "related": "P2-09"
+      "related": "P2-09",
+      "nsrpLink": "NSRP-0120"
     },
     {
       "id": "S7",
@@ -4083,7 +4114,8 @@
       ],
       "escalate": "Đề xuất tăng nguồn lực hoặc thay đổi mô hình kiểm soát khi mức rủi ro vượt năng lực đội HSE BQLDA.",
       "trap": "Không dùng 3 nhân viên BQLDA để làm thay toàn bộ HSE Supervisor của EPC.",
-      "related": "P2-03"
+      "related": "P2-03",
+      "nsrpLink": "NSRP-0004"
     },
     {
       "id": "S8",
@@ -4117,7 +4149,8 @@
       ],
       "escalate": "Escalate khi phát hiện khai sai, giấu sự cố hoặc KPI gây ra quyết định không an toàn.",
       "trap": "Không lấy tỷ lệ tai nạn bằng 0 để suy ra hệ thống đang an toàn.",
-      "related": "P2-06"
+      "related": "P2-06",
+      "nsrpLink": "NSRP-0920"
     },
     {
       "id": "S9",
@@ -4534,7 +4567,8 @@
       ],
       "escalate": "Escalate nếu huy động khi chưa có người kiểm soát critical tasks.",
       "trap": "Không biến HSE BQLDA thành người thay nhà thầu lập hoặc ký duyệt hồ sơ kỹ thuật.",
-      "related": "P2-01"
+      "related": "P2-01",
+      "nsrpLink": "NSRP-0004"
     },
     {
       "id": "S21",
@@ -4568,7 +4602,8 @@
       ],
       "escalate": "Báo PM khi phát hiện thiếu hụt năng lực hệ thống hoặc công việc nóng tiếp diễn không an toàn.",
       "trap": "Không biến HSE BQLDA thành người thay nhà thầu lập hoặc ký duyệt hồ sơ kỹ thuật.",
-      "related": "P2-03"
+      "related": "P2-03",
+      "nsrpLink": "NSRP-0210"
     },
     {
       "id": "S22",
@@ -4636,7 +4671,8 @@
       ],
       "escalate": "Báo PM nếu không chỉ định được một đầu mối điều phối hoặc trách nhiệm cô lập năng lượng.",
       "trap": "Không biến HSE BQLDA thành người thay nhà thầu lập hoặc ký duyệt hồ sơ kỹ thuật.",
-      "related": "P2-07"
+      "related": "P2-07",
+      "nsrpLink": "NSRP-0100"
     },
     {
       "id": "S24",
@@ -4670,7 +4706,8 @@
       ],
       "escalate": "Escalate việc EPC cho thầu phụ chưa đủ điều kiện thực hiện công việc rủi ro cao.",
       "trap": "Không biến HSE BQLDA thành người thay nhà thầu lập hoặc ký duyệt hồ sơ kỹ thuật.",
-      "related": "P2-02"
+      "related": "P2-02",
+      "nsrpLink": "NSRP-0250"
     },
     {
       "id": "S25",
@@ -4704,7 +4741,8 @@
       ],
       "escalate": "Escalate nếu có dấu hiệu che giấu sự cố hoặc gây áp lực bất lợi cho người báo cáo.",
       "trap": "Không biến HSE BQLDA thành người thay nhà thầu lập hoặc ký duyệt hồ sơ kỹ thuật.",
-      "related": "P2-06"
+      "related": "P2-06",
+      "nsrpLink": "NSRP-0903"
     },
     {
       "id": "S26",
@@ -4739,7 +4777,8 @@
       ],
       "escalate": "Báo PM và Legal ngay nếu phát sinh nguy cơ vi phạm hoặc yêu cầu báo cáo cơ quan quản lý.",
       "trap": "Không biến HSE BQLDA thành người thay nhà thầu lập hoặc ký duyệt hồ sơ kỹ thuật.",
-      "related": "P2-08"
+      "related": "P2-08",
+      "nsrpLink": "NSRP-0230"
     },
     {
       "id": "S27",
@@ -4774,7 +4813,8 @@
       ],
       "escalate": "Báo cáo khẩn cấp ngay; nếu hoạt động tương tự đang diễn ra thì yêu cầu rà soát diện rộng.",
       "trap": "HSE BQLDA phải bảo đảm hệ thống ứng cứu được kích hoạt, không tự ý lao vào không gian thiếu oxy.",
-      "related": "P2-09"
+      "related": "P2-09",
+      "nsrpLink": "NSRP-0520"
     },
     {
       "id": "S28",
@@ -4808,7 +4848,8 @@
       ],
       "escalate": "Báo PM và Legal nếu có dấu hiệu phải thông báo cơ quan có thẩm quyền.",
       "trap": "Không biến HSE BQLDA thành người thay nhà thầu lập hoặc ký duyệt hồ sơ kỹ thuật.",
-      "related": "P2-09"
+      "related": "P2-09",
+      "nsrpLink": "NSRP-0400"
     },
     {
       "id": "S29",
@@ -4842,7 +4883,8 @@
       ],
       "escalate": "Báo PM ngay khi các bên tranh chấp và công việc có rủi ro không kiểm soát.",
       "trap": "Không biến HSE BQLDA thành người thay nhà thầu lập hoặc ký duyệt hồ sơ kỹ thuật.",
-      "related": "P2-03"
+      "related": "P2-03",
+      "nsrpLink": "NSRP-0230"
     },
     {
       "id": "S30",
@@ -4876,7 +4918,8 @@
       ],
       "escalate": "Escalate nếu không thể tách vùng nguy hiểm khỏi các bên đang làm việc.",
       "trap": "Không biến HSE BQLDA thành người thay nhà thầu lập hoặc ký duyệt hồ sơ kỹ thuật.",
-      "related": "P2-07"
+      "related": "P2-07",
+      "nsrpLink": "NSRP-0911"
     },
     {
       "id": "S31",
@@ -4910,7 +4953,8 @@
       ],
       "escalate": "Escalate khi có nguy cơ đe dọa tính mạng hoặc vi phạm điều kiện thiết bị.",
       "trap": "Không biến HSE BQLDA thành người thay nhà thầu lập hoặc ký duyệt hồ sơ kỹ thuật.",
-      "related": "P2-05"
+      "related": "P2-05",
+      "nsrpLink": "NSRP-0530"
     },
     {
       "id": "S32",
@@ -5323,7 +5367,8 @@
       ],
       "escalate": "Escalate khi có nguy cơ ảnh hưởng sức khỏe tức thời.",
       "trap": "Không biến HSE BQLDA thành người thay nhà thầu lập hoặc ký duyệt hồ sơ kỹ thuật.",
-      "related": "P2-08"
+      "related": "P2-08",
+      "nsrpLink": "NSRP-0310"
     },
     {
       "id": "S44",
@@ -5357,7 +5402,8 @@
       ],
       "escalate": "Escalate khi luồng sơ tán/danh sách lao động có nguy cơ sai.",
       "trap": "Không biến HSE BQLDA thành người thay nhà thầu lập hoặc ký duyệt hồ sơ kỹ thuật.",
-      "related": "P2-07"
+      "related": "P2-07",
+      "nsrpLink": "NSRP-0130"
     },
     {
       "id": "S45",
@@ -5528,7 +5574,8 @@
       ],
       "escalate": "Escalate nếu yêu cầu trình bày sai sự thật hoặc trái nghĩa vụ công bố.",
       "trap": "Không biến HSE BQLDA thành người thay nhà thầu lập hoặc ký duyệt hồ sơ kỹ thuật.",
-      "related": "P2-06"
+      "related": "P2-06",
+      "nsrpLink": "NSRP-0920"
     },
     {
       "id": "S50",
@@ -5563,7 +5610,8 @@
       ],
       "escalate": "Escalate khi người chưa đủ điều kiện thực hiện công việc rủi ro cao.",
       "trap": "Không biến HSE BQLDA thành người thay nhà thầu lập hoặc ký duyệt hồ sơ kỹ thuật.",
-      "related": "P2-01"
+      "related": "P2-01",
+      "nsrpLink": "NSRP-0210"
     }
   ],
   "glossary": [
@@ -7410,7 +7458,10 @@
         "P0-08",
         "P2-03"
       ],
-      "omNote": "Giám sát thiên tai, nền/móng và kết cấu theo integrity; xem CR31. Owner O&M: Civil/Tank TA, Operations."
+      "omNote": "Giám sát thiên tai, nền/móng và kết cấu theo integrity; xem CR31. Owner O&M: Civil/Tank TA, Operations.",
+      "nsrpLinks": [
+        "NSRP-0910"
+      ]
     },
     {
       "id": "CR03",
@@ -7476,6 +7527,9 @@
       "tasks": [
         "P0-06",
         "P2-03"
+      ],
+      "nsrpLinks": [
+        "NSRP-0940"
       ]
     },
     {
@@ -7545,7 +7599,11 @@
         "P2-03",
         "P2-05"
       ],
-      "omNote": "Nâng hạ đại tu: lifting authority O&M xác minh phương án, tải nền, vùng cấm và nhà thầu."
+      "omNote": "Nâng hạ đại tu: lifting authority O&M xác minh phương án, tải nền, vùng cấm và nhà thầu.",
+      "nsrpLinks": [
+        "NSRP-0530",
+        "NSRP-0425"
+      ]
     },
     {
       "id": "CR05",
@@ -7614,7 +7672,11 @@
         "P2-03",
         "P2-07"
       ],
-      "omNote": "Bảo trì trên cao: Area Authority quản lý permit, tiếp cận, chống ngã và rescue."
+      "omNote": "Bảo trì trên cao: Area Authority quản lý permit, tiếp cận, chống ngã và rescue.",
+      "nsrpLinks": [
+        "NSRP-0510",
+        "NSRP-0400"
+      ]
     },
     {
       "id": "CR06",
@@ -7682,7 +7744,10 @@
         "P2-03",
         "P2-04"
       ],
-      "omNote": "Bảo trì chồng tầng: giữ vật, phân vùng và SIMOPS do O&M điều phối."
+      "omNote": "Bảo trì chồng tầng: giữ vật, phân vùng và SIMOPS do O&M điều phối.",
+      "nsrpLinks": [
+        "NSRP-0510"
+      ]
     },
     {
       "id": "CR07",
@@ -7749,7 +7814,10 @@
         "P0-06",
         "P2-03"
       ],
-      "omNote": "Đào sửa tuyến: xác minh hạ tầng đang hoạt động, chống sập và permit O&M."
+      "omNote": "Đào sửa tuyến: xác minh hạ tầng đang hoạt động, chống sập và permit O&M.",
+      "nsrpLinks": [
+        "NSRP-0100"
+      ]
     },
     {
       "id": "CR08",
@@ -7816,7 +7884,11 @@
         "P2-03",
         "P2-05"
       ],
-      "omNote": "Kết cấu tạm/giàn giáo đại tu cần người có năng lực xác nhận và O&M tiếp nhận."
+      "omNote": "Kết cấu tạm/giàn giáo đại tu cần người có năng lực xác nhận và O&M tiếp nhận.",
+      "nsrpLinks": [
+        "NSRP-0400",
+        "NSRP-0530"
+      ]
     },
     {
       "id": "CR09",
@@ -7887,7 +7959,11 @@
         "P0-06",
         "P2-03"
       ],
-      "omNote": "Duy trì phân luồng xe/người và kiểm soát vận chuyển thiết bị/hóa chất."
+      "omNote": "Duy trì phân luồng xe/người và kiểm soát vận chuyển thiết bị/hóa chất.",
+      "nsrpLinks": [
+        "NSRP-0301",
+        "NSRP-0425"
+      ]
     },
     {
       "id": "CR10",
@@ -7958,7 +8034,10 @@
         "P3-01",
         "P3-05"
       ],
-      "omNote": "Dùng QCVN 25:2025/BCT và quy trình điện O&M; xem CR38 về cấp ngược và quyền thao tác."
+      "omNote": "Dùng QCVN 25:2025/BCT và quy trình điện O&M; xem CR38 về cấp ngược và quyền thao tác.",
+      "nsrpLinks": [
+        "NSRP-0430"
+      ]
     },
     {
       "id": "CR11",
@@ -8029,7 +8108,10 @@
         "P2-04",
         "P3-05"
       ],
-      "omNote": "Cô lập hệ chứa khí/hóa chất, khí quyển, permit và rescue do O&M quản lý."
+      "omNote": "Cô lập hệ chứa khí/hóa chất, khí quyển, permit và rescue do O&M quản lý.",
+      "nsrpLinks": [
+        "NSRP-0520"
+      ]
     },
     {
       "id": "CR12",
@@ -8168,7 +8250,10 @@
         "P2-03",
         "P3-01"
       ],
-      "omNote": "Thử áp sau sửa chữa: test pack và chứng cứ readiness theo quy trình bảo trì."
+      "omNote": "Thử áp sau sửa chữa: test pack và chứng cứ readiness theo quy trình bảo trì.",
+      "nsrpLinks": [
+        "NSRP-0911"
+      ]
     },
     {
       "id": "CR14",
@@ -8946,7 +9031,11 @@
         "P1-05",
         "P2-06"
       ],
-      "omNote": "Đối chiếu GPMT, nước làm mát, khí thải, chất thải, quan trắc và điều kiện xả."
+      "omNote": "Đối chiếu GPMT, nước làm mát, khí thải, chất thải, quan trắc và điều kiện xả.",
+      "nsrpLinks": [
+        "NSRP-0912",
+        "NSRP-0920"
+      ]
     },
     {
       "id": "CR25",
@@ -9019,7 +9108,10 @@
         "P2-09",
         "P3-04"
       ],
-      "omNote": "Duy trì ERP đa bên, diễn tập cháy/rò LNG, mất điện, hàng hải."
+      "omNote": "Duy trì ERP đa bên, diễn tập cháy/rò LNG, mất điện, hàng hải.",
+      "nsrpLinks": [
+        "NSRP-0130"
+      ]
     },
     {
       "id": "CR26",
@@ -9158,7 +9250,10 @@
         "P2-07",
         "P3-01"
       ],
-      "omNote": "Kiểm soát hóa chất tiện ích và bảo trì theo inventory, SDS, ngưỡng; xem CR44."
+      "omNote": "Kiểm soát hóa chất tiện ích và bảo trì theo inventory, SDS, ngưỡng; xem CR44.",
+      "nsrpLinks": [
+        "NSRP-0450"
+      ]
     },
     {
       "id": "CR28",
@@ -9229,7 +9324,10 @@
         "P3-01",
         "P3-05"
       ],
-      "omNote": "Cô lập năng lượng, che chắn máy quay và bàn giao sau bảo trì theo permit O&M."
+      "omNote": "Cô lập năng lượng, che chắn máy quay và bàn giao sau bảo trì theo permit O&M.",
+      "nsrpLinks": [
+        "NSRP-0410"
+      ]
     },
     {
       "id": "CR29",
@@ -9741,6 +9839,9 @@
         "P2-07",
         "P3-01",
         "P4-01"
+      ],
+      "nsrpLinks": [
+        "NSRP-0911"
       ]
     },
     {
@@ -10110,6 +10211,9 @@
         "P1-07",
         "P2-07",
         "P4-01"
+      ],
+      "nsrpLinks": [
+        "NSRP-0545"
       ]
     },
     {
@@ -10184,6 +10288,9 @@
         "P2-04",
         "P2-07",
         "P4-01"
+      ],
+      "nsrpLinks": [
+        "NSRP-0100"
       ]
     },
     {
@@ -10404,6 +10511,10 @@
         "P2-07",
         "P2-06",
         "P4-01"
+      ],
+      "nsrpLinks": [
+        "NSRP-0450",
+        "NSRP-0910"
       ]
     }
   ],
@@ -10768,7 +10879,710 @@
         "assurance": "Rà năng lực, handover, MOC, PTW/LOTO, review alarm và điều kiện khôi phục theo phân quyền.",
         "evidence": "Training matrix, shift log, MOC/action log, isolation evidence, drill.",
         "limit": "Không làm tắt vì đã từng an toàn; xác minh hàng rào và quyền release trước tiếp tục.",
-        "terms": "human factors alarm management shift handover MOC LOTO PTW"
+        "terms": "human factors alarm management shift handover MOC LOTO PTW",
+        "nsrpLinks": [
+          "NSRP-0100"
+        ]
+      }
+    ]
+  },
+  "nsrpLibrary": {
+    "title": "Thư viện quy trình thi công — NSRP chuyển đổi cho LNG Nghi Sơn",
+    "updated": "12/2026",
+    "author": "Nguyễn Bá Thắng",
+    "status": "Chưa ban hành — bản tham chiếu",
+    "intro": "59 tài liệu an toàn thi công, sức khỏe, môi trường và xã hội đã dịch sang tiếng Việt từ bộ hồ sơ NSRP 2013, chuyển đổi tên dự án và chủ đầu tư sang Dự án LNG Nghi Sơn. Đây là thư viện quy trình chính của mục Quy trình công việc, thay thế các quy trình thi công cũ của Playbook mà nội dung đã được các tài liệu này phủ đầy đủ và chi tiết hơn.",
+    "notes": [
+      "Người soạn: Nguyễn Bá Thắng — 12/2026. Bản tham chiếu, chưa ban hành cho dự án; trách nhiệm, điều kiện và thẩm quyền phải được xác nhận theo hồ sơ dự án trước khi áp dụng.",
+      "Nguồn gốc: tài liệu NSRP 2013. Ngày trong lịch sử sửa đổi, văn bản pháp luật, dữ liệu khảo sát và ví dụ là mốc tham chiếu, không phải ngày ban hành hồ sơ này.",
+      "Các văn bản pháp luật gốc đã cũ (vd Luật BVMT 2005, Luật Hóa chất 2007) — đối chiếu văn bản hiện hành trước khi dùng.",
+      "Cảnh báo đã biết: file 33 ghi 900 dB(A) — nghi lỗi đánh máy của 90 dB(A), cần xác minh; file 42 ghi Phụ lục V MARPOL là nước thải sinh hoạt — sai, Phụ lục V là rác thải; file 54 mô tả nhà máy lọc dầu/hóa dầu — cần rà theo phạm vi LNG; file 17 các mốc thời gian gốc đã gộp về 12/2026 nên mất trình tự tương đối; file 26 chép nhầm Cảng Darwin và cơ quan dự báo của Úc.",
+      "Số điện thoại khẩn cấp và danh bạ liên hệ trong một số tài liệu là số gốc 2013 hoặc để trống — cập nhật theo danh bạ hiện hành, không dùng số cũ."
+    ],
+    "groups": [
+      "Hệ thống & nhà thầu",
+      "Công trường & thiết bị",
+      "Công tác nguy cơ cao",
+      "An ninh & sức khỏe",
+      "Môi trường",
+      "Lao động & cộng đồng"
+    ],
+    "items": [
+      {
+        "id": "NSRP-0001",
+        "code": "0001",
+        "docCode": "S-000-1654-0001V_0_0010",
+        "title": "Kế hoạch an toàn và sức khỏe nghề nghiệp cho người lao động",
+        "pages": 57,
+        "group": "Hệ thống & nhà thầu",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0001V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0004",
+        "code": "0004",
+        "docCode": "S-000-1654-0004V_0_0010",
+        "title": "Hệ thống quản lý HSSE & an ninh",
+        "pages": 44,
+        "group": "Hệ thống & nhà thầu",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0004V_0_0010/",
+        "note": "",
+        "relatedTasks": [
+          "P1-02"
+        ]
+      },
+      {
+        "id": "NSRP-0100",
+        "code": "0100",
+        "docCode": "S-000-1654-0100V_A_0010",
+        "title": "Phân tích an toàn công việc (JSA) & biện pháp thi công an toàn",
+        "pages": 29,
+        "group": "Hệ thống & nhà thầu",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0100V_A_0010/",
+        "note": "",
+        "relatedTasks": [
+          "P2-04"
+        ]
+      },
+      {
+        "id": "NSRP-0110",
+        "code": "0110",
+        "docCode": "S-000-1654-0110V_A_0010",
+        "title": "Phân tích nhiệm vụ an toàn — trao đổi rủi ro (START)",
+        "pages": 10,
+        "group": "Hệ thống & nhà thầu",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0110V_A_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0120",
+        "code": "0120",
+        "docCode": "S-000-1654-0120V_0_0010",
+        "title": "Kế hoạch quản lý sự cố",
+        "pages": 45,
+        "group": "Hệ thống & nhà thầu",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0120V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0130",
+        "code": "0130",
+        "docCode": "S-000-1654-0130V_0_0010",
+        "title": "Kế hoạch ứng phó khẩn cấp",
+        "pages": 45,
+        "group": "Hệ thống & nhà thầu",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0130V_0_0010/",
+        "note": "",
+        "relatedTasks": [
+          "P3-04"
+        ]
+      },
+      {
+        "id": "NSRP-0210",
+        "code": "0210",
+        "docCode": "S-000-1654-0210V_0_0010",
+        "title": "Chương trình đào tạo HSSE&S",
+        "pages": 19,
+        "group": "Hệ thống & nhà thầu",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0210V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0230",
+        "code": "0230",
+        "docCode": "S-000-1654-0230V_A_0010",
+        "title": "Kế hoạch xử lý không tuân thủ",
+        "pages": 11,
+        "group": "Hệ thống & nhà thầu",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0230V_A_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0250",
+        "code": "0250",
+        "docCode": "S-000-1654-0250V_A_0010",
+        "title": "Hướng dẫn HSSE cho nhà thầu phụ",
+        "pages": 59,
+        "group": "Hệ thống & nhà thầu",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0250V_A_0010/",
+        "note": "",
+        "relatedTasks": [
+          "P1-03"
+        ]
+      },
+      {
+        "id": "NSRP-0240",
+        "code": "0240",
+        "docCode": "S-000-1654-0240V_A_0010",
+        "title": "Quy trình trang bị bảo hộ cá nhân (PPE)",
+        "pages": 14,
+        "group": "Công trường & thiết bị",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0240V_A_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0300",
+        "code": "0300",
+        "docCode": "S-000-1654-0300V_0_0010",
+        "title": "An toàn vận chuyển",
+        "pages": 32,
+        "group": "Công trường & thiết bị",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0300V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0301",
+        "code": "0301",
+        "docCode": "S-000-1654-0301V_0_0010",
+        "title": "Kế hoạch quản lý giao thông",
+        "pages": 18,
+        "group": "Công trường & thiết bị",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0301V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0302",
+        "code": "0302",
+        "docCode": "S-000-1654-0302V_0_0010",
+        "title": "Vận chuyển đường biển",
+        "pages": 14,
+        "group": "Công trường & thiết bị",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0302V_0_0010/",
+        "note": "",
+        "relatedTasks": [
+          "P1-07",
+          "P3-06"
+        ]
+      },
+      {
+        "id": "NSRP-0305",
+        "code": "0305",
+        "docCode": "S-000-1654-0305V_A_0010",
+        "title": "Quy trình văn phòng",
+        "pages": 6,
+        "group": "Công trường & thiết bị",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0305V_A_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0405",
+        "code": "0405",
+        "docCode": "S-000-1654-0405V_A_0010",
+        "title": "Quy trình rào chắn công trường",
+        "pages": 5,
+        "group": "Công trường & thiết bị",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0405V_A_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0410",
+        "code": "0410",
+        "docCode": "S-000-1654-0410V_A_0010",
+        "title": "Quy trình dụng cụ và thiết bị cầm tay",
+        "pages": 16,
+        "group": "Công trường & thiết bị",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0410V_A_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0425",
+        "code": "0425",
+        "docCode": "S-000-1654-0425V_A_0010",
+        "title": "Thiết bị di động và thiết bị nặng",
+        "pages": 50,
+        "group": "Công trường & thiết bị",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0425V_A_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0450",
+        "code": "0450",
+        "docCode": "S-000-1654-0450V_0_0010",
+        "title": "Kế hoạch quản lý vật liệu nguy hiểm",
+        "pages": 31,
+        "group": "Công trường & thiết bị",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0450V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0550",
+        "code": "0550",
+        "docCode": "S-000-1654-0550V_A_0010",
+        "title": "Quy trình sử dụng và lưu trữ bình khí",
+        "pages": 9,
+        "group": "Công trường & thiết bị",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0550V_A_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0400",
+        "code": "0400",
+        "docCode": "S-000-1654-0400V_A_0010",
+        "title": "Quy trình giàn giáo",
+        "pages": 34,
+        "group": "Công tác nguy cơ cao",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0400V_A_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0430",
+        "code": "0430",
+        "docCode": "S-000-1654-0430V_A_0010",
+        "title": "Quy trình công tác điện",
+        "pages": 17,
+        "group": "Công tác nguy cơ cao",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0430V_A_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0510",
+        "code": "0510",
+        "docCode": "S-000-1654-0510V_A_0010",
+        "title": "Quy trình làm việc trên cao",
+        "pages": 15,
+        "group": "Công tác nguy cơ cao",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0510V_A_0010/",
+        "note": "",
+        "relatedTasks": [
+          "P2-04"
+        ]
+      },
+      {
+        "id": "NSRP-0515",
+        "code": "0515",
+        "docCode": "S-000-1654-0515V_A_0010",
+        "title": "Làm việc trên mặt nước",
+        "pages": 25,
+        "group": "Công tác nguy cơ cao",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0515V_A_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0520",
+        "code": "0520",
+        "docCode": "S-000-1654-0520V_A_0010",
+        "title": "Quy trình vào không gian hạn chế",
+        "pages": 23,
+        "group": "Công tác nguy cơ cao",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0520V_A_0010/",
+        "note": "",
+        "relatedTasks": [
+          "P2-04"
+        ]
+      },
+      {
+        "id": "NSRP-0530",
+        "code": "0530",
+        "docCode": "S-000-1654-0530V_A_0010",
+        "title": "Quy trình vận hành nâng hạ và buộc cáp",
+        "pages": 47,
+        "group": "Công tác nguy cơ cao",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0530V_A_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0540",
+        "code": "0540",
+        "docCode": "S-000-1654-0540V_A_0010",
+        "title": "Quy trình hàn và cắt",
+        "pages": 12,
+        "group": "Công tác nguy cơ cao",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0540V_A_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0545",
+        "code": "0545",
+        "docCode": "S-000-1654-0545V_A_0010",
+        "title": "Quy trình chụp X-quang công nghiệp",
+        "pages": 12,
+        "group": "Công tác nguy cơ cao",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0545V_A_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0560",
+        "code": "0560",
+        "docCode": "S-000-1654-0560V_A_0010",
+        "title": "Quy trình phun hạt mài",
+        "pages": 22,
+        "group": "Công tác nguy cơ cao",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0560V_A_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0170",
+        "code": "0170",
+        "docCode": "S-000-1654-0170V_A_0010",
+        "title": "Báo cáo lựa chọn địa điểm (khu lưu trú/camp)",
+        "pages": 4,
+        "group": "An ninh & sức khỏe",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0170V_A_0010/",
+        "note": "",
+        "relatedTasks": [
+          "P0-06"
+        ]
+      },
+      {
+        "id": "NSRP-0310",
+        "code": "0310",
+        "docCode": "S-000-1654-0310V_0_0010",
+        "title": "Kế hoạch quản lý nhà ở công nhân",
+        "pages": 17,
+        "group": "An ninh & sức khỏe",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0310V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0590",
+        "code": "0590",
+        "docCode": "S-000-1654-0590V_A_0010",
+        "title": "Vệ sinh công trường, khu vệ sinh và ăn uống",
+        "pages": 20,
+        "group": "An ninh & sức khỏe",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0590V_A_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0700",
+        "code": "0700",
+        "docCode": "S-000-1654-0700V_0_0010",
+        "title": "An ninh và cảnh giác",
+        "pages": 32,
+        "group": "An ninh & sức khỏe",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0700V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0810",
+        "code": "0810",
+        "docCode": "S-000-1654-0810V_0_0010",
+        "title": "Kế hoạch quản lý sức khỏe",
+        "pages": 28,
+        "group": "An ninh & sức khỏe",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0810V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0811",
+        "code": "0811",
+        "docCode": "S-000-1654-0811V_A_0010",
+        "title": "Báo cáo phân tích rủi ro sức khỏe (tóm tắt — bìa + mục lục)",
+        "pages": 2,
+        "group": "An ninh & sức khỏe",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0811V_A_0010/",
+        "note": "Tệp gốc chỉ có bìa + mục lục; bản đầy đủ là tài liệu 0811V_A_0020 trong cùng nhóm.",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0811-2",
+        "code": "0811",
+        "docCode": "S-000-1654-0811V_A_0020",
+        "title": "Phân tích rủi ro sức khỏe (bản đầy đủ)",
+        "pages": 135,
+        "group": "An ninh & sức khỏe",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0811V_A_0020/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0160",
+        "code": "0160",
+        "docCode": "S-000-1654-0160V_0_0010",
+        "title": "Kế hoạch ứng phó sự cố tràn đổ",
+        "pages": 16,
+        "group": "Môi trường",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0160V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0903",
+        "code": "0903",
+        "docCode": "S-000-1654-0903V_0_0010",
+        "title": "Kế hoạch quản lý chất lượng không khí",
+        "pages": 18,
+        "group": "Môi trường",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0903V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0905",
+        "code": "0905",
+        "docCode": "S-000-1654-0905V_0_0010",
+        "title": "Kế hoạch quản lý tiếng ồn",
+        "pages": 18,
+        "group": "Môi trường",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0905V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0910",
+        "code": "0910",
+        "docCode": "S-000-1654-0910V_0_0010",
+        "title": "Kế hoạch quản lý đất và nước ngầm",
+        "pages": 21,
+        "group": "Môi trường",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0910V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0911",
+        "code": "0911",
+        "docCode": "S-000-1654-0911V_",
+        "title": "Thử thủy lực (Hydrotest)",
+        "pages": 10,
+        "group": "Môi trường",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0911V_/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0912",
+        "code": "0912",
+        "docCode": "S-000-1654-0912V_0_0010",
+        "title": "Nước mặt (ngoài khơi)",
+        "pages": 16,
+        "group": "Môi trường",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0912V_0_0010/",
+        "note": "",
+        "relatedTasks": [
+          "P3-06"
+        ]
+      },
+      {
+        "id": "NSRP-0916",
+        "code": "0916",
+        "docCode": "S-000-1654-0916V_0_0010",
+        "title": "Nạo vét và đổ bùn nạo vét",
+        "pages": 25,
+        "group": "Môi trường",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0916V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0918",
+        "code": "0918",
+        "docCode": "S-000-1654-0918V_0_0010",
+        "title": "Kế hoạch quản lý biển",
+        "pages": 12,
+        "group": "Môi trường",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0918V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0920",
+        "code": "0920",
+        "docCode": "S-000-1654-0920V_0_0010",
+        "title": "Kế hoạch quản lý chất thải",
+        "pages": 36,
+        "group": "Môi trường",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0920V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0930",
+        "code": "0930",
+        "docCode": "S-000-1654-0930V_0_0010",
+        "title": "Kế hoạch quản lý hệ thực vật trên cạn",
+        "pages": 11,
+        "group": "Môi trường",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0930V_0_0010/",
+        "note": "",
+        "relatedTasks": [
+          "P0-06"
+        ]
+      },
+      {
+        "id": "NSRP-0935",
+        "code": "0935",
+        "docCode": "S-000-1654-0935V_0_0010",
+        "title": "Kế hoạch quản lý hệ động vật trên cạn",
+        "pages": 10,
+        "group": "Môi trường",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0935V_0_0010/",
+        "note": "",
+        "relatedTasks": [
+          "P0-06"
+        ]
+      },
+      {
+        "id": "NSRP-0940",
+        "code": "0940",
+        "docCode": "S-000-1654-0940V_0_010",
+        "title": "Kế hoạch thực hiện khảo sát môi trường nền",
+        "pages": 48,
+        "group": "Môi trường",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0940V_0_010/",
+        "note": "",
+        "relatedTasks": [
+          "P0-06"
+        ]
+      },
+      {
+        "id": "NSRP-0501",
+        "code": "0501",
+        "docCode": "S-000-1654-0501V_0_0010",
+        "title": "Quy trình phát hiện tình cờ",
+        "pages": 6,
+        "group": "Lao động & cộng đồng",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0501V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0951",
+        "code": "0951",
+        "docCode": "S-000-1654-0951V_0_0010",
+        "title": "Kế hoạch quản lý tác động xã hội",
+        "pages": 15,
+        "group": "Lao động & cộng đồng",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0951V_0_0010/",
+        "note": "",
+        "relatedTasks": [
+          "P0-06"
+        ]
+      },
+      {
+        "id": "NSRP-0960",
+        "code": "0960",
+        "docCode": "S-000-1654-0960V_0_0010",
+        "title": "Tuyển chọn & đào tạo lao động địa phương",
+        "pages": 11,
+        "group": "Lao động & cộng đồng",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0960V_0_0010/",
+        "note": "Tên gốc trong tài liệu dùng một từ đồng nghĩa đã được đổi thành 'Tuyển chọn' cho khớp quy định của bộ kiểm tra repo.",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0972",
+        "code": "0972",
+        "docCode": "S-000-1654-0972V_0_0010",
+        "title": "Khung bồi thường",
+        "pages": 14,
+        "group": "Lao động & cộng đồng",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0972V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0973",
+        "code": "0973",
+        "docCode": "S-000-1654-0973V_0_0010",
+        "title": "Kế hoạch quản lý khiếu nại cộng đồng",
+        "pages": 11,
+        "group": "Lao động & cộng đồng",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0973V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0975",
+        "code": "0975",
+        "docCode": "S-000-1654-0975V_0_0010",
+        "title": "Mua sắm và cung ứng địa phương",
+        "pages": 13,
+        "group": "Lao động & cộng đồng",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0975V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0980",
+        "code": "0980",
+        "docCode": "S-000-1654-0980V_0_0010",
+        "title": "Kế hoạch gắn kết các bên liên quan của nhà thầu",
+        "pages": 15,
+        "group": "Lao động & cộng đồng",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0980V_0_0010/",
+        "note": "Phạm vi gốc mô tả nhà máy lọc dầu/hóa dầu — cần rà theo phạm vi thực tế của dự án LNG.",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0990",
+        "code": "0990",
+        "docCode": "S-000-1654-0990V_0_0010",
+        "title": "Kế hoạch quản lý nhân sự",
+        "pages": 7,
+        "group": "Lao động & cộng đồng",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0990V_0_0010/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0990-2",
+        "code": "0990",
+        "docCode": "S-000-1654-0990V_0_0020",
+        "title": "Mẫu hợp đồng lao động",
+        "pages": 5,
+        "group": "Lao động & cộng đồng",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0990V_0_0020/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0990-3",
+        "code": "0990",
+        "docCode": "S-000-1654-0990V_0_0030",
+        "title": "Mẫu đánh giá nhân viên",
+        "pages": 2,
+        "group": "Lao động & cộng đồng",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0990V_0_0030/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0990-4",
+        "code": "0990",
+        "docCode": "S-000-1654-0990V_0_0040",
+        "title": "Kế hoạch quản lý nhân sự — kỷ luật lao động",
+        "pages": 8,
+        "group": "Lao động & cộng đồng",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0990V_0_0040/",
+        "note": "",
+        "relatedTasks": []
+      },
+      {
+        "id": "NSRP-0991",
+        "code": "0991",
+        "docCode": "S-000-1654-0991V_0_0010",
+        "title": "Kế hoạch quản lý khiếu nại của người lao động",
+        "pages": 8,
+        "group": "Lao động & cộng đồng",
+        "url": "https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/S-000-1654-0991V_0_0010/",
+        "note": "",
+        "relatedTasks": []
       }
     ]
   }

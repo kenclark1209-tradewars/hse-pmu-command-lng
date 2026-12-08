@@ -1,6 +1,10 @@
 # Changelog
 
-## 5.3 — 2026-11-28
+## 5.4 — 2026-12-08
+- Thêm 59 tài liệu an toàn thi công NSRP đã dịch sang tiếng Việt (1.315 trang, 6 nhóm) thành MỤC RIÊNG "Thư viện quy trình thi công", có tìm kiếm, lọc nhóm, liên kết mở bản dịch tab mới và trạng thái "Chưa ban hành — bản tham chiếu" (người soạn Nguyễn Bá Thắng, 12/2026).
+- GIỮ NGUYÊN toàn bộ 35 quy trình BQLDA (P0–P4) trong mục riêng "Quy trình BQLDA (35)": không xóa, không thay, không đổi ID, tiêu đề hay nội dung nào; chỉ thêm liên kết chéo.
+- Liên kết chéo chỉ-thêm: 7 quy trình cũ → 14 tài liệu mới; 19 rủi ro → 25 tài liệu; 20 tình huống → tài liệu tương ứng; ghi chú LNG15 → NSRP-0100; mỗi tài liệu mới link ngược về quy trình cũ liên quan.
+- Dashboard thêm thẻ "Tài liệu NSRP đã dịch" (59); tìm nhanh toàn hệ thống bao phủ cả 59 tài liệu; validate/test mới kiểm tra thư viện (59 mục, ID duy nhất, URL đúng origin, đủ 6 nhóm, 1.315 trang) và giữ tasks == 35.
 - Bổ sung 15 chuyên đề kỹ thuật LNG P09-004 có dẫn mục/trang in và liên kết risk/playbook, tìm nhanh, 15 thuật ngữ mới. Phân biệt nội dung giáo trình và đề xuất assurance.
 - Giữ nguyên các bản ghi cũ, dashboard, NAV, scoring, control criteria, nguồn pháp lý, localStorage; nội dung tham khảo không thay thiết kế/SOP/pháp luật.
 
