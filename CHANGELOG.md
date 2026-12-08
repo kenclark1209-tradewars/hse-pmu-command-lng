@@ -1,5 +1,8 @@
 # Changelog
 
+## 5.9.1 — 2026-12-08
+- Sửa lỗi hiển thị tên tác giả của v5.9: huy hiệu "Created by: NGUYỄN THẮNG" ở thanh công cụ trên cùng bị CSS `display:none` ở màn hình rộng nên không thấy (chỉ hiện khi màn hình hẹp ≤960px); nay hiện ở mọi cỡ màn hình. Huy hiệu ở sidebar bị cắt thành "NGUYỄN TH…" do không đủ chỗ trên một dòng; nay cho xuống 2 dòng để đọc đủ tên. Nhãn phiên bản lên V5.9.1 · 08/12/2026. Không đổi nội dung khác.
+
 ## 5.9 — 2026-12-08
 - Mindmap tổ chức HSSE vẽ lại thành cây ngang chuyên nghiệp: Trưởng ban HSE (A1) ở đỉnh, các nhánh tỏa xuống theo đúng báo cáo (A2 Phó ban → A4/A5/A11/A12, A5 → A6 + 5 khu vực Z1–Z5), đường nối rõ từng cấp, mã màu theo nhóm (Lãnh đạo / Vận hành hiện trường / Chuyên môn kỹ thuật / Hỗ trợ & cộng đồng / Ngân sách), mỗi thẻ ghi mã, chức danh, số người và nhiệm vụ chính, nút [+]/[–] thu/mở nhánh giữ nguyên, có chú giải màu và nút mở/thu tất cả. Không đổi số liệu (23 người, 5 khu vực, ~45 tỷ + dự phòng 10% ≈ 50 tỷ); Sơ đồ A/B dạng bảng giữ nguyên.
 - "Created by: NGUYỄN THẮNG" làm nổi bật: huy hiệu viền nhấn ở logo sidebar, ở thanh công cụ trên cùng và ở chân trang (dòng ghi phiên bản) — tên viết hoa, đậm, màu nhấn.

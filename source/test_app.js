@@ -240,7 +240,7 @@ assert.strictEqual(Object.keys(data.nsrpFlowcharts).length,12,"12 real flowchart
 assert.strictEqual(data.hsseForms.length,49,"49 PMU forms");
 assert.strictEqual(Object.keys(data.procForms).length,56,"56 procedure-form mappings");
 assert.strictEqual(Object.values(data.procForms).reduce((n,v)=>n+v.length,0),123,"123 PMU form references");
-assert(html.includes('V5.9 · 08/12/2026'),"V5.9 label in sidebar/footer");
+assert(html.includes('V5.9.1 · 08/12/2026'),"V5.9.1 label in sidebar/footer");
 const TOOLKIT_V18='https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip';
 assert(html.includes(TOOLKIT_V18),"Toolkit ZIP linked at v18 URL");
 assert.strictEqual(html.split(TOOLKIT_V18).length-1,2,"Toolkit ZIP linked exactly twice (detail links + forms section)");
@@ -299,7 +299,7 @@ console.log("PASS V5.5: internal HTML reader/forms/data-URI flowcharts, Word but
 // V5.8: standalone forms per document, procedure flowcharts, library-wide
 // form index with filters, interactive org mindmap. The generic management
 // frame now only remains for the 11 documents without extractable steps.
-assert.strictEqual(data.release.uiVersion,'V5.9 · 08/12/2026',"release uiVersion V5.9");
+assert.strictEqual(data.release.uiVersion,'V5.9.1 · 08/12/2026',"release uiVersion V5.9.1");
 assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n,v)=>n+v.length,0),62,"62 standalone forms");
 assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length,22,"22 docs with standalone forms");
 assert.strictEqual(Object.keys(data.nsrpFlowchartData).length,59,"59 flowchart records");
@@ -357,7 +357,7 @@ assert(!elements['#app'].innerHTML.includes('<span class="mm-code">Z1</span>'));
 assert(elements['#app'].innerHTML.includes('data-node="A1" aria-expanded="false"'),'collapse-all collapses the centre node too');
 click({action:'orgmind-expand-all'});
 assert(elements['#app'].innerHTML.includes('<span class="mm-code">Z1</span>'));
-console.log("PASS V5.9: 62 standalone forms / 22 docs, 59 flowcharts (48 steps / 11 reasons, 385 steps), form index filters, mindmap tree + collapse/expand, old charts kept");
+console.log("PASS V5.9.1: 62 standalone forms / 22 docs, 59 flowcharts (48 steps / 11 reasons, 385 steps), form index filters, mindmap tree + collapse/expand, old charts kept");
 
 // V5.9 (phần 3): 6 bộ bài giảng trình chiếu trong mục Đào tạo — 101 slide,
 // 59 slide tài liệu phủ đủ 59 tài liệu thư viện, trình chiếu toàn màn hình
