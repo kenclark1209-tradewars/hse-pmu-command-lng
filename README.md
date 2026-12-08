@@ -1,12 +1,16 @@
 # HSE PMU COMMAND · LNG — Khung quản trị HSE chủ đầu tư
 
-Ứng dụng tham chiếu và quản trị HSE phía Ban Quản lý dự án LNG, xây dựng theo vòng đời dự án và dữ liệu công khai về LNG Nghi Sơn. **Phiên bản giao diện 5.4 · 08/12/2026**.
+Ứng dụng tham chiếu và quản trị HSE phía Ban Quản lý dự án LNG, xây dựng theo vòng đời dự án và dữ liệu công khai về LNG Nghi Sơn. **Phiên bản giao diện 5.5 · 08/12/2026**.
 
 Đây là khung quản trị đề xuất độc lập, chưa phải hệ thống, quy trình hoặc hồ sơ đã được Trung Nam hay chủ đầu tư phê duyệt. Cần đối chiếu hồ sơ dự án, luật hiện hành, thiết kế, hợp đồng và phân quyền trước khi áp dụng. Không nhập dữ liệu mật vào bản công khai.
 
-## Thư viện quy trình thi công NSRP V5.4
+## Trang chi tiết tài liệu thi công LNG V5.5
 
-59 tài liệu an toàn thi công, sức khỏe, môi trường và xã hội đã dịch sang tiếng Việt từ bộ hồ sơ NSRP 2013 (1.315 trang, 6 nhóm), chuyển đổi tên dự án và chủ đầu tư sang Dự án LNG Nghi Sơn, nằm ở mục riêng "Thư viện quy trình thi công" — có tìm kiếm, lọc 6 nhóm, liên kết mở bản dịch trong tab mới. Trạng thái: bản tham chiếu "Chưa ban hành", người soạn Nguyễn Bá Thắng, 12/2026; văn bản pháp luật gốc đã cũ cần đối chiếu văn bản hiện hành. **35 quy trình BQLDA giữ nguyên toàn bộ trong mục riêng "Quy trình BQLDA (35)"** — không xóa, không thay, không đổi ID hay nội dung; chỉ thêm liên kết chéo hai chiều giữa quy trình cũ, rủi ro, tình huống và tài liệu mới.
+Mỗi tài liệu trong 59 tài liệu có trang chi tiết riêng: đọc toàn văn ngay trong site bằng trình đọc nhúng (iframe tới file HTML nội bộ `docs/procedures/S-000-1654-xxxx.html` chuyển từ bản dịch Word bằng LibreOffice, neo `#bieu-mau` tới phụ lục biểu mẫu và `#luu-do` tới lưu đồ; kèm link dự phòng "Mở tài liệu trong thẻ riêng" trỏ chính file HTML nội bộ đó), mục Biểu mẫu (59 biểu mẫu đã kiểm kê từ phụ lục trong file Word — "Xem" nhảy tới đúng phụ lục trong trình đọc, "Tải file Word" tải file .docx gốc tại `assets/documents/` + 49 mẫu Ban QLDA và file HSSE-PMU-Toolkit.zip), mục Lưu đồ (12 ảnh lưu đồ thật trích từ file gốc; 47 tài liệu còn lại dùng khung lưu đồ quản lý đề xuất, ghi rõ không phải lưu đồ gốc) và mục Liên kết (quy trình BQLDA, rủi ro, tình huống, ghi chú kỹ thuật LNG, biểu mẫu, tài liệu nguồn). Nhãn hiển thị dùng LNG (ID nội bộ giữ nguyên; không còn link ra thư viện ngoài). 127 ảnh trích từ Word nằm tại `assets/procedures-img/`; 59 file Word gốc sẽ vào `assets/documents/` ở chặng nhị phân (link tải đã trỏ đúng đường dẫn).
+
+## Thư viện quy trình thi công LNG V5.4
+
+59 tài liệu an toàn thi công, sức khỏe, môi trường và xã hội đã dịch sang tiếng Việt từ bộ hồ sơ gốc năm 2013 (1.315 trang, 6 nhóm), chuyển đổi tên dự án và chủ đầu tư sang Dự án LNG Nghi Sơn, nằm ở mục riêng "Thư viện quy trình thi công" — có tìm kiếm, lọc 6 nhóm, liên kết mở bản dịch trong tab mới. Trạng thái: bản tham chiếu "Chưa ban hành", người soạn Nguyễn Bá Thắng, 12/2026; văn bản pháp luật gốc đã cũ cần đối chiếu văn bản hiện hành. **35 quy trình BQLDA giữ nguyên toàn bộ trong mục riêng "Quy trình BQLDA (35)"** — không xóa, không thay, không đổi ID hay nội dung; chỉ thêm liên kết chéo hai chiều giữa quy trình cũ, rủi ro, tình huống và tài liệu mới.
 
 ## Kiến thức kỹ thuật LNG V5.3
 
@@ -33,7 +37,7 @@ Mặc định mở chế độ Trình chiếu với dashboard phạm vi hệ th�
 - Critical Risk: 44 rủi ro và 132 hàng rào đề xuất, đánh giá tham chiếu 5×5, tiêu chuẩn hiệu suất, control owner, kiểm chứng, STOP/HOLD, điều kiện xem xét tiếp tục và xuất CSV. Điểm giả định không phải kết quả QRA hay chấp thuận hoạt động.
 - P5 trong Critical Risk: 16 rủi ro vận hành chuyên sâu (48 controls mới), 24 rủi ro gốc có lưu ý O&M, lọc 5 hệ thống, 40 rủi ro liên quan O&M, KPI và nhịp quản trị ca/ngày/tuần/restart. Không thay đổi P0–P4 của các quy trình BQLDA; cần xác minh cấu hình và thẩm quyền O&M.
 - 35 quy trình BQLDA giữ nguyên, 36 nhóm viện dẫn điều khoản, 35 nguồn tham chiếu, 7 mốc quyết định, 12 dòng RACI.
-- Thư viện quy trình thi công NSRP: 59 tài liệu đã dịch (1.315 trang, 6 nhóm), mục riêng, liên kết chéo hai chiều với quy trình BQLDA, rủi ro và tình huống.
+- Thư viện quy trình thi công LNG: 59 tài liệu đã dịch (1.315 trang, 6 nhóm), mục riêng, trang chi tiết có trình đọc nhúng + biểu mẫu + lưu đồ, liên kết chéo hai chiều với quy trình BQLDA, rủi ro và tình huống.
 - 10 biểu mẫu CSV và 100 tiêu chí kiểm chứng, yêu cầu bằng chứng khi đánh dấu đạt.
 - 50 tình huống quản trị xuyên suốt 5 giai đoạn, hướng xử lý, bằng chứng, escalation và sai lầm cần tránh.
 - Thuật ngữ HSE/LNG, sao lưu và khôi phục JSON.

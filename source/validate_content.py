@@ -27,7 +27,13 @@ assert L['updated']=='12/2026' and L['author']=='Nguyễn Bá Thắng'
 assert len(L['items'])==59 and len(L['groups'])==6
 lib_ids=unique(L['items'],'id')
 assert sum(x['pages'] for x in L['items'])==1315
-assert all(x['url'].startswith('https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/') and x['pages']>0 and x['group'] in L['groups'] for x in L['items'])
+assert all(x['url']==f"docs/procedures/{x['docCode']}.html" and x['pages']>0 and x['group'] in L['groups'] for x in L['items'])
+# v5.5 re-sourced: every library document must have its own converted HTML in-repo,
+# and no GPT-library string may remain anywhere in the data.
+_ROOT=Path(__file__).resolve().parent.parent
+for _x in L['items']:
+    assert (_ROOT/'docs'/'procedures'/(_x['docCode']+'.html')).is_file(), _x['docCode']
+assert all(_b not in json.dumps(D) for _b in ('chatgpt'+'.site','thu-vien'+'-rieng'))
 for t in D['tasks']:
     assert set(t.get('nsrpLinks',[])).issubset(lib_ids),(t['id'],'nsrpLinks')
 for r in D['criticalRisks']:
@@ -130,3 +136,82 @@ for n in T["notes"]:
     assert n["tasks"] and set(n["tasks"]).issubset(task_ids)
 assert len({g[0] for g in D["glossary"]})==len(D["glossary"])
 print("PASS 15 educational LNG topics, glossary and references")
+
+# v5.5: detail view data — reader forms, flowcharts (embedded data URIs),
+# PMU forms, Toolkit ZIP via v18 URL.
+# v5.5 re-sourced: forms point at an anchor inside the own converted HTML and at
+# the source .docx under assets/documents/ (binary stage); no GPT form links remain.
+# Every library item also carries its own .docx path, verified against the
+# checked docx mapping (correctedTargetName = libraryDocCode + '.docx').
+_map_path=_ROOT.parent/'docx-mapping.json'
+if not _map_path.is_file():
+    _map_path=Path.home()/'workspace'/'.scratch-hse-cmd'/'docx-mapping.json'
+_map=json.loads(_map_path.read_text(encoding='utf-8'))
+assert len(_map)==59
+_map_by_code={_m['libraryDocCode']: _m['correctedTargetName'] for _m in _map}
+assert set(_map_by_code)=={x['docCode'] for x in L['items']}, 'mapping/library docCode mismatch'
+assert all(x.get('docx')=='assets/documents/'+x['docCode']+'.docx' for x in L['items']), 'library docx field must be assets/documents/<docCode>.docx'
+assert all(x['docx']=='assets/documents/'+_map_by_code[x['docCode']] for x in L['items']), 'library docx must match checked mapping (59/59)'
+assert _map_by_code['S-000-1654-0911V_']=='S-000-1654-0911V_.docx', 'off-pattern 0911 name must be kept verbatim'
+assert _map_by_code['S-000-1654-0940V_0_010']=='S-000-1654-0940V_0_010.docx', 'off-pattern 0940 name must be kept verbatim'
+print('PASS library docx:',len(L['items']),'items with docx paths matching the checked mapping 59/59')
+assert len(D['nsrpFormLinks'])==24
+assert sum(len(v.get('forms',[])) for v in D['nsrpFormLinks'].values())==59
+_lib_by_id={_x['id']:_x for _x in L['items']}
+for _id,_v in D['nsrpFormLinks'].items():
+    assert _id in lib_ids, _id
+    _html=(_ROOT/'docs'/'procedures'/(_lib_by_id[_id]['docCode']+'.html')).read_text(encoding='utf-8')
+    for _f in _v.get('forms',[]):
+        assert _f['docx']==f"assets/documents/{_lib_by_id[_id]['docCode']}.docx", _f
+        assert all(_b not in json.dumps(_f) for _b in ('chatgpt'+'.site','thu-vien'+'-rieng')) and 'viewPage' not in _f and 'file' not in _f, _f
+        assert not _f['anchor'] or ('id="'+_f['anchor']+'"') in _html, _f
+assert len(D['nsrpFlowcharts'])==12
+import base64 as _b64
+for _id,_v in D['nsrpFlowcharts'].items():
+    assert _id in lib_ids, _id
+    # v5.5 re-sourced (data-URI): the flowchart image is embedded in content.json
+    # as a data URI; no loose file under assets/flowcharts/ exists any more.
+    _img=_v['image']
+    assert _img.startswith(('data:image/png;base64,','data:image/jpeg;base64,')), (_id,_img[:40])
+    _raw=_b64.b64decode(_img.split(',',1)[1], validate=True)
+    assert _raw[:4]==b'\x89PNG' or _raw[:3]==b'\xff\xd8\xff', (_id,'flowchart image has wrong magic bytes')
+    assert len(_raw)>1000, (_id,'suspiciously small flowchart image')
+    assert _v['caption'] and (_v['page'] is None or _v['page']>0)
+    assert _v.get('anchor')=='luu-do', _v
+    _html=(_ROOT/'docs'/'procedures'/(_lib_by_id[_id]['docCode']+'.html')).read_text(encoding='utf-8')
+    assert 'id="luu-do"' in _html, _id
+assert not any((_ROOT/'assets'/'flowcharts').glob('*')), 'loose flowchart files remain under assets/flowcharts/'
+# v5.5 re-sourced: the images inside the 59 converted procedure HTMLs are
+# embedded data URIs (127 <img> tags total); no relative or external src remains,
+# and no loose files under assets/procedures-img/.
+_data_imgs=0
+for _x in L['items']:
+    _phtml=(_ROOT/'docs'/'procedures'/(_x['docCode']+'.html')).read_text(encoding='utf-8')
+    _data_imgs+=len(re.findall(r'<img[^>]+src="data:image/', _phtml))
+    assert 'src="assets/' not in _phtml and 'src="http' not in _phtml, _x['docCode']
+assert _data_imgs==127, _data_imgs
+assert not any((_ROOT/'assets'/'procedures-img').glob('*')), 'loose procedure images remain under assets/procedures-img/'
+print('PASS v5.5 flowcharts: 12 embedded data-URI flowcharts, 127 embedded images in 59 procedure HTMLs, no loose image files')
+assert len(D['hsseForms'])==49 and len({f['code'] for f in D['hsseForms']})==49
+assert len(D['procForms'])==56 and sum(len(v) for v in D['procForms'].values())==123
+_hsse={f['code'] for f in D['hsseForms']}
+assert all(c in _hsse for v in D['procForms'].values() for c in v)
+assert {x['code'] for x in L['items']} <= set(D['procForms'])
+# v5.5 re-sourced: the Toolkit ZIP is no longer shipped in-repo; both download
+# links in the template point at the v18 copy on GitHub, and no relative path
+# to the ZIP remains anywhere under source/.
+_TOOLKIT_V18='https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip'
+_tpl=(_ROOT/'source'/'template.html').read_text(encoding='utf-8')
+assert _tpl.count(_TOOLKIT_V18)==2, _tpl.count(_TOOLKIT_V18)
+assert 'assets/HSSE-PMU-Toolkit.zip' not in _tpl.replace(_TOOLKIT_V18,''), 'relative Toolkit ZIP path in template.html'
+assert 'assets/HSSE-PMU-Toolkit.zip' not in json.dumps(D), 'relative Toolkit ZIP path in content.json'
+assert not (_ROOT/'assets'/'HSSE-PMU-Toolkit.zip').exists(), 'in-repo Toolkit ZIP should be gone (v18 URL only)'
+def _walk(o,path=''):
+    if isinstance(o,dict):
+        for k,v in o.items(): _walk(v,path+'/'+k)
+    elif isinstance(o,list):
+        for i,v in enumerate(o): _walk(v,path+'/'+str(i))
+    elif isinstance(o,str) and 'NSRP' in o:
+        assert path.endswith('/id') or path.endswith('/url') or 'nsrpLink' in path, (path,o[:80])
+_walk(D)
+print('PASS v5.5 detail data: 59 source forms (internal HTML anchors + .docx paths), 12 data-URI flowcharts with #luu-do anchors, 49 PMU forms / 56 mappings, Toolkit ZIP via v18 URL x2, LNG display labels')
