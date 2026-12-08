@@ -1,11 +1,12 @@
 # Changelog
 
 ## 5.5 — 2026-12-08
-- Trang chi tiết cho cả 59 tài liệu: đọc toàn văn ngay trong site bằng trình đọc nhúng (`?embed=1`, neo `#pN`; port từ trình đọc v18) kèm link dự phòng "Mở tài liệu trong thẻ riêng"; tài liệu nhiều phiên bản (0811, 0990) có dropdown chọn phiên bản.
-- Mục Biểu mẫu trên trang chi tiết: 59 link "Tải biểu mẫu" đã kiểm kê từ thư viện (19 tài liệu có, 40 còn lại ghi rõ không có biểu mẫu riêng — không dựng mẫu giả); 49 mẫu Ban QLDA (56 ánh xạ, 123 tham chiếu) + file HSSE-PMU-Toolkit.zip (1,75 MB) copy từ v18 để tải trọn bộ Word/Excel.
-- Mục Lưu đồ: 12 ảnh lưu đồ thật trích từ file .docx gốc (2,39 MB) kèm chú thích + link nhảy tới đúng trang trong trình đọc; 47 tài liệu còn lại dùng khung lưu đồ quản lý đề xuất 4 bước, ghi rõ không phải lưu đồ gốc.
-- Đổi toàn bộ nhãn hiển thị NSRP → LNG (ID nội bộ NSRP-xxxx và URL thư viện giữ nguyên); nhãn phiên bản giao diện lên V5.5 · 08/12/2026.
-- 59 file Word gốc (28,52 MB) chưa đưa vào repo — chờ phê duyệt kho riêng hse-pmu-lng-documents.
+- Trang chi tiết cho cả 59 tài liệu: đọc toàn văn ngay trong site bằng trình đọc nhúng (iframe tới file HTML nội bộ `docs/procedures/`, neo `#bieu-mau`/`#luu-do`) kèm link dự phòng "Mở tài liệu trong thẻ riêng" trỏ chính file HTML nội bộ đó; tài liệu nhiều phiên bản (0811, 0990) có dropdown chọn phiên bản.
+- Đổi nguồn đọc (vòng 2): bỏ toàn bộ 118 link tới thư viện GPT (59 link đọc + 59 link tải biểu mẫu); trình đọc nhúng file HTML nội bộ `docs/procedures/` chuyển từ 59 file Word đã dịch (LibreOffice, 8,85 MB) + 127 ảnh trích ra `assets/procedures-img/` (27,89 MB); "Xem" biểu mẫu neo tới đúng phụ lục (`#bieu-mau`, `#bieu-mau-2`…), "Tải file Word" trỏ `assets/documents/*.docx`; lưu đồ neo `#luu-do` (0100 tr. 9, 0110 tr. 6, 0130 tr. 23, 0811-2 tr. 94; 0960 neo tới Mục 5.1 vì lưu đồ vẽ lại theo mục đó).
+- Mục Biểu mẫu trên trang chi tiết: 59 biểu mẫu đã kiểm kê từ phụ lục trong file Word (19 tài liệu có, 40 còn lại ghi rõ không có biểu mẫu riêng — không dựng mẫu giả); 49 mẫu Ban QLDA (56 ánh xạ, 123 tham chiếu) + file HSSE-PMU-Toolkit.zip (1,75 MB) copy từ v18 để tải trọn bộ Word/Excel.
+- Mục Lưu đồ: 12 ảnh lưu đồ thật trích từ file .docx gốc (2,39 MB) kèm chú thích + nút nhảy tới lưu đồ trong trình đọc (`#luu-do`, ghi rõ trang gốc khi biết); 47 tài liệu còn lại dùng khung lưu đồ quản lý đề xuất 4 bước, ghi rõ không phải lưu đồ gốc.
+- Đổi toàn bộ nhãn hiển thị NSRP → LNG (ID nội bộ NSRP-xxxx giữ nguyên; URL thư viện đổi sang file HTML nội bộ, không còn link ra ngoài); nhãn phiên bản giao diện lên V5.5 · 08/12/2026.
+- 59 file Word gốc sẽ đưa vào `assets/documents/` ở chặng nhị phân (link "Tải file Word" đã trỏ đúng đường dẫn); 127 ảnh trích ra (27,89 MB) đi cùng chặng nhị phân.
 
 ## 5.4 — 2026-12-08
 - Thêm 59 tài liệu an toàn thi công NSRP đã dịch sang tiếng Việt (1.315 trang, 6 nhóm) thành MỤC RIÊNG "Thư viện quy trình thi công", có tìm kiếm, lọc nhóm, liên kết mở bản dịch tab mới và trạng thái "Chưa ban hành — bản tham chiếu" (người soạn Nguyễn Bá Thắng, 12/2026).

@@ -27,7 +27,13 @@ assert L['updated']=='12/2026' and L['author']=='Nguyễn Bá Thắng'
 assert len(L['items'])==59 and len(L['groups'])==6
 lib_ids=unique(L['items'],'id')
 assert sum(x['pages'] for x in L['items'])==1315
-assert all(x['url'].startswith('https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/') and x['pages']>0 and x['group'] in L['groups'] for x in L['items'])
+assert all(x['url']==f"docs/procedures/{x['docCode']}.html" and x['pages']>0 and x['group'] in L['groups'] for x in L['items'])
+# v5.5 re-sourced: every library document must have its own converted HTML in-repo,
+# and no GPT-library string may remain anywhere in the data.
+_ROOT=Path(__file__).resolve().parent.parent
+for _x in L['items']:
+    assert (_ROOT/'docs'/'procedures'/(_x['docCode']+'.html')).is_file(), _x['docCode']
+assert all(_b not in json.dumps(D) for _b in ('chatgpt'+'.site','thu-vien'+'-rieng'))
 for t in D['tasks']:
     assert set(t.get('nsrpLinks',[])).issubset(lib_ids),(t['id'],'nsrpLinks')
 for r in D['criticalRisks']:
@@ -132,19 +138,26 @@ assert len({g[0] for g in D["glossary"]})==len(D["glossary"])
 print("PASS 15 educational LNG topics, glossary and references")
 
 # v5.5: detail view data — reader forms, flowcharts, PMU forms, Toolkit ZIP.
-from pathlib import Path as _P
-_ROOT=_P(__file__).resolve().parent.parent
+# v5.5 re-sourced: forms point at an anchor inside the own converted HTML and at
+# the source .docx under assets/documents/ (binary stage); no GPT form links remain.
 assert len(D['nsrpFormLinks'])==24
 assert sum(len(v.get('forms',[])) for v in D['nsrpFormLinks'].values())==59
+_lib_by_id={_x['id']:_x for _x in L['items']}
 for _id,_v in D['nsrpFormLinks'].items():
     assert _id in lib_ids, _id
+    _html=(_ROOT/'docs'/'procedures'/(_lib_by_id[_id]['docCode']+'.html')).read_text(encoding='utf-8')
     for _f in _v.get('forms',[]):
-        assert _f['url'].startswith('https://thu-vien-rieng-nsrp.gi-c-vi-n-5872.chatgpt.site/') and _f['file'].endswith('.html') and _f['viewPage'].startswith('p'), _f
+        assert _f['docx']==f"assets/documents/{_lib_by_id[_id]['docCode']}.docx", _f
+        assert all(_b not in json.dumps(_f) for _b in ('chatgpt'+'.site','thu-vien'+'-rieng')) and 'viewPage' not in _f and 'file' not in _f, _f
+        assert not _f['anchor'] or ('id="'+_f['anchor']+'"') in _html, _f
 assert len(D['nsrpFlowcharts'])==12
 for _id,_v in D['nsrpFlowcharts'].items():
     assert _id in lib_ids, _id
     assert (_ROOT/_v['image']).exists(), _v['image']
     assert _v['caption'] and (_v['page'] is None or _v['page']>0)
+    assert _v.get('anchor')=='luu-do', _v
+    _html=(_ROOT/'docs'/'procedures'/(_lib_by_id[_id]['docCode']+'.html')).read_text(encoding='utf-8')
+    assert 'id="luu-do"' in _html, _id
 assert len(D['hsseForms'])==49 and len({f['code'] for f in D['hsseForms']})==49
 assert len(D['procForms'])==56 and sum(len(v) for v in D['procForms'].values())==123
 _hsse={f['code'] for f in D['hsseForms']}
@@ -159,4 +172,4 @@ def _walk(o,path=''):
     elif isinstance(o,str) and 'NSRP' in o:
         assert path.endswith('/id') or path.endswith('/url') or 'nsrpLink' in path, (path,o[:80])
 _walk(D)
-print('PASS v5.5 detail data: 59 downloadable source forms, 12 flowcharts, 49 PMU forms / 56 mappings, Toolkit ZIP present, LNG display labels')
+print('PASS v5.5 detail data: 59 source forms (internal HTML anchors + .docx paths), 12 flowcharts with #luu-do anchors, 49 PMU forms / 56 mappings, Toolkit ZIP present, LNG display labels')
