@@ -732,7 +732,7 @@ if(el.dataset.risk){if(DATA.criticalRisks.some(x=>x.id===el.dataset.risk)){ui.ri
 if(el.dataset.ownerDecision!==undefined){ui.ownerDecision=Number(el.dataset.ownerDecision);render();revealDetail('.owner-detail');return}
 if(el.dataset.ownerStage!==undefined){ui.ownerStage=Number(el.dataset.ownerStage);render();revealDetail('.owner-detail');return}
 if(el.dataset.ownerLegal!==undefined){ui.ownerLegal=Number(el.dataset.ownerLegal);render();if(el.dataset.vizLegal)$('#mod-legal-index')?.scrollIntoView({behavior:'smooth',block:'start'});else revealDetail('.owner-detail');return}
-if(el.dataset.view){goto(el.dataset.view);return}
+if(el.dataset.view){if(el.dataset.view==='nsrplibrary'){ui.nsrpDetail='';ui.nsrpAnchor=''}goto(el.dataset.view);return}
 if(el.dataset.task){if(ui.view==='playbooks'&&task(el.dataset.task)&&el.closest?.('.tasklist')){ui.selected=el.dataset.task;render();revealDetail('#taskDetail')}else openTask(el.dataset.task);return}
 if(el.dataset.goPhase){ui.phase=el.dataset.goPhase;ui.area='all';ui.query='';ui.selected=DATA.tasks.find(x=>x.phase===ui.phase)?.id||DATA.tasks[0].id;goto('playbooks');return}
 if(el.dataset.template){ui.template=el.dataset.template;render();revealDetail('#templatePreview');return}

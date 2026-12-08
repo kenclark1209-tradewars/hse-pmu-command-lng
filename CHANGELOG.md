@@ -1,5 +1,8 @@
 # Changelog
 
+## 5.8.1 — 2026-12-08
+- Sửa lỗi điều hướng: khi đang ở trang chi tiết một tài liệu, bấm nút "Thư viện quy trình thi công" ở thanh bên chỉ cuộn lên đầu trang chi tiết mà không quay về danh mục (do chi tiết vẫn giữ trạng thái chọn trong cùng mục Thư viện). Nay bấm nút này sẽ xóa trạng thái chi tiết rồi mới chuyển về danh mục.
+
 ## 5.8 — 2026-12-08
 - Biểu mẫu riêng từng tài liệu: 60 file Word tách từ phụ lục của 20/59 tài liệu (assets/forms/, 56 đã kiểm tra / 1 chưa xác minh / 3 bảng tham chiếu), mỗi mẫu có nút "Tải file Word" riêng trên trang chi tiết và trong mục mới "Tra cứu biểu mẫu toàn thư viện" (lọc theo tài liệu + tìm theo mã/tên, không dùng thư viện ngoài); 39 tài liệu không có mẫu ghi rõ "Tài liệu này không có biểu mẫu riêng." — không dựng mẫu giả. Mục "Biểu mẫu trong tài liệu nguồn" (59 biểu mẫu, 24 tài liệu) và 49 mẫu Ban QLDA giữ nguyên.
 - Lưu đồ theo quy trình: 48/59 tài liệu có lưu đồ trích từ nội dung (385 bước, mỗi bước ghi mục đích, chi tiết và vai trò chịu trách nhiệm / yêu cầu / phê duyệt; vai trò chưa ghi trong tài liệu ghi rõ "[cần bổ sung theo hồ sơ dự án]"); 12 tài liệu có ảnh lưu đồ thật giữ ảnh ở trên, lưu đồ mới đặt bên dưới với nhãn "Lưu đồ theo quy trình — trích từ nội dung tài liệu"; 11 tài liệu không vẽ được giữ khung lưu đồ quản lý đề xuất cũ và hiển thị lý do. Mục đích của tài liệu hiện ở đầu mục Lưu đồ.
