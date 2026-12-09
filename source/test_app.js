@@ -240,7 +240,7 @@ assert.strictEqual(Object.keys(data.nsrpFlowcharts).length,12,"12 real flowchart
 assert.strictEqual(data.hsseForms.length,49,"49 PMU forms");
 assert.strictEqual(Object.keys(data.procForms).length,56,"56 procedure-form mappings");
 assert.strictEqual(Object.values(data.procForms).reduce((n,v)=>n+v.length,0),123,"123 PMU form references");
-assert(html.includes('V5.14.0-pilot · 09/12/2026'),"V5.13.2 label in sidebar/footer");
+assert(html.includes('V5.14.1-pilot · 09/12/2026'),"V5.13.2 label in sidebar/footer");
 const TOOLKIT_V18='https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip';
 assert(html.includes(TOOLKIT_V18),"Toolkit ZIP linked at v18 URL");
 assert.strictEqual(html.split(TOOLKIT_V18).length-1,2,"Toolkit ZIP linked exactly twice (detail links + forms section)");
@@ -312,7 +312,7 @@ console.log("PASS V5.5: internal HTML reader/forms/data-URI flowcharts, Word but
 // V5.8: standalone forms per document, procedure flowcharts, library-wide
 // form index with filters, interactive org mindmap. The generic management
 // frame now only remains for the 11 documents without extractable steps.
-assert.strictEqual(data.release.uiVersion,'V5.14.0-pilot · 09/12/2026',"release uiVersion V5.13.2");
+assert.strictEqual(data.release.uiVersion,'V5.14.1-pilot · 09/12/2026',"release uiVersion V5.13.2");
 assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n,v)=>n+v.length,0),63,"63 standalone forms");
 assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length,23,"23 docs with standalone forms");
 assert.strictEqual(Object.keys(data.nsrpFlowchartData).length,59,"59 flowchart records");
@@ -499,7 +499,7 @@ console.log("PASS V5.9 decks: 6 decks, 101 slides (16/17/16/14/19/19), 59 doc sl
 
 // V5.10: chatbot Thắng Nguyễn — tìm kiếm phía client, không gọi API.
 const CHATBOT=context.window.HSE_CHATBOT;assert(CHATBOT,'chatbot exposed on window');
-assert.strictEqual(CHATBOT.version,'V5.14.0-pilot');
+assert.strictEqual(CHATBOT.version,'V5.14.1-pilot');
 function chatTop(q){let r=CHATBOT.search(q);assert(Array.isArray(r)&&r.length>0,'chatbot result for '+q);return r[0]}
 assert.strictEqual(chatTop('Quy trình làm việc trên cao ở tài liệu nào?').rec.id,'NSRP-0510');
 assert.strictEqual(chatTop('Biểu mẫu JSA ở đâu?').rec.kind,'form');
@@ -936,26 +936,28 @@ function mockFetch5135(url,opts){
   console.log("PASS V5.13.5 context: v5.13.4 wording keeps LNG-0400 with scaffolding measures and LNG-0510 with 950 mm guardrails; synthetic long context tops up the title-match record and keeps every record at its minimum");
 })().catch(e=>{console.error('FAIL V5.13.5 context',e);process.exit(1)});
 
-// V5.14.0-pilot: per-procedure training docs (lazy-loaded training-docs.json).
+// V5.14.1-pilot: per-procedure training docs (lazy-loaded training-docs.json).
 // The lazy file is injected through the window.HSE_TRAINING hook the way the
 // browser would after fetch; trainingDocsCache being set also keeps the
 // template from attempting a real fetch in this vm (no fetch global here).
 const fs14=require('fs');
 let td14=null;
 try{td14=JSON.parse(fs14.readFileSync(__dirname+'/training-docs.json','utf8'))}catch(e){td14=null}
-assert(td14&&td14.version==='V5.14.0-pilot · 09/12/2026','training-docs.json version');
+assert(td14&&td14.version==='V5.14.1-pilot · 09/12/2026','training-docs.json version');
 assert(html.includes('training-docs.json'),'template lazy-loads training-docs.json');
 assert(html.includes('assets/data/training-docs.json'),'template fetches the deployed copy');
 assert(html.includes('mod-tr-common')&&html.includes('mod-tr-docs'),'training page has common + per-procedure sections');
 assert(html.includes('tdoc:'),'template opens training docs via tdoc: ids');
 assert(html.includes('trainingDocSlideHtml'),'template renders the 8 new slide kinds');
 if(!td14.docs.length&&!td14.common.length){
-  console.log('SKIP V5.14.0-pilot docs: training-docs.json is empty (content pending)');
+  console.log('SKIP V5.14.1-pilot docs: training-docs.json is empty (content pending)');
 }else{
-  assert.strictEqual(td14.docs.length,2,'pilot has 2 procedure docs');
-  assert.strictEqual(td14.common.length,1,'pilot has 1 common doc');
-  assert.deepStrictEqual(td14.docs.map(d=>d.id),['NSRP-0400','NSRP-0510']);
-  assert.deepStrictEqual(td14.common.map(d=>d.id),['IND-01']);
+  // Rollout M6 (09/12): 59 procedure docs + 1 common — all 59 procedures done.
+  // Update these counts whenever a new batch lands (IND-02..06).
+  assert.strictEqual(td14.docs.length,59,'rollout M6 has 59 procedure docs');
+  assert.strictEqual(td14.common.length,6,'rollout IND has 6 common docs');
+  assert.deepStrictEqual(td14.docs.map(d=>d.id),['NSRP-0001','NSRP-0004','NSRP-0100','NSRP-0110','NSRP-0120','NSRP-0130','NSRP-0160','NSRP-0170','NSRP-0210','NSRP-0230','NSRP-0240','NSRP-0250','NSRP-0300','NSRP-0301','NSRP-0302','NSRP-0305','NSRP-0310','NSRP-0400','NSRP-0405','NSRP-0410','NSRP-0425','NSRP-0430','NSRP-0450','NSRP-0501','NSRP-0510','NSRP-0515','NSRP-0520','NSRP-0530','NSRP-0540','NSRP-0545','NSRP-0550','NSRP-0560','NSRP-0590','NSRP-0700','NSRP-0810','NSRP-0811','NSRP-0811-2','NSRP-0903','NSRP-0905','NSRP-0910','NSRP-0911','NSRP-0912','NSRP-0916','NSRP-0918','NSRP-0920','NSRP-0930','NSRP-0935','NSRP-0940','NSRP-0951','NSRP-0960','NSRP-0972','NSRP-0973','NSRP-0975','NSRP-0980','NSRP-0990','NSRP-0990-2','NSRP-0990-3','NSRP-0990-4','NSRP-0991']);
+  assert.deepStrictEqual(td14.common.map(d=>d.id),['IND-01','IND-02','IND-03','IND-04','IND-05','IND-06']);
   for(const d of td14.docs.concat(td14.common)){
     assert.strictEqual(d.slides.length,8,d.id+' has 8 slides');
     assert.deepStrictEqual(d.slides.map(s=>s.kind),['cover-doc','purpose','concepts','steps','roles','example','check-forms','close-doc'],d.id+' slide kinds in order');
@@ -976,7 +978,7 @@ if(!td14.docs.length&&!td14.common.length){
   assert.strictEqual(aInd.kind,'ai','generic question goes to AI (RAG-first)');
   let offInd=CHATBOT.offlineList('Hội nhập công trường');
   assert(offInd.some(r=>r.rec.kind==='tdoc'&&r.rec.id==='IND-01'),'offline fallback lists the IND-01 lecture');
-  // Training page: new sections first, old 6-deck grid kept for the other 57.
+  // Training page: new sections first, old 6-deck grid kept alongside.
   click({view:'training'});
   assert(elements['#app'].innerHTML.includes('Đào tạo chung trước khi vào làm'),'training page shows the common section');
   assert(elements['#app'].innerHTML.includes('59 tài liệu đào tạo theo quy trình'),'training page shows the per-procedure section');
@@ -1015,9 +1017,9 @@ if(!td14.docs.length&&!td14.common.length){
     assert(elements['#app'].innerHTML.includes('assets/training-images/'+trainingImgs[0].im.file),'overlay shows the training image file');
     assert(elements['#app'].innerHTML.includes(trainingImgs[0].im.caption.startsWith('Ảnh minh họa (tạo bằng AI)')?'Ảnh minh họa (tạo bằng AI)':'Ảnh minh họa (nguồn:'),'overlay shows the verbatim training caption');
     click({action:'deck-close'});
-    console.log('PASS V5.14.0-pilot training images: '+trainingImgs.length+' training-images: refs resolve in overlay');
+    console.log('PASS V5.14.1-pilot training images: '+trainingImgs.length+' training-images: refs resolve in overlay');
   }else{
-    console.log('SKIP V5.14.0-pilot training images: no training-images: refs yet (image agent pending)');
+    console.log('SKIP V5.14.1-pilot training images: no training-images: refs yet (image agent pending)');
   }
   // Detail page: per-doc card for 0400, and the lecture opens from there.
   click({nsrpdetail:'NSRP-0400'});
@@ -1028,8 +1030,34 @@ if(!td14.docs.length&&!td14.common.length){
   assert(elements['#app'].innerHTML.includes('deck-overlay'),'lecture opens from the detail page');
   assert(elements['#app'].innerHTML.includes('1/8'),'detail-page lecture starts at slide 1');
   click({action:'deck-close'});
-  // A procedure without a per-doc lecture keeps the old module-deck card.
+  // 0430 now has its own per-doc lecture (rollout M3).
   click({nsrpdetail:'NSRP-0430'});
-  assert(elements['#app'].innerHTML.includes('M3 · Công tác nguy cơ cao'),'0430 still shows its module deck');
-  console.log('PASS V5.14.0-pilot docs: 3 lectures (8 slides, steps|topics), chatbot tdoc records, training sections + old decks kept, overlay nav/quiz/images, detail-page lecture');
+  assert(elements['#app'].innerHTML.includes('02 · Bài giảng đào tạo — Tài liệu riêng của quy trình này'),'0430 detail page shows its per-doc lecture');
+  assert(elements['#app'].innerHTML.includes('assets/decks/LNG-0430-quy-trinh-cong-tac-dien.pptx'),'0430 detail page links its pptx');
+  // 0001 now has its own per-doc lecture (rollout M1).
+  click({nsrpdetail:'NSRP-0001'});
+  assert(elements['#app'].innerHTML.includes('02 · Bài giảng đào tạo — Tài liệu riêng của quy trình này'),'0001 detail page shows its per-doc lecture');
+  assert(elements['#app'].innerHTML.includes('assets/decks/LNG-0001-ke-hoach-an-toan-va-suc-khoe-nghe-nghiep-cho.pptx'),'0001 detail page links its pptx');
+  // 0300 now has its own per-doc lecture (rollout M2).
+  click({nsrpdetail:'NSRP-0300'});
+  assert(elements['#app'].innerHTML.includes('02 · Bài giảng đào tạo — Tài liệu riêng của quy trình này'),'0300 detail page shows its per-doc lecture');
+  assert(elements['#app'].innerHTML.includes('assets/decks/LNG-0300-an-toan-van-chuyen.pptx'),'0300 detail page links its pptx');
+  // 0310 now has its own per-doc lecture (rollout M4).
+  click({nsrpdetail:'NSRP-0310'});
+  assert(elements['#app'].innerHTML.includes('02 · Bài giảng đào tạo — Tài liệu riêng của quy trình này'),'0310 detail page shows its per-doc lecture');
+  assert(elements['#app'].innerHTML.includes('assets/decks/LNG-0310-ke-hoach-quan-ly-nha-o-cong-nhan.pptx'),'0310 detail page links its pptx');
+  // 0160 now has its own per-doc lecture (rollout M5).
+  click({nsrpdetail:'NSRP-0160'});
+  assert(elements['#app'].innerHTML.includes('02 · Bài giảng đào tạo — Tài liệu riêng của quy trình này'),'0160 detail page shows its per-doc lecture');
+  assert(elements['#app'].innerHTML.includes('assets/decks/LNG-0160-ke-hoach-ung-pho-su-co-tran-do.pptx'),'0160 detail page links its pptx');
+  // 0501 now has its own per-doc lecture (rollout M6 — all 59 procedures
+  // done, so no procedure keeps the old module-deck card any more).
+  click({nsrpdetail:'NSRP-0501'});
+  assert(elements['#app'].innerHTML.includes('02 · Bài giảng đào tạo — Tài liệu riêng của quy trình này'),'0501 detail page shows its per-doc lecture');
+  assert(elements['#app'].innerHTML.includes('assets/decks/LNG-0501-quy-trinh-phat-hien-tinh-co.pptx'),'0501 detail page links its pptx');
+  // 0991 now has its own per-doc lecture (rollout M6, last doc).
+  click({nsrpdetail:'NSRP-0991'});
+  assert(elements['#app'].innerHTML.includes('02 · Bài giảng đào tạo — Tài liệu riêng của quy trình này'),'0991 detail page shows its per-doc lecture');
+  assert(elements['#app'].innerHTML.includes('assets/decks/LNG-0991-ke-hoach-quan-ly-khieu-nai-cua-nguoi-lao-dong.pptx'),'0991 detail page links its pptx');
+  console.log('PASS V5.14.1-pilot docs: 65 lectures (8 slides, steps|topics), chatbot tdoc records, training sections + old decks kept, overlay nav/quiz/images, detail-page lecture');
 }
