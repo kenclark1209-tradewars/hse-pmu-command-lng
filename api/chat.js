@@ -25,6 +25,10 @@
 // (không chỉ tài liệu đầu), không chuyển số lao động thành tỉ lệ, nêu cả tỉ lệ
 // tổng hợp hai lớp khi hỏi tỉ lệ nhân sự; dữ liệu org làm rõ Nhơn Trạch/CELSE
 // là số lao động, không phải tỉ lệ HSE (model live v5.13.3 đã bịa 1:100/1:130).
+// V5.13.5: buildPrompt trình bày mỗi bản ghi thành một mục riêng "### Tài liệu
+// N: <tiêu đề>" + prompt yêu cầu một mục riêng cho MỖI tài liệu liên quan —
+// live v5.13.4 model vẫn chỉ dùng bản ghi đầu (LNG-0510) cho câu làm việc trên
+// cao dù ngữ cảnh đã có LNG-0400 với biện pháp giàn giáo.
 // không crash.
 //
 // Lưu ý triển khai (việc tay của parent, không thuộc bản này): đặt GEMINI_API_KEY trong
@@ -55,6 +59,8 @@ const SYSTEM_PROMPT =
   "mỗi biện pháp kèm mã tài liệu LNG-xxxx tương ứng có trong ngữ cảnh. " +
   "Trích dẫn TẤT CẢ các tài liệu trong ngữ cảnh có nội dung liên quan tới câu hỏi, " +
   "không chỉ tài liệu đầu tiên; mỗi nhóm biện pháp/nội dung ghi rõ mã tài liệu LNG-xxxx của nó. " +
+  "Đáp án phải dùng và trích dẫn từng tài liệu trong ngữ cảnh có nội dung liên quan — " +
+  "trình bày mỗi tài liệu trong một mục riêng ghi rõ mã LNG-xxxx của nó; không chỉ dùng tài liệu đầu tiên. " +
   "Không chuyển đổi số lao động thành tỉ lệ HSE hay bất kỳ tỉ lệ nào khác; chỉ trích số liệu đúng như trong ngữ cảnh. " +
   "Khi câu hỏi về tỉ lệ nhân sự và ngữ cảnh có cả hai lớp (chủ đầu tư + EPC/nhà thầu), tính và nêu cả tỉ lệ tổng hợp hai lớp.";
 
@@ -108,8 +114,12 @@ function buildPrompt(question, context) {
     // v5.13.3: tran moi ban ghi 5.500 ky tu (truoc 2.400) — ban ghi trich doan
     // gio mang toi da 7 cua so x 750 + 200 tien to = 5.450 ky tu; tran tong
     // van la MAX_CONTEXT_CHARS 12.000 ky tu.
-    .map((c) => "- " + String((c && c.title) || "") + ": " + String((c && c.text) || "").slice(0, 5500))
-    .join("\n");
+    // v5.13.5: moi ban ghi co tieu de tach bach "### Tai lieu N: <tieu de>" —
+    // live v5.13.4 model chi dung ban ghi dau (LNG-0510) du prompt da yeu cau
+    // trich tat ca; tach muc ro rang de model thay moi tai lieu la mot nguon
+    // rieng phai dung, khong phai mot doan van lien tuc cua tai lieu dau.
+    .map((c, i) => "### Tài liệu " + (i + 1) + ": " + String((c && c.title) || "") + "\n" + String((c && c.text) || "").slice(0, 5500))
+    .join("\n\n");
   let parts = "";
   if (ctx) parts += "Ngữ cảnh từ tài liệu dự án:\n" + ctx + "\n\n";
   parts += "Câu hỏi: " + question;

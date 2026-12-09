@@ -240,7 +240,7 @@ assert.strictEqual(Object.keys(data.nsrpFlowcharts).length,12,"12 real flowchart
 assert.strictEqual(data.hsseForms.length,49,"49 PMU forms");
 assert.strictEqual(Object.keys(data.procForms).length,56,"56 procedure-form mappings");
 assert.strictEqual(Object.values(data.procForms).reduce((n,v)=>n+v.length,0),123,"123 PMU form references");
-assert(html.includes('V5.13.4 · 09/12/2026'),"V5.13.2 label in sidebar/footer");
+assert(html.includes('V5.13.5 · 09/12/2026'),"V5.13.2 label in sidebar/footer");
 const TOOLKIT_V18='https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip';
 assert(html.includes(TOOLKIT_V18),"Toolkit ZIP linked at v18 URL");
 assert.strictEqual(html.split(TOOLKIT_V18).length-1,2,"Toolkit ZIP linked exactly twice (detail links + forms section)");
@@ -312,7 +312,7 @@ console.log("PASS V5.5: internal HTML reader/forms/data-URI flowcharts, Word but
 // V5.8: standalone forms per document, procedure flowcharts, library-wide
 // form index with filters, interactive org mindmap. The generic management
 // frame now only remains for the 11 documents without extractable steps.
-assert.strictEqual(data.release.uiVersion,'V5.13.4 · 09/12/2026',"release uiVersion V5.13.2");
+assert.strictEqual(data.release.uiVersion,'V5.13.5 · 09/12/2026',"release uiVersion V5.13.2");
 assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n,v)=>n+v.length,0),63,"63 standalone forms");
 assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length,23,"23 docs with standalone forms");
 assert.strictEqual(Object.keys(data.nsrpFlowchartData).length,59,"59 flowchart records");
@@ -499,7 +499,7 @@ console.log("PASS V5.9 decks: 6 decks, 101 slides (16/17/16/14/19/19), 59 doc sl
 
 // V5.10: chatbot Thắng Nguyễn — tìm kiếm phía client, không gọi API.
 const CHATBOT=context.window.HSE_CHATBOT;assert(CHATBOT,'chatbot exposed on window');
-assert.strictEqual(CHATBOT.version,'V5.13.4');
+assert.strictEqual(CHATBOT.version,'V5.13.5');
 function chatTop(q){let r=CHATBOT.search(q);assert(Array.isArray(r)&&r.length>0,'chatbot result for '+q);return r[0]}
 assert.strictEqual(chatTop('Quy trình làm việc trên cao ở tài liệu nào?').rec.id,'NSRP-0510');
 assert.strictEqual(chatTop('Biểu mẫu JSA ở đâu?').rec.kind,'form');
@@ -858,3 +858,80 @@ assert(org130b&&org130b.text.includes('SỐ LAO ĐỘNG ở cao điểm, KHÔNG 
 assert(CHATBOT.keywordWindows(FAKE_0510_TXT,Q_HI).includes('950'),'keyword windows still carry the 950 mm guardrail figure after v5.13.4');
 assert(CHATBOT.keywordWindows(FAKE_0510_TXT,Q_HI).includes('lan can'),'keyword windows still carry guardrails after v5.13.4');
 console.log("PASS V5.13.4 benchmark headcounts clarified in org data; proxy prompt cites ALL relevant docs, never converts headcounts into ratios, gives the combined two-layer ratio; RAG contexts carry the clarification");
+
+// V5.13.5: routing — fast intent đếm người chỉ bắt câu đếm thuần túy; câu lý giải đi AI.
+// (Căn nguyên live v5.13.4: câu "Giải thích con số 23..." trả thẻ tóm tắt thay vì đáp án AI;
+// probe đo thêm: "Tại sao phải dừng việc...?" và "Giải thích vì sao kế hoạch 30-60-90...?"
+// cũng bị fast intent bắt mất.)
+assert.strictEqual(CHATBOT.answer('Giải thích con số 23 nhân sự HSSE của Ban HSE chủ đầu tư ở cao điểm, đầy đủ số liệu.').kind,'ai','23-explain must route to AI, not the team-size fast intent');
+assert.strictEqual(CHATBOT.answer('Ban HSE có bao nhiêu người?').kind,'answer','pure count question must still hit the team-size fast intent');
+assert.strictEqual(CHATBOT.answer('Ban HSE chủ đầu tư có bao nhiêu nhân sự ở cao điểm?').kind,'answer','pure count with nhan su must still hit the team-size fast intent');
+assert.strictEqual(CHATBOT.answer('Tại sao phải dừng việc khi thấy không an toàn?').kind,'ai','stop-work explanation must route to AI');
+assert.strictEqual(CHATBOT.answer('Dừng việc quy định ở đâu?').kind,'answer','stop-work lookup must still hit the fast intent');
+assert.strictEqual(CHATBOT.answer('Giải thích vì sao kế hoạch 30-60-90 lại chia 3 giai đoạn?').kind,'ai','plan explanation must route to AI');
+assert.strictEqual(CHATBOT.answer('Kế hoạch 30-60-90 ngày gồm những gì?').kind,'answer','plan lookup must still hit the fast intent');
+assert.strictEqual(CHATBOT.answer('Tại sao gọi là LTI?').kind,'ai','glossary explanation must route to AI');
+assert.strictEqual(CHATBOT.answer('LTI là gì?').kind,'answer','glossary lookup must still hit the fast intent');
+assert.strictEqual(CHATBOT.answer('LNG-0910').kind,'answer','LNG code lookup must still hit the fast intent');
+assert(apiChatJs.includes('### Tài liệu'),'buildPrompt must present each context record as its own section');
+assert(apiChatJs.includes('mỗi tài liệu trong một mục riêng'),'system prompt must require one section per relevant document');
+console.log("PASS V5.13.5 routing: 23-explain/stop-work/plan/glossary-explanation questions route to AI; pure-count/lookup questions still hit fast intents; proxy buildPrompt uses per-document sections");
+
+// V5.13.5 (async): ngữ cảnh câu làm việc trên cao (cách hỏi live v5.13.4) vẫn
+// giữ LNG-0400 với biện pháp giàn giáo, LNG-0510 không còn bị gọt sạch; và
+// kiểm tra cơ chế trần lượt cắt bằng ngữ cảnh tổng hợp dài — bản ghi trùng
+// tiêu đề phải được nạp đầy ≥3.000, mọi bản ghi giữ tối thiểu 1.200.
+// Mock fetch: 0510 -> fixture giả, còn lại -> văn bản dài có từ khóa (tương
+// thích với block v5.13.3 nếu hai IIFE chạy xen kẽ: 0510/0400 vẫn trả fixture).
+const Q_HI2='Khi thi công trên cao cần tuân thủ những biện pháp an toàn nào, nêu rõ theo từng quy trình?';
+const LONG_SENT='Khi thi công trên cao phải tuân thủ các biện pháp an toàn: lan can bảo vệ cao 950 mm, thanh giữa, tấm chắn chân 150 mm, dây đai an toàn, dây cứu sinh, lưới an toàn, kiểm tra giàn giáo trước khi sử dụng. ';
+const LONG_HTML='<html><body><h1>Quy trình làm việc trên cao</h1><p>'+LONG_SENT.repeat(40)+'</p></body></html>';
+function mockFetch5135(url,opts){
+  if(String(url).indexOf('/api/chat')>=0){return Promise.resolve({ok:true,json:async()=>({ok:true,answer:'ĐÁP ÁN AI MÔ PHỎNG',model:'gemini-3.5-flash-lite'})});}
+  if(String(url).indexOf('0510')>=0)return Promise.resolve({ok:true,text:async()=>FAKE_0510_HTML});
+  return Promise.resolve({ok:true,text:async()=>LONG_HTML});
+}
+(async()=>{
+  // Cho block v5.13.3 chay xong truoc (hai IIFE dung chung context.fetch; neu
+  // chay xen ke, lan fetch follow-up LNG-0400 cua block v5.13.3 se chay duoi
+  // mock cua block nay va khong duoc ghi vao fetchCalls cua no). Timer 10ms
+  // chi chay sau khi hang microtask (toan bo block v5.13.3, mock fetch) thoat het.
+  await new Promise(r=>setTimeout(r,10));
+  await pAskAI5131; // wait for the v5.13.1 simulation: both share context.fetch.
+  // (a) câu hỏi live v5.13.4: LNG-0400 còn trong top 5, LNG-0510 đủ biện pháp kỹ thuật.
+  context.fetch=mockFetch5135;
+  let full2=await CHATBOT.ragContextFull(Q_HI2);
+  let r0510b=full2.find(c=>c.id==='NSRP-0510');
+  let r0400b=full2.find(c=>c.id==='NSRP-0400');
+  assert(r0510b&&r0510b.text.includes('950'),'v5.13.4 wording: LNG-0510 context carries the 950 mm guardrail figure (no longer starved to its intro)');
+  assert(r0510b&&r0510b.text.includes('lan can'),'v5.13.4 wording: LNG-0510 context carries guardrails');
+  assert(r0400b,'v5.13.4 wording: LNG-0400 stays in the top 5 (follow-up must not evict it)');
+  assert(r0400b&&r0400b.text.includes('giàn giáo'),'v5.13.4 wording: LNG-0400 context carries scaffolding');
+  assert(r0400b&&r0400b.text.includes('dây cứu sinh'),'v5.13.4 wording: LNG-0400 context carries scaffolding safety measures (lifeline)');
+  assert(full2.length<=5,'v5.13.4 wording: enriched context still fits the 5-record proxy cap');
+  assert(full2.reduce((a,c)=>a+c.title.length+c.text.length,0)<=12000,'v5.13.4 wording: enriched context fits the 12000-char cap');
+  // (b) cơ chế trần lượt cắt với ngữ cảnh tổng hợp: bản ghi trùng tiêu đề là LNG-0520
+  // (tiêu đề thật "Quy trình vào không gian hạn chế", khớp cụm "gian han che").
+  // 5 doc dùng ở đây (0520/0240/0918/0300/0410) chưa từng bị fetch trong file test
+  // nên không dính cache chatbotDocTextCache của các block trước (0400/0510 đã bị
+  // cache bằng fixture ngắn ở block v5.13.3). Mock trả văn bản dài cho mọi URL.
+  context.fetch=async function(url,opts){
+    if(String(url).indexOf('/api/chat')>=0){return Promise.resolve({ok:true,json:async()=>({ok:true,answer:'ĐÁP ÁN AI MÔ PHỎNG',model:'gemini-3.5-flash-lite'})});}
+    return Promise.resolve({ok:true,text:async()=>LONG_HTML});
+  };
+  let synthBase=[
+    {title:'LNG-0520 — Quy trình vào không gian hạn chế',text:'Văn bản tài liệu gốc. '.repeat(100),id:'NSRP-0520',kind:'doc',code:'LNG-0520'},
+    {title:'LNG-0240 — Quy trình trang bị bảo hộ cá nhân (PPE)',text:'Văn bản tài liệu gốc. '.repeat(100),id:'NSRP-0240',kind:'doc',code:'LNG-0240'},
+    {title:'LNG-0918 — Kế hoạch quản lý biển',text:'Văn bản tài liệu gốc. '.repeat(100),id:'NSRP-0918',kind:'doc',code:'LNG-0918'},
+    {title:'LNG-0300 — An toàn vận chuyển',text:'Văn bản tài liệu gốc. '.repeat(100),id:'NSRP-0300',kind:'doc',code:'LNG-0300'},
+    {title:'LNG-0410 — Quy trình dụng cụ và thiết bị cầm tay',text:'Văn bản tài liệu gốc. '.repeat(100),id:'NSRP-0410',kind:'doc',code:'LNG-0410'}
+  ];
+  let fullSynth=await CHATBOT.ragContextFull('Quy trình vào không gian hạn chế quy định gì về kiểm tra và giám sát?',synthBase);
+  assert(fullSynth.length===5,'synthetic long context keeps all 5 records');
+  assert(fullSynth[0].id==='NSRP-0520','synthetic long context: title-match record (LNG-0520) stays first');
+  assert(fullSynth[0].text.length>=3000,'synthetic long context: title-match record (LNG-0520) is topped up to at least 3000 chars, not starved to 1200');
+  assert(fullSynth.every(c=>c.text.length>=1200),'synthetic long context: every record keeps at least its 1200-char minimum');
+  assert(fullSynth.reduce((a,c)=>a+c.title.length+c.text.length,0)<=12000,'synthetic long context fits the 12000-char cap');
+  assert(fullSynth.reduce((a,c)=>a+c.title.length+c.text.length,0)<=12000,'synthetic long context fits the 12000-char cap');
+  console.log("PASS V5.13.5 context: v5.13.4 wording keeps LNG-0400 with scaffolding measures and LNG-0510 with 950 mm guardrails; synthetic long context tops up the title-match record and keeps every record at its minimum");
+})().catch(e=>{console.error('FAIL V5.13.5 context',e);process.exit(1)});

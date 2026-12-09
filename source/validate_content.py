@@ -224,7 +224,7 @@ print('PASS v5.5 detail data: 59 source forms (internal HTML anchors + .docx pat
 # v5.8: standalone forms split from each document, procedure flowcharts
 # extracted from content, interactive org mindmap. All older assertions
 # above (24 form-link keys / 59 forms, 12 data-URI flowcharts) stay as-is.
-assert D['release'].get('uiVersion')=='V5.13.4 · 09/12/2026', 'release uiVersion must be V5.13.2'
+assert D['release'].get('uiVersion')=='V5.13.5 · 09/12/2026', 'release uiVersion must be V5.13.2'
 SF=D['nsrpStandaloneForms']
 assert len(SF)==23, len(SF)
 assert sum(len(v) for v in SF.values())==63
@@ -259,7 +259,7 @@ assert OC['budget']['summary']['total_36_months']==44800
 assert {'A2','A3','A4','A5','A7','A8','A9','A10','A11','A12','A13'}<={r['code'] for r in OC['chartA']['roles']}, 'mindmap branches'
 assert 'mod-org-mindmap' in _tpl and 'orgmind-toggle' in _tpl and 'orgmind-expand-all' in _tpl and 'orgmind-collapse-all' in _tpl
 assert 'nsrpStandaloneForms' in _tpl and 'nsrpFlowchartData' in _tpl and 'mod-nsrp-forms-index' in _tpl
-assert 'V5.13.4 · 09/12/2026' in _tpl and 'V5.13.3 · 09/12/2026' not in _tpl
+assert 'V5.13.5 · 09/12/2026' in _tpl and 'V5.13.4 · 09/12/2026' not in _tpl
 assert 'function fitMindmap()' in _tpl, 'fitMindmap must exist in template'
 assert '&amp;amp;' not in _tpl, 'no literal double-escaped &amp; in template'
 print('PASS v5.11.1: 63 standalone forms (23 docs, 58 ok / 1 unverified / 3 reference / 1 created), 59 flowcharts (48 with steps / 11 with reason, 385 steps), mindmap tree from orgChart, UI V5.11.1')
@@ -344,7 +344,7 @@ for _p in _r3090:
         assert _r["task"] and _r["who"] and _r["result"], (_p["period"],_r["task"][:40])
         for _c in re.findall(r"LNG-\d{4}", _r["task"]+" "+_r["result"]):
             assert ("NSRP-"+_c[4:]) in lib_ids, ("roadmap3090 cites an unknown doc code",_c)
-assert D["release"]["uiVersion"]=="V5.13.4 · 09/12/2026"
+assert D["release"]["uiVersion"]=="V5.13.5 · 09/12/2026"
 assert ".sec-collapsed>:not(.sec-head){display:none}" in _tpl, "collapsible sections must hide body via CSS class"
 assert "roleDetailHtml" in _tpl and "data-node-detail" in _tpl, "role detail panel must exist on mindmap + chart A nodes"
 assert "chatbotGlossaryAnswer" in _tpl and "chatbotPlan3090" in _tpl, "chatbot must have glossary + 30-60-90 intents"
@@ -365,8 +365,8 @@ print("PASS v5.12: glossary 60 with sources, roadmap3090 3 periods 5/6/6 with re
 # (tái dùng data-jump="nsrp:..." của ma trận thư viện); không đổi gì khác.
 assert "function lngLinks" in _tpl, "lngLinks helper must exist in template"
 assert "lngLinks(r.task)" in _tpl and "lngLinks(r.result)" in _tpl, "roadmap3090 rows must render LNG codes as links"
-assert D["release"]["uiVersion"]=="V5.13.4 · 09/12/2026"
-assert "V5.13.4 · 09/12/2026" in _tpl and "V5.13.3 · 09/12/2026" not in _tpl, "template must carry V5.13.2 label only"
+assert D["release"]["uiVersion"]=="V5.13.5 · 09/12/2026"
+assert "V5.13.5 · 09/12/2026" in _tpl and "V5.13.4 · 09/12/2026" not in _tpl, "template must carry V5.13.2 label only"
 print("PASS v5.12.1: roadmap3090 LNG codes render as doc links (data-jump nsrp), UI V5.12.1, no forbidden words")
 
 # v5.13: RAG-first — bo cac intent tra loi viet tay (why-23, why-ratio); moi cau
@@ -385,8 +385,8 @@ assert "function chatbotWhyRatio130" not in _tpl, "handwritten why-ratio intent 
 assert "chatbotWhyRatio130(nq)" not in _tpl, "chatbotAnswer must not call the why-ratio intent"
 assert "23 người là đội bảo đảm (assurance)" not in _tpl, "handwritten why-23 answer text must be gone"
 assert "Tỉ lệ 1:130 là phép chia 23 người cho 3.000" not in _tpl, "handwritten why-ratio answer text must be gone"
-assert D["release"]["uiVersion"]=="V5.13.4 · 09/12/2026"
-assert "V5.13.4 · 09/12/2026" in _tpl and "V5.13.3 · 09/12/2026" not in _tpl, "template must carry V5.13.2 label only"
+assert D["release"]["uiVersion"]=="V5.13.5 · 09/12/2026"
+assert "V5.13.5 · 09/12/2026" in _tpl and "V5.13.4 · 09/12/2026" not in _tpl, "template must carry V5.13.2 label only"
 assert "MAX_PER_SESSION_PER_DAY = 30" in _api_txt, "api/chat.js session limit must be 30/day"
 assert "MAX_CONTEXT_CHARS = 12000" in _api_txt, "api/chat.js context cap must be 12000 chars"
 assert "số điều luật" in _api_txt, "api/chat.js system prompt must forbid inventing law article numbers"
@@ -404,8 +404,8 @@ assert "chatbot-ai-caption" in _tpl, "kind-ai caption must carry a class so clea
 assert "AbortSignal.timeout(20000)" in _tpl, "client fetch to /api/chat must have a 20s timeout"
 assert "TimeoutError" in _tpl, "timeout must produce its own fallback message"
 assert "chậm quá 20 giây" in _tpl, "timeout fallback must say the AI was too slow"
-assert D["release"]["uiVersion"]=="V5.13.4 · 09/12/2026"
-assert "V5.13.4 · 09/12/2026" in _tpl and "V5.13.3 · 09/12/2026" not in _tpl, "template must carry V5.13.2 label only"
+assert D["release"]["uiVersion"]=="V5.13.5 · 09/12/2026"
+assert "V5.13.5 · 09/12/2026" in _tpl and "V5.13.4 · 09/12/2026" not in _tpl, "template must carry V5.13.2 label only"
 print("PASS v5.13.1: AI hang fixed — 4 missing AI helpers defined (session id, daily count, clear loading), client fetch timeout 20s + timeout fallback message, UI V5.13.1, no forbidden words")
 
 # v5.13.2: siết system prompt của proxy AI — đáp án phải đầy đủ số liệu trong ngữ
@@ -418,8 +418,8 @@ assert "danh sách các biện pháp cụ thể" in _api_txt, "system prompt mus
 assert "maxOutputTokens: 1000" in _api_txt, "api/chat.js maxOutputTokens must be 1000"
 assert "CHATBOT_AI_FOUND" in _tpl, "template must have the found-context lead line for kind ai"
 assert "Tôi tìm thấy nội dung liên quan trong tài liệu" in _tpl, "found-context lead line must say relevant content was found"
-assert D["release"]["uiVersion"]=="V5.13.4 · 09/12/2026"
-assert "V5.13.4 · 09/12/2026" in _tpl and "V5.13.3 · 09/12/2026" not in _tpl, "template must carry V5.13.2 label only"
+assert D["release"]["uiVersion"]=="V5.13.5 · 09/12/2026"
+assert "V5.13.5 · 09/12/2026" in _tpl and "V5.13.4 · 09/12/2026" not in _tpl, "template must carry V5.13.2 label only"
 print("PASS v5.13.2: AI answers carry full context figures + measures listed with LNG codes (prompt tightened, maxOutputTokens 1000); kind-ai lead line says found when RAG context is non-empty, not-found only when context is empty, UI V5.13.2, no forbidden words")
 
 # v5.13.3: trích đoạn theo từ khóa từ toàn văn quy trình (runtime fetch) —
@@ -445,8 +445,8 @@ assert "hasBody&&c.s<INTRO" in _tpl, "keyword windows must skip the intro scope 
 assert "slice(0, 5500)" in _api_txt, "proxy per-record slice must be 5500 chars to carry 7 windows"
 assert "slice(0, 2400)" not in _api_txt, "proxy must no longer cut each record at 2400 chars"
 assert "slice(0, 5000)" not in _api_txt, "proxy must no longer cut each record at 5000 chars"
-assert D["release"]["uiVersion"]=="V5.13.4 · 09/12/2026"
-assert "V5.13.4 · 09/12/2026" in _tpl and "V5.13.3 · 09/12/2026" not in _tpl, "template must carry V5.13.3 label only"
+assert D["release"]["uiVersion"]=="V5.13.5 · 09/12/2026"
+assert "V5.13.5 · 09/12/2026" in _tpl and "V5.13.4 · 09/12/2026" not in _tpl, "template must carry V5.13.3 label only"
 print("PASS v5.13.3: RAG excerpts from full procedure text (runtime fetch, 7 keyword windows: 6 density + 1 measurement slot, intro skipped, follow-up to referenced doc, two-pass 12000 cap, proxy slice 5500), UI V5.13.3, no forbidden words")
 
 # v5.13.4: chặn model bịa tỉ lệ benchmark — live v5.13.3 model ghi "CELSE — Tỷ lệ
@@ -462,6 +462,24 @@ assert "không dự án nào trong bảng này công bố tỉ lệ HSE" in D["o
 assert "Trích dẫn TẤT CẢ các tài liệu trong ngữ cảnh" in _api_txt, "system prompt must require citing ALL relevant context documents"
 assert "Không chuyển đổi số lao động thành tỉ lệ" in _api_txt, "system prompt must forbid converting headcounts into ratios"
 assert "tỉ lệ tổng hợp hai lớp" in _api_txt, "system prompt must require the combined two-layer ratio for staffing-ratio questions"
-assert D["release"]["uiVersion"]=="V5.13.4 · 09/12/2026"
-assert "V5.13.4 · 09/12/2026" in _tpl and "V5.13.3 · 09/12/2026" not in _tpl, "template must carry V5.13.4 label only"
+assert D["release"]["uiVersion"]=="V5.13.5 · 09/12/2026"
+assert "V5.13.5 · 09/12/2026" in _tpl and "V5.13.4 · 09/12/2026" not in _tpl, "template must carry V5.13.4 label only"
 print("PASS v5.13.4: benchmark headcounts clarified in org data (Nhon Trach/CELSE are workforce numbers, not HSE ratios); proxy prompt cites ALL relevant docs, never converts headcounts into ratios, gives the combined two-layer ratio; UI V5.13.4, no forbidden words")
+
+# v5.13.5: routing — fast intent chi bat cau hoi dem thuan tuy, cau ly giai di AI;
+# follow-up thay ban ghi yeu nhat (khong day mat ban ghi cuoi); luot cat thu hai
+# uu tien ban ghi trung tieu de cau hoi (nap day 5.500), cac ban ghi khong phai
+# trong tam tran 2.500; buildPrompt chia muc rieng theo tai lieu.
+assert "function chatbotIsExplain" in _tpl, "chatbotIsExplain guard must exist in template"
+assert "chatbotIsExplain(nq)" in _tpl, "fast intents must consult the explain guard"
+assert "bao nhieu (nguoi|nhan su|can bo)" in _tpl, "team-size intent must match pure count questions (nguoi/nhan su/can bo)"
+assert "function chatbotTitlePhraseIdx" in _tpl, "chatbotTitlePhraseIdx must exist in template"
+assert "tmRefs" in _tpl, "follow-up selection must prefer documents cited by the title-match record"
+assert "kind==='doc').slice(0,4)" in _tpl, "ragContextFull must fetch up to 4 doc records (4th doc also gets keyword windows)"
+assert "refs[String(out[i].code||'').slice(4)]" in _tpl, "follow-up must never evict a record cited in the fetched full texts"
+assert "cap=(i===tmIdx)?5500:2500" in _tpl, "second-pass cap must top up the title-match record to 5500 and cap other records at 2500"
+assert "### Tài liệu" in _api_txt, "proxy buildPrompt must present each context record as its own section"
+assert "mỗi tài liệu trong một mục riêng" in _api_txt, "system prompt must require one section per relevant document"
+assert D["release"]["uiVersion"]=="V5.13.5 · 09/12/2026"
+assert "V5.13.5 · 09/12/2026" in _tpl and "V5.13.4 · 09/12/2026" not in _tpl, "template must carry V5.13.5 label only"
+print("PASS v5.13.5: explain guard on team-size/stop-work/plan intents; follow-up replaces weakest unreferenced record only (never the title-match or a cited record); title-match record topped up to 5500, others capped 2500; buildPrompt per-document sections; UI V5.13.5, no forbidden words")
