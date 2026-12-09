@@ -240,7 +240,7 @@ assert.strictEqual(Object.keys(data.nsrpFlowcharts).length,12,"12 real flowchart
 assert.strictEqual(data.hsseForms.length,49,"49 PMU forms");
 assert.strictEqual(Object.keys(data.procForms).length,56,"56 procedure-form mappings");
 assert.strictEqual(Object.values(data.procForms).reduce((n,v)=>n+v.length,0),123,"123 PMU form references");
-assert(html.includes('V5.13 · 09/12/2026'),"V5.13 label in sidebar/footer");
+assert(html.includes('V5.13.1 · 09/12/2026'),"V5.13.1 label in sidebar/footer");
 const TOOLKIT_V18='https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip';
 assert(html.includes(TOOLKIT_V18),"Toolkit ZIP linked at v18 URL");
 assert.strictEqual(html.split(TOOLKIT_V18).length-1,2,"Toolkit ZIP linked exactly twice (detail links + forms section)");
@@ -312,7 +312,7 @@ console.log("PASS V5.5: internal HTML reader/forms/data-URI flowcharts, Word but
 // V5.8: standalone forms per document, procedure flowcharts, library-wide
 // form index with filters, interactive org mindmap. The generic management
 // frame now only remains for the 11 documents without extractable steps.
-assert.strictEqual(data.release.uiVersion,'V5.13 · 09/12/2026',"release uiVersion V5.13");
+assert.strictEqual(data.release.uiVersion,'V5.13.1 · 09/12/2026',"release uiVersion V5.13.1");
 assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n,v)=>n+v.length,0),63,"63 standalone forms");
 assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length,23,"23 docs with standalone forms");
 assert.strictEqual(Object.keys(data.nsrpFlowchartData).length,59,"59 flowchart records");
@@ -499,7 +499,7 @@ console.log("PASS V5.9 decks: 6 decks, 101 slides (16/17/16/14/19/19), 59 doc sl
 
 // V5.10: chatbot Thắng Nguyễn — tìm kiếm phía client, không gọi API.
 const CHATBOT=context.window.HSE_CHATBOT;assert(CHATBOT,'chatbot exposed on window');
-assert.strictEqual(CHATBOT.version,'V5.13');
+assert.strictEqual(CHATBOT.version,'V5.13.1');
 function chatTop(q){let r=CHATBOT.search(q);assert(Array.isArray(r)&&r.length>0,'chatbot result for '+q);return r[0]}
 assert.strictEqual(chatTop('Quy trình làm việc trên cao ở tài liệu nào?').rec.id,'NSRP-0510');
 assert.strictEqual(chatTop('Biểu mẫu JSA ở đâu?').rec.kind,'form');
@@ -667,3 +667,58 @@ assert(elements['#app'].innerHTML.includes('1 biểu mẫu riêng'),'0903 deck s
 assert(elements['#app'].innerHTML.includes('mẫu trống tạo mới'),'0903 deck slide says the form is newly created');
 click({action:'deck-close'});
 console.log("PASS V5.10 deck 0903: slide shows 1 standalone form, marked as newly created");
+
+// V5.13.1: sửa lỗi treo lớp AI — chatbotAskAI gọi 4 helper chưa định nghĩa nên ném
+// ReferenceError ngay dòng đầu (trước cả dòng "Đang hỏi AI"), fetch không bao giờ
+// chạy. Kiểm chứng bằng mock fetch: đáp án hiện + loading bị xóa; fetch lỗi/timeout
+// -> fallback + loading bị xóa; bộ đếm lượt/ngày đếm đúng.
+assert.strictEqual(typeof CHATBOT.aiToday,'function','chatbotAiToday helper exists');
+assert.strictEqual(typeof CHATBOT.aiBump,'function','chatbotAiBump helper exists');
+assert.strictEqual(typeof CHATBOT.sessionId,'function','chatbotSessionId helper exists');
+assert.strictEqual(typeof CHATBOT.aiClearLoading,'function','chatbotAiClearLoading helper exists');
+assert(html.includes('AbortSignal.timeout(20000)'),'client AI fetch has a 20s timeout');
+assert(html.includes('chậm quá 20 giây'),'timeout fallback message present');
+(async()=>{
+  const box=elements['#chatbotMessages'];
+  const q23='Tại sao phải 23 nhân sự HSSE?';
+  let fetchCalls=[];
+  context.fetch=async function(url,opts){fetchCalls.push(url);return{ok:true,json:async()=>({ok:true,answer:'ĐÁP ÁN AI MÔ PHỎNG: 23 người ở cao điểm, tỉ lệ 1:130, 5 khu vực Z1–Z5.',model:'gemini-3.5-flash-lite'})}};
+  delete store['hse-ai-count'];
+  assert.strictEqual(CHATBOT.aiToday(),0,'AI count starts at 0');
+  CHATBOT.aiBump();CHATBOT.aiBump();
+  assert.strictEqual(CHATBOT.aiToday(),2,'two bumps count as 2');
+  assert.strictEqual(CHATBOT.sessionId(),CHATBOT.sessionId(),'session id is stable across calls');
+  // (a) fetch trả đáp án -> đáp án được render, loading + caption bị xóa, đếm +1.
+  box.innerHTML='<div class="chatbot-msg bot"><p>Tôi không tìm thấy nội dung này trong tài liệu của dự án.</p><p class="caption chatbot-ai-caption">Đang hỏi AI (Gemini) — trả lời theo tài liệu dự án + kiến thức HSE · tối đa 30 lượt/ngày · không cần đăng nhập</p></div>';
+  await CHATBOT.askAI(q23);
+  assert(box.innerHTML.includes('ĐÁP ÁN AI MÔ PHỎNG'),'mock AI answer is rendered');
+  assert(box.innerHTML.includes('1:130'),'mock AI answer keeps the 1:130 fact');
+  assert(!box.innerHTML.includes('chatbot-ai-loading'),'loading line cleared after a successful AI answer');
+  assert(!box.innerHTML.includes('chatbot-ai-caption'),'AI caption cleared after a successful AI answer');
+  assert.strictEqual(CHATBOT.aiToday(),3,'successful AI answer bumps the count to 3');
+  assert.strictEqual(fetchCalls.length,1,'success path calls /api/chat once');
+  // (b1) fetch ném lỗi mạng -> fallback được render, loading bị xóa, không đếm.
+  context.fetch=async function(){throw new Error('network down')};
+  box.innerHTML='<div class="chatbot-msg bot"><p class="caption chatbot-ai-caption">Đang hỏi AI (Gemini) — trả lời theo tài liệu dự án + kiến thức HSE · tối đa 30 lượt/ngày · không cần đăng nhập</p></div>';
+  await CHATBOT.askAI(q23);
+  assert(box.innerHTML.includes('Lớp AI tạm không gọi được'),'network error renders the offline fallback');
+  assert(!box.innerHTML.includes('chatbot-ai-loading'),'loading line cleared after a network error');
+  assert(!box.innerHTML.includes('chatbot-ai-caption'),'AI caption cleared after a network error');
+  assert.strictEqual(CHATBOT.aiToday(),3,'failed AI call does not bump the count');
+  // (b2) fetch timeout (AbortSignal) -> fallback nói rõ AI chậm quá 20 giây, loading bị xóa.
+  context.fetch=async function(){let e=new Error('aborted');e.name='TimeoutError';throw e};
+  box.innerHTML='<div class="chatbot-msg bot"><p class="caption chatbot-ai-caption">Đang hỏi AI (Gemini) — trả lời theo tài liệu dự án + kiến thức HSE · tối đa 30 lượt/ngày · không cần đăng nhập</p></div>';
+  await CHATBOT.askAI(q23);
+  assert(box.innerHTML.includes('chậm quá 20 giây'),'timeout renders the slow-AI fallback message');
+  assert(!box.innerHTML.includes('chatbot-ai-loading'),'loading line cleared after a timeout');
+  assert(!box.innerHTML.includes('chatbot-ai-caption'),'AI caption cleared after a timeout');
+  // (c) hết 30 lượt -> fallback hết lượt, không gọi fetch.
+  for(let i=0;i<27;i++)CHATBOT.aiBump();
+  assert.strictEqual(CHATBOT.aiToday(),30,'count reaches the 30/day session limit');
+  let callsBefore=fetchCalls.length;
+  box.innerHTML='';
+  await CHATBOT.askAI(q23);
+  assert(box.innerHTML.includes('đã hết 30 lượt'),'over-limit question renders the limit fallback');
+  assert.strictEqual(fetchCalls.length,callsBefore,'over-limit question does not call /api/chat');
+  console.log("PASS V5.13.1 AI hang fixed: 4 AI helpers defined + stable session id + daily counter; mock-fetch askAI renders the answer and clears loading/caption on success, network error and timeout (slow-AI message); 30/day limit blocks the fetch");
+})().catch(e=>{console.error('FAIL V5.13.1 askAI simulation',e);process.exit(1)});
