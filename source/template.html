@@ -225,11 +225,10 @@ body{font-size:14px;line-height:1.62}h1,h2,h3,h4{letter-spacing:-.018em}h1{font-
 .mm-leg-budget i{background:var(--amber)}
 .mindmap{overflow:auto;padding:16px 6px 20px}
 .mindmap>ul{width:max-content;margin:0 auto}
-.mindmap.mm-fit{overflow:hidden}
-.mindmap.mm-fit>ul{transform-origin:top center}
-/* V5.14.1: khi cây quá rộng để co vừa mà vẫn đọc được (tỉ lệ < 0,75),
-   fitMindmap() chuyển cây sang danh sách dọc thụt lề — một trục dọc duy
-   nhất thay cho cây ngang, nhãn không lệch, thứ bậc hiện bằng độ thụt lề. */
+/* V5.14.1-fix: cây rộng hơn khung thì PHẢI hiện danh sách dọc thụt lề —
+   một trục dọc duy nhất thay cho cây ngang, nhãn không lệch, thứ bậc hiện
+   bằng độ thụt lề. Đường co chữ (mm-fit) đã bỏ hẳn: transform-origin:center
+   đặt sai tâm khi UL rộng hơn khung (xem fitMindmap), cây co vẫn tràn phải. */
 .mindmap.mm-list{overflow:visible}
 .mindmap.mm-list>ul{width:auto;margin:0;display:block;border-left:0;padding-left:0}
 .mindmap.mm-list ul{display:block;padding:0 0 0 20px;position:relative;border-left:1px solid var(--line);margin-left:9px}
@@ -1061,20 +1060,20 @@ function fitMindmap(){
   wraps.forEach(wrap=>{
     let root=wrap.querySelector(':scope > ul');
     if(!root)return;
-    root.style.transform='';wrap.style.height='';wrap.classList.remove('mm-fit','mm-scroll','mm-list');
+    wrap.classList.remove('mm-fit','mm-scroll','mm-list');
     let avail=wrap.clientWidth;
     if(!avail)return;
-    /* V5.14.1: đo chiều rộng THẬT của cây từ chính UL gốc (getBoundingClientRect),
+    /* Đo chiều rộng THẬT của cây từ chính UL gốc (getBoundingClientRect),
        không dùng wrap.scrollWidth — scrollWidth đo thiếu khi cây được căn giữa
-       tràn khỏi khung. Ngưỡng đọc được: co dưới 0,75 thì chữ nhỏ quá, chuyển
-       sang danh sách dọc thụt lề thay vì co tiếp hoặc cuộn ngang. */
+       tràn khỏi khung. Cây rộng hơn khung thì PHẢI hiện danh sách dọc thụt lề:
+       đường co chữ (mm-fit) đã bỏ hẳn vì transform-origin:top center đặt sai
+       tâm — UL rộng hơn khung bắt đầu ở mép trái (margin auto co về 0) nên tâm
+       của nó lệch phải (natural-avail)/2; co quanh tâm đó làm cây tràn phải
+       đúng bằng đó và hở trái, A10 cắt ngang chữ, A13 mất hẳn, không cuộn được
+       (overflow:hidden). Danh sách dọc đọc đủ mọi thẻ, chữ cỡ thật, không tràn. */
     let natural=Math.ceil(root.getBoundingClientRect().width);
     if(!natural||natural<=avail)return;
-    let s=avail/natural;
-    if(s<0.75){wrap.classList.add('mm-list');return}
-    wrap.classList.add('mm-fit');
-    root.style.transform='scale('+s+')';
-    wrap.style.height=Math.ceil(root.offsetHeight*s)+'px';
+    wrap.classList.add('mm-list');
   });
 }
 /* V5.12: trạng thái mở/đóng các mục phụ — render() vẽ lại toàn bộ #app nên trạng thái phải nằm trong ui.sections, không dựa vào trạng thái DOM. */
