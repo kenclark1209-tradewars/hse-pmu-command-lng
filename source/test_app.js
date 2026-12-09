@@ -240,7 +240,7 @@ assert.strictEqual(Object.keys(data.nsrpFlowcharts).length,12,"12 real flowchart
 assert.strictEqual(data.hsseForms.length,49,"49 PMU forms");
 assert.strictEqual(Object.keys(data.procForms).length,56,"56 procedure-form mappings");
 assert.strictEqual(Object.values(data.procForms).reduce((n,v)=>n+v.length,0),123,"123 PMU form references");
-assert(html.includes('V5.13.2 · 09/12/2026'),"V5.13.2 label in sidebar/footer");
+assert(html.includes('V5.13.3 · 09/12/2026'),"V5.13.2 label in sidebar/footer");
 const TOOLKIT_V18='https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip';
 assert(html.includes(TOOLKIT_V18),"Toolkit ZIP linked at v18 URL");
 assert.strictEqual(html.split(TOOLKIT_V18).length-1,2,"Toolkit ZIP linked exactly twice (detail links + forms section)");
@@ -312,7 +312,7 @@ console.log("PASS V5.5: internal HTML reader/forms/data-URI flowcharts, Word but
 // V5.8: standalone forms per document, procedure flowcharts, library-wide
 // form index with filters, interactive org mindmap. The generic management
 // frame now only remains for the 11 documents without extractable steps.
-assert.strictEqual(data.release.uiVersion,'V5.13.2 · 09/12/2026',"release uiVersion V5.13.2");
+assert.strictEqual(data.release.uiVersion,'V5.13.3 · 09/12/2026',"release uiVersion V5.13.2");
 assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n,v)=>n+v.length,0),63,"63 standalone forms");
 assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length,23,"23 docs with standalone forms");
 assert.strictEqual(Object.keys(data.nsrpFlowchartData).length,59,"59 flowchart records");
@@ -499,7 +499,7 @@ console.log("PASS V5.9 decks: 6 decks, 101 slides (16/17/16/14/19/19), 59 doc sl
 
 // V5.10: chatbot Thắng Nguyễn — tìm kiếm phía client, không gọi API.
 const CHATBOT=context.window.HSE_CHATBOT;assert(CHATBOT,'chatbot exposed on window');
-assert.strictEqual(CHATBOT.version,'V5.13.2');
+assert.strictEqual(CHATBOT.version,'V5.13.3');
 function chatTop(q){let r=CHATBOT.search(q);assert(Array.isArray(r)&&r.length>0,'chatbot result for '+q);return r[0]}
 assert.strictEqual(chatTop('Quy trình làm việc trên cao ở tài liệu nào?').rec.id,'NSRP-0510');
 assert.strictEqual(chatTop('Biểu mẫu JSA ở đâu?').rec.kind,'form');
@@ -678,7 +678,10 @@ assert.strictEqual(typeof CHATBOT.sessionId,'function','chatbotSessionId helper 
 assert.strictEqual(typeof CHATBOT.aiClearLoading,'function','chatbotAiClearLoading helper exists');
 assert(html.includes('AbortSignal.timeout(20000)'),'client AI fetch has a 20s timeout');
 assert(html.includes('chậm quá 20 giây'),'timeout fallback message present');
-(async()=>{
+// V5.13.3: the v5.13.1 simulation below is async and owns context.fetch while it
+// runs; the v5.13.3 simulation (further below) must await its promise first,
+// otherwise the two simulations race on the shared fetch mock.
+let pAskAI5131=(async()=>{
   const box=elements['#chatbotMessages'];
   const q23='Tại sao phải 23 nhân sự HSSE?';
   let fetchCalls=[];
@@ -696,7 +699,7 @@ assert(html.includes('chậm quá 20 giây'),'timeout fallback message present')
   assert(!box.innerHTML.includes('chatbot-ai-loading'),'loading line cleared after a successful AI answer');
   assert(!box.innerHTML.includes('chatbot-ai-caption'),'AI caption cleared after a successful AI answer');
   assert.strictEqual(CHATBOT.aiToday(),3,'successful AI answer bumps the count to 3');
-  assert.strictEqual(fetchCalls.length,1,'success path calls /api/chat once');
+  assert.strictEqual(fetchCalls.filter(u=>String(u).indexOf('/api/chat')>=0).length,1,'success path calls /api/chat once (enrichment may first fetch doc HTMLs, which this mock answers without .text so they fall back to DATA text)');
   // (b1) fetch ném lỗi mạng -> fallback được render, loading bị xóa, không đếm.
   context.fetch=async function(){throw new Error('network down')};
   box.innerHTML='<div class="chatbot-msg bot"><p class="caption chatbot-ai-caption">Đang hỏi AI (Gemini) — trả lời theo tài liệu dự án + kiến thức HSE · tối đa 30 lượt/ngày · không cần đăng nhập</p></div>';
@@ -721,7 +724,7 @@ assert(html.includes('chậm quá 20 giây'),'timeout fallback message present')
   assert(box.innerHTML.includes('đã hết 30 lượt'),'over-limit question renders the limit fallback');
   assert.strictEqual(fetchCalls.length,callsBefore,'over-limit question does not call /api/chat');
   console.log("PASS V5.13.1 AI hang fixed: 4 AI helpers defined + stable session id + daily counter; mock-fetch askAI renders the answer and clears loading/caption on success, network error and timeout (slow-AI message); 30/day limit blocks the fetch");
-})().catch(e=>{console.error('FAIL V5.13.1 askAI simulation',e);process.exit(1)});
+})();pAskAI5131.catch(e=>{console.error('FAIL V5.13.1 askAI simulation',e);process.exit(1)});
 
 // V5.13.2: siết system prompt của proxy AI — đáp án phải đầy đủ số liệu trong ngữ
 // cảnh (không tóm tắt bỏ số liệu) và liệt kê biện pháp kèm mã LNG-xxxx khi câu hỏi
@@ -745,3 +748,83 @@ assert.strictEqual(emptyCtxA.kind,'ai','stopword-only question still routes to A
 assert(emptyCtxA.text.includes('Tôi không tìm thấy nội dung này'),'empty RAG context keeps the not-found lead line');
 assert(!why23A.text.includes('Tôi không tìm thấy nội dung này'),'non-empty context must not claim nothing was found');
 console.log("PASS V5.13.2 prompt tightened: full context figures + measures listed with LNG codes, maxOutputTokens 1000; kind-ai lead line says found when RAG context is non-empty, not-found only when context is empty");
+
+// V5.13.3: trích đoạn theo từ khóa từ toàn văn quy trình (runtime fetch) —
+// bản ghi RAG của tài liệu chỉ mang tóm tắt/mở đầu từ DATA (LNG-0510 chỉ 888 ký
+// tự) nên model không thấy các biện pháp kỹ thuật nằm sâu trong quy trình.
+// chatbotRagContextFull fetch file HTML đã deploy, trích tối đa 7 cửa sổ x 750
+// ký tự quanh từ khóa (6 theo mật độ + 1 riêng cho cửa sổ có nhiều số đo kỹ
+// thuật nhất, cách nhau tối thiểu 1.000, bỏ cửa sổ mở đầu 2.500 ký tự) để phủ
+// §3–§4.10, và theo mã S-000-1654-xxxx được dẫn trong toàn văn (LNG-0400,
+// tối đa 2 cửa sổ). Proxy cắt mỗi bản ghi 5.500 (không phải 2.400).
+const FAKE_0510_HTML='<html><head><style>body{margin:0}</style></head><body><h1>Quy trình làm việc trên cao</h1><p>Tài liệu này mô tả các yêu cầu HSSE tối thiểu về thực hành làm việc an toàn.</p><p>4 LÀM VIỆC TRÊN CAO 4.1 Quy định chung Tai nạn do rơi từ trên cao thường nghiêm trọng. Lập kế hoạch ứng phó khẩn cấp và cứu hộ. 4.5 Lan can Thanh giữa Tấm chắn chân và Tay vịn Lan can bảo vệ phải cao ít nhất 950 mm so với mặt sàn làm việc. Thanh giữa phải đặt ở giữa lan can và mặt sàn. Tấm chắn chân cao ít nhất 150 mm. 4.6 Dây đai an toàn Người lao động phải mang dây đai an toàn toàn thân và móc nối 100% khi làm việc trên cao. 4.7 Hệ thống dây cứu sinh Dây cứu sinh phải được lắp đặt để móc dây đai an toàn. 4.8 Hệ thống lưới an toàn Lưới an toàn phải căng dưới khu vực làm việc trên cao. 4.10 Lắp dựng kết cấu thép Giàn giáo phải được kiểm tra trước khi sử dụng. Tài liệu liên quan: S-000-1654-0001V, S-000-1654-0400V Quy trình Giàn giáo, S-000-1654-0210V, S-000-1654-0100V.</p></body></html>';
+const FAKE_0400_HTML='<html><body><h1>Quy trình giàn giáo</h1><p>Mục đích của quy trình này là đưa ra hướng dẫn cho việc dựng, sửa đổi, tháo dỡ và bảo quản giàn giáo. Giàn giáo dùng làm sàn làm việc trên cao phải có lan can bảo vệ cao 950 mm, thanh giữa và tấm chắn chân 150 mm. Người lao động làm việc trên giàn giáo phải mang dây đai an toàn toàn thân và móc nối vào dây cứu sinh.</p></body></html>';
+const FAKE_0510_TXT='Quy trình làm việc trên cao. Tài liệu này mô tả các yêu cầu HSSE tối thiểu về thực hành làm việc an toàn. 4 LÀM VIỆC TRÊN CAO 4.1 Quy định chung Tai nạn do rơi từ trên cao thường nghiêm trọng. Lập kế hoạch ứng phó khẩn cấp và cứu hộ. Các biện pháp an toàn kỹ thuật cụ thể khi làm việc trên cao gồm: 4.5 Lan can Thanh giữa Tấm chắn chân và Tay vịn Lan can bảo vệ phải cao ít nhất 950 mm so với mặt sàn làm việc. Thanh giữa phải đặt ở giữa lan can và mặt sàn. Tấm chắn chân cao ít nhất 150 mm. 4.6 Dây đai an toàn Người lao động phải mang dây đai an toàn toàn thân và móc nối 100% khi làm việc trên cao. 4.7 Hệ thống dây cứu sinh Dây cứu sinh phải được lắp đặt để móc dây đai an toàn. 4.8 Hệ thống lưới an toàn Lưới an toàn phải căng dưới khu vực làm việc trên cao. 4.10 Lắp dựng kết cấu thép Giàn giáo phải được kiểm tra trước khi sử dụng.';
+const Q_HI='Liệt kê đầy đủ các biện pháp an toàn kỹ thuật cụ thể khi làm việc trên cao, kèm mã quy trình.';
+// Unit: cửa sổ từ khóa trích đúng các biện pháp kỹ thuật từ toàn văn.
+let winsHi=CHATBOT.keywordWindows(FAKE_0510_TXT,Q_HI);
+assert(winsHi.includes('950'),'keyword windows carry the 950 mm guardrail figure');
+assert(winsHi.includes('150'),'keyword windows carry the 150 mm toe-board figure');
+assert(winsHi.includes('lan can'),'keyword windows carry guardrails');
+assert(winsHi.includes('dây cứu sinh'),'keyword windows carry lifelines');
+assert(winsHi.includes('lưới'),'keyword windows carry safety nets');
+// 'giàn giáo' is not a query token, so it enters the context through the
+// LNG-0400 follow-up record (asserted in the integration test below), not
+// through a window anchored on the working-at-height question itself.
+// (The short fixture cannot fit two non-overlapping 750-char windows, so
+// the tail measure needs the follow-up record here; on the real 32.472-char
+// procedure text the probe shows 'giàn giáo' in the full context via 0400.)
+assert(winsHi.includes('móc nối'),'keyword windows carry the 100% tie-off rule');
+assert(winsHi.length<=5450,'keyword windows fit the per-record proxy cap (7x750+prefix 200<=5500)');
+assert(apiChatJs.includes('slice(0, 5500)'),'proxy per-record slice is 5500 chars (carries 7 windows)');
+assert(!apiChatJs.includes('slice(0, 2400)'),'proxy no longer cuts each record at 2400 chars');
+(async()=>{
+  await pAskAI5131; // wait for the v5.13.1 simulation: both share context.fetch.
+  const box=elements['#chatbotMessages'];
+  let fetchCalls=[];let sentCtx=null;
+  context.fetch=async function(url,opts){
+    fetchCalls.push(String(url));
+    if(String(url).indexOf('/api/chat')>=0){
+      sentCtx=JSON.parse(opts.body).context;
+      return{ok:true,json:async()=>({ok:true,answer:'ĐÁP ÁN AI MÔ PHỎNG: lan can 950 mm, dây cứu sinh, lưới an toàn, giàn giáo.',model:'gemini-3.5-flash-lite'})};
+    }
+    if(String(url).indexOf('0510')>=0)return{ok:true,text:async()=>FAKE_0510_HTML};
+    if(String(url).indexOf('0400')>=0)return{ok:true,text:async()=>FAKE_0400_HTML};
+    return{ok:true,text:async()=>'<html><body>Quy trình chung về an toàn lao động.</body></html>'};
+  };
+  delete store['hse-ai-count'];
+  // (a) ragContextFull trực tiếp: ngữ cảnh làm việc trên cao chứa biện pháp kỹ thuật + LNG-0400.
+  let fullCtx=await CHATBOT.ragContextFull(Q_HI);
+  let fullAll=fullCtx.map(c=>c.title+' '+c.text).join(' ');
+  assert(fullAll.includes('950'),'enriched context carries the 950 mm guardrail figure');
+  assert(fullAll.includes('lan can'),'enriched context carries guardrails');
+  assert(fullAll.includes('dây cứu sinh'),'enriched context carries lifelines');
+  assert(fullAll.includes('lưới'),'enriched context carries safety nets');
+  assert(fullAll.includes('giàn giáo'),'enriched context carries scaffolding');
+  assert(fullCtx.some(c=>c.id==='NSRP-0400'),'follow-up reference brings LNG-0400 (scaffolding) into the context');
+  assert(fullCtx.length<=5,'enriched context still fits the 5-record proxy cap');
+  assert(fetchCalls.some(u=>u.indexOf('0510')>=0),'enrichment fetches the LNG-0510 full text');
+  assert(fetchCalls.some(u=>u.indexOf('0400')>=0),'enrichment follows the reference to fetch LNG-0400');
+  // (b) askAI gửi ngữ cảnh đã giàu biện pháp lên proxy và render đáp án.
+  fetchCalls=[];
+  box.innerHTML='<div class="chatbot-msg bot"><p class="caption chatbot-ai-caption">Đang hỏi AI (Gemini) — trả lời theo tài liệu dự án + kiến thức HSE · tối đa 30 lượt/ngày · không cần đăng nhập</p></div>';
+  await CHATBOT.askAI(Q_HI);
+  assert(box.innerHTML.includes('ĐÁP ÁN AI MÔ PHỎNG'),'mock AI answer is rendered for the working-at-height question');
+  let sentAll=sentCtx.map(c=>c.title+' '+c.text).join(' ');
+  assert(sentAll.includes('950'),'askAI sends the enriched context (950 mm) to /api/chat');
+  assert(sentCtx.some(c=>c.id==='NSRP-0400'),'askAI sends the LNG-0400 record to /api/chat');
+  assert(!box.innerHTML.includes('chatbot-ai-loading'),'loading line cleared after the enriched AI answer');
+  // (c) fetch HTML lỗi -> rơi về văn bản DATA, vẫn gửi được câu hỏi và render đáp án.
+  context.fetch=async function(url,opts){
+    fetchCalls.push(String(url));
+    if(String(url).indexOf('/api/chat')>=0){sentCtx=JSON.parse(opts.body).context;return{ok:true,json:async()=>({ok:true,answer:'ĐÁP ÁN AI MÔ PHỎNG',model:'gemini-3.5-flash-lite'})};}
+    throw new Error('html fetch failed');
+  };
+  delete store['hse-ai-count'];
+  box.innerHTML='<div class="chatbot-msg bot"><p class="caption chatbot-ai-caption">Đang hỏi AI (Gemini) — trả lời theo tài liệu dự án + kiến thức HSE · tối đa 30 lượt/ngày · không cần đăng nhập</p></div>';
+  await CHATBOT.askAI('Quy trình nạo vét và đổ bùn nạo vét quy định gì?');
+  assert(box.innerHTML.includes('ĐÁP ÁN AI MÔ PHỎNG'),'HTML fetch failure still falls back to DATA context and renders the answer');
+  let fbAll=sentCtx.map(c=>c.title+' '+c.text).join(' ');
+  assert(fbAll.includes('nạo vét'),'fallback context keeps the DATA text for the dredging procedure');
+  console.log("PASS V5.13.3 RAG excerpts from full procedure text: keyword windows carry 950/150 mm, lifeline, net, scaffolding; follow-up reference brings LNG-0400 into the 5-record context; HTML fetch failure falls back to DATA text");
+})().catch(e=>{console.error('FAIL V5.13.3 RAG enrichment',e);process.exit(1)});

@@ -97,7 +97,10 @@ function readBody(req) {
 function buildPrompt(question, context) {
   const ctx = (Array.isArray(context) ? context : [])
     .slice(0, 5)
-    .map((c) => "- " + String((c && c.title) || "") + ": " + String((c && c.text) || "").slice(0, 2400))
+    // v5.13.3: tran moi ban ghi 5.500 ky tu (truoc 2.400) — ban ghi trich doan
+    // gio mang toi da 7 cua so x 750 + 200 tien to = 5.450 ky tu; tran tong
+    // van la MAX_CONTEXT_CHARS 12.000 ky tu.
+    .map((c) => "- " + String((c && c.title) || "") + ": " + String((c && c.text) || "").slice(0, 5500))
     .join("\n");
   let parts = "";
   if (ctx) parts += "Ngữ cảnh từ tài liệu dự án:\n" + ctx + "\n\n";
