@@ -7290,7 +7290,7 @@
   "criticalRisks": 44,
   "criticalControls": 132,
   "operationalRisks": 16,
-  "uiVersion": "V5.13.3 · 09/12/2026"
+  "uiVersion": "V5.13.4 · 09/12/2026"
  },
  "criticalRiskGuide": {
   "asOf": "25/11/2026",
@@ -11801,7 +11801,7 @@
    {
     "item": "Lao động trên công trường ở cao điểm",
     "value": "3.000 người (khoảng 2.500–3.500) — Ước tính",
-    "basis": "Nhơn Trạch 3&4: 3.200 người (không bồn chứa trên bờ); CELSE: 2.200 (dùng FSRU). Nghi Sơn cộng thêm bồn chứa 230.000 m³ + bến cảng + đê chắn sóng ~1 km → lấy mức trên của khoảng. Lấy 3.000 làm số thiết kế (thiết kế theo mức cao để không thiếu người)."
+    "basis": "Nhơn Trạch 3&4: 3.200 người (không bồn chứa trên bờ); CELSE: 2.200 (dùng FSRU). Nghi Sơn cộng thêm bồn chứa 230.000 m³ + bến cảng + đê chắn sóng ~1 km → lấy mức trên của khoảng. Lấy 3.000 làm số thiết kế (thiết kế theo mức cao để không thiếu người). Các con số Nhơn Trạch 3&4 (>3.200) và CELSE (~2.200) là SỐ LAO ĐỘNG ở cao điểm, KHÔNG phải tỉ lệ HSE — không dự án nào trong bảng này công bố tỉ lệ HSE của họ; chỉ dùng để ước tính quy mô lao động."
    },
    {
     "item": "Số nhà thầu / nhà thầu phụ",
