@@ -224,7 +224,7 @@ print('PASS v5.5 detail data: 59 source forms (internal HTML anchors + .docx pat
 # v5.8: standalone forms split from each document, procedure flowcharts
 # extracted from content, interactive org mindmap. All older assertions
 # above (24 form-link keys / 59 forms, 12 data-URI flowcharts) stay as-is.
-assert D['release'].get('uiVersion')=='V5.12.1 · 09/12/2026', 'release uiVersion must be V5.12.1'
+assert D['release'].get('uiVersion')=='V5.13 · 09/12/2026', 'release uiVersion must be V5.13'
 SF=D['nsrpStandaloneForms']
 assert len(SF)==23, len(SF)
 assert sum(len(v) for v in SF.values())==63
@@ -259,7 +259,7 @@ assert OC['budget']['summary']['total_36_months']==44800
 assert {'A2','A3','A4','A5','A7','A8','A9','A10','A11','A12','A13'}<={r['code'] for r in OC['chartA']['roles']}, 'mindmap branches'
 assert 'mod-org-mindmap' in _tpl and 'orgmind-toggle' in _tpl and 'orgmind-expand-all' in _tpl and 'orgmind-collapse-all' in _tpl
 assert 'nsrpStandaloneForms' in _tpl and 'nsrpFlowchartData' in _tpl and 'mod-nsrp-forms-index' in _tpl
-assert 'V5.12.1 · 09/12/2026' in _tpl and 'V5.12 · 09/12/2026' not in _tpl
+assert 'V5.13 · 09/12/2026' in _tpl and 'V5.12.2 · 09/12/2026' not in _tpl
 assert 'function fitMindmap()' in _tpl, 'fitMindmap must exist in template'
 assert '&amp;amp;' not in _tpl, 'no literal double-escaped &amp; in template'
 print('PASS v5.11.1: 63 standalone forms (23 docs, 58 ok / 1 unverified / 3 reference / 1 created), 59 flowcharts (48 with steps / 11 with reason, 385 steps), mindmap tree from orgChart, UI V5.11.1')
@@ -344,7 +344,7 @@ for _p in _r3090:
         assert _r["task"] and _r["who"] and _r["result"], (_p["period"],_r["task"][:40])
         for _c in re.findall(r"LNG-\d{4}", _r["task"]+" "+_r["result"]):
             assert ("NSRP-"+_c[4:]) in lib_ids, ("roadmap3090 cites an unknown doc code",_c)
-assert D["release"]["uiVersion"]=="V5.12.1 · 09/12/2026"
+assert D["release"]["uiVersion"]=="V5.13 · 09/12/2026"
 assert ".sec-collapsed>:not(.sec-head){display:none}" in _tpl, "collapsible sections must hide body via CSS class"
 assert "roleDetailHtml" in _tpl and "data-node-detail" in _tpl, "role detail panel must exist on mindmap + chart A nodes"
 assert "chatbotGlossaryAnswer" in _tpl and "chatbotPlan3090" in _tpl, "chatbot must have glossary + 30-60-90 intents"
@@ -365,6 +365,29 @@ print("PASS v5.12: glossary 60 with sources, roadmap3090 3 periods 5/6/6 with re
 # (tái dùng data-jump="nsrp:..." của ma trận thư viện); không đổi gì khác.
 assert "function lngLinks" in _tpl, "lngLinks helper must exist in template"
 assert "lngLinks(r.task)" in _tpl and "lngLinks(r.result)" in _tpl, "roadmap3090 rows must render LNG codes as links"
-assert D["release"]["uiVersion"]=="V5.12.1 · 09/12/2026"
-assert "V5.12.1 · 09/12/2026" in _tpl and "V5.12 · 09/12/2026" not in _tpl, "template must carry V5.12.1 label only"
+assert D["release"]["uiVersion"]=="V5.13 · 09/12/2026"
+assert "V5.13 · 09/12/2026" in _tpl and "V5.12.2 · 09/12/2026" not in _tpl, "template must carry V5.13 label only"
 print("PASS v5.12.1: roadmap3090 LNG codes render as doc links (data-jump nsrp), UI V5.12.1, no forbidden words")
+
+# v5.13: RAG-first — bo cac intent tra loi viet tay (why-23, why-ratio); moi cau
+# khong khop fast intent di duong AI tu dong (kind 'ai'), khong con nut Gemini;
+# cong strong-match chi loc danh sach offline du phong; proxy 30 luot/ngay/phien,
+# ngu canh toi da 12.000 ky tu.
+assert "function chatbotStrongMatch" in _tpl, "chatbotStrongMatch gate must exist in template"
+assert "chatbotStrongMatch(nq,r)" in _tpl, "offline fallback list must pass the strong-match gate"
+assert "function chatbotRagContext" in _tpl, "chatbotRagContext must build the RAG context"
+assert "function chatbotOfflineList" in _tpl, "chatbotOfflineList must exist for the AI-failure fallback"
+assert "kind:'ai'" in _tpl, "non-fast-intent questions must route to kind ai (auto-RAG)"
+assert 'data-action="chatbot-ai"' not in _tpl, "ask-AI button must be removed from the template"
+assert "function chatbotWhy23" not in _tpl, "handwritten why-23 intent must be removed"
+assert "chatbotWhy23(nq)" not in _tpl, "chatbotAnswer must not call the why-23 intent"
+assert "function chatbotWhyRatio130" not in _tpl, "handwritten why-ratio intent must be removed"
+assert "chatbotWhyRatio130(nq)" not in _tpl, "chatbotAnswer must not call the why-ratio intent"
+assert "23 người là đội bảo đảm (assurance)" not in _tpl, "handwritten why-23 answer text must be gone"
+assert "Tỉ lệ 1:130 là phép chia 23 người cho 3.000" not in _tpl, "handwritten why-ratio answer text must be gone"
+assert D["release"]["uiVersion"]=="V5.13 · 09/12/2026"
+assert "V5.13 · 09/12/2026" in _tpl and "V5.12.2 · 09/12/2026" not in _tpl, "template must carry V5.13 label only"
+assert "MAX_PER_SESSION_PER_DAY = 30" in _api_txt, "api/chat.js session limit must be 30/day"
+assert "MAX_CONTEXT_CHARS = 12000" in _api_txt, "api/chat.js context cap must be 12000 chars"
+assert "số điều luật" in _api_txt, "api/chat.js system prompt must forbid inventing law article numbers"
+print("PASS v5.13: RAG-first (auto-AI kind ai, no ask-AI button, handwritten why intents removed, strong-match gate kept for offline fallback), proxy 30/day + 12k context, UI V5.13, no forbidden words")

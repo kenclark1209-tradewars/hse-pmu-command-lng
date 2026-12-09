@@ -240,7 +240,7 @@ assert.strictEqual(Object.keys(data.nsrpFlowcharts).length,12,"12 real flowchart
 assert.strictEqual(data.hsseForms.length,49,"49 PMU forms");
 assert.strictEqual(Object.keys(data.procForms).length,56,"56 procedure-form mappings");
 assert.strictEqual(Object.values(data.procForms).reduce((n,v)=>n+v.length,0),123,"123 PMU form references");
-assert(html.includes('V5.12.1 · 09/12/2026'),"V5.12.1 label in sidebar/footer");
+assert(html.includes('V5.13 · 09/12/2026'),"V5.13 label in sidebar/footer");
 const TOOLKIT_V18='https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip';
 assert(html.includes(TOOLKIT_V18),"Toolkit ZIP linked at v18 URL");
 assert.strictEqual(html.split(TOOLKIT_V18).length-1,2,"Toolkit ZIP linked exactly twice (detail links + forms section)");
@@ -312,7 +312,7 @@ console.log("PASS V5.5: internal HTML reader/forms/data-URI flowcharts, Word but
 // V5.8: standalone forms per document, procedure flowcharts, library-wide
 // form index with filters, interactive org mindmap. The generic management
 // frame now only remains for the 11 documents without extractable steps.
-assert.strictEqual(data.release.uiVersion,'V5.12.1 · 09/12/2026',"release uiVersion V5.12.1");
+assert.strictEqual(data.release.uiVersion,'V5.13 · 09/12/2026',"release uiVersion V5.13");
 assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n,v)=>n+v.length,0),63,"63 standalone forms");
 assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length,23,"23 docs with standalone forms");
 assert.strictEqual(Object.keys(data.nsrpFlowchartData).length,59,"59 flowchart records");
@@ -499,7 +499,7 @@ console.log("PASS V5.9 decks: 6 decks, 101 slides (16/17/16/14/19/19), 59 doc sl
 
 // V5.10: chatbot Thắng Nguyễn — tìm kiếm phía client, không gọi API.
 const CHATBOT=context.window.HSE_CHATBOT;assert(CHATBOT,'chatbot exposed on window');
-assert.strictEqual(CHATBOT.version,'V5.12.1');
+assert.strictEqual(CHATBOT.version,'V5.13');
 function chatTop(q){let r=CHATBOT.search(q);assert(Array.isArray(r)&&r.length>0,'chatbot result for '+q);return r[0]}
 assert.strictEqual(chatTop('Quy trình làm việc trên cao ở tài liệu nào?').rec.id,'NSRP-0510');
 assert.strictEqual(chatTop('Biểu mẫu JSA ở đâu?').rec.kind,'form');
@@ -511,12 +511,14 @@ let stopA=CHATBOT.answer('Ai có quyền dừng việc khi thấy không an toà
 mk('#chatbotInput').value='Ai có quyền dừng việc khi thấy không an toàn?';
 click({action:'chatbot-send'});
 assert(elements['#chatbotMessages'].innerHTML.includes('assets/decks/M1-he-thong-va-nha-thau.pptx'),'chatbot deck result links the pptx download');
-let noneA=CHATBOT.answer('món ăn ngon ở Nghi Sơn');assert.strictEqual(noneA.kind,'none');
+let noneA=CHATBOT.answer('món ăn ngon ở Nghi Sơn');assert.strictEqual(noneA.kind,'ai');
 let oosA=CHATBOT.answer('lương HSE manager bao nhiêu');assert.strictEqual(oosA.kind,'oos');
-let formA=CHATBOT.answer('Biểu mẫu Sổ đăng ký giám sát chất lượng không khí ở đâu?');assert.strictEqual(formA.kind,'answer');assert.strictEqual(formA.results[0].id,'NSRP-0903');
+let formA=CHATBOT.answer('Biểu mẫu Sổ đăng ký giám sát chất lượng không khí ở đâu?');assert.strictEqual(formA.kind,'ai','form lookup question now routes to AI (RAG)');
+assert.strictEqual(chatTop('Biểu mẫu Sổ đăng ký giám sát chất lượng không khí ở đâu?').rec.id,'NSRP-0903','form search still finds the 0903 form record');
+let formCtx=CHATBOT.ragContext('Biểu mẫu Sổ đăng ký giám sát chất lượng không khí ở đâu?');assert(formCtx.length>0&&formCtx[0].text.includes('LNG-0903'),'RAG context for the 0903 form question leads with the LNG-0903 form');
 assert(html.includes('chatbotPanel')&&html.includes('id="chatbotFab"')&&html.includes('Thắng Nguyễn'));
 assert(!/phỏng vấn|ứng viên|tuyển dụng|cuộc gọi nhân sự|LILAMA|27\/11/.test(html),'forbidden words in built HTML');
-console.log("PASS V5.10 chatbot: search returns expected docs/forms/org/training, stop-work intent, none/oos handling, widget present");
+console.log("PASS V5.10 chatbot: search returns expected docs/forms/org/training, stop-work intent, ai/oos handling, widget present");
 // Glossary: ít nhất 15 câu "X là gì" trả lời đúng, có nguồn; khớp cả phần sau dấu "/".
 const glossaryQs=['LTI là gì','LTIFR là gì','TRIR là gì','HAZOP là gì','QRA là gì','SIL là gì','PSSR là gì','BOG là gì','rollover là gì','RPT là gì','SIMOPS là gì','JSA là gì','PTW là gì','LOTO là gì','HSE là gì','BQLDA là gì','TBT là gì','PPE là gì','QCVN là gì','TCVN là gì'];
 const newTermIds=new Set(['LTI','LTIFR','LTIR','TRIR','SIL','LOTO','HSE','HSSE','PMB','IPMT','TBT','START','PPE','QCVN','TCVN']);
@@ -548,22 +550,28 @@ assert(dashHtml().includes('Kế hoạch 30–60–90 ngày — HSE giai đoạn
 assert(dashHtml().includes('Ngày 1–30'),'roadmap3090 period 1 present');
 assert(dashHtml().includes('Ngày 31–60'),'roadmap3090 period 2 present');
 assert(dashHtml().includes('Ngày 61–90'),'roadmap3090 period 3 present');
-// Không tìm thấy trong tài liệu -> render có nút "Hỏi AI (Gemini)"; bấm nút trong môi trường
-// không có fetch -> fallback offline gọn, không crash, nhãn nguồn vẫn là "từ tài liệu".
+// V5.13 RAG-first: không còn nút "Hỏi AI (Gemini)"; câu không khớp fast intent
+// (kind 'ai') được gửi TỰ ĐỘNG tới AI ngay khi gửi; trong môi trường không có
+// fetch -> fallback offline gọn (danh sách qua cổng, hoặc ghi chú), không crash.
 let noneA512=CHATBOT.answer('kết quả xổ số miền Bắc hôm nay xyzq');
-assert.strictEqual(noneA512.kind,'none','out-of-scope question returns kind none');
+assert.strictEqual(noneA512.kind,'ai','out-of-scope question returns kind ai (auto-RAG)');
 assert.strictEqual(noneA512.source,'doc','out-of-scope answer source is doc');
-assert(html.includes('chatbot-ai'),'chatbot has the ask-AI button');
+assert(!html.includes('data-action="chatbot-ai"'),'ask-AI button removed from the app');
+assert(!html.includes('Hỏi AI (Gemini) →'),'ask-AI button label removed from the app');
 assert(html.includes('Trả lời từ tài liệu'),'doc source label present in chatbot render');
 assert(html.includes('Trả lời bởi AI (Gemini)'),'Gemini source label present in chatbot render');
-click({action:'chatbot-ai',q:'kết quả xổ số miền Bắc hôm nay xyzq'});
-assert(elements['#chatbotMessages'].innerHTML.includes('Lớp AI chưa dùng được trên trình duyệt này'),'AI button in no-fetch env posts the offline fallback message');
+let mBefore512=elements['#chatbotMessages'].innerHTML.length;
+mk('#chatbotInput').value='kết quả xổ số miền Bắc hôm nay xyzq';
+click({action:'chatbot-send'});
+let mNew512=elements['#chatbotMessages'].innerHTML.slice(mBefore512);
+assert(mNew512.includes('Lớp AI chưa dùng được trên trình duyệt này'),'auto AI call in no-fetch env posts the offline fallback message');
+assert(!mNew512.includes('data-action="chatbot-ai"'),'no Ask-AI button rendered for an AI-path question');
 // Tìm kiếm toàn cục tìm được thuật ngữ glossary mới.
 click({view:'dashboard'});
 click({action:'global-search'});
 handlers.input({target:{id:'globalSearchInput',value:'LTIR'}});
 assert(elements['#globalSearchResults'].innerHTML.includes('LTIR'),'global search finds the new LTIR glossary term');
-console.log("PASS V5.12b: glossary >=15 terms with sources, 30-60-90 3 periods 5/6/6 with real LNG codes + intent, AI button + offline fallback, global search finds glossary");
+console.log("PASS V5.12b: glossary >=15 terms with sources, 30-60-90 3 periods 5/6/6 with real LNG codes + intent, RAG auto-call + offline fallback, global search finds glossary");
 
 // V5.12.1: mọi mã LNG trong bảng kế hoạch 30-60-90 render thành liên kết mở tài liệu
 // (data-jump="nsrp:..." — đúng cơ chế của ma trận thư viện); bấm mở đúng tài liệu.
@@ -586,6 +594,69 @@ for(const [code,title] of [['NSRP-0001','Kế hoạch an toàn và sức khỏe 
   assert(dashHtml().includes(title),'clicking '+code+' opens the right doc: '+title);
 }
 console.log("PASS V5.12.1 clicks: roadmap links open the right docs (LNG-0001, LNG-0100, LNG-0910)");
+
+// V5.13 RAG-first: cau ngoai tai lieu (Swiss Cheese, safety-II) di duong AI tu dong
+// (kind 'ai'), khong liet ke tai lieu rac, khong con nut bam; cau why-23 / why-130
+// cung di duong AI — ngu canh truy hoi phai chua du so lieu de AI tra loi dung.
+let swissA=CHATBOT.answer('Giải thích mô hình Swiss Cheese của James Reason trong quản lý an toàn');
+assert.strictEqual(swissA.kind,'ai','Swiss Cheese (not in the 59 docs) must route to kind ai');
+assert.strictEqual(swissA.results.length,0,'Swiss Cheese must not list any doc');
+let safety2A=CHATBOT.answer('safety-II của Erik Hollnagel là gì');
+assert.strictEqual(safety2A.kind,'ai','safety-II (not in the 59 docs) must route to kind ai');
+assert.strictEqual(safety2A.results.length,0,'safety-II must not list any doc');
+let mBeforeSwiss=elements['#chatbotMessages'].innerHTML.length;
+mk('#chatbotInput').value='Giải thích mô hình Swiss Cheese của James Reason trong quản lý an toàn';
+click({action:'chatbot-send'});
+let mNewSwiss=elements['#chatbotMessages'].innerHTML.slice(mBeforeSwiss);
+assert(!mNewSwiss.includes('data-action="chatbot-ai"'),'Swiss Cheese answer renders no Ask-AI button (auto-RAG)');
+assert(!mNewSwiss.includes('NSRP-0930')&&!mNewSwiss.includes('NSRP-0973')&&!mNewSwiss.includes('NSRP-0990'),'Swiss Cheese answer must not list LNG-0930/0973/0990');
+assert(mNewSwiss.includes('Lớp AI chưa dùng được trên trình duyệt này'),'Swiss Cheese send auto-calls the AI layer (no-fetch env posts the fallback note)');
+// Cac cau dung trong tai lieu van giu nguyen ket qua (fast intent).
+for(const [q,id] of [['LTI là gì','LTI'],['LTIR là gì','LTIR'],['HAZOP là gì','HAZOP'],['BQLDA là gì','PMU/BQLDA'],['JSA là gì','JSA/JHA'],['SIL là gì','SIL']]){
+  const a=CHATBOT.answer(q);assert.strictEqual(a.kind,'answer','glossary keeper still answers: '+q);assert.strictEqual(a.results[0].id,id,'glossary keeper still returns the right term: '+q);
+}
+let planA5122=CHATBOT.answer('Kế hoạch 30-60-90 ngày như thế nào?');
+assert.strictEqual(planA5122.kind,'answer','30-60-90 intent still answers');
+assert(planA5122.results[0].action&&planA5122.results[0].action.view==='training','30-60-90 answer still links to the training view');
+let teamA5122=CHATBOT.answer('Ban HSE có bao nhiêu người?');
+assert.strictEqual(teamA5122.kind,'answer','team-size intent still answers');assert.strictEqual(teamA5122.results[0].id,'org-chart','team-size answer is the org chart');
+let stopA5122=CHATBOT.answer('Ai có quyền dừng việc khi thấy không an toàn?');
+assert.strictEqual(stopA5122.kind,'answer','stop-work intent still answers');assert.strictEqual(stopA5122.results[0].id,'NSRP-0001','stop-work answer leads with LNG-0001');
+assert.strictEqual(chatTop('kế hoạch quản lý đất và nước ngầm').rec.id,'NSRP-0910','doc lookup still finds LNG-0910');
+assert.strictEqual(chatTop('quy trình vận hành nâng hạ').rec.id,'NSRP-0530','doc lookup still finds LNG-0530');
+assert.strictEqual(CHATBOT.answer('kết quả xổ số miền Bắc hôm nay').kind,'ai','lottery question now returns kind ai (auto-RAG)');
+// Tra cuu chinh xac ma LNG van la fast intent offline.
+let codeA=CHATBOT.answer('LNG-0910');assert.strictEqual(codeA.kind,'answer','exact LNG code lookup still answers offline');assert.strictEqual(codeA.results[0].id,'NSRP-0910','LNG-0910 lookup returns the right doc');
+// Cau why-23 / why-130 di duong AI (khong con van ban viet san trong template).
+assert.strictEqual(CHATBOT.answer('Tại sao phải 23 nhân sự HSSE?').kind,'ai','why-23 now routes to AI');
+assert.strictEqual(CHATBOT.answer('23 người dựa trên cơ sở nào?').kind,'ai','why-23 variant now routes to AI');
+for(const q of ['Tại sao tỉ lệ lại là 1:130? Dựa vào đâu?','1:130 dựa vào đâu','tỉ lệ 1:130 từ đâu','vì sao 1:130','cơ sở tỉ lệ 1:130','tại sao lại 1:130']){
+  assert.strictEqual(CHATBOT.answer(q).kind,'ai','why-ratio question now routes to AI: '+q);
+}
+assert.strictEqual(CHATBOT.answer('1:130 là gì?').kind,'ai','bare 1:130 question routes to AI');
+// Khong con van ban tra loi viet san cua 2 intent cu trong app.
+assert(!html.includes('23 người là đội bảo đảm (assurance) của chủ đầu tư ở cao điểm'),'handwritten why-23 answer text removed');
+assert(!html.includes('Tỉ lệ 1:130 là phép chia 23 người cho 3.000'),'handwritten why-ratio answer text removed');
+assert(!html.includes('chatbotWhy23')&&!html.includes('chatbotWhyRatio130'),'handwritten why intents removed from the app');
+// Ngu canh RAG cho cau why-23 phai chua du so lieu de AI tra loi dung.
+let ctx23=CHATBOT.ragContext('Tại sao phải 23 nhân sự HSSE?');
+assert(Array.isArray(ctx23)&&ctx23.length>0&&ctx23.length<=5,'why-23 RAG context has 1-5 records');
+let ctx23txt=ctx23.map(c=>c.title+' '+c.text).join(' ');
+for(const f of ['1:130','3.000','2.500','5 khu vực','1:50','1:37']){assert(ctx23txt.includes(f),'why-23 RAG context contains '+f);}
+assert(ctx23txt.toLowerCase().includes('ước tính'),'why-23 RAG context flags the figures as estimates');
+// Ngu canh RAG cho cau why-130 phai co doi chieu + quyet dinh thiet ke.
+let ctx130=CHATBOT.ragContext('Tại sao tỉ lệ lại là 1:130? Dựa vào đâu?');
+let ctx130txt=ctx130.map(c=>c.title+' '+c.text).join(' ');
+for(const f of ['Nhơn Trạch','CELSE','quyết định thiết kế','1:37','23','3.000']){assert(ctx130txt.includes(f),'why-130 RAG context contains '+f);}
+// Ngu canh RAG cho tra cuu tai lieu phai dat dung tai lieu len dau.
+let ctx0910=CHATBOT.ragContext('kế hoạch quản lý đất và nước ngầm');
+assert(ctx0910.length>0&&ctx0910[0].title.includes('LNG-0910'),'RAG context for the land/groundwater question leads with LNG-0910');
+let ctx0530=CHATBOT.ragContext('quy trình vận hành nâng hạ');
+assert(ctx0530.length>0&&ctx0530[0].title.includes('LNG-0530'),'RAG context for the lifting question leads with LNG-0530');
+// Danh sach offline du phong: cong chan cau ngoai tai lieu, giu cau dung.
+assert.strictEqual(CHATBOT.offlineList('Giải thích mô hình Swiss Cheese của James Reason trong quản lý an toàn').length,0,'offline fallback list is empty for Swiss Cheese (gate blocks junk docs)');
+assert.strictEqual(CHATBOT.offlineList('kế hoạch quản lý đất và nước ngầm')[0].rec.id,'NSRP-0910','offline fallback list still finds LNG-0910 for a real doc question');
+console.log("PASS V5.13 RAG-first: Swiss Cheese + safety-II + why-23 + why-130 + lottery route to kind ai (auto-RAG, no button); handwritten why intents removed; fast intents (glossary/plan/team/stop-work/LNG-code) unchanged; RAG context carries 1:130/3.000/2.500/5 zones/1:50/1:37 + Nhon Trach/CELSE/design-decision; offline fallback list gated");
 
 // V5.10: slide 0903 trong deck G5 tự hiện 1 biểu mẫu riêng, ghi rõ là mẫu trống tạo mới.
 click({view:'training'});

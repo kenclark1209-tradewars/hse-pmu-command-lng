@@ -1,6 +1,6 @@
-// Vercel serverless proxy: POST /api/chat — lớp AI Gemini miễn phí, dự phòng SAU bot offline.
-// Bot offline trong app luôn trả lời trước; chỉ khi bot không trả lời được (kind 'none')
-// client mới gọi endpoint này qua nút "Hỏi AI (Gemini)".
+// Vercel serverless proxy: POST /api/chat — lớp AI Gemini miễn phí, chuyên gia HSE
+// chính của app (RAG-first, v5.13). Fast intent tra cứu xác định vẫn trả lời offline;
+// mọi câu khác client tự động gọi endpoint này kèm ngữ cảnh truy hồi từ tài liệu app.
 //
 // Key lấy từ process.env.GEMINI_API_KEY (env var trên Vercel) — TUYỆT ĐỐI KHÔNG commit key,
 // KHÔNG nhúng key vào template.html / content.json / index.html.
@@ -13,10 +13,13 @@
 // - Số 1.500 lượt/ngày là số cũ giữa 2026, không dùng.
 // Model có thể đổi bằng env var GEMINI_MODEL_PRIMARY / GEMINI_MODEL_FALLBACK.
 //
-// Guardrail: tối đa 10 lượt AI/ngày/phiên (sessionId do client gửi, dự phòng theo IP);
-// ngữ cảnh tối đa 5.000 ký tự; câu hỏi tối đa 500 ký tự; timeout 8s (Vercel Hobby 10s);
-// cache câu hỏi giống nhau trong bộ nhớ. Thiếu key / 429 / hết quota -> trả cờ để client
-// dùng lại câu trả lời offline + ghi chú "lớp AI tạm hết lượt", không crash.
+// V5.13 RAG-first: AI là chuyên gia HSE chính cho mọi câu không khớp fast intent —
+// client tự động gọi endpoint này kèm ngữ cảnh truy hồi (top 5 bản ghi, tổng tối đa
+// ~12.000 ký tự). Guardrail: tối đa 30 lượt AI/ngày/phiên (sessionId do client gửi,
+// dự phòng theo IP); ngữ cảnh tối đa 12.000 ký tự; câu hỏi tối đa 500 ký tự;
+// timeout 8s (Vercel Hobby 10s); cache câu hỏi giống nhau trong bộ nhớ. Thiếu key /
+// 429 / hết quota -> trả cờ để client dùng danh sách offline dự phòng + ghi chú,
+// không crash.
 //
 // Lưu ý triển khai (việc tay của parent, không thuộc bản này): đặt GEMINI_API_KEY trong
 // Vercel Dashboard -> Project -> Settings -> Environment Variables, rồi redeploy.
@@ -24,18 +27,22 @@
 
 const PRIMARY_MODEL = process.env.GEMINI_MODEL_PRIMARY || "gemini-3.5-flash-lite";
 const FALLBACK_MODEL = process.env.GEMINI_MODEL_FALLBACK || "gemma-4-31b-it";
-const MAX_PER_SESSION_PER_DAY = 10;
-const MAX_CONTEXT_CHARS = 5000;
+const MAX_PER_SESSION_PER_DAY = 30;
+const MAX_CONTEXT_CHARS = 12000;
 const MAX_QUESTION_CHARS = 500;
 const TIMEOUT_MS = 8000;
 const CACHE_MAX = 100;
 
 const SYSTEM_PROMPT =
-  "Bạn là chuyên gia HSE (sức khỏe, an toàn, môi trường) cho dự án LNG Nghi Sơn. " +
-  "Chỉ trả lời dựa trên ngữ cảnh được cung cấp và kiến thức HSE chung. " +
-  "Trả lời bằng tiếng Việt, ngắn gọn. Luôn trích dẫn nguồn (mã tài liệu LNG-xxxx nếu có " +
-  "trong ngữ cảnh, hoặc ghi 'kiến thức HSE chung'). Nếu không rõ thì nói không rõ. " +
-  "Cấm bịa tên người, ngày tháng, chứng chỉ, số liệu.";
+  "Bạn là chuyên gia HSE (sức khỏe, an toàn, môi trường) cho dự án LNG Nghi Sơn, " +
+  "trả lời bằng tiếng Việt, ngắn gọn, bám sát ngữ cảnh được cung cấp. Ngữ cảnh là " +
+  "kết quả tìm kiếm gần đúng trong tài liệu của dự án — chỉ dùng phần ngữ cảnh thực " +
+  "sự liên quan tới câu hỏi; nếu không có phần nào liên quan thì nói rõ nội dung này " +
+  "không có trong tài liệu dự án rồi mới trả lời bằng kiến thức HSE chung (và ghi rõ " +
+  "đó là kiến thức chung). Luôn trích dẫn nguồn (mã tài liệu LNG-xxxx nếu có trong " +
+  "ngữ cảnh, hoặc ghi 'kiến thức HSE chung'). Nếu ngữ cảnh không đủ để trả lời chắc " +
+  "chắn thì nói 'không rõ' và nêu rõ phần nào trong tài liệu có liên quan (nếu có). " +
+  "TUYỆT ĐỐI không bịa tên người, ngày tháng, chứng chỉ, con số, số điều luật.";
 
 const usage = new Map(); // key -> {date, count}
 const cache = new Map(); // norm(question) -> {date, answer, model}
@@ -83,8 +90,8 @@ function readBody(req) {
 
 function buildPrompt(question, context) {
   const ctx = (Array.isArray(context) ? context : [])
-    .slice(0, 3)
-    .map((c) => "- " + String((c && c.title) || "") + ": " + String((c && c.text) || "").slice(0, 1200))
+    .slice(0, 5)
+    .map((c) => "- " + String((c && c.title) || "") + ": " + String((c && c.text) || "").slice(0, 2400))
     .join("\n");
   let parts = "";
   if (ctx) parts += "Ngữ cảnh từ tài liệu dự án:\n" + ctx + "\n\n";
