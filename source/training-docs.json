@@ -1,0 +1,1161 @@
+{
+ "version": "V5.14.0-pilot · 09/12/2026",
+ "docs": [
+  {
+   "id": "NSRP-0400",
+   "code": "LNG-0400",
+   "title": "Quy trình giàn giáo",
+   "group": "Công tác nguy cơ cao",
+   "module": "M3",
+   "audience": "CH (thợ giàn giáo), TT/GS",
+   "duration": "6 giờ",
+   "format": "LH 2 giờ + TH 4 giờ (lắp, kiểm tra, gắn thẻ giàn giáo)",
+   "assessment": "Kiểm tra viết + thực hành lắp/kiểm tra giàn giáo đạt + đánh giá năng lực",
+   "refresher": "6 tháng",
+   "pptx": "assets/decks/LNG-0400-quy-trinh-gian-giao.pptx",
+   "pptxBytes": 819576,
+   "pptxSlides": 13,
+   "slides": [
+    {
+     "kind": "cover-doc",
+     "title": "LNG-0400 · Quy trình giàn giáo",
+     "subtitle": "",
+     "meta": [
+      "Nhóm: Công tác nguy cơ cao · Mô-đun M3",
+      "Đối tượng: CH (thợ giàn giáo), TT/GS",
+      "Thời lượng: 6 giờ",
+      "Hình thức: LH 2 giờ + TH 4 giờ (lắp, kiểm tra, gắn thẻ giàn giáo)",
+      "Ôn tập: 6 tháng",
+      "Đánh giá: Kiểm tra viết + thực hành lắp/kiểm tra giàn giáo đạt + đánh giá năng lực"
+     ],
+     "images": [
+      {
+       "kind": "proc",
+       "file": "S-000-1654-0400V_A_0010",
+       "n": 0,
+       "caption": "Hình 1 trong tài liệu gốc — Thuật ngữ giàn giáo: sơ đồ ghi tên các bộ phận của giàn giáo (ván sàn, thanh ngang đỡ ván, giằng, lan can, ván chắn chân, cột đứng, thanh dọc, tấm đế chân cột)."
+      }
+     ]
+    },
+    {
+     "kind": "purpose",
+     "title": "Mục đích của quy trình",
+     "body": "Mục đích của quy trình này là đưa ra hướng dẫn cho việc dựng, sửa đổi, tháo dỡ và bảo quản giàn giáo được thi công/sử dụng trong Dự án. Việc thực hiện các hướng dẫn này là điều kiện thiết yếu để có lối đi lại an toàn tới các mặt bằng thi công, bằng giàn giáo được lắp dựng, kiểm tra và bảo trì trong môi trường an toàn, không tai nạn.",
+     "points": [],
+     "consequences": [
+      "Ngã khi dựng hoặc tháo dỡ giàn giáo nếu không dùng phương pháp tuần tự ở 4 tầng nâng đầu tiên (8 m) và 4 tầng nâng cuối cùng.",
+      "Người lao động lên làm việc trên giàn giáo chưa bàn giao, chưa kiểm tra, hoặc Scafftag còn ghi trạng thái đang thi công.",
+      "Giàn giáo quá tải, sập hoặc mất ổn định nếu chất tải vượt cấp tải trọng ghi trên Scafftag hoặc neo giằng không đủ tải trọng làm việc.",
+      "Vật rơi từ giàn giáo xuống người làm việc hoặc đi qua phía dưới khi không có lưới chắn, ván chắn chân hoặc rào chắn khu vực.",
+      "Dùng cấu kiện hư hỏng, ván nứt, mục hoặc cong vênh quá giới hạn — cấu kiện khiếm khuyết phải gắn thẻ ngừng sử dụng và đưa ra khỏi công trường."
+     ],
+     "legalNote": "Thẻ an toàn lao động có thời hạn 2 năm theo Nghị định 44/2016/NĐ-CP được sửa đổi bởi Nghị định 140/2018/NĐ-CP.",
+     "note": "",
+     "scope": "",
+     "audience": "CH (thợ giàn giáo), TT/GS — chỉ thợ giàn giáo đã được đào tạo, có năng lực mới được dựng, sửa đổi và tháo dỡ giàn giáo; người sử dụng cuối phải được đào tạo an toàn về sử dụng giàn giáo trước khi lên làm việc.",
+     "images": [
+      {
+       "kind": "proc",
+       "file": "S-000-1654-0400V_A_0010",
+       "n": 14,
+       "caption": "Phụ lục 4 trong tài liệu gốc — Giàn giáo độc lập: sơ đồ ghi chiều dài khoang, ván chắn chân, sàn, thanh đỡ ván và thanh ngang trung gian."
+      }
+     ]
+    },
+    {
+     "kind": "concepts",
+     "title": "Khái niệm và thuật ngữ chính",
+     "terms": [
+      {
+       "term": "Giàn giáo",
+       "meaning": "Kết cấu tạm thời, dùng làm lối đi lại, hoặc làm nơi người làm việc, hoặc dùng để đỡ vật liệu, thiết bị hoặc máy móc."
+      },
+      {
+       "term": "Scafftag (thẻ giàn giáo)",
+       "meaning": "Biện pháp đơn giản để cho biết giàn giáo có an toàn để sử dụng hay không, đồng thời cung cấp nhiều thông tin khác giúp ngăn ngừa quá tải. Hệ thống Scafftag được sử dụng duy nhất trên toàn công trường để thể hiện và ghi lại tính toàn vẹn kết cấu, lối đi lại và việc kiểm tra của từng giàn giáo."
+      },
+      {
+       "term": "Người có năng lực",
+       "meaning": "Đối với việc thực hiện bất kỳ công việc nào, là người đã đạt được — thông qua đào tạo, bằng cấp hoặc kinh nghiệm, hoặc kết hợp các yếu tố đó — kiến thức và kỹ năng cần thiết để thực hiện công việc đó một cách thành thạo."
+      },
+      {
+       "term": "Thợ giàn giáo có năng lực",
+       "meaning": "Người đã được đào tạo, có trình độ và tay nghề, được giao nhiệm vụ dựng, sửa đổi, tháo dỡ hoặc lắp đặt giàn giáo một cách an toàn. Công việc của thợ giàn giáo được thực hiện dưới sự giám sát của tổ trưởng giàn giáo. Thợ giàn giáo có trình độ phải hoàn thành khóa đào tạo đã được phê duyệt trong lĩnh vực này."
+      },
+      {
+       "term": "Tổ trưởng giàn giáo",
+       "meaning": "Người đã được đào tạo, có trình độ và kinh nghiệm, được giao nhiệm vụ giám sát việc dựng, sửa đổi, tháo dỡ hoặc lắp đặt giàn giáo một cách an toàn. Tổ trưởng giàn giáo phải hoàn thành khóa đào tạo nâng cao đã được phê duyệt trong lĩnh vực này."
+      },
+      {
+       "term": "Kiểm tra viên giàn giáo",
+       "meaning": "Nhân viên được Quản lý khu vực lựa chọn và được đào tạo chính thức trong khóa học chuyên môn và thực hành về giàn giáo, chủ yếu về Hệ thống kiểm tra và gắn thẻ giàn giáo."
+      },
+      {
+       "term": "VOC — Xác minh năng lực (Verification of Competency)",
+       "meaning": "Việc xác minh người lao động có năng lực thực hiện công tác giàn giáo trước khi bắt đầu làm việc tại công trường; đánh giá trình độ và năng lực thực hiện theo Chương trình Đào tạo về việc làm và HSSE (LNG-0210)."
+      },
+      {
+       "term": "WLL — Tải trọng làm việc cho phép (Working Load Limit)",
+       "meaning": "Tải trọng làm việc cho phép của giàn giáo và cấu kiện. Không được chất tải giàn giáo vượt quá tải trọng làm việc dự kiến cho giàn giáo đó và như ghi trên Scafftag đính kèm."
+      },
+      {
+       "term": "Cấp tải trọng sàn làm việc",
+       "meaning": "Rất nhẹ 0,75 kN/m²; nhẹ 1,5 kN/m²; thông thường 2 kN/m²; nặng 3 kN/m². Giàn giáo có tải trọng vượt quá 3 kN/m² phải là giàn giáo được thiết kế bởi kỹ sư."
+      },
+      {
+       "term": "Lan can, thanh giữa, ván chắn chân",
+       "meaning": "Mọi giàn giáo phải được trang bị bảo vệ mép gồm lan can ở độ cao tối thiểu 950 mm tính từ sàn giàn giáo, thanh giữa đặt dưới lan can và trên ván chắn chân để giới hạn khe hở tối đa 470 mm. Ván chắn chân phải cao tối thiểu 150 mm."
+      }
+     ],
+     "body": "",
+     "images": [
+      {
+       "kind": "proc",
+       "file": "S-000-1654-0400V_A_0010",
+       "n": 1,
+       "caption": "Hình II trong tài liệu gốc — Phụ kiện giàn giáo: khóa nối xoay (trái) và chốt nối (phải)."
+      },
+      {
+       "kind": "proc",
+       "file": "S-000-1654-0400V_A_0010",
+       "n": 2,
+       "caption": "Hình III trong tài liệu gốc — Phụ kiện giàn giáo (tiếp theo): chốt giằng (trái) và khóa nối ống bọc (phải)."
+      }
+     ]
+    },
+    {
+     "kind": "steps",
+     "title": "Quy trình từng bước — đủ 7 bước theo lưu đồ",
+     "mode": "steps",
+     "items": [
+      {
+       "n": 1,
+       "title": "Trình độ và đánh giá năng lực",
+       "detail": "Việc đánh giá trình độ và năng lực của người lao động tham gia dựng, sửa đổi và tháo dỡ giàn giáo phải thực hiện theo Chương trình Đào tạo về việc làm và HSSE, mã tài liệu: S-000-1654-0210V. Trong trường hợp không có năng lực theo tiêu chuẩn địa phương/quốc gia của Việt Nam, có thể sử dụng các tiêu chuẩn tương tự theo tham chiếu của Tiêu chuẩn Úc.",
+       "resp": "[cần bổ sung theo hồ sơ dự án]"
+      },
+      {
+       "n": 2,
+       "title": "Đánh giá rủi ro",
+       "detail": "Phải tiến hành đánh giá rủi ro cho mọi hoạt động theo kế hoạch có yêu cầu làm việc trên cao, và đánh giá phải xét các yếu tố như: Các mối nguy liên quan đến phạm vi công việc. Mệt mỏi (môi trường làm việc và xã hội).",
+       "resp": "[cần bổ sung theo hồ sơ dự án]"
+      },
+      {
+       "n": 3,
+       "title": "Dựng và tháo dỡ",
+       "detail": "Khi thực tế cho phép, việc dựng và tháo dỡ giàn giáo phải được thực hiện bằng phương pháp tuần tự (sequential method) nhằm ngăn ngừa ngã cho thành viên trong đội. Tối thiểu 4 tầng nâng đầu tiên (8 m tính từ mặt đất/mặt sàn) của giàn giáo đang dựng và 4 tầng nâng cuối cùng của giàn giáo đang tháo dỡ phải được hoàn thành bằng phương pháp dựng/tháo dỡ tuần tự.",
+       "resp": "[cần bổ sung theo hồ sơ dự án]"
+      },
+      {
+       "n": 4,
+       "title": "Bàn giao",
+       "detail": "Giám sát giàn giáo chịu trách nhiệm bảo đảm các nội dung sau trước khi bàn giao giàn giáo cho người sử dụng: Giàn giáo tuân thủ mọi bản vẽ thiết kế và/hoặc quy định kỹ thuật cho giàn giáo cụ thể đó. Giàn giáo tuân thủ các yêu cầu của tiêu chuẩn.",
+       "resp": "Giám sát giàn giáo"
+      },
+      {
+       "n": 5,
+       "title": "Quy trình thẻ giàn giáo (Scafftag) — Phụ lục 4",
+       "detail": "Hệ thống Scafftag, Phụ lục 7, được sử dụng duy nhất trên toàn công trường để thể hiện và ghi lại tính toàn vẹn kết cấu, lối đi lại và việc kiểm tra của từng giàn giáo. Giàn giáo đang thi công — trong quá trình thi công, Tổ trưởng giàn giáo hoặc Thợ giàn giáo có năng lực phải gắn giá đỡ Scafftag (STH) tại các điểm đi vào đã được phê duyệt của giàn giáo; giá đỡ Scafftag phải đặt ở vị trí dễ nhìn.",
+       "resp": "Giám sát"
+      },
+      {
+       "n": 6,
+       "title": "Kiểm tra",
+       "detail": "Giàn giáo phải được người có năng lực kiểm tra hằng tuần và Scafftag cùng Sổ đăng ký giàn giáo phải được ký hoặc cập nhật tương ứng. Kiểm tra hằng ngày cũng phải được tiến hành để bảo đảm giàn giáo phù hợp và an toàn cho người sử dụng trước khi sử dụng.",
+       "resp": "Giám sát"
+      },
+      {
+       "n": 7,
+       "title": "Sổ đăng ký",
+       "detail": "Phải duy trì sổ đăng ký mọi giàn giáo đã dựng trên công trường. Mỗi giàn giáo phải được xác định bằng một số hiệu riêng, và các lần kiểm tra hằng tuần được ghi theo từng giàn giáo trong sổ đăng ký.",
+       "resp": "[cần bổ sung theo hồ sơ dự án]"
+      }
+     ],
+     "body": "",
+     "note": "",
+     "sourceNote": "7 bước đầy đủ theo lưu đồ của tài liệu. Lưu ý đối chiếu: tiêu đề bước 5 ghi Phụ lục 4 theo lưu đồ, nhưng nội dung bước 5 nhắc tới Phụ lục 7, trong khi danh mục phụ lục tại §7 ghi Phụ lục 6 là mẫu thẻ và giá đỡ hệ thống Scafftag và Phụ lục 7 là sổ đăng ký giàn giáo.",
+     "images": [
+      {
+       "kind": "proc",
+       "file": "S-000-1654-0400V_A_0010",
+       "n": 4,
+       "caption": "Phụ lục 1 trong tài liệu gốc — Ảnh minh họa bước dựng: sàn làm việc trung gian (ảnh gốc, trang 26)."
+      },
+      {
+       "kind": "proc",
+       "file": "S-000-1654-0400V_A_0010",
+       "n": 8,
+       "caption": "Phụ lục 1 trong tài liệu gốc — Ảnh minh họa bước tháo dỡ (ảnh gốc, trang 27)."
+      }
+     ]
+    },
+    {
+     "kind": "roles",
+     "title": "Vai trò và trách nhiệm",
+     "groups": [
+      {
+       "role": "Giám đốc Dự án của Nhà thầu",
+       "duties": [
+        "Chịu trách nhiệm thực hiện quy trình này và hiệu quả làm việc của đội ngũ dưới quyền giám sát của mình.",
+        "Bảo đảm có hệ thống để thiết bị và cấu kiện giàn giáo đưa vào công trường được phê duyệt và kiểm tra trước khi sử dụng.",
+        "Bảo đảm thiết bị, cấu kiện giàn giáo và người sử dụng được đào tạo phù hợp và được xác minh có năng lực trước khi bắt đầu làm việc tại công trường; bố trí thợ giàn giáo đã được đào tạo và có năng lực."
+       ],
+       "source": ""
+      },
+      {
+       "role": "Giám đốc Thi công của Nhà thầu",
+       "duties": [
+        "Bảo đảm tuân thủ đầy đủ các yêu cầu của tài liệu này đối với các khu vực thi công thuộc quyền kiểm soát trực tiếp của mình."
+       ],
+       "source": ""
+      },
+      {
+       "role": "Giám đốc HSSE công trường của Nhà thầu",
+       "duties": [
+        "Kiểm tra (audit) và giám sát việc tuân thủ quy trình này; xác định các hành động khắc phục cần thiết.",
+        "Xem xét việc báo cáo và điều tra mọi sự cố liên quan đến việc sử dụng thiết bị và cấu kiện giàn giáo xảy ra tại công trường."
+       ],
+       "source": ""
+      },
+      {
+       "role": "Giám đốc Dự án của Nhà thầu phụ",
+       "duties": [
+        "Bảo đảm các biện pháp kiểm soát theo quy trình này được thực hiện đối với mọi công việc thuộc quyền kiểm soát của mình.",
+        "Kiểm tra và giám sát việc tuân thủ quy trình này; bảo đảm nhân sự có năng lực thực hiện vai trò được giao và được đào tạo đầy đủ."
+       ],
+       "source": ""
+      },
+      {
+       "role": "Giám sát của Nhà thầu phụ",
+       "duties": [
+        "Tiến hành kiểm tra thường xuyên tại nơi làm việc và bảo đảm tuân thủ quy trình này; tổ chức họp đầu ca hằng ngày theo yêu cầu.",
+        "Xác minh việc sử dụng, bảo trì và bảo quản thiết bị giàn giáo theo khuyến nghị của nhà sản xuất và yêu cầu của Nhà thầu tại công trường.",
+        "Xác minh các phiếu kiểm tra trước khi bắt đầu ca được hoàn thành và đưa thiết bị ra khỏi sử dụng khi phát hiện hạng mục không phù hợp; sắp xếp đào tạo năng lực và xác minh năng lực cho nhân sự."
+       ],
+       "source": ""
+      },
+      {
+       "role": "Giám sát giàn giáo của Nhà thầu phụ",
+       "duties": [
+        "Điều phối công tác giàn giáo thuộc quyền chỉ đạo của mình; kiểm tra hệ thống kiểm tra và kiểm soát giàn giáo đối với giàn giáo tiêu chuẩn; kiểm tra việc kiểm tra vật tư tại các khu vực bảo quản.",
+        "Đào tạo an toàn cho người sử dụng cuối về sử dụng giàn giáo an toàn tại công trường, bao gồm việc kiểm tra ngày kiểm tra còn hiệu lực và chưa quá thời hạn 2 tuần.",
+        "Chịu trách nhiệm bảo đảm các nội dung kiểm tra trước khi bàn giao giàn giáo cho người sử dụng (bước 4 của lưu đồ)."
+       ],
+       "source": ""
+      },
+      {
+       "role": "Kiểm tra viên giàn giáo",
+       "duties": [
+        "Kiểm tra và gắn thẻ (Scafftag) cho mọi giàn giáo trước khi đưa vào sử dụng; kiểm tra tối thiểu mỗi tuần một lần và sau bất kỳ điều kiện thời tiết bất lợi nào.",
+        "Điền Thẻ Xanh (Green Card) sau khi kiểm tra đạt yêu cầu và điền sổ đăng ký giàn giáo với cùng thông tin như trên Scafftag."
+       ],
+       "source": ""
+      },
+      {
+       "role": "Tổ trưởng giàn giáo / Thợ giàn giáo có năng lực",
+       "duties": [
+        "Dựng, sửa đổi và tháo dỡ giàn giáo; gắn giá đỡ Scafftag tại các điểm đi vào đã được phê duyệt trong quá trình thi công.",
+        "Kiểm tra mọi cấu kiện giàn giáo trước khi dựng, sửa đổi, sửa chữa và tháo dỡ; gắn thẻ ngừng sử dụng cho cấu kiện khiếm khuyết và báo cáo cho giám sát."
+       ],
+       "source": ""
+      },
+      {
+       "role": "Nhân sự của Nhà thầu phụ (người sử dụng giàn giáo)",
+       "duties": [
+        "Tuân thủ các yêu cầu của quy trình này, Biện pháp thi công (WMS) và Phân tích an toàn công việc (JSA).",
+        "Tiến hành kiểm tra đầu ca hằng ngày; trước khi bắt đầu làm việc trên bất kỳ giàn giáo nào phải kiểm tra bằng mắt giàn giáo và Scafftag, xác định lan can, ván chắn chân, ván sàn và lưới chắn đã đúng vị trí và giàn giáo an toàn để làm việc.",
+        "Gắn thẻ giàn giáo Ngừng sử dụng nếu giàn giáo không an toàn hoặc không phù hợp và báo cáo mọi khiếm khuyết cho giám sát của mình."
+       ],
+       "source": ""
+      }
+     ],
+     "points": [],
+     "body": "",
+     "note": "Theo lưu đồ: người chịu trách nhiệm được ghi rõ ở bước 4 (Giám sát giàn giáo) và bước 5, 6 (Giám sát); bước 1, 2, 3 và 7 chưa ghi người chịu trách nhiệm — ghi đúng [cần bổ sung theo hồ sơ dự án]. Người yêu cầu và người phê duyệt chưa được ghi ở cả 7 bước — ghi đúng [cần bổ sung theo hồ sơ dự án], không suy diễn vai trò.",
+     "images": [
+      {
+       "kind": "proc",
+       "file": "S-000-1654-0400V_A_0010",
+       "n": 12,
+       "caption": "Phụ lục 2 trong tài liệu gốc — Neo xuyên tường cho giàn giáo độc lập có neo: chêm lót cố định, giằng thanh dọc, neo cố định bằng khóa nối góc vuông đặt sát mép cửa sổ."
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "Tình huống huấn luyện",
+     "label": "Ví dụ huấn luyện — số liệu minh họa, không phải hồ sơ thật của dự án",
+     "story": "Buổi sáng, tổ trưởng giàn giáo đến kiểm tra một giàn giáo vừa dựng xong để bàn giao cho đội thi công làm việc trên cao. Thẻ Scafftag tại lối vào vẫn ghi trạng thái đang thi công, chưa có chữ ký kiểm tra hằng tuần, và một tầng nâng phía dưới chưa lắp đủ thanh giữa. Đội thi công đã tập trung dưới chân giàn giáo, chờ lên làm việc.",
+     "questions": [
+      "Tổ trưởng giàn giáo có được bàn giao giàn giáo này cho đội thi công không? Vì sao?",
+      "Những gì phải hoàn thành và ghi lại trước khi giàn giáo được dùng?"
+     ],
+     "answer": "Không được bàn giao. Theo LNG-0400, Giám sát giàn giáo phải bảo đảm giàn giáo tuân thủ bản vẽ thiết kế và tiêu chuẩn trước khi bàn giao; Scafftag phải thể hiện đúng trạng thái và được ký, cập nhật sau kiểm tra; giàn giáo phải được người có năng lực kiểm tra hằng tuần và kiểm tra hằng ngày trước khi sử dụng, ghi vào sổ đăng ký theo số hiệu riêng. Tổ trưởng dừng việc, yêu cầu hoàn thiện thanh giữa, kiểm tra và cập nhật Scafftag rồi mới bàn giao.",
+     "images": [
+      {
+       "kind": "proc",
+       "file": "S-000-1654-0400V_A_0010",
+       "n": 16,
+       "caption": "Phụ lục 6 trong tài liệu gốc — Giá đỡ Scafftag (trái) và tấm chèn cấm (phải) với dòng chữ “SCAFFTAG — PROHIBITION NOTICE — DO NOT USE SCAFFOLD” (Cấm sử dụng giàn giáo)."
+      }
+     ]
+    },
+    {
+     "kind": "check-forms",
+     "title": "Lỗi thường gặp và kiểm tra",
+     "questions": [
+      {
+       "q": "Theo LNG-0400, giàn giáo phải được kiểm tra hằng tuần bởi ai, và kết quả ghi ở đâu?",
+       "options": [
+        "Người có năng lực kiểm tra; Scafftag và sổ đăng ký được ký hoặc cập nhật tương ứng",
+        "Bất kỳ công nhân nào; ghi vào sổ tay cá nhân",
+        "Chỉ Giám đốc HSSE; ghi vào biên bản họp",
+        "Tổ trưởng giàn giáo kiểm tra miệng, không cần ghi"
+       ],
+       "answer": 0,
+       "explain": "Căn cứ LNG-0400 bước 6 và §6.7: giàn giáo phải được người có năng lực kiểm tra hằng tuần và Scafftag cùng sổ đăng ký giàn giáo phải được ký hoặc cập nhật tương ứng."
+      },
+      {
+       "q": "Theo LNG-0400, thông tin trên Scafftag phải được cập nhật khi nào?",
+       "options": [
+        "Mỗi 7 ngày một lần",
+        "Bất cứ khi nào giàn giáo được sửa đổi",
+        "Sau các lần kiểm tra tiếp theo thời tiết khắc nghiệt",
+        "Tất cả các trường hợp trên"
+       ],
+       "answer": 3,
+       "explain": "Căn cứ LNG-0400 §5.13 và §6.6: thông tin giàn giáo phải được cập nhật trên Scafftag mỗi 7 ngày một lần, bất cứ khi nào giàn giáo được sửa đổi, và sau các lần kiểm tra tiếp theo thời tiết khắc nghiệt."
+      },
+      {
+       "q": "Theo LNG-0400, 4 tầng nâng đầu tiên (8 m) khi dựng giàn giáo và 4 tầng nâng cuối cùng khi tháo dỡ phải được hoàn thành bằng phương pháp nào?",
+       "options": [
+        "Phương pháp tuần tự (sequential method)",
+        "Phương pháp tự do, tùy thợ giàn giáo",
+        "Dựng từ trên xuống dưới",
+        "Chỉ cần dây đai an toàn, không cần phương pháp riêng"
+       ],
+       "answer": 0,
+       "explain": "Căn cứ LNG-0400 bước 3 và §6.4: tối thiểu 4 tầng nâng đầu tiên (8 m tính từ mặt đất/mặt sàn) của giàn giáo đang dựng và 4 tầng nâng cuối cùng của giàn giáo đang tháo dỡ phải được hoàn thành bằng phương pháp dựng/tháo dỡ tuần tự."
+      }
+     ],
+     "forms": [
+      {
+       "name": "Mẫu thẻ Scafftag",
+       "file": "assets/forms/S-000-1654-0400-Form-01-mau-the-scafftag.docx",
+       "note": "PL6 (tr. 32)"
+      },
+      {
+       "name": "Sổ đăng ký giàn giáo + danh mục kiểm tra hằng tuần",
+       "file": "assets/forms/S-000-1654-0400-Form-02-so-dang-ky-gian-giao-kiem-tra-hang-tuan.docx",
+       "note": "PL7 (tr. 33–34)"
+      }
+     ],
+     "formsNote": "",
+     "mistakes": [
+      "Đưa giàn giáo vào sử dụng khi chưa bàn giao, Scafftag còn ghi trạng thái đang thi công, hoặc chưa có chữ ký kiểm tra hằng tuần.",
+      "Không dựng hoặc tháo dỡ bằng phương pháp tuần tự ở 4 tầng nâng đầu tiên (8 m) và 4 tầng nâng cuối cùng.",
+      "Chất tải vượt cấp tải trọng ghi trên Scafftag; giàn giáo vượt 3 kN/m² mà không có thiết kế của kỹ sư.",
+      "Dùng cấu kiện hư hỏng hoặc khiếm khuyết; dùng ván nứt tách quá 300 mm tính từ đầu ván, ván mục hoặc cong vênh quá 12 mm; trộn ống nhôm với ống thép hoặc phụ kiện thép.",
+      "Leo cột đứng của giàn giáo hoặc dùng các thanh ngang làm chỗ đặt chân thay cho lối đi lại đã được phê duyệt.",
+      "Lên làm việc mà không kiểm tra bằng mắt giàn giáo và Scafftag trước; không kiểm tra ngày kiểm tra còn hiệu lực.",
+      "Ném thiết bị hoặc thả bất cứ thứ gì từ trên cao xuống trong quá trình dựng giàn giáo."
+     ],
+     "body": "",
+     "images": [
+      {
+       "kind": "proc",
+       "file": "S-000-1654-0400V_A_0010",
+       "n": 3,
+       "caption": "Hình IV trong tài liệu gốc — Phụ kiện giàn giáo (tiếp theo): tấm đế chân cột, tấm đế chân cột điều chỉnh được, khóa nối góc vuông, khóa nối đa năng, khóa nối putlog, khóa nối giằng."
+      }
+     ]
+    },
+    {
+     "kind": "close-doc",
+     "title": "Điểm cần nhớ",
+     "points": [
+      "Chỉ thợ giàn giáo đã được đào tạo, có năng lực mới được dựng, sửa đổi và tháo dỡ giàn giáo; thợ giàn giáo có chứng chỉ phải luôn mang theo giấy phép bên mình và xuất trình khi được yêu cầu.",
+      "Không lên làm việc trên giàn giáo khi Scafftag còn ghi đang thi công hoặc gắn tấm chèn cấm — kiểm tra bằng mắt giàn giáo và Scafftag trước mỗi lần sử dụng.",
+      "Dựng và tháo dỡ bằng phương pháp tuần tự ở 4 tầng nâng đầu tiên (8 m) và 4 tầng nâng cuối cùng; không leo cột đứng, không dùng thanh ngang làm chỗ đặt chân.",
+      "Kiểm tra hằng tuần bởi người có năng lực, kiểm tra hằng ngày trước khi sử dụng; cập nhật Scafftag mỗi 7 ngày, khi sửa đổi và sau thời tiết khắc nghiệt.",
+      "Mỗi giàn giáo có một số hiệu riêng; mọi lần kiểm tra hằng tuần được ghi theo từng giàn giáo trong sổ đăng ký; không chất tải vượt cấp tải trọng ghi trên Scafftag."
+     ],
+     "next": "Hoàn thành đánh giá năng lực theo Chương trình Đào tạo về việc làm và HSSE (LNG-0210) và thực hành lắp, kiểm tra, gắn thẻ giàn giáo đạt trước khi làm công tác giàn giáo; học LNG-0510 Quy trình làm việc trên cao trước khi làm việc trên giàn giáo.",
+     "detailLink": "nsrp:0400",
+     "refresher": "Ôn tập sau 6 tháng.",
+     "links": [],
+     "images": [
+      {
+       "kind": "proc",
+       "file": "S-000-1654-0400V_A_0010",
+       "n": 6,
+       "caption": "Phụ lục 1 trong tài liệu gốc — Ảnh minh họa bước dựng tầng nâng tiếp theo (ảnh gốc, trang 27)."
+      }
+     ]
+    }
+   ],
+   "docCode": "S-000-1654-0400V_A_0010"
+  },
+  {
+   "id": "NSRP-0510",
+   "code": "LNG-0510",
+   "title": "Quy trình làm việc trên cao",
+   "group": "Công tác nguy cơ cao",
+   "module": "M3",
+   "audience": "CN làm việc trên cao, TT/GS",
+   "duration": "4 giờ",
+   "format": "LH 2 giờ + TH 2 giờ (móc nối 100% — 100% Tie Off, kiểm tra dây đai, điểm neo)",
+   "assessment": "Kiểm tra viết + thao tác móc nối và kiểm tra thiết bị chống rơi đạt",
+   "refresher": "6 tháng",
+   "pptx": "assets/decks/LNG-0510-quy-trinh-lam-viec-tren-cao.pptx",
+   "pptxBytes": 1281509,
+   "pptxSlides": 15,
+   "slides": [
+    {
+     "kind": "cover-doc",
+     "title": "LNG-0510 · Quy trình làm việc trên cao",
+     "subtitle": "",
+     "meta": [
+      "Nhóm: Công tác nguy cơ cao · Mô-đun M3",
+      "Đối tượng: CN làm việc trên cao, TT/GS",
+      "Thời lượng: 4 giờ",
+      "Hình thức: LH 2 giờ + TH 2 giờ (móc nối 100% — 100% Tie Off, kiểm tra dây đai, điểm neo)",
+      "Ôn tập: 6 tháng",
+      "Đánh giá: Kiểm tra viết + thao tác móc nối và kiểm tra thiết bị chống rơi đạt"
+     ],
+     "images": [
+      {
+       "kind": "training",
+       "file": "0510-cover-lam-viec-tren-cao.jpg",
+       "caption": "Ảnh minh họa (nguồn: Wikimedia Commons) — Công nhân mang dây đai an toàn toàn thân làm việc trên cao, tay giữ dây cứu sinh khi lắp dựng kết cấu.",
+       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Residential_construction_fall_arrest_(9253628909).jpg"
+      }
+     ]
+    },
+    {
+     "kind": "purpose",
+     "title": "Mục đích của quy trình",
+     "body": "Tài liệu này mô tả các yêu cầu HSSE tối thiểu về thực hành làm việc an toàn và tiêu chuẩn thiết bị/dụng cụ phải được Nhà thầu và các Nhà thầu phụ tuân thủ và thực thi. Quy trình này phải được Quản lý HSSE Công trường của Nhà thầu rà soát ít nhất hằng năm để bảo đảm phù hợp với điều kiện hiện tại của công trường và phản ánh các kỳ vọng tối thiểu của Chủ đầu tư.",
+     "points": [],
+     "consequences": [
+      "Rơi từ trên cao — tai nạn do rơi từ trên cao thường có tính chất nghiêm trọng và trong nhiều trường hợp dẫn đến tử vong; ở nhiều nước, rơi từ trên cao là nguyên nhân gây tử vong hàng đầu trong ngành xây dựng.",
+      "Vật rơi từ trên cao gây thương tích cho người làm việc hoặc đi qua phía dưới.",
+      "Rơi qua lỗ mở, cạnh và mép không được bảo vệ trên sàn công tác, lối đi và mái.",
+      "Rơi khi lên hoặc xuống thang, giàn giáo, hoặc khi làm việc trên cao trong mưa lớn, gió mạnh hay giông bão."
+     ],
+     "legalNote": "Thẻ an toàn lao động có thời hạn 2 năm theo Nghị định 44/2016/NĐ-CP được sửa đổi bởi Nghị định 140/2018/NĐ-CP.",
+     "note": "",
+     "scope": "Phạm vi của quy trình: làm việc trên cao và phòng ngừa vật rơi.",
+     "audience": "CN làm việc trên cao, TT/GS — chỉ bố trí giám sát và người lao động có năng lực, có kinh nghiệm thực hiện công việc trên cao.",
+     "images": [
+      {
+       "kind": "training",
+       "file": "0510-purpose-luoi-bao-che.jpg",
+       "caption": "Ảnh minh họa (nguồn: Wikimedia Commons) — Tòa nhà đang thi công được bao che bằng lưới chắn an toàn chống vật rơi.",
+       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Immeuble_building_safety_net_filet_protection.jpg"
+      }
+     ]
+    },
+    {
+     "kind": "concepts",
+     "title": "Khái niệm và thuật ngữ chính",
+     "terms": [
+      {
+       "term": "Làm việc trên cao (Work at Height — WAH)",
+       "meaning": "Bất kỳ công việc nào thực hiện trên cao (không phân biệt độ cao) mà từ đó có nguy cơ rơi ngã và bị thương do hậu quả của cú rơi."
+      },
+      {
+       "term": "Dây đai an toàn toàn thân (Full Body Harness)",
+       "meaning": "Các dây đai có thể cố định quanh người lao động theo cách phân bổ lực hãm rơi lên ít nhất đùi, khung chậu, thắt lưng, ngực và vai, có phương tiện để gắn vào các bộ phận khác của hệ thống chống rơi cá nhân."
+      },
+      {
+       "term": "Dây cứu sinh (Lifeline)",
+       "meaning": "Bộ phận gồm một sợi dây linh hoạt để nối với điểm neo ở một đầu và treo thẳng đứng (dây cứu sinh thẳng đứng), hoặc để nối với các điểm neo ở cả hai đầu và căng ngang (dây cứu sinh ngang), dùng làm phương tiện nối các bộ phận khác của hệ thống bảo vệ chống rơi cá nhân với điểm neo."
+      },
+      {
+       "term": "Điểm neo (Anchorage)",
+       "meaning": "Điểm gắn chắc chắn cho dây cứu sinh, dây nối hoặc thiết bị giảm chấn."
+      },
+      {
+       "term": "Móc nối 100% (100% Tie Off)",
+       "meaning": "Việc mang và sử dụng dây đai an toàn toàn thân lắp dây nối đôi và một bộ giảm chấn duy nhất, giúp người mang di chuyển mà vẫn luôn được buộc chắc chắn, là bắt buộc khi làm việc hoặc di chuyển tại vị trí trên cao và tại nơi không có biện pháp phòng ngừa rơi ngã chính."
+      },
+      {
+       "term": "Phòng ngừa rơi ngã chính (Primary Fall Prevention)",
+       "meaning": "Loại bỏ nguy cơ rơi ngã bằng cách sử dụng hệ thống lan can bảo vệ, sàn nâng người, giàn giáo hoặc phương pháp làm việc thay thế như lắp ráp trước ở mặt đất."
+      },
+      {
+       "term": "Bảo vệ chống rơi thứ cấp (Secondary Fall Protection)",
+       "meaning": "Sử dụng thiết bị chống rơi làm biện pháp dự phòng cho hệ thống phòng ngừa rơi ngã chính hoặc khi không có hệ thống phòng ngừa rơi ngã chính."
+      },
+      {
+       "term": "Hệ thống bảo vệ chống rơi cá nhân",
+       "meaning": "Hệ thống dùng để hãm người lao động khi rơi từ tầng làm việc. Hệ thống gồm điểm neo, bộ nối, dây đai an toàn toàn thân, dây nối hấp thụ xung kích và có thể gồm thiết bị giảm chấn, dây cứu sinh hoặc sự kết hợp phù hợp của các bộ phận này."
+      },
+      {
+       "term": "Dây cứu sinh tự thu (Self Retracting Lifeline)",
+       "meaning": "Thiết bị giảm chấn chứa dây quấn trên trống, có thể rút ra chậm hoặc thu lại vào trống dưới lực căng nhẹ trong quá trình di chuyển bình thường của người lao động, và sau khi bắt đầu rơi sẽ tự động khóa trống và hãm cú rơi. Dây cứu sinh tự thu phải được gắn trực tiếp vào dây đai an toàn toàn thân, không được gắn vào dây nối hấp thụ xung kích."
+      },
+      {
+       "term": "Lưới an toàn",
+       "meaning": "Hệ thống lưới an toàn có thể được dùng làm phương pháp bảo vệ chống rơi thứ cấp khi thấy không khả thi hoặc không thể dùng các hình thức bảo vệ chống rơi thứ cấp khác."
+      },
+      {
+       "term": "Lan can, thanh giữa, tấm chắn chân",
+       "meaning": "Lan can phải cao từ 950 mm đến 1.050 mm và tấm chắn chân cao tối thiểu 150 mm. Trong khoảng giữa đỉnh tấm chắn chân và lan can, phải lắp thanh giữa sao cho không có khe hở nào vượt quá 470 mm."
+      },
+      {
+       "term": "Móc cài (Snaphook) — chỉ dùng loại có khóa",
+       "meaning": "Móc cài chỉ cho phép sử dụng loại móc cài khóa có lẫy tự đóng, luôn đóng và khóa cho đến khi được mở khóa và ấn mở để nối. Móc cài không khóa bị cấm tuyệt đối cho mục đích phòng ngừa và bảo vệ chống rơi."
+      }
+     ],
+     "body": "",
+     "images": [
+      {
+       "kind": "training",
+       "file": "0510-concepts-day-dai-toan-than.jpg",
+       "caption": "Ảnh minh họa (nguồn: Wikimedia Commons) — Công nhân mang dây đai an toàn toàn thân vừa vặn đúng cách: dây vai, dây đùi và vòng chữ D sau lưng.",
+       "sourceUrl": "https://commons.wikimedia.org/wiki/File:L-14-06-05-A.098-_A_Clark_Construction_worker_models_a_properly-fitted_safety_harness_at_the_National_Museum_of_African_American_History_stand_down_in_Washington,_D.C._(14352037252).jpg"
+      }
+     ]
+    },
+    {
+     "kind": "steps",
+     "title": "Yêu cầu chính theo cụm chủ đề",
+     "mode": "topics",
+     "items": [
+      {
+       "n": 1,
+       "title": "Lập kế hoạch, JSA và kế hoạch cứu hộ trước",
+       "detail": "Tránh làm việc trên cao nếu có thể thực hiện công việc một cách an toàn và hợp lý mà không phải làm việc trên cao. Bảo đảm mọi công việc trên cao được lập kế hoạch đúng đắn, giám sát phù hợp và thực hiện một cách an toàn. Lập kế hoạch ứng phó khẩn cấp và cứu hộ. Bản thuyết minh phương pháp làm việc và Phân tích an toàn công việc (JSA) cho việc lắp dựng kết cấu thép, giàn giáo và tòa nhà hoặc các kết cấu cao khác phải được Nhà thầu phụ lập và trình cho Nhà thầu. Chỉ bố trí giám sát và người lao động có năng lực, có kinh nghiệm thực hiện công việc trên cao.",
+       "resp": "Nhà thầu phụ (lập JSA và kế hoạch ứng phó khẩn cấp); Quản lý HSE của Nhà thầu và Giám đốc Công trường (phê duyệt kế hoạch ứng phó khẩn cấp)"
+      },
+      {
+       "n": 2,
+       "title": "Sàn làm việc, lối tiếp cận, lan can và che chắn lỗ mở",
+       "detail": "Khi làm việc tại vị trí trên cao mà có thể bị rơi, phải cung cấp và duy trì sàn làm việc và lối tiếp cận cứng chắc, an toàn. Sàn làm việc phải được bao quanh bằng lan can, thanh giữa và tấm chắn chân: lan can cao từ 950 mm đến 1.050 mm, tấm chắn chân cao tối thiểu 150 mm, thanh giữa lắp sao cho không có khe hở nào vượt quá 470 mm. Lỗ mở trên sàn công tác, lối đi và dầm sàn mà người lao động có thể rơi qua phải được che chắn chắc chắn, cố định chắc chắn để ngăn việc tháo dỡ trái phép và đánh dấu rõ ràng “HOLE BELOW” (phía dưới có lỗ hổng). Không được dùng dây thừng sợi tổng hợp hoặc sợi tự nhiên hay vật liệu tương tự có tính linh hoạt làm tay vịn; có thể dùng dây cáp thép đã căng hoặc vật liệu khác đã được phê duyệt.",
+       "resp": "[cần bổ sung theo hồ sơ dự án]"
+      },
+      {
+       "n": 3,
+       "title": "Móc nối 100% và dây đai an toàn",
+       "detail": "Việc mang và sử dụng dây đai an toàn toàn thân lắp dây nối đôi và một bộ giảm chấn duy nhất, giúp người mang di chuyển mà vẫn luôn được buộc chắc chắn, là bắt buộc khi làm việc hoặc di chuyển tại vị trí trên cao và tại nơi không có biện pháp phòng ngừa rơi ngã chính. Phải bố trí dây cứu sinh tại nơi không có khung cứng như kết cấu, tay vịn, điểm neo để móc dây đai an toàn. Nhân sự lắp dựng kết cấu thép dạng khung phải duy trì 100% biện pháp phòng ngừa và bảo vệ chống rơi bằng cách sử dụng hệ thống bảo vệ chống rơi cá nhân, dây cứu sinh tự thu, móc nối và sàn nâng người.",
+       "resp": "Người lao động (mang và sử dụng dây đai, móc nối)"
+      },
+      {
+       "n": 4,
+       "title": "Dây cứu sinh và điểm neo",
+       "detail": "Dây cứu sinh chỉ được dùng cho mục đích bảo vệ chống rơi, không dùng cho bất kỳ mục đích nào khác; phải được bảo vệ chống bị cắt hoặc mài mòn. Dây cứu sinh phải được Người có năng lực kiểm tra ít nhất hằng tuần. Dây cứu sinh thẳng đứng phải có cường độ phá hủy tối thiểu ít nhất 2.268 kg. Dây cứu sinh ngang phải được thiết kế và tính toán để duy trì hệ số an toàn ít nhất là hai (2). Thiết bị dây cứu sinh tự thu phải được gắn vào điểm neo có khả năng chịu tải 2.268 kg hoặc được thiết kế và lắp đặt như một phần của hệ thống chống rơi duy trì hệ số an toàn bằng hai (2); phải được cố định bằng tối thiểu dây cáp thép 10 mm hoặc dây treo và ma-ní 12,5 mm, mã màu đỏ; không được dùng dây thừng để cố định các thiết bị này. Dây cứu sinh phải được lắp đặt và sử dụng dưới sự giám sát của người có trình độ; hệ thống đã được thiết kế kỹ thuật phải được kỹ sư chuyên nghiệp đã đăng ký của Nhà thầu phê duyệt.",
+       "resp": "Người có năng lực (kiểm tra hằng tuần); người có trình độ được chỉ định (giám sát lắp đặt); kỹ sư chuyên nghiệp đã đăng ký (phê duyệt thiết kế)"
+      },
+      {
+       "n": 5,
+       "title": "Lưới an toàn và kiểm tra thiết bị chống rơi",
+       "detail": "Hệ thống lưới an toàn có thể được dùng làm phương pháp bảo vệ chống rơi thứ cấp; lưới chỉ được lắp đặt bởi Ban Kết cấu/Giàn giáo hoặc người được ban này chỉ định, việc lắp đặt phải được người có trình độ được chỉ định giám sát; lưới phải được kiểm tra ít nhất hằng tuần và sau bất kỳ sự việc nào có thể ảnh hưởng đến tính toàn vẹn của hệ thống. Nhà thầu chịu trách nhiệm bảo đảm mọi thiết bị chống rơi, gồm dây đai, dây nối, dây cứu sinh và điểm neo, được kiểm tra hằng tháng để xác minh tính phù hợp cũng như đủ điều kiện sử dụng; thiết bị đủ điều kiện sử dụng phải được gắn thẻ để dễ nhận biết. Trước mỗi lần sử dụng, người lao động sẽ mang và sử dụng thiết bị phải kiểm tra bằng mắt dây đai an toàn, dây cứu sinh và dây nối.",
+       "resp": "Nhà thầu (kiểm tra thiết bị chống rơi hằng tháng); Ban Kết cấu/Giàn giáo (lắp đặt lưới an toàn); Người lao động (kiểm tra bằng mắt trước mỗi lần sử dụng)"
+      },
+      {
+       "n": 6,
+       "title": "Thang, cầu thang, đường dốc và lên/xuống an toàn",
+       "detail": "Khi lên hoặc xuống vị trí trên cao, mọi nhân sự phải sử dụng phương tiện phù hợp như cầu thang, thang, lối đi. Khi lên/xuống thang, phải quay mặt vào thang, luôn duy trì 3 điểm tiếp xúc (không được mang vật gì bằng tay). Không bao giờ leo lên và xuống khung giàn giáo (cột đứng), giằng chéo. Thang phải được cố định chắc chắn và dựng nghiêng 75 độ so với mặt ngang (tỉ lệ 1 trên 4); đầu thang phải cao hơn mặt sàn đến 1 mét; thang di động phải được cố định ở góc càng gần 75 độ càng tốt; chiều cao của thang phải nhỏ hơn 9 mét. Cầu thang hoặc đường dốc phải có chiều rộng hữu dụng từ 60 cm trở lên; độ dốc của cầu thang từ 20 đến 50 độ, tốt nhất là 30 đến 35 độ; đối với đường dốc có độ dốc vượt quá 15 độ, phải bố trí bậc và tay vịn; đối với cầu thang dài hơn 5 mét, phải bố trí chiếu nghỉ ít nhất mỗi 5 mét chiều cao. Thang chữ A hoặc giá đỡ chữ A chỉ dùng cho công việc nhẹ trong thời gian ngắn và chiều cao không được vượt quá 2 m; cấm tuyệt đối đứng trên 2 bậc trên cùng của thang chữ A.",
+       "resp": "Người lao động (lên/xuống đúng cách, duy trì 3 điểm tiếp xúc)"
+      },
+      {
+       "n": 7,
+       "title": "Thời tiết xấu, rào chắn và phòng ngừa vật rơi",
+       "detail": "Trong thời gian mưa lớn (50 mm/một giờ) hoặc gió mạnh (tốc độ gió trung bình 10 phút trên 12 m/giây), mọi công việc trên cao phải dừng lại. Mọi công việc ngoài trời phải dừng lại khi có cảnh báo giông bão. Các khu vực phía dưới và xung quanh nơi đang thực hiện công việc trên cao phải được khoanh lại để hạn chế người không được phép vào; biển cảnh báo như “Danger Overhead” (nguy hiểm phía trên đầu) phải được đặt tại các vị trí nổi bật dọc theo hàng rào chắn. Về nguyên tắc, cấm làm việc phía dưới nơi đang thực hiện công việc khác trên cao. Cấm tuyệt đối thả hoặc ném bất kỳ vật gì từ trên cao xuống; trong quá trình làm việc đó, phải bố trí người cảnh giới. Sàn công tác và lối đi tại vị trí trên cao phải luôn không có chướng ngại vật, vật liệu, dụng cụ có thể rơi; mọi mảnh vụn và phế liệu phải được dọn sạch hằng ngày khỏi vị trí trên cao.",
+       "resp": "[cần bổ sung theo hồ sơ dự án]"
+      }
+     ],
+     "body": "",
+     "note": "",
+     "sourceNote": "Tài liệu quy định yêu cầu theo chủ đề, không có trình tự bước duy nhất — slide này tóm tắt các yêu cầu chính theo cụm chủ đề ở chương 4 (17 mục về làm việc trên cao), chương 5 (phòng ngừa vật rơi) và chương 6 (ứng phó khẩn cấp). Các cụm không phải là trình tự thực hiện theo thứ tự.",
+     "images": [
+      {
+       "kind": "proc",
+       "file": "S-000-1654-0510V_A_0010",
+       "n": 0,
+       "caption": "Hình 1 trong tài liệu gốc — Đường dốc: sơ đồ minh họa đường dốc có tay vịn và bậc chống trượt (§4.16)."
+      }
+     ]
+    },
+    {
+     "kind": "roles",
+     "title": "Vai trò và trách nhiệm",
+     "groups": [
+      {
+       "role": "Nhà thầu",
+       "duties": [
+        "Bảo đảm mọi thiết bị chống rơi, gồm dây đai, dây nối, dây cứu sinh và điểm neo, được kiểm tra hằng tháng để xác minh tính phù hợp cũng như đủ điều kiện sử dụng; thiết bị đủ điều kiện sử dụng phải được gắn thẻ để dễ nhận biết.",
+        "Rà soát quy trình này ít nhất hằng năm thông qua Quản lý HSSE Công trường để bảo đảm phù hợp với điều kiện hiện tại của công trường."
+       ],
+       "source": ""
+      },
+      {
+       "role": "Nhà thầu phụ",
+       "duties": [
+        "Lập bản thuyết minh phương pháp làm việc và Phân tích an toàn công việc (JSA) cho việc lắp dựng kết cấu thép, giàn giáo và tòa nhà hoặc các kết cấu cao khác và trình cho Nhà thầu.",
+        "Lập kế hoạch ứng phó khẩn cấp trước mọi công việc trên cao để cứu hộ người bị rơi từ trên cao, bị kẹt trên cao hoặc bị ốm trên cao."
+       ],
+       "source": ""
+      },
+      {
+       "role": "Quản lý HSE của Nhà thầu",
+       "duties": [
+        "Phê duyệt kế hoạch ứng phó khẩn cấp khi làm việc trên cao cùng với Giám đốc Công trường.",
+        "Rà soát quy trình ít nhất hằng năm."
+       ],
+       "source": ""
+      },
+      {
+       "role": "Giám đốc Công trường",
+       "duties": [
+        "Phê duyệt kế hoạch ứng phó khẩn cấp khi làm việc trên cao cùng với Quản lý HSE của Nhà thầu.",
+        "Phê duyệt người có trình độ được chỉ định giám sát việc lắp đặt dây cứu sinh thẳng đứng."
+       ],
+       "source": ""
+      },
+      {
+       "role": "Người lao động",
+       "duties": [
+        "Mang và sử dụng dây đai an toàn toàn thân, móc nối 100% khi làm việc hoặc di chuyển tại vị trí trên cao nơi không có phòng ngừa rơi ngã chính.",
+        "Kiểm tra bằng mắt dây đai an toàn, dây cứu sinh và dây nối trước mỗi lần sử dụng.",
+        "Khi lên/xuống thang, quay mặt vào thang và luôn duy trì 3 điểm tiếp xúc; không leo khung giàn giáo, cột đứng, giằng chéo hoặc cấu kiện kết cấu thép."
+       ],
+       "source": ""
+      },
+      {
+       "role": "Người có năng lực",
+       "duties": [
+        "Kiểm tra dây cứu sinh ít nhất hằng tuần để bảo đảm tính toàn vẹn của hệ thống và thiết bị.",
+        "Kiểm tra hệ thống dây cứu sinh tự thu ít nhất hằng tuần và gắn thẻ kiểm tra lên thiết bị; kiểm tra mọi dây treo, dây cáp thép và ma-ní ít nhất hằng tháng."
+       ],
+       "source": ""
+      },
+      {
+       "role": "Người có trình độ được chỉ định / Kỹ sư chuyên nghiệp đã đăng ký",
+       "duties": [
+        "Giám sát việc lắp đặt, tháo dỡ và sử dụng dây cứu sinh; chỉ những người có trình độ được chỉ định và được phê duyệt mới được phép giám sát việc lắp đặt.",
+        "Kỹ sư chuyên nghiệp đã đăng ký của Nhà thầu phê duyệt mọi hệ thống dây cứu sinh đã được thiết kế kỹ thuật."
+       ],
+       "source": ""
+      },
+      {
+       "role": "Ban Kết cấu/Giàn giáo",
+       "duties": [
+        "Lắp đặt hệ thống lưới an toàn; việc lắp đặt phải được người có trình độ được chỉ định giám sát."
+       ],
+       "source": ""
+      }
+     ],
+     "points": [],
+     "body": "",
+     "note": "Tài liệu này không có lưu đồ nên không có bảng người chịu trách nhiệm / người yêu cầu / người phê duyệt theo từng bước; các vai trò trên lấy từ các mục trong toàn văn. Hai cụm chủ đề (sàn làm việc và lan can; thời tiết xấu và phòng ngừa vật rơi) không ghi rõ vai trò chịu trách nhiệm trong tài liệu — ghi đúng [cần bổ sung theo hồ sơ dự án], không suy diễn.",
+     "images": [
+      {
+       "kind": "generic",
+       "topic": "height",
+       "file": null,
+       "caption": "Ảnh minh họa chung — chủ đề làm việc trên cao."
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "Tình huống huấn luyện",
+     "label": "Ví dụ huấn luyện — số liệu minh họa, không phải hồ sơ thật của dự án",
+     "story": "Một công nhân đang lắp dựng kết cấu thép trên cao. Sàn làm việc tại vị trí của anh chưa có lan can đầy đủ. Anh mang dây đai an toàn toàn thân nhưng chỉ móc một dây nối vào một điểm neo tạm, dây nối còn lại để thõng. Khi cần di chuyển sang vị trí mới, anh tháo móc duy nhất ra trước rồi mới tìm điểm neo mới để móc vào — có một khoảnh khắc anh hoàn toàn không được móc nối vào bất cứ điểm neo nào.",
+     "questions": [
+      "Người công nhân đã vi phạm quy tắc nào khi di chuyển trên cao?",
+      "Cách làm đúng khi phải di chuyển giữa hai điểm neo là gì?"
+     ],
+     "answer": "Không được tháo móc duy nhất ra trước khi móc vào điểm neo mới. Theo LNG-0510 §4.6, người lao động phải mang dây đai an toàn toàn thân lắp dây nối đôi và một bộ giảm chấn duy nhất để khi di chuyển vẫn luôn được buộc chắc chắn: móc dây nối thứ hai vào điểm neo mới trước rồi mới tháo dây nối thứ nhất. Điểm neo phải là điểm gắn chắc chắn cho dây cứu sinh, dây nối hoặc thiết bị giảm chấn (§2); dây cứu sinh phải được bố trí tại nơi không có khung cứng, tay vịn hay điểm neo để móc dây đai. Người lao động dừng việc, báo giám sát để bố trí dây cứu sinh hoặc điểm neo đã được kiểm tra, và chỉ tiếp tục khi luôn được móc nối trong suốt quá trình di chuyển.",
+     "images": [
+      {
+       "kind": "training",
+       "file": "0510-example-moc-noi-100.jpg",
+       "caption": "Ảnh minh họa (tạo bằng AI) — Công nhân mang dây đai toàn thân với dây nối đôi: một móc đã gắn vào điểm neo, tay đang gắn móc thứ hai vào điểm neo tiếp theo — luôn được móc nối khi di chuyển (móc nối 100%).",
+       "source": "AI"
+      }
+     ]
+    },
+    {
+     "kind": "check-forms",
+     "title": "Lỗi thường gặp và kiểm tra",
+     "questions": [
+      {
+       "q": "Theo LNG-0510, khi nào bắt buộc mang dây đai an toàn toàn thân lắp dây nối đôi và một bộ giảm chấn duy nhất?",
+       "options": [
+        "Khi làm việc hoặc di chuyển tại vị trí trên cao và tại nơi không có biện pháp phòng ngừa rơi ngã chính",
+        "Chỉ khi làm việc trên mái dốc đứng",
+        "Chỉ khi gió trên 12 m/giây",
+        "Chỉ khi lắp dựng kết cấu thép"
+       ],
+       "answer": 0,
+       "explain": "Căn cứ LNG-0510 §4.6: việc mang và sử dụng dây đai an toàn toàn thân lắp dây nối đôi và một bộ giảm chấn duy nhất là bắt buộc khi làm việc hoặc di chuyển tại vị trí trên cao và tại nơi không có biện pháp phòng ngừa rơi ngã chính."
+      },
+      {
+       "q": "Theo LNG-0510, dây cứu sinh thẳng đứng phải có cường độ phá hủy tối thiểu bao nhiêu?",
+       "options": [
+        "1.000 kg",
+        "2.268 kg",
+        "3.500 kg",
+        "5.000 kg"
+       ],
+       "answer": 1,
+       "explain": "Căn cứ LNG-0510 §4.7.3: dây cứu sinh thẳng đứng phải có cường độ phá hủy tối thiểu ít nhất 2.268 kg."
+      },
+      {
+       "q": "Theo LNG-0510, mưa lớn bao nhiêu và gió mạnh bao nhiêu thì mọi công việc trên cao phải dừng lại?",
+       "options": [
+        "Mưa 30 mm/giờ hoặc gió trên 10 m/giây",
+        "Mưa 50 mm/giờ hoặc gió trên 12 m/giây",
+        "Mưa 80 mm/giờ hoặc gió trên 15 m/giây",
+        "Chỉ dừng khi có cảnh báo giông bão"
+       ],
+       "answer": 1,
+       "explain": "Căn cứ LNG-0510 §4.14: trong thời gian mưa lớn (50 mm/một giờ) hoặc gió mạnh (tốc độ gió trung bình 10 phút trên 12 m/giây), mọi công việc trên cao phải dừng lại; mọi công việc ngoài trời phải dừng lại khi có cảnh báo giông bão."
+      }
+     ],
+     "forms": [],
+     "formsNote": "Tài liệu này không có biểu mẫu riêng.",
+     "mistakes": [
+      "Tháo móc nối khi di chuyển giữa các điểm neo — vi phạm quy tắc móc nối 100%: phải luôn được buộc chắc chắn trong suốt quá trình di chuyển.",
+      "Dùng móc cài không khóa — bị cấm tuyệt đối cho mục đích phòng ngừa và bảo vệ chống rơi; chỉ dùng loại móc cài khóa có lẫy tự đóng.",
+      "Dùng dây thừng (sợi tổng hợp hoặc sợi tự nhiên) để cố định thiết bị dây cứu sinh tự thu — bị cấm; phải dùng dây cáp thép 10 mm hoặc dây treo và ma-ní 12,5 mm, mã màu đỏ.",
+      "Leo khung giàn giáo (cột đứng), giằng chéo hoặc cấu kiện kết cấu thép như cột và giằng chéo thay cho thang, cầu thang hoặc sàn nâng người.",
+      "Làm việc trên cao trong mưa lớn (50 mm/giờ), gió mạnh (trên 12 m/giây) hoặc khi có cảnh báo giông bão mà không dừng việc.",
+      "Không kiểm tra bằng mắt dây đai, dây nối và dây cứu sinh trước mỗi lần sử dụng; dây cứu sinh không được người có năng lực kiểm tra hằng tuần.",
+      "Thả hoặc ném vật từ trên cao xuống; làm việc phía dưới nơi đang làm việc trên cao mà không có tấm chắn bảo vệ hoặc sàn hứng.",
+      "Đứng trên 2 bậc trên cùng của thang chữ A; dùng thang chữ A cao quá 2 m hoặc cho công việc nặng, kéo dài thay cho giàn giáo."
+     ],
+     "body": "",
+     "images": [
+      {
+       "kind": "training",
+       "file": "0510-check-forms-kiem-tra-day-dai.jpg",
+       "caption": "Ảnh minh họa (nguồn: Wikimedia Commons) — Giám sát kiểm tra và gắn thẻ dây đai an toàn toàn thân của công nhân trước khi sử dụng.",
+       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Construction_worker_harness_(9253634989).jpg"
+      }
+     ]
+    },
+    {
+     "kind": "close-doc",
+     "title": "Điểm cần nhớ",
+     "points": [
+      "Tránh làm việc trên cao nếu có thể làm việc an toàn mà không phải làm việc trên cao; mọi công việc trên cao phải được lập kế hoạch, có JSA và có kế hoạch ứng phó khẩn cấp và cứu hộ trước khi bắt đầu.",
+      "Móc nối 100%: dây đai toàn thân + dây nối đôi + một bộ giảm chấn duy nhất — luôn được buộc chắc chắn, kể cả khi di chuyển giữa các điểm neo.",
+      "Lan can 950–1.050 mm, thanh giữa khe hở tối đa 470 mm, tấm chắn chân tối thiểu 150 mm; che chắn và gắn nhãn mọi lỗ mở; không dùng dây thừng làm tay vịn.",
+      "Kiểm tra bằng mắt thiết bị chống rơi trước mỗi lần sử dụng; dây cứu sinh được người có năng lực kiểm tra hằng tuần; thiết bị chống rơi được Nhà thầu kiểm tra hằng tháng và gắn thẻ.",
+      "Dừng mọi công việc trên cao khi mưa lớn 50 mm/giờ, gió trên 12 m/giây hoặc có cảnh báo giông bão; cấm thả hoặc ném vật từ trên cao; rào chắn và đặt biển cảnh báo phía dưới."
+     ],
+     "next": "Thực hành thao tác móc nối 100% và kiểm tra dây đai, dây nối, điểm neo đạt trước khi làm việc trên cao; học LNG-0400 Quy trình giàn giáo trước khi làm việc trên giàn giáo; tham khảo LNG-0130 Kế hoạch ứng phó khẩn cấp cho kế hoạch cứu hộ.",
+     "detailLink": "nsrp:0510",
+     "refresher": "Ôn tập sau 6 tháng.",
+     "links": [],
+     "images": [
+      {
+       "kind": "generic",
+       "topic": "height",
+       "file": null,
+       "caption": "Ảnh minh họa chung — chủ đề làm việc trên cao."
+      }
+     ]
+    }
+   ],
+   "docCode": "S-000-1654-0510V_A_0010"
+  }
+ ],
+ "common": [
+  {
+   "id": "IND-01",
+   "code": "IND-01",
+   "title": "Hội nhập công trường",
+   "group": "Đào tạo chung trước khi vào làm",
+   "module": "IND",
+   "audience": "Mọi người vào công trường (CN, TT/GS, HSSE, NT, QL)",
+   "duration": "4 giờ",
+   "format": "LH 4 giờ (nửa ngày, tổ chức hằng ngày)",
+   "assessment": "Kiểm tra viết đạt ≥ 80% + cấp thẻ ra vào",
+   "refresher": "Hằng năm",
+   "pptx": "assets/decks/IND-01-hoi-nhap-cong-truong.pptx",
+   "pptxBytes": 850557,
+   "pptxSlides": 13,
+   "slides": [
+    {
+     "kind": "cover-doc",
+     "title": "Hội nhập công trường",
+     "subtitle": "IND-01 · Đào tạo chung trước khi vào làm · Dự án LNG Nghi Sơn",
+     "meta": [
+      "Mã: IND-01 — Hội nhập công trường",
+      "Đối tượng: Mọi người vào công trường (CN, TT/GS, HSSE, NT, QL)",
+      "Thời lượng: 4 giờ (nửa ngày, tổ chức hằng ngày)",
+      "Đánh giá: Kiểm tra viết đạt ≥ 80% + cấp thẻ ra vào",
+      "Điều kiện: Hoàn thành IND-01 là điều kiện để được cấp thẻ ra vào — không có hội nhập thì không có thẻ ra vào, không có công việc"
+     ],
+     "images": [
+      {
+       "kind": "generic",
+       "topic": "emergency",
+       "file": "media-generation-topic-emergency-0-3751f2e4-e7cf-4c09-bfbf-ca3443bf01d9.webp",
+       "caption": "Ảnh minh họa chung — chủ đề ứng phó khẩn cấp (ảnh minh họa chung, không phải ảnh của một quy trình cụ thể)"
+      }
+     ]
+    },
+    {
+     "kind": "purpose",
+     "title": "Mục đích buổi học",
+     "body": "",
+     "points": [
+      "Buổi đào tạo bắt buộc đầu tiên cho mọi người trước khi vào công trường — cửa vào duy nhất của trình tự đào tạo dự án (LNG-0210 §6, bước 1).",
+      "Sau buổi học, học viên nêu được 10 Quy tắc Vàng, biết PPE của mình, biết báo động và điểm tập kết của mình, biết quyền dừng việc và cách báo cáo sự cố, biết quy tắc đi lại và ra vào.",
+      "Mục tiêu của dự án (LNG-0001 §1.2): KHÔNG CÓ TỬ VONG trong toàn bộ thời gian thi công và đạt chỉ số TRIR dưới 0,18 trên 200.000 giờ công.",
+      "Hậu quả nếu không tuân thủ: không được cấp thẻ ra vào, không được vào công trường, không có công việc. Không đạt kiểm tra (dưới 80%) thì học lại và kiểm tra lại trước khi vào công trường."
+     ],
+     "consequences": [],
+     "legalNote": "",
+     "note": "Buổi học này là đào tạo quy trình dự án — bổ sung cho huấn luyện an toàn, vệ sinh lao động theo pháp luật (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP), không thay thế huấn luyện pháp luật. Giấy chứng nhận huấn luyện và Thẻ an toàn theo pháp luật có thời hạn 2 năm.",
+     "scope": "",
+     "audience": "",
+     "images": []
+    },
+    {
+     "kind": "concepts",
+     "title": "Khái niệm chính cần nhớ",
+     "terms": [
+      {
+       "term": "10 Quy tắc Vàng",
+       "meaning": "10 quy tắc bắt buộc của dự án: tham dự 100% cuộc họp START; không rượu bia, ma túy, không hút thuốc ngoài khu vực quy định; giữ vệ sinh; không trộm cắp; mang PPE mọi lúc; chống ngã khi làm việc trên cao trên 1,8 m; dừng việc khi thấy không an toàn; không đặt cơ thể vào vị trí nguy hiểm; làm việc với Giấy phép làm việc còn hiệu lực; tuân thủ rào chắn."
+      },
+      {
+       "term": "PPE — Trang bị bảo hộ cá nhân",
+       "meaning": "Mũ bảo hộ, ủng/giày mũi thép, quần áo bảo hộ, quần áo phản quang, bảo vệ mắt, găng tay, bảo vệ thính giác, bảo vệ hô hấp, dây đai an toàn và dây cứu sinh. Lựa chọn theo mối nguy; đeo, kiểm tra và bảo quản đúng cách."
+      },
+      {
+       "term": "PTW — Giấy phép làm việc",
+       "meaning": "Chỉ làm việc khi có Giấy phép làm việc còn hiệu lực và tuân thủ mọi yêu cầu ghi trong giấy phép."
+      },
+      {
+       "term": "START",
+       "meaning": "Trao đổi Phân tích Rủi ro Nhiệm vụ An toàn (Safety Task Analysis Risk Talk): buổi trao đổi đầu ca do tổ trưởng dẫn — phân tích nhiệm vụ, nhận diện mối nguy, thống nhất cách làm an toàn trước khi làm việc."
+      },
+      {
+       "term": "Điểm tập kết",
+       "meaning": "Điểm tập trung khi sơ tán: nghe còi báo động thì đến điểm tập kết của mình, điểm danh, ở lại đó và nghe hướng dẫn của Nhân viên An ninh."
+      },
+      {
+       "term": "Quyền dừng việc",
+       "meaning": "Mọi người đều có quyền — và có nghĩa vụ — dừng việc khi thấy không an toàn, và hỏi giám sát về cách làm việc trước khi làm tiếp (Quy tắc Vàng 7)."
+      },
+      {
+       "term": "Sự cố và suýt tai nạn",
+       "meaning": "Mọi chấn thương, tai nạn và suýt xảy ra sự cố liên quan đến con người, tài sản, phương tiện và môi trường đều phải báo cáo ngay."
+      },
+      {
+       "term": "Phát hiện tình cờ",
+       "meaning": "Phát hiện tài sản chôn giấu hoặc chìm đắm nghi ngờ: dừng việc, rào chắn và giữ nguyên hiện trường, báo cáo giám sát."
+      },
+      {
+       "term": "Khiếu nại của người lao động",
+       "meaning": "Người lao động có quyền khiếu nại; Quản lý Xã hội là đầu mối duy nhất tiếp nhận Mẫu Đơn Khiếu nại."
+      },
+      {
+       "term": "TRIR",
+       "meaning": "Tỷ lệ thương tích phải ghi nhận (Total Recordable Injury Rate): mục tiêu dự án là TRIR dưới 0,18 trên 200.000 giờ công."
+      }
+     ],
+     "body": "",
+     "images": [
+      {
+       "kind": "training",
+       "file": "ind01-concepts-ppe.jpg",
+       "caption": "Ảnh minh họa (tạo bằng AI) — Bộ trang bị bảo hộ cá nhân: mũ bảo hộ có quai cằm, áo phản quang, kính bảo vệ mắt, găng tay, chụp tai chống ồn và ủng mũi thép.",
+       "source": "AI"
+      }
+     ]
+    },
+    {
+     "kind": "steps",
+     "title": "Nội dung buổi học 4 giờ — các lát cắt mức nhận biết",
+     "mode": "steps",
+     "items": [
+      {
+       "n": 1,
+       "title": "10 Quy tắc Vàng và trách nhiệm của mỗi người",
+       "detail": "Học thuộc 10 Quy tắc Vàng (LNG-0001 §4.1). Mục tiêu dự án: KHÔNG CÓ TỬ VONG trong toàn bộ thời gian thi công, TRIR dưới 0,18 trên 200.000 giờ công. Trách nhiệm của mỗi người: tuân thủ quy tắc, tham dự 100% cuộc họp START, mang PPE mọi lúc, làm việc theo Giấy phép làm việc còn hiệu lực.",
+       "resp": ""
+      },
+      {
+       "n": 2,
+       "title": "PPE của mình — đeo, kiểm tra, bảo quản",
+       "detail": "Mũ bảo hộ phải có quai cằm và được mã màu theo đối tượng (chủ đầu tư, giám sát, công nhân, thợ giàn giáo, HSSE và nhân viên sơ cứu, khách thăm quan và Người mới bắt đầu). Ủng/giày bảo hộ có mũi thép bọc bên trong; loại bỏ ủng nếu mũi thép bị lộ ra ngoài. Đeo đúng, kiểm tra trước khi dùng, giữ sạch và bảo quản đúng cách — kính bảo vệ mắt bẩn hoặc bị mờ làm giảm thị lực. PPE hỏng hoặc không vừa thì báo tổ trưởng/giám sát để được thay.",
+       "resp": ""
+      },
+      {
+       "n": 3,
+       "title": "Báo động, điểm tập kết, đường sơ tán",
+       "detail": "Còi báo động chung duy nhất của toàn công trường là tiếng còi hú liên tục, có thể kích hoạt từ Phòng Kiểm soát An ninh. Nghe còi: dừng công việc, làm cho khu vực làm việc của mình an toàn, đến điểm tập kết của mình không chậm trễ; điểm danh, ở lại điểm tập kết, giữ bình tĩnh, không di chuyển lung tung, không dùng điện thoại di động, lắng nghe hướng dẫn của Nhân viên An ninh. Sơ tán khỏi khu vực trong nhà: ra bằng lối thoát gần nhất, theo tuyến đường sơ tán đã đánh dấu đến điểm tập kết ngoài trời. Còi được kiểm tra hằng tuần vào thời gian đã định trước và có thông báo trước — khi đó không cần thực hiện hành động gì. Số điện thoại khẩn cấp: [Cập nhật số khẩn cấp hiện hành trước khi đào tạo].",
+       "resp": ""
+      },
+      {
+       "n": 4,
+       "title": "Quyền dừng việc và báo cáo sự cố cho ai",
+       "detail": "Quy tắc Vàng 7: đừng ngần ngại dừng việc nếu thấy không an toàn, và hỏi giám sát về cách làm việc trước khi làm tiếp. Báo cáo ngay cho tổ trưởng/giám sát mọi chấn thương, tai nạn, tai nạn phương tiện và suýt tai nạn — việc báo cáo và điều tra sự cố là yếu tố thiết yếu để cải thiện quản lý an toàn của dự án. Thời hạn thông báo ban đầu, chỉ định nhóm điều tra và lập báo cáo cuối cùng theo lưu đồ thời hạn trong LNG-0120.",
+       "resp": ""
+      },
+      {
+       "n": 5,
+       "title": "Quy tắc đi lại trong công trường",
+       "detail": "Người đi bộ dùng lối đi bộ chuyên dụng, tách khỏi đường và luồng giao thông. Xe máy không được phép lưu thông trên đường của Dự án. Người lao động đi xe buýt đưa đón theo tuyến đường an toàn và lịch trình niêm yết tại khu lưu trú và nơi làm việc. Luôn để người vận hành thiết bị nặng nhìn thấy mình và xác nhận giao tiếp bằng mắt với người vận hành (Quy tắc Vàng 8). Tuân thủ biển báo và giới hạn tốc độ trong công trường.",
+       "resp": ""
+      },
+      {
+       "n": 6,
+       "title": "Kiểm soát ra vào và thẻ",
+       "detail": "Quẹt thẻ cảm ứng tại điểm ra vào có kiểm soát, kể cả trước khi lên xe buýt tới công trường. Mỗi người dùng đúng thẻ của mình — hệ thống chống dùng thẻ qua lại ngăn một thẻ được dùng để vào một vị trí hai lần khi chưa ghi ra. Khách đến thăm đăng ký vào sổ khách, đeo thẻ Khách đến thăm công khai trong suốt chuyến thăm, trả thẻ khi kết thúc chuyến thăm. Mọi vật tư rời khỏi công trường phải kèm Giấy phép mang vật tư ra khỏi công trường đã phê duyệt.",
+       "resp": ""
+      },
+      {
+       "n": 7,
+       "title": "Vệ sinh công trường, khu vệ sinh và ăn uống",
+       "detail": "Dùng khu vệ sinh dùng chung và giữ sạch; ăn uống đúng khu vực ăn uống, duy trì sạch sẽ, hợp vệ sinh mọi lúc. Giữ nơi làm việc gọn gàng — nơi làm việc bừa bộn có thể gây thương tích và hư hỏng vật liệu. Chỉ hút thuốc tại các khu vực được chỉ định riêng.",
+       "resp": ""
+      },
+      {
+       "n": 8,
+       "title": "Phân loại chất thải tại nguồn",
+       "detail": "Quản lý chất thải theo thứ bậc: giảm thiểu, tái sử dụng, tái chế trước; đốt và chôn lấp chỉ là lựa chọn cuối cùng. Mọi chất thải phải được phân loại là chất thải nguy hại hoặc chất thải không nguy hại theo hệ thống phân loại của Việt Nam. Bỏ đúng thùng theo màu quy định tại điểm tập kết chất thải. Thấy tràn đổ thì báo ngay cho tổ trưởng/giám sát.",
+       "resp": ""
+      },
+      {
+       "n": 9,
+       "title": "Phát hiện tình cờ — dừng việc và giữ nguyên hiện trường",
+       "detail": "Nếu phát hiện tài sản chôn giấu hoặc chìm đắm nghi ngờ trong bất kỳ hoạt động nào trên công trường, kể cả hoạt động trên biển: giám sát phụ trách phải dừng ngay công việc và rào chắn khu vực (trên biển: ghi lại vị trí GPS và đánh dấu khu vực bằng phao). Tất cả nhân sự tránh xa vật phẩm nghi ngờ được phát hiện và báo cáo giám sát.",
+       "resp": ""
+      },
+      {
+       "n": 10,
+       "title": "Quyền khiếu nại và kênh khiếu nại",
+       "detail": "Mọi người lao động khi được phân công đến công trường đều được hướng dẫn cách nộp khiếu nại ngay trong buổi hội nhập này. Nộp Mẫu Đơn Khiếu nại cho Quản lý Xã hội — đầu mối duy nhất tiếp nhận; khiếu nại được đăng ký vào Sổ đăng ký khiếu nại và theo dõi đến khi xử lý xong. Giải quyết tối đa trong vòng 15 ngày làm việc sau khi nhận được khiếu nại; Cán bộ Khiếu nại của Chủ đầu tư có thể được mời tham dự buổi trao đổi với người khiếu nại.",
+       "resp": ""
+      },
+      {
+       "n": 11,
+       "title": "Hậu quả vi phạm",
+       "detail": "Các mức xử lý kỷ luật áp dụng cho mọi nhân sự của dự án, không phân biệt vị trí hay cấp bậc: cảnh cáo bằng miệng và tư vấn về hành vi trong tương lai, kèm đào tạo lại bắt buộc; cảnh cáo bằng văn bản; cảnh cáo bằng văn bản lần cuối. Người cố ý vi phạm sẽ bị chấm dứt hợp đồng nếu kết quả điều tra xác nhận. Người lao động phạm cùng một lỗi 3 lần trong thời gian thực hiện dự án sẽ bị sa thải khỏi dự án (không bao gồm vi phạm giao thông, xử lý theo Mục 8 của quy trình). Vi phạm gây sự cố hoặc suýt tai nạn nghiêm trọng có thể bị đình chỉ công việc chờ điều tra.",
+       "resp": ""
+      }
+     ],
+     "body": "",
+     "note": "Mỗi lát cắt dưới đây chỉ dạy ở mức nhận biết cho người mới vào công trường. Học sâu ở tài liệu đào tạo riêng đầy đủ của từng quy trình (xem dòng Học sâu ở mỗi mục). Trình tự các lát cắt là trình tự buổi học.",
+     "sourceNote": "Mỗi lát cắt dưới đây chỉ dạy ở mức nhận biết cho người mới vào công trường. Học sâu ở tài liệu đào tạo riêng đầy đủ của từng quy trình (xem dòng Học sâu ở mỗi mục). Trình tự các lát cắt là trình tự buổi học.",
+     "images": [
+      {
+       "kind": "proc",
+       "file": "S-000-1654-0130V_0_0010",
+       "n": 2,
+       "caption": "Các hành động ứng phó ban đầu khi nghe còi báo động chung của công trường (LNG-0130, Hình 3)"
+      },
+      {
+       "kind": "proc",
+       "file": "S-000-1654-0920V_0_0010",
+       "n": 0,
+       "caption": "Thứ bậc quản lý chất thải: ưu tiên từ trên xuống dưới; đốt/chôn lấp chỉ là lựa chọn cuối cùng (LNG-0920, Hình 1)"
+      }
+     ]
+    },
+    {
+     "kind": "roles",
+     "title": "Ai dạy, ai học, ai cấp thẻ, ai kiểm tra",
+     "groups": [
+      {
+       "role": "Quản lý Đào tạo + Giám đốc HSSE nhà thầu EPC",
+       "duties": [
+        "Giảng buổi hội nhập; tổ chức kiểm tra viết theo ngưỡng đạt ≥ 80%."
+       ],
+       "source": "Mô-đun M1 (theo LNG-0210 §6)"
+      },
+      {
+       "role": "Ban HSE chủ đầu tư (BQLDA)",
+       "duties": [
+        "Giảng phần chính sách và trách nhiệm của chủ đầu tư trong buổi hội nhập."
+       ],
+       "source": "Mô-đun M1 (theo LNG-0210 §6)"
+      },
+      {
+       "role": "Mọi người vào công trường (CN, TT/GS, HSSE, NT, QL)",
+       "duties": [
+        "Học viên: tham dự đủ buổi hội nhập 4 giờ và đạt kiểm tra viết ≥ 80% rồi mới được cấp thẻ ra vào."
+       ],
+       "source": "LNG-0001; LNG-0210 (trình tự đào tạo, bước 1)"
+      },
+      {
+       "role": "Tổ trưởng / giám sát viên",
+       "duties": [
+        "Dẫn START đầu ca hằng ngày cho tổ của mình; nhận báo cáo sự cố của công nhân; chấn chỉnh hành vi không tuân thủ ngay khi phát hiện."
+       ],
+       "source": "LNG-0001; LNG-0120; LNG-0230"
+      },
+      {
+       "role": "Nhân viên An ninh",
+       "duties": [
+        "Kiểm soát các điểm tập kết, duy trì trật tự, điểm danh và báo cáo số lượng cho Trung tâm Kiểm soát Sự cố; kiểm soát ra vào tại cổng."
+       ],
+       "source": "LNG-0130; LNG-0700"
+      },
+      {
+       "role": "Chỉ huy Hiện trường",
+       "duties": [
+        "Ứng phó đầu tiên với bất kỳ sự cố nào; quyết định cấp độ ứng phó cần thiết."
+       ],
+       "source": "LNG-0130"
+      },
+      {
+       "role": "Quản lý Xã hội",
+       "duties": [
+        "Đầu mối duy nhất tiếp nhận Mẫu Đơn Khiếu nại của người lao động."
+       ],
+       "source": "LNG-0991"
+      },
+      {
+       "role": "[cần bổ sung theo hồ sơ dự án]",
+       "duties": [
+        "Đơn vị trực tiếp cấp phát thẻ ra vào sau khi học viên đạt kiểm tra — tài liệu nguồn chưa ghi rõ đơn vị cấp thẻ."
+       ],
+       "source": "[cần bổ sung theo hồ sơ dự án]"
+      }
+     ],
+     "points": [],
+     "body": "",
+     "note": "",
+     "images": [
+      {
+       "kind": "proc",
+       "file": "S-000-1654-0001V_0_0010",
+       "n": 0,
+       "caption": "Sơ đồ tổ chức HSSE&S tại công trường (LNG-0001, Hình 1, Phụ lục 1)"
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "Tình huống hội nhập — công nhân mới ngày đầu",
+     "label": "Ví dụ huấn luyện — số liệu minh họa, không phải hồ sơ thật của dự án",
+     "story": "Ngày đầu tiên trên công trường, một công nhân mới được phát mũ bảo hộ và được tổ trưởng giục vào khu vực làm việc ngay vì tiến độ đang gấp, học hội nhập sau cũng được. Trên đường đi, anh thấy biển CẤM VÀO trước khu vực của một đội khác, và nghe tiếng còi hú liên tục lần đầu tiên — một số người xung quanh bắt đầu đi nhanh về một hướng.",
+     "questions": [
+      "Tổ trưởng cho công nhân vào làm trước, học hội nhập sau có được không? Vì sao?",
+      "Nghe tiếng còi hú liên tục, công nhân mới phải làm gì?",
+      "Thấy biển CẤM VÀO trước khu vực của đội khác thì xử lý thế nào?"
+     ],
+     "answer": "Không được — không có hội nhập thì không có thẻ ra vào, không có công việc; phải hoàn thành IND-01 và đạt kiểm tra viết ≥ 80% trước khi vào công trường (LNG-0210 §6, bước 1). Nghe còi hú liên tục: dừng việc, làm khu vực an toàn, đến điểm tập kết của mình không chậm trễ, điểm danh, ở lại đó và nghe hướng dẫn của Nhân viên An ninh (LNG-0130). Biển CẤM VÀO: tuân thủ biển báo, không đi vào khu vực làm việc của đội khác (Quy tắc Vàng 10, LNG-0001); hỏi tổ trưởng/giám sát nếu chưa rõ đường đi của mình.",
+     "images": [
+      {
+       "kind": "training",
+       "file": "ind01-example-dao-tao-an-toan.jpg",
+       "caption": "Ảnh minh họa (nguồn: Wikimedia Commons) — Buổi đào tạo an toàn tập thể: công nhân mang mũ bảo hộ và áo phản quang tập trung nghe hướng dẫn, dây đai an toàn đặt trên bàn để thực hành kiểm tra.",
+       "sourceUrl": "https://commons.wikimedia.org/wiki/File:75_construction_workers_in_Lawrenceville,_Ga.,_participated_in_a_two-hour_fall_safety_training_with_OSHA_at_a_Barton_Malow_construction_site._(14405739564).jpg"
+      }
+     ]
+    },
+    {
+     "kind": "check-forms",
+     "title": "Kiểm tra cuối buổi",
+     "questions": [
+      {
+       "q": "Còi báo động chung của công trường là âm thanh nào?",
+       "options": [
+        "Tiếng còi hú liên tục",
+        "Tiếng còi ngắt quãng 3 hồi",
+        "Loa phát nhạc",
+        "Tiếng chuông điện thoại"
+       ],
+       "answer": 0,
+       "explain": "Có một còi báo động chung duy nhất cho toàn công trường, đó là tiếng còi hú liên tục (LNG-0130)."
+      },
+      {
+       "q": "Theo 10 Quy tắc Vàng của dự án, ai phải tham dự 100% cuộc họp START?",
+       "options": [
+        "Mọi người lao động",
+        "Chỉ tổ trưởng và giám sát",
+        "Chỉ cán bộ HSSE",
+        "Chỉ người làm công việc nguy cơ cao"
+       ],
+       "answer": 0,
+       "explain": "Quy tắc Vàng số 1 của dự án: tham dự 100% cuộc họp START (LNG-0001)."
+      },
+      {
+       "q": "Phát hiện vật chôn giấu nghi ngờ khi đào đất, công nhân phải làm gì đầu tiên?",
+       "options": [
+        "Dừng ngay công việc, rào chắn và giữ nguyên hiện trường, báo cáo giám sát",
+        "Đào tiếp cho xong rồi mới báo cáo",
+        "Mang vật đó về khu lưu trú để giữ hộ",
+        "Chụp ảnh vật đó rồi tiếp tục làm việc"
+       ],
+       "answer": 0,
+       "explain": "Giám sát phụ trách phải dừng ngay công việc và rào chắn khu vực; tất cả nhân sự tránh xa vật phẩm nghi ngờ (LNG-0501)."
+      },
+      {
+       "q": "Người lao động phạm cùng một lỗi 3 lần trong thời gian thực hiện dự án sẽ bị xử lý ra sao?",
+       "options": [
+        "Chỉ bị nhắc nhở bằng miệng",
+        "Bị sa thải khỏi dự án",
+        "Bị chuyển sang tổ khác",
+        "Bị trừ một ngày lương"
+       ],
+       "answer": 1,
+       "explain": "Quy tắc 3 lần vi phạm: người lao động phạm cùng một lỗi 3 lần trong thời gian thực hiện dự án sẽ bị sa thải khỏi dự án (LNG-0230)."
+      }
+     ],
+     "forms": [],
+     "formsNote": "Tài liệu này không có biểu mẫu riêng. Biểu mẫu nằm ở các tài liệu nguồn: LNG-0120 (Phiếu thông báo sự cố ban đầu, Phiếu xác định các yếu tố nguyên nhân, Mẫu khai báo tai nạn lao động), LNG-0991 (Mẫu đơn khiếu nại người lao động), LNG-0920 (Danh mục kiểm tra đánh giá chất thải), LNG-0230 (Mẫu thư cảnh cáo) — xem đủ ở tài liệu đào tạo riêng của từng quy trình. Các tài liệu nguồn còn lại (LNG-0001, LNG-0240, LNG-0130, LNG-0301, LNG-0700, LNG-0590, LNG-0501) không có biểu mẫu riêng.",
+     "mistakes": [],
+     "body": "",
+     "images": []
+    },
+    {
+     "kind": "close-doc",
+     "title": "Điểm cần nhớ",
+     "points": [
+      "10 Quy tắc Vàng — thuộc và làm theo mỗi ngày; bắt đầu bằng 100% START và PPE đầy đủ mọi lúc.",
+      "Nghe còi hú liên tục: dừng việc, đến điểm tập kết, điểm danh, ở lại đó và nghe hướng dẫn của Nhân viên An ninh.",
+      "Thấy không an toàn: dừng việc và hỏi giám sát — quyền dừng việc là Quy tắc Vàng 7 (LNG-0001).",
+      "Sự cố và suýt tai nạn: báo ngay cho tổ trưởng/giám sát.",
+      "Số điện thoại khẩn cấp: [Cập nhật số khẩn cấp hiện hành trước khi đào tạo] — giảng viên điền số hiện hành lên bảng trước khi bắt đầu buổi học.",
+      "Thẻ ra vào chỉ được cấp sau khi đạt kiểm tra viết ≥ 80%; ôn tập hằng năm; diễn tập ứng phó khẩn cấp 6 tháng/lần."
+     ],
+     "next": "Sau IND-01: học các quy trình nền trong tuần đầu trước khi vào khu vực làm việc — JSA (LNG-0100), START (LNG-0110), Giấy phép làm việc, PPE (LNG-0240), báo cáo sự cố (LNG-0120), ứng phó khẩn cấp (LNG-0130) — cùng IND-02, IND-03, IND-04, IND-05; sau đó học quy trình rủi ro cao của đúng công việc mình làm, ngay trước khi công việc bắt đầu.",
+     "detailLink": "",
+     "refresher": "",
+     "links": [
+      "LNG-0001 — Kế hoạch an toàn và sức khỏe nghề nghiệp cho người lao động",
+      "LNG-0240 — Quy trình trang bị bảo hộ cá nhân (PPE)",
+      "LNG-0130 — Kế hoạch ứng phó khẩn cấp",
+      "LNG-0120 — Kế hoạch quản lý sự cố",
+      "LNG-0301 — Kế hoạch quản lý giao thông",
+      "LNG-0700 — An ninh và cảnh giác",
+      "LNG-0590 — Vệ sinh công trường, khu vệ sinh và ăn uống",
+      "LNG-0920 — Kế hoạch quản lý chất thải",
+      "LNG-0501 — Quy trình phát hiện tình cờ",
+      "LNG-0991 — Kế hoạch quản lý khiếu nại của người lao động",
+      "LNG-0230 — Kế hoạch xử lý không tuân thủ"
+     ],
+     "images": []
+    }
+   ],
+   "sources": [
+    "LNG-0001",
+    "LNG-0240",
+    "LNG-0130",
+    "LNG-0120",
+    "LNG-0301",
+    "LNG-0700",
+    "LNG-0590",
+    "LNG-0920",
+    "LNG-0501",
+    "LNG-0991",
+    "LNG-0230"
+   ],
+   "kind": "common"
+  }
+ ]
+}
