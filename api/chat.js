@@ -17,7 +17,9 @@
 // client tự động gọi endpoint này kèm ngữ cảnh truy hồi (top 5 bản ghi, tổng tối đa
 // ~12.000 ký tự). Guardrail: tối đa 30 lượt AI/ngày/phiên (sessionId do client gửi,
 // dự phòng theo IP); ngữ cảnh tối đa 12.000 ký tự; câu hỏi tối đa 500 ký tự;
-// timeout 8s (Vercel Hobby 10s); cache câu hỏi giống nhau trong bộ nhớ. Thiếu key /
+// timeout 8s (Vercel Hobby 10s); cache câu hỏi giống nhau trong bộ nhớ. V5.13.2: prompt siết thêm —
+// đáp án phải đầy đủ số liệu trong ngữ cảnh (không tóm tắt bỏ số liệu) và liệt kê biện pháp kèm mã LNG-xxxx;
+// maxOutputTokens 600 -> 1000 để đáp án đầy đủ có chỗ hiển thị. Thiếu key /
 // 429 / hết quota -> trả cờ để client dùng danh sách offline dự phòng + ghi chú,
 // không crash.
 //
@@ -42,7 +44,11 @@ const SYSTEM_PROMPT =
   "đó là kiến thức chung). Luôn trích dẫn nguồn (mã tài liệu LNG-xxxx nếu có trong " +
   "ngữ cảnh, hoặc ghi 'kiến thức HSE chung'). Nếu ngữ cảnh không đủ để trả lời chắc " +
   "chắn thì nói 'không rõ' và nêu rõ phần nào trong tài liệu có liên quan (nếu có). " +
-  "TUYỆT ĐỐI không bịa tên người, ngày tháng, chứng chỉ, con số, số điều luật.";
+  "TUYỆT ĐỐI không bịa tên người, ngày tháng, chứng chỉ, con số, số điều luật. " +
+  "Khi ngữ cảnh có các con số, tỉ lệ, tên khu vực, đối chiếu hay căn cứ cụ thể liên quan tới câu hỏi, " +
+  "phải đưa đủ các chi tiết đó vào câu trả lời, không tóm tắt bỏ số liệu. " +
+  "Khi câu hỏi xin biện pháp, yêu cầu hay quy trình, trả lời bằng danh sách các biện pháp cụ thể, " +
+  "mỗi biện pháp kèm mã tài liệu LNG-xxxx tương ứng có trong ngữ cảnh.";
 
 const usage = new Map(); // key -> {date, count}
 const cache = new Map(); // norm(question) -> {date, answer, model}
@@ -110,7 +116,7 @@ async function callGemini(model, key, prompt) {
     body: JSON.stringify({
       system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
       contents: [{ role: "user", parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.2, maxOutputTokens: 600 },
+      generationConfig: { temperature: 0.2, maxOutputTokens: 1000 },
     }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });

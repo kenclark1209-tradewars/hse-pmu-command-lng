@@ -240,7 +240,7 @@ assert.strictEqual(Object.keys(data.nsrpFlowcharts).length,12,"12 real flowchart
 assert.strictEqual(data.hsseForms.length,49,"49 PMU forms");
 assert.strictEqual(Object.keys(data.procForms).length,56,"56 procedure-form mappings");
 assert.strictEqual(Object.values(data.procForms).reduce((n,v)=>n+v.length,0),123,"123 PMU form references");
-assert(html.includes('V5.13.1 · 09/12/2026'),"V5.13.1 label in sidebar/footer");
+assert(html.includes('V5.13.2 · 09/12/2026'),"V5.13.2 label in sidebar/footer");
 const TOOLKIT_V18='https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip';
 assert(html.includes(TOOLKIT_V18),"Toolkit ZIP linked at v18 URL");
 assert.strictEqual(html.split(TOOLKIT_V18).length-1,2,"Toolkit ZIP linked exactly twice (detail links + forms section)");
@@ -312,7 +312,7 @@ console.log("PASS V5.5: internal HTML reader/forms/data-URI flowcharts, Word but
 // V5.8: standalone forms per document, procedure flowcharts, library-wide
 // form index with filters, interactive org mindmap. The generic management
 // frame now only remains for the 11 documents without extractable steps.
-assert.strictEqual(data.release.uiVersion,'V5.13.1 · 09/12/2026',"release uiVersion V5.13.1");
+assert.strictEqual(data.release.uiVersion,'V5.13.2 · 09/12/2026',"release uiVersion V5.13.2");
 assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n,v)=>n+v.length,0),63,"63 standalone forms");
 assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length,23,"23 docs with standalone forms");
 assert.strictEqual(Object.keys(data.nsrpFlowchartData).length,59,"59 flowchart records");
@@ -499,7 +499,7 @@ console.log("PASS V5.9 decks: 6 decks, 101 slides (16/17/16/14/19/19), 59 doc sl
 
 // V5.10: chatbot Thắng Nguyễn — tìm kiếm phía client, không gọi API.
 const CHATBOT=context.window.HSE_CHATBOT;assert(CHATBOT,'chatbot exposed on window');
-assert.strictEqual(CHATBOT.version,'V5.13.1');
+assert.strictEqual(CHATBOT.version,'V5.13.2');
 function chatTop(q){let r=CHATBOT.search(q);assert(Array.isArray(r)&&r.length>0,'chatbot result for '+q);return r[0]}
 assert.strictEqual(chatTop('Quy trình làm việc trên cao ở tài liệu nào?').rec.id,'NSRP-0510');
 assert.strictEqual(chatTop('Biểu mẫu JSA ở đâu?').rec.kind,'form');
@@ -722,3 +722,26 @@ assert(html.includes('chậm quá 20 giây'),'timeout fallback message present')
   assert.strictEqual(fetchCalls.length,callsBefore,'over-limit question does not call /api/chat');
   console.log("PASS V5.13.1 AI hang fixed: 4 AI helpers defined + stable session id + daily counter; mock-fetch askAI renders the answer and clears loading/caption on success, network error and timeout (slow-AI message); 30/day limit blocks the fetch");
 })().catch(e=>{console.error('FAIL V5.13.1 askAI simulation',e);process.exit(1)});
+
+// V5.13.2: siết system prompt của proxy AI — đáp án phải đầy đủ số liệu trong ngữ
+// cảnh (không tóm tắt bỏ số liệu) và liệt kê biện pháp kèm mã LNG-xxxx khi câu hỏi
+// xin biện pháp/yêu cầu/quy trình; maxOutputTokens 600 -> 1000; dòng dẫn kind 'ai'
+// chỉ ghi "không tìm thấy" khi ngữ cảnh truy hồi thực sự rỗng, có bản ghi thì ghi
+// "tìm thấy nội dung liên quan trong tài liệu".
+const apiChatJs=fs.readFileSync(__dirname+'/../api/chat.js','utf8');
+assert(apiChatJs.includes('đưa đủ các chi tiết đó vào câu trả lời'),'system prompt requires all context figures in the answer');
+assert(apiChatJs.includes('danh sách các biện pháp cụ thể'),'system prompt requires a list of measures with LNG codes');
+assert(apiChatJs.includes('maxOutputTokens: 1000'),'api/chat.js maxOutputTokens is 1000');
+assert(!apiChatJs.includes('maxOutputTokens: 600'),'api/chat.js no longer caps output at 600 tokens');
+assert(html.includes('Tôi tìm thấy nội dung liên quan trong tài liệu'),'found-context lead line present in built HTML');
+let why23A=CHATBOT.answer('Tại sao phải 23 nhân sự HSSE?');
+assert.strictEqual(why23A.kind,'ai','why-23 question still routes to AI (RAG)');
+assert(why23A.text.includes('Tôi tìm thấy nội dung liên quan'),'why-23 lead line says relevant content was found (org+budget in context)');
+let why130A=CHATBOT.answer('Tại sao tỉ lệ lại là 1:130? Dựa vào đâu?');
+assert.strictEqual(why130A.kind,'ai','why-130 question still routes to AI (RAG)');
+assert(why130A.text.includes('Tôi tìm thấy nội dung liên quan'),'why-130 lead line says relevant content was found');
+let emptyCtxA=CHATBOT.answer('của và trong');
+assert.strictEqual(emptyCtxA.kind,'ai','stopword-only question still routes to AI (RAG)');
+assert(emptyCtxA.text.includes('Tôi không tìm thấy nội dung này'),'empty RAG context keeps the not-found lead line');
+assert(!why23A.text.includes('Tôi không tìm thấy nội dung này'),'non-empty context must not claim nothing was found');
+console.log("PASS V5.13.2 prompt tightened: full context figures + measures listed with LNG codes, maxOutputTokens 1000; kind-ai lead line says found when RAG context is non-empty, not-found only when context is empty");
