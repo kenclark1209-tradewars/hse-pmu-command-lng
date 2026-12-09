@@ -224,7 +224,7 @@ print('PASS v5.5 detail data: 59 source forms (internal HTML anchors + .docx pat
 # v5.8: standalone forms split from each document, procedure flowcharts
 # extracted from content, interactive org mindmap. All older assertions
 # above (24 form-link keys / 59 forms, 12 data-URI flowcharts) stay as-is.
-assert D['release'].get('uiVersion')=='V5.12 · 09/12/2026', 'release uiVersion must be V5.12'
+assert D['release'].get('uiVersion')=='V5.12.1 · 09/12/2026', 'release uiVersion must be V5.12.1'
 SF=D['nsrpStandaloneForms']
 assert len(SF)==23, len(SF)
 assert sum(len(v) for v in SF.values())==63
@@ -259,7 +259,7 @@ assert OC['budget']['summary']['total_36_months']==44800
 assert {'A2','A3','A4','A5','A7','A8','A9','A10','A11','A12','A13'}<={r['code'] for r in OC['chartA']['roles']}, 'mindmap branches'
 assert 'mod-org-mindmap' in _tpl and 'orgmind-toggle' in _tpl and 'orgmind-expand-all' in _tpl and 'orgmind-collapse-all' in _tpl
 assert 'nsrpStandaloneForms' in _tpl and 'nsrpFlowchartData' in _tpl and 'mod-nsrp-forms-index' in _tpl
-assert 'V5.12 · 09/12/2026' in _tpl and 'V5.11.1 · 08/12/2026' not in _tpl
+assert 'V5.12.1 · 09/12/2026' in _tpl and 'V5.12 · 09/12/2026' not in _tpl
 assert 'function fitMindmap()' in _tpl, 'fitMindmap must exist in template'
 assert '&amp;amp;' not in _tpl, 'no literal double-escaped &amp; in template'
 print('PASS v5.11.1: 63 standalone forms (23 docs, 58 ok / 1 unverified / 3 reference / 1 created), 59 flowcharts (48 with steps / 11 with reason, 385 steps), mindmap tree from orgChart, UI V5.11.1')
@@ -344,7 +344,7 @@ for _p in _r3090:
         assert _r["task"] and _r["who"] and _r["result"], (_p["period"],_r["task"][:40])
         for _c in re.findall(r"LNG-\d{4}", _r["task"]+" "+_r["result"]):
             assert ("NSRP-"+_c[4:]) in lib_ids, ("roadmap3090 cites an unknown doc code",_c)
-assert D["release"]["uiVersion"]=="V5.12 · 09/12/2026"
+assert D["release"]["uiVersion"]=="V5.12.1 · 09/12/2026"
 assert ".sec-collapsed>:not(.sec-head){display:none}" in _tpl, "collapsible sections must hide body via CSS class"
 assert "roleDetailHtml" in _tpl and "data-node-detail" in _tpl, "role detail panel must exist on mindmap + chart A nodes"
 assert "chatbotGlossaryAnswer" in _tpl and "chatbotPlan3090" in _tpl, "chatbot must have glossary + 30-60-90 intents"
@@ -360,3 +360,11 @@ assert "gemini-3.5-flash-lite" in _api_txt and "gemma-4-31b-it" in _api_txt, "Ge
 assert "AIza" not in _api_txt and "AIza" not in _tpl, "no Gemini key material may live in api/chat.js or template.html"
 assert not re.search(r"phỏng vấn|ứng viên|tuyển dụng|cuộc gọi nhân sự|LILAMA|27/11", json.dumps(D,ensure_ascii=False), re.I), "forbidden words in content.json"
 print("PASS v5.12: glossary 60 with sources, roadmap3090 3 periods 5/6/6 with real LNG codes, collapsible sections, role panel, glossary + plan intents, AI source labels, api/chat.js env-key + Flash-Lite/Gemma, no forbidden words")
+
+# v5.12.1: mã LNG trong bảng kế hoạch 30-60-90 thành liên kết mở tài liệu
+# (tái dùng data-jump="nsrp:..." của ma trận thư viện); không đổi gì khác.
+assert "function lngLinks" in _tpl, "lngLinks helper must exist in template"
+assert "lngLinks(r.task)" in _tpl and "lngLinks(r.result)" in _tpl, "roadmap3090 rows must render LNG codes as links"
+assert D["release"]["uiVersion"]=="V5.12.1 · 09/12/2026"
+assert "V5.12.1 · 09/12/2026" in _tpl and "V5.12 · 09/12/2026" not in _tpl, "template must carry V5.12.1 label only"
+print("PASS v5.12.1: roadmap3090 LNG codes render as doc links (data-jump nsrp), UI V5.12.1, no forbidden words")

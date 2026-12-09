@@ -240,7 +240,7 @@ assert.strictEqual(Object.keys(data.nsrpFlowcharts).length,12,"12 real flowchart
 assert.strictEqual(data.hsseForms.length,49,"49 PMU forms");
 assert.strictEqual(Object.keys(data.procForms).length,56,"56 procedure-form mappings");
 assert.strictEqual(Object.values(data.procForms).reduce((n,v)=>n+v.length,0),123,"123 PMU form references");
-assert(html.includes('V5.12 · 09/12/2026'),"V5.12 label in sidebar/footer");
+assert(html.includes('V5.12.1 · 09/12/2026'),"V5.12.1 label in sidebar/footer");
 const TOOLKIT_V18='https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip';
 assert(html.includes(TOOLKIT_V18),"Toolkit ZIP linked at v18 URL");
 assert.strictEqual(html.split(TOOLKIT_V18).length-1,2,"Toolkit ZIP linked exactly twice (detail links + forms section)");
@@ -312,7 +312,7 @@ console.log("PASS V5.5: internal HTML reader/forms/data-URI flowcharts, Word but
 // V5.8: standalone forms per document, procedure flowcharts, library-wide
 // form index with filters, interactive org mindmap. The generic management
 // frame now only remains for the 11 documents without extractable steps.
-assert.strictEqual(data.release.uiVersion,'V5.12 · 09/12/2026',"release uiVersion V5.12");
+assert.strictEqual(data.release.uiVersion,'V5.12.1 · 09/12/2026',"release uiVersion V5.12.1");
 assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n,v)=>n+v.length,0),63,"63 standalone forms");
 assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length,23,"23 docs with standalone forms");
 assert.strictEqual(Object.keys(data.nsrpFlowchartData).length,59,"59 flowchart records");
@@ -499,7 +499,7 @@ console.log("PASS V5.9 decks: 6 decks, 101 slides (16/17/16/14/19/19), 59 doc sl
 
 // V5.10: chatbot Thắng Nguyễn — tìm kiếm phía client, không gọi API.
 const CHATBOT=context.window.HSE_CHATBOT;assert(CHATBOT,'chatbot exposed on window');
-assert.strictEqual(CHATBOT.version,'V5.12');
+assert.strictEqual(CHATBOT.version,'V5.12.1');
 function chatTop(q){let r=CHATBOT.search(q);assert(Array.isArray(r)&&r.length>0,'chatbot result for '+q);return r[0]}
 assert.strictEqual(chatTop('Quy trình làm việc trên cao ở tài liệu nào?').rec.id,'NSRP-0510');
 assert.strictEqual(chatTop('Biểu mẫu JSA ở đâu?').rec.kind,'form');
@@ -564,6 +564,28 @@ click({action:'global-search'});
 handlers.input({target:{id:'globalSearchInput',value:'LTIR'}});
 assert(elements['#globalSearchResults'].innerHTML.includes('LTIR'),'global search finds the new LTIR glossary term');
 console.log("PASS V5.12b: glossary >=15 terms with sources, 30-60-90 3 periods 5/6/6 with real LNG codes + intent, AI button + offline fallback, global search finds glossary");
+
+// V5.12.1: mọi mã LNG trong bảng kế hoạch 30-60-90 render thành liên kết mở tài liệu
+// (data-jump="nsrp:..." — đúng cơ chế của ma trận thư viện); bấm mở đúng tài liệu.
+let planCodes=[];
+for(const p of data.training.roadmap3090)for(const r of p.rows)for(const m of (r.task+' '+r.who+' '+r.result).match(/LNG-\d{4}(?:-\d{4})?/g)||[])planCodes.push(m);
+assert.strictEqual(planCodes.length,54,'roadmap3090 has 54 LNG code occurrences (27 docs)');
+click({view:'training'});
+let planHtml=dashHtml().split('<section class="module-panel" id="mod-tr-plan">')[1].split('id="mod-tr-modules"')[0];
+let planLinks=[...planHtml.matchAll(/data-jump="nsrp:(NSRP-\d{4}(?:-\d{4})?)"/g)].map(x=>x[1]);
+assert.strictEqual(planLinks.length,planCodes.length,'every LNG code occurrence in the 30-60-90 table renders as a doc link');
+for(const m of new Set(planCodes))assert(planLinks.includes('NSRP-'+m.slice(4)),'roadmap code links to its doc: '+m);
+let planNoBtn=planHtml.replace(/<button[\s\S]*?<\/button>/g,'');
+assert(!/LNG-\d{4}/.test(planNoBtn),'no bare LNG code text left in the 30-60-90 plan section');
+console.log("PASS V5.12.1 links: roadmap3090 LNG codes (54 occurrences, 27 docs) render as doc links, no bare codes");
+// Bấm mã trong bảng kế hoạch mở đúng trang chi tiết tài liệu (mẫu: LNG-0001, LNG-0100, LNG-0910).
+for(const [code,title] of [['NSRP-0001','Kế hoạch an toàn và sức khỏe nghề nghiệp'],['NSRP-0100','Phân tích an toàn công việc (JSA)'],['NSRP-0910','Kế hoạch quản lý đất và nước ngầm']]){
+  click({view:'training'});
+  click({jump:'nsrp:'+code});
+  assert(dashHtml().includes('Quay lại danh mục'),'clicking '+code+' in the roadmap opens the doc detail page');
+  assert(dashHtml().includes(title),'clicking '+code+' opens the right doc: '+title);
+}
+console.log("PASS V5.12.1 clicks: roadmap links open the right docs (LNG-0001, LNG-0100, LNG-0910)");
 
 // V5.10: slide 0903 trong deck G5 tự hiện 1 biểu mẫu riêng, ghi rõ là mẫu trống tạo mới.
 click({view:'training'});

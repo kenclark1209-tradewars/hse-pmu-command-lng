@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.12.1 — 2026-12-09
+- Mã LNG trong bảng kế hoạch 30–60–90 nay bấm được để mở tài liệu: mỗi mã LNG-xxxx trong bảng (54 lần xuất hiện, 27 tài liệu) render thành nút dùng đúng cơ chế `data-jump="nsrp:..."` của ma trận thư viện — bấm mở trang chi tiết đúng tài liệu. Mã không có trong thư viện (không có trong bản này) vẫn giữ nguyên chữ thường. Không đổi nội dung hay số liệu khác.
+- Nhãn phiên bản lên V5.12.1 · 09/12/2026.
+
 ## 5.12 — 2026-12-09
 - Sắp xếp lại các mục gọn, khoa học: các mục phụ nay thu gọn sau cú bấm (accordion theo trạng thái, mở/đóng giữ nguyên sau khi render lại), chỉ thứ cần thiết hiện ngay — tiêu đề + Created by, tóm tắt thư viện 59 tài liệu/1.315 trang, tóm tắt tổ chức, lối vào đào tạo, ô tìm kiếm. Nội dung được ẩn bằng CSS (vẫn trong DOM, không bị xóa) nên các kiểm tra cũ theo nội dung vẫn chạy. Giữ nguyên các chốt cũ: trang chi tiết quy trình hiện "01 · Biểu mẫu" trước "02 · Bài giảng"; mục Đào tạo hiện decks trước ma trận 59 dòng; "Created by: NGUYỄN THẮNG" nổi bật ở sidebar/topbar/footer; thư viện 59 tài liệu đầy đủ. Giai đoạn 1 của kế hoạch 30-60-90 mở mặc định, các giai đoạn khác thu gọn.
 - Mindmap: bấm vào thân thẻ (không phải nút [+]/[–]) mở panel hiện chi tiết vị trí — tên vị trí, mã, báo cáo cho ai, số người, vai trò và trách nhiệm công việc — lấy từ dữ liệu tổ chức sẵn có trong site; đóng bằng nút Đóng hoặc phím Escape. Áp dụng cho cả mindmap và Sơ đồ A (dùng chung component); nút [+]/[–] vẫn mở/thu nhánh như cũ, không xung đột. Vị trí có dữ liệu trách nhiệm mỏng: Giám đốc Dự án (chỉ 1 dòng nhiệm vụ) và Ban An toàn tổng (chỉ 1 dòng) — panel ghi rõ dữ liệu mỏng, không tự chế thêm.
