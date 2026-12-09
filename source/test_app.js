@@ -240,7 +240,7 @@ assert.strictEqual(Object.keys(data.nsrpFlowcharts).length,12,"12 real flowchart
 assert.strictEqual(data.hsseForms.length,49,"49 PMU forms");
 assert.strictEqual(Object.keys(data.procForms).length,56,"56 procedure-form mappings");
 assert.strictEqual(Object.values(data.procForms).reduce((n,v)=>n+v.length,0),123,"123 PMU form references");
-assert(html.includes('V5.13.3 · 09/12/2026'),"V5.13.2 label in sidebar/footer");
+assert(html.includes('V5.13.4 · 09/12/2026'),"V5.13.2 label in sidebar/footer");
 const TOOLKIT_V18='https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip';
 assert(html.includes(TOOLKIT_V18),"Toolkit ZIP linked at v18 URL");
 assert.strictEqual(html.split(TOOLKIT_V18).length-1,2,"Toolkit ZIP linked exactly twice (detail links + forms section)");
@@ -312,7 +312,7 @@ console.log("PASS V5.5: internal HTML reader/forms/data-URI flowcharts, Word but
 // V5.8: standalone forms per document, procedure flowcharts, library-wide
 // form index with filters, interactive org mindmap. The generic management
 // frame now only remains for the 11 documents without extractable steps.
-assert.strictEqual(data.release.uiVersion,'V5.13.3 · 09/12/2026',"release uiVersion V5.13.2");
+assert.strictEqual(data.release.uiVersion,'V5.13.4 · 09/12/2026',"release uiVersion V5.13.2");
 assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n,v)=>n+v.length,0),63,"63 standalone forms");
 assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length,23,"23 docs with standalone forms");
 assert.strictEqual(Object.keys(data.nsrpFlowchartData).length,59,"59 flowchart records");
@@ -499,7 +499,7 @@ console.log("PASS V5.9 decks: 6 decks, 101 slides (16/17/16/14/19/19), 59 doc sl
 
 // V5.10: chatbot Thắng Nguyễn — tìm kiếm phía client, không gọi API.
 const CHATBOT=context.window.HSE_CHATBOT;assert(CHATBOT,'chatbot exposed on window');
-assert.strictEqual(CHATBOT.version,'V5.13.3');
+assert.strictEqual(CHATBOT.version,'V5.13.4');
 function chatTop(q){let r=CHATBOT.search(q);assert(Array.isArray(r)&&r.length>0,'chatbot result for '+q);return r[0]}
 assert.strictEqual(chatTop('Quy trình làm việc trên cao ở tài liệu nào?').rec.id,'NSRP-0510');
 assert.strictEqual(chatTop('Biểu mẫu JSA ở đâu?').rec.kind,'form');
@@ -828,3 +828,33 @@ assert(!apiChatJs.includes('slice(0, 2400)'),'proxy no longer cuts each record a
   assert(fbAll.includes('nạo vét'),'fallback context keeps the DATA text for the dredging procedure');
   console.log("PASS V5.13.3 RAG excerpts from full procedure text: keyword windows carry 950/150 mm, lifeline, net, scaffolding; follow-up reference brings LNG-0400 into the 5-record context; HTML fetch failure falls back to DATA text");
 })().catch(e=>{console.error('FAIL V5.13.3 RAG enrichment',e);process.exit(1)});
+
+// V5.13.4: chặn model bịa tỉ lệ benchmark — live v5.13.3 model ghi "CELSE — Tỷ lệ
+// 1:100" (câu 23 người) và "Nhơn Trạch: 1:100, CELSE: 1:130" (câu 1:130), tự mâu
+// thuẫn; nguồn thật chỉ cho SỐ LAO ĐỘNG (Nhơn Trạch 3&4 >3.200, CELSE ~2.200 người
+// ở cao điểm), "1:100" không có ở đâu trong dữ liệu. Nay dữ liệu org làm rõ ngay
+// trong assumptions[0].basis; prompt proxy thêm: trích dẫn TẤT CẢ tài liệu liên
+// quan trong ngữ cảnh, không chuyển số lao động thành tỉ lệ, nêu cả tỉ lệ tổng
+// hợp hai lớp khi hỏi tỉ lệ nhân sự.
+assert(data.orgChart.assumptions[0].basis.includes('SỐ LAO ĐỘNG ở cao điểm, KHÔNG phải tỉ lệ HSE'),'org assumptions clarify Nhon Trach/CELSE figures are headcounts, not HSE ratios');
+assert(data.orgChart.assumptions[0].basis.includes('không dự án nào trong bảng này công bố tỉ lệ HSE'),'org assumptions state no benchmark project published its HSE ratio');
+assert(apiChatJs.includes('Trích dẫn TẤT CẢ các tài liệu trong ngữ cảnh'),'system prompt requires citing ALL relevant context documents');
+assert(apiChatJs.includes('Không chuyển đổi số lao động thành tỉ lệ'),'system prompt forbids converting headcounts into ratios');
+assert(apiChatJs.includes('tỉ lệ tổng hợp hai lớp'),'system prompt requires the combined two-layer ratio');
+// Ngữ cảnh RAG câu why-23/why-130 nay chứa câu làm rõ; ngữ cảnh làm việc trên cao
+// vẫn chứa đủ thuật ngữ kỹ thuật + LNG-0400 như v5.13.3.
+let ctx23b=CHATBOT.ragContext('Vì sao Ban HSE chủ đầu tư cần tới 23 nhân sự ở cao điểm? Trả lời đầy đủ số liệu.');
+let org23b=ctx23b.find(c=>c.id==='org-chart');
+assert(org23b&&org23b.text.includes('SỐ LAO ĐỘNG ở cao điểm, KHÔNG phải tỉ lệ HSE'),'why-23 RAG context carries the headcount clarification');
+assert(org23b&&!org23b.text.includes('1:100'),'why-23 RAG context must not contain an invented 1:100 benchmark ratio');
+let ctx130b=CHATBOT.ragContext('Tỉ lệ 1:130 được tính thế nào, dựa vào đâu? Trả lời đầy đủ số liệu và căn cứ đối chiếu.');
+let org130b=ctx130b.find(c=>c.id==='org-chart');
+assert(org130b&&org130b.text.includes('SỐ LAO ĐỘNG ở cao điểm, KHÔNG phải tỉ lệ HSE'),'why-130 RAG context carries the headcount clarification');
+// (Ngữ cảnh RAG thuần CHATBOT.ragContext chỉ mang văn bản DATA — bản ghi LNG-0510
+// trong DATA chỉ có 888 ký tự phần mở đầu, không chứa 950/lan can; các biện pháp
+// kỹ thuật chỉ vào ngữ cảnh qua ragContextFull (fetch toàn văn + cửa sổ từ khóa),
+// đã khẳng định ở khối v5.13.3. Ở đây chỉ kiểm tra lại máy trích cửa sổ còn
+// nguyên sau v5.13.4, bằng cùng fixture toàn văn giả của khối v5.13.3.)
+assert(CHATBOT.keywordWindows(FAKE_0510_TXT,Q_HI).includes('950'),'keyword windows still carry the 950 mm guardrail figure after v5.13.4');
+assert(CHATBOT.keywordWindows(FAKE_0510_TXT,Q_HI).includes('lan can'),'keyword windows still carry guardrails after v5.13.4');
+console.log("PASS V5.13.4 benchmark headcounts clarified in org data; proxy prompt cites ALL relevant docs, never converts headcounts into ratios, gives the combined two-layer ratio; RAG contexts carry the clarification");

@@ -21,6 +21,10 @@
 // đáp án phải đầy đủ số liệu trong ngữ cảnh (không tóm tắt bỏ số liệu) và liệt kê biện pháp kèm mã LNG-xxxx;
 // maxOutputTokens 600 -> 1000 để đáp án đầy đủ có chỗ hiển thị. Thiếu key /
 // 429 / hết quota -> trả cờ để client dùng danh sách offline dự phòng + ghi chú,
+// V5.13.4: prompt thêm — trích dẫn TẤT CẢ tài liệu liên quan trong ngữ cảnh
+// (không chỉ tài liệu đầu), không chuyển số lao động thành tỉ lệ, nêu cả tỉ lệ
+// tổng hợp hai lớp khi hỏi tỉ lệ nhân sự; dữ liệu org làm rõ Nhơn Trạch/CELSE
+// là số lao động, không phải tỉ lệ HSE (model live v5.13.3 đã bịa 1:100/1:130).
 // không crash.
 //
 // Lưu ý triển khai (việc tay của parent, không thuộc bản này): đặt GEMINI_API_KEY trong
@@ -48,7 +52,11 @@ const SYSTEM_PROMPT =
   "Khi ngữ cảnh có các con số, tỉ lệ, tên khu vực, đối chiếu hay căn cứ cụ thể liên quan tới câu hỏi, " +
   "phải đưa đủ các chi tiết đó vào câu trả lời, không tóm tắt bỏ số liệu. " +
   "Khi câu hỏi xin biện pháp, yêu cầu hay quy trình, trả lời bằng danh sách các biện pháp cụ thể, " +
-  "mỗi biện pháp kèm mã tài liệu LNG-xxxx tương ứng có trong ngữ cảnh.";
+  "mỗi biện pháp kèm mã tài liệu LNG-xxxx tương ứng có trong ngữ cảnh. " +
+  "Trích dẫn TẤT CẢ các tài liệu trong ngữ cảnh có nội dung liên quan tới câu hỏi, " +
+  "không chỉ tài liệu đầu tiên; mỗi nhóm biện pháp/nội dung ghi rõ mã tài liệu LNG-xxxx của nó. " +
+  "Không chuyển đổi số lao động thành tỉ lệ HSE hay bất kỳ tỉ lệ nào khác; chỉ trích số liệu đúng như trong ngữ cảnh. " +
+  "Khi câu hỏi về tỉ lệ nhân sự và ngữ cảnh có cả hai lớp (chủ đầu tư + EPC/nhà thầu), tính và nêu cả tỉ lệ tổng hợp hai lớp.";
 
 const usage = new Map(); // key -> {date, count}
 const cache = new Map(); // norm(question) -> {date, answer, model}
