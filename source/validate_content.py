@@ -349,7 +349,9 @@ assert ".sec-collapsed>:not(.sec-head){display:none}" in _tpl, "collapsible sect
 assert "roleDetailHtml" in _tpl and "data-node-detail" in _tpl, "role detail panel must exist on mindmap + chart A nodes"
 assert "chatbotGlossaryAnswer" in _tpl and "chatbotPlan3090" in _tpl, "chatbot must have glossary + 30-60-90 intents"
 assert "chatbotAskAI" in _tpl and "Trả lời từ tài liệu" in _tpl and "Trả lời bởi AI (Gemini)" in _tpl, "chatbot must label answer source (doc vs Gemini)"
-assert "mod-tr-plan-0':true" in _tpl, "roadmap3090 period 1 must be open by default, others collapsed"
+# V2 design (10/12/2026, anh Thắng duyệt mockup v2): thu gọn triệt để mặc định —
+# không mục nào mở sẵn, kể cả kỳ 1 của lộ trình 30-60-90.
+assert "mod-tr-plan-0':false" in _tpl, "v2: roadmap3090 period 1 must start collapsed like every other section"
 # Gemini proxy api/chat.js: tồn tại, đọc key từ env, model chính Flash-Lite, dự phòng Gemma,
 # không chứa key thật (AIza) trong template hay trong chính file.
 _api=_ROOT/"api"/"chat.js"
@@ -582,3 +584,22 @@ assert 'iframe class="ppt-frame" src="${esc(office)}"' in _tpl
 assert 'data-ppt' in _tpl and 'Xem PowerPoint ↗' in _tpl and 'ppt-close' in _tpl
 assert 'không phải trích từ tài liệu dự án' in _tpl
 print('PASS role requirements: 13 roles x 4-7 bullets, labelled as proposal (no NEBOSH/IOSH); PPT viewer (Office Online default + Google fallback) wired on training cards, detail pages and module decks')
+
+# V2 design (10/12/2026, anh Thắng duyệt mockup v2) — chỉ trình bày + tương tác,
+# không đổi nội dung: CTA gradient cam, màu theo nhóm, icon SVG inline, thu gọn
+# triệt để mặc định, hero 1 nút + sơ đồ LNG hiện sẵn, nút robot Trợ lý AI,
+# 1 thanh dính trên mobile. Nội dung giữ nguyên nên uiVersion không đổi.
+assert "#FF7A18" in _tpl and "#FFB020" in _tpl and "#2DD4BF" in _tpl, "v2 palette (CTA gradient + teal) must be in template"
+assert "linear-gradient(135deg,var(--cta1),var(--cta2))" in _tpl, "v2 CTA must use the orange gradient"
+assert "heroextra" in _tpl and "Giới thiệu ▸" in _tpl, "v2 hero intro must sit behind an expand label"
+assert "hero-diagram" in _tpl and "assetSchematic()" in _tpl, "v2 hero must keep the LNG chain schematic visible"
+_hero=[_l for _l in _tpl.split('\n') if 'class="command-hero"' in _l]
+assert len(_hero)==1 and 'An toàn vận hành' not in _hero[0], "v2 hero must have exactly one CTA (no second hero button)"
+assert 'Khung quản trị chủ đầu tư' in _hero[0], "v2 hero keeps its single CTA"
+assert "statdetail" in _tpl and "Chi tiết ▸" in _tpl, "v2 coverage cards must hide subs behind a details label"
+assert "deck-more" in _tpl and "Xem thêm ⌄" in _tpl, "v2 training cards must hide format/assessment/refresher behind Xem thêm"
+assert "mod-nsrp-forms':false" in _tpl and "mod-nsrp-training':false" in _tpl and "mod-nsrp-reader':false" in _tpl and "mod-nsrp-flow':false" in _tpl and "mod-nsrp-links':false" in _tpl, "v2 detail sections must start collapsed"
+assert "chatbot-fab-label" in _tpl and "Trợ lý AI" in _tpl and "M12 8.2V5.6" in _tpl, "v2 chatbot fab must be the robot icon with the Trợ lý AI pill"
+assert "mobile-menu-btn" in _tpl and "mobile-menu" in _tpl and "mobile-nav-open" in _tpl, "v2 mobile must have a single appbar with a Menu button"
+assert "pageintro" in _tpl, "v2 module ledes must sit behind a Giới thiệu label"
+print("PASS v2 design: orange-gradient CTA, group colours, robot Trợ lý AI fab, collapsed-by-default hero/cards/detail sections, mobile single appbar + menu; no content change (uiVersion kept)")

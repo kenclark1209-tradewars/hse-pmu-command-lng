@@ -1110,3 +1110,48 @@ let ctxN=CHATBOT.ragContext('Ban HSE có bao nhiêu người?');
 let orgN=ctxN.find(c=>c.id==='org-chart');
 assert(orgN&&!orgN.text.includes('Ít nhất 8 năm làm công tác HSE'),'generic org question does not carry role requirements');
 console.log('PASS role requirements + PPT viewer: 13 roles x 4-7 bullets in panel (A1/A5), Office Online overlay opens/closes (Esc + button), Google + download fallbacks, RAG carries requirements only for the named role');
+
+// V2 design (10/12/2026, anh Thắng duyệt mockup v2) — chỉ trình bày + tương tác,
+// không đổi nội dung: hero 1 nút + sơ đồ LNG hiện sẵn, thẻ thu gọn sau Xem thêm,
+// 5 mục chi tiết thu gọn mặc định + nhảy tới tự mở, nút robot Trợ lý AI,
+// menu mobile 1 thanh dính.
+click({view:'dashboard'});
+let heroHtml=dashHtml().split('SYSTEM COVERAGE')[0];
+assert(heroHtml.includes('Khung quản trị chủ đầu tư'),'v2 hero keeps its single CTA');
+assert(!heroHtml.includes('An toàn vận hành'),'v2 hero has no second button');
+assert(heroHtml.includes('heroextra')&&heroHtml.includes('Giới thiệu ▸'),'v2 hero intro sits behind an expand label');
+assert(heroHtml.includes('Hệ thống tham chiếu tích hợp pháp lý'),'v2 hero intro text is preserved');
+assert(heroHtml.includes('hero-diagram')&&heroHtml.includes('asset-figure')&&heroHtml.includes('TIẾP NHẬN'),'v2 hero keeps the LNG chain schematic visible');
+assert(heroHtml.includes('#FF7A18'),'v2 schematic arrows use the orange accent');
+assert(heroHtml.includes('Khung đề xuất độc lập'),'v2 hero disclaimer is preserved');
+assert(dashHtml().includes('statdetail'),'v2 coverage subs sit behind a Chi tiết label');
+assert(dashHtml().includes('59 tài liệu · 1.315 trang'),'v2 coverage sub text is preserved');
+assert(!dashHtml().includes('coverage-sub'),'v2 coverage cards no longer show subs inline');
+assert(dashHtml().includes('sec-collapsed'),'v2 dashboard sections start collapsed');
+click({view:'training'});
+assert(dashHtml().includes('pageintro')&&dashHtml().includes('Giới thiệu ▸'),'v2 module lede sits behind a Giới thiệu label');
+assert(!dashHtml().includes('scope-details" open'),'v2 roadmap periods start collapsed (no period open by default)');
+assert(dashHtml().includes('8 slide · Đối tượng:'),'v2 training card shows one meta line');
+assert(dashHtml().includes('Xem thêm ⌄'),'v2 training card hides details behind Xem thêm');
+assert(dashHtml().includes('Hình thức:'),'v2 training card keeps the format line behind Xem thêm');
+click({nsrpdetail:'NSRP-0400'});
+let det=dashHtml();
+let formsTag=det.slice(Math.max(0,det.indexOf('id="mod-nsrp-forms"')-90),det.indexOf('id="mod-nsrp-forms"'));
+assert(formsTag.includes('sec-collapsed'),'v2 detail forms section starts collapsed');
+assert(det.includes('<h3>01 · Biểu mẫu</h3>')&&det.includes('02 · Bài giảng đào tạo — Tài liệu riêng của quy trình này')&&det.includes('<h3>03 · Nội dung toàn văn</h3>'),'v2 detail section headings are preserved in the section heads');
+click({nsrpdetail:'NSRP-0400',scroll:'mod-nsrp-forms'});
+det=dashHtml();
+formsTag=det.slice(Math.max(0,det.indexOf('id="mod-nsrp-forms"')-90),det.indexOf('id="mod-nsrp-forms"'));
+assert(!formsTag.includes('sec-collapsed'),'v2 detail jump auto-opens the target section');
+click({scroll:'mod-nsrp-training'});
+det=dashHtml();
+let trainTag=det.slice(Math.max(0,det.indexOf('id="mod-nsrp-training"')-90),det.indexOf('id="mod-nsrp-training"'));
+assert(!trainTag.includes('sec-collapsed'),'v2 data-scroll jump auto-opens the training section');
+assert(html.includes('chatbot-fab-label')&&html.includes('Trợ lý AI'),'v2 chatbot fab carries the Trợ lý AI pill');
+assert(html.includes('M12 8.2V5.6'),'v2 chatbot fab uses the robot icon');
+assert(html.includes('mobile-menu-btn')&&html.includes('mobile-nav-open'),'v2 mobile has a Menu button + overlay state');
+click({action:'mobile-menu'});
+click({action:'mobile-menu'});
+click({view:'dashboard'});
+assert(dashHtml().includes('HSE Manager phía chủ đầu tư'),'mobile menu toggle + nav close do not break navigation');
+console.log('PASS v2 design: hero 1 CTA + visible LNG schematic, coverage/training details collapsed behind labels, detail sections collapsed + jump auto-opens, robot Trợ lý AI fab, mobile menu');
