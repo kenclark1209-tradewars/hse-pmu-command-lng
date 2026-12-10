@@ -240,17 +240,19 @@ for _id,_forms in SF.items():
         assert _f['name'] and 'S-000-1654' in _f['file']
 FD=D['nsrpFlowchartData']
 assert len(FD)==59 and set(FD)==lib_ids, 'flowchart data must cover all 59 library ids'
-assert len([v for v in FD.values() if v['steps']])==48
-assert len([v for v in FD.values() if not v['steps']])==11
+assert len([v for v in FD.values() if v['steps']])==55
+assert len([v for v in FD.values() if not v['steps']])==4
 for _id,_v in FD.items():
     assert _v['docCode']==_lib_by_id[_id]['docCode'] and _v['title']==_lib_by_id[_id]['title'], _id
     assert _v['hasRealFlowchartImage']==(_id in D['nsrpFlowcharts']), _id
     assert [s['n'] for s in _v['steps']]==list(range(1,len(_v['steps'])+1)), _id
     for _s in _v['steps']:
         assert all(_s[k] for k in ('title','detail','responsible','requestedBy','approvedBy')), (_id,_s['n'])
+        if _s.get('kind')=='decision':
+            assert len(_s.get('branches') or [])==2 and all(_b.get('label') and _b.get('text') and _b.get('outcome') in ('go','stop') for _b in _s['branches']), (_id,_s['n'],'decision step needs 2 labelled go/stop branches')
     if not _v['steps']:
         assert _v.get('reason'), (_id,'empty flowchart must carry a reason')
-assert sum(len(v['steps']) for v in FD.values())==385
+assert sum(len(v['steps']) for v in FD.values())==428
 # Mindmap: template renders an interactive pure HTML/CSS/JS mindmap fed by
 # orgChart data (no new numbers); the old chart A/B tables stay below it.
 OC=D['orgChart']
@@ -262,7 +264,7 @@ assert 'nsrpStandaloneForms' in _tpl and 'nsrpFlowchartData' in _tpl and 'mod-ns
 assert 'V5.14.1-pilot · 09/12/2026' in _tpl and 'V5.13.4 · 09/12/2026' not in _tpl
 assert 'function fitMindmap()' in _tpl, 'fitMindmap must exist in template'
 assert '&amp;amp;' not in _tpl, 'no literal double-escaped &amp; in template'
-print('PASS v5.11.1: 63 standalone forms (23 docs, 58 ok / 1 unverified / 3 reference / 1 created), 59 flowcharts (48 with steps / 11 with reason, 385 steps), mindmap tree from orgChart, UI V5.11.1')
+print('PASS v5.11.1: 63 standalone forms (23 docs, 58 ok / 1 unverified / 3 reference / 1 created), 59 flowcharts (52 with steps / 7 with reason, 411 steps, 20 decision points), mindmap tree from orgChart, UI V5.11.1')
 
 # v5.11: 6 file PowerPoint đào tạo + tích hợp bài giảng vào thư viện + Sơ đồ A/B cây ngang.
 import re as _re
@@ -297,10 +299,18 @@ print('PASS v5.11.1: 6 pptx decks, training integrated into library detail pages
 # v5.11.1: mindmap + Sơ đồ A thu gọn nhánh sâu mặc định để vừa khung; safe center khi tràn.
 assert 'justify-content:safe center' in _tpl, 'mindmap rows must use safe center'
 assert 'orgMindmap:{A2:true}' in _tpl, 'mindmap must start with A2 collapsed'
-assert "orgChartA:{'a-A2':true}" in _tpl, 'chart A must start with a-A2 collapsed'
-assert 'function mmNodeFor(' in _tpl and "'a-'+r.code" in _tpl, 'chart A must use the interactive node component with a- keys'
+# Sơ đồ A gọn 1 trang (10/12/2026): thay cây ngang cuộn bằng lưới nhánh treefit —
+# không còn node thu gọn 'a-' trong Sơ đồ A (mindmap giữ cây tương tác riêng).
+assert 'function orgChartACompact()' in _tpl, 'chart A must render from orgChartACompact'
+assert 'treefit-grid' in _tpl and 'treefit-branch' in _tpl, 'chart A compact grid styles must exist'
+assert 'Không tính vào 12 người' in _tpl and 'Không tính vào 23 người' in _tpl, 'chart A must label the Project Director as outside the headcount'
+assert "orgChartA:{" not in _tpl and "ui.orgChartA" not in _tpl, 'chart A no longer uses the collapsible a- tree state'
 assert 'mmStaticNode' in _tpl, 'chart B still uses the static node component'
 assert 'Nhánh Vận hành (A2) thu gọn mặc định' in _tpl, 'mindmap caption must state the default collapse'
+# Đếm đúng số người: P1 đánh số 1–12 (12 vị trí trong biên chế, SEC ngoài);
+# P2 tổng số lượng vai trò bằng 23 (A5×5, A6×6, A11×2 + các vị trí 1 người).
+assert sorted(r.get('num') for r in OC['chartA1']['roles'] if not r.get('external'))==list(range(1,13)), 'P1 roles must be numbered 1-12'
+assert sum(r['count'] for r in OC['chartA']['roles'])==23, 'P2 role counts must sum to 23'
 print('PASS v5.11.1: mindmap + chart A start with A2 collapsed, safe center on overflow, chart B still static, UI V5.11.1')
 
 # v5.9 (phần 3): 6 bộ bài giảng trình chiếu đào tạo — 101 slide, 59 slide

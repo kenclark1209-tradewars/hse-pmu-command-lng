@@ -214,6 +214,14 @@ body{font-size:14px;line-height:1.62}h1,h2,h3,h4{letter-spacing:-.018em}h1{font-
 .frole b{display:block;font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
 .frole span{color:var(--text)}
 .fedge{text-align:center;color:var(--faint);font-size:19px;line-height:1.4}
+/* Điểm quyết định trong lưu đồ (10/12/2026): bước kind:'decision' có rẽ nhánh —
+   viền vàng + dấu ? + các nhánh ghi rõ đi tiếp hay dừng/khắc phục. */
+.fstep.fdecision{border:2px solid var(--amber);background:color-mix(in srgb,var(--amber) 8%,var(--panel2))}
+.fstep.fdecision .fstep-num{background:var(--amber);color:#221303;border-color:var(--amber)}
+.fbranch{display:flex;gap:8px;align-items:flex-start;margin-top:8px;padding:8px 10px;border:1px dashed var(--line);border-radius:8px;font-size:13px;line-height:1.5}
+.fbranch b{flex:none;white-space:nowrap}
+.fbranch.go b{color:var(--accent)}
+.fbranch.stop b{color:var(--red)}
 @media(max-width:760px){.froles{grid-template-columns:1fr}}
 
 /* V5.9: mindmap tổ chức HSSE — cây ngang chuyên nghiệp, mã màu theo nhóm, đường nối rõ, thu/mở nhánh. */
@@ -270,6 +278,35 @@ body{font-size:14px;line-height:1.62}h1,h2,h3,h4{letter-spacing:-.018em}h1{font-
 .mm-node .mm-duty{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
 .mm-node .mm-tag{display:block;font-size:11px;font-weight:700;color:var(--amber);margin-top:2px}
 .sec-bar{margin-top:10px;background:var(--panel2);border:1px dashed var(--amber);border-radius:9px;padding:8px 16px;font-size:13px;font-weight:800;letter-spacing:.3px}.sec-bar span{color:var(--amber)}
+/* Sơ đồ A gọn 1 trang (không cuộn ngang, 10/12/2026): lưới nhánh theo tuyến báo cáo.
+   Mỗi cột = 1 vị trí báo cáo trực tiếp A1 + các vị trí do vị trí đó quản (xếp dọc bên dưới).
+   Desktop: các cột chia đều khung, chữ vẫn đọc được. Mobile (<=760px): các cột xếp dọc 1 cột.
+   Mindmap tương tác phía trên vẫn giữ cây ngang + cuộn khi tràn (công cụ khám phá riêng). */
+.treefit{margin:6px 0 4px}
+.treefit-top{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:10px}
+.treefit-top .tf-node{width:100%;max-width:430px}
+.treefit-band{text-align:center;font-size:12px;font-weight:700;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:7px 12px;margin-bottom:10px;line-height:1.55}
+.treefit-band b{color:var(--text)}
+.treefit-grid{display:grid;gap:10px}
+.treefit-branch{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;background:var(--panel2)}
+.tf-sub{font-size:11px;font-weight:700;color:var(--muted)}
+.tf-node{display:block;text-align:left;padding:10px 12px;border:1px solid var(--line);border-top:3px solid var(--mmc,var(--faint));border-radius:10px;background:var(--panel3);overflow-wrap:break-word;cursor:pointer}
+.tf-node.fam-lead{--mmc:var(--accent)}
+.tf-node.fam-ops{--mmc:var(--accent2)}
+.tf-node.fam-spec{--mmc:var(--purple)}
+.tf-node.fam-sup{--mmc:var(--faint)}
+.tf-node.dotted{border-style:dashed}
+.tf-node.external{border-style:dashed;border-color:var(--amber)}
+.tf-node.center{border-color:var(--accent)}
+.tf-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px}
+.tf-num{font:800 11px ui-monospace,monospace;color:#fff;background:var(--accent);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.tf-code{font:800 11px ui-monospace,monospace;color:var(--mmc);background:color-mix(in srgb,var(--mmc) 12%,transparent);border:1px solid color-mix(in srgb,var(--mmc) 40%,transparent);padding:2px 7px;border-radius:99px;white-space:nowrap}
+.tf-count{margin-left:auto;font-size:11px;font-weight:750;color:var(--muted)}
+.tf-node b{font-size:13px;line-height:1.35;display:block}
+.tf-node .tf-tag{display:block;font-size:11px;font-weight:700;color:var(--amber);margin-top:2px}
+.tf-node .tf-duty{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+.tf-child{margin-left:12px;border-left:2px solid var(--line);padding-left:8px;display:flex;flex-direction:column;gap:8px}
+@media(max-width:760px){.treefit-grid{grid-template-columns:1fr!important}.treefit-top .tf-node{max-width:none}}
 @media(max-width:760px){.mm-node{width:170px}.mm-node.center{width:230px}}
 .deck-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .deck-card{display:flex;flex-direction:column;gap:9px}
@@ -467,7 +504,7 @@ function lngLinks(s){return esc(s).replace(/LNG-(\d{4}(?:-\d{4})?)/g,(m,d)=>{let
 const storageKey='hse_owner_pmu_playbook_v1';
 function load(){try{let x=JSON.parse(localStorage.getItem(storageKey)||'{}');return x&&typeof x==='object'?x:{}}catch(e){return {}}}
 let saved=load();if(!saved.tasks||typeof saved.tasks!=='object')saved.tasks={};if(!saved.cases)saved.cases={};if(!saved.context)saved.context={};if(!saved.templateChecks||typeof saved.templateChecks!=='object')saved.templateChecks={};if(!saved.ownerMilestones||typeof saved.ownerMilestones!=='object')saved.ownerMilestones={};if(!saved.riskPractice||typeof saved.riskPractice!=='object'||Array.isArray(saved.riskPractice))saved.riskPractice={};
-let ui={view:'dashboard',phase:'all',area:'all',query:'',sourceDomain:'all',sourceQuery:'',selected:DATA.tasks[0].id,template:DATA.templates[0].id,case:DATA.scenarios[0].id,casePhase:'all',caseDifficulty:'all',caseUntried:'all',caseQuery:'',glossaryQuery:'',ownerDecision:0,ownerStage:0,ownerLegal:0,riskPhase:'all',riskGroup:'all',riskSystem:'all',riskQuery:'',nsrpGroup:'all',nsrpQuery:'',nsrpDetail:'',nsrpAnchor:'',nsrpFormQuery:'',nsrpFormDoc:'all',orgMindmap:{A2:true},orgChartA:{'a-A2':true},orgPlan:'p1',riskId:DATA.criticalRisks[0].id,executive:true,searchOpen:false,mobileMenu:false,globalQuery:'',raciFocus:'all',raciWork:8,sourceKind:'all',glossaryLetter:'all',revealCase:'',techSelected:'',deck:'',slide:0,deckQuiz:{},roleDetail:null,ppt:null,sections:{'mod-dash-lifecycle':false,'mod-dash-focus':false,'mod-dash-assurance':false,'mod-dash-scope':false,'mod-org-assumptions':false,'mod-org-argument':false,'mod-org-budget':false,'mod-org-roadmap':false,'mod-org-sources':false,'mod-tr-intro':false,'mod-tr-modules':false,'mod-tr-records':false,'mod-tr-nd44':false,'mod-tr-plan-0':false,'mod-tr-plan-1':false,'mod-tr-plan-2':false,'mod-nsrp-forms':false,'mod-nsrp-training':false,'mod-nsrp-reader':false,'mod-nsrp-flow':false,'mod-nsrp-links':false,'mod-plan-rhythm':false,'mod-owner-facts':false,'mod-owner-priorities':false}};
+let ui={view:'dashboard',phase:'all',area:'all',query:'',sourceDomain:'all',sourceQuery:'',selected:DATA.tasks[0].id,template:DATA.templates[0].id,case:DATA.scenarios[0].id,casePhase:'all',caseDifficulty:'all',caseUntried:'all',caseQuery:'',glossaryQuery:'',ownerDecision:0,ownerStage:0,ownerLegal:0,riskPhase:'all',riskGroup:'all',riskSystem:'all',riskQuery:'',nsrpGroup:'all',nsrpQuery:'',nsrpDetail:'',nsrpAnchor:'',nsrpFormQuery:'',nsrpFormDoc:'all',orgMindmap:{A2:true},orgPlan:'p1',riskId:DATA.criticalRisks[0].id,executive:true,searchOpen:false,mobileMenu:false,globalQuery:'',raciFocus:'all',raciWork:8,sourceKind:'all',glossaryLetter:'all',revealCase:'',techSelected:'',deck:'',slide:0,deckQuiz:{},roleDetail:null,ppt:null,sections:{'mod-dash-lifecycle':false,'mod-dash-focus':false,'mod-dash-assurance':false,'mod-dash-scope':false,'mod-org-assumptions':false,'mod-org-argument':false,'mod-org-budget':false,'mod-org-roadmap':false,'mod-org-sources':false,'mod-tr-intro':false,'mod-tr-modules':false,'mod-tr-records':false,'mod-tr-nd44':false,'mod-tr-plan-0':false,'mod-tr-plan-1':false,'mod-tr-plan-2':false,'mod-nsrp-forms':false,'mod-nsrp-training':false,'mod-nsrp-reader':false,'mod-nsrp-flow':false,'mod-nsrp-links':false,'mod-plan-rhythm':false,'mod-owner-facts':false,'mod-owner-priorities':false}};
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(saved));return true}catch(e){alert('Trình duyệt không cho phép lưu trên thiết bị này. Hãy Xuất tiến độ ra JSON trước khi đóng.');return false}}
 function getprogress(id){return saved.tasks[id]||{status:'not_started',note:'',evidence:'',owner:'',due:''}}
 function statuselem(st){let s=STATUS[st]||STATUS.not_started;return `<span class="tag ${s[1]}">${esc(s[0])}</span>`}
@@ -743,7 +780,11 @@ function nsrpFlowRoles(s){
 function nsrpFlowchartHtml(x){
  let fd=(DATA.nsrpFlowchartData||{})[x.id];
  if(!fd||!fd.steps||!fd.steps.length)return '';
- return `<div class="flowsteps" aria-label="Lưu đồ theo quy trình">${fd.steps.map((s,i)=>`<div class="fstep"><div class="fstep-head"><span class="fstep-num">${s.n}</span><div style="min-width:0"><h4>${esc(s.title)}</h4><p class="fdetail">${esc(s.detail)}</p>${nsrpFlowRoles(s)}</div></div></div>${i<fd.steps.length-1?'<div class="fedge" aria-hidden="true">↓</div>':''}`).join('')}</div>`;
+ return `<div class="flowsteps" aria-label="Lưu đồ theo quy trình">${fd.steps.map((s,i)=>{
+  let dec=s.kind==='decision'&&Array.isArray(s.branches)&&s.branches.length;
+  let branches=dec?s.branches.map(b=>`<div class="fbranch ${b.outcome==='go'?'go':'stop'}"><b>${esc(b.label)}</b><span>${esc(b.text)}</span></div>`).join(''):'';
+  return `<div class="fstep${dec?' fdecision':''}"><div class="fstep-head"><span class="fstep-num">${dec?'?':s.n}</span><div style="min-width:0"><h4>${dec?'Điểm quyết định — ':''}${esc(s.title)}</h4><p class="fdetail">${esc(s.detail)}</p>${branches}${nsrpFlowRoles(s)}</div></div></div>${i<fd.steps.length-1?'<div class="fedge" aria-hidden="true">↓</div>':''}`;
+ }).join('')}</div>`;
 }
 function nsrpAllStandaloneForms(){
  let out=[];
@@ -791,7 +832,7 @@ function orgMindmapHtml(){
  function roleNode(r){
   let sub=kids(r.code).map(roleNode);
   if(r.code==='A5')sub=sub.concat(B.zones.map(z=>mmNode(z.code,z.code,z.name_vi,zoneStaff(z),z.scope,[],'fam-ops')));
-  return mmNode(r.code,r.code,r.title_vi,(r.external?'Ngoài biên chế':r.count+' người')+(r.dotted_line?' · Nét đứt, phối hợp HR':''),r.duty||'',sub,'fam-'+(famMap[r.code]||'sup'));
+  return mmNode(r.code,r.code,r.title_vi,(r.external?'Ngoài biên chế':r.count+' người')+(r.dotted_line?' · Nét đứt, phối hợp HR':''),r.duty||'',sub,'fam-'+(famMap[r.code]||'sup')+(r.dotted_line?' dotted':'')+(r.external?' external':''));
  }
  let budgetKids=[
   mmNode('budget-staff','NS','Nhân sự cao điểm: '+A.peak_headcount+' người','Ban HSE chủ đầu tư','',[],'fam-sup'),
@@ -802,7 +843,7 @@ function orgMindmapHtml(){
  let a1=roles.find(r=>r.code==='A1');
  let zonesNode=plan==='p1'?mmNode('zones','KV','5 khu vực thi công','Z1–Z5','',B.zones.map(z=>mmNode(z.code,z.code,z.name_vi,zoneStaff(z),z.scope,[],'fam-ops')),'fam-ops'):null;
  let center=mmNode('A1','A1',a1.title_vi,'Ban HSE · '+A.peak_headcount+' người cao điểm · Báo cáo Giám đốc Dự án',a1.duty||'',kids('A1').map(roleNode).concat(zonesNode?[zonesNode]:[]).concat([budget]),'center fam-lead');
- return `<section class="module-panel" id="mod-org-mindmap"><div class="sectionrow"><h3>Sơ đồ tổ chức HSSE — Mindmap tương tác</h3><span class="caption">Nhánh Vận hành (A2) thu gọn mặc định để vừa khung · Bấm [+] để mở từng nhánh · Bấm vào từng ô để xem vai trò và trách nhiệm</span></div><p class="muted">Mindmap vẽ lại từ Sơ đồ A (Ban HSE), Sơ đồ B (5 khu vực) và ngân sách bên dưới — không đổi số liệu. Sơ đồ A và Sơ đồ B vẽ dạng cây ngang ngay sau mục này, bảng chi tiết giữ nguyên bên dưới.</p><div class="mm-legend"><span class="mm-leg-lead"><i></i>Lãnh đạo Ban HSE</span><span class="mm-leg-ops"><i></i>Vận hành hiện trường</span><span class="mm-leg-spec"><i></i>Chuyên môn kỹ thuật</span><span class="mm-leg-sup"><i></i>Hỗ trợ & cộng đồng</span><span class="mm-leg-budget"><i></i>Ngân sách & nhân lực</span></div><div class="mindmap"><ul>${center}</ul></div><div class="mm-scroll-hint">Vuốt ngang để xem đủ cây →</div><div class="btnrow" style="margin-top:12px"><button class="btn small" data-action="orgmind-expand-all">Mở tất cả nhánh</button><button class="btn small" data-action="orgmind-collapse-all">Thu gọn tất cả</button><button class="btn small" data-scroll="mod-org-chart-a">Xem Sơ đồ A — Ban HSE ↓</button><button class="btn small" data-scroll="mod-org-chart-b">Xem Sơ đồ B — Khu vực ↓</button></div></section>`;
+ return `<section class="module-panel" id="mod-org-mindmap"><div class="sectionrow"><h3>Sơ đồ tổ chức HSSE — Mindmap tương tác</h3><span class="caption">Nhánh Vận hành (A2) thu gọn mặc định để vừa khung · Bấm [+] để mở từng nhánh · Bấm vào từng ô để xem vai trò và trách nhiệm${plan==='p1'?' · Mindmap gồm cả nút khu vực + ngân sách — muốn đếm đủ 12 người thì xem Sơ đồ A bên dưới (đánh số 1–12).':' · Mindmap gồm cả nút khu vực + ngân sách — muốn đếm đủ 23 người thì xem bảng vai trò Sơ đồ A bên dưới (có phép cộng).'}</span></div><p class="muted">Mindmap vẽ lại từ Sơ đồ A (Ban HSE), Sơ đồ B (5 khu vực) và ngân sách bên dưới — không đổi số liệu. Sơ đồ A và Sơ đồ B vẽ dạng cây ngang ngay sau mục này, bảng chi tiết giữ nguyên bên dưới.</p><div class="mm-legend"><span class="mm-leg-lead"><i></i>Lãnh đạo Ban HSE</span><span class="mm-leg-ops"><i></i>Vận hành hiện trường</span><span class="mm-leg-spec"><i></i>Chuyên môn kỹ thuật</span><span class="mm-leg-sup"><i></i>Hỗ trợ & cộng đồng</span><span class="mm-leg-budget"><i></i>Ngân sách & nhân lực</span></div><div class="mindmap"><ul>${center}</ul></div><div class="mm-scroll-hint">Vuốt ngang để xem đủ cây →</div><div class="btnrow" style="margin-top:12px"><button class="btn small" data-action="orgmind-expand-all">Mở tất cả nhánh</button><button class="btn small" data-action="orgmind-collapse-all">Thu gọn tất cả</button><button class="btn small" data-scroll="mod-org-chart-a">Xem Sơ đồ A — Ban HSE ↓</button><button class="btn small" data-scroll="mod-org-chart-b">Xem Sơ đồ B — Khu vực ↓</button></div></section>`;
 }
 function nsrpDetailView(x){
  let L=DATA.nsrpLibrary,sib=nsrpSiblings(x),anchor=ui.nsrpAnchor||'';
@@ -872,20 +913,51 @@ function mmStaticNode(n){
  let head=`<span class="mm-head">${n.code?`<span class="mm-code">${esc(n.code)}</span>`:''}${n.meta?`<span class="mm-count">${esc(n.meta)}</span>`:''}</span>`;
  return `<li><span class="mm-node${n.cls?' '+n.cls:''}${n.dotted?' dotted':''}"${n.code?` data-node-detail="${esc(n.code)}"`:''}>${head}<b>${esc(n.title)}</b>${n.duty?`<span class="mm-duty">${esc(n.duty)}</span>`:''}</span>${kids?'<ul>'+kids+'</ul>':''}</li>`;
 }
+/* Sơ đồ A gọn 1 trang (10/12/2026): lưới nhánh theo tuyến báo cáo, dữ liệu từ
+   orgChart (roles + reports_to), không hard-code cây, không nhúng ảnh.
+   - Đánh số 1–12 cho đúng 12 ô trong biên chế (Phương án 1); Giám đốc Dự án
+     và SEC ghi rõ ngoài biên chế, không tính vào 12.
+   - Dải cấp 2 nói rõ: Phó ban (A2) CÙNG CẤP với A7/A8/A3/A6 (cùng báo cáo
+     trực tiếp A1) — A2 chỉ quản thêm nhóm hiện trường bên dưới.
+   - Bấm vào ô mở panel chi tiết vị trí (data-node-detail="a-MÃ", như cây cũ). */
+function orgChartACompact(){
+ let O=DATA.orgChart,plan=ui.orgPlan==='p2'?'p2':'p1',A=plan==='p1'?O.chartA1:O.chartA;
+ const famMap=plan==='p1'?{A1:'lead',A2:'lead',A4:'ops',B1:'ops',B2:'ops',B3:'ops',A3:'spec',A7:'spec',A8:'spec',A6:'spec',A9:'spec',A10:'spec',SEC:'sup'}:{A1:'lead',A2:'lead',A4:'ops',A5:'ops',A6:'ops',A3:'spec',A7:'spec',A8:'spec',A9:'spec',A10:'spec',A11:'sup',A12:'sup',A13:'sup'};
+ const kids=code=>A.roles.filter(r=>String(r.reports_to).split(' ')[0]===code);
+ function tfNode(r){
+  const meta=r.external?'Ngoài biên chế':(r.count>1?r.count+' người':'1 người');
+  const num=(plan==='p1'&&r.num)?`<span class="tf-num">${r.num}</span>`:'';
+  return `<span class="tf-node fam-${famMap[r.code]||'sup'}${r.dotted_line?' dotted':''}${r.external?' external':''}" data-node-detail="a-${esc(r.code)}"><span class="tf-head">${num}<span class="tf-code">${esc(r.code)}</span><span class="tf-count">${esc(meta)}</span></span><b>${esc(r.title_vi)}</b>${r.groups?`<span class="tf-tag">Gánh: ${esc(r.groups)}</span>`:''}${r.duty?`<span class="tf-duty">${esc(r.duty)}</span>`:''}</span>`;
+ }
+ function branch(r){
+  const sub=kids(r.code);
+  const subHtml=sub.map(c=>{
+   const grand=kids(c.code);
+   return tfNode(c)+(grand.length?`<div class="tf-child">${grand.map(tfNode).join('')}</div>`:'');
+  }).join('');
+  const subNote=sub.length?`<span class="tf-sub">↓ Quản ${sub.length} vị trí: ${sub.map(c=>esc(c.code)).join(', ')}</span>`:'';
+  return `<div class="treefit-branch">${tfNode(r)}${subNote}${subHtml}</div>`;
+ }
+ const a1=A.roles.find(r=>r.code==='A1');
+ const direct=kids('A1');
+ const gdMeta=plan==='p1'?'Không tính vào 12 người':'Không tính vào 23 người';
+ const band=plan==='p1'
+  ?'<b>CẤP 2 — BÁO CÁO TRỰC TIẾP A1 (5 vị trí).</b> Phó ban (A2) <b>chỉ sau Trưởng ban (A1)</b> — là cấp phó của Ban, quản thêm nhóm hiện trường bên dưới (A4 + B1/B2/B3). Đánh số <b>1–12</b> là đúng 12 người trong biên chế; Giám đốc Dự án và SEC ngoài biên chế, không tính vào 12.'
+  :'<b>CẤP 2 — BÁO CÁO TRỰC TIẾP A1 (7 vị trí).</b> Phó ban (A2) <b>chỉ sau Trưởng ban (A1)</b> — là cấp phó của Ban, quản thêm nhóm vận hành bên dưới (A4, A5, A11, A12). Tổng 23 người xem phép cộng ở bảng vai trò bên dưới; Giám đốc Dự án không tính vào 23.';
+ return `<div class="treefit"><div class="treefit-top"><span class="tf-node center fam-lead" data-node-detail="a-PD"><span class="tf-head"><span class="tf-code">GĐDA</span><span class="tf-count">${esc(gdMeta)}</span></span><b>Giám đốc Dự án</b><span class="tf-duty">Người đứng đầu dự án · Trưởng ban HSE báo cáo trực tiếp</span></span><span aria-hidden="true">↓</span>${tfNode(a1)}</div><div class="treefit-band">${band}</div><div class="treefit-grid" style="grid-template-columns:repeat(${direct.length},minmax(0,1fr))">${direct.map(branch).join('')}</div></div>`;
+}
 function orgchart(){
  let O=DATA.orgChart,plan=ui.orgPlan==='p2'?'p2':'p1',A=plan==='p1'?O.chartA1:O.chartA,B=plan==='p1'?O.chartB1:O.chartB,bd=plan==='p1'?O.budget1:O.budget;
  let intro=plan==='p1'?O.intro1:O.intro,assumptions=plan==='p1'?O.assumptions1:O.assumptions,principles=plan==='p1'?O.principles1:O.principles,meeting=plan==='p1'?O.meeting1:O.meeting,nightShift=plan==='p1'?O.nightShift1:O.nightShift,arg=plan==='p1'?O.argument1:O.argument,roadmap=plan==='p1'?O.roadmap1:O.roadmap,sources=plan==='p1'?O.sources1:O.sources;
  const vnd=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
  const fmtTy=n=>(Math.round(n/10)/100).toFixed(2).replace('.',',');
  const hasGroups=A.roles.some(r=>r.groups);
- const a1=A.roles.find(r=>r.code==='A1');
- const famMapA=plan==='p1'?{A1:'lead',A2:'lead',A4:'ops',B1:'ops',B2:'ops',B3:'ops',A3:'spec',A7:'spec',A8:'spec',A6:'spec',A9:'spec',A10:'spec',SEC:'sup'}:{A1:'lead',A2:'lead',A4:'ops',A5:'ops',A6:'ops',A3:'spec',A7:'spec',A8:'spec',A9:'spec',A10:'spec',A11:'sup',A12:'sup',A13:'sup'};
- let mmA=ui.orgChartA||{};
- function aRoleNode(r){
-  let sub=A.roles.filter(x=>String(x.reports_to).split(' ')[0]===r.code).map(aRoleNode);
-  return mmNodeFor(mmA,'a-'+r.code,r.code,r.title_vi,r.external?'Ngoài biên chế':r.count+' người',r.duty||'',sub,'fam-'+(famMapA[r.code]||'sup')+(r.dotted_line?' dotted':'')+(r.external?' external':''),r.groups||'');
- }
- let aTreeHtml=mmNodeFor(mmA,'a-PD','','Giám đốc Dự án','Project Director','',[aRoleNode(a1)],'center fam-lead');
+ /* Dòng tổng ở bảng vai trò: P1 đánh số 1–12 (12 vị trí × 1 người); P2 phép
+    cộng tường minh từ dữ liệu (A5 ×5, A6 ×6, A11 ×2 + các vị trí 1 người). */
+ const roleCols=6+(hasGroups?1:0)+(plan==='p1'?1:0);
+ const roleSum=plan==='p1'
+  ?'Tổng: 12 vị trí × 1 người = <b>12 người</b> (đánh số 1–12 trên Sơ đồ A; Giám đốc Dự án và SEC ngoài biên chế không tính vào 12)'
+  :'Tổng: '+A.roles.filter(r=>!r.external).map(r=>r.count).join('+')+' = <b>'+A.roles.filter(r=>!r.external).reduce((n,r)=>n+r.count,0)+' người</b> (A5 ×5 Trưởng khu vực, A6 ×6 cán bộ hiện trường, A11 ×2 admin; các vị trí còn lại 1 người)';
  let zoneStaff=z=>z.staff||(z.owner_staff.site_officers===0?'Trưởng khu vực 1 (phối hợp Chuyên viên SKNN A8 + Cán bộ SCO A13)':'Trưởng khu vực '+z.owner_staff.zone_lead+' + '+z.owner_staff.site_officers+' cán bộ hiện trường');
  let bTreeHtml=mmStaticNode({code:'',title:'5 khu vực thi công',meta:'Z1–Z5',duty:'',cls:'center fam-ops',children:B.zones.map(z=>({code:z.code,title:z.name_vi,meta:zoneStaff(z),duty:z.scope+(z.key_risks&&z.key_risks.length?' · Rủi ro chính: '+z.key_risks.join('; '):''),cls:'fam-ops'}))});
  return header('Tổ chức bộ máy HSSE','Sơ đồ tổ chức HSSE — Ban HSE chủ đầu tư',plan==='p1'?O.subtitle1:'Ban HSE của chủ đầu tư tổ chức theo nguyên tắc chủ đầu tư bảo đảm, nhà thầu thực thi: 23 người ở cao điểm cho 3.000 công nhân (Ước tính), 5 khu vực theo rủi ro, mỗi khu vực một Trưởng HSSE chịu trách nhiệm duy nhất.')+
@@ -896,8 +968,8 @@ function orgchart(){
  <div class="detailsection"><h3>Giả định dùng để thiết kế bộ máy</h3><div class="tablewrap"><table class="datatable"><thead><tr><th>Giả định</th><th>Giá trị</th><th>Căn cứ</th></tr></thead><tbody>${assumptions.map(x=>`<tr><td><b>${esc(x.item)}</b></td><td>${esc(x.value)}</td><td>${esc(x.basis)}</td></tr>`).join('')}</tbody></table></div></div></section>`+
  `${orgMindmapHtml()}`+
  `<section class="module-panel" id="mod-org-chart-a"><div class="sectionrow"><h3>Sơ đồ A — Ban HSE chủ đầu tư tại công trường (HSSE&S tại công trường)</h3><span class="caption">${A.peak_headcount} người ở cao điểm · 1 cán bộ / ~${A.owner_ratio.split(':')[1]} công nhân</span></div><p class="caption">Căn cứ: ${esc(A.source)}</p><div class="detailsection"><h3>Nguyên tắc thiết kế</h3><ul class="bullets">${principles.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
- <div class="detailsection"><h3>Sơ đồ báo cáo</h3><div class="mindmap"><ul>${aTreeHtml}</ul></div><div class="mm-scroll-hint">Vuốt ngang để xem đủ cây →</div>${plan==='p1'?`<div class="sec-bar">SEC · SECURITY COORDINATOR — <span>BÁO CÁO TRỰC TIẾP A1 · BQLDA BỐ TRÍ · DỊCH VỤ 55 TRIỆU/THÁNG × 36 THÁNG</span></div>`:''}<p class="caption">${plan==='p1'?esc(O.treeNote1):'Ban An toàn tổng (tập đoàn) hỗ trợ chuyên môn cho Trưởng ban HSE (đường nét đứt). EPC &amp; nhà thầu phụ: đội HSSE thực thi ~60 người (1 cán bộ / 50 công nhân), do EPC trả lương, nằm trong giá thầu EPC — Ban HSE chủ đầu tư assurance / audit / dừng việc qua các Trưởng khu vực và Điều phối PTW/SIMOPS.'}</p></div>
- <div class="detailsection"><h3>Bảng vai trò — Ban HSE chủ đầu tư (cao điểm: ${A.peak_headcount} người${A.roles.some(r=>r.external)?' + SEC ngoài biên chế':''})</h3><div class="tablewrap"><table class="datatable"><thead><tr><th>Mã</th><th>Chức danh</th><th>SL</th><th>Báo cáo cho</th><th>Nhiệm vụ chính</th>${hasGroups?'<th>Nhóm đầu việc</th>':''}<th>Căn cứ quy mô</th></tr></thead><tbody>${A.roles.map(r=>`<tr><td class="mono"><b>${esc(r.code)}</b></td><td>${esc(r.title_vi)}${r.title_en?`<br><span class="caption">${esc(r.title_en)}</span>`:''}${r.dotted_line?'<br><span class="caption">Đường nét đứt · phối hợp HR</span>':''}${r.external?'<br><span class="caption">Ngoài biên chế · BQLDA bố trí</span>':''}</td><td>${r.external?'—':r.count}</td><td>${esc(r.reports_to)}</td><td>${esc(r.duty)}</td>${hasGroups?`<td>${esc(r.groups||'—')}</td>`:''}<td>${esc(r.scale_basis)}</td></tr>`).join('')}</tbody></table></div><p class="caption">${esc(meeting)}</p></div></section>`+
+ <div class="detailsection"><h3>Sơ đồ báo cáo — gọn 1 trang, không cuộn ngang</h3>${orgChartACompact()}${plan==='p1'?`<div class="sec-bar">SEC · SECURITY COORDINATOR — <span>BÁO CÁO TRỰC TIẾP A1 · BQLDA BỐ TRÍ · DỊCH VỤ 55 TRIỆU/THÁNG × 36 THÁNG · NGOÀI BIÊN CHẾ 12 NGƯỜI</span></div>`:''}<p class="caption">${plan==='p1'?esc(O.treeNote1):'Ban An toàn tổng (tập đoàn) hỗ trợ chuyên môn cho Trưởng ban HSE (đường nét đứt). EPC &amp; nhà thầu phụ: đội HSSE thực thi ~60 người (1 cán bộ / 50 công nhân), do EPC trả lương, nằm trong giá thầu EPC — Ban HSE chủ đầu tư assurance / audit / dừng việc qua các Trưởng khu vực và Điều phối PTW/SIMOPS.'}</p></div>
+ <div class="detailsection"><h3>Bảng vai trò — Ban HSE chủ đầu tư (cao điểm: ${A.peak_headcount} người${A.roles.some(r=>r.external)?' + SEC ngoài biên chế':''})</h3><div class="tablewrap"><table class="datatable"><thead><tr>${plan==='p1'?'<th>STT</th>':''}<th>Mã</th><th>Chức danh</th><th>SL</th><th>Báo cáo cho</th><th>Nhiệm vụ chính</th>${hasGroups?'<th>Nhóm đầu việc</th>':''}<th>Căn cứ quy mô</th></tr></thead><tbody>${A.roles.map(r=>`<tr>${plan==='p1'?`<td class="mono"><b>${r.num||'—'}</b></td>`:''}<td class="mono"><b>${esc(r.code)}</b></td><td>${esc(r.title_vi)}${r.title_en?`<br><span class="caption">${esc(r.title_en)}</span>`:''}${r.dotted_line?'<br><span class="caption">Đường nét đứt · phối hợp HR</span>':''}${r.external?'<br><span class="caption">Ngoài biên chế · BQLDA bố trí</span>':''}</td><td>${r.external?'—':r.count}</td><td>${esc(r.reports_to)}</td><td>${esc(r.duty)}</td>${hasGroups?`<td>${esc(r.groups||'—')}</td>`:''}<td>${esc(r.scale_basis)}</td></tr>`).join('')}<tr><td colspan="${roleCols}">${roleSum}</td></tr></tbody></table></div><p class="caption">${esc(meeting)}</p></div></section>`+
  `<section class="module-panel" id="mod-org-chart-b"><div class="sectionrow"><h3>Sơ đồ B — HSSE theo khu vực (5 khu vực thi công)</h3><span class="caption">${plan==='p1'?esc(B.caption):(B.owner_zone_total.zone_leads+' Trưởng khu vực + '+B.owner_zone_total.site_officers+' Cán bộ hiện trường = '+B.owner_zone_total.total+' người')}</span></div><p class="caption">Căn cứ: ${esc(B.source)} · Chia theo rủi ro và mặt bằng thi công, không chia theo nhà thầu — vì một khu vực có thể có nhiều nhà thầu cùng làm, và ranh giới rủi ro không trùng ranh giới hợp đồng.</p><div class="detailsection"><h3>Sơ đồ khu vực</h3><div class="mindmap"><ul>${bTreeHtml}</ul></div><div class="mm-scroll-hint">Vuốt ngang để xem đủ cây →</div></div><div class="tablewrap"><table class="datatable"><thead><tr><th>Khu vực</th><th>Phạm vi</th><th>Rủi ro chính</th><th>Đội chủ đầu tư</th><th>Đội thực thi của nhà thầu trong khu vực</th></tr></thead><tbody>${B.zones.map(z=>`<tr><td class="mono"><b>${esc(z.code)}</b><br>${esc(z.name_vi)}</td><td>${esc(z.scope)}</td><td>${z.key_risks.map(esc).join(', ')}</td><td>${zoneStaff(z)}</td><td>${esc(z.contractor_note)}</td></tr>`).join('')}</tbody></table></div><p class="caption">${esc(nightShift)}</p></section>`+
  `<section class="module-panel${secOpen('mod-org-argument')?'':' sec-collapsed'}" id="mod-org-argument"><div class="sectionrow sec-head"><h3>${esc(arg.title)}</h3><button class="btn small" data-action="section-toggle" data-section="mod-org-argument" aria-expanded="${secOpen('mod-org-argument')}">${secOpen('mod-org-argument')?'Thu gọn −':'Mở +'}</button></div><div class="callout"><strong>Câu trả lời 60 giây (trình bày trước hội đồng):</strong><p>${esc(arg.answer60)}</p></div>${arg.points.map(p=>`<div class="detailsection"><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></div>`).join('')}<div class="detailsection"><h3>Câu hỏi có thể gặp — và cách đáp ngắn</h3><div class="tablewrap"><table class="datatable"><thead><tr><th>Hội đồng có thể hỏi</th><th>Đáp ngắn</th></tr></thead><tbody>${arg.qa.map(x=>`<tr><td>${esc(x.q)}</td><td>${esc(x.a)}</td></tr>`).join('')}</tbody></table></div></div></section>`+
  `<section class="module-panel${secOpen('mod-org-budget')?'':' sec-collapsed'}" id="mod-org-budget"><div class="sectionrow sec-head"><h3>Ngân sách &amp; tài nguyên để vận hành bộ máy (Ước tính)</h3><span class="caption">${esc(bd.summary.caption||('36 tháng · ~'+Math.round(bd.summary.total_36_months/1000)+' tỷ + dự phòng 10% ≈ '+Math.ceil(bd.summary.total_with_contingency/1000)+' tỷ'))}</span><button class="btn small" data-action="section-toggle" data-section="mod-org-budget" aria-expanded="${secOpen('mod-org-budget')}">${secOpen('mod-org-budget')?'Thu gọn −':'Mở +'}</button></div><div class="callout"><p>${esc(bd.note)}</p><p>${esc(bd.scope)}</p></div>
@@ -1277,7 +1349,7 @@ if(action?.startsWith('source-kind-')){let k=action.slice(12);let kinds=[...new 
 if(action?.startsWith('glossary-letter-')){let l=action.slice(16);ui.glossaryLetter=l==='all'?'all':l;render();return}
 if(action==='nsrp-reader'){ui.nsrpAnchor=el.dataset.anchor||'';render();$('#nsrp-reader')?.scrollIntoView({behavior:'smooth',block:'start'});return}
 if(action==='nsrp-back'){ui.nsrpDetail='';ui.nsrpAnchor='';goto('nsrplibrary');return}
-if(action==='orgmind-toggle'){let k=el.dataset.node;if(k){let st=k.indexOf('a-')===0?(ui.orgChartA||(ui.orgChartA={})):(ui.orgMindmap||(ui.orgMindmap={}));st[k]=!st[k];render()}return}
+if(action==='orgmind-toggle'){let k=el.dataset.node;if(k){let st=ui.orgMindmap||(ui.orgMindmap={});st[k]=!st[k];render()}return}
 if(action==='orgplan'){ui.orgPlan=el.dataset.plan==='p2'?'p2':'p1';ui.roleDetail=null;render();return}
 if(action==='orgmind-expand-all'){ui.orgMindmap={};render();return}
 if(action==='orgmind-collapse-all'){let o={};for(let k of orgMindmapNodeKeys())o[k]=true;ui.orgMindmap=o;render();return}

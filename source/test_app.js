@@ -283,7 +283,7 @@ click({nsrpdetail:'NSRP-0001'});
 assert(elements['#app'].innerHTML.includes('không có biểu mẫu riêng trong bản tham chiếu'));
 assert(elements['#app'].innerHTML.includes('Tải file Word'),'Word download offered even for a doc with no own forms');
 assert(elements['#app'].innerHTML.includes('assets/documents/S-000-1654-0001V_0_0010.docx'),'NSRP-0001 Word href');
-assert(elements['#app'].innerHTML.includes('Khung lưu đồ quản lý đề xuất'));
+assert(elements['#app'].innerHTML.includes('Cấp đơn xin Giấy phép làm việc'),'0001 now shows the §11.1 PTW flowchart, not the generic frame');
 click({nsrpdetail:'NSRP-0700'});
 assert(elements['#app'].innerHTML.includes('Không dựng mẫu giả định'));
 click({nsrpdetail:'NSRP-0811'});
@@ -316,9 +316,10 @@ assert.strictEqual(data.release.uiVersion,'V5.14.1-pilot · 09/12/2026',"release
 assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n,v)=>n+v.length,0),63,"63 standalone forms");
 assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length,23,"23 docs with standalone forms");
 assert.strictEqual(Object.keys(data.nsrpFlowchartData).length,59,"59 flowchart records");
-assert.strictEqual(Object.values(data.nsrpFlowchartData).filter(v=>v.steps.length).length,48,"48 flowcharts with steps");
-assert.strictEqual(Object.values(data.nsrpFlowchartData).filter(v=>!v.steps.length).length,11,"11 without steps, each with a reason");
-assert.strictEqual(Object.values(data.nsrpFlowchartData).reduce((n,v)=>n+v.steps.length,0),385,"385 flowchart steps");
+assert.strictEqual(Object.values(data.nsrpFlowchartData).filter(v=>v.steps.length).length,55,"55 flowcharts with steps");
+assert.strictEqual(Object.values(data.nsrpFlowchartData).filter(v=>!v.steps.length).length,4,"4 without steps, each with a reason");
+assert.strictEqual(Object.values(data.nsrpFlowchartData).reduce((n,v)=>n+v.steps.length,0),428,"428 flowchart steps");
+assert.strictEqual(Object.values(data.nsrpFlowchartData).reduce((n,v)=>n+v.steps.filter(s=>s.kind==='decision').length,0),24,"24 decision points in flowcharts");
 click({action:'nsrp-back'}); // back to the library list (clears the lingering NSRP-0530 detail from the V5.5 block)
 assert(elements['#app'].innerHTML.includes('Tra cứu biểu mẫu'),'library-wide form index present');
 assert(elements['#app'].innerHTML.includes('63 mẫu riêng'));
@@ -339,15 +340,33 @@ assert(elements['#app'].innerHTML.includes('Mục đích:'));
 assert(!/NSRP/.test(visibleText(elements['#app'].innerHTML)),'No NSRP in detail visible text incl. v5.8 sections');
 click({nsrpdetail:'NSRP-0001'});
 assert(elements['#app'].innerHTML.includes('Tài liệu này không có biểu mẫu riêng.'));
+assert(elements['#app'].innerHTML.includes('Cấp đơn xin Giấy phép làm việc'),'0001 PTW flowchart from §11.1 (step 1)');
+assert(elements['#app'].innerHTML.includes('Biện pháp phòng ngừa đã đầy đủ?'),'0001 PTW flowchart shows the adequacy decision');
+click({nsrpdetail:'NSRP-0170'});
 assert(elements['#app'].innerHTML.includes('Khung lưu đồ quản lý đề xuất'),'generic frame kept for no-steps doc');
 assert(elements['#app'].innerHTML.includes('Lý do không vẽ được lưu đồ theo quy trình'));
+click({nsrpdetail:'NSRP-0410'});
+assert(elements['#app'].innerHTML.includes('Người vận hành đã được phép, có năng lực, đã đào tạo và ủy quyền?'),'0410 synthesised pre-use check flowchart (competency gate)');
+assert(elements['#app'].innerHTML.includes('Dụng cụ có hư/nứt/mòn?'),'0410 flowchart shows the defect decision');
+click({nsrpdetail:'NSRP-0425'});
+assert(elements['#app'].innerHTML.includes('Lập kế hoạch trước khi bắt đầu'),'0425 mobilisation flowchart (step 1)');
+assert(elements['#app'].innerHTML.includes('Thiết bị có đáp ứng tiêu chuẩn?'),'0425 flowchart shows the compliance decision');
+assert(elements['#app'].innerHTML.includes('tối đa 48 giờ'),'0425 flowchart keeps the 48-hour operator-permit window');
 click({nsrpdetail:'NSRP-0300'});
 assert(elements['#app'].innerHTML.includes('Chưa xác minh'),'unverified form status shown');
 click({nsrpdetail:'NSRP-0960'});
 assert(elements['#app'].innerHTML.includes('Bảng tham chiếu'),'reference form status shown');
 click({nsrpdetail:'NSRP-0811-2'});
-assert(elements['#app'].innerHTML.includes('class="proc-flow-img"'),'real-image doc without steps keeps its image');
-assert(elements['#app'].innerHTML.includes('Lý do không vẽ được lưu đồ theo quy trình'));
+assert(elements['#app'].innerHTML.includes('class="proc-flow-img"'),'real-image doc keeps its image');
+assert(elements['#app'].innerHTML.includes('Bệnh nhân được sơ tán tới trung tâm y tế xuất sắc'),'0811-2 now has a MERP flowchart (step 5)');
+assert(elements['#app'].innerHTML.includes('Điểm quyết định — Có cần sơ tán'),'0811-2 MERP flowchart shows the medevac decision point');
+click({nsrpdetail:'NSRP-0510'});
+assert(elements['#app'].innerHTML.includes('Có thể tránh làm việc trên cao?'),'0510 flowchart starts with the avoid-height decision');
+assert(elements['#app'].innerHTML.includes('fstep fdecision'),'decision steps render with the fdecision class');
+click({nsrpdetail:'NSRP-0700'});
+assert(elements['#app'].innerHTML.includes('Giám đốc An ninh của Nhà thầu chuyển ngay lập tức cho Ban HSE Chủ đầu tư'),'0700 flowchart shows the security reporting chain');
+click({nsrpdetail:'NSRP-0990-4'});
+assert(elements['#app'].innerHTML.includes('Bảng hình thức kỷ luật (26 hành vi)'),'0990-4 flowchart shows the progressive-discipline table step');
 click({view:'orgchart'});
 click({action:'orgplan',plan:'p2'});
 assert(elements['#app'].innerHTML.includes('mod-org-mindmap'),'mindmap section present');
@@ -366,30 +385,28 @@ const z1count=()=>(elements['#app'].innerHTML.match(/<span class="mm-code">Z1<\/
 const a1count=()=>(elements['#app'].innerHTML.match(/<span class="mm-code">A1<\/span>/g)||[]).length;
 const a4count=()=>(elements['#app'].innerHTML.match(/<span class="mm-code">A4<\/span>/g)||[]).length;
 assert(!elements['#app'].innerHTML.includes('class="orgtree"'),'no vertical orgtree left');
-assert(elements['#app'].innerHTML.includes('Sơ đồ báo cáo'),'chart A reporting tree present');
+assert(elements['#app'].innerHTML.includes('Sơ đồ báo cáo'),'chart A reporting section present');
 assert(elements['#app'].innerHTML.includes('Giám đốc Dự án'),'chart A root is the Project Director');
 assert(elements['#app'].innerHTML.includes('Sơ đồ khu vực'),'chart B zone tree present');
-assert(a1count()>=2,'A1 node in both mindmap and chart A tree');
+assert(a1count()>=1,'A1 node in the mindmap');
+assert(elements['#app'].innerHTML.includes('<span class="tf-code">A1</span>'),'chart A compact grid shows A1');
 assert(z1count()===1,'initial: mindmap A2 collapsed, only chart B Z1 shows');
-assert(a4count()===0,'initial: A4 hidden under collapsed A2 in both mindmap and chart A');
+assert(a4count()===0,'initial: A4 hidden under collapsed A2 in the mindmap (chart A grid uses tf-code, not mm-code)');
 assert(elements['#app'].innerHTML.includes('data-node="A2" aria-expanded="false"'),'A2 starts collapsed in the mindmap');
-assert(elements['#app'].innerHTML.includes('data-node="a-A2" aria-expanded="false"'),'a-A2 starts collapsed in chart A');
 assert(elements['#app'].innerHTML.includes('Nhánh Vận hành (A2) thu gọn mặc định'),'mindmap caption states the default collapse');
 assert(elements['#app'].innerHTML.includes('mm-node fam-sup dotted'),'A13 dotted-line role keeps dashed border');
 assert(html.includes("querySelectorAll('.mindmap')"),'fitMindmap loops over all mindmap trees');
 assert(html.includes('justify-content:safe center'),'mindmap rows use safe center so overflow never hides the left side');
-assert(!html.includes("classList.add('mm-list')"),'no vertical mm-list fallback: trees stay horizontal at every width');
-assert((elements['#app'].innerHTML.match(/mm-scroll-hint/g)||[]).length===3,'one scroll hint after each of mindmap, chart A, chart B');
+assert(!html.includes("classList.add('mm-list')"),'no vertical mm-list fallback: mindmap trees stay horizontal at every width');
+assert((elements['#app'].innerHTML.match(/mm-scroll-hint/g)||[]).length===2,'one scroll hint after each of mindmap and chart B (chart A grid never scrolls)');
+assert(!elements['#app'].innerHTML.includes('data-node="a-A2"'),'chart A has no collapsible a-A2 node anymore');
+assert(elements['#app'].innerHTML.includes('class="treefit"'),'chart A renders as a compact fit-to-width grid');
+assert(elements['#app'].innerHTML.includes('Không tính vào 23 người'),'P2 chart A marks the Project Director as outside the 23');
+assert(elements['#app'].innerHTML.includes('1+1+1+1+5+6+1+1+1+1+2+1+1 = <b>23 người</b>'),'P2 role table shows the headcount addition');
 click({action:'orgmind-toggle',node:'A2'});
 assert(elements['#app'].innerHTML.includes('data-node="A2" aria-expanded="true"'),'A2 toggle shows expanded state');
 assert(z1count()===2,'opening mindmap A2 shows the mindmap Z1 (chart B Z1 stays)');
-assert(a4count()===1,'opening mindmap A2 shows mindmap A4 (chart A A4 stays hidden)');
-click({action:'orgmind-toggle',node:'a-A2'});
-assert(elements['#app'].innerHTML.includes('data-node="a-A2" aria-expanded="true"'),'a-A2 toggle shows expanded state');
-assert(a4count()===2,'opening chart A a-A2 shows chart A A4 too');
-assert(z1count()===2,'chart A toggle does not touch mindmap zones');
-click({action:'orgmind-toggle',node:'a-A2'});
-assert(a4count()===1,'closing chart A a-A2 hides chart A A4 again');
+assert(a4count()===1,'opening mindmap A2 shows mindmap A4');
 click({action:'orgmind-toggle',node:'A2'});
 assert(z1count()===1,'closing mindmap A2 hides the mindmap Z1 again');
 click({action:'orgmind-collapse-all'});
@@ -403,7 +420,12 @@ assert(elements['#app'].innerHTML.includes('Gánh: Nhóm 2 · 6'),'P1 tree shows
 assert(elements['#app'].innerHTML.includes('SEC · SECURITY COORDINATOR'),'P1 tree shows the SEC bar');
 assert(elements['#app'].innerHTML.includes('mm-node fam-sup external'),'SEC node keeps the dashed external border');
 assert(z1count()===2,'P1: zones node open in the mindmap, chart B Z1 stays');
-assert(a4count()===1,'P1 after expand-all: mindmap A4 shows, chart A A4 stays hidden under collapsed a-A2');
+assert(a4count()===1,'P1 after expand-all: mindmap A4 shows (chart A grid uses tf-code, not mm-code)');
+assert(elements['#app'].innerHTML.includes('<span class="tf-num">1</span>'),'P1 chart A numbers the 12 in-headcount roles starting at 1');
+assert(elements['#app'].innerHTML.includes('<span class="tf-num">12</span>'),'P1 chart A numbers the 12 in-headcount roles up to 12');
+assert(elements['#app'].innerHTML.includes('Không tính vào 12 người'),'P1 chart A marks the Project Director as outside the 12');
+assert(elements['#app'].innerHTML.includes('12 vị trí × 1 người ='),'P1 role table shows the 12-person total');
+assert(elements['#app'].innerHTML.includes('chỉ sau Trưởng ban (A1)'),'P1 chart A states the Deputy is second only to the Head (A1)');
 click({action:'orgplan',plan:'p2'});
 assert(elements['#app'].innerHTML.includes('~44,8 tỷ + dự phòng 10%'),'P2 budget node shows 44,8 tỷ');
 assert(!elements['#app'].innerHTML.includes('Gánh: Nhóm 2 · 6'),'P2 tree has no workload-group tags');
@@ -412,7 +434,7 @@ click({action:'orgmind-collapse-all'});
 assert(elements['#app'].innerHTML.includes('data-node="A1" aria-expanded="false"'),'collapse-all collapses the centre node too');
 click({action:'orgmind-expand-all'});
 assert(z1count()===2,'expand-all restores the mindmap Z1');
-console.log("PASS V5.11.1: mindmap + chart A start with A2 collapsed, independent a- keys, safe center, toggles show/hide zones");
+console.log("PASS V5.11.1: mindmap starts with A2 collapsed, chart A is a compact fit-to-width grid (numbered 1-12 for P1, headcount sum for P2), safe center, toggles show/hide zones");
 // V5.12: mục thu gọn mặc định + bấm mở được, panel vai trò, glossary + 30-60-90 intents,
 // nhãn nguồn trả lời, nút AI dự phòng (không fetch trong môi trường test -> fallback).
 const dashHtml=()=>elements['#app'].innerHTML;
@@ -455,8 +477,10 @@ click({action:'orgmind-toggle',node:'A2'});
 assert(a4count()===0,'toggle [-] collapses A2 again');
 console.log("PASS V5.12a: sections collapsed by default + toggle, role panel (A5/Z2, close, Escape, toggle conflict-free)");
 click({action:'orgplan',plan:'p1'});
-// Cây luôn ngang + cuộn ngang khi tràn (anh Thắng yêu cầu 10/12, chê lần 2 vì cây dọc):
+// Mindmap luôn ngang + cuộn ngang khi tràn (anh Thắng yêu cầu 10/12, chê lần 2 vì cây dọc):
 // fitMindmap chỉ gắn mm-scroll để hiện gợi ý cuộn, không chuyển sang danh sách dọc.
+// Sơ đồ A thì khác: từ 10/12 anh phàn nàn phải cuộn nên Sơ đồ A dùng lưới gọn treefit
+// (vừa khung ở desktop, xếp dọc 1 cột ở mobile) — mindmap giữ cây ngang để khám phá.
 // Sửa escape 2 lần làm hiện "&amp;" nguyên văn (giữ từ V5.10.1).
 assert(html.includes('function fitMindmap()'),'fitMindmap present');
 assert(html.includes('.mindmap.mm-scroll + .mm-scroll-hint'),'scroll hint shows only when a tree overflows');
@@ -469,7 +493,7 @@ assert(elements['#app'].innerHTML.includes('Sức khỏe nghề nghiệp &amp; Y
 click({action:'orgplan',plan:'p1'});
 assert(elements['#app'].innerHTML.includes('Chuyên viên SKNN &amp; Y tế'),'P1 A8 title renders a plain &');
 console.log("PASS V5.10.1 mindmap fit + single escape");
-console.log("PASS V5.11: 63 standalone forms / 23 docs, 59 flowcharts (48 steps / 11 reasons, 385 steps), form index filters, mindmap tree + collapse/expand, org charts A/B horizontal, old tables kept");
+console.log("PASS V5.11: 63 standalone forms / 23 docs, 59 flowcharts (55 steps / 4 reasons, 428 steps, 24 decision points), form index filters, mindmap tree + collapse/expand, org charts A/B horizontal, old tables kept");
 
 // V5.9 (phần 3): 6 bộ bài giảng trình chiếu trong mục Đào tạo — 101 slide,
 // 59 slide tài liệu phủ đủ 59 tài liệu thư viện, trình chiếu toàn màn hình
