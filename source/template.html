@@ -972,12 +972,12 @@ function deckOverlayHtml(){
  let i=Math.min(Math.max(ui.slide||0,0),d.slides.length-1);
  return `<div class="deck-overlay" role="dialog" aria-label="Bài giảng trình chiếu ${esc(d.title)}"><div class="deck-topbar"><span class="deck-crumb">${esc(d.module)} · ${esc(d.group)}</span><span class="deck-count">${i+1}/${d.slides.length}</span><div class="btnrow deck-tools"><button class="btn small" data-action="fullscreen">Toàn màn hình</button><button class="btn small" data-action="print">In bài giảng</button><button class="btn small" data-action="deck-close">Đóng ✕</button></div></div><div class="deck-body">${d.slides.map((s,ix)=>deckSlideHtml(d,s,ix)).join('')}</div><div class="deck-nav"><button class="btn" data-action="deck-prev" ${i===0?'disabled':''}>← Trước</button><span class="caption">${esc(d.title)}</span><button class="btn primary" data-action="deck-next" ${i===d.slides.length-1?'disabled':''}>Sau →</button></div></div>`;
 }
-/* Xem PowerPoint trong trình duyệt (Google Docs Viewer — đã thử thật với
-   LNG-0400 9,3 MB/82 slide và LNG-0811 441 KB/19 slide: cả hai đều trả về
-   trang trình xem hợp lệ, không lỗi "No preview available"; Office Online
-   cũng trả về khung tải file hợp lệ. Google làm mặc định vì nhẹ và chạy
-   tốt trên iOS; Office làm dự phòng trong topbar. Không chuyển PPTX thành
-   ảnh/PDF (site tĩnh, không có server). */
+/* Xem PowerPoint trong trình duyệt (Office Online làm mặc định — kiểm chứng
+   live 10/12: Google Docs Viewer bị docs.google.com từ chối kết nối, khung
+   xám trống ở cả LNG-0400 lẫn LNG-0510 (thử lại vẫn lỗi); Office Online mở
+   tab mới hiển thị slide thật cả hai file (0400 slide 1/82, 0510 slide 1/52).
+   Google giữ làm lựa chọn phụ trong topbar (mở tab mới). Không chuyển PPTX
+   thành ảnh/PDF (site tĩnh, không có server). */
 function pptViewerUrl(pptx,viewer){
  let abs=pptx;try{abs=new URL(pptx,location.href).href}catch(e){}
  let u=encodeURIComponent(abs);
@@ -988,7 +988,7 @@ function pptOverlayHtml(){
  let p=ui.ppt;if(!p)return '';
  let gview=pptViewerUrl(p.url,'gview'),office=pptViewerUrl(p.url,'office');
  let count=p.slides?esc(p.slides)+' slide · ':'';
- return `<div class="deck-overlay ppt-overlay" role="dialog" aria-label="Xem PowerPoint ${esc(p.title)}"><div class="deck-topbar"><span class="deck-crumb">${esc(p.title)}</span><span class="deck-count">${count}PowerPoint · Google Docs Viewer</span><div class="btnrow deck-tools"><a class="btn small" href="${esc(office)}" target="_blank" rel="noopener noreferrer">Mở bằng Office ↗</a><a class="btn small" href="${esc(p.url)}" download>Tải về ↓</a><button class="btn small" data-action="ppt-close">Đóng ✕</button></div></div><p class="caption" style="padding:8px 4px 0">Nếu trình xem không tải được file, bấm “Tải về” hoặc “Mở bằng Office”.</p><div class="deck-body"><iframe class="ppt-frame" src="${esc(gview)}" title="Xem PowerPoint ${esc(p.title)}" allowfullscreen></iframe></div></div>`;
+ return `<div class="deck-overlay ppt-overlay" role="dialog" aria-label="Xem PowerPoint ${esc(p.title)}"><div class="deck-topbar"><span class="deck-crumb">${esc(p.title)}</span><span class="deck-count">${count}PowerPoint · Office Online</span><div class="btnrow deck-tools"><a class="btn small" href="${esc(gview)}" target="_blank" rel="noopener noreferrer">Mở bằng Google ↗</a><a class="btn small" href="${esc(office)}" target="_blank" rel="noopener noreferrer">Mở bằng Office ↗</a><a class="btn small" href="${esc(p.url)}" download>Tải về ↓</a><button class="btn small" data-action="ppt-close">Đóng ✕</button></div></div><p class="caption" style="padding:8px 4px 0">Nếu trình xem không tải được file, bấm “Mở bằng Google” hoặc “Tải về”.</p><div class="deck-body"><iframe class="ppt-frame" src="${esc(office)}" title="Xem PowerPoint ${esc(p.title)}" allowfullscreen></iframe></div></div>`;
 }
 function training(){
  trainingDocsKick();

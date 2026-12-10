@@ -1062,7 +1062,7 @@ if(!td14.docs.length&&!td14.common.length){
   console.log('PASS V5.14.1-pilot docs: 65 lectures (8 slides, steps|topics), chatbot tdoc records, training sections + old decks kept, overlay nav/quiz/images, detail-page lecture');
 }
 
-// Yêu cầu vị trí A1–A13 + Xem PowerPoint (Google Docs Viewer).
+// Yêu cầu vị trí A1–A13 + Xem PowerPoint (Office Online).
 assert.strictEqual(data.orgChart.chartA.roles.length,13,'13 org roles');
 for(const r of data.orgChart.chartA.roles){
   assert(Array.isArray(r.requirements)&&r.requirements.length>=4&&r.requirements.length<=7,r.code+' requirements: 4-7 bullets');
@@ -1084,16 +1084,17 @@ assert(elements['#app'].innerHTML.includes('Yêu cầu vị trí (đề xuất')
 assert(elements['#app'].innerHTML.includes('giàn giáo, nâng hạ, làm việc trên cao'),'A5 panel shows the zone high-risk requirements');
 handlers.keydown({key:'Escape'});
 assert(!elements['#app'].innerHTML.includes('role-overlay'),'Escape closes the role panel');
-// Xem PowerPoint: thẻ đào tạo có nút, bấm mở overlay Google Docs Viewer, Esc + nút đóng đều đóng được.
+// Xem PowerPoint: thẻ đào tạo có nút, bấm mở overlay Office Online, Esc + nút đóng đều đóng được.
 click({view:'training'});
 assert(elements['#app'].innerHTML.includes('Xem PowerPoint ↗'),'training cards offer the PPT viewer');
 assert(elements['#app'].innerHTML.includes('data-ppt="assets/decks/LNG-0400-quy-trinh-gian-giao.pptx"'),'0400 card carries its pptx path');
 click({ppt:'assets/decks/LNG-0400-quy-trinh-gian-giao.pptx',pptTitle:'Quy trình giàn giáo',pptSlides:'82'});
 assert(elements['#app'].innerHTML.includes('ppt-overlay'),'PPT viewer overlay opens');
-assert(elements['#app'].innerHTML.includes('docs.google.com/gview?embedded=1'),'overlay uses Google Docs Viewer');
+assert(elements['#app'].innerHTML.includes('view.officeapps.live.com/op/view.aspx?src='),'overlay embeds Office Online');
+assert(elements['#app'].innerHTML.includes('PowerPoint · Office Online'),'overlay labels Office Online as the default viewer');
 assert(elements['#app'].innerHTML.includes('LNG-0400-quy-trinh-gian-giao.pptx'),'overlay viewer URL carries the pptx file');
 assert(elements['#app'].innerHTML.includes('82 slide'),'overlay shows the pptx slide count');
-assert(elements['#app'].innerHTML.includes('view.officeapps.live.com'),'overlay offers the Office fallback');
+assert(elements['#app'].innerHTML.includes('docs.google.com/gview?embedded=1'),'overlay offers the Google fallback');
 assert(elements['#app'].innerHTML.includes('Tải về ↓'),'overlay offers the download fallback');
 handlers.keydown({key:'Escape'});
 assert(!elements['#app'].innerHTML.includes('ppt-overlay'),'Escape closes the PPT viewer');
@@ -1108,4 +1109,4 @@ assert(orgA1&&orgA1.text.includes('Ít nhất 8 năm làm công tác HSE'),'RAG 
 let ctxN=CHATBOT.ragContext('Ban HSE có bao nhiêu người?');
 let orgN=ctxN.find(c=>c.id==='org-chart');
 assert(orgN&&!orgN.text.includes('Ít nhất 8 năm làm công tác HSE'),'generic org question does not carry role requirements');
-console.log('PASS role requirements + PPT viewer: 13 roles x 4-7 bullets in panel (A1/A5), Google Docs Viewer overlay opens/closes (Esc + button), Office + download fallbacks, RAG carries requirements only for the named role');
+console.log('PASS role requirements + PPT viewer: 13 roles x 4-7 bullets in panel (A1/A5), Office Online overlay opens/closes (Esc + button), Google + download fallbacks, RAG carries requirements only for the named role');
