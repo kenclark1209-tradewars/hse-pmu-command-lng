@@ -1178,3 +1178,7 @@ assert(html.includes('.chatbot-head{display:flex')&&html.includes('linear-gradie
 assert(html.includes('thang-control-mark.png')&&html.includes('.coverage-card::after')&&html.includes('.command-hero::after'),'round-2 control-mark sits on card corners (restrained)');
 assert(html.includes('.command-hero{background-color:#07141f'),'round-2 hero keeps the dark fallback colour');
 console.log('PASS portfolio real backgrounds (round 2): hero refinery photo + exact portfolio gradients, blueprint texture on dark blocks, control-mark on card corners');
+// Round 3 — background blueprint CẢ WEB (10/12/2026): body::before cố định, texture đảo màu opacity .45, chỉ theme sáng; in ấn tắt lớp.
+assert(html.includes(':root[data-theme="light"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url(https://raw.githubusercontent.com/kenclark1209-tradewars/nguyen-ba-thang-portfolio-assets/main/thang-blueprint-texture.jpg);background-size:cover;background-position:50% 50%;background-repeat:no-repeat;opacity:.45;filter:invert(1)}'),'round-3 full-page blueprint watermark is a fixed light-theme body::before with the inverted texture at opacity .45');
+assert(html.includes('body::before{display:none!important}'),'round-3 watermark is hidden when printing');
+console.log('PASS portfolio full-page blueprint background (round 3): fixed inverted texture at opacity .45 across the whole light-theme page');

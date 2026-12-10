@@ -652,3 +652,17 @@ assert _tpl.count("thang-blueprint-texture.jpg") >= 2, "round-2 blueprint textur
 assert _tpl.count("thang-control-mark.png") >= 3, "round-2 control-mark must appear on hero + coverage + focus cards"
 assert ".command-hero{background-color:#07141f" in _tpl, "round-2 hero must keep the dark fallback colour"
 print("PASS portfolio real backgrounds (round 2): hero refinery photo + exact portfolio gradients (desktop 50% / mobile 62%), blueprint texture on dark blocks, control-mark on card corners; no content change (uiVersion kept)")
+
+# Background blueprint CẢ WEB — vòng 3 (10/12/2026): anh Thắng muốn ảnh
+# background khắp trang, không chỉ hero (xem trên điện thoại thấy dưới hero
+# toàn nền giấy phẳng). Lớp body::before cố định phủ hết viewport, trên nền
+# giấy nhưng dưới nội dung; chỉ theme sáng. Ảnh texture gốc rất tối nên ĐẢO
+# MÀU (filter:invert(1)) + opacity .45 — đo thật trên bàn thử 5 phương án:
+# dùng thẳng .15/.30 chỉ làm xám nền (nền 205/170, std 0,68/1,40, không thấy
+# đường vẽ); invert .45 giữ nền 239,6/241, đường vẽ thấy rõ khắp trang, chữ
+# vẫn đọc rõ. Dùng position:fixed (KHÔNG background-attachment:fixed — iOS
+# không hỗ trợ tốt). Không đặt background-color trên lớp (invert đảo luôn);
+# mất mạng → lớp trống, trang giữ nền giấy. In ấn tắt lớp này.
+assert ':root[data-theme="light"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url(https://raw.githubusercontent.com/kenclark1209-tradewars/nguyen-ba-thang-portfolio-assets/main/thang-blueprint-texture.jpg);background-size:cover;background-position:50% 50%;background-repeat:no-repeat;opacity:.45;filter:invert(1)}' in _tpl, "round-3 full-page blueprint watermark must be a fixed light-theme body::before with the inverted texture at opacity .45"
+assert 'body::before{display:none!important}' in _tpl, "round-3 watermark must be hidden when printing"
+print("PASS portfolio full-page blueprint background (round 3): fixed inverted texture at opacity .45 across the whole light-theme page; no content change (uiVersion kept)")
