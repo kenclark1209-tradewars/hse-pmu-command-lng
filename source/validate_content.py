@@ -620,7 +620,29 @@ assert 'content="#f3f1ea"' in _tpl, "portfolio theme-color must be the warm pape
 assert "--bg:#f3f1ea" in _tpl and "--text:#102335" in _tpl and "--cta2:#f4b63a" in _tpl and "--accent:#a56f00" in _tpl, "portfolio paper tokens must be in the light theme"
 assert "--green:#1d7a4d" in _tpl and "--cyan:#0e7490" in _tpl, "portfolio group colours must have dark-on-paper variants"
 assert "localStorage.getItem('hse_theme')||'light'" in _tpl, "portfolio paper theme must be the default"
-assert ".hero-diagram{background:#081622" in _tpl, "portfolio hero schematic must sit in a dark #081622 block"
+assert "thang-hero-industrial-sheq.jpg" in _tpl and "linear-gradient(90deg,#07141ff2,#07141fbf 38%,#07141f38 75%)" in _tpl, "portfolio hero photo + exact desktop gradient must be the hero background"
+assert "background-position:62% 50%" in _tpl and "linear-gradient(90deg,#07141ff0,#07141f9e)" in _tpl, "portfolio mobile hero must use 62% position + darker gradient"
+assert ".hero-diagram{background-color:#081622;background-image:linear-gradient(90deg,#081622cc,#081622de),url(https://raw.githubusercontent.com/kenclark1209-tradewars/nguyen-ba-thang-portfolio-assets/main/thang-blueprint-texture.jpg)" in _tpl, "portfolio hero schematic must sit on the blueprint texture"
+assert ".chatbot-head{background-color:#081622;background-image:linear-gradient(90deg,#081622cc,#081622de),url(https://raw.githubusercontent.com/kenclark1209-tradewars/nguyen-ba-thang-portfolio-assets/main/thang-blueprint-texture.jpg)" in _tpl, "portfolio chatbot head must use the blueprint texture"
+assert "thang-control-mark.png" in _tpl and ".coverage-card::after" in _tpl and ".command-hero::after" in _tpl, "portfolio control-mark must sit on card corners (restrained)"
+assert "background-color:#07141f" in _tpl, "portfolio hero must have a dark fallback colour when the photo cannot load"
 assert "backdrop-filter:blur(10px)" in _tpl, "portfolio topbar must use backdrop blur"
 assert "@keyframes rise" in _tpl, "portfolio enter animation must be defined"
 print("PASS portfolio premium theme: warm paper #f3f1ea, navy ink #102335, amber #f4b63a, Manrope/Space Grotesk/mono, light by default, dark schematic block; no content change (uiVersion kept)")
+
+# Background thật portfolio — vòng 2 (10/12/2026): anh Thắng chê vòng 1 chưa
+# sang ("Background đâu?") — vòng 1 chỉ đổi màu nền phẳng + lưới CSS; cái làm
+# CV sang thật là ẢNH NỀN. Vòng 2 đưa đúng 3 ảnh nền từ repo tài sản của chính
+# anh (kenclark1209-tradewars/nguyen-ba-thang-portfolio-assets, hotlink đúng
+# URL raw.githubusercontent.com như portfolio): hero nhà máy lọc dầu hoàng hôn
+# thang-hero-industrial-sheq.jpg (lớp phủ gradient đúng portfolio), nền
+# blueprint thang-blueprint-texture.jpg cho khối tối, dấu control-mark
+# thang-control-mark.png ở góc thẻ (tiết chế). Mọi ảnh nền đều có màu dự phòng
+# để mất mạng không vỡ giao diện. Chỉ trình bày, không đổi nội dung.
+assert "linear-gradient(90deg,#07141ff2,#07141fbf 38%,#07141f38 75%),url(https://raw.githubusercontent.com/kenclark1209-tradewars/nguyen-ba-thang-portfolio-assets/main/thang-hero-industrial-sheq.jpg)" in _tpl, "round-2 hero must use the exact portfolio photo + desktop gradient"
+assert "linear-gradient(90deg,#07141ff0,#07141f9e),url(https://raw.githubusercontent.com/kenclark1209-tradewars/nguyen-ba-thang-portfolio-assets/main/thang-hero-industrial-sheq.jpg)" in _tpl, "round-2 mobile hero must use the exact portfolio mobile gradient + photo"
+assert "linear-gradient(90deg,#081622cc,#081622de),url(https://raw.githubusercontent.com/kenclark1209-tradewars/nguyen-ba-thang-portfolio-assets/main/thang-blueprint-texture.jpg)" in _tpl, "round-2 dark blocks must use the exact portfolio blueprint texture"
+assert _tpl.count("thang-blueprint-texture.jpg") >= 2, "round-2 blueprint texture must cover the diagram block and the chatbot head"
+assert _tpl.count("thang-control-mark.png") >= 3, "round-2 control-mark must appear on hero + coverage + focus cards"
+assert ".command-hero{background-color:#07141f" in _tpl, "round-2 hero must keep the dark fallback colour"
+print("PASS portfolio real backgrounds (round 2): hero refinery photo + exact portfolio gradients (desktop 50% / mobile 62%), blueprint texture on dark blocks, control-mark on card corners; no content change (uiVersion kept)")

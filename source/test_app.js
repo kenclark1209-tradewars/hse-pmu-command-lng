@@ -1161,6 +1161,13 @@ console.log('PASS v2 design: hero 1 CTA + visible LNG schematic, coverage/traini
 assert(html.includes('fonts.googleapis.com/css2?family=Manrope'),'portfolio fonts (Manrope + Space Grotesk) are linked');
 assert(html.includes('--bg:#f3f1ea')&&html.includes('--text:#102335')&&html.includes('--cta2:#f4b63a'),'portfolio paper tokens are in the light theme');
 assert(html.includes("localStorage.getItem('hse_theme')||'light'"),'portfolio paper theme is the default');
-assert(html.includes('.hero-diagram{background:#081622'),'portfolio hero schematic sits in a dark #081622 block');
+assert(html.includes('thang-blueprint-texture.jpg')&&html.includes('linear-gradient(90deg,#081622cc,#081622de)'),'portfolio hero schematic sits on the blueprint texture');
 assert(html.includes('@keyframes rise'),'portfolio enter animation is defined');
 console.log('PASS portfolio premium theme: paper #f3f1ea, navy #102335, amber #f4b63a, Manrope/Space Grotesk/mono, light by default');
+// Round 2 — background thật portfolio (10/12/2026): hero nhà máy lọc dầu hoàng hôn + blueprint texture + control-mark (đúng URL raw.githubusercontent.com của portfolio).
+assert(html.includes('linear-gradient(90deg,#07141ff2,#07141fbf 38%,#07141f38 75%),url(https://raw.githubusercontent.com/kenclark1209-tradewars/nguyen-ba-thang-portfolio-assets/main/thang-hero-industrial-sheq.jpg)'),'round-2 hero uses the exact portfolio photo + desktop gradient');
+assert(html.includes('linear-gradient(90deg,#07141ff0,#07141f9e),url(https://raw.githubusercontent.com/kenclark1209-tradewars/nguyen-ba-thang-portfolio-assets/main/thang-hero-industrial-sheq.jpg)')&&html.includes('background-position:62% 50%'),'round-2 mobile hero uses the exact portfolio mobile gradient + 62% position');
+assert(html.includes('linear-gradient(90deg,#081622cc,#081622de),url(https://raw.githubusercontent.com/kenclark1209-tradewars/nguyen-ba-thang-portfolio-assets/main/thang-blueprint-texture.jpg)'),'round-2 dark blocks use the exact portfolio blueprint texture');
+assert(html.includes('thang-control-mark.png')&&html.includes('.coverage-card::after')&&html.includes('.command-hero::after'),'round-2 control-mark sits on card corners (restrained)');
+assert(html.includes('.command-hero{background-color:#07141f'),'round-2 hero keeps the dark fallback colour');
+console.log('PASS portfolio real backgrounds (round 2): hero refinery photo + exact portfolio gradients, blueprint texture on dark blocks, control-mark on card corners');
