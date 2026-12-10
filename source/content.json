@@ -11778,12 +11778,13 @@
      "scale_basis": "1 người đứng đầu; định mức theo Nghị định 39/2016 Điều 36 (cán bộ an toàn chuyên trách) và Nghị định 207/2026 Điều 16 (người quản lý an toàn của chủ đầu tư)",
      "workload": "48% — 15,25 giờ/tuần",
      "requirements": [
-      "Đại học khối kỹ thuật (xây dựng, cơ khí, hóa dầu, điện hoặc an toàn lao động).",
-      "Ít nhất 8 năm làm công tác HSE, trong đó ít nhất 3 năm giữ vị trí quản lý HSE trên công trường xây dựng quy mô lớn; ưu tiên đã làm phía chủ đầu tư hoặc ban quản lý dự án.",
-      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách: đại học khối kỹ thuật + ít nhất 1 năm kinh nghiệm, hoặc cao đẳng + 3 năm, hoặc trung cấp + 5 năm (Nghị định 39/2016/NĐ-CP, Điều 36).",
-      "Đã huấn luyện ATVSLĐ nhóm 1 (người quản lý phụ trách ATVSLĐ, tối thiểu 16 giờ) và nhóm 2 (người làm công tác ATVSLĐ, tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
-      "Nắm vững Luật An toàn, vệ sinh lao động 2015 và hệ thống quản lý ISO 45001/ISO 14001; đọc–hiểu HAZOP/QRA/SIL để ra quyết định; tiếng Anh đọc–viết tài liệu kỹ thuật; có thẩm quyền dừng việc và chịu trách nhiệm về quyết định đó."
-     ]
+      "Học vấn & pháp lý — Đại học khối kỹ thuật (xây dựng, cơ khí, hóa dầu, điện hoặc an toàn lao động); đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách: đại học khối kỹ thuật + ít nhất 1 năm kinh nghiệm, hoặc cao đẳng + 3 năm, hoặc trung cấp + 5 năm (Nghị định 39/2016 Điều 36); huấn luyện ATVSLĐ nhóm 1 (người quản lý phụ trách ATVSLĐ, tối thiểu 16 giờ) và nhóm 2 (người làm công tác ATVSLĐ, tối thiểu 48 giờ), giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016, sửa đổi bởi Nghị định 140/2018).",
+      "Kinh nghiệm bắt buộc — Ít nhất 8 năm làm công tác HSE, trong đó ít nhất 3 năm giữ vị trí quản lý HSE trên công trường xây dựng quy mô lớn; ưu tiên đã làm phía chủ đầu tư hoặc ban quản lý dự án; đã từng sở hữu hệ thống HSE, phê duyệt nhà thầu trước khi huy động và ra quyết định dừng việc.",
+      "Kiến thức bắt buộc — Luật An toàn, vệ sinh lao động 2015; Nghị định 207/2026 Điều 16 (trách nhiệm người quản lý an toàn của chủ đầu tư); hệ thống quản lý ISO 45001/ISO 14001; đọc–hiểu HAZOP/QRA/SIL để ra quyết định; cách tính TRIR/LTIR và mục tiêu 0 tử vong.",
+      "Phải làm được — Chủ trì họp HSSE tuần và họp quản lý HSSE tháng; duyệt hệ thống/quy trình và quyết định MOC; chỉ huy trực tiếp khi sự cố cấp 3 (LTI, tử vong, cháy nổ, rò rỉ LNG); tuần tra lãnh đạo 2 lần/tuần; báo cáo Giám đốc Dự án và duyệt báo cáo tháng + KPI; giữ dư địa xử lý sự cố nghiêm trọng, không sa vào duyệt từng giấy phép.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 lần từng dừng việc hoặc từ chối phê duyệt nhà thầu không đủ năng lực (lý do, căn cứ, kết quả); xem bằng chứng: quyết định dừng việc, biên bản họp HSSE tuần hoặc báo cáo tháng do người này ký hoặc chủ trì; kiểm tra giấy chứng nhận nhóm 1 + nhóm 2 còn hạn."
+     ],
+     "num": 1
     },
     {
      "code": "A2",
@@ -11796,12 +11797,13 @@
      "groups": "Nhóm 2 · 6",
      "workload": "89% — 28,5 giờ/tuần",
      "requirements": [
-      "Đại học khối kỹ thuật.",
-      "Ít nhất 5 năm làm HSE trên công trường, đã từng điều hành ca/kíp hoặc thay mặt trưởng ban.",
-      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016/NĐ-CP, Điều 36).",
-      "Đã huấn luyện ATVSLĐ nhóm 1 và nhóm 2; giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
-      "Kỹ năng điều hành ca đêm/cuối tuần, chủ trì họp HSSE tuần; được ủy quyền thay mặt Trưởng ban ra quyết định dừng việc; tiếng Anh giao tiếp kỹ thuật."
-     ]
+      "Học vấn & pháp lý — Đại học khối kỹ thuật; đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016 Điều 36); huấn luyện ATVSLĐ nhóm 1 và nhóm 2, giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016, sửa đổi bởi Nghị định 140/2018).",
+      "Kinh nghiệm bắt buộc — Ít nhất 5 năm làm HSE trên công trường, đã từng điều hành ca/kíp hoặc thay mặt trưởng ban; đã từng chủ trì điều tra sự cố và xử lý vi phạm nhà thầu.",
+      "Kiến thức bắt buộc — Vận hành hiện trường 24/7 theo lịch trực luân phiên (A2 → B1 → B2, mỗi người 1 tuần trong 3 tuần); phân cấp sự cố 3 cấp (cấp 1 trưởng khu vực xử lý, cấp 2 A2 điều tra trong 7 ngày, cấp 3 A1 chỉ huy); hệ thống PTW/SIMOPS đủ để rà soát giấy phép rủi ro cao do A4 trình lên; quản lý nhà thầu theo IOGP 423 Mode 2.",
+      "Phải làm được — Điều hành hiện trường hằng ngày (họp START + phân công B1/B2/B3); chủ trì điều tra sự cố cấp 2 và báo cáo A1 trong 24 giờ; ra quyết định dừng việc; kiểm tra đột xuất ca đêm 2–3 lần/tuần; chuẩn bị họp HSSE tuần; thay A1 khi A1 vắng (quyền dừng việc ủy quyền bằng văn bản).",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 ca đêm/cuối tuần từng trực và 1 sự cố từng điều tra (đã làm gì trong 24 giờ đầu, kết luận, hành động khắc phục); xem bằng chứng: báo cáo điều tra sự cố hoặc biên bản họp HSSE tuần do người này lập; kiểm tra giấy chứng nhận nhóm 1 + nhóm 2 còn hạn."
+     ],
+     "num": 2
     },
     {
      "code": "A7",
@@ -11814,12 +11816,13 @@
      "groups": "Nhóm 10",
      "workload": "66% — 21 giờ/tuần",
      "requirements": [
-      "Đại học kỹ thuật môi trường, khoa học môi trường hoặc tương đương.",
-      "Ít nhất 3 năm làm quản lý môi trường dự án xây dựng hoặc công nghiệp.",
-      "Nắm vững ĐTM, giấy phép môi trường, quan trắc môi trường, quản lý chất thải và các QCVN về môi trường.",
-      "Đã huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ); nếu kiêm nhiệm tuần tra an toàn thì huấn luyện nhóm 2 (48 giờ) (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
-      "Làm việc được với đơn vị quan trắc, nhà thầu xử lý chất thải và cơ quan quản lý môi trường địa phương."
-     ]
+      "Học vấn & pháp lý — Đại học kỹ thuật môi trường, khoa học môi trường hoặc tương đương; huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ); nếu kiêm tuần tra an toàn thì huấn luyện nhóm 2 (48 giờ) (Nghị định 44/2016, sửa đổi bởi Nghị định 140/2018).",
+      "Kinh nghiệm bắt buộc — Ít nhất 3 năm làm quản lý môi trường dự án xây dựng hoặc công nghiệp; đã từng theo dõi điều kiện giấy phép môi trường/ĐTM và làm việc với đơn vị quan trắc.",
+      "Kiến thức bắt buộc — ĐTM, giấy phép môi trường, quan trắc môi trường (không khí LNG-0903, tiếng ồn LNG-0905, đất & nước ngầm LNG-0910, nước mặt ngoài khơi LNG-0912, chất thải LNG-0920), quản lý chất thải và các QCVN về môi trường; môi trường biển/nạo vét; hệ thực vật/động vật (LNG-0930/0935).",
+      "Phải làm được — Theo dõi tuân thủ ĐTM/giấy phép môi trường và báo cáo định kỳ; kiểm chứng kết quả quan trắc do EPC thực hiện; quản lý chất thải; xử lý khiếu nại môi trường cộng đồng (phối hợp HR); phối hợp B3 trong đợt nạo vét/quan trắc theo mùa.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 lần từng phát hiện vi phạm điều kiện giấy phép hoặc kết quả quan trắc vượt chuẩn (đã xử lý thế nào); xem bằng chứng: báo cáo tuân thủ hoặc báo cáo quan trắc do người này lập; kiểm tra giấy chứng nhận nhóm 4 (và nhóm 2 nếu kiêm tuần tra) còn hạn."
+     ],
+     "num": 3
     },
     {
      "code": "A8",
@@ -11832,12 +11835,13 @@
      "groups": "Nhóm 7 · 9 · Z5 y tế",
      "workload": "75% — 24 giờ/tuần",
      "requirements": [
-      "Có trình độ chuyên môn y tế: bác sĩ, bác sĩ y tế dự phòng, cử nhân điều dưỡng, y sĩ hoặc điều dưỡng trung học (Thông tư 29/2021/TT-BYT).",
-      "Có chứng chỉ chứng nhận chuyên môn về y tế lao động (Thông tư 29/2021/TT-BYT).",
-      "Đã huấn luyện ATVSLĐ nhóm 5 (người làm công tác y tế): tối thiểu 16 giờ ATVSLĐ + tối thiểu 40 giờ chuyên môn y tế lao động, tổng 56 giờ (Nghị định 44/2016/NĐ-CP, Điều 17).",
-      "Ít nhất 2 năm làm y tế lao động hoặc y tế cơ sở; nắm vững khám sức khỏe, quan trắc môi trường lao động, sơ cứu và bệnh nghề nghiệp.",
-      "Giám sát được phòng khám và đội sơ cứu của nhà thầu; báo cáo sức khỏe định kỳ cho Trưởng ban HSE."
-     ]
+      "Học vấn & pháp lý — Có trình độ chuyên môn y tế: bác sĩ, bác sĩ y tế dự phòng, cử nhân điều dưỡng, y sĩ hoặc điều dưỡng trung học (Thông tư 29/2021/TT-BYT); có chứng chỉ chứng nhận chuyên môn về y tế lao động (Thông tư 29/2021/TT-BYT); huấn luyện ATVSLĐ nhóm 5 (người làm công tác y tế): tối thiểu 16 giờ ATVSLĐ + tối thiểu 40 giờ chuyên môn y tế lao động, tổng 56 giờ (Nghị định 44/2016 Điều 17).",
+      "Kinh nghiệm bắt buộc — Ít nhất 2 năm làm y tế lao động hoặc y tế cơ sở; đã từng giám sát phòng khám/đội sơ cứu của nhà thầu và tổ chức diễn tập ứng phó.",
+      "Kiến thức bắt buộc — Khám sức khỏe, quan trắc môi trường lao động, sơ cứu và bệnh nghề nghiệp; kế hoạch ứng phó khẩn cấp (LNG-0130) và ứng phó tràn đổ (LNG-0160); đội PCCC cơ sở (tối thiểu 25 thành viên kiêm nhiệm); phân tích rủi ro sức khỏe (LNG-0811/0811-2).",
+      "Phải làm được — Giám sát phòng khám EPC và khám sức khỏe định kỳ; điều phối đội PCCC cơ sở (huấn luyện, kiểm tra); chuẩn bị diễn tập theo quý (cháy LNG giả định, rò rỉ khí, sơ tán); kiểm tra vệ sinh khu lưu trú/nhà ăn Z5 (phối hợp HR); liên hệ bệnh viện và PCCC địa phương khi có sự cố.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 lần từng xử lý ca cấp cứu/sơ cứu tại công trường và 1 đợt diễn tập từng chuẩn bị; xem bằng chứng: chứng chỉ y tế lao động + giấy chứng nhận nhóm 5 (tổng 56 giờ) còn hạn; biên bản diễn tập hoặc báo cáo sức khỏe do người này lập."
+     ],
+     "num": 4
     },
     {
      "code": "A3",
@@ -11850,12 +11854,13 @@
      "groups": "Nhóm 5",
      "workload": "69% — 22 giờ/tuần (GĐ2); GĐ3 ~106%",
      "requirements": [
-      "Đại học kỹ thuật hóa dầu, hóa học, cơ khí hoặc tương đương.",
-      "Ít nhất 5 năm làm an toàn quy trình trong dầu khí, hóa chất hoặc LNG; đã tham gia HAZOP/LOPA.",
-      "Nắm vững HAZOP, QRA, SIL, PSSR, quản lý thay đổi (MOC) và rủi ro đặc thù LNG: BOG, rollover, RPT, rò rỉ lạnh sâu.",
-      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
-      "Đọc–viết tài liệu kỹ thuật tiếng Anh; làm việc được với EPC, tư vấn thiết kế và đơn vị thẩm định độc lập."
-     ]
+      "Học vấn & pháp lý — Đại học kỹ thuật hóa dầu, hóa học, cơ khí hoặc tương đương; huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ), giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016, sửa đổi bởi Nghị định 140/2018).",
+      "Kinh nghiệm bắt buộc — Ít nhất 5 năm làm an toàn quy trình trong dầu khí, hóa chất hoặc LNG; đã tham gia HAZOP/LOPA và theo dõi close-out khuyến nghị HAZOP; đã từng làm PSSR hoặc quản lý thay đổi (MOC).",
+      "Kiến thức bắt buộc — HAZOP, QRA, SIL, PSSR, MOC; rủi ro đặc thù LNG: BOG, rollover, RPT, rò rỉ lạnh sâu; thử thủy lực, thử áp, đóng điện; đọc–viết tài liệu kỹ thuật tiếng Anh.",
+      "Phải làm được — Thẩm định thiết kế an toàn và theo dõi close-out khuyến nghị HAZOP/QRA/SIL; chuẩn bị PSSR từng gói ở GĐ3; quản lý MOC liên tục; chứng kiến thử nghiệm rủi ro cao (thử áp, đóng điện); làm việc với EPC, tư vấn thiết kế và đơn vị thẩm định độc lập; cross-audit quy trình PTW theo quý.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 khuyến nghị HAZOP từng theo dõi tới khi đóng và 1 trường hợp MOC từng xử lý; xem bằng chứng: báo cáo HAZOP/PSSR hoặc biên bản MOC có tên người này; kiểm tra giấy chứng nhận nhóm 2 còn hạn."
+     ],
+     "num": 5
     },
     {
      "code": "A6",
@@ -11868,13 +11873,13 @@
      "groups": "Nhóm 1 · 12",
      "workload": "84% — 27 giờ/tuần",
      "requirements": [
-      "Đại học khối kỹ thuật hoặc quản trị hệ thống.",
-      "Ít nhất 5 năm làm HSE, trong đó ít nhất 3 năm xây dựng/vận hành hệ thống quản lý HSE hoặc audit HSE trên công trường.",
-      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016/NĐ-CP, Điều 36).",
-      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
-      "Nắm vững ISO 45001/ISO 14001, kỹ thuật audit, phân tích sự cố (nguyên nhân gốc) và quản lý quan sát an toàn; tiếng Anh đọc–viết tài liệu kỹ thuật.",
-      "Kỹ năng báo cáo độc lập cho Trưởng ban; không thuộc tuyến điều hành hiện trường để tránh xung đột lợi ích khi audit."
-     ]
+      "Học vấn & pháp lý — Đại học khối kỹ thuật hoặc quản trị hệ thống; đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016 Điều 36); huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ), giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016, sửa đổi bởi Nghị định 140/2018).",
+      "Kinh nghiệm bắt buộc — Ít nhất 5 năm làm HSE, trong đó ít nhất 3 năm xây dựng/vận hành hệ thống quản lý HSE hoặc audit HSE trên công trường; đã từng audit nhà thầu và phân tích nguyên nhân gốc sự cố.",
+      "Kiến thức bắt buộc — ISO 45001/ISO 14001; kỹ thuật audit và đánh giá nhà thầu theo IOGP 423 Mode 2 (monitoring plan); phân tích nguyên nhân gốc hệ thống; danh mục pháp lý và đánh giá tuân thủ; cơ chế chống tự audit (audit độc lập hằng năm + cross-audit theo quý).",
+      "Phải làm được — Xây dựng và duy trì hệ thống quản lý HSE của chủ đầu tư + 59 quy trình (rà soát 6 tháng/lần); audit EPC hàng tháng/quý; rà soát và theo dõi đóng NCR/CAPA (dữ liệu do A10 quản); quản lý A9 + A10; báo cáo độc lập cho A1 (không thuộc tuyến điều hành hiện trường); mọi thay đổi hệ thống phải qua A1 phê duyệt trước khi ban hành.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 cuộc audit nhà thầu từng thực hiện (phát hiện chính, hành động khắc phục, kết quả theo dõi đóng) và 1 phân tích nguyên nhân gốc; xem bằng chứng: báo cáo audit hoặc báo cáo phân tích nguyên nhân gốc do người này lập; kiểm tra giấy chứng nhận nhóm 2 còn hạn."
+     ],
+     "num": 6
     },
     {
      "code": "A4",
@@ -11887,13 +11892,13 @@
      "groups": "Nhóm 3",
      "workload": "92% — 29,5 giờ/tuần",
      "requirements": [
-      "Đại học khối kỹ thuật (xây dựng, cơ khí, điện hoặc an toàn lao động).",
-      "Ít nhất 4 năm làm HSE trên công trường, trong đó ít nhất 2 năm trực tiếp vận hành hoặc kiểm chứng hệ thống giấy phép làm việc (PTW) và phối hợp thi công đồng thời (SIMOPS).",
-      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016/NĐ-CP, Điều 36).",
-      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
-      "Nắm vững quy trình PTW, JSA, quản lý interface giữa các gói thầu; đọc–hiểu biện pháp thi công và sơ đồ SIMOPS; tiếng Anh đọc–viết tài liệu kỹ thuật.",
-      "Kỹ năng chủ trì họp, ra quyết định dừng việc khi hệ thống PTW không bảo đảm; làm việc độc lập với EPC nhưng không ký thay EPC."
-     ]
+      "Học vấn & pháp lý — Đại học khối kỹ thuật (xây dựng, cơ khí, điện hoặc an toàn lao động); đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016 Điều 36); huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ), giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016, sửa đổi bởi Nghị định 140/2018).",
+      "Kinh nghiệm bắt buộc — Ít nhất 4 năm làm HSE trên công trường, trong đó ít nhất 2 năm trực tiếp vận hành hoặc kiểm chứng hệ thống giấy phép làm việc (PTW) và phối hợp thi công đồng thời (SIMOPS); đã từng chủ trì họp SIMOPS hằng ngày.",
+      "Kiến thức bắt buộc — Quy trình PTW, JSA, quản lý interface giữa các gói thầu (interface register); cô lập năng lượng (LOTO); bàn giao khu vực; các công việc rủi ro cao: cẩu/nâng hạ, không gian hạn chế, thử áp, đóng điện, làm việc trên cao, hàn cắt, chụp X-quang, phun hạt mài, làm việc trên mặt nước.",
+      "Phải làm được — Chủ trì họp SIMOPS hằng ngày; kiểm chứng hệ thống PTW bằng lấy mẫu (giấy phép, chứng chỉ cô lập, bàn giao khu vực) — không ký giấy phép thường quy thay EPC; rà soát kế hoạch công việc rủi ro cao; xử lý giấy phép rủi ro cao và xung đột nhà thầu; báo cáo hiệu quả hệ thống cấp phép theo tuần.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 xung đột SIMOPS từng điều phối (2 việc trọng yếu cùng giờ, đã dời/điều chỉnh thế nào) và 1 lần phát hiện giấy phép không bảo đảm qua lấy mẫu; xem bằng chứng: biên bản họp SIMOPS hoặc báo cáo hiệu quả hệ thống cấp phép do người này lập; kiểm tra giấy chứng nhận nhóm 2 còn hạn."
+     ],
+     "num": 7
     },
     {
      "code": "B1",
@@ -11906,13 +11911,13 @@
      "groups": "Nhóm 4 · Z2 + Z4 Bắc",
      "workload": "~99% — 31,75 giờ/tuần (nhóm B1/B2/B3)",
      "requirements": [
-      "Đại học khối kỹ thuật (xây dựng, cơ khí, hóa dầu hoặc điện).",
-      "Ít nhất 4 năm làm HSE trên công trường, trong đó ít nhất 2 năm giám sát hiện trường khu vực thi công.",
-      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016/NĐ-CP, Điều 36).",
-      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
-      "Nắm vững rủi ro đặc thù khu vực phụ trách (lạnh sâu, rò rỉ LNG, không gian hạn chế, nâng hạ siêu trường); quyền dừng việc tại khu vực; tiếng Anh giao tiếp kỹ thuật.",
-      "Được chỉ định bằng văn bản làm người thay thế Phó Trưởng ban khi Phó ban vắng; hoàn thành đào tạo chéo khu vực từ GĐ1."
-     ]
+      "Học vấn & pháp lý — Đại học khối kỹ thuật (xây dựng, cơ khí, hóa dầu hoặc điện); đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016 Điều 36); huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ), giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016, sửa đổi bởi Nghị định 140/2018).",
+      "Kinh nghiệm bắt buộc — Ít nhất 4 năm làm HSE trên công trường, trong đó ít nhất 2 năm giám sát hiện trường khu vực thi công; đã từng kiểm chứng công việc rủi ro cao (nâng hạ, không gian hạn chế, thử áp) và dừng việc không an toàn tại khu vực.",
+      "Kiến thức bắt buộc — Rủi ro đặc thù khu vực phụ trách (Z2 bồn 230.000 m³ + tái hóa khí; Z4 Bắc): lạnh sâu, rò rỉ LNG, không gian hạn chế, nâng hạ siêu trường; PTW, JSA, biện pháp thi công; quyền dừng việc tại khu vực.",
+      "Phải làm được — Tuần tra khu vực hằng ngày và kiểm chứng công việc rủi ro cao (~15 lượt/tuần); rà soát biện pháp thi công/JSA; chứng kiến PTW rủi ro cao tại khu vực; theo dõi khắc phục + báo cáo ngày; được chỉ định bằng văn bản làm người thay thế Phó Trưởng ban khi Phó ban vắng (điều hành hiện trường + chủ trì họp SIMOPS hằng ngày); trực luân phiên 1 tuần trong 3 tuần (A2 → B1 → B2).",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 lần từng dừng việc tại khu vực và 1 công việc rủi ro cao từng kiểm chứng (đã kiểm tra gì trước khi cho làm); xem bằng chứng: biên bản dừng việc hoặc báo cáo ngày có tên người này; kiểm tra giấy chứng nhận nhóm 2 còn hạn và văn bản chỉ định thay thế Phó ban."
+     ],
+     "num": 8
     },
     {
      "code": "B2",
@@ -11925,13 +11930,13 @@
      "groups": "Nhóm 4 · Z3 + Z4 Nam",
      "workload": "~99% — 31,75 giờ/tuần (nhóm B1/B2/B3)",
      "requirements": [
-      "Đại học khối kỹ thuật (xây dựng, cơ khí, hóa dầu hoặc điện).",
-      "Ít nhất 4 năm làm HSE trên công trường, trong đó ít nhất 2 năm giám sát hiện trường khu vực thi công.",
-      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016/NĐ-CP, Điều 36).",
-      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
-      "Nắm vững rủi ro đặc thù khu vực phụ trách (nâng hạ nặng, làm việc trên cao, điện cao thế, hàn cắt, thử áp); quyền dừng việc tại khu vực; tiếng Anh giao tiếp kỹ thuật.",
-      "Hoàn thành đào tạo chéo khu vực từ GĐ1 để thay thế B1 khi cần (chỉ khi đã đào tạo chéo)."
-     ]
+      "Học vấn & pháp lý — Đại học khối kỹ thuật (xây dựng, cơ khí, hóa dầu hoặc điện); đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016 Điều 36); huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ), giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016, sửa đổi bởi Nghị định 140/2018).",
+      "Kinh nghiệm bắt buộc — Ít nhất 4 năm làm HSE trên công trường, trong đó ít nhất 2 năm giám sát hiện trường khu vực thi công; đã từng kiểm chứng công việc rủi ro cao (nâng hạ nặng, làm việc trên cao, điện cao thế, thử áp) và dừng việc không an toàn tại khu vực.",
+      "Kiến thức bắt buộc — Rủi ro đặc thù khu vực phụ trách (Z3 nhà máy điện; Z4 Nam): nâng hạ nặng, làm việc trên cao, điện cao thế, hàn cắt, thử áp; PTW, JSA, biện pháp thi công; quyền dừng việc tại khu vực.",
+      "Phải làm được — Tuần tra khu vực hằng ngày và kiểm chứng công việc rủi ro cao (~15 lượt/tuần); rà soát biện pháp thi công/JSA; chứng kiến PTW rủi ro cao tại khu vực; theo dõi khắc phục + báo cáo ngày; trực luân phiên 1 tuần trong 3 tuần (A2 → B1 → B2); hoàn thành đào tạo chéo khu vực từ GĐ1 để thay thế B1 khi cần.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 lần từng dừng việc tại khu vực và 1 công việc rủi ro cao từng kiểm chứng (đã kiểm tra gì trước khi cho làm); xem bằng chứng: biên bản dừng việc hoặc báo cáo ngày có tên người này; kiểm tra giấy chứng nhận nhóm 2 còn hạn và hồ sơ đào tạo chéo khu vực."
+     ],
+     "num": 9
     },
     {
      "code": "B3",
@@ -11944,13 +11949,13 @@
      "groups": "Nhóm 4 · Z1 chuyên trách",
      "workload": "~99% — 31,75 giờ/tuần (nhóm B1/B2/B3)",
      "requirements": [
-      "Đại học khối kỹ thuật (xây dựng, cơ khí, hóa dầu hoặc điện).",
-      "Ít nhất 4 năm làm HSE trên công trường, trong đó ít nhất 2 năm giám sát hiện trường khu vực thi công.",
-      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016/NĐ-CP, Điều 36).",
-      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
-      "Nắm vững rủi ro đặc thù khu vực phụ trách (đuối nước, thời tiết xấu, thiết bị nổi, va chạm tàu, công việc trên biển); quyền dừng việc tại khu vực; tiếng Anh giao tiếp kỹ thuật.",
-      "Được tư vấn HSE hàng hải hỗ trợ khi cần (khung tư vấn ngoài); hoàn thành đào tạo chéo khu vực từ GĐ1."
-     ]
+      "Học vấn & pháp lý — Đại học khối kỹ thuật (xây dựng, cơ khí, hóa dầu hoặc điện); đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016 Điều 36); huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ), giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016, sửa đổi bởi Nghị định 140/2018).",
+      "Kinh nghiệm bắt buộc — Ít nhất 4 năm làm HSE trên công trường, trong đó ít nhất 2 năm giám sát hiện trường khu vực thi công; đã từng giám sát thi công trên mặt nước/cảng biển hoặc công việc biển và dừng việc không an toàn tại khu vực.",
+      "Kiến thức bắt buộc — Rủi ro đặc thù khu vực phụ trách (Z1 cảng biển chuyên trách; Z4 khi biển nghỉ đợt): đuối nước, thời tiết xấu, thiết bị nổi, va chạm tàu, công việc trên biển; quản lý biển và nạo vét (LNG-0916/0918); PTW, JSA; quyền dừng việc tại khu vực.",
+      "Phải làm được — Tuần tra khu vực hằng ngày và kiểm chứng công việc rủi ro cao (~15 lượt/tuần); rà soát biện pháp thi công/JSA; chứng kiến PTW rủi ro cao tại khu vực; theo dõi khắc phục + báo cáo ngày; phối hợp A7 trong đợt nạo vét/quan trắc; được tư vấn HSE hàng hải hỗ trợ khi cần; hoàn thành đào tạo chéo khu vực từ GĐ1.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 lần từng dừng việc tại khu vực biển và 1 lần từng xử lý thời tiết xấu/thiết bị nổi (đã quyết định thế nào); xem bằng chứng: biên bản dừng việc hoặc báo cáo ngày có tên người này; kiểm tra giấy chứng nhận nhóm 2 còn hạn và hồ sơ đào tạo chéo khu vực."
+     ],
+     "num": 10
     },
     {
      "code": "A9",
@@ -11963,12 +11968,13 @@
      "groups": "Nhóm 8",
      "workload": "88% — 28 giờ/tuần",
      "requirements": [
-      "Đại học sư phạm kỹ thuật, quản trị nhân lực hoặc khối kỹ thuật.",
-      "Ít nhất 3 năm tổ chức đào tạo an toàn hoặc đào tạo nghề trên công trường.",
-      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
-      "Nắm vững ma trận đào tạo 59 quy trình, 6 nhóm huấn luyện ATVSLĐ (Nghị định 44/2016/NĐ-CP) và phương pháp START, JSA.",
-      "Kỹ năng sư phạm: soạn bài giảng, đánh giá năng lực, quản lý hồ sơ đào tạo và thẻ an toàn của ~3.000 lao động luân chuyển."
-     ]
+      "Học vấn & pháp lý — Đại học sư phạm kỹ thuật, quản trị nhân lực hoặc khối kỹ thuật; huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ), giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016, sửa đổi bởi Nghị định 140/2018).",
+      "Kinh nghiệm bắt buộc — Ít nhất 3 năm tổ chức đào tạo an toàn hoặc đào tạo nghề trên công trường; đã từng quản lý ma trận đào tạo và đánh giá năng lực/chứng chỉ của lao động luân chuyển.",
+      "Kiến thức bắt buộc — Ma trận đào tạo 59 quy trình; 6 nhóm huấn luyện ATVSLĐ (Nghị định 44/2016): nhóm 2 tối thiểu 48 giờ, giấy chứng nhận 2 năm; phương pháp START, JSA; đào tạo nhập môn (LNG-0210); tỉ lệ sơ cứu 1:50.",
+      "Phải làm được — Cập nhật ma trận đào tạo 59 quy trình hằng tháng; duyệt nội dung và audit chất lượng giảng dạy đào tạo nhập môn cho ~3.000 lao động luân chuyển; kiểm chứng năng lực/chứng chỉ bằng lấy mẫu; audit chất lượng giảng viên EPC; xây dựng/cải tiến giáo trình và chương trình văn hóa an toàn.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 lần từng phát hiện chứng chỉ/năng lực không đạt qua lấy mẫu (đã xử lý thế nào) và 1 khóa đào tạo từng tổ chức; xem bằng chứng: ma trận đào tạo hoặc báo cáo audit giảng viên do người này lập; kiểm tra giấy chứng nhận nhóm 2 còn hạn."
+     ],
+     "num": 11
     },
     {
      "code": "A10",
@@ -11981,12 +11987,13 @@
      "groups": "Nhóm 12",
      "workload": "97% — 31 giờ/tuần",
      "requirements": [
-      "Đại học khối kỹ thuật, quản trị văn phòng hoặc tương đương; thành thạo tin học văn phòng và hệ thống quản lý tài liệu.",
-      "Ít nhất 2 năm quản lý hồ sơ/dữ liệu trên công trường hoặc dự án xây dựng.",
-      "Đã huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ); nếu trực tiếp làm việc tại hiện trường thì huấn luyện nhóm 2 (48 giờ) (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
-      "Nắm vững quy trình kiểm soát tài liệu, mã hóa hồ sơ, báo cáo KPI/TRIR và hệ thống quản lý dữ liệu HSE.",
-      "Kỹ năng tổ chức, chính xác với số liệu; làm việc được với DCC của BQLDA và EPC; tiếng Anh đọc–viết tài liệu."
-     ]
+      "Học vấn & pháp lý — Đại học khối kỹ thuật, quản trị văn phòng hoặc tương đương; thành thạo tin học văn phòng và hệ thống quản lý tài liệu; huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ); nếu trực tiếp làm việc tại hiện trường thì huấn luyện nhóm 2 (48 giờ) (Nghị định 44/2016, sửa đổi bởi Nghị định 140/2018).",
+      "Kinh nghiệm bắt buộc — Ít nhất 2 năm quản lý hồ sơ/dữ liệu trên công trường hoặc dự án xây dựng; đã từng vận hành Master Document Register (MDR) và làm dashboard KPI.",
+      "Kiến thức bắt buộc — Quy trình kiểm soát tài liệu, mã hóa hồ sơ, kiểm soát phiên bản/phê duyệt/quá hạn; cách tính TRIR/LTIR và phân loại sự cố; quản trị dữ liệu NCR/CAPA; nền tảng HSE số.",
+      "Phải làm được — Xử lý ~60 giao dịch MDR/tuần (mục tiêu 8 phút/giao dịch khi nền tảng số vận hành); làm dashboard + KPI/TRIR/LTIR hằng tuần; quản trị dữ liệu NCR/CAPA (A6 rà soát + theo dõi đóng); tổng hợp báo cáo HSSE tháng; chuẩn bị hồ sơ bàn giao as-built cho đội vận hành ở GĐ3.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 lần từng xử lý hồ sơ quá hạn hoặc số liệu KPI sai lệch (đã phát hiện và sửa thế nào); xem bằng chứng: mẫu dashboard hoặc báo cáo tháng do người này lập; kiểm tra giấy chứng nhận nhóm 4 (và nhóm 2 nếu làm hiện trường) còn hạn."
+     ],
+     "num": 12
     },
     {
      "code": "SEC",
@@ -11999,11 +12006,11 @@
      "scale_basis": "Ngoài biên chế 12 người — dịch vụ BQLDA bố trí, 55 triệu/tháng × 36 tháng = 1.980 triệu; báo cáo trực tiếp Trưởng ban từ T1",
      "workload": "91% — 29 giờ/tuần",
      "requirements": [
-      "Tốt nghiệp khối an ninh, quân đội, công an hoặc quản trị rủi ro; ít nhất 5 năm làm quản lý an ninh dự án/công trường hoặc lực lượng bảo vệ chuyên nghiệp.",
-      "Nắm vững quản lý an ninh công trường: kiểm soát ra vào, an ninh tài sản, ứng phó xâm nhập, phối hợp cơ quan chức năng địa phương.",
-      "Được BQLDA bố trí và trả lương theo hợp đồng dịch vụ (55 triệu/tháng × 36 tháng); không nằm trong biên chế Ban HSE 12 người.",
-      "Báo cáo trực tiếp Trưởng ban HSE; có quyền dừng việc khi an ninh không bảo đảm; tiếng Anh giao tiếp.",
-      "Làm việc được với lực lượng bảo vệ thuê ngoài (lực lượng thi hành) và HR (quản lý khu lưu trú)."
+      "Học vấn & pháp lý — Tốt nghiệp khối an ninh, quân đội, công an hoặc quản trị rủi ro; được BQLDA bố trí theo hợp đồng dịch vụ (55 triệu/tháng × 36 tháng); không nằm trong biên chế Ban HSE 12 người; báo cáo trực tiếp Trưởng ban HSE.",
+      "Kinh nghiệm bắt buộc — Ít nhất 5 năm làm quản lý an ninh dự án/công trường hoặc lực lượng bảo vệ chuyên nghiệp; đã từng quản lý hợp đồng bảo vệ và điều tra sự cố an ninh.",
+      "Kiến thức bắt buộc — Quản lý an ninh công trường: kiểm soát ra vào (hệ thống thẻ), an ninh tài sản, ứng phó xâm nhập, phối hợp cơ quan chức năng địa phương; đánh giá rủi ro an ninh; an ninh cảng (giao diện ISPS — cần xác nhận).",
+      "Phải làm được — Quản lý hợp đồng và giám sát lực lượng bảo vệ; kiểm soát ra vào và audit ra vào; tuần tra/kiểm tra an ninh 3 lần/tuần; điều tra sự cố an ninh; có quyền dừng việc khi an ninh không bảo đảm và từ chối cho người/phương tiện vào (ủy quyền bằng văn bản từ A1); họp tuần với A1 + A2.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 sự cố an ninh từng điều tra (đã xử lý và đề xuất kỷ luật thế nào) và 1 lần từng từ chối cho vào hoặc yêu cầu thay người bảo vệ; xem bằng chứng: báo cáo sự cố an ninh hoặc biên bản kiểm tra an ninh do người này lập."
      ]
     }
    ]
@@ -12672,11 +12679,11 @@
      "duty": "Sở hữu hệ thống HSE của chủ đầu tư; quyền dừng việc cao nhất; mục tiêu 0 tử vong, TRIR < 0,18",
      "scale_basis": "1 người đứng đầu",
      "requirements": [
-      "Đại học khối kỹ thuật (xây dựng, cơ khí, hóa dầu, điện hoặc an toàn lao động).",
-      "Ít nhất 8 năm làm công tác HSE, trong đó ít nhất 3 năm giữ vị trí quản lý HSE trên công trường xây dựng quy mô lớn; ưu tiên đã làm phía chủ đầu tư hoặc ban quản lý dự án.",
-      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách: đại học khối kỹ thuật + ít nhất 1 năm kinh nghiệm, hoặc cao đẳng + 3 năm, hoặc trung cấp + 5 năm (Nghị định 39/2016/NĐ-CP, Điều 36).",
-      "Đã huấn luyện ATVSLĐ nhóm 1 (người quản lý phụ trách ATVSLĐ, tối thiểu 16 giờ) và nhóm 2 (người làm công tác ATVSLĐ, tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
-      "Nắm vững Luật An toàn, vệ sinh lao động 2015 và hệ thống quản lý ISO 45001/ISO 14001; đọc–hiểu HAZOP/QRA/SIL để ra quyết định; tiếng Anh đọc–viết tài liệu kỹ thuật; có thẩm quyền dừng việc và chịu trách nhiệm về quyết định đó."
+      "Học vấn & pháp lý — Đại học khối kỹ thuật (xây dựng, cơ khí, hóa dầu, điện hoặc an toàn lao động); đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách: đại học khối kỹ thuật + ít nhất 1 năm kinh nghiệm, hoặc cao đẳng + 3 năm, hoặc trung cấp + 5 năm (Nghị định 39/2016 Điều 36); huấn luyện ATVSLĐ nhóm 1 (người quản lý phụ trách ATVSLĐ, tối thiểu 16 giờ) và nhóm 2 (người làm công tác ATVSLĐ, tối thiểu 48 giờ), giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016, sửa đổi bởi Nghị định 140/2018).",
+      "Kinh nghiệm bắt buộc — Ít nhất 8 năm làm công tác HSE, trong đó ít nhất 3 năm giữ vị trí quản lý HSE trên công trường xây dựng quy mô lớn; ưu tiên đã làm phía chủ đầu tư hoặc ban quản lý dự án; đã từng sở hữu hệ thống HSE, phê duyệt nhà thầu trước khi huy động và ra quyết định dừng việc.",
+      "Kiến thức bắt buộc — Luật An toàn, vệ sinh lao động 2015; Nghị định 207/2026 Điều 16 (trách nhiệm người quản lý an toàn của chủ đầu tư); hệ thống quản lý ISO 45001/ISO 14001; đọc–hiểu HAZOP/QRA/SIL để ra quyết định; cách tính TRIR/LTIR và mục tiêu 0 tử vong.",
+      "Phải làm được — Chủ trì họp HSSE tuần và họp quản lý HSSE tháng; duyệt hệ thống/quy trình và quyết định MOC; chỉ huy trực tiếp khi sự cố cấp 3 (LTI, tử vong, cháy nổ, rò rỉ LNG); tuần tra lãnh đạo 2 lần/tuần; báo cáo Giám đốc Dự án và duyệt báo cáo tháng + KPI; giữ dư địa xử lý sự cố nghiêm trọng, không sa vào duyệt từng giấy phép.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 lần từng dừng việc hoặc từ chối phê duyệt nhà thầu không đủ năng lực (lý do, căn cứ, kết quả); xem bằng chứng: quyết định dừng việc, biên bản họp HSSE tuần hoặc báo cáo tháng do người này ký hoặc chủ trì; kiểm tra giấy chứng nhận nhóm 1 + nhóm 2 còn hạn."
      ]
     },
     {
@@ -12688,11 +12695,11 @@
      "duty": "Điều hành ca đêm/cuối tuần; thay mặt Trưởng ban; chủ trì họp HSSE tuần",
      "scale_basis": "Phủ 24/7",
      "requirements": [
-      "Đại học khối kỹ thuật.",
-      "Ít nhất 5 năm làm HSE trên công trường, đã từng điều hành ca/kíp hoặc thay mặt trưởng ban.",
-      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016/NĐ-CP, Điều 36).",
-      "Đã huấn luyện ATVSLĐ nhóm 1 và nhóm 2; giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
-      "Kỹ năng điều hành ca đêm/cuối tuần, chủ trì họp HSSE tuần; được ủy quyền thay mặt Trưởng ban ra quyết định dừng việc; tiếng Anh giao tiếp kỹ thuật."
+      "Học vấn & pháp lý — Đại học khối kỹ thuật; đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016 Điều 36); huấn luyện ATVSLĐ nhóm 1 và nhóm 2, giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016, sửa đổi bởi Nghị định 140/2018).",
+      "Kinh nghiệm bắt buộc — Ít nhất 5 năm làm HSE trên công trường, đã từng điều hành ca/kíp hoặc thay mặt trưởng ban; đã từng quản lý nhiều trưởng khu vực cùng lúc và chủ trì điều tra sự cố.",
+      "Kiến thức bắt buộc — Vận hành hiện trường 24/7 (ca đêm/cuối tuần); hệ thống PTW/SIMOPS; quản lý nhà thầu theo IOGP 423 Mode 2; phân loại sự cố và điều tra trong 7–14 ngày tùy mức độ (LNG-0120).",
+      "Phải làm được — Điều hành ca đêm/cuối tuần và thay mặt Trưởng ban; quản lý 5 Trưởng HSSE khu vực + Điều phối viên PTW/SIMOPS + hành chính + an ninh; chủ trì họp HSSE tuần; điều tra sự cố và báo cáo A1; ra quyết định dừng việc; kiểm tra đột xuất ca đêm.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 ca đêm/cuối tuần từng điều hành và 1 sự cố từng điều tra (đã làm gì trong 24 giờ đầu, kết luận, hành động khắc phục); xem bằng chứng: báo cáo điều tra sự cố hoặc biên bản họp HSSE tuần do người này lập; kiểm tra giấy chứng nhận nhóm 1 + nhóm 2 còn hạn."
      ]
     },
     {
@@ -12704,11 +12711,11 @@
      "duty": "HAZOP/QRA/SIL, PSSR, MOC; rủi ro LNG (BOG, rollover, RPT)",
      "scale_basis": "1 chuyên gia cho công nghệ LNG",
      "requirements": [
-      "Đại học kỹ thuật hóa dầu, hóa học, cơ khí hoặc tương đương.",
-      "Ít nhất 5 năm làm an toàn quy trình trong dầu khí, hóa chất hoặc LNG; đã tham gia HAZOP/LOPA.",
-      "Nắm vững HAZOP, QRA, SIL, PSSR, quản lý thay đổi (MOC) và rủi ro đặc thù LNG: BOG, rollover, RPT, rò rỉ lạnh sâu.",
-      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
-      "Đọc–viết tài liệu kỹ thuật tiếng Anh; làm việc được với EPC, tư vấn thiết kế và đơn vị thẩm định độc lập."
+      "Học vấn & pháp lý — Đại học kỹ thuật hóa dầu, hóa học, cơ khí hoặc tương đương; huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ), giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016, sửa đổi bởi Nghị định 140/2018).",
+      "Kinh nghiệm bắt buộc — Ít nhất 5 năm làm an toàn quy trình trong dầu khí, hóa chất hoặc LNG; đã tham gia HAZOP/LOPA và theo dõi close-out khuyến nghị HAZOP; đã từng làm PSSR hoặc quản lý thay đổi (MOC).",
+      "Kiến thức bắt buộc — HAZOP, QRA, SIL, PSSR, MOC; rủi ro đặc thù LNG: BOG, rollover, RPT, rò rỉ lạnh sâu; thử thủy lực, thử áp, đóng điện; đọc–viết tài liệu kỹ thuật tiếng Anh.",
+      "Phải làm được — Thẩm định thiết kế an toàn và theo dõi close-out khuyến nghị HAZOP/QRA/SIL; chuẩn bị PSSR từng gói ở GĐ3; quản lý MOC liên tục; chứng kiến thử nghiệm rủi ro cao (thử áp, đóng điện); làm việc với EPC, tư vấn thiết kế và đơn vị thẩm định độc lập; cross-audit quy trình PTW theo quý.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 khuyến nghị HAZOP từng theo dõi tới khi đóng và 1 trường hợp MOC từng xử lý; xem bằng chứng: báo cáo HAZOP/PSSR hoặc biên bản MOC có tên người này; kiểm tra giấy chứng nhận nhóm 2 còn hạn."
      ]
     },
     {
@@ -12720,11 +12727,11 @@
      "duty": "Vận hành hệ thống PTW; điều phối SIMOPS; họp SIMOPS hằng ngày",
      "scale_basis": "1 đầu mối toàn công trường",
      "requirements": [
-      "Đại học hoặc cao đẳng khối kỹ thuật.",
-      "Ít nhất 3 năm vận hành hệ thống giấy phép làm việc (PTW) trên công trường xây dựng hoặc dầu khí.",
-      "Nắm vững PTW, SIMOPS, LOTO, giấy phép làm việc nóng, làm việc trên cao, không gian hạn chế và nâng hạ.",
-      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
-      "Kỹ năng điều phối nhiều nhà thầu cùng lúc, chủ trì họp SIMOPS hằng ngày; sử dụng thành thạo bảng tính và sổ đăng ký giấy phép."
+      "Học vấn & pháp lý — Đại học hoặc cao đẳng khối kỹ thuật; huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ), giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016, sửa đổi bởi Nghị định 140/2018).",
+      "Kinh nghiệm bắt buộc — Ít nhất 3 năm vận hành hệ thống giấy phép làm việc (PTW) trên công trường xây dựng hoặc dầu khí; đã từng điều phối thi công đồng thời (SIMOPS) giữa nhiều nhà thầu.",
+      "Kiến thức bắt buộc — PTW, SIMOPS, LOTO, giấy phép làm việc nóng, làm việc trên cao, không gian hạn chế và nâng hạ; JSA; quy trình cấp PTW cho công việc nguy hiểm: làm việc trên cao (LNG-0510), không gian hạn chế (LNG-0520), hàn cắt (LNG-0540), nâng hạ (LNG-0530), điện (LNG-0430), chụp X-quang (LNG-0545), phun hạt mài (LNG-0560), làm việc trên mặt nước (LNG-0515).",
+      "Phải làm được — Vận hành hệ thống PTW toàn công trường (một đầu mối, nối ngang 5 khu vực); chủ trì họp SIMOPS hằng ngày; cấp & kiểm soát PTW cho công việc nguy hiểm; kiểm tra JSA cho từng công việc và START mỗi sáng tại tổ đội (EPC làm, A4 kiểm tra mẫu).",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 xung đột SIMOPS từng điều phối (2 việc trọng yếu cùng giờ, đã dời/điều chỉnh thế nào) và 1 giấy phép từng từ chối cấp; xem bằng chứng: biên bản họp SIMOPS hoặc sổ đăng ký giấy phép do người này quản; kiểm tra giấy chứng nhận nhóm 2 còn hạn."
      ]
     },
     {
@@ -12736,12 +12743,11 @@
      "duty": "Sở hữu HSSE của 1 khu vực; assurance EPC; báo cáo ngày",
      "scale_basis": "1 người / 1 khu vực × 5 khu vực",
      "requirements": [
-      "Đại học hoặc cao đẳng khối kỹ thuật.",
-      "Ít nhất 5 năm làm HSE hiện trường, trong đó ít nhất 2 năm phụ trách một khu vực hoặc gói thầu.",
-      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016/NĐ-CP, Điều 36).",
-      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
-      "Nắm vững các công việc rủi ro cao của khu vực mình: giàn giáo, nâng hạ, làm việc trên cao, điện, hàn cắt, không gian hạn chế; biết điều tra sự cố và audit nhà thầu.",
-      "Có thẩm quyền dừng việc không an toàn trong khu vực; báo cáo ngày đúng hạn; tiếng Anh giao tiếp kỹ thuật."
+      "Học vấn & pháp lý — Đại học hoặc cao đẳng khối kỹ thuật; đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016 Điều 36); huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ), giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016, sửa đổi bởi Nghị định 140/2018).",
+      "Kinh nghiệm bắt buộc — Ít nhất 5 năm làm HSE hiện trường, trong đó ít nhất 2 năm phụ trách một khu vực hoặc gói thầu; đã từng assurance EPC và điều tra sự cố tại khu vực.",
+      "Kiến thức bắt buộc — Các công việc rủi ro cao của khu vực mình: giàn giáo, nâng hạ, làm việc trên cao, điện, hàn cắt, không gian hạn chế; PTW, JSA, biện pháp thi công; điều tra sự cố và audit nhà thầu.",
+      "Phải làm được — Sở hữu HSSE của 1 khu vực (1 người / 1 khu vực × 5 khu vực); tuần tra hằng ngày và kiểm chứng công việc rủi ro cao; assurance EPC (không làm thay việc xác minh của EPC); có thẩm quyền dừng việc không an toàn trong khu vực; báo cáo ngày đúng hạn.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 lần từng dừng việc tại khu vực và 1 công việc rủi ro cao từng kiểm chứng (đã kiểm tra gì trước khi cho làm); xem bằng chứng: biên bản dừng việc hoặc báo cáo ngày có tên người này; kiểm tra giấy chứng nhận nhóm 2 còn hạn."
      ]
     },
     {
@@ -12753,11 +12759,11 @@
      "duty": "Tuần tra, kiểm tra, dừng việc không an toàn, báo cáo phát hiện trong ngày",
      "scale_basis": "1 cán bộ / 500 công nhân (assurance); lớp thực thi 1:50 nằm ở EPC",
      "requirements": [
-      "Cao đẳng trở lên khối kỹ thuật, hoặc trung cấp kỹ thuật với kinh nghiệm hiện trường.",
-      "Ít nhất 2 năm làm HSE hiện trường hoặc giám sát thi công; ưu tiên đã làm giàn giáo, nâng hạ hoặc điện.",
-      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016/NĐ-CP, Điều 36).",
-      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
-      "Biết tuần tra, kiểm tra và lập biên bản phát hiện; có thẩm quyền dừng việc không an toàn; báo cáo phát hiện trong ngày."
+      "Học vấn & pháp lý — Cao đẳng trở lên khối kỹ thuật, hoặc trung cấp kỹ thuật với kinh nghiệm hiện trường; đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016 Điều 36); huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ), giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016, sửa đổi bởi Nghị định 140/2018).",
+      "Kinh nghiệm bắt buộc — Ít nhất 2 năm làm HSE hiện trường hoặc giám sát thi công; ưu tiên đã làm giàn giáo, nâng hạ hoặc điện.",
+      "Kiến thức bắt buộc — Tuần tra, kiểm tra theo mẫu dựa trên rủi ro; kiểm tra chuyên đề: giàn giáo (LNG-0400), rào chắn (LNG-0405), dụng cụ cầm tay (LNG-0410), thiết bị di động/nặng (LNG-0425), bình khí (LNG-0550), vật liệu nguy hiểm (LNG-0450); kiểm soát PPE (LNG-0240).",
+      "Phải làm được — Tuần tra, kiểm tra và lập biên bản phát hiện hằng ngày; có thẩm quyền dừng việc không an toàn; báo cáo phát hiện trong ngày cho Trưởng khu vực (A5); kiểm tra giao thông nội bộ và vệ sinh công trường theo lịch.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 lần từng dừng việc không an toàn và 1 phát hiện từng lập biên bản (đã theo dõi khắc phục tới khi đóng chưa); xem bằng chứng: biên bản phát hiện hoặc báo cáo ngày có tên người này; kiểm tra giấy chứng nhận nhóm 2 còn hạn."
      ]
     },
     {
@@ -12769,11 +12775,11 @@
      "duty": "Tuân thủ ĐTM/Giấy phép môi trường, quan trắc, quản lý chất thải",
      "scale_basis": "1 chuyên gia toàn dự án",
      "requirements": [
-      "Đại học kỹ thuật môi trường, khoa học môi trường hoặc tương đương.",
-      "Ít nhất 3 năm làm quản lý môi trường dự án xây dựng hoặc công nghiệp.",
-      "Nắm vững ĐTM, giấy phép môi trường, quan trắc môi trường, quản lý chất thải và các QCVN về môi trường.",
-      "Đã huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ); nếu kiêm nhiệm tuần tra an toàn thì huấn luyện nhóm 2 (48 giờ) (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
-      "Làm việc được với đơn vị quan trắc, nhà thầu xử lý chất thải và cơ quan quản lý môi trường địa phương."
+      "Học vấn & pháp lý — Đại học kỹ thuật môi trường, khoa học môi trường hoặc tương đương; huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ); nếu kiêm tuần tra an toàn thì huấn luyện nhóm 2 (48 giờ) (Nghị định 44/2016, sửa đổi bởi Nghị định 140/2018).",
+      "Kinh nghiệm bắt buộc — Ít nhất 3 năm làm quản lý môi trường dự án xây dựng hoặc công nghiệp; đã từng theo dõi điều kiện giấy phép môi trường/ĐTM và làm việc với đơn vị quan trắc.",
+      "Kiến thức bắt buộc — ĐTM, giấy phép môi trường, quan trắc môi trường (không khí LNG-0903, tiếng ồn LNG-0905, đất & nước ngầm LNG-0910, nước mặt ngoài khơi LNG-0912, chất thải LNG-0920), quản lý chất thải và các QCVN về môi trường; môi trường biển/nạo vét; hệ thực vật/động vật (LNG-0930/0935).",
+      "Phải làm được — Theo dõi tuân thủ ĐTM/giấy phép môi trường và báo cáo định kỳ; kiểm chứng kết quả quan trắc do EPC thực hiện; quản lý chất thải; xử lý khiếu nại môi trường cộng đồng (phối hợp HR); phối hợp B3 trong đợt nạo vét/quan trắc theo mùa.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 lần từng phát hiện vi phạm điều kiện giấy phép hoặc kết quả quan trắc vượt chuẩn (đã xử lý thế nào); xem bằng chứng: báo cáo tuân thủ hoặc báo cáo quan trắc do người này lập; kiểm tra giấy chứng nhận nhóm 4 (và nhóm 2 nếu kiêm tuần tra) còn hạn."
      ]
     },
     {
@@ -12785,11 +12791,11 @@
      "duty": "Giám sát phòng khám nhà thầu, khám sức khỏe, quan trắc môi trường lao động",
      "scale_basis": "1 đầu mối; y tế thực thi do nhà thầu cung cấp",
      "requirements": [
-      "Có trình độ chuyên môn y tế: bác sĩ, bác sĩ y tế dự phòng, cử nhân điều dưỡng, y sĩ hoặc điều dưỡng trung học (Thông tư 29/2021/TT-BYT).",
-      "Có chứng chỉ chứng nhận chuyên môn về y tế lao động (Thông tư 29/2021/TT-BYT).",
-      "Đã huấn luyện ATVSLĐ nhóm 5 (người làm công tác y tế): tối thiểu 16 giờ ATVSLĐ + tối thiểu 40 giờ chuyên môn y tế lao động (Nghị định 44/2016/NĐ-CP, Điều 17).",
-      "Ít nhất 2 năm làm y tế lao động hoặc y tế cơ sở; nắm vững khám sức khỏe, quan trắc môi trường lao động, sơ cứu và bệnh nghề nghiệp.",
-      "Giám sát được phòng khám và đội sơ cứu của nhà thầu; báo cáo sức khỏe định kỳ cho Trưởng ban HSE."
+      "Học vấn & pháp lý — Có trình độ chuyên môn y tế: bác sĩ, bác sĩ y tế dự phòng, cử nhân điều dưỡng, y sĩ hoặc điều dưỡng trung học (Thông tư 29/2021/TT-BYT); có chứng chỉ chứng nhận chuyên môn về y tế lao động (Thông tư 29/2021/TT-BYT); huấn luyện ATVSLĐ nhóm 5 (người làm công tác y tế): tối thiểu 16 giờ ATVSLĐ + tối thiểu 40 giờ chuyên môn y tế lao động, tổng 56 giờ (Nghị định 44/2016 Điều 17).",
+      "Kinh nghiệm bắt buộc — Ít nhất 2 năm làm y tế lao động hoặc y tế cơ sở; đã từng giám sát phòng khám/đội sơ cứu của nhà thầu và tổ chức diễn tập ứng phó.",
+      "Kiến thức bắt buộc — Khám sức khỏe, quan trắc môi trường lao động, sơ cứu và bệnh nghề nghiệp; kế hoạch ứng phó khẩn cấp (LNG-0130) và ứng phó tràn đổ (LNG-0160); đội PCCC cơ sở (tối thiểu 25 thành viên kiêm nhiệm); phân tích rủi ro sức khỏe (LNG-0811/0811-2).",
+      "Phải làm được — Giám sát phòng khám EPC và khám sức khỏe định kỳ; điều phối đội PCCC cơ sở (huấn luyện, kiểm tra); chuẩn bị diễn tập theo quý (cháy LNG giả định, rò rỉ khí, sơ tán); kiểm tra vệ sinh khu lưu trú/nhà ăn Z5 (phối hợp HR); liên hệ bệnh viện và PCCC địa phương khi có sự cố.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 lần từng xử lý ca cấp cứu/sơ cứu tại công trường và 1 đợt diễn tập từng chuẩn bị; xem bằng chứng: chứng chỉ y tế lao động + giấy chứng nhận nhóm 5 (tổng 56 giờ) còn hạn; biên bản diễn tập hoặc báo cáo sức khỏe do người này lập."
      ]
     },
     {
@@ -12801,11 +12807,11 @@
      "duty": "Đào tạo nhập môn, ma trận đào tạo, hồ sơ năng lực, START",
      "scale_basis": "1 người quản lý đào tạo cho ~3.000 lao động luân chuyển",
      "requirements": [
-      "Đại học sư phạm kỹ thuật, quản trị nhân lực hoặc khối kỹ thuật.",
-      "Ít nhất 3 năm tổ chức đào tạo an toàn hoặc đào tạo nghề trên công trường.",
-      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
-      "Nắm vững ma trận đào tạo 59 quy trình, 6 nhóm huấn luyện ATVSLĐ (Nghị định 44/2016/NĐ-CP) và phương pháp START, JSA.",
-      "Kỹ năng sư phạm: soạn bài giảng, đánh giá năng lực, quản lý hồ sơ đào tạo và thẻ an toàn của ~3.000 lao động luân chuyển."
+      "Học vấn & pháp lý — Đại học sư phạm kỹ thuật, quản trị nhân lực hoặc khối kỹ thuật; huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ), giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016, sửa đổi bởi Nghị định 140/2018).",
+      "Kinh nghiệm bắt buộc — Ít nhất 3 năm tổ chức đào tạo an toàn hoặc đào tạo nghề trên công trường; đã từng quản lý ma trận đào tạo và đánh giá năng lực/chứng chỉ của lao động luân chuyển.",
+      "Kiến thức bắt buộc — Ma trận đào tạo 59 quy trình; 6 nhóm huấn luyện ATVSLĐ (Nghị định 44/2016): nhóm 2 tối thiểu 48 giờ, giấy chứng nhận 2 năm; phương pháp START, JSA; đào tạo nhập môn (LNG-0210); tỉ lệ sơ cứu 1:50.",
+      "Phải làm được — Quản lý đào tạo cho ~3.000 lao động luân chuyển: đào tạo nhập môn + nhắc lại định kỳ; cập nhật ma trận đào tạo 59 quy trình hằng tháng; kiểm chứng năng lực/chứng chỉ bằng lấy mẫu; quản lý hồ sơ đào tạo và thẻ an toàn; phối hợp A10 về dữ liệu hồ sơ.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 lần từng phát hiện chứng chỉ/năng lực không đạt qua lấy mẫu (đã xử lý thế nào) và 1 khóa đào tạo từng tổ chức; xem bằng chứng: ma trận đào tạo hoặc hồ sơ đào tạo do người này quản; kiểm tra giấy chứng nhận nhóm 2 còn hạn."
      ]
     },
     {
@@ -12817,10 +12823,11 @@
      "duty": "KPI, TRIR/LTIR, cơ sở dữ liệu sự cố, dashboard",
      "scale_basis": "1 người cho hệ thống báo cáo",
      "requirements": [
-      "Đại học thống kê, công nghệ thông tin, quản trị hoặc khối kỹ thuật.",
-      "Ít nhất 2 năm làm báo cáo/dữ liệu HSE hoặc quản trị dữ liệu dự án.",
-      "Nắm vững cách tính TRIR/LTIR, phân loại sự cố và quản lý cơ sở dữ liệu sự cố; sử dụng thành thạo bảng tính và công cụ dashboard.",
-      "Đã huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ) (Nghị định 44/2016/NĐ-CP)."
+      "Học vấn & pháp lý — Đại học thống kê, công nghệ thông tin, quản trị hoặc khối kỹ thuật; huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ) (Nghị định 44/2016).",
+      "Kinh nghiệm bắt buộc — Ít nhất 2 năm làm báo cáo/dữ liệu HSE hoặc quản trị dữ liệu dự án; đã từng làm dashboard KPI và cơ sở dữ liệu sự cố.",
+      "Kiến thức bắt buộc — Cách tính TRIR/LTIR, phân loại sự cố và quản lý cơ sở dữ liệu sự cố; báo cáo HSSE tháng; sử dụng thành thạo bảng tính và công cụ dashboard.",
+      "Phải làm được — Tính & theo dõi TRIR/LTIR, dashboard ngày/tuần/tháng; quản lý cơ sở dữ liệu sự cố & suýt tai nạn; tổng hợp báo cáo HSSE tháng cho Giám đốc Dự án; chuẩn bị hồ sơ bàn giao HSE as-built cho đội vận hành ở GĐ3.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 lần từng phát hiện số liệu KPI sai lệch (đã phát hiện và sửa thế nào); xem bằng chứng: mẫu dashboard hoặc báo cáo tháng do người này lập; kiểm tra giấy chứng nhận nhóm 4 còn hạn."
      ]
     },
     {
@@ -12832,10 +12839,11 @@
      "duty": "Hồ sơ giấy phép, hồ sơ đào tạo, cấp phát PPE, lịch họp",
      "scale_basis": "~1 admin / 10 nhân sự HSE",
      "requirements": [
-      "Trung cấp trở lên, ưu tiên chuyên ngành hành chính, văn thư hoặc quản trị.",
-      "Sử dụng thành thạo tin học văn phòng; quản lý hồ sơ, giấy phép và sổ theo dõi đào tạo.",
-      "Đã huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ) (Nghị định 44/2016/NĐ-CP).",
-      "Cẩn thận, bảo mật hồ sơ nhân sự; phối hợp được với các chuyên viên HSE và nhà thầu."
+      "Học vấn & pháp lý — Trung cấp trở lên, ưu tiên chuyên ngành hành chính, văn thư hoặc quản trị; huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ) (Nghị định 44/2016).",
+      "Kinh nghiệm bắt buộc — Đã từng quản lý hồ sơ, giấy phép và sổ theo dõi đào tạo trên công trường hoặc dự án; sử dụng thành thạo tin học văn phòng.",
+      "Kiến thức bắt buộc — Quản lý hồ sơ giấy phép làm việc, hồ sơ đào tạo, cấp phát PPE, lịch họp; bảo mật hồ sơ nhân sự; quy trình lưu trữ và tra cứu hồ sơ HSE.",
+      "Phải làm được — Quản lý hồ sơ giấy phép và hồ sơ đào tạo cho ~23 nhân sự Ban HSE + hồ sơ nhà thầu; cấp phát PPE; giữ lịch họp HSSE tuần/tháng; phối hợp với các chuyên viên HSE và nhà thầu; 2 người chia ca để hồ sơ không gián đoạn.",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 lần từng tìm lại hồ sơ cũ theo yêu cầu kiểm tra/audit (mất bao lâu, tìm bằng cách nào); xem bằng chứng: mẫu sổ theo dõi đào tạo hoặc hồ sơ giấy phép do người này quản; kiểm tra giấy chứng nhận nhóm 4 còn hạn."
      ]
     },
     {
@@ -12847,11 +12855,11 @@
      "duty": "Kiểm soát ra vào, an ninh khu lưu trú, phối hợp công an địa phương",
      "scale_basis": "1 đầu mối an ninh",
      "requirements": [
-      "Tốt nghiệp THPT trở lên; ưu tiên đã qua đào tạo nghiệp vụ bảo vệ/an ninh hoặc từng làm trong lực lượng vũ trang, công an.",
-      "Ít nhất 2 năm làm an ninh, bảo vệ công trường hoặc khu công nghiệp.",
-      "Đã huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ) (Nghị định 44/2016/NĐ-CP).",
-      "Đã qua huấn luyện nghiệp vụ phòng cháy chữa cháy cho đội PCCC cơ sở (Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ 2024, Nghị định 105/2025/NĐ-CP) — áp dụng khi được phân công vào đội PCCC cơ sở.",
-      "Nắm vững quy trình kiểm soát ra vào, cấp thẻ, tuần tra khu lưu trú; phối hợp được với công an địa phương và ghi chép biên bản sự vụ."
+      "Học vấn & pháp lý — Tốt nghiệp THPT trở lên; ưu tiên đã qua đào tạo nghiệp vụ bảo vệ/an ninh hoặc từng làm trong lực lượng vũ trang, công an; huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ) (Nghị định 44/2016).",
+      "Kinh nghiệm bắt buộc — Ít nhất 2 năm làm an ninh, bảo vệ công trường hoặc khu công nghiệp; đã từng kiểm soát ra vào và tuần tra khu lưu trú.",
+      "Kiến thức bắt buộc — Quy trình kiểm soát ra vào, cấp thẻ, tuần tra khu lưu trú (LNG-0700); phối hợp công an địa phương và ghi chép biên bản sự vụ; huấn luyện nghiệp vụ phòng cháy chữa cháy cho đội PCCC cơ sở (Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ 2024, Nghị định 105/2025) — áp dụng khi được phân công vào đội PCCC cơ sở.",
+      "Phải làm được — Kiểm soát ra vào công trường và khu lưu trú hằng ngày; tuần tra khu lưu trú; phối hợp công an địa phương khi có sự vụ; ghi chép biên bản sự vụ; làm việc dưới điều phối của Phó Trưởng ban (A2).",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 sự vụ an ninh từng xử lý (đã ghi biên bản và phối hợp cơ quan chức năng thế nào); xem bằng chứng: biên bản sự vụ hoặc sổ kiểm soát ra vào do người này quản; kiểm tra giấy chứng nhận nhóm 4 còn hạn."
      ]
     },
     {
@@ -12864,11 +12872,11 @@
      "scale_basis": "Vai trò SCO của chủ đầu tư (S-000-1654-0004V §3)",
      "dotted_line": true,
      "requirements": [
-      "Đại học khoa học xã hội, quản trị, luật hoặc tương đương; am hiểu văn hóa và đời sống địa phương Nghi Sơn.",
-      "Ít nhất 2 năm làm công tác cộng đồng, xã hội hoặc quan hệ cộng đồng dự án.",
-      "Nắm vững cơ chế tiếp nhận và xử lý khiếu nại cộng đồng, huy động lao động địa phương và các nguyên tắc IFC Performance Standards.",
-      "Đã huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ) (Nghị định 44/2016/NĐ-CP).",
-      "Kỹ năng giao tiếp, lắng nghe và hòa giải; phối hợp được với HR, chính quyền địa phương và nhà thầu."
+      "Học vấn & pháp lý — Đại học khoa học xã hội, quản trị, luật hoặc tương đương; am hiểu văn hóa và đời sống địa phương Nghi Sơn; huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ) (Nghị định 44/2016).",
+      "Kinh nghiệm bắt buộc — Ít nhất 2 năm làm công tác cộng đồng, xã hội hoặc quan hệ cộng đồng dự án; đã từng tiếp nhận và xử lý khiếu nại cộng đồng.",
+      "Kiến thức bắt buộc — Cơ chế tiếp nhận và xử lý khiếu nại cộng đồng (LNG-0973), quản lý tác động xã hội (LNG-0951), lựa chọn lao động địa phương (LNG-0960), bồi thường (LNG-0972), mua sắm địa phương (LNG-0975), gắn kết bên liên quan (LNG-0980) và các nguyên tắc IFC Performance Standards.",
+      "Phải làm được — Tiếp nhận & xử lý khiếu nại cộng đồng (khi phát sinh + báo cáo tháng); phối hợp HR dự án về lao động địa phương và bồi thường; làm việc với chính quyền địa phương và nhà thầu; báo cáo trực tiếp A1, phối hợp HR (đường nét đứt).",
+      "Kiểm tra khi chọn người — Hỏi kể lại 1 khiếu nại cộng đồng từng xử lý (đã tiếp nhận, xử lý và báo cáo thế nào); xem bằng chứng: biên bản xử lý khiếu nại hoặc báo cáo tháng có tên người này; kiểm tra giấy chứng nhận nhóm 4 còn hạn."
      ]
     }
    ]
@@ -16193,10 +16201,63 @@
    "code": "0001",
    "docCode": "S-000-1654-0001V_0_0010",
    "title": "Kế hoạch an toàn và sức khỏe nghề nghiệp cho người lao động",
-   "purpose": "Mục đích của Kế hoạch này là đảm bảo mọi hoạt động của Nhà thầu / nhà thầu phụ thực hiện trong phạm vi Dự án LNG Nghi Sơn có ảnh hưởng (hoặc có thể ảnh hưởng) đến an toàn – sức khỏe nghề nghiệp của người lao động đều được quản lý đầy đủ.",
-   "steps": [],
-   "hasRealFlowchartImage": false,
-   "reason": "Kế hoạch tổng thể (57 trang) gồm 12 chương với nhiều quy trình chuyên đề song song (giấy phép làm việc, PPE, đào tạo, kiểm tra...), không có một trình tự thực hiện duy nhất; mục 9.2 chỉ mô tả yêu cầu chung của quy trình cấp Giấy phép làm việc, không liệt kê các bước theo thứ tự."
+   "purpose": "Mục đích của Kế hoạch này là đảm bảo mọi hoạt động của Nhà thầu / nhà thầu phụ thực hiện trong phạm vi Dự án LNG Nghi Sơn có ảnh hưởng (hoặc có thể ảnh hưởng) đến an toàn – sức khỏe nghề nghiệp của người lao động đều được quản lý đầy đủ. Lưu ý: §9.2 chỉ giao ai viết quy trình PTW (Giám đốc Thi công và Giám đốc HSSE Công trường của Nhà thầu), không liệt kê bước cấp phép; lưu đồ này lấy trình tự cấp phép thật từ §11.1. §11.2 (SIMOPS) và §12.5 (báo cáo hành vi/điều kiện không an toàn) là các trình tự riêng trong cùng tài liệu.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Cấp đơn xin Giấy phép làm việc",
+     "detail": "Giám sát thi công cấp đơn xin Giấy phép làm việc cho đội chạy thử, mô tả chi tiết công việc (biện pháp thi công), bao gồm biện pháp phòng ngừa / biện pháp cần thực hiện. Cổng cứng: không công việc nào được phép trong giai đoạn trước chạy thử và/hoặc khởi động nếu không có giấy phép được ủy quyền (§11.1).",
+     "responsible": "Giám sát thi công",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 2,
+     "title": "Biện pháp phòng ngừa đã đầy đủ?",
+     "detail": "Đội hỗn hợp xem xét đơn, nhận diện mối nguy / rủi ro liên quan đến công việc, đánh giá biện pháp phòng ngừa / biện pháp có đầy đủ hay không, và chuẩn bị biện pháp phòng ngừa / biện pháp bổ sung theo yêu cầu (§11.1).",
+     "responsible": "Giám sát thi công, giám sát chạy thử, giám sát HSSE",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Đầy đủ →",
+       "outcome": "go",
+       "text": "Tiếp tục kiểm tra trước khi bắt đầu (bước 3)."
+      },
+      {
+       "label": "Chưa đầy đủ →",
+       "outcome": "stop",
+       "text": "Chuẩn bị biện pháp phòng ngừa / biện pháp bổ sung, rồi xem xét lại."
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Kiểm tra trước khi bắt đầu",
+     "detail": "Trước khi bắt đầu công việc, giám sát thi công và giám sát chạy thử cùng kiểm tra và xác nhận biện pháp phòng ngừa / biện pháp được bố trí và tuân thủ theo Giấy phép làm việc, đặc biệt chú ý vị trí van (mở / đóng) và tấm mù cách ly được đặt kèm thẻ cảnh báo (§11.1).",
+     "responsible": "Giám sát thi công và giám sát chạy thử",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 4,
+     "title": "Giám sát trong khi thực hiện",
+     "detail": "Trong quá trình thực hiện công việc, giám sát thi công theo dõi xem công việc có được thực hiện tuân thủ điều kiện của Giấy phép làm việc cũng như các quy tắc an toàn khác hay không (§11.1).",
+     "responsible": "Giám sát thi công",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 5,
+     "title": "Xác nhận hoàn thành",
+     "detail": "Khi hoàn thành công việc và dọn dẹp khu vực, giám sát thi công và giám sát chạy thử cùng xác nhận hoàn thành công việc (§11.1).",
+     "responsible": "Giám sát thi công và giám sát chạy thử",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    }
+   ],
+   "hasRealFlowchartImage": false
   },
   "NSRP-0004": {
    "code": "0004",
@@ -16271,11 +16332,24 @@
     },
     {
      "n": 5,
-     "title": "Rà soát của Nhà thầu",
+     "title": "JSA đã đủ chưa?",
      "detail": "Nhà thầu rà soát JSA; nếu chưa đủ thì Nhà thầu phụ hoàn thiện lại (vòng lặp “Chưa đủ” → Nhà thầu phụ hoàn thiện).",
      "responsible": "Nhà thầu",
      "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
-     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Đủ →",
+       "outcome": "go",
+       "text": "Chuyển sang bước tiếp theo."
+      },
+      {
+       "label": "Chưa đủ →",
+       "outcome": "stop",
+       "text": "Nhà thầu phụ hoàn thiện lại JSA, rồi rà soát lại từ đầu (vòng lặp)."
+      }
+     ]
     },
     {
      "n": 6,
@@ -16336,11 +16410,24 @@
     },
     {
      "n": 4,
-     "title": "Theo dõi sau cuộc họp START",
+     "title": "Mọi hành động HSE đã hoàn thành chưa?",
      "detail": "Giám đốc Dự án của Nhà thầu phụ phải bảo đảm mọi hành động HSE còn tồn đọng đã được nhận diện đều được xử lý ngay lập tức. Không công việc nào được bắt đầu nếu còn bất kỳ hành động HSE nào chưa hoàn thành.",
      "responsible": "Nhà thầu phụ",
      "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
-     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Đã hoàn thành →",
+       "outcome": "go",
+       "text": "Được bắt đầu công việc."
+      },
+      {
+       "label": "Còn hành động chưa hoàn thành →",
+       "outcome": "stop",
+       "text": "Chưa được bắt đầu công việc; Giám đốc Dự án của Nhà thầu phụ phải bảo đảm xử lý ngay lập tức."
+      }
+     ]
     }
    ],
    "hasRealFlowchartImage": true
@@ -16474,11 +16561,24 @@
     },
     {
      "n": 6,
-     "title": "Các kế hoạch ứng phó khẩn cấp cụ thể",
+     "title": "Tình huống có phải khẩn cấp Cấp 2?",
      "detail": "Các Kế hoạch Ứng phó Khẩn cấp sau đây sẽ được sử dụng nếu tình huống đang hoặc phát triển thành tình huống khẩn cấp Cấp 2. Chỉ có một số ít sự kiện đáng tin cậy trong Giai đoạn Thi công; các kế hoạch này mang tính tổng quát vì sẽ thay đổi khi các hoạt động công việc phát triển.",
      "responsible": "Đội Quản lý Sự cố",
      "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
-     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Đang/phát triển thành Cấp 2 →",
+       "outcome": "go",
+       "text": "Áp dụng các Kế hoạch Ứng phó Khẩn cấp cụ thể."
+      },
+      {
+       "label": "Chưa phải Cấp 2 →",
+       "outcome": "stop",
+       "text": "Chưa áp dụng các kế hoạch cụ thể này."
+      }
+     ]
     },
     {
      "n": 7,
@@ -16588,11 +16688,24 @@
     },
     {
      "n": 4,
-     "title": "Quyết định xử lý theo kết quả điều tra",
+     "title": "Kết quả điều tra xác định có lỗi?",
      "detail": "Kết quả điều tra là căn cứ để xác định người liên quan sẽ bị chấm dứt hợp đồng, bị kỷ luật hay được trở lại làm việc bình thường; người cố ý vi phạm sẽ bị chấm dứt hợp đồng nếu kết quả điều tra xác định họ có lỗi.",
      "responsible": "Nhà thầu",
      "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
-     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Có lỗi cố ý →",
+       "outcome": "stop",
+       "text": "Chấm dứt hợp đồng."
+      },
+      {
+       "label": "Không có lỗi →",
+       "outcome": "go",
+       "text": "Bị kỷ luật theo mức độ hoặc được trở lại làm việc bình thường."
+      }
+     ]
     },
     {
      "n": 5,
@@ -16726,11 +16839,24 @@
     },
     {
      "n": 4,
-     "title": "Đánh giá mối nguy",
-     "detail": "Nhà thầu và Nhà thầu phụ phải đánh giá nơi làm việc bằng Phân tích an toàn công việc (JSA – Job Safety Analysis) và Biện pháp thi công an toàn (SWMS – Safe Work Method Statement) để xác định xem có mối nguy tại nơi làm việc hay không, hoặc có khả năng xuất hiện trong quá trình thực hiện nhiệm vụ của dự án hay không. Nếu mối nguy tại nơi làm việc tồn tại hoặc có thể tồn tại, ban quản lý dự án…",
+     "title": "Có mối nguy tại nơi làm việc?",
+     "detail": "Nhà thầu và Nhà thầu phụ phải đánh giá nơi làm việc bằng Phân tích an toàn công việc (JSA – Job Safety Analysis) và Biện pháp thi công an toàn (SWMS – Safe Work Method Statement) để xác định xem có mối nguy tại nơi làm việc hay không, hoặc có khả năng xuất hiện trong quá trình thực hiện nhiệm vụ của dự án hay không. Nếu mối nguy tại nơi làm việc tồn tại hoặc có thể tồn tại, ban quản lý dự án phải lựa chọn và bảo đảm mọi người lao động bị ảnh hưởng sử dụng PPE phù hợp với mối nguy hiện diện, truyền đạt các quyết định lựa chọn tới mọi người lao động bị ảnh hưởng, lựa chọn PPE vừa vặn với người lao động bị ảnh hưởng, và bảo đảm mọi PPE hư hỏng hoặc bị lỗi được thải bỏ đúng cách và không được sử dụng.",
      "responsible": "Nhà thầu",
      "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
-     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Có mối nguy (hoặc có thể xuất hiện) →",
+       "outcome": "go",
+       "text": "Ban quản lý dự án lựa chọn PPE phù hợp, truyền đạt tới người lao động bị ảnh hưởng, chọn PPE vừa vặn, thải bỏ PPE hư hỏng/bị lỗi."
+      },
+      {
+       "label": "Không có mối nguy →",
+       "outcome": "stop",
+       "text": "Không cần lựa chọn PPE cho mối nguy đó."
+      }
+     ]
     }
    ],
    "hasRealFlowchartImage": false
@@ -17024,19 +17150,154 @@
    "code": "0410",
    "docCode": "S-000-1654-0410V_A_0010",
    "title": "Quy trình dụng cụ và thiết bị cầm tay",
-   "purpose": "Tài liệu này mô tả các yêu cầu tối thiểu về HSSE (Sức khỏe, An toàn, An ninh và Môi trường — Health, Safety, Security and Environment) đối với thực hành làm việc an toàn và tiêu chuẩn thiết bị/dụng cụ mà Nhà thầu (CONTRACTOR) và các Nhà thầu phụ (Subcontractors) phải tuân thủ và thực thi. Quy trình này phải được Giám đốc HSSE tại công trường của Nhà thầu (CONTRACTOR's Site HSSE Manager) xem xét…",
-   "steps": [],
-   "hasRealFlowchartImage": false,
-   "reason": "Tài liệu quy định yêu cầu an toàn theo loại dụng cụ (dụng cụ điện, cưa, mài, khí nén, bắn đinh, thủ công) và theo khu vực máy móc, không liệt kê trình tự thực hiện theo thứ tự."
+   "purpose": "Tài liệu này mô tả các yêu cầu tối thiểu về HSSE (Sức khỏe, An toàn, An ninh và Môi trường — Health, Safety, Security and Environment) đối với thực hành làm việc an toàn và tiêu chuẩn thiết bị/dụng cụ mà Nhà thầu (CONTRACTOR) và các Nhà thầu phụ (Subcontractors) phải tuân thủ và thực thi. Quy trình này phải được Giám đốc HSSE tại công trường của Nhà thầu (CONTRACTOR's Site HSSE Manager) xem xét… Lưu ý: lưu đồ này là tổng hợp từ nhiều mục (§4.1.2, §4.2, §4.4, §4.5, §4.7.4, §4.8.1, §5.4) — tài liệu không viết một trình tự chung duy nhất; nguồn từng bước ghi trong chi tiết bước.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Người vận hành đã được phép, có năng lực, đã đào tạo và ủy quyền?",
+     "detail": "Chỉ người được phép và có năng lực mới được vận hành dụng cụ điện (§4.1.2); chỉ nhân sự đã được đào tạo và ủy quyền mới được vận hành máy (§5.4).",
+     "responsible": "[cần bổ sung theo hồ sơ dự án]",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Đủ điều kiện →",
+       "outcome": "go",
+       "text": "Tiếp tục kiểm tra dụng cụ (bước 2)."
+      },
+      {
+       "label": "Chưa đủ →",
+       "outcome": "stop",
+       "text": "Không được vận hành dụng cụ/máy."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Kiểm tra khi nhận về / trước khi dùng",
+     "detail": "Người có năng lực kiểm tra và thử nghiệm dụng cụ khi mới nhận về công trường, ghi chép kết quả (§4.2); kiểm tra đá mài, đĩa cắt trước khi bắt đầu công việc (§4.4); kiểm tra ống cấp, ống dẫn, mối nối và đầu nối khí nén trước khi bắt đầu công việc mỗi ngày (§4.5); kiểm tra dụng cụ bắn đinh khi lấy ra khỏi kho và trước khi sử dụng (§4.7.4).",
+     "responsible": "Người có năng lực",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 3,
+     "title": "Dụng cụ có hư/nứt/mòn?",
+     "detail": "Dụng cụ mòn hoặc hư hỏng phải được thay thế hoặc sửa chữa ngay lập tức (§4.1.2); đá mài hoặc đĩa nào bị nứt hoặc hư hỏng phải được thay thế (§4.4); hạng mục khí nén hư hỏng phải được thay thế hoặc sửa chữa ngay (§4.5).",
+     "responsible": "[cần bổ sung theo hồ sơ dự án]",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Không hư/nứt/mòn →",
+       "outcome": "go",
+       "text": "Tiếp tục sử dụng."
+      },
+      {
+       "label": "Hư/nứt/mòn →",
+       "outcome": "stop",
+       "text": "Thay thế hoặc sửa chữa ngay; dụng cụ bắn đinh có khuyết tật thì ngừng sử dụng cho đến khi nhà sản xuất sửa chữa và chứng nhận lại là còn tốt (§4.7.4); bề mặt thử không đạt (đinh cùn, xuyên dưới 1,6 mm hoặc bề mặt rạn) thì không dùng dụng cụ trên vật liệu đó (§4.7.4)."
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Trong khi dùng",
+     "detail": "Dùng đúng mục đích đã định; tấm chắn an toàn và nắp che đĩa phải được lắp đúng vị trí trong quá trình vận hành; tuân thủ tốc độ của đá mài hoặc đĩa cắt (§4.4); nếu phải dùng dây nối dài, đấu nối đúng cách, bắt đầu từ dụng cụ rồi mới đấu về phía nguồn điện (§4.2); dụng cụ điện phải được cách ly khỏi nguồn cấp khi thay phụ kiện, thực hiện điều chỉnh nhỏ hoặc sửa chữa (§4.2).",
+     "responsible": "Người vận hành",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 5,
+     "title": "Sau khi dùng — vệ sinh, cất giữ, trả kho",
+     "detail": "Vệ sinh 3 bước: lau sạch dầu mỡ và bụi bẩn tích tụ; khi cần thiết, vệ sinh kỹ bằng dung dịch/dung môi tẩy rửa rồi lau sạch; bôi trơn các bộ phận chuyển động và điều chỉnh được (§4.8.1). Khi không sử dụng, dụng cụ phải được cất trong hộp hoặc thùng chứa phù hợp, hoặc treo trên giá; lưỡi cắt phải được bảo vệ (§4.8.1). Trả dụng cụ bắn đinh về kho càng sớm càng tốt sau khi sử dụng, cùng với mọi viên đạn đã dùng và chưa dùng (§4.7.4).",
+     "responsible": "[cần bổ sung theo hồ sơ dự án]",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 6,
+     "title": "Bảo trì định kỳ",
+     "detail": "Dụng cụ điện phải được người có năng lực kiểm tra kỹ và thử nghiệm lại ba tháng một lần, ghi chép kết quả (§4.2). Dụng cụ bắn đinh phải được tháo rời hoàn toàn và kiểm tra khuyết tật bảy ngày một lần; thợ vũ khí là người duy nhất được phép tháo rời hoàn toàn một dụng cụ và chẩn đoán lỗi (§4.7.4).",
+     "responsible": "Người có năng lực",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    }
+   ],
+   "hasRealFlowchartImage": false
   },
   "NSRP-0425": {
    "code": "0425",
    "docCode": "S-000-1654-0425V_A_0010",
    "title": "Thiết bị di động và thiết bị nặng",
-   "purpose": "Mục đích của quy trình này là bảo đảm các rủi ro liên quan đến việc vận hành thiết bị di động, xe cộ và máy móc trên đường giao thông và trong các khu vực xác định tại vị trí xây dựng Dự án và vùng lân cận được quản lý ở mức thấp nhất có thể thực hiện được một cách hợp lý (ALARP — As Low as Reasonably Practicable, thấp tới mức có thể thực hiện được một cách hợp lý).",
-   "steps": [],
-   "hasRealFlowchartImage": false,
-   "reason": "Tài liệu quy định yêu cầu theo nhóm thiết bị/chủ đề trong 16 chương song song (yêu cầu chung, huy động thiết bị, đăng ký, bảo trì, xe nâng, sàn nâng người...), không có một trình tự thực hiện duy nhất."
+   "purpose": "Mục đích của quy trình này là bảo đảm các rủi ro liên quan đến việc vận hành thiết bị di động, xe cộ và máy móc trên đường giao thông và trong các khu vực xác định tại vị trí xây dựng Dự án và vùng lân cận được quản lý ở mức thấp nhất có thể thực hiện được một cách hợp lý (ALARP — As Low as Reasonably Practicable, thấp tới mức có thể thực hiện được một cách hợp lý). Lưu ý: lưu đồ này là trình tự huy động thiết bị (§5.1, §8, §8.1, §15.4); các trình tự khác trong cùng tài liệu (kiểm tra trước khi khởi động §10.4.1, hỏng hóc §10.6–10.7, dỡ hàng §11.4, xe nâng §12.2, sàn nâng người §13.3–13.5) không nằm trong lưu đồ này.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Lập kế hoạch trước khi bắt đầu",
+     "detail": "Trước khi bắt đầu bất kỳ công việc nào có sử dụng thiết bị di động, xe cộ hoặc máy móc, Nhà thầu phụ phải lập kế hoạch kỹ lưỡng cho các hoạt động, để bảo đảm mọi yêu cầu của quy trình này được xem xét và đưa vào các Kế hoạch Quản lý Giao thông, SWMS và JSA cụ thể (§5.1).",
+     "responsible": "Nhà thầu phụ",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 2,
+     "title": "Nộp danh mục + tài liệu hỗ trợ",
+     "detail": "Mọi Nhà thầu phụ phải cung cấp cho Nhà thầu, tại thời điểm đã thống nhất trước khi thi công, danh mục đầy đủ của mọi thiết bị và máy móc, kèm hồ sơ bảo trì, bằng chứng về năng lực của người vận hành, bản sao rõ ràng của mọi giấy tờ hiện hành về thiết bị (đăng ký / kiểm tra / chứng chỉ), đánh giá rủi ro cho việc vận hành và bảo trì (§8). Nhà thầu phụ không được vận chuyển bất kỳ hạng mục thiết bị di động nào vào công trường — dù khẩn cấp đến đâu — nếu chưa được Nhà thầu phê duyệt.",
+     "responsible": "Nhà thầu phụ",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 3,
+     "title": "Kiểm tra cơ khí + danh mục thông quan HSSE",
+     "detail": "Mọi thiết bị thi công phải được kiểm tra cơ khí bởi người có năng lực của Nhà thầu phụ đã được Nhà thầu phê duyệt, trước khi thi công; người này phải hoàn thành Danh mục kiểm tra thông quan HSSE đối với thiết bị và máy móc và cung cấp bản sao cho Nhà thầu trước khi đưa bất kỳ thiết bị và máy móc nào vào công trường (§8.1).",
+     "responsible": "Người có năng lực của Nhà thầu phụ đã được Nhà thầu phê duyệt",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 4,
+     "title": "Thiết bị có đáp ứng tiêu chuẩn?",
+     "detail": "Nhà thầu sẽ tiến hành kiểm tra ngẫu nhiên thiết bị và máy móc trước khi thi công khi thấy cần thiết (§8).",
+     "responsible": "Nhà thầu",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Đáp ứng tiêu chuẩn →",
+       "outcome": "go",
+       "text": "Tiếp tục cấp giấy phép vận hành (bước 5)."
+      },
+      {
+       "label": "Không đáp ứng →",
+       "outcome": "stop",
+       "text": "Thiết bị phải được sửa chữa, loại bỏ hoặc thay thế bằng thiết bị chấp nhận được; Nhà thầu ban hành thông báo không phù hợp; hạng mục không phù hợp do Nhà thầu phụ giữ tại một vị trí ngoài công trường cho đến khi các yêu cầu được đáp ứng đầy đủ."
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Cấp giấy phép vận hành cho người vận hành",
+     "detail": "Nhà thầu phụ phải bảo đảm không ai vận hành bất kỳ hạng mục thiết bị di động, xe cộ hoặc máy móc nào cho đến khi người đó đã được Giám đốc HSSE công trường của Nhà thầu cấp giấy phép vận hành hợp lệ; Nhà thầu phụ phải dành tối đa 48 giờ cho việc phê duyệt hồ sơ thông tin nhân viên trước khi dự kiến vận hành thiết bị (chứng chỉ năng lực, hồ sơ đào tạo, đánh giá năng lực, đơn xin cấp giấy phép vận hành) (§15.4).",
+     "responsible": "Giám đốc HSSE công trường của Nhà thầu",
+     "requestedBy": "Nhà thầu phụ",
+     "approvedBy": "Giám đốc HSSE công trường của Nhà thầu"
+    },
+    {
+     "n": 6,
+     "title": "Kiểm tra trước khi khởi động hằng ngày rồi mới vận hành",
+     "detail": "Kiểm tra trước khi khởi động được hoàn thành trước khi vận hành bất kỳ thiết bị hoặc máy móc nào; Nhà thầu phụ phải cung cấp bằng chứng để xác minh năng lực của từng người trong việc vận hành các hạng mục thiết bị cụ thể, trước khi người đó vận hành hạng mục thiết bị đó (§8.2).",
+     "responsible": "Người vận hành",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    }
+   ],
+   "hasRealFlowchartImage": false
   },
   "NSRP-0450": {
    "code": "0450",
@@ -17102,11 +17363,24 @@
     },
     {
      "n": 8,
-     "title": "Quy trình giao nhận hàng vào và ra",
+     "title": "Đã có phê duyệt của Giám đốc HSSE chưa?",
      "detail": "Không chất nguy hiểm nào được đưa vào công trường nếu chưa có phê duyệt của Giám đốc HSSE Công trường của Nhà thầu. Vật liệu nguy hiểm phải được tiếp nhận vào kho hoặc nhà kho bởi người có năng lực, người hiểu mọi rủi ro mà vật liệu gây ra và có thể quyết định nơi lưu kho và cách phân tách vật liệu, có xét đến tính chất vật lý và hóa học, số lượng liên quan và kích thước bao bì.",
      "responsible": "Nhà thầu",
      "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
-     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Đã phê duyệt →",
+       "outcome": "go",
+       "text": "Người có năng lực tiếp nhận vật liệu vào kho, quyết định nơi lưu kho và cách phân tách."
+      },
+      {
+       "label": "Chưa phê duyệt →",
+       "outcome": "stop",
+       "text": "Không chất nguy hiểm nào được đưa vào công trường."
+      }
+     ]
     },
     {
      "n": 9,
@@ -17366,10 +17640,137 @@
    "code": "0510",
    "docCode": "S-000-1654-0510V_A_0010",
    "title": "Quy trình làm việc trên cao",
-   "purpose": "Tài liệu này mô tả các yêu cầu HSSE tối thiểu về thực hành làm việc an toàn và tiêu chuẩn thiết bị/dụng cụ phải được Nhà thầu và các Nhà thầu phụ tuân thủ và thực thi. Quy trình này phải được Quản lý HSSE Công trường của Nhà thầu rà soát ít nhất hằng năm để bảo đảm phù hợp với điều kiện hiện tại của công trường và phản ánh các kỳ vọng tối thiểu của Chủ đầu tư.",
-   "steps": [],
-   "hasRealFlowchartImage": false,
-   "reason": "Tài liệu quy định yêu cầu kiểm soát theo chủ đề (17 mục song song ở chương 4 về làm việc trên cao và chương 5 về phòng ngừa vật rơi), không liệt kê trình tự thực hiện theo thứ tự."
+   "purpose": "Tài liệu này mô tả các yêu cầu HSSE tối thiểu về thực hành làm việc an toàn và tiêu chuẩn thiết bị/dụng cụ phải được Nhà thầu và các Nhà thầu phụ tuân thủ và thực thi. Quy trình này phải được Quản lý HSSE Công trường của Nhà thầu rà soát ít nhất hằng năm để bảo đảm phù hợp với điều kiện hiện tại của công trường và phản ánh các kỳ vọng tối thiểu của Chủ đầu tư. Lưu ý: §4.1 trình bày dạng gạch đầu dòng, không đánh số thứ tự — thứ tự các bước 1–4 theo logic trình bày của tài liệu.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Có thể tránh làm việc trên cao?",
+     "detail": "Tránh làm việc trên cao nếu có thể thực hiện công việc một cách an toàn và hợp lý mà không cần lên cao (§4.1).",
+     "responsible": "[cần bổ sung theo hồ sơ dự án]",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Thực hiện được mà không cần lên cao →",
+       "outcome": "go",
+       "text": "Làm việc ở mặt đất; không áp dụng các bước làm việc trên cao dưới đây."
+      },
+      {
+       "label": "Không thể tránh →",
+       "outcome": "stop",
+       "text": "Tiếp tục các bước dưới đây (lập phương pháp + JSA, kế hoạch, đào tạo, kiểm tra thiết bị)."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Lập bản thuyết minh phương pháp + JSA",
+     "detail": "Nhà thầu phụ lập bản thuyết minh phương pháp làm việc và Phân tích an toàn công việc (JSA) cho lắp dựng kết cấu thép, giàn giáo, tòa nhà/kết cấu cao, trình cho Nhà thầu; phải tính đến đầy đủ đánh giá rủi ro làm việc trên cao của dự án (§4.1).",
+     "responsible": "Nhà thầu phụ",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 3,
+     "title": "Lập kế hoạch làm việc và kế hoạch ứng phó khẩn cấp/cứu hộ",
+     "detail": "Mọi công việc trên cao phải được lập kế hoạch đúng đắn, giám sát phù hợp và thực hiện an toàn; đồng thời lập kế hoạch ứng phó khẩn cấp và cứu hộ (§4.1).",
+     "responsible": "[cần bổ sung theo hồ sơ dự án]",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 4,
+     "title": "Bố trí người có năng lực và đào tạo",
+     "detail": "Chỉ bố trí Giám sát và Người lao động có năng lực, có kinh nghiệm; hướng dẫn và đào tạo người lao động về các biện pháp phòng ngừa cần thiết (§4.1).",
+     "responsible": "[cần bổ sung theo hồ sơ dự án]",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 5,
+     "title": "Kiểm tra thiết bị chống rơi",
+     "detail": "Nhà thầu bảo đảm mọi thiết bị chống rơi được kiểm tra hằng tháng; người lao động kiểm tra bằng mắt dây đai, dây cứu sinh, dây nối trước mỗi lần sử dụng; thiết bị đủ điều kiện phải gắn thẻ; các lần kiểm tra phải được ghi chép lại (§4.9).",
+     "responsible": "Nhà thầu",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 6,
+     "title": "Thời tiết có cho phép làm việc trên cao?",
+     "detail": "Nếu mưa lớn (50 mm/một giờ) hoặc gió mạnh (tốc độ gió trung bình 10 phút trên 12 m/giây) thì dừng mọi công việc trên cao; nếu có cảnh báo giông bão thì dừng mọi công việc ngoài trời (§4.14).",
+     "responsible": "[cần bổ sung theo hồ sơ dự án]",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Thời tiết bảo đảm →",
+       "outcome": "go",
+       "text": "Tiếp tục làm việc dưới sự giám sát phù hợp."
+      },
+      {
+       "label": "Mưa lớn ≥50 mm/giờ, gió >12 m/giây hoặc cảnh báo giông bão →",
+       "outcome": "stop",
+       "text": "Dừng mọi công việc trên cao (cảnh báo giông bão: dừng mọi công việc ngoài trời)."
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "title": "Làm việc dưới sự giám sát phù hợp",
+     "detail": "Công việc trên cao được lập kế hoạch đúng đắn, giám sát phù hợp và thực hiện an toàn (§4.1).",
+     "responsible": "[cần bổ sung theo hồ sơ dự án]",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 8,
+     "title": "Có tình huống nguy hiểm/khẩn cấp xảy ra?",
+     "detail": "Kế hoạch ứng phó khẩn cấp phải được lập TRƯỚC mọi công việc trên cao để cứu hộ người bị rơi từ trên cao, bị kẹt trên cao hoặc bị ốm trên cao; kế hoạch phải được Quản lý HSE của Nhà thầu và Giám đốc Công trường phê duyệt (ch.6).",
+     "responsible": "Nhà thầu phụ",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "Quản lý HSE của Nhà thầu và Giám đốc Công trường",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Có tình huống nguy hiểm/khẩn cấp →",
+       "outcome": "stop",
+       "text": "Dừng việc ngay lập tức, thông báo, cứu hộ (các bước 9–11)."
+      },
+      {
+       "label": "Không có →",
+       "outcome": "go",
+       "text": "Tiếp tục làm việc dưới sự giám sát."
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "title": "Dừng việc ngay lập tức",
+     "detail": "Khi xảy ra tình huống nguy hiểm/khẩn cấp, công việc sẽ được dừng ngay lập tức (ch.6).",
+     "responsible": "[cần bổ sung theo hồ sơ dự án]",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 10,
+     "title": "Thông báo cho Nhà thầu và Chủ đầu tư",
+     "detail": "Giám sát công trường hoặc người quan sát khác tại công trường thông báo cho Nhà thầu và Chủ đầu tư (ch.6).",
+     "responsible": "Giám sát công trường",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 11,
+     "title": "Nhân sự cứu hộ tại chỗ triển khai cứu hộ",
+     "detail": "Hoạt động cứu hộ được nhân sự cứu hộ tại chỗ triển khai theo yêu cầu của tình huống tại công trường; tham chiếu Kế hoạch Ứng phó Khẩn cấp (S-000-1654-0130V) theo mức độ phù hợp (ch.6).",
+     "responsible": "Nhân sự cứu hộ tại chỗ",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    }
+   ],
+   "hasRealFlowchartImage": false
   },
   "NSRP-0515": {
    "code": "0515",
@@ -17759,11 +18160,24 @@
     },
     {
      "n": 7,
-     "title": "Chỉ định khu vực đặc biệt cho chụp X-quang hằng ngày",
+     "title": "Có cần chụp X-quang hằng ngày thường xuyên?",
      "detail": "Nếu cần chụp X-quang hằng ngày thường xuyên, ví dụ đối với ống đã chế tạo, bắt buộc các khu vực này phải được chỉ định là “khu vực đặc biệt” (special area), ở xa và được bao quanh bằng đê chắn (dike) để giảm khả năng phơi nhiễm bởi vật liệu phóng xạ ion hóa.",
      "responsible": "[cần bổ sung theo hồ sơ dự án]",
      "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
-     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Cần →",
+       "outcome": "go",
+       "text": "Chỉ định khu vực đặc biệt: ở xa, bao quanh bằng đê chắn để giảm phơi nhiễm phóng xạ ion hóa."
+      },
+      {
+       "label": "Không cần →",
+       "outcome": "stop",
+       "text": "Không cần chỉ định khu vực đặc biệt."
+      }
+     ]
     },
     {
      "n": 8,
@@ -17864,11 +18278,24 @@
     },
     {
      "n": 7,
-     "title": "Biện pháp phòng ngừa đối với ống dẫn",
+     "title": "Ống dẫn có điểm mềm?",
      "detail": "Ống dẫn phải được kiểm tra bằng cảm giác; nếu phát hiện điểm mềm bằng cách ép dẹt ống giữa hai bàn tay, ống phải được loại khỏi sử dụng và sửa chữa hoặc loại bỏ. Ống dẫn khí chính thường không xuất hiện điểm mềm, nhưng sẽ phồng rộp, có thể nhìn thấy được, khi ống chịu áp lực.",
      "responsible": "[cần bổ sung theo hồ sơ dự án]",
      "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
-     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Có điểm mềm →",
+       "outcome": "stop",
+       "text": "Loại ống khỏi sử dụng; sửa chữa hoặc loại bỏ."
+      },
+      {
+       "label": "Không có điểm mềm →",
+       "outcome": "go",
+       "text": "Tiếp tục sử dụng ống."
+      }
+     ]
     },
     {
      "n": 8,
@@ -18200,10 +18627,50 @@
    "code": "0700",
    "docCode": "S-000-1654-0700V_0_0010",
    "title": "An ninh và cảnh giác",
-   "purpose": "Mục đích của kế hoạch này là nêu rõ mọi biện pháp an ninh cần thiết trong Giai đoạn Thi công trong phạm vi Công trường. Chức năng hàng đầu của việc thực hiện các biện pháp an ninh là bảo vệ mọi người lao động, khách đến thăm, tài sản, vật tư của Nhà thầu (CONTRACTOR — Nhà thầu chính của Dự án) và Nhà thầu phụ trước mọi hình thức tội phạm, mất mát, cháy, thương tích cá nhân, trộm cắp hoặc thiệt…",
-   "steps": [],
-   "hasRealFlowchartImage": false,
-   "reason": "Kế hoạch an ninh tổng thể gồm 22 chương yêu cầu theo chủ đề (tổ chức an ninh, kiểm soát ra vào, hoạt động an ninh, an ninh cảng/khu lưu trú...), không có một trình tự thực hiện duy nhất."
+   "purpose": "Mục đích của kế hoạch này là nêu rõ mọi biện pháp an ninh cần thiết trong Giai đoạn Thi công trong phạm vi Công trường. Chức năng hàng đầu của việc thực hiện các biện pháp an ninh là bảo vệ mọi người lao động, khách đến thăm, tài sản, vật tư của Nhà thầu (CONTRACTOR — Nhà thầu chính của Dự án) và Nhà thầu phụ trước mọi hình thức tội phạm, mất mát, cháy, thương tích cá nhân, trộm cắp hoặc thiệt… Lưu ý: sơ đồ luồng báo cáo §9.3 liệt kê 5 cấp (Ban HSE Chủ đầu tư → Giám đốc Công trường Nhà thầu → Giám đốc HSSE Nhà thầu → Giám đốc An ninh Nhà thầu → Giám đốc An ninh Nhà thầu phụ) theo thứ tự cấp bậc, không phải luồng gửi–nhận từng bước.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Ghi nhận mọi sự cố/báo cáo an ninh",
+     "detail": "Mọi sự cố/báo cáo an ninh đều phải được ghi nhận, bất kể loại nào; mọi chi tiết gửi tới Phòng Kiểm soát An ninh của Nhà thầu và ghi vào sổ nhật ký (§9.1).",
+     "responsible": "[cần bổ sung theo hồ sơ dự án]",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 2,
+     "title": "Nhà thầu phụ chuyển ngay lập tức cho Giám đốc An ninh của Nhà thầu",
+     "detail": "Mọi Giám đốc An ninh của Nhà thầu phụ chuyển ngay lập tức mọi báo cáo tai nạn/sự cố an ninh/sự cố của người lao động thuộc mọi loại tới Giám đốc An ninh của Nhà thầu để đánh giá các hành động đã thực hiện và tư vấn về bất kỳ hành động tiếp theo nào (§9.2).",
+     "responsible": "Giám đốc An ninh của Nhà thầu phụ",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 3,
+     "title": "Giám đốc An ninh của Nhà thầu chuyển ngay lập tức cho Ban HSE Chủ đầu tư",
+     "detail": "Mọi báo cáo/sự cố/tai nạn thuộc quyền kiểm soát của Giám đốc An ninh của Nhà thầu được chuyển ngay lập tức tới Ban HSE của Chủ đầu tư (§9.1). Lưu ý: §6.2/§6.3 nêu tuyến khác — qua Giám đốc HSSE Công trường của Nhà thầu rồi qua IPMT; cần xác nhận tuyến báo cáo chính thức trước khi áp dụng.",
+     "responsible": "Giám đốc An ninh của Nhà thầu",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 4,
+     "title": "Báo cáo tình hình hằng ngày về các cuộc điều tra còn mở",
+     "detail": "Giám đốc An ninh của Nhà thầu gửi báo cáo tình hình hằng ngày về bất kỳ cuộc điều tra nào còn đang mở cho Ban HSE của Chủ đầu tư; Nhà thầu phụ cung cấp báo cáo tình hình an ninh hằng ngày cho Giám đốc An ninh của Nhà thầu (§9.1/§9.2).",
+     "responsible": "Giám đốc An ninh của Nhà thầu",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 5,
+     "title": "Lưu giữ bản gốc và mọi bản sửa đổi của báo cáo",
+     "detail": "Báo cáo an ninh có thể được sửa đổi theo ý kiến của Chủ đầu tư rồi nộp lại, nhưng Giám đốc An ninh phải lưu giữ bản gốc và mọi bản sửa đổi của báo cáo (§9.1).",
+     "responsible": "Giám đốc An ninh của Nhà thầu",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    }
+   ],
+   "hasRealFlowchartImage": false
   },
   "NSRP-0810": {
    "code": "0810",
@@ -18283,10 +18750,63 @@
    "code": "0811",
    "docCode": "S-000-1654-0811V_A_0020",
    "title": "Phân tích rủi ro sức khỏe (bản đầy đủ)",
-   "purpose": "Mục tiêu của Phân tích Rủi ro Sức khỏe này là xác định chất lượng dịch vụ y tế ở khu vực lân cận công trường và cung cấp cho Chủ đầu tư bản đánh giá năng lực của tối đa 5 cơ sở gần công trường nhất, đồng thời trình bày các nguy cơ sức khỏe đặc hữu sẽ ảnh hưởng tới người lao động và nhà thầu phụ làm việc tại công trường.",
-   "steps": [],
-   "hasRealFlowchartImage": true,
-   "reason": "Báo cáo phân tích rủi ro sức khỏe (đánh giá cơ sở y tế địa phương, vận chuyển y tế, trang bị y tế tại công trường, rủi ro sức khỏe và chương trình phòng ngừa) — tài liệu đánh giá/mô tả, không có trình tự thực hiện theo thứ tự."
+   "purpose": "Mục tiêu của Phân tích Rủi ro Sức khỏe này là xác định chất lượng dịch vụ y tế ở khu vực lân cận công trường và cung cấp cho Chủ đầu tư bản đánh giá năng lực của tối đa 5 cơ sở gần công trường nhất, đồng thời trình bày các nguy cơ sức khỏe đặc hữu sẽ ảnh hưởng tới người lao động và nhà thầu phụ làm việc tại công trường. Lưu ý: lưu đồ này là khung MERP (§6.2) — nhiều ô thông tin (tên, điện thoại, địa chỉ, thời gian kích hoạt/di chuyển) còn để trống trong tài liệu, cần Chủ đầu tư/đơn vị cung cấp dịch vụ y tế điền khi triển khai; chương 3 (vận chuyển y tế) chỉ mô tả hiện trạng và khuyến nghị, không có trình tự.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Sự cố y tế xảy ra tại công trường — ứng phó đầu tiên",
+     "detail": "Sự cố y tế xảy ra tại công trường; liên hệ ứng phó đầu tiên. (MERP §6.2 — tên, điện thoại, vị trí của đầu mối ứng phó đầu tiên còn để trống trong tài liệu, cần điền khi triển khai.)",
+     "responsible": "[cần bổ sung theo hồ sơ dự án]",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 2,
+     "title": "Di chuyển bệnh nhân tới bệnh viện/phòng khám địa phương",
+     "detail": "Đơn vị vận chuyển y tế thực hiện di chuyển bệnh nhân tới bệnh viện/phòng khám địa phương. (MERP §6.2 — đơn vị cung cấp, liên hệ, điện thoại, thời gian kích hoạt, thời gian di chuyển còn để trống trong tài liệu.)",
+     "responsible": "Đơn vị vận chuyển y tế",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 3,
+     "title": "Bệnh nhân được ổn định tại cơ sở y tế địa phương",
+     "detail": "Bệnh nhân được ổn định tại cơ sở y tế địa phương. Lựa chọn 1: Bệnh viện Đa khoa tỉnh Thanh Hóa; Lựa chọn 2: Bệnh viện Tư nhân Thanh Hà. Tài liệu không nêu tiêu chí chọn lựa chọn 1 hay 2 (MERP §6.2).",
+     "responsible": "[cần bổ sung theo hồ sơ dự án]",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 4,
+     "title": "Có cần sơ tán tới trung tâm y tế xuất sắc?",
+     "detail": "Tài liệu không nêu ngưỡng cụ thể để chuyển từ bước 3 sang bước 4; §3.2 chỉ khuyến nghị sơ tán quốc tế cho các ca nặng liên quan tới nhân sự quốc tế.",
+     "responsible": "[cần bổ sung theo hồ sơ dự án]",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Cần sơ tán (ca nặng) →",
+       "outcome": "go",
+       "text": "Sơ tán tới trung tâm y tế xuất sắc (bước 5)."
+      },
+      {
+       "label": "Không cần sơ tán →",
+       "outcome": "stop",
+       "text": "Tiếp tục điều trị tại cơ sở y tế địa phương."
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Bệnh nhân được sơ tán tới trung tâm y tế xuất sắc",
+     "detail": "Do Chủ đầu tư hoặc Đơn vị cung cấp dịch vụ y tế hoàn thiện: chi tiết chuyến bay thương mại, chi tiết xe cứu thương hàng không, trung tâm y tế xuất sắc gần nhất (đều để trống trong tài liệu) (MERP §6.2).",
+     "responsible": "Chủ đầu tư hoặc Đơn vị cung cấp dịch vụ y tế",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    }
+   ],
+   "hasRealFlowchartImage": true
   },
   "NSRP-0160": {
    "code": "0160",
@@ -18409,11 +18929,24 @@
     },
     {
      "n": 6,
-     "title": "Xử lý khiếu nại liên quan đến phát thải khí",
+     "title": "Có khiếu nại về phát thải khí?",
      "detail": "Nếu có khiếu nại liên quan đến phát thải khí từ cộng đồng lân cận hoặc các tổ chức khác, Nhà thầu phải xác định và thực hiện các hành động khắc phục cần thiết để đáp ứng quy trình này. Khiếu nại phải được ghi lại và xử lý theo Kế hoạch Quản lý Khiếu nại của Cộng đồng (S-000-1654-0973V).",
      "responsible": "Nhà thầu",
      "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
-     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Có khiếu nại →",
+       "outcome": "go",
+       "text": "Nhà thầu xác định và thực hiện hành động khắc phục cần thiết; khiếu nại được ghi lại và xử lý theo Kế hoạch Quản lý Khiếu nại Cộng đồng (0973)."
+      },
+      {
+       "label": "Không có khiếu nại →",
+       "outcome": "stop",
+       "text": "Không cần hành động khắc phục; tiếp tục quan trắc phát thải theo quy trình."
+      }
+     ]
     },
     {
      "n": 7,
@@ -19196,11 +19729,24 @@
    "steps": [
     {
      "n": 1,
-     "title": "Phát hiện",
+     "title": "Có phát hiện tài sản chôn giấu/chìm đắm nghi ngờ?",
      "detail": "7.1.1 Nếu phát hiện tài sản chôn giấu hoặc chìm đắm nghi ngờ trong bất kỳ hoạt động nào trên công trường, kể cả hoạt động trên biển, Giám sát phụ trách hoạt động đó phải dừng ngay công việc và rào chắn khu vực (hoặc ghi lại vị trí GPS và đánh dấu khu vực bằng phao đối với hoạt động trên biển). 7.1.2 Tất cả nhân sự phải tránh xa vật phẩm nghi ngờ được phát hiện.",
      "responsible": "Nhà thầu",
      "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
-     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Có phát hiện →",
+       "outcome": "stop",
+       "text": "Giám sát phụ trách dừng ngay công việc, rào chắn khu vực (trên biển: ghi vị trí GPS, đánh dấu bằng phao); mọi nhân sự tránh xa vật phẩm nghi ngờ."
+      },
+      {
+       "label": "Không phát hiện →",
+       "outcome": "go",
+       "text": "Tiếp tục công việc."
+      }
+     ]
     },
     {
      "n": 2,
@@ -19326,11 +19872,24 @@
    "steps": [
     {
      "n": 1,
-     "title": "Thứ tự ưu tiên huy động nhân sự",
+     "title": "Có tìm được người lao động địa phương đủ điều kiện?",
      "detail": "Mọi công việc sẽ được quảng cáo tại địa phương ở cấp huyện, trong Khu kinh tế Nghi Sơn. Nếu không tìm được người lao động địa phương đủ điều kiện cho các vị trí cần tuyển, công việc sẽ được quảng cáo trước ở cấp vùng (duyên hải Bắc Trung Bộ), rồi ở cấp quốc gia.",
      "responsible": "[cần bổ sung theo hồ sơ dự án]",
      "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
-     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Tìm được →",
+       "outcome": "go",
+       "text": "Huy động người lao động địa phương (cấp huyện, Khu kinh tế Nghi Sơn)."
+      },
+      {
+       "label": "Không tìm được →",
+       "outcome": "stop",
+       "text": "Quảng cáo trước ở cấp vùng (duyên hải Bắc Trung Bộ), rồi ở cấp quốc gia."
+      }
+     ]
     },
     {
      "n": 2,
@@ -19415,11 +19974,24 @@
     },
     {
      "n": 5,
-     "title": "Thủ tục hòa giải",
+     "title": "Có đạt được thỏa thuận bồi thường?",
      "detail": "Nếu không thể đạt được thỏa thuận về mức bồi thường, thủ tục hòa giải (như tại Phụ lục 2 “Quản lý Khiếu nại Cộng đồng”) sẽ được Hội đồng Hòa giải và Cán bộ Khiếu nại (GO) thực hiện, cùng với Quản lý Xã hội của Nhà thầu; Ủy ban nhân dân huyện Tĩnh Gia (TGDPC) sẽ xem xét thỏa thuận và đề xuất một mức bồi thường mới.",
      "responsible": "Quản lý Xã hội của Nhà thầu",
      "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
-     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Đạt thỏa thuận →",
+       "outcome": "go",
+       "text": "Thực hiện bồi thường theo thỏa thuận."
+      },
+      {
+       "label": "Không đạt thỏa thuận →",
+       "outcome": "stop",
+       "text": "Thủ tục hòa giải: Hội đồng Hòa giải và Cán bộ Khiếu nại (GO) thực hiện cùng Quản lý Xã hội của Nhà thầu; UBND huyện Tĩnh Gia xem xét và đề xuất mức bồi thường mới."
+      }
+     ]
     }
    ],
    "hasRealFlowchartImage": true
@@ -19440,11 +20012,24 @@
     },
     {
      "n": 2,
-     "title": "Tiếp nhận và theo dõi khiếu nại",
+     "title": "Khiếu nại có liên quan đến hoạt động của Nhà thầu?",
      "detail": "GO của Chủ đầu tư sẽ đánh giá bản chất của khiếu nại. Nếu khiếu nại liên quan đến các hoạt động của Nhà thầu, GO sẽ liên hệ với Quản lý Xã hội của Nhà thầu.",
      "responsible": "Cán bộ Khiếu nại (GO) của Chủ đầu tư",
      "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
-     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Có liên quan →",
+       "outcome": "go",
+       "text": "GO liên hệ Quản lý Xã hội của Nhà thầu."
+      },
+      {
+       "label": "Không liên quan →",
+       "outcome": "stop",
+       "text": "GO không chuyển cho Quản lý Xã hội của Nhà thầu; GO đánh giá bản chất khiếu nại và theo dõi."
+      }
+     ]
     },
     {
      "n": 3,
@@ -19739,9 +20324,75 @@
    "docCode": "S-000-1654-0990V_0_0040",
    "title": "Kế hoạch quản lý nhân sự — kỷ luật lao động",
    "purpose": "Quy định kỷ luật lao động và trách nhiệm vật chất theo Bộ luật Lao động, gồm khái niệm kỷ luật tiến triển, nguyên tắc xử lý kỷ luật, xóa kỷ luật, bồi thường thiệt hại và trình tự khiếu nại/xử lý kỷ luật.",
-   "steps": [],
-   "hasRealFlowchartImage": false,
-   "reason": "Mục 7 nêu trình tự khiếu nại và xử lý kỷ luật chỉ bằng một câu và dẫn sang tài liệu 0991; các chương còn lại là khái niệm kỷ luật tiến triển, nguyên tắc xử lý, xóa kỷ luật, bồi thường và bảng hình thức kỷ luật — không liệt kê các bước theo thứ tự."
+   "steps": [
+    {
+     "n": 1,
+     "title": "Phát hiện hành vi vi phạm — đối chiếu Bảng hình thức kỷ luật",
+     "detail": "Đối chiếu hành vi với Bảng hình thức kỷ luật (26 hành vi) và khái niệm kỷ luật tiến triển (§2): hình thức kỷ luật từ khiển trách đến sa thải, tùy thuộc vào mức độ nghiêm trọng của hành vi vi phạm, hậu quả của hành vi và vị thế của Công ty.",
+     "responsible": "[cần bổ sung theo hồ sơ dự án]",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 2,
+     "title": "Xác định lần vi phạm và hình thức kỷ luật tương ứng",
+     "detail": "Cột “Lần 1 / Lần 2 / Lần 3 / Lần 4” là hình thức kỷ luật áp dụng khi người lao động phạm cùng một hành vi lần thứ nhất, thứ hai, thứ ba, thứ tư; ô để trống nghĩa là bản gốc không quy định hình thức kỷ luật cho lần vi phạm đó.",
+     "responsible": "[cần bổ sung theo hồ sơ dự án]",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 3,
+     "title": "Áp dụng hình thức kỷ luật",
+     "detail": "Áp dụng hình thức tương ứng: khiển trách (cảnh cáo bằng lời nói hoặc bằng văn bản, ghi vào hồ sơ của Người lao động) → kéo dài thời hạn nâng lương tối đa 06 tháng / cách chức → sa thải; xóa kỷ luật theo §4 (xóa kỷ luật tự động).",
+     "responsible": "[cần bổ sung theo hồ sơ dự án]",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+    },
+    {
+     "n": 4,
+     "title": "Có thiệt hại tài sản cần bồi thường?",
+     "detail": "Lệnh bồi thường và trách nhiệm vật chất theo §5.",
+     "responsible": "[cần bổ sung theo hồ sơ dự án]",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Có thiệt hại →",
+       "outcome": "go",
+       "text": "Áp dụng lệnh bồi thường theo §5 (§5.1: bồi thường 100% giá trị tài sản; §5.2: bồi thường tương đương 03 tháng lương)."
+      },
+      {
+       "label": "Không có thiệt hại →",
+       "outcome": "stop",
+       "text": "Không áp dụng bồi thường."
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Người lao động có khiếu nại?",
+     "detail": "Trình tự khiếu nại và xử lý kỷ luật phải tuân thủ Bộ luật Lao động và các văn bản pháp luật hướng dẫn thi hành Bộ luật Lao động (§7); chi tiết trình tự khiếu nại của người lao động được quy định riêng tại tài liệu 0991 (Kế hoạch Quản lý Khiếu nại của Người lao động, S-000-1654-0991V).",
+     "responsible": "[cần bổ sung theo hồ sơ dự án]",
+     "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Có khiếu nại →",
+       "outcome": "go",
+       "text": "Xử lý khiếu nại theo trình tự tại tài liệu 0991."
+      },
+      {
+       "label": "Không khiếu nại →",
+       "outcome": "stop",
+       "text": "Kết thúc xử lý kỷ luật."
+      }
+     ]
+    }
+   ],
+   "hasRealFlowchartImage": false
   },
   "NSRP-0991": {
    "code": "0991",
@@ -19767,11 +20418,24 @@
     },
     {
      "n": 3,
-     "title": "Xem xét và điều tra khiếu nại (Reviewing and Investigating Grievance)",
+     "title": "Có cần Cán bộ Khiếu nại (GO) tham dự?",
      "detail": "Quản lý Xã hội của Nhà thầu phải xem xét và trao đổi với Người bị ảnh hưởng (AP) trong buổi trao đổi đầu tiên; nội dung trao đổi và đề xuất phương án giải quyết phải được trình lên Giám đốc Công trường để quyết định. Nếu cần, Cán bộ Khiếu nại của Chủ đầu tư (GO) sẽ được mời tham dự cuộc họp với Người bị ảnh hưởng (AP) để trao đổi và tư vấn.",
      "responsible": "Người bị ảnh hưởng",
      "requestedBy": "[cần bổ sung theo hồ sơ dự án]",
-     "approvedBy": "[cần bổ sung theo hồ sơ dự án]"
+     "approvedBy": "[cần bổ sung theo hồ sơ dự án]",
+     "kind": "decision",
+     "branches": [
+      {
+       "label": "Cần →",
+       "outcome": "go",
+       "text": "Mời Cán bộ Khiếu nại của Chủ đầu tư (GO) tham dự cuộc họp với Người bị ảnh hưởng (AP) để trao đổi và tư vấn."
+      },
+      {
+       "label": "Không cần →",
+       "outcome": "stop",
+       "text": "Quản lý Xã hội của Nhà thầu trình phương án giải quyết lên Giám đốc Công trường để quyết định."
+      }
+     ]
     },
     {
      "n": 4,
