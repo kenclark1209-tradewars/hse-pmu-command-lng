@@ -568,3 +568,15 @@ else:
           f"8 slides each (steps|topics), pptx files match pptxBytes/pptxSlides, images resolve to their own procedure, "
           f"0 forbidden words, old 6 decks / 101 slides intact")
 print("PASS v5.14.1-pilot wiring: lazy-load training-docs.json, common + per-procedure sections, tdoc overlay/chatbot hooks")
+
+# Yêu cầu vị trí A1–A13 + nút "Xem PowerPoint" (Google Docs Viewer).
+for _r in OC['chartA']['roles']:
+    _req = _r.get('requirements') or []
+    assert 4 <= len(_req) <= 7, (_r['code'], 'requirements: 4-7 bullets')
+    assert all(isinstance(_x, str) and _x.strip() for _x in _req), (_r['code'], 'requirements non-empty')
+    assert 'NEBOSH' not in ' '.join(_req) and 'IOSH' not in ' '.join(_req), (_r['code'], 'no NEBOSH/IOSH claim')
+assert 'Yêu cầu vị trí (đề xuất' in _tpl and 'pptOverlayHtml' in _tpl
+assert 'docs.google.com/gview?embedded=1&url=' in _tpl and 'view.officeapps.live.com/op/view.aspx?src=' in _tpl
+assert 'data-ppt' in _tpl and 'Xem PowerPoint ↗' in _tpl and 'ppt-close' in _tpl
+assert 'không phải trích từ tài liệu dự án' in _tpl
+print('PASS role requirements: 13 roles x 4-7 bullets, labelled as proposal (no NEBOSH/IOSH); PPT viewer (Google Docs Viewer + Office fallback) wired on training cards, detail pages and module decks')
