@@ -349,6 +349,7 @@ click({nsrpdetail:'NSRP-0811-2'});
 assert(elements['#app'].innerHTML.includes('class="proc-flow-img"'),'real-image doc without steps keeps its image');
 assert(elements['#app'].innerHTML.includes('Lý do không vẽ được lưu đồ theo quy trình'));
 click({view:'orgchart'});
+click({action:'orgplan',plan:'p2'});
 assert(elements['#app'].innerHTML.includes('mod-org-mindmap'),'mindmap section present');
 assert(elements['#app'].innerHTML.includes('Mindmap tương tác'));
 assert(elements['#app'].innerHTML.includes('<span class="mm-code">A2</span>'),'mindmap tree node code chip');
@@ -393,6 +394,21 @@ click({action:'orgmind-toggle',node:'A2'});
 assert(z1count()===1,'closing mindmap A2 hides the mindmap Z1 again');
 click({action:'orgmind-collapse-all'});
 assert(z1count()===1,'collapse-all hides mindmap zones (chart B Z1 stays)');
+// Phương án 1/2 (10/12/2026): mặc định Phương án 1 (12 người, 39,5 tỷ); bộ chuyển đổi được cả hai cây.
+click({action:'orgplan',plan:'p1'});
+click({action:'orgmind-expand-all'});
+assert(elements['#app'].innerHTML.includes('Phương án 1 · 12 người (đề xuất)'),'plan switcher shows Plan 1 as the recommended default');
+assert(elements['#app'].innerHTML.includes('~35,9 tỷ + dự phòng 10%'),'P1 budget node shows 35,9 tỷ');
+assert(elements['#app'].innerHTML.includes('Gánh: Nhóm 2 · 6'),'P1 tree shows the workload-group tag on A2');
+assert(elements['#app'].innerHTML.includes('SEC · SECURITY COORDINATOR'),'P1 tree shows the SEC bar');
+assert(elements['#app'].innerHTML.includes('mm-node fam-sup external'),'SEC node keeps the dashed external border');
+assert(z1count()===2,'P1: zones node open in the mindmap, chart B Z1 stays');
+assert(a4count()===1,'P1 after expand-all: mindmap A4 shows, chart A A4 stays hidden under collapsed a-A2');
+click({action:'orgplan',plan:'p2'});
+assert(elements['#app'].innerHTML.includes('~44,8 tỷ + dự phòng 10%'),'P2 budget node shows 44,8 tỷ');
+assert(!elements['#app'].innerHTML.includes('Gánh: Nhóm 2 · 6'),'P2 tree has no workload-group tags');
+click({action:'orgplan',plan:'p1'});
+click({action:'orgmind-collapse-all'});
 assert(elements['#app'].innerHTML.includes('data-node="A1" aria-expanded="false"'),'collapse-all collapses the centre node too');
 click({action:'orgmind-expand-all'});
 assert(z1count()===2,'expand-all restores the mindmap Z1');
@@ -412,6 +428,7 @@ click({action:'section-toggle',section:'mod-dash-lifecycle'});
 assert(dashHtml().includes('sec-collapsed'),'re-toggling collapses the dashboard panel again');
 // Panel vai trò: mở từ mindmap, đúng trách nhiệm; nút [+] không mở panel; đóng bằng nút và bằng Escape.
 click({view:'orgchart'});
+click({action:'orgplan',plan:'p2'});
 click({action:'orgmind-collapse-all'});
 click({action:'orgmind-toggle',node:'A1'});
 assert(z1count()===1&&a4count()===0,'known start state: A1 open, A2 collapsed before role-panel checks');
@@ -437,6 +454,7 @@ assert(!dashHtml().includes('role-overlay'),'toggle [+] does not open the role p
 click({action:'orgmind-toggle',node:'A2'});
 assert(a4count()===0,'toggle [-] collapses A2 again');
 console.log("PASS V5.12a: sections collapsed by default + toggle, role panel (A5/Z2, close, Escape, toggle conflict-free)");
+click({action:'orgplan',plan:'p1'});
 // Cây luôn ngang + cuộn ngang khi tràn (anh Thắng yêu cầu 10/12, chê lần 2 vì cây dọc):
 // fitMindmap chỉ gắn mm-scroll để hiện gợi ý cuộn, không chuyển sang danh sách dọc.
 // Sửa escape 2 lần làm hiện "&amp;" nguyên văn (giữ từ V5.10.1).
@@ -446,7 +464,10 @@ assert(html.includes('wrap.scrollLeft'),'fitMindmap scrolls an overflowing tree 
 assert(html.includes("try{fitMindmap()}catch(e){}"),'render calls fitMindmap');
 assert(html.includes("window.addEventListener('resize'"),'resize refits mindmap');
 assert(!elements['#app'].innerHTML.includes('&amp;amp;'),'no double-escaped &amp; in mindmap');
+click({action:'orgplan',plan:'p2'});
 assert(elements['#app'].innerHTML.includes('Sức khỏe nghề nghiệp &amp; Y tế'),'A8 title renders a plain &');
+click({action:'orgplan',plan:'p1'});
+assert(elements['#app'].innerHTML.includes('Chuyên viên SKNN &amp; Y tế'),'P1 A8 title renders a plain &');
 console.log("PASS V5.10.1 mindmap fit + single escape");
 console.log("PASS V5.11: 63 standalone forms / 23 docs, 59 flowcharts (48 steps / 11 reasons, 385 steps), form index filters, mindmap tree + collapse/expand, org charts A/B horizontal, old tables kept");
 
@@ -625,7 +646,16 @@ let planA5122=CHATBOT.answer('Kế hoạch 30-60-90 ngày như thế nào?');
 assert.strictEqual(planA5122.kind,'answer','30-60-90 intent still answers');
 assert(planA5122.results[0].action&&planA5122.results[0].action.view==='training','30-60-90 answer still links to the training view');
 let teamA5122=CHATBOT.answer('Ban HSE có bao nhiêu người?');
-assert.strictEqual(teamA5122.kind,'answer','team-size intent still answers');assert.strictEqual(teamA5122.results[0].id,'org-chart','team-size answer is the org chart');
+assert.strictEqual(teamA5122.kind,'answer','team-size intent still answers');assert.strictEqual(teamA5122.results[0].id,'org-chart-p1','team-size answer leads with Plan 1 (recommended)');assert.strictEqual(teamA5122.results[1].id,'org-chart','team-size answer also lists Plan 2');
+// Phương án 1/2 (10/12/2026): RAG theo marker — câu hỏi Phương án 1 ép bản ghi P1, câu hỏi 23/1:130 ép bản ghi P2.
+let ctxP1=CHATBOT.ragContext('Phương án 1 tổ chức Ban HSE như thế nào?');
+assert(ctxP1.find(c=>c.id==='org-chart-p1'),'P1 question forces the Plan 1 org record');
+let ctxP1txt=ctxP1.map(c=>c.title+' '+c.text).join(' ');
+assert(ctxP1txt.includes('1:250'),'P1 RAG context carries the 1:250 ratio');
+assert(ctxP1txt.includes('39,5'),'P1 RAG context carries the 39,5 tỷ budget');
+let ctxB1=CHATBOT.ragContext('Yêu cầu vị trí B1 Trưởng khu LNG là gì?');
+let orgB1=ctxB1.find(c=>c.id==='org-chart-p1');
+assert(orgB1&&orgB1.text.includes('lạnh sâu'),'RAG context for the B1 requirements question carries B1 requirements');
 let stopA5122=CHATBOT.answer('Ai có quyền dừng việc khi thấy không an toàn?');
 assert.strictEqual(stopA5122.kind,'answer','stop-work intent still answers');assert.strictEqual(stopA5122.results[0].id,'NSRP-0001','stop-work answer leads with LNG-0001');
 assert.strictEqual(chatTop('kế hoạch quản lý đất và nước ngầm').rec.id,'NSRP-0910','doc lookup still finds LNG-0910');
@@ -1085,9 +1115,14 @@ assert(elements['#app'].innerHTML.includes('Nghị định 39/2016'),'A1 panel s
 assert(elements['#app'].innerHTML.includes('không phải trích từ tài liệu dự án'),'requirements panel carries the proposal disclaimer');
 click({action:'role-close'});
 assert(!elements['#app'].innerHTML.includes('role-overlay'),'role-close closes the panel');
+click({action:'orgplan',plan:'p2'});
 click({nodeDetail:'A5'});
 assert(elements['#app'].innerHTML.includes('Yêu cầu vị trí (đề xuất'),'A5 panel shows the requirements row');
 assert(elements['#app'].innerHTML.includes('giàn giáo, nâng hạ, làm việc trên cao'),'A5 panel shows the zone high-risk requirements');
+click({action:'orgplan',plan:'p1'});
+click({nodeDetail:'B1'});
+assert(elements['#app'].innerHTML.includes('Yêu cầu vị trí (đề xuất'),'B1 panel shows the requirements row');
+assert(elements['#app'].innerHTML.includes('lạnh sâu'),'B1 panel shows the zone risk requirements');
 handlers.keydown({key:'Escape'});
 assert(!elements['#app'].innerHTML.includes('role-overlay'),'Escape closes the role panel');
 // Xem PowerPoint: thẻ đào tạo có nút, bấm mở overlay Office Online, Esc + nút đóng đều đóng được.
