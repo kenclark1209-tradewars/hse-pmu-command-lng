@@ -13,8 +13,8 @@
    "assessment": "Kiểm tra viết (đạt ≥ 80%)",
    "refresher": "Hằng năm",
    "pptx": "assets/decks/LNG-0001-ke-hoach-an-toan-va-suc-khoe-nghe-nghiep-cho.pptx",
-   "pptxBytes": 560734,
-   "pptxSlides": 16,
+   "pptxBytes": 3102849,
+   "pptxSlides": 31,
    "slides": [
     {
      "kind": "cover-doc",
@@ -365,8 +365,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0004-he-thong-quan-ly-hsse-an-ninh.pptx",
-   "pptxBytes": 740836,
-   "pptxSlides": 14,
+   "pptxBytes": 2928342,
+   "pptxSlides": 29,
    "slides": [
     {
      "kind": "cover-doc",
@@ -691,8 +691,8 @@
    "assessment": "Kiểm tra viết + chấm JSA mẫu đạt yêu cầu",
    "refresher": "6 tháng",
    "pptx": "assets/decks/LNG-0100-phan-tich-an-toan-cong-viec-jsa-bien-phap-thi.pptx",
-   "pptxBytes": 413198,
-   "pptxSlides": 14,
+   "pptxBytes": 2608260,
+   "pptxSlides": 31,
    "slides": [
     {
      "kind": "cover-doc",
@@ -1048,8 +1048,8 @@
    "assessment": "Quan sát tại chỗ: tổ trưởng dẫn được START đúng 5 bước",
    "refresher": "Hằng ngày (thực hành trong START đầu ca)",
    "pptx": "assets/decks/LNG-0110-phan-tich-nhiem-vu-an-toan-trao-doi-rui-ro-start.pptx",
-   "pptxBytes": 753776,
-   "pptxSlides": 13,
+   "pptxBytes": 1686441,
+   "pptxSlides": 19,
    "slides": [
     {
      "kind": "cover-doc",
@@ -1368,8 +1368,8 @@
    "assessment": "Kiểm tra viết; TT/GS làm được báo cáo sơ bộ sự cố theo mẫu",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0120-ke-hoach-quan-ly-su-co.pptx",
-   "pptxBytes": 550829,
-   "pptxSlides": 15,
+   "pptxBytes": 3134480,
+   "pptxSlides": 31,
    "slides": [
     {
      "kind": "cover-doc",
@@ -1748,8 +1748,8 @@
    "assessment": "Kiểm tra viết + tham gia diễn tập đạt (đúng điểm tập trung, đúng thời gian quy định)",
    "refresher": "Diễn tập 6 tháng/lần",
    "pptx": "assets/decks/LNG-0130-ke-hoach-ung-pho-khan-cap.pptx",
-   "pptxBytes": 1196884,
-   "pptxSlides": 16,
+   "pptxBytes": 3647207,
+   "pptxSlides": 36,
    "slides": [
     {
      "kind": "cover-doc",
@@ -2106,8 +2106,8 @@
    "assessment": "Kiểm tra viết + thao tác dùng kit tràn đạt",
    "refresher": "Diễn tập 6 tháng/lần",
    "pptx": "assets/decks/LNG-0160-ke-hoach-ung-pho-su-co-tran-do.pptx",
-   "pptxBytes": 947495,
-   "pptxSlides": 16,
+   "pptxBytes": 870346,
+   "pptxSlides": 34,
    "slides": [
     {
      "kind": "cover-doc",
@@ -2420,8 +2420,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "Một lần (trước khi chọn địa điểm); rà soát khi đổi địa điểm",
    "pptx": "assets/decks/LNG-0170-bao-cao-lua-chon-dia-diem-khu-luu-tru-camp.pptx",
-   "pptxBytes": 834552,
-   "pptxSlides": 12,
+   "pptxBytes": 2541354,
+   "pptxSlides": 25,
    "slides": [
     {
      "kind": "cover-doc",
@@ -2696,8 +2696,8 @@
    "assessment": "Kiểm tra viết + lập được ma trận đào tạo cho đội của mình",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0210-chuong-trinh-dao-tao-hsse-s.pptx",
-   "pptxBytes": 449956,
-   "pptxSlides": 13,
+   "pptxBytes": 2570957,
+   "pptxSlides": 29,
    "slides": [
     {
      "kind": "cover-doc",
@@ -3004,8 +3004,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0230-ke-hoach-xu-ly-khong-tuan-thu.pptx",
-   "pptxBytes": 542182,
-   "pptxSlides": 12,
+   "pptxBytes": 2015144,
+   "pptxSlides": 22,
    "slides": [
     {
      "kind": "cover-doc",
@@ -3308,8 +3308,8 @@
    "assessment": "Kiểm tra viết + thao tác đúng khi quan sát tại chỗ",
    "refresher": "6 tháng",
    "pptx": "assets/decks/LNG-0240-quy-trinh-trang-bi-bao-ho-ca-nhan-ppe.pptx",
-   "pptxBytes": 533407,
-   "pptxSlides": 13,
+   "pptxBytes": 1308365,
+   "pptxSlides": 30,
    "slides": [
     {
      "kind": "cover-doc",
@@ -3604,8 +3604,8 @@
    "assessment": "Kiểm tra viết; nhà thầu phụ nộp được kế hoạch HSSE của mình",
    "refresher": "Trước mỗi đợt huy động nhà thầu phụ mới",
    "pptx": "assets/decks/LNG-0250-huong-dan-hsse-cho-nha-thau-phu.pptx",
-   "pptxBytes": 266283,
-   "pptxSlides": 15,
+   "pptxBytes": 2896526,
+   "pptxSlides": 31,
    "slides": [
     {
      "kind": "cover-doc",
@@ -3922,8 +3922,8 @@
    "assessment": "Kiểm tra viết + kiểm tra xe trước ca đạt",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0300-an-toan-van-chuyen.pptx",
-   "pptxBytes": 592615,
-   "pptxSlides": 21,
+   "pptxBytes": 942064,
+   "pptxSlides": 36,
    "slides": [
     {
      "kind": "cover-doc",
@@ -4286,8 +4286,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng hoặc khi đổi sơ đồ giao thông",
    "pptx": "assets/decks/LNG-0301-ke-hoach-quan-ly-giao-thong.pptx",
-   "pptxBytes": 524295,
-   "pptxSlides": 15,
+   "pptxBytes": 1284028,
+   "pptxSlides": 28,
    "slides": [
     {
      "kind": "cover-doc",
@@ -4555,8 +4555,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0302-van-chuyen-duong-bien.pptx",
-   "pptxBytes": 866722,
-   "pptxSlides": 15,
+   "pptxBytes": 1530516,
+   "pptxSlides": 33,
    "slides": [
     {
      "kind": "cover-doc",
@@ -4879,8 +4879,8 @@
    "assessment": "Kiểm tra trắc nghiệm cuối bài",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0305-quy-trinh-van-phong.pptx",
-   "pptxBytes": 471394,
-   "pptxSlides": 14,
+   "pptxBytes": 994977,
+   "pptxSlides": 31,
    "slides": [
     {
      "kind": "cover-doc",
@@ -5182,8 +5182,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0310-ke-hoach-quan-ly-nha-o-cong-nhan.pptx",
-   "pptxBytes": 739260,
-   "pptxSlides": 23,
+   "pptxBytes": 1392590,
+   "pptxSlides": 31,
    "slides": [
     {
      "kind": "cover-doc",
@@ -5557,8 +5557,8 @@
    "assessment": "Kiểm tra viết + thực hành lắp/kiểm tra giàn giáo đạt + đánh giá năng lực",
    "refresher": "6 tháng",
    "pptx": "assets/decks/LNG-0400-quy-trinh-gian-giao.pptx",
-   "pptxBytes": 756524,
-   "pptxSlides": 32,
+   "pptxBytes": 9297858,
+   "pptxSlides": 82,
    "slides": [
     {
      "kind": "cover-doc",
@@ -5989,8 +5989,8 @@
    "assessment": "Quan sát tại chỗ: dựng và nhận biết rào chắn đúng loại",
    "refresher": "6 tháng",
    "pptx": "assets/decks/LNG-0405-quy-trinh-rao-chan-cong-truong.pptx",
-   "pptxBytes": 1035137,
-   "pptxSlides": 12,
+   "pptxBytes": 1873139,
+   "pptxSlides": 29,
    "slides": [
     {
      "kind": "cover-doc",
@@ -6246,8 +6246,8 @@
    "assessment": "Kiểm tra viết + kiểm tra dụng cụ mẫu đạt",
    "refresher": "6 tháng",
    "pptx": "assets/decks/LNG-0410-quy-trinh-dung-cu-va-thiet-bi-cam-tay.pptx",
-   "pptxBytes": 426967,
-   "pptxSlides": 17,
+   "pptxBytes": 1355501,
+   "pptxSlides": 34,
    "slides": [
     {
      "kind": "cover-doc",
@@ -6602,8 +6602,8 @@
    "assessment": "Kiểm tra viết + đánh giá năng lực vận hành + giấy phép vận hành (Authority to Operate)",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0425-thiet-bi-di-dong-va-thiet-bi-nang.pptx",
-   "pptxBytes": 857493,
-   "pptxSlides": 19,
+   "pptxBytes": 1609754,
+   "pptxSlides": 50,
    "slides": [
     {
      "kind": "cover-doc",
@@ -7004,8 +7004,8 @@
    "assessment": "Kiểm tra viết + thao tác LOTO đạt",
    "refresher": "6 tháng",
    "pptx": "assets/decks/LNG-0430-quy-trinh-cong-tac-dien.pptx",
-   "pptxBytes": 1067224,
-   "pptxSlides": 15,
+   "pptxBytes": 3612797,
+   "pptxSlides": 55,
    "slides": [
     {
      "kind": "cover-doc",
@@ -7408,8 +7408,8 @@
    "assessment": "Kiểm tra viết + thao tác đọc phiếu an toàn hóa chất đạt",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0450-ke-hoach-quan-ly-vat-lieu-nguy-hiem.pptx",
-   "pptxBytes": 816286,
-   "pptxSlides": 18,
+   "pptxBytes": 1302010,
+   "pptxSlides": 37,
    "slides": [
     {
      "kind": "cover-doc",
@@ -7763,8 +7763,8 @@
    "assessment": "Kiểm tra viết ngắn + thao tác dừng việc — báo cáo đúng khi diễn tập tình huống",
    "refresher": "6 tháng",
    "pptx": "assets/decks/LNG-0501-quy-trinh-phat-hien-tinh-co.pptx",
-   "pptxBytes": 721961,
-   "pptxSlides": 11,
+   "pptxBytes": 1528321,
+   "pptxSlides": 31,
    "slides": [
     {
      "kind": "cover-doc",
@@ -8031,8 +8031,8 @@
    "assessment": "Kiểm tra viết + thao tác móc nối và kiểm tra thiết bị chống rơi đạt",
    "refresher": "6 tháng",
    "pptx": "assets/decks/LNG-0510-quy-trinh-lam-viec-tren-cao.pptx",
-   "pptxBytes": 1281509,
-   "pptxSlides": 15,
+   "pptxBytes": 3945805,
+   "pptxSlides": 52,
    "slides": [
     {
      "kind": "cover-doc",
@@ -8400,8 +8400,8 @@
    "assessment": "Kiểm tra viết + diễn tập cứu hộ đạt",
    "refresher": "6 tháng",
    "pptx": "assets/decks/LNG-0515-lam-viec-tren-mat-nuoc.pptx",
-   "pptxBytes": 829516,
-   "pptxSlides": 13,
+   "pptxBytes": 3401681,
+   "pptxSlides": 46,
    "slides": [
     {
      "kind": "cover-doc",
@@ -8732,8 +8732,8 @@
    "assessment": "Kiểm tra viết + diễn tập cứu hộ trong không gian hạn chế đạt",
    "refresher": "6 tháng",
    "pptx": "assets/decks/LNG-0520-quy-trinh-vao-khong-gian-han-che.pptx",
-   "pptxBytes": 1042568,
-   "pptxSlides": 17,
+   "pptxBytes": 3270748,
+   "pptxSlides": 57,
    "slides": [
     {
      "kind": "cover-doc",
@@ -9148,8 +9148,8 @@
    "assessment": "Kiểm tra viết + đánh giá năng lực theo hạng giấy phép + giấy phép vận hành (theo §6 của quy trình)",
    "refresher": "6 tháng",
    "pptx": "assets/decks/LNG-0530-quy-trinh-van-hanh-nang-ha-va-buoc-cap.pptx",
-   "pptxBytes": 896755,
-   "pptxSlides": 17,
+   "pptxBytes": 3467991,
+   "pptxSlides": 57,
    "slides": [
     {
      "kind": "cover-doc",
@@ -9554,8 +9554,8 @@
    "assessment": "Kiểm tra viết + thao tác chuẩn bị khu vực hàn đạt",
    "refresher": "6 tháng",
    "pptx": "assets/decks/LNG-0540-quy-trinh-han-va-cat.pptx",
-   "pptxBytes": 590941,
-   "pptxSlides": 13,
+   "pptxBytes": 2716386,
+   "pptxSlides": 50,
    "slides": [
     {
      "kind": "cover-doc",
@@ -9882,8 +9882,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0545-quy-trinh-chup-x-quang-cong-nghiep.pptx",
-   "pptxBytes": 409992,
-   "pptxSlides": 14,
+   "pptxBytes": 2595405,
+   "pptxSlides": 52,
    "slides": [
     {
      "kind": "cover-doc",
@@ -10243,8 +10243,8 @@
    "assessment": "Kiểm tra viết + thao tác đạt",
    "refresher": "6 tháng",
    "pptx": "assets/decks/LNG-0550-quy-trinh-su-dung-va-luu-tru-binh-khi.pptx",
-   "pptxBytes": 575256,
-   "pptxSlides": 14,
+   "pptxBytes": 1257865,
+   "pptxSlides": 34,
    "slides": [
     {
      "kind": "cover-doc",
@@ -10538,8 +10538,8 @@
    "assessment": "Kiểm tra viết + thao tác đạt",
    "refresher": "6 tháng",
    "pptx": "assets/decks/LNG-0560-quy-trinh-phun-hat-mai.pptx",
-   "pptxBytes": 309404,
-   "pptxSlides": 15,
+   "pptxBytes": 4629210,
+   "pptxSlides": 60,
    "slides": [
     {
      "kind": "cover-doc",
@@ -10925,8 +10925,8 @@
    "assessment": "Quan sát tại chỗ",
    "refresher": "6 tháng",
    "pptx": "assets/decks/LNG-0590-ve-sinh-cong-truong-khu-ve-sinh-va-an-uong.pptx",
-   "pptxBytes": 558365,
-   "pptxSlides": 20,
+   "pptxBytes": 1418415,
+   "pptxSlides": 27,
    "slides": [
     {
      "kind": "cover-doc",
@@ -11297,8 +11297,8 @@
    "assessment": "Kiểm tra viết + diễn tập ứng phó đạt",
    "refresher": "6 tháng",
    "pptx": "assets/decks/LNG-0700-an-ninh-va-canh-giac.pptx",
-   "pptxBytes": 502210,
-   "pptxSlides": 23,
+   "pptxBytes": 1267746,
+   "pptxSlides": 36,
    "slides": [
     {
      "kind": "cover-doc",
@@ -11670,8 +11670,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0810-ke-hoach-quan-ly-suc-khoe.pptx",
-   "pptxBytes": 838712,
-   "pptxSlides": 15,
+   "pptxBytes": 1430195,
+   "pptxSlides": 32,
    "slides": [
     {
      "kind": "cover-doc",
@@ -12000,8 +12000,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0811-bao-cao-phan-tich-rui-ro-suc-khoe-tom-tat-bia.pptx",
-   "pptxBytes": 199132,
-   "pptxSlides": 11,
+   "pptxBytes": 451345,
+   "pptxSlides": 19,
    "slides": [
     {
      "kind": "cover-doc",
@@ -12253,8 +12253,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0811-2-phan-tich-rui-ro-suc-khoe-ban-day-du.pptx",
-   "pptxBytes": 701860,
-   "pptxSlides": 17,
+   "pptxBytes": 1187315,
+   "pptxSlides": 34,
    "slides": [
     {
      "kind": "cover-doc",
@@ -12577,8 +12577,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0903-ke-hoach-quan-ly-chat-luong-khong-khi.pptx",
-   "pptxBytes": 536369,
-   "pptxSlides": 15,
+   "pptxBytes": 604963,
+   "pptxSlides": 30,
    "slides": [
     {
      "kind": "cover-doc",
@@ -12873,8 +12873,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0905-ke-hoach-quan-ly-tieng-on.pptx",
-   "pptxBytes": 744592,
-   "pptxSlides": 16,
+   "pptxBytes": 768894,
+   "pptxSlides": 32,
    "slides": [
     {
      "kind": "cover-doc",
@@ -13207,8 +13207,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0910-ke-hoach-quan-ly-dat-va-nuoc-ngam.pptx",
-   "pptxBytes": 1067151,
-   "pptxSlides": 15,
+   "pptxBytes": 1010092,
+   "pptxSlides": 28,
    "slides": [
     {
      "kind": "cover-doc",
@@ -13522,8 +13522,8 @@
    "assessment": "Kiểm tra viết + thao tác đạt",
    "refresher": "Trước mỗi đợt thử áp",
    "pptx": "assets/decks/LNG-0911-thu-thuy-luc-hydrotest.pptx",
-   "pptxBytes": 863669,
-   "pptxSlides": 13,
+   "pptxBytes": 935698,
+   "pptxSlides": 30,
    "slides": [
     {
      "kind": "cover-doc",
@@ -13816,8 +13816,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0912-nuoc-mat-ngoai-khoi.pptx",
-   "pptxBytes": 978873,
-   "pptxSlides": 16,
+   "pptxBytes": 1007210,
+   "pptxSlides": 30,
    "slides": [
     {
      "kind": "cover-doc",
@@ -14141,8 +14141,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0916-nao-vet-va-do-bun-nao-vet.pptx",
-   "pptxBytes": 875305,
-   "pptxSlides": 20,
+   "pptxBytes": 1027663,
+   "pptxSlides": 41,
    "slides": [
     {
      "kind": "cover-doc",
@@ -14535,8 +14535,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0918-ke-hoach-quan-ly-bien.pptx",
-   "pptxBytes": 889257,
-   "pptxSlides": 16,
+   "pptxBytes": 995098,
+   "pptxSlides": 30,
    "slides": [
     {
      "kind": "cover-doc",
@@ -14857,8 +14857,8 @@
    "assessment": "Quan sát phân loại đúng tại chỗ; kiểm tra viết cho HSSE",
    "refresher": "6 tháng",
    "pptx": "assets/decks/LNG-0920-ke-hoach-quan-ly-chat-thai.pptx",
-   "pptxBytes": 891208,
-   "pptxSlides": 16,
+   "pptxBytes": 906109,
+   "pptxSlides": 32,
    "slides": [
     {
      "kind": "cover-doc",
@@ -15202,8 +15202,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0930-ke-hoach-quan-ly-he-thuc-vat-tren-can.pptx",
-   "pptxBytes": 1157073,
-   "pptxSlides": 16,
+   "pptxBytes": 929362,
+   "pptxSlides": 22,
    "slides": [
     {
      "kind": "cover-doc",
@@ -15529,8 +15529,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0935-ke-hoach-quan-ly-he-dong-vat-tren-can.pptx",
-   "pptxBytes": 1063716,
-   "pptxSlides": 15,
+   "pptxBytes": 733989,
+   "pptxSlides": 21,
    "slides": [
     {
      "kind": "cover-doc",
@@ -15851,8 +15851,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "Một lần; rà soát khi có đợt khảo sát mới",
    "pptx": "assets/decks/LNG-0940-ke-hoach-thuc-hien-khao-sat-moi-truong-nen.pptx",
-   "pptxBytes": 1104464,
-   "pptxSlides": 14,
+   "pptxBytes": 1028015,
+   "pptxSlides": 34,
    "slides": [
     {
      "kind": "cover-doc",
@@ -16216,8 +16216,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0951-ke-hoach-quan-ly-tac-dong-xa-hoi.pptx",
-   "pptxBytes": 739931,
-   "pptxSlides": 18,
+   "pptxBytes": 1821726,
+   "pptxSlides": 42,
    "slides": [
     {
      "kind": "cover-doc",
@@ -16568,8 +16568,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0960-tuyen-chon-dao-tao-lao-dong-dia-phuong.pptx",
-   "pptxBytes": 592948,
-   "pptxSlides": 15,
+   "pptxBytes": 1582321,
+   "pptxSlides": 36,
    "slides": [
     {
      "kind": "cover-doc",
@@ -16896,8 +16896,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0972-khung-boi-thuong.pptx",
-   "pptxBytes": 673503,
-   "pptxSlides": 13,
+   "pptxBytes": 1633381,
+   "pptxSlides": 34,
    "slides": [
     {
      "kind": "cover-doc",
@@ -17201,8 +17201,8 @@
    "assessment": "Kiểm tra viết + xử lý được một khiếu nại mẫu đúng quy trình",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0973-ke-hoach-quan-ly-khieu-nai-cong-dong.pptx",
-   "pptxBytes": 520232,
-   "pptxSlides": 13,
+   "pptxBytes": 1319503,
+   "pptxSlides": 36,
    "slides": [
     {
      "kind": "cover-doc",
@@ -17512,8 +17512,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0975-mua-sam-va-cung-ung-dia-phuong.pptx",
-   "pptxBytes": 775151,
-   "pptxSlides": 14,
+   "pptxBytes": 1960697,
+   "pptxSlides": 36,
    "slides": [
     {
      "kind": "cover-doc",
@@ -17828,8 +17828,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0980-ke-hoach-gan-ket-cac-ben-lien-quan-cua-nha-thau.pptx",
-   "pptxBytes": 472885,
-   "pptxSlides": 15,
+   "pptxBytes": 1749636,
+   "pptxSlides": 37,
    "slides": [
     {
      "kind": "cover-doc",
@@ -18134,8 +18134,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0990-ke-hoach-quan-ly-nhan-su.pptx",
-   "pptxBytes": 432758,
-   "pptxSlides": 15,
+   "pptxBytes": 1306871,
+   "pptxSlides": 38,
    "slides": [
     {
      "kind": "cover-doc",
@@ -18434,8 +18434,8 @@
    "assessment": "Điền đúng một hợp đồng mẫu",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0990-2-mau-hop-dong-lao-dong.pptx",
-   "pptxBytes": 179056,
-   "pptxSlides": 12,
+   "pptxBytes": 701361,
+   "pptxSlides": 33,
    "slides": [
     {
      "kind": "cover-doc",
@@ -18711,8 +18711,8 @@
    "assessment": "Làm đúng một phiếu đánh giá mẫu",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0990-3-mau-danh-gia-nhan-vien.pptx",
-   "pptxBytes": 179933,
-   "pptxSlides": 12,
+   "pptxBytes": 735661,
+   "pptxSlides": 35,
    "slides": [
     {
      "kind": "cover-doc",
@@ -18988,8 +18988,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0990-4-ke-hoach-quan-ly-nhan-su-ky-luat-lao-dong.pptx",
-   "pptxBytes": 171178,
-   "pptxSlides": 13,
+   "pptxBytes": 809041,
+   "pptxSlides": 35,
    "slides": [
     {
      "kind": "cover-doc",
@@ -19258,8 +19258,8 @@
    "assessment": "Kiểm tra viết",
    "refresher": "12 tháng",
    "pptx": "assets/decks/LNG-0991-ke-hoach-quan-ly-khieu-nai-cua-nguoi-lao-dong.pptx",
-   "pptxBytes": 195883,
-   "pptxSlides": 13,
+   "pptxBytes": 759619,
+   "pptxSlides": 34,
    "slides": [
     {
      "kind": "cover-doc",
@@ -19554,8 +19554,8 @@
    "assessment": "Kiểm tra viết đạt ≥ 80% + cấp thẻ ra vào",
    "refresher": "Hằng năm",
    "pptx": "assets/decks/IND-01-hoi-nhap-cong-truong.pptx",
-   "pptxBytes": 850557,
-   "pptxSlides": 13,
+   "pptxBytes": 2400961,
+   "pptxSlides": 25,
    "slides": [
     {
      "kind": "cover-doc",
@@ -19944,8 +19944,8 @@
    "assessment": "Kiểm tra viết đạt ≥ 80%",
    "refresher": "Hằng năm",
    "pptx": "assets/decks/IND-02-quyen-dung-viec-bao-cao-su-co.pptx",
-   "pptxBytes": 678263,
-   "pptxSlides": 15,
+   "pptxBytes": 2105652,
+   "pptxSlides": 24,
    "slides": [
     {
      "kind": "cover-doc",
@@ -20325,8 +20325,8 @@
    "assessment": "Kiểm tra viết đạt ≥ 80%",
    "refresher": "Hằng năm",
    "pptx": "assets/decks/IND-03-an-toan-giao-thong-cho-nguoi-di-bo.pptx",
-   "pptxBytes": 516797,
-   "pptxSlides": 13,
+   "pptxBytes": 1762886,
+   "pptxSlides": 23,
    "slides": [
     {
      "kind": "cover-doc",
@@ -20644,8 +20644,8 @@
    "assessment": "Kiểm tra viết đạt ≥ 80%",
    "refresher": "Hằng năm",
    "pptx": "assets/decks/IND-04-an-ninh-ra-vao-the-an-toan.pptx",
-   "pptxBytes": 470561,
-   "pptxSlides": 14,
+   "pptxBytes": 807896,
+   "pptxSlides": 19,
    "slides": [
     {
      "kind": "cover-doc",
@@ -20969,8 +20969,8 @@
    "assessment": "Kiểm tra viết đạt ≥ 80%",
    "refresher": "Hằng năm",
    "pptx": "assets/decks/IND-05-moi-truong-va-cong-dong-muc-nhan-biet.pptx",
-   "pptxBytes": 667065,
-   "pptxSlides": 14,
+   "pptxBytes": 2198105,
+   "pptxSlides": 21,
    "slides": [
     {
      "kind": "cover-doc",
@@ -21320,8 +21320,8 @@
    "assessment": "Kiểm tra viết đạt ≥ 80%",
    "refresher": "Hằng năm",
    "pptx": "assets/decks/IND-06-so-cuu-ban-dau-muc-nhan-biet.pptx",
-   "pptxBytes": 464564,
-   "pptxSlides": 11,
+   "pptxBytes": 606591,
+   "pptxSlides": 17,
    "slides": [
     {
      "kind": "cover-doc",
