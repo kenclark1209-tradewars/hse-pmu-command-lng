@@ -601,5 +601,11 @@ assert "deck-more" in _tpl and "Xem thêm ⌄" in _tpl, "v2 training cards must 
 assert "mod-nsrp-forms':false" in _tpl and "mod-nsrp-training':false" in _tpl and "mod-nsrp-reader':false" in _tpl and "mod-nsrp-flow':false" in _tpl and "mod-nsrp-links':false" in _tpl, "v2 detail sections must start collapsed"
 assert "chatbot-fab-label" in _tpl and "Trợ lý AI" in _tpl and "M12 8.2V5.6" in _tpl, "v2 chatbot fab must be the robot icon with the Trợ lý AI pill"
 assert "mobile-menu-btn" in _tpl and "mobile-menu" in _tpl and "mobile-nav-open" in _tpl, "v2 mobile must have a single appbar with a Menu button"
+# Hotfix topbar mobile 390px (10/12/2026, sau khi v2 live): badge CREATED BY +
+# nút Trình chiếu chen nhau làm nút Menu bị cắt chữ ("Men") — chỉ ẩn trên
+# mobile (<=640px), desktop giữ nguyên; nút Menu co theo chữ, không cắt.
+assert "@media(max-width:640px)" in _tpl and ".topbar .compact-credit{display:none!important}" in _tpl, "mobile topbar must hide the CREATED BY badge at <=640px"
+assert ".topbar .mode-toggle{display:none!important}" in _tpl, "mobile topbar must hide the Trình chiếu button at <=640px"
+assert ".topbar .mobile-menu-btn{width:auto" in _tpl and ".topbar .mobile-menu-btn span{white-space:nowrap}" in _tpl, "mobile Menu button must size to its full label (no clipping)"
 assert "pageintro" in _tpl, "v2 module ledes must sit behind a Giới thiệu label"
 print("PASS v2 design: orange-gradient CTA, group colours, robot Trợ lý AI fab, collapsed-by-default hero/cards/detail sections, mobile single appbar + menu; no content change (uiVersion kept)")

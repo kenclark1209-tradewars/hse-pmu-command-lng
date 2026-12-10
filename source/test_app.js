@@ -1150,6 +1150,9 @@ assert(!trainTag.includes('sec-collapsed'),'v2 data-scroll jump auto-opens the t
 assert(html.includes('chatbot-fab-label')&&html.includes('Trợ lý AI'),'v2 chatbot fab carries the Trợ lý AI pill');
 assert(html.includes('M12 8.2V5.6'),'v2 chatbot fab uses the robot icon');
 assert(html.includes('mobile-menu-btn')&&html.includes('mobile-nav-open'),'v2 mobile has a Menu button + overlay state');
+assert(html.includes('@media(max-width:640px)')&&html.includes('.topbar .compact-credit{display:none!important}'),'mobile topbar hides the CREATED BY badge at <=640px');
+assert(html.includes('.topbar .mode-toggle{display:none!important}'),'mobile topbar hides the Trình chiếu button at <=640px');
+assert(html.includes('.topbar .mobile-menu-btn{width:auto'),'mobile Menu button sizes to its full label (no clipping)');
 click({action:'mobile-menu'});
 click({action:'mobile-menu'});
 click({view:'dashboard'});
