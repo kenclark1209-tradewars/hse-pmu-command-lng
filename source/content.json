@@ -11854,7 +11854,14 @@
      "count": 1,
      "reports_to": "Giám đốc Dự án",
      "duty": "Sở hữu hệ thống HSE của chủ đầu tư; quyền dừng việc cao nhất; mục tiêu 0 tử vong, TRIR < 0,18",
-     "scale_basis": "1 người đứng đầu"
+     "scale_basis": "1 người đứng đầu",
+     "requirements": [
+      "Đại học khối kỹ thuật (xây dựng, cơ khí, hóa dầu, điện hoặc an toàn lao động).",
+      "Ít nhất 8 năm làm công tác HSE, trong đó ít nhất 3 năm giữ vị trí quản lý HSE trên công trường xây dựng quy mô lớn; ưu tiên đã làm phía chủ đầu tư hoặc ban quản lý dự án.",
+      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách: đại học khối kỹ thuật + ít nhất 1 năm kinh nghiệm, hoặc cao đẳng + 3 năm, hoặc trung cấp + 5 năm (Nghị định 39/2016/NĐ-CP, Điều 36).",
+      "Đã huấn luyện ATVSLĐ nhóm 1 (người quản lý phụ trách ATVSLĐ, tối thiểu 16 giờ) và nhóm 2 (người làm công tác ATVSLĐ, tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
+      "Nắm vững Luật An toàn, vệ sinh lao động 2015 và hệ thống quản lý ISO 45001/ISO 14001; đọc–hiểu HAZOP/QRA/SIL để ra quyết định; tiếng Anh đọc–viết tài liệu kỹ thuật; có thẩm quyền dừng việc và chịu trách nhiệm về quyết định đó."
+     ]
     },
     {
      "code": "A2",
@@ -11863,7 +11870,14 @@
      "count": 1,
      "reports_to": "A1",
      "duty": "Điều hành ca đêm/cuối tuần; thay mặt Trưởng ban; chủ trì họp HSSE tuần",
-     "scale_basis": "Phủ 24/7"
+     "scale_basis": "Phủ 24/7",
+     "requirements": [
+      "Đại học khối kỹ thuật.",
+      "Ít nhất 5 năm làm HSE trên công trường, đã từng điều hành ca/kíp hoặc thay mặt trưởng ban.",
+      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016/NĐ-CP, Điều 36).",
+      "Đã huấn luyện ATVSLĐ nhóm 1 và nhóm 2; giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
+      "Kỹ năng điều hành ca đêm/cuối tuần, chủ trì họp HSSE tuần; được ủy quyền thay mặt Trưởng ban ra quyết định dừng việc; tiếng Anh giao tiếp kỹ thuật."
+     ]
     },
     {
      "code": "A3",
@@ -11872,7 +11886,14 @@
      "count": 1,
      "reports_to": "A1",
      "duty": "HAZOP/QRA/SIL, PSSR, MOC; rủi ro LNG (BOG, rollover, RPT)",
-     "scale_basis": "1 chuyên gia cho công nghệ LNG"
+     "scale_basis": "1 chuyên gia cho công nghệ LNG",
+     "requirements": [
+      "Đại học kỹ thuật hóa dầu, hóa học, cơ khí hoặc tương đương.",
+      "Ít nhất 5 năm làm an toàn quy trình trong dầu khí, hóa chất hoặc LNG; đã tham gia HAZOP/LOPA.",
+      "Nắm vững HAZOP, QRA, SIL, PSSR, quản lý thay đổi (MOC) và rủi ro đặc thù LNG: BOG, rollover, RPT, rò rỉ lạnh sâu.",
+      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
+      "Đọc–viết tài liệu kỹ thuật tiếng Anh; làm việc được với EPC, tư vấn thiết kế và đơn vị thẩm định độc lập."
+     ]
     },
     {
      "code": "A4",
@@ -11881,7 +11902,14 @@
      "count": 1,
      "reports_to": "A2",
      "duty": "Vận hành hệ thống PTW; điều phối SIMOPS; họp SIMOPS hằng ngày",
-     "scale_basis": "1 đầu mối toàn công trường"
+     "scale_basis": "1 đầu mối toàn công trường",
+     "requirements": [
+      "Đại học hoặc cao đẳng khối kỹ thuật.",
+      "Ít nhất 3 năm vận hành hệ thống giấy phép làm việc (PTW) trên công trường xây dựng hoặc dầu khí.",
+      "Nắm vững PTW, SIMOPS, LOTO, giấy phép làm việc nóng, làm việc trên cao, không gian hạn chế và nâng hạ.",
+      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
+      "Kỹ năng điều phối nhiều nhà thầu cùng lúc, chủ trì họp SIMOPS hằng ngày; sử dụng thành thạo bảng tính và sổ đăng ký giấy phép."
+     ]
     },
     {
      "code": "A5",
@@ -11890,7 +11918,15 @@
      "count": 5,
      "reports_to": "A2",
      "duty": "Sở hữu HSSE của 1 khu vực; assurance EPC; báo cáo ngày",
-     "scale_basis": "1 người / 1 khu vực × 5 khu vực"
+     "scale_basis": "1 người / 1 khu vực × 5 khu vực",
+     "requirements": [
+      "Đại học hoặc cao đẳng khối kỹ thuật.",
+      "Ít nhất 5 năm làm HSE hiện trường, trong đó ít nhất 2 năm phụ trách một khu vực hoặc gói thầu.",
+      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016/NĐ-CP, Điều 36).",
+      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
+      "Nắm vững các công việc rủi ro cao của khu vực mình: giàn giáo, nâng hạ, làm việc trên cao, điện, hàn cắt, không gian hạn chế; biết điều tra sự cố và audit nhà thầu.",
+      "Có thẩm quyền dừng việc không an toàn trong khu vực; báo cáo ngày đúng hạn; tiếng Anh giao tiếp kỹ thuật."
+     ]
     },
     {
      "code": "A6",
@@ -11899,7 +11935,14 @@
      "count": 6,
      "reports_to": "A5",
      "duty": "Tuần tra, kiểm tra, dừng việc không an toàn, báo cáo phát hiện trong ngày",
-     "scale_basis": "1 cán bộ / 500 công nhân (assurance); lớp thực thi 1:50 nằm ở EPC"
+     "scale_basis": "1 cán bộ / 500 công nhân (assurance); lớp thực thi 1:50 nằm ở EPC",
+     "requirements": [
+      "Cao đẳng trở lên khối kỹ thuật, hoặc trung cấp kỹ thuật với kinh nghiệm hiện trường.",
+      "Ít nhất 2 năm làm HSE hiện trường hoặc giám sát thi công; ưu tiên đã làm giàn giáo, nâng hạ hoặc điện.",
+      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016/NĐ-CP, Điều 36).",
+      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
+      "Biết tuần tra, kiểm tra và lập biên bản phát hiện; có thẩm quyền dừng việc không an toàn; báo cáo phát hiện trong ngày."
+     ]
     },
     {
      "code": "A7",
@@ -11908,7 +11951,14 @@
      "count": 1,
      "reports_to": "A1",
      "duty": "Tuân thủ ĐTM/Giấy phép môi trường, quan trắc, quản lý chất thải",
-     "scale_basis": "1 chuyên gia toàn dự án"
+     "scale_basis": "1 chuyên gia toàn dự án",
+     "requirements": [
+      "Đại học kỹ thuật môi trường, khoa học môi trường hoặc tương đương.",
+      "Ít nhất 3 năm làm quản lý môi trường dự án xây dựng hoặc công nghiệp.",
+      "Nắm vững ĐTM, giấy phép môi trường, quan trắc môi trường, quản lý chất thải và các QCVN về môi trường.",
+      "Đã huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ); nếu kiêm nhiệm tuần tra an toàn thì huấn luyện nhóm 2 (48 giờ) (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
+      "Làm việc được với đơn vị quan trắc, nhà thầu xử lý chất thải và cơ quan quản lý môi trường địa phương."
+     ]
     },
     {
      "code": "A8",
@@ -11917,7 +11967,14 @@
      "count": 1,
      "reports_to": "A1",
      "duty": "Giám sát phòng khám nhà thầu, khám sức khỏe, quan trắc môi trường lao động",
-     "scale_basis": "1 đầu mối; y tế thực thi do nhà thầu cung cấp"
+     "scale_basis": "1 đầu mối; y tế thực thi do nhà thầu cung cấp",
+     "requirements": [
+      "Có trình độ chuyên môn y tế: bác sĩ, bác sĩ y tế dự phòng, cử nhân điều dưỡng, y sĩ hoặc điều dưỡng trung học (Thông tư 29/2021/TT-BYT).",
+      "Có chứng chỉ chứng nhận chuyên môn về y tế lao động (Thông tư 29/2021/TT-BYT).",
+      "Đã huấn luyện ATVSLĐ nhóm 5 (người làm công tác y tế): tối thiểu 16 giờ ATVSLĐ + tối thiểu 40 giờ chuyên môn y tế lao động (Nghị định 44/2016/NĐ-CP, Điều 17).",
+      "Ít nhất 2 năm làm y tế lao động hoặc y tế cơ sở; nắm vững khám sức khỏe, quan trắc môi trường lao động, sơ cứu và bệnh nghề nghiệp.",
+      "Giám sát được phòng khám và đội sơ cứu của nhà thầu; báo cáo sức khỏe định kỳ cho Trưởng ban HSE."
+     ]
     },
     {
      "code": "A9",
@@ -11926,7 +11983,14 @@
      "count": 1,
      "reports_to": "A1",
      "duty": "Đào tạo nhập môn, ma trận đào tạo, hồ sơ năng lực, START",
-     "scale_basis": "1 người quản lý đào tạo cho ~3.000 lao động luân chuyển"
+     "scale_basis": "1 người quản lý đào tạo cho ~3.000 lao động luân chuyển",
+     "requirements": [
+      "Đại học sư phạm kỹ thuật, quản trị nhân lực hoặc khối kỹ thuật.",
+      "Ít nhất 3 năm tổ chức đào tạo an toàn hoặc đào tạo nghề trên công trường.",
+      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
+      "Nắm vững ma trận đào tạo 59 quy trình, 6 nhóm huấn luyện ATVSLĐ (Nghị định 44/2016/NĐ-CP) và phương pháp START, JSA.",
+      "Kỹ năng sư phạm: soạn bài giảng, đánh giá năng lực, quản lý hồ sơ đào tạo và thẻ an toàn của ~3.000 lao động luân chuyển."
+     ]
     },
     {
      "code": "A10",
@@ -11935,7 +11999,13 @@
      "count": 1,
      "reports_to": "A1",
      "duty": "KPI, TRIR/LTIR, cơ sở dữ liệu sự cố, dashboard",
-     "scale_basis": "1 người cho hệ thống báo cáo"
+     "scale_basis": "1 người cho hệ thống báo cáo",
+     "requirements": [
+      "Đại học thống kê, công nghệ thông tin, quản trị hoặc khối kỹ thuật.",
+      "Ít nhất 2 năm làm báo cáo/dữ liệu HSE hoặc quản trị dữ liệu dự án.",
+      "Nắm vững cách tính TRIR/LTIR, phân loại sự cố và quản lý cơ sở dữ liệu sự cố; sử dụng thành thạo bảng tính và công cụ dashboard.",
+      "Đã huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ) (Nghị định 44/2016/NĐ-CP)."
+     ]
     },
     {
      "code": "A11",
@@ -11944,7 +12014,13 @@
      "count": 2,
      "reports_to": "A2",
      "duty": "Hồ sơ giấy phép, hồ sơ đào tạo, cấp phát PPE, lịch họp",
-     "scale_basis": "~1 admin / 10 nhân sự HSE"
+     "scale_basis": "~1 admin / 10 nhân sự HSE",
+     "requirements": [
+      "Trung cấp trở lên, ưu tiên chuyên ngành hành chính, văn thư hoặc quản trị.",
+      "Sử dụng thành thạo tin học văn phòng; quản lý hồ sơ, giấy phép và sổ theo dõi đào tạo.",
+      "Đã huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ) (Nghị định 44/2016/NĐ-CP).",
+      "Cẩn thận, bảo mật hồ sơ nhân sự; phối hợp được với các chuyên viên HSE và nhà thầu."
+     ]
     },
     {
      "code": "A12",
@@ -11953,7 +12029,14 @@
      "count": 1,
      "reports_to": "A2",
      "duty": "Kiểm soát ra vào, an ninh khu lưu trú, phối hợp công an địa phương",
-     "scale_basis": "1 đầu mối an ninh"
+     "scale_basis": "1 đầu mối an ninh",
+     "requirements": [
+      "Tốt nghiệp THPT trở lên; ưu tiên đã qua đào tạo nghiệp vụ bảo vệ/an ninh hoặc từng làm trong lực lượng vũ trang, công an.",
+      "Ít nhất 2 năm làm an ninh, bảo vệ công trường hoặc khu công nghiệp.",
+      "Đã huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ) (Nghị định 44/2016/NĐ-CP).",
+      "Đã qua huấn luyện nghiệp vụ phòng cháy chữa cháy cho đội PCCC cơ sở (Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ 2024, Nghị định 105/2025/NĐ-CP) — áp dụng khi được phân công vào đội PCCC cơ sở.",
+      "Nắm vững quy trình kiểm soát ra vào, cấp thẻ, tuần tra khu lưu trú; phối hợp được với công an địa phương và ghi chép biên bản sự vụ."
+     ]
     },
     {
      "code": "A13",
@@ -11963,7 +12046,14 @@
      "reports_to": "A1 (phối hợp HR)",
      "duty": "Khiếu nại cộng đồng, tuyển chọn lao động địa phương",
      "scale_basis": "Vai trò SCO của chủ đầu tư (S-000-1654-0004V §3)",
-     "dotted_line": true
+     "dotted_line": true,
+     "requirements": [
+      "Đại học khoa học xã hội, quản trị, luật hoặc tương đương; am hiểu văn hóa và đời sống địa phương Nghi Sơn.",
+      "Ít nhất 2 năm làm công tác cộng đồng, xã hội hoặc quan hệ cộng đồng dự án.",
+      "Nắm vững cơ chế tiếp nhận và xử lý khiếu nại cộng đồng, huy động lao động địa phương và các nguyên tắc IFC Performance Standards.",
+      "Đã huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ) (Nghị định 44/2016/NĐ-CP).",
+      "Kỹ năng giao tiếp, lắng nghe và hòa giải; phối hợp được với HR, chính quyền địa phương và nhà thầu."
+     ]
     }
    ]
   },
