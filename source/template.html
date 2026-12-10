@@ -226,19 +226,15 @@ body{font-size:14px;line-height:1.62}h1,h2,h3,h4{letter-spacing:-.018em}h1{font-
 .mm-leg-spec i{background:var(--purple)}
 .mm-leg-sup i{background:var(--faint)}
 .mm-leg-budget i{background:var(--amber)}
-.mindmap{overflow:auto;padding:16px 6px 20px}
+.mindmap{overflow-x:auto;overflow-y:hidden;padding:16px 6px 20px;overscroll-behavior-x:contain}
 .mindmap>ul{width:max-content;margin:0 auto}
-/* V5.14.1-fix: cây rộng hơn khung thì PHẢI hiện danh sách dọc thụt lề —
-   một trục dọc duy nhất thay cho cây ngang, nhãn không lệch, thứ bậc hiện
-   bằng độ thụt lề. Đường co chữ (mm-fit) đã bỏ hẳn: transform-origin:center
-   đặt sai tâm khi UL rộng hơn khung (xem fitMindmap), cây co vẫn tràn phải. */
-.mindmap.mm-list{overflow:visible}
-.mindmap.mm-list>ul{width:auto;margin:0;display:block;border-left:0;padding-left:0}
-.mindmap.mm-list ul{display:block;padding:0 0 0 20px;position:relative;border-left:1px solid var(--line);margin-left:9px}
-.mindmap.mm-list ul::before,.mindmap.mm-list li::before,.mindmap.mm-list li::after{display:none}
-.mindmap.mm-list li{display:block;padding:7px 0 0;text-align:left}
-.mindmap.mm-list li:only-child{padding-top:7px}
-.mindmap.mm-list .mm-node{width:auto;max-width:560px;display:block}
+/* Cây LUÔN ngang ở mọi cỡ màn (anh Thắng yêu cầu 10/12, chê lần 2 vì cây dọc):
+   bỏ hẳn cơ chế tự chuyển sang danh sách dọc (mm-list) của bản sửa 09/12.
+   Cây rộng hơn khung thì khung cho CUỘN NGANG, cây giữ kích thước thật,
+   không co tỉ lệ — không nút nào cắt chữ, không nút nào ra ngoài vùng cuộn.
+   Gợi ý cuộn (.mm-scroll-hint) chỉ hiện khi fitMindmap() thấy thật sự tràn. */
+.mm-scroll-hint{display:none;margin:10px 2px 0;text-align:right;font-size:12px;font-weight:650;color:var(--muted)}
+.mindmap.mm-scroll + .mm-scroll-hint{display:block}
 .mindmap ul{display:flex;justify-content:center;justify-content:safe center;list-style:none;margin:0;padding:20px 0 0;position:relative}
 .mindmap>ul{padding-top:0}
 .mindmap ul::before{content:'';position:absolute;top:0;left:50%;width:1px;height:20px;background:var(--line)}
@@ -792,7 +788,7 @@ function orgMindmapHtml(){
  let budget=mmNode('budget','NS','Ngân sách & nhân lực','Ước tính · 36 tháng','',budgetKids,'budget');
  let a1=roles.find(r=>r.code==='A1');
  let center=mmNode('A1','A1',a1.title_vi,'Ban HSE · '+A.peak_headcount+' người cao điểm · Báo cáo Giám đốc Dự án',a1.duty||'',kids('A1').map(roleNode).concat([budget]),'center fam-lead');
- return `<section class="module-panel" id="mod-org-mindmap"><div class="sectionrow"><h3>Sơ đồ tổ chức HSSE — Mindmap tương tác</h3><span class="caption">Nhánh Vận hành (A2) thu gọn mặc định để vừa khung · Bấm [+] để mở từng nhánh · Bấm vào từng ô để xem vai trò và trách nhiệm</span></div><p class="muted">Mindmap vẽ lại từ Sơ đồ A (Ban HSE), Sơ đồ B (5 khu vực) và ngân sách bên dưới — không đổi số liệu. Sơ đồ A và Sơ đồ B vẽ dạng cây ngang ngay sau mục này, bảng chi tiết giữ nguyên bên dưới.</p><div class="mm-legend"><span class="mm-leg-lead"><i></i>Lãnh đạo Ban HSE</span><span class="mm-leg-ops"><i></i>Vận hành hiện trường</span><span class="mm-leg-spec"><i></i>Chuyên môn kỹ thuật</span><span class="mm-leg-sup"><i></i>Hỗ trợ & cộng đồng</span><span class="mm-leg-budget"><i></i>Ngân sách & nhân lực</span></div><div class="mindmap"><ul>${center}</ul></div><div class="btnrow" style="margin-top:12px"><button class="btn small" data-action="orgmind-expand-all">Mở tất cả nhánh</button><button class="btn small" data-action="orgmind-collapse-all">Thu gọn tất cả</button><button class="btn small" data-scroll="mod-org-chart-a">Xem Sơ đồ A — Ban HSE ↓</button><button class="btn small" data-scroll="mod-org-chart-b">Xem Sơ đồ B — Khu vực ↓</button></div></section>`;
+ return `<section class="module-panel" id="mod-org-mindmap"><div class="sectionrow"><h3>Sơ đồ tổ chức HSSE — Mindmap tương tác</h3><span class="caption">Nhánh Vận hành (A2) thu gọn mặc định để vừa khung · Bấm [+] để mở từng nhánh · Bấm vào từng ô để xem vai trò và trách nhiệm</span></div><p class="muted">Mindmap vẽ lại từ Sơ đồ A (Ban HSE), Sơ đồ B (5 khu vực) và ngân sách bên dưới — không đổi số liệu. Sơ đồ A và Sơ đồ B vẽ dạng cây ngang ngay sau mục này, bảng chi tiết giữ nguyên bên dưới.</p><div class="mm-legend"><span class="mm-leg-lead"><i></i>Lãnh đạo Ban HSE</span><span class="mm-leg-ops"><i></i>Vận hành hiện trường</span><span class="mm-leg-spec"><i></i>Chuyên môn kỹ thuật</span><span class="mm-leg-sup"><i></i>Hỗ trợ & cộng đồng</span><span class="mm-leg-budget"><i></i>Ngân sách & nhân lực</span></div><div class="mindmap"><ul>${center}</ul></div><div class="mm-scroll-hint">Vuốt ngang để xem đủ cây →</div><div class="btnrow" style="margin-top:12px"><button class="btn small" data-action="orgmind-expand-all">Mở tất cả nhánh</button><button class="btn small" data-action="orgmind-collapse-all">Thu gọn tất cả</button><button class="btn small" data-scroll="mod-org-chart-a">Xem Sơ đồ A — Ban HSE ↓</button><button class="btn small" data-scroll="mod-org-chart-b">Xem Sơ đồ B — Khu vực ↓</button></div></section>`;
 }
 function nsrpDetailView(x){
  let L=DATA.nsrpLibrary,sib=nsrpSiblings(x),anchor=ui.nsrpAnchor||'';
@@ -882,9 +878,9 @@ function orgchart(){
  <div class="detailsection"><h3>Giả định dùng để thiết kế bộ máy</h3><div class="tablewrap"><table class="datatable"><thead><tr><th>Giả định</th><th>Giá trị</th><th>Căn cứ</th></tr></thead><tbody>${O.assumptions.map(x=>`<tr><td><b>${esc(x.item)}</b></td><td>${esc(x.value)}</td><td>${esc(x.basis)}</td></tr>`).join('')}</tbody></table></div></div></section>`+
  `${orgMindmapHtml()}`+
  `<section class="module-panel" id="mod-org-chart-a"><div class="sectionrow"><h3>Sơ đồ A — Ban HSE chủ đầu tư tại công trường (HSSE&S tại công trường)</h3><span class="caption">${A.peak_headcount} người ở cao điểm · 1 cán bộ / ~130 công nhân</span></div><p class="caption">Căn cứ: ${esc(A.source)}</p><div class="detailsection"><h3>Nguyên tắc thiết kế</h3><ul class="bullets">${O.principles.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
- <div class="detailsection"><h3>Sơ đồ báo cáo</h3><div class="mindmap"><ul>${aTreeHtml}</ul></div><p class="caption">Ban An toàn tổng (tập đoàn) hỗ trợ chuyên môn cho Trưởng ban HSE (đường nét đứt). EPC &amp; nhà thầu phụ: đội HSSE thực thi ~60 người (1 cán bộ / 50 công nhân), do EPC trả lương, nằm trong giá thầu EPC — Ban HSE chủ đầu tư assurance / audit / dừng việc qua các Trưởng khu vực và Điều phối PTW/SIMOPS.</p></div>
+ <div class="detailsection"><h3>Sơ đồ báo cáo</h3><div class="mindmap"><ul>${aTreeHtml}</ul></div><div class="mm-scroll-hint">Vuốt ngang để xem đủ cây →</div><p class="caption">Ban An toàn tổng (tập đoàn) hỗ trợ chuyên môn cho Trưởng ban HSE (đường nét đứt). EPC &amp; nhà thầu phụ: đội HSSE thực thi ~60 người (1 cán bộ / 50 công nhân), do EPC trả lương, nằm trong giá thầu EPC — Ban HSE chủ đầu tư assurance / audit / dừng việc qua các Trưởng khu vực và Điều phối PTW/SIMOPS.</p></div>
  <div class="detailsection"><h3>Bảng vai trò — Ban HSE chủ đầu tư (cao điểm: 23 người)</h3><div class="tablewrap"><table class="datatable"><thead><tr><th>Mã</th><th>Chức danh</th><th>SL</th><th>Báo cáo cho</th><th>Nhiệm vụ chính</th><th>Căn cứ quy mô</th></tr></thead><tbody>${A.roles.map(r=>`<tr><td class="mono"><b>${esc(r.code)}</b></td><td>${esc(r.title_vi)}${r.title_en?`<br><span class="caption">${esc(r.title_en)}</span>`:''}${r.dotted_line?'<br><span class="caption">Đường nét đứt · phối hợp HR</span>':''}</td><td>${r.count}</td><td>${esc(r.reports_to)}</td><td>${esc(r.duty)}</td><td>${esc(r.scale_basis)}</td></tr>`).join('')}</tbody></table></div><p class="caption">${esc(O.meeting)}</p></div></section>`+
- `<section class="module-panel" id="mod-org-chart-b"><div class="sectionrow"><h3>Sơ đồ B — HSSE theo khu vực (5 khu vực thi công)</h3><span class="caption">5 Trưởng khu vực + 6 Cán bộ hiện trường = 11 người</span></div><p class="caption">Căn cứ: ${esc(B.source)} · Chia theo rủi ro và mặt bằng thi công, không chia theo nhà thầu — vì một khu vực có thể có nhiều nhà thầu cùng làm, và ranh giới rủi ro không trùng ranh giới hợp đồng.</p><div class="detailsection"><h3>Sơ đồ khu vực</h3><div class="mindmap"><ul>${bTreeHtml}</ul></div></div><div class="tablewrap"><table class="datatable"><thead><tr><th>Khu vực</th><th>Phạm vi</th><th>Rủi ro chính</th><th>Đội chủ đầu tư</th><th>Đội thực thi của nhà thầu trong khu vực</th></tr></thead><tbody>${B.zones.map(z=>`<tr><td class="mono"><b>${esc(z.code)}</b><br>${esc(z.name_vi)}</td><td>${esc(z.scope)}</td><td>${z.key_risks.map(esc).join(', ')}</td><td>${z.owner_staff.site_officers===0?'Trưởng khu vực 1 (phối hợp Chuyên viên SKNN A8 + Cán bộ SCO A13)':'Trưởng khu vực '+z.owner_staff.zone_lead+' + '+z.owner_staff.site_officers+' cán bộ hiện trường'}</td><td>${esc(z.contractor_note)}</td></tr>`).join('')}</tbody></table></div><p class="caption">${esc(O.nightShift)}</p></section>`+
+ `<section class="module-panel" id="mod-org-chart-b"><div class="sectionrow"><h3>Sơ đồ B — HSSE theo khu vực (5 khu vực thi công)</h3><span class="caption">5 Trưởng khu vực + 6 Cán bộ hiện trường = 11 người</span></div><p class="caption">Căn cứ: ${esc(B.source)} · Chia theo rủi ro và mặt bằng thi công, không chia theo nhà thầu — vì một khu vực có thể có nhiều nhà thầu cùng làm, và ranh giới rủi ro không trùng ranh giới hợp đồng.</p><div class="detailsection"><h3>Sơ đồ khu vực</h3><div class="mindmap"><ul>${bTreeHtml}</ul></div><div class="mm-scroll-hint">Vuốt ngang để xem đủ cây →</div></div><div class="tablewrap"><table class="datatable"><thead><tr><th>Khu vực</th><th>Phạm vi</th><th>Rủi ro chính</th><th>Đội chủ đầu tư</th><th>Đội thực thi của nhà thầu trong khu vực</th></tr></thead><tbody>${B.zones.map(z=>`<tr><td class="mono"><b>${esc(z.code)}</b><br>${esc(z.name_vi)}</td><td>${esc(z.scope)}</td><td>${z.key_risks.map(esc).join(', ')}</td><td>${z.owner_staff.site_officers===0?'Trưởng khu vực 1 (phối hợp Chuyên viên SKNN A8 + Cán bộ SCO A13)':'Trưởng khu vực '+z.owner_staff.zone_lead+' + '+z.owner_staff.site_officers+' cán bộ hiện trường'}</td><td>${esc(z.contractor_note)}</td></tr>`).join('')}</tbody></table></div><p class="caption">${esc(O.nightShift)}</p></section>`+
  `<section class="module-panel${secOpen('mod-org-argument')?'':' sec-collapsed'}" id="mod-org-argument"><div class="sectionrow sec-head"><h3>${esc(O.argument.title)}</h3><button class="btn small" data-action="section-toggle" data-section="mod-org-argument" aria-expanded="${secOpen('mod-org-argument')}">${secOpen('mod-org-argument')?'Thu gọn −':'Mở +'}</button></div><div class="callout"><strong>Câu trả lời 60 giây (trình bày trước hội đồng):</strong><p>${esc(O.argument.answer60)}</p></div>${O.argument.points.map(p=>`<div class="detailsection"><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></div>`).join('')}<div class="detailsection"><h3>Câu hỏi có thể gặp — và cách đáp ngắn</h3><div class="tablewrap"><table class="datatable"><thead><tr><th>Hội đồng có thể hỏi</th><th>Đáp ngắn</th></tr></thead><tbody>${O.argument.qa.map(x=>`<tr><td>${esc(x.q)}</td><td>${esc(x.a)}</td></tr>`).join('')}</tbody></table></div></div></section>`+
  `<section class="module-panel${secOpen('mod-org-budget')?'':' sec-collapsed'}" id="mod-org-budget"><div class="sectionrow sec-head"><h3>Ngân sách &amp; tài nguyên để vận hành bộ máy (Ước tính)</h3><span class="caption">36 tháng · ~45 tỷ + dự phòng 10% ≈ 50 tỷ</span><button class="btn small" data-action="section-toggle" data-section="mod-org-budget" aria-expanded="${secOpen('mod-org-budget')}">${secOpen('mod-org-budget')?'Thu gọn −':'Mở +'}</button></div><div class="callout"><p>${esc(bd.note)}</p><p>${esc(bd.scope)}</p></div>
  <div class="detailsection"><h3>Nhân sự — chi phí hàng tháng ở cao điểm (Ước tính, triệu VNĐ)</h3><div class="tablewrap"><table class="datatable"><thead><tr><th>Vai trò</th><th>SL</th><th>Lương gộp / người / tháng</th><th>Thành tiền / tháng</th><th>Ghi chú</th></tr></thead><tbody>${bd.personnel.map(p=>`<tr><td><b>${esc(p.code)}</b> ${esc(p.role)}</td><td>${p.count}</td><td>${vnd(p.unit)}</td><td>${vnd(p.total)}</td><td>${esc(p.note)}</td></tr>`).join('')}<tr><td><b>Lương gộp</b></td><td>23</td><td></td><td><b>${vnd(bd.personnel_extra.salary_total)}</b></td><td></td></tr><tr><td>BHXH/BHYT/BHTN phần doanh nghiệp</td><td></td><td></td><td>~${vnd(bd.personnel_extra.insurance)}</td><td>Ước tính theo tỉ lệ đóng 21,5% và mức trần đóng BHXH/BHYT (20 lần lương cơ sở); con số thật phụ thuộc mức lương đóng BHXH của từng người</td></tr><tr><td>Phụ cấp công trường (ăn ở, đi lại, độc hại)</td><td>23</td><td>~6,5</td><td>~${vnd(bd.personnel_extra.allowance)}</td><td>Bình quân 6,5 triệu/người/tháng; công trường xa khu dân cư, cần hỗ trợ chỗ ở</td></tr><tr><td><b>Tổng chi phí nhân sự / tháng (cao điểm)</b></td><td></td><td></td><td><b>~${vnd(bd.personnel_total)}</b></td><td><b>≈ 1,18 tỷ VNĐ/tháng</b></td></tr></tbody></table></div></div>
@@ -1191,20 +1187,29 @@ function fitMindmap(){
   wraps.forEach(wrap=>{
     let root=wrap.querySelector(':scope > ul');
     if(!root)return;
-    wrap.classList.remove('mm-fit','mm-scroll','mm-list');
+    wrap.classList.remove('mm-fit','mm-scroll');
     let avail=wrap.clientWidth;
     if(!avail)return;
     /* Đo chiều rộng THẬT của cây từ chính UL gốc (getBoundingClientRect),
        không dùng wrap.scrollWidth — scrollWidth đo thiếu khi cây được căn giữa
-       tràn khỏi khung. Cây rộng hơn khung thì PHẢI hiện danh sách dọc thụt lề:
-       đường co chữ (mm-fit) đã bỏ hẳn vì transform-origin:top center đặt sai
-       tâm — UL rộng hơn khung bắt đầu ở mép trái (margin auto co về 0) nên tâm
-       của nó lệch phải (natural-avail)/2; co quanh tâm đó làm cây tràn phải
-       đúng bằng đó và hở trái, A10 cắt ngang chữ, A13 mất hẳn, không cuộn được
-       (overflow:hidden). Danh sách dọc đọc đủ mọi thẻ, chữ cỡ thật, không tràn. */
+       tràn khỏi khung. Cây LUÔN ngang: rộng hơn khung thì khung cuộn ngang
+       (overflow-x:auto, cây giữ kích thước thật, không co tỉ lệ, không chuyển
+       sang danh sách dọc) — chỉ gắn class mm-scroll để hiện gợi ý cuộn.
+       Vị trí cuộn ban đầu: cuộn vừa đủ để nút GỐC (.mm-node.center) thấy đủ
+       trong khung, không cuộn thừa — ở 1920px nút gốc đã thấy đủ nên giữ
+       scrollLeft=0 (thấy cả A2 lẫn A13); ở 1280px cuộn ~191px để A1 thấy đủ
+       mà vẫn giữ A3/A7/A8/A9 trong tầm nhìn. Đo từ scrollLeft=0 để số ổn định. */
     let natural=Math.ceil(root.getBoundingClientRect().width);
     if(!natural||natural<=avail)return;
-    wrap.classList.add('mm-list');
+    wrap.classList.add('mm-scroll');
+    try{
+      wrap.scrollLeft=0;
+      let c=wrap.querySelector('.mm-node.center');
+      if(c){
+        let cr=Math.ceil(c.getBoundingClientRect().right-wrap.getBoundingClientRect().left);
+        wrap.scrollLeft=Math.max(0,cr-avail);
+      }
+    }catch(e){}
   });
 }
 /* V5.12: trạng thái mở/đóng các mục phụ — render() vẽ lại toàn bộ #app nên trạng thái phải nằm trong ui.sections, không dựa vào trạng thái DOM. */

@@ -286,6 +286,12 @@ assert _re.search(r'\.mm-node\{[^}]*overflow-wrap:break-word[^}]*\}',_tpl), 'mm-
 assert 'orgtree' not in _tpl, 'vertical orgtree must be gone'
 assert 'Sơ đồ khu vực' in _tpl and 'mod-org-chart-a' in _tpl and 'mod-org-chart-b' in _tpl
 assert "querySelectorAll('.mindmap')" in _tpl, 'fitMindmap must loop over all mindmap trees'
+# Cây luôn ngang ở mọi cỡ màn (anh Thắng yêu cầu 10/12, chê lần 2 vì cây dọc):
+# không còn danh sách dọc mm-list; cây tràn thì cuộn ngang + gợi ý cuộn chỉ hiện khi tràn.
+assert '.mindmap.mm-list' not in _tpl and "classList.add('mm-list')" not in _tpl, 'vertical mm-list fallback must be gone'
+assert 'mm-scroll-hint' in _tpl and 'Vuốt ngang để xem đủ cây' in _tpl, 'scroll hint must exist'
+assert _re.search(r'\.mindmap\{[^}]*overflow-x:auto[^}]*\}',_tpl), 'mindmap must allow horizontal scroll'
+assert 'wrap.scrollLeft' in _tpl and '.mm-node.center' in _tpl, 'fitMindmap must scroll just enough for the root node to be visible'
 print('PASS v5.11.1: 6 pptx decks, training integrated into library detail pages, decks grid kept with pptx downloads, org charts A/B horizontal, mindmap wrap fix, UI V5.11.1')
 
 # v5.11.1: mindmap + Sơ đồ A thu gọn nhánh sâu mặc định để vừa khung; safe center khi tràn.
@@ -295,7 +301,7 @@ assert "orgChartA:{'a-A2':true}" in _tpl, 'chart A must start with a-A2 collapse
 assert 'function mmNodeFor(' in _tpl and "'a-'+r.code" in _tpl, 'chart A must use the interactive node component with a- keys'
 assert 'mmStaticNode' in _tpl, 'chart B still uses the static node component'
 assert 'Nhánh Vận hành (A2) thu gọn mặc định' in _tpl, 'mindmap caption must state the default collapse'
-print('PASS v5.11.1: mindmap + chart A start with A2 collapsed (initial tree ~2.220px, scale ~0,66), safe center on overflow, chart B still static, UI V5.11.1')
+print('PASS v5.11.1: mindmap + chart A start with A2 collapsed, safe center on overflow, chart B still static, UI V5.11.1')
 
 # v5.9 (phần 3): 6 bộ bài giảng trình chiếu đào tạo — 101 slide, 59 slide
 # tài liệu phủ đủ 59 tài liệu thư viện, mỗi tài liệu đúng 1 slide.

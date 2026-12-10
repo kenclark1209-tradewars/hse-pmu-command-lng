@@ -377,6 +377,8 @@ assert(elements['#app'].innerHTML.includes('Nhánh Vận hành (A2) thu gọn m�
 assert(elements['#app'].innerHTML.includes('mm-node fam-sup dotted'),'A13 dotted-line role keeps dashed border');
 assert(html.includes("querySelectorAll('.mindmap')"),'fitMindmap loops over all mindmap trees');
 assert(html.includes('justify-content:safe center'),'mindmap rows use safe center so overflow never hides the left side');
+assert(!html.includes("classList.add('mm-list')"),'no vertical mm-list fallback: trees stay horizontal at every width');
+assert((elements['#app'].innerHTML.match(/mm-scroll-hint/g)||[]).length===3,'one scroll hint after each of mindmap, chart A, chart B');
 click({action:'orgmind-toggle',node:'A2'});
 assert(elements['#app'].innerHTML.includes('data-node="A2" aria-expanded="true"'),'A2 toggle shows expanded state');
 assert(z1count()===2,'opening mindmap A2 shows the mindmap Z1 (chart B Z1 stays)');
@@ -435,8 +437,12 @@ assert(!dashHtml().includes('role-overlay'),'toggle [+] does not open the role p
 click({action:'orgmind-toggle',node:'A2'});
 assert(a4count()===0,'toggle [-] collapses A2 again');
 console.log("PASS V5.12a: sections collapsed by default + toggle, role panel (A5/Z2, close, Escape, toggle conflict-free)");
-// V5.10.1: mindmap tự co vừa khung + sửa escape 2 lần làm hiện "&amp;" nguyên văn.
+// Cây luôn ngang + cuộn ngang khi tràn (anh Thắng yêu cầu 10/12, chê lần 2 vì cây dọc):
+// fitMindmap chỉ gắn mm-scroll để hiện gợi ý cuộn, không chuyển sang danh sách dọc.
+// Sửa escape 2 lần làm hiện "&amp;" nguyên văn (giữ từ V5.10.1).
 assert(html.includes('function fitMindmap()'),'fitMindmap present');
+assert(html.includes('.mindmap.mm-scroll + .mm-scroll-hint'),'scroll hint shows only when a tree overflows');
+assert(html.includes('wrap.scrollLeft'),'fitMindmap scrolls an overflowing tree just enough for its root node to be visible on first paint');
 assert(html.includes("try{fitMindmap()}catch(e){}"),'render calls fitMindmap');
 assert(html.includes("window.addEventListener('resize'"),'resize refits mindmap');
 assert(!elements['#app'].innerHTML.includes('&amp;amp;'),'no double-escaped &amp; in mindmap');
