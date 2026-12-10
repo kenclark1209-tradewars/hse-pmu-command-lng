@@ -154,8 +154,8 @@ click({view:'glossary'});click({action:'glossary-letter-H'});assert(elements['#a
 assert(JSON.parse(store.hse_owner_pmu_playbook_v1).riskPractice.CR04,'Existing risk record still present');
 console.log("PASS V5.1: 11 workspace headers, governance, timeline, gate map, RACI focus, library filters, template workspace, read-only scenario reference and glossary index");
 
-// Author credit is visible in the full sidebar and compact topbar.
-assert(html.includes('<span class="brand-credit">Created by: <strong>NGUYỄN THẮNG</strong></span>'));
+// Author credit is visible in the full sidebar (one-line pill under the brand lockup) and compact topbar.
+assert(html.includes('<div class="brand-credit">Created by: <strong>NGUYỄN THẮNG</strong></div>'));
 assert(html.includes('<span class="brand-credit compact-credit">Created by: <strong>NGUYỄN THẮNG</strong></span>'));
 console.log("PASS author attribution: desktop and compact branding");
 
