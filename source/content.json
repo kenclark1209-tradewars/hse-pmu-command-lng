@@ -11727,6 +11727,822 @@
   ]
  },
  "orgChart": {
+  "planIntro": "Site này có hai phương án tổ chức. Phương án 1 (đề xuất) là thiết kế tinh gọn 12 người, suy ra từ danh sách 56 đầu việc đã rà soát và tính tải theo Tần suất × Thời lượng; Phương án 2 là thiết kế gốc 23 người. Toàn bộ cây tổ chức, ngân sách, mindmap và yêu cầu vị trí bên dưới đều đổi theo phương án đang chọn.",
+  "subtitle1": "Ban HSE của chủ đầu tư tổ chức theo nguyên tắc chủ đầu tư bảo đảm, nhà thầu thực thi: 12 người ở cao điểm cho 3.000 công nhân (Ước tính), 3 trưởng khu vực theo rủi ro, mỗi khu vực một Trưởng khu chịu trách nhiệm duy nhất.",
+  "intro1": "Phương án 1 tổ chức Ban HSE của chủ đầu tư (BQLDA) theo nguyên tắc chủ đầu tư bảo đảm, nhà thầu thực thi. Đội bảo đảm chỉ 12 người ở cao điểm cho 3.000 công nhân (Ước tính) — tỉ lệ assurance 1:250 theo điểm neo BP Khazzan — vì tầng thi hành 1 cán bộ trên 50 công nhân nằm ở phía EPC (~60 người/ca, trong giá thầu EPC). Tỉ lệ 1:250 này là suy luận thiết kế (đề xuất), không phải chuẩn ngành: luật Việt Nam không quy định tỉ lệ nhân sự HSE trên số công nhân. Mỗi vị trí trong 12 người suy ra từ một nhóm đầu việc trong danh sách 56 đầu việc (12 nhóm) đã rà soát, tính tải theo Tần suất × Thời lượng với năng lực kế hoạch 32 giờ/tuần — không vị trí nào thừa, không vị trí nào phải kiêm hai đầu việc nặng. Tổ chức gồm Trưởng ban, Phó Trưởng ban, 3 chuyên viên khối chuyên môn, 1 trưởng khối System & Assurance, 1 Điều phối Control of Work & Interface, 3 Trưởng khu vực và 2 chuyên viên đào tạo + hồ sơ. Security Coordinator nằm ngoài biên chế 12 người nhưng do BQLDA bố trí, báo cáo trực tiếp Trưởng ban HSE. An ninh do Security Coordinator quản trị; cộng đồng giao HR (Trưởng ban giám sát).",
+  "assumptions1": [
+   {
+    "item": "Số lao động ở cao điểm",
+    "value": "~3.000 công nhân (Ước tính, khoảng 2.500–3.500)",
+    "basis": "SỐ LAO ĐỘNG ở cao điểm, KHÔNG phải tỉ lệ HSE: ~3.000 công nhân (Ước tính, khoảng 2.500–3.500). Tỉ lệ 1:250 của Phương án 1 là suy luận thiết kế từ điểm neo BP Khazzan (~52 HSE chủ đầu tư / >13.000 công nhân ≈ 1:250), không phải chuẩn ngành; không dự án nào trong bảng này công bố tỉ lệ HSE. Luật Việt Nam không quy định tỉ lệ nhân sự HSE trên số công nhân — Nghị định 39/2016 Điều 36 chỉ quy định số cán bộ an toàn chuyên trách tối thiểu theo quy mô người sử dụng lao động (tối đa 3 người cho trên 1.000 lao động), Nghị định 207/2026 Điều 16 yêu cầu chủ đầu tư bố trí nhân sự phù hợp, đủ năng lực mà không ấn định số lượng."
+   },
+   {
+    "item": "Tầng thi hành 1:50 là giả định",
+    "value": "~60 người/ca · 1 cán bộ / 50 công nhân",
+    "basis": "GIẢ ĐỊNH — XÁC NHẬN BẰNG KẾ HOẠCH HUY ĐỘNG EPC: đội HSSE thực thi của EPC ~60 người/ca, 1 cán bộ / 50 công nhân. Đây là giả định chưa được kiểm chứng bằng kế hoạch huy động EPC; không cộng tầng này với đội chủ đầu tư thành một tỉ lệ chung. Các con số 1:50, ~60 người EPC/ca đều là giả định cần xác nhận."
+   },
+   {
+    "item": "Giám sát trực tiếp 1:1.000",
+    "value": "3 Trưởng khu vực / 3.000 công nhân",
+    "basis": "3 Trưởng khu vực / 3.000 công nhân ở cao điểm = 1:1.000 — đây là tầng assurance của chủ đầu tư, không phải tầng thi hành. Tầng thi hành 1:50 nằm ở phía EPC. Không dùng tỉ lệ 1:1.000 để chứng minh đủ giám sát hiện trường."
+   },
+   {
+    "item": "TRIR <0,18 là mục tiêu đề xuất",
+    "value": "TRIR <0,18",
+    "basis": "MỤC TIÊU ĐỀ XUẤT, CHƯA CÓ BENCHMARK NGÀNH: TRIR <0,18 chưa có số liệu so sánh công khai từ dự án tương đương; dùng làm mục tiêu phấn đấu, không trình bày như chuẩn ngành."
+   }
+  ],
+  "principles1": [
+   "Chủ đầu tư bảo đảm, nhà thầu thực thi — Ban HSE kiểm chứng hệ thống EPC, không làm thay và không ký thay EPC; tỉ lệ thực thi 1:50 là tầng EPC, không cộng vào tỉ lệ của chủ đầu tư.",
+   "Mỗi đầu việc có một chủ việc duy nhất — 56 đầu việc chia 12 nhóm, mỗi nhóm gánh bởi một vị trí có tên; không đầu việc nào không có chủ, không vị trí nào kiêm hai đầu việc nặng.",
+   "Bốn mắt ở các quyết định lớn: mọi quyết định trọng yếu (quyết định dừng việc, nghiệm thu, kiểm chứng hệ thống) phải có ít nhất hai người độc lập xem xét.",
+   "Quyền dừng việc của mọi nhân sự HSE tại hiện trường: bất kỳ ai thấy nguy hiểm trực tiếp đều có quyền dừng công việc và báo cáo theo đường leo thang mà không bị kỷ luật.",
+   "Một Trưởng khu chịu trách nhiệm duy nhất cho mỗi khu vực: khu vực nào cũng có một người chịu trách nhiệm toàn diện (Z1 → B3; Z2 → B1; Z3 → B2; Z4 chia theo địa bàn; Z5 tách cho A8 + SEC).",
+   "An ninh có tên, có tuyến báo cáo, có ngân sách: Security Coordinator ngoài biên chế nhưng do BQLDA bố trí, báo cáo trực tiếp Trưởng ban, có quyền dừng việc khi an ninh không bảo đảm, ngân sách dịch vụ đã đưa vào tổng 39,5 tỷ."
+  ],
+  "chartA1": {
+   "title": "Ban HSE chủ đầu tư — thiết kế tinh gọn theo đầu việc",
+   "source": "Danh sách 56 đầu việc (12 nhóm) + đánh giá workload Tần suất × Thời lượng; IOGP 423 Mode 2; Nghị định 39/2016 Điều 36; Nghị định 44/2016",
+   "peak_headcount": 12,
+   "peak_workers": 3000,
+   "owner_ratio": "1:250",
+   "direct_ratio": "1:1.000",
+   "roles": [
+    {
+     "code": "A1",
+     "title_vi": "Trưởng ban HSE",
+     "title_en": "Head of HSE",
+     "count": 1,
+     "reports_to": "Giám đốc Dự án",
+     "duty": "Quyền dừng việc cao nhất · 0 tử vong · TRIR <0,18 (mục tiêu đề xuất)",
+     "scale_basis": "1 người đứng đầu; định mức theo Nghị định 39/2016 Điều 36 (cán bộ an toàn chuyên trách) và Nghị định 207/2026 Điều 16 (người quản lý an toàn của chủ đầu tư)",
+     "workload": "48% — 15,25 giờ/tuần",
+     "requirements": [
+      "Đại học khối kỹ thuật (xây dựng, cơ khí, hóa dầu, điện hoặc an toàn lao động).",
+      "Ít nhất 8 năm làm công tác HSE, trong đó ít nhất 3 năm giữ vị trí quản lý HSE trên công trường xây dựng quy mô lớn; ưu tiên đã làm phía chủ đầu tư hoặc ban quản lý dự án.",
+      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách: đại học khối kỹ thuật + ít nhất 1 năm kinh nghiệm, hoặc cao đẳng + 3 năm, hoặc trung cấp + 5 năm (Nghị định 39/2016/NĐ-CP, Điều 36).",
+      "Đã huấn luyện ATVSLĐ nhóm 1 (người quản lý phụ trách ATVSLĐ, tối thiểu 16 giờ) và nhóm 2 (người làm công tác ATVSLĐ, tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
+      "Nắm vững Luật An toàn, vệ sinh lao động 2015 và hệ thống quản lý ISO 45001/ISO 14001; đọc–hiểu HAZOP/QRA/SIL để ra quyết định; tiếng Anh đọc–viết tài liệu kỹ thuật; có thẩm quyền dừng việc và chịu trách nhiệm về quyết định đó."
+     ]
+    },
+    {
+     "code": "A2",
+     "title_vi": "Phó Trưởng ban HSE",
+     "title_en": "Deputy Head of HSE",
+     "count": 1,
+     "reports_to": "A1 Trưởng ban HSE",
+     "duty": "Điều hành hiện trường · Trực luân phiên (không on-call 24/7) · Thay A1",
+     "scale_basis": "1 người; phủ 24/7; tải 89% ở cao điểm — không kiêm thêm Control of Work",
+     "groups": "Nhóm 2 · 6",
+     "workload": "89% — 28,5 giờ/tuần",
+     "requirements": [
+      "Đại học khối kỹ thuật.",
+      "Ít nhất 5 năm làm HSE trên công trường, đã từng điều hành ca/kíp hoặc thay mặt trưởng ban.",
+      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016/NĐ-CP, Điều 36).",
+      "Đã huấn luyện ATVSLĐ nhóm 1 và nhóm 2; giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
+      "Kỹ năng điều hành ca đêm/cuối tuần, chủ trì họp HSSE tuần; được ủy quyền thay mặt Trưởng ban ra quyết định dừng việc; tiếng Anh giao tiếp kỹ thuật."
+     ]
+    },
+    {
+     "code": "A7",
+     "title_vi": "Chuyên viên Môi trường",
+     "title_en": "Environmental Specialist",
+     "count": 1,
+     "reports_to": "A1 Trưởng ban HSE",
+     "duty": "ĐTM · Giấy phép môi trường · Quan trắc · Quản lý chất thải",
+     "scale_basis": "1 chuyên gia toàn dự án",
+     "groups": "Nhóm 10",
+     "workload": "66% — 21 giờ/tuần",
+     "requirements": [
+      "Đại học kỹ thuật môi trường, khoa học môi trường hoặc tương đương.",
+      "Ít nhất 3 năm làm quản lý môi trường dự án xây dựng hoặc công nghiệp.",
+      "Nắm vững ĐTM, giấy phép môi trường, quan trắc môi trường, quản lý chất thải và các QCVN về môi trường.",
+      "Đã huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ); nếu kiêm nhiệm tuần tra an toàn thì huấn luyện nhóm 2 (48 giờ) (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
+      "Làm việc được với đơn vị quan trắc, nhà thầu xử lý chất thải và cơ quan quản lý môi trường địa phương."
+     ]
+    },
+    {
+     "code": "A8",
+     "title_vi": "Chuyên viên SKNN & Y tế",
+     "title_en": "Occupational Health & Emergency Response Specialist",
+     "count": 1,
+     "reports_to": "A1 Trưởng ban HSE",
+     "duty": "Y tế · PCCC · Cứu hộ · Diễn tập · Giám sát phòng khám EPC",
+     "scale_basis": "1 đầu mối; y tế thực thi do nhà thầu cung cấp; phụ trách Z5 mảng y tế/lưu trú cùng HR",
+     "groups": "Nhóm 7 · 9 · Z5 y tế",
+     "workload": "75% — 24 giờ/tuần",
+     "requirements": [
+      "Có trình độ chuyên môn y tế: bác sĩ, bác sĩ y tế dự phòng, cử nhân điều dưỡng, y sĩ hoặc điều dưỡng trung học (Thông tư 29/2021/TT-BYT).",
+      "Có chứng chỉ chứng nhận chuyên môn về y tế lao động (Thông tư 29/2021/TT-BYT).",
+      "Đã huấn luyện ATVSLĐ nhóm 5 (người làm công tác y tế): tối thiểu 16 giờ ATVSLĐ + tối thiểu 40 giờ chuyên môn y tế lao động, tổng 56 giờ (Nghị định 44/2016/NĐ-CP, Điều 17).",
+      "Ít nhất 2 năm làm y tế lao động hoặc y tế cơ sở; nắm vững khám sức khỏe, quan trắc môi trường lao động, sơ cứu và bệnh nghề nghiệp.",
+      "Giám sát được phòng khám và đội sơ cứu của nhà thầu; báo cáo sức khỏe định kỳ cho Trưởng ban HSE."
+     ]
+    },
+    {
+     "code": "A3",
+     "title_vi": "Kỹ sư An toàn quy trình",
+     "title_en": "Process Safety Engineer",
+     "count": 1,
+     "reports_to": "A1 Trưởng ban HSE",
+     "duty": "HAZOP · QRA · SIL · PSSR · MOC · BOG / rollover / RPT",
+     "scale_basis": "1 chuyên gia cho công nghệ LNG; GĐ3 PSSR → ~106% tải, cần tư vấn PSSR 120 triệu",
+     "groups": "Nhóm 5",
+     "workload": "69% — 22 giờ/tuần (GĐ2); GĐ3 ~106%",
+     "requirements": [
+      "Đại học kỹ thuật hóa dầu, hóa học, cơ khí hoặc tương đương.",
+      "Ít nhất 5 năm làm an toàn quy trình trong dầu khí, hóa chất hoặc LNG; đã tham gia HAZOP/LOPA.",
+      "Nắm vững HAZOP, QRA, SIL, PSSR, quản lý thay đổi (MOC) và rủi ro đặc thù LNG: BOG, rollover, RPT, rò rỉ lạnh sâu.",
+      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
+      "Đọc–viết tài liệu kỹ thuật tiếng Anh; làm việc được với EPC, tư vấn thiết kế và đơn vị thẩm định độc lập."
+     ]
+    },
+    {
+     "code": "A6",
+     "title_vi": "System & Assurance Lead",
+     "title_en": "System & Assurance Lead",
+     "count": 1,
+     "reports_to": "A1 Trưởng ban HSE",
+     "duty": "Hệ thống quản trị · Audit · Pháp lý · Tiền kiểm (NCR/CAPA → A10)",
+     "scale_basis": "1 người; độc lập tuyến báo cáo với khối hiện trường để bảo đảm tính khách quan của audit",
+     "groups": "Nhóm 1 · 12",
+     "workload": "84% — 27 giờ/tuần",
+     "requirements": [
+      "Đại học khối kỹ thuật hoặc quản trị hệ thống.",
+      "Ít nhất 5 năm làm HSE, trong đó ít nhất 3 năm xây dựng/vận hành hệ thống quản lý HSE hoặc audit HSE trên công trường.",
+      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016/NĐ-CP, Điều 36).",
+      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
+      "Nắm vững ISO 45001/ISO 14001, kỹ thuật audit, phân tích sự cố (nguyên nhân gốc) và quản lý quan sát an toàn; tiếng Anh đọc–viết tài liệu kỹ thuật.",
+      "Kỹ năng báo cáo độc lập cho Trưởng ban; không thuộc tuyến điều hành hiện trường để tránh xung đột lợi ích khi audit."
+     ]
+    },
+    {
+     "code": "A4",
+     "title_vi": "Control of Work & Interface Coordinator",
+     "title_en": "Control of Work & Interface Coordinator",
+     "count": 1,
+     "reports_to": "A2 Phó Trưởng ban HSE",
+     "duty": "Kiểm chứng PTW · SIMOPS · Giao diện · Không ký thay EPC",
+     "scale_basis": "1 người chuyên trách; chức năng không thể kiêm — Phó ban đã 89% tải, giao thêm thì lên 102%",
+     "groups": "Nhóm 3",
+     "workload": "92% — 29,5 giờ/tuần",
+     "requirements": [
+      "Đại học khối kỹ thuật (xây dựng, cơ khí, điện hoặc an toàn lao động).",
+      "Ít nhất 4 năm làm HSE trên công trường, trong đó ít nhất 2 năm trực tiếp vận hành hoặc kiểm chứng hệ thống giấy phép làm việc (PTW) và phối hợp thi công đồng thời (SIMOPS).",
+      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016/NĐ-CP, Điều 36).",
+      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
+      "Nắm vững quy trình PTW, JSA, quản lý interface giữa các gói thầu; đọc–hiểu biện pháp thi công và sơ đồ SIMOPS; tiếng Anh đọc–viết tài liệu kỹ thuật.",
+      "Kỹ năng chủ trì họp, ra quyết định dừng việc khi hệ thống PTW không bảo đảm; làm việc độc lập với EPC nhưng không ký thay EPC."
+     ]
+    },
+    {
+     "code": "B1",
+     "title_vi": "Trưởng khu LNG — Z2",
+     "title_en": "Zone HSE Lead — LNG (Z2)",
+     "count": 1,
+     "reports_to": "A2 Phó Trưởng ban HSE",
+     "duty": "Bồn 230.000 m³ · Tái hóa khí · Lạnh sâu · Không gian hạn chế",
+     "scale_basis": "1 người / Z2 + Z4 Bắc; nhóm hiện trường ~99% tải khi đủ 3 người",
+     "groups": "Nhóm 4 · Z2 + Z4 Bắc",
+     "workload": "~99% — 31,75 giờ/tuần (nhóm B1/B2/B3)",
+     "requirements": [
+      "Đại học khối kỹ thuật (xây dựng, cơ khí, hóa dầu hoặc điện).",
+      "Ít nhất 4 năm làm HSE trên công trường, trong đó ít nhất 2 năm giám sát hiện trường khu vực thi công.",
+      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016/NĐ-CP, Điều 36).",
+      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
+      "Nắm vững rủi ro đặc thù khu vực phụ trách (lạnh sâu, rò rỉ LNG, không gian hạn chế, nâng hạ siêu trường); quyền dừng việc tại khu vực; tiếng Anh giao tiếp kỹ thuật.",
+      "Được chỉ định bằng văn bản làm người thay thế Phó Trưởng ban khi Phó ban vắng; hoàn thành đào tạo chéo khu vực từ GĐ1."
+     ]
+    },
+    {
+     "code": "B2",
+     "title_vi": "Trưởng khu Nhà máy điện — Z3",
+     "title_en": "Zone HSE Lead — Power Plant (Z3)",
+     "count": 1,
+     "reports_to": "A2 Phó Trưởng ban HSE",
+     "duty": "Tuabin · HRSG · Điện cao thế · Nâng hạ · Thử áp",
+     "scale_basis": "1 người / Z3 + Z4 Nam; nhóm hiện trường ~99% tải khi đủ 3 người",
+     "groups": "Nhóm 4 · Z3 + Z4 Nam",
+     "workload": "~99% — 31,75 giờ/tuần (nhóm B1/B2/B3)",
+     "requirements": [
+      "Đại học khối kỹ thuật (xây dựng, cơ khí, hóa dầu hoặc điện).",
+      "Ít nhất 4 năm làm HSE trên công trường, trong đó ít nhất 2 năm giám sát hiện trường khu vực thi công.",
+      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016/NĐ-CP, Điều 36).",
+      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
+      "Nắm vững rủi ro đặc thù khu vực phụ trách (nâng hạ nặng, làm việc trên cao, điện cao thế, hàn cắt, thử áp); quyền dừng việc tại khu vực; tiếng Anh giao tiếp kỹ thuật.",
+      "Hoàn thành đào tạo chéo khu vực từ GĐ1 để thay thế B1 khi cần (chỉ khi đã đào tạo chéo)."
+     ]
+    },
+    {
+     "code": "B3",
+     "title_vi": "Trưởng khu Biển — Z1",
+     "title_en": "Zone HSE Lead — Marine (Z1)",
+     "count": 1,
+     "reports_to": "A2 Phó Trưởng ban HSE",
+     "duty": "Cảng biển · Nạo vét · Thi công trên mặt nước · + Z4 khi biển nghỉ đợt",
+     "scale_basis": "1 người / Z1 chuyên trách (+ Z4 khi biển nghỉ đợt); nhóm hiện trường ~99% tải khi đủ 3 người",
+     "groups": "Nhóm 4 · Z1 chuyên trách",
+     "workload": "~99% — 31,75 giờ/tuần (nhóm B1/B2/B3)",
+     "requirements": [
+      "Đại học khối kỹ thuật (xây dựng, cơ khí, hóa dầu hoặc điện).",
+      "Ít nhất 4 năm làm HSE trên công trường, trong đó ít nhất 2 năm giám sát hiện trường khu vực thi công.",
+      "Đáp ứng tiêu chuẩn người làm công tác ATVSLĐ chuyên trách (Nghị định 39/2016/NĐ-CP, Điều 36).",
+      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
+      "Nắm vững rủi ro đặc thù khu vực phụ trách (đuối nước, thời tiết xấu, thiết bị nổi, va chạm tàu, công việc trên biển); quyền dừng việc tại khu vực; tiếng Anh giao tiếp kỹ thuật.",
+      "Được tư vấn HSE hàng hải hỗ trợ khi cần (khung tư vấn ngoài); hoàn thành đào tạo chéo khu vực từ GĐ1."
+     ]
+    },
+    {
+     "code": "A9",
+     "title_vi": "Chuyên viên Đào tạo & Năng lực",
+     "title_en": "Training & Competency Specialist",
+     "count": 1,
+     "reports_to": "A6 System & Assurance Lead",
+     "duty": "Đào tạo nhập môn · Ma trận đào tạo · Hồ sơ năng lực",
+     "scale_basis": "1 người; tách khỏi hồ sơ/dữ liệu để không quá tải (thiết kế gốc gộp đào tạo + dữ liệu)",
+     "groups": "Nhóm 8",
+     "workload": "88% — 28 giờ/tuần",
+     "requirements": [
+      "Đại học sư phạm kỹ thuật, quản trị nhân lực hoặc khối kỹ thuật.",
+      "Ít nhất 3 năm tổ chức đào tạo an toàn hoặc đào tạo nghề trên công trường.",
+      "Đã huấn luyện ATVSLĐ nhóm 2 (tối thiểu 48 giờ); giấy chứng nhận còn hiệu lực 2 năm (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
+      "Nắm vững ma trận đào tạo 59 quy trình, 6 nhóm huấn luyện ATVSLĐ (Nghị định 44/2016/NĐ-CP) và phương pháp START, JSA.",
+      "Kỹ năng sư phạm: soạn bài giảng, đánh giá năng lực, quản lý hồ sơ đào tạo và thẻ an toàn của ~3.000 lao động luân chuyển."
+     ]
+    },
+    {
+     "code": "A10",
+     "title_vi": "Chuyên viên Hồ sơ & Dữ liệu",
+     "title_en": "Documents & Data Specialist",
+     "count": 1,
+     "reports_to": "A6 System & Assurance Lead",
+     "duty": "MDR · NCR/CAPA · KPI · Dashboard · Bàn giao",
+     "scale_basis": "1 người; tải 97% (31 giờ/tuần) — vị trí căng nhất sau hiện trường; gãy khi trên 100 giao dịch/tuần",
+     "groups": "Nhóm 12",
+     "workload": "97% — 31 giờ/tuần",
+     "requirements": [
+      "Đại học khối kỹ thuật, quản trị văn phòng hoặc tương đương; thành thạo tin học văn phòng và hệ thống quản lý tài liệu.",
+      "Ít nhất 2 năm quản lý hồ sơ/dữ liệu trên công trường hoặc dự án xây dựng.",
+      "Đã huấn luyện ATVSLĐ nhóm 4 (tối thiểu 16 giờ); nếu trực tiếp làm việc tại hiện trường thì huấn luyện nhóm 2 (48 giờ) (Nghị định 44/2016/NĐ-CP, sửa đổi bởi Nghị định 140/2018/NĐ-CP).",
+      "Nắm vững quy trình kiểm soát tài liệu, mã hóa hồ sơ, báo cáo KPI/TRIR và hệ thống quản lý dữ liệu HSE.",
+      "Kỹ năng tổ chức, chính xác với số liệu; làm việc được với DCC của BQLDA và EPC; tiếng Anh đọc–viết tài liệu."
+     ]
+    },
+    {
+     "code": "SEC",
+     "title_vi": "Security Coordinator",
+     "title_en": "Security Coordinator",
+     "count": 0,
+     "external": true,
+     "reports_to": "A1 Trưởng ban HSE",
+     "duty": "Quản trị an ninh toàn dự án · Kiểm soát ra vào · An ninh tài sản · Quyền dừng việc khi an ninh không bảo đảm",
+     "scale_basis": "Ngoài biên chế 12 người — dịch vụ BQLDA bố trí, 55 triệu/tháng × 36 tháng = 1.980 triệu; báo cáo trực tiếp Trưởng ban từ T1",
+     "workload": "91% — 29 giờ/tuần",
+     "requirements": [
+      "Tốt nghiệp khối an ninh, quân đội, công an hoặc quản trị rủi ro; ít nhất 5 năm làm quản lý an ninh dự án/công trường hoặc lực lượng bảo vệ chuyên nghiệp.",
+      "Nắm vững quản lý an ninh công trường: kiểm soát ra vào, an ninh tài sản, ứng phó xâm nhập, phối hợp cơ quan chức năng địa phương.",
+      "Được BQLDA bố trí và trả lương theo hợp đồng dịch vụ (55 triệu/tháng × 36 tháng); không nằm trong biên chế Ban HSE 12 người.",
+      "Báo cáo trực tiếp Trưởng ban HSE; có quyền dừng việc khi an ninh không bảo đảm; tiếng Anh giao tiếp.",
+      "Làm việc được với lực lượng bảo vệ thuê ngoài (lực lượng thi hành) và HR (quản lý khu lưu trú)."
+     ]
+    }
+   ]
+  },
+  "chartB1": {
+   "title": "HSSE theo khu vực — 3 trưởng khu vực (Phương án 1)",
+   "source": "S-000-1654-0001V Phụ lục 2; phạm vi dự án theo hồ sơ mời thầu",
+   "caption": "3 Trưởng khu vực (B1 · B2 · B3) — Z4 chia theo địa bàn, Z5 tách cho A8 + SEC",
+   "zones": [
+    {
+     "code": "Z1",
+     "name_vi": "Cảng & công trình biển",
+     "scope": "Bến cảng nhập LNG, đê chắn sóng ~1 km, nạo vét, thi công trên mặt nước",
+     "key_risks": [
+      "Đuối nước",
+      "Thời tiết xấu",
+      "Thiết bị nổi",
+      "Va chạm tàu"
+     ],
+     "owner_staff": {
+      "zone_lead": 1,
+      "site_officers": 0
+     },
+     "contractor_note": "Nhóm an toàn biển; PTW khu vực 1",
+     "staff": "Trưởng khu Biển B3 chuyên trách"
+    },
+    {
+     "code": "Z2",
+     "name_vi": "Kho chứa & tái hóa khí LNG",
+     "scope": "Bồn chứa LNG 230.000 m³, trạm tái hóa khí 1,2 triệu tấn/năm, đường ống LNG",
+     "key_risks": [
+      "Lạnh sâu (cryogenic)",
+      "Rò rỉ khí LNG",
+      "Không gian hạn chế",
+      "Nâng hạ siêu trường"
+     ],
+     "owner_staff": {
+      "zone_lead": 1,
+      "site_officers": 0
+     },
+     "contractor_note": "PTW khu vực 2; kiểm tra cơ khí/điện; giám sát nâng hạ; đội giàn giáo",
+     "staff": "Trưởng khu LNG B1 (Z2 + Z4 Bắc)"
+    },
+    {
+     "code": "Z3",
+     "name_vi": "Khối nhà máy điện",
+     "scope": "Tuabin khí, HRSG, tuabin hơi, nhà điều hành, trạm biến áp",
+     "key_risks": [
+      "Nâng hạ nặng",
+      "Làm việc trên cao",
+      "Điện cao thế",
+      "Hàn cắt, thử áp"
+     ],
+     "owner_staff": {
+      "zone_lead": 1,
+      "site_officers": 0
+     },
+     "contractor_note": "Kiểm tra cơ khí 2; kiểm tra điện 2; giám sát nâng hạ; kiểm tra giàn giáo",
+     "staff": "Trưởng khu Nhà máy điện B2 (Z3 + Z4 Nam)"
+    },
+    {
+     "code": "Z4",
+     "name_vi": "Hạ tầng, bãi tập kết & văn phòng",
+     "scope": "Bãi tập kết, kho bãi, đường nội bộ, trạm trộn bê tông, khu văn phòng",
+     "key_risks": [
+      "Giao thông nội bộ",
+      "Thiết bị di động",
+      "Va chạm xe–người"
+     ],
+     "owner_staff": {
+      "zone_lead": 0,
+      "site_officers": 0
+     },
+     "contractor_note": "Điều phối viên vận chuyển; giám sát giao thông",
+     "staff": "B1 · B2 · B3 chia theo địa bàn (A2 phân ranh giới tại họp SIMOPS)"
+    },
+    {
+     "code": "Z5",
+     "name_vi": "Khu lưu trú & cộng đồng",
+     "scope": "Khu nhà ở công nhân, nhà ăn, phòng khám, an ninh, quan hệ cộng đồng",
+     "key_risks": [
+      "Cháy khu ở",
+      "Vệ sinh, dịch bệnh",
+      "Khiếu nại cộng đồng"
+     ],
+     "owner_staff": {
+      "zone_lead": 0,
+      "site_officers": 0
+     },
+     "contractor_note": "Quản lý khu lưu trú; đội y tế phòng khám; đội an ninh",
+     "staff": "A8 + HR (y tế, lưu trú) · SEC (an ninh, tài sản)"
+    }
+   ],
+   "owner_zone_total": {
+    "zone_lead": 3,
+    "site_officers": 0,
+    "total": 3
+   },
+   "night_shift": "Phủ ca đêm: HSE EPC trực ca đêm + trực luân phiên A2 → B1 → B2 (mỗi người 1 tuần trong 3 tuần), bàn giao ca bằng văn bản; kiểm tra đột xuất ca đêm 2–3 lần/tuần do người trực thực hiện. Công việc ban đêm giảm tối đa (S-000-1654-0001V §4.6: công việc ban đêm được giảm thiểu tối đa; công việc nguy hiểm ngoài giờ ban ngày — cẩu, công việc trên biển — phải được phê duyệt riêng và tăng cường giám sát)."
+  },
+  "meeting1": "Cơ cấu họp & leo thang: Họp quản lý HSSE hàng tháng (Trưởng ban HSSE nhà thầu chủ trì, Ban HSE chủ đầu tư dự) · Họp HSSE hàng tuần (Ban HSE chủ đầu tư + EPC + nhà thầu phụ) · Họp SIMOPS hằng ngày (A4 chủ trì) · Họp START mỗi buổi sáng tại tổ đội · Đường leo thang sự cố: Cán bộ hiện trường → Trưởng khu vực → Phó Trưởng ban → Trưởng ban HSE → Giám đốc Dự án → Ban An toàn tổng (tập đoàn) → cơ quan chức năng.",
+  "nightShift1": "Phủ ca đêm: HSE EPC trực ca đêm + trực luân phiên A2 → B1 → B2 (mỗi người 1 tuần trong 3 tuần), bàn giao ca bằng văn bản; kiểm tra đột xuất ca đêm 2–3 lần/tuần do người trực thực hiện. Công việc ban đêm giảm tối đa (S-000-1654-0001V §4.6: công việc ban đêm được giảm thiểu tối đa; công việc nguy hiểm ngoài giờ ban ngày — cẩu, công việc trên biển — phải được phê duyệt riêng và tăng cường giám sát).",
+  "treeNote1": "Security Coordinator (ngoài biên chế, BQLDA bố trí — ô viền nét đứt) quản trị an ninh, báo cáo trực tiếp Trưởng ban HSE. EPC & nhà thầu phụ: đội HSSE thực thi ~60 người/ca (1 cán bộ / 50 công nhân — giả định, xác nhận bằng kế hoạch huy động EPC), do EPC trả lương, nằm trong giá thầu EPC — Ban HSE chủ đầu tư assurance / audit / dừng việc qua 3 Trưởng khu vực và Điều phối Control of Work.",
+  "roadmapNote1": "Nguyên tắc tăng quân (Tuyển 8 → 12 → 8): GĐ1 8 người (T1–T4, qua 2 đợt 4 → 8) → GĐ2 đủ 12 (T7) → GĐ3 giảm còn 8 (T31). Cán bộ HSSE của chủ đầu tư phải có huấn luyện ATVSLĐ nhóm 2 (cán bộ an toàn chuyên trách) theo Nghị định 44/2016/NĐ-CP — đây là yêu cầu pháp luật Việt Nam, không phải chứng chỉ quốc tế.",
+  "argument1": {
+   "title": "Lập luận trình bày — vì sao Phương án 1 hiệu quả nhất",
+   "answer60": "“Tôi tổ chức theo nguyên tắc chủ đầu tư bảo đảm, nhà thầu thực thi. Ban HSE của chủ đầu tư chỉ 12 người cho 3.000 công nhân ở cao điểm — tỉ lệ assurance 1:250 theo điểm neo BP Khazzan — vì lớp thực thi 1 cán bộ trên 50 công nhân nằm ở phía EPC, theo thông lệ tầng thi hành. Mỗi vị trí suy ra từ danh sách 56 đầu việc đã rà soát, tính tải theo Tần suất × Thời lượng; không vị trí nào thừa, không vị trí nào kiêm hai việc nặng. Một đầu mối Control of Work nối ngang 3 khu vực, và quyền dừng việc đi thẳng từ cán bộ hiện trường lên tôi, không qua tầng nấc.”",
+   "points": [
+    {
+     "title": "1. Suy ra từ đầu việc, không từ tỉ lệ.",
+     "body": "12 người không phải con số cắt cho gọn — mỗi vị trí gánh một nhóm đầu việc trong danh sách 56 đầu việc (12 nhóm) đã rà soát, tính tải theo Tần suất × Thời lượng với năng lực kế hoạch 32 giờ/tuần. Trưởng ban 48%, Phó ban 89%, Control of Work 92%, System Lead 84%, đào tạo 88%, hồ sơ 97%, hiện trường ~99%. Vị trí nào cũng có việc đủ đầy — không vị trí nào rảnh, không vị trí nào phải kiêm hai việc nặng."
+    },
+    {
+     "title": "2. Control of Work chuyên trách — chức năng không thể kiêm.",
+     "body": "SIMOPS hằng ngày và giao diện giữa các gói thầu (cảng, bồn chứa, nhà máy điện) là rủi ro giao thoa lớn nhất của dự án. A4 chuyên trách (92% tải) chủ trì họp SIMOPS, kiểm chứng hệ thống PTW và quản lý interface register. Nếu giao cho Phó ban đã 89% tải thì Phó ban lên 102% — quá tải ngay ở cao điểm, trước cả sự cố phát sinh."
+    },
+    {
+     "title": "3. An ninh có tên, có tuyến báo cáo, có ngân sách.",
+     "body": "Vị trí của Trưởng ban phụ trách cả an toàn và an ninh. Security Coordinator ngoài biên chế 12 người nhưng do BQLDA bố trí, báo cáo trực tiếp Trưởng ban, có quyền dừng việc khi an ninh không bảo đảm, ngân sách dịch vụ 55 triệu/tháng × 36 tháng = 1.980 triệu đã đưa vào tổng 39,5 tỷ. Thuê bảo vệ là lực lượng thi hành — quản trị an ninh là chức năng của chủ đầu tư, không thể bỏ trống."
+    },
+    {
+     "title": "4. Ngân sách nhất quán, không mâu thuẫn.",
+     "body": "Tổng 39,5 tỷ tách rõ: chi phí định kỳ 34,9 tỷ + chi phí một lần 1,1 tỷ + dự phòng 10% 3,6 tỷ. Tháng cao điểm 1.060 triệu trước dự phòng / 1.166 triệu gồm dự phòng; bình quân 1.098 triệu/tháng — nhỏ hơn tháng cao điểm gồm dự phòng nên nhất quán. Tiết kiệm 9,7 tỷ (−19,8%) so với thiết kế gốc 23 người (49,3 tỷ)."
+    }
+   ],
+   "qa": [
+    {
+     "q": "12 người có đủ giám sát 3.000 công nhân không?",
+     "a": "Giám sát trực tiếp của chủ đầu tư là 3 trưởng khu / 3.000 công nhân = 1:1.000 — đó là tầng assurance, không phải tầng thi hành. Tầng thi hành 1:50 nằm ở EPC (~60 người/ca, trong giá thầu). Không cộng hai lớp thành một tỉ lệ chung."
+    },
+    {
+     "q": "Hiện trường 3 người có quá tải không?",
+     "a": "Nhóm hiện trường ở ~99% tải kế hoạch khi đủ 3 người — không còn dư. Một người nghỉ phép thì tải lên 148,8%: phải huy động tư vấn giám sát dự phòng (khung đã ký, 300 triệu trong ngân sách) hoặc dời việc trọng yếu. Đây là rủi ro dư lớn nhất của phương án, ghi rõ chứ không giấu."
+    },
+    {
+     "q": "Sao không đưa Security Coordinator vào biên chế cho gọn?",
+     "a": "Đưa SEC vào biên chế thì phải bỏ A4 chuyên trách (trần 12 người) — và A4 là chức năng sống còn trên công trường nhiều gói thầu. SEC ngoài biên chế nhưng báo cáo trực tiếp Trưởng ban từ T1, có ngân sách riêng — đủ tên, tuyến báo cáo, quyền hạn, ngân sách."
+    },
+    {
+     "q": "Tỉ lệ 1:250 lấy từ đâu?",
+     "a": "Điểm neo duy nhất có nguồn công khai: BP Khazzan ~52 HSE chủ đầu tư / >13.000 công nhân ≈ 1:250. Co tuyến tính xuống 3.000 công nhân được ~12 người — đây là suy luận thiết kế, không phải chuẩn ngành; luật Việt Nam không quy định tỉ lệ nhân sự/công nhân."
+    }
+   ]
+  },
+  "budget1": {
+   "note": "Toàn bộ bảng dưới đây là ƯỚC TÍNH của người soạn (tháng 12/2026), chưa phải báo giá, chưa qua thẩm định của phòng tài chính hay nhà cung cấp. Đơn giá lương dùng lại y nguyên thiết kế gốc (mặt bằng lương HSE Việt Nam 2025–2026). Phần mềm/thiết bị/vận hành: giữ nguyên hạng mục, chỉ co theo số người hoặc giữ nguyên với hạng mục toàn công trường. Trước khi trình lãnh đạo, phải lấy báo giá thật tối thiểu 3 nhà cung cấp cho mỗi hạng mục lớn.",
+   "scope": "Phạm vi ngân sách này: chỉ tính đội bảo đảm của chủ đầu tư (Ban HSE, 12 người) + Security Coordinator ngoài biên chế (dịch vụ BQLDA bố trí, 55 triệu/tháng × 36 tháng = 1.980 triệu, đã đưa vào tổng 39,5 tỷ). Chi phí HSSE của EPC và nhà thầu phụ (đội thực thi ~60 người, phòng khám, xe cứu thương chính, PPE cho công nhân, giàn giáo, thiết bị thi công) nằm trong giá thầu EPC và không tính ở đây — đó là thông lệ: chủ đầu tư yêu cầu EPC bố trí trong hồ sơ mời thầu, rồi kiểm tra việc thực hiện.",
+   "personnel": [
+    {
+     "code": "A1",
+     "role": "Trưởng ban HSE",
+     "count": 1,
+     "unit": 75.0,
+     "total": 75.0,
+     "note": "Khoảng thị trường 60–90; giữ đơn giá cũ để so sánh đồng nhất"
+    },
+    {
+     "code": "A2",
+     "role": "Phó Trưởng ban HSE",
+     "count": 1,
+     "unit": 55.0,
+     "total": 55.0,
+     "note": "Tải 89% ở cao điểm (28,5 giờ/tuần); chức năng Control of Work không giao cho Phó ban vì đã 89% tải"
+    },
+    {
+     "code": "A3",
+     "role": "Kỹ sư An toàn quy trình",
+     "count": 1,
+     "unit": 55.0,
+     "total": 55.0,
+     "note": "Vị trí khan hiếm (LNG process safety), lương cao hơn mặt bằng kỹ sư thường; GĐ3 PSSR → ~106% tải, cần tư vấn PSSR"
+    },
+    {
+     "code": "A4",
+     "role": "Control of Work & Interface Coordinator",
+     "count": 1,
+     "unit": 45.0,
+     "total": 45.0,
+     "note": "Tải 92% (29,5 giờ/tuần); kiểm chứng hệ thống PTW, không ký thay EPC"
+    },
+    {
+     "code": "A6",
+     "role": "System & Assurance Lead",
+     "count": 1,
+     "unit": 55.0,
+     "total": 55.0,
+     "note": "Tải 84% (27 giờ/tuần); độc lập tuyến báo cáo với khối hiện trường"
+    },
+    {
+     "code": "A7",
+     "role": "Chuyên viên Môi trường",
+     "count": 1,
+     "unit": 40.0,
+     "total": 40.0,
+     "note": "Tải 66% (21 giờ/tuần)"
+    },
+    {
+     "code": "A8",
+     "role": "Chuyên viên SKNN & Y tế",
+     "count": 1,
+     "unit": 40.0,
+     "total": 40.0,
+     "note": "Tải 75% (24 giờ/tuần); phụ trách Z5 mảng y tế/lưu trú"
+    },
+    {
+     "code": "A9",
+     "role": "Chuyên viên Đào tạo & Năng lực",
+     "count": 1,
+     "unit": 35.0,
+     "total": 35.0,
+     "note": "Tải 88% (28 giờ/tuần)"
+    },
+    {
+     "code": "A10",
+     "role": "Chuyên viên Hồ sơ & Dữ liệu",
+     "count": 1,
+     "unit": 35.0,
+     "total": 35.0,
+     "note": "Tải 97% (31 giờ/tuần); gãy khi trên 100 giao dịch/tuần"
+    },
+    {
+     "code": "B1",
+     "role": "Trưởng khu LNG (Z2)",
+     "count": 1,
+     "unit": 40.0,
+     "total": 40.0,
+     "note": "Z2 + Z4 Bắc; Phó ban thay thế được chỉ định bằng văn bản"
+    },
+    {
+     "code": "B2",
+     "role": "Trưởng khu Nhà máy điện (Z3)",
+     "count": 1,
+     "unit": 40.0,
+     "total": 40.0,
+     "note": "Z3 + Z4 Nam"
+    },
+    {
+     "code": "B3",
+     "role": "Trưởng khu Biển (Z1)",
+     "count": 1,
+     "unit": 40.0,
+     "total": 40.0,
+     "note": "Z1 chuyên trách; hỗ trợ Z4 khi biển nghỉ đợt"
+    }
+   ],
+   "personnel_extra": {
+    "salary_total": 555.0,
+    "insurance": 114.0,
+    "allowance": 78.0
+   },
+   "personnel_total": 747,
+   "software": [
+    {
+     "item": "Nền tảng quản lý HSE (SaaS: sự cố, quan sát, audit, PTW điện tử, dashboard KPI)",
+     "qty": "1 hệ thống (12 tài khoản)",
+     "one_time": 150,
+     "monthly": 40,
+     "note": "Giữ nguyên (phí nền tảng chủ yếu cố định, không giảm theo số tài khoản)"
+    },
+    {
+     "item": "Nền tảng đào tạo trực tuyến (LMS)",
+     "qty": "1 hệ thống",
+     "one_time": 0,
+     "monthly": 5,
+     "note": "Giữ nguyên"
+    },
+    {
+     "item": "Bản quyền văn phòng + lưu trữ đám mây",
+     "qty": "12 tài khoản",
+     "one_time": 0,
+     "monthly": 6,
+     "note": "12 tài khoản × 0,5 triệu (thiết kế gốc: 23 × 0,5 = 12)"
+    },
+    {
+     "item": "Phần mềm dữ liệu quan trắc môi trường",
+     "qty": "1 hệ thống",
+     "one_time": 0,
+     "monthly": 3,
+     "note": "Giữ nguyên"
+    }
+   ],
+   "software_total": {
+    "one_time": 150,
+    "monthly": 54
+   },
+   "equipment": [
+    {
+     "item": "Máy đo khí đa chỉ tiêu cầm tay (O₂/LEL/CO/H₂S)",
+     "qty": "4 cái (3 trưởng khu + 1 dự phòng)",
+     "unit_price": 25,
+     "total": 100,
+     "note": "Thiết kế gốc: 6 cái = 150"
+    },
+    {
+     "item": "Máy đo bụi, ồn, nhiệt độ, độ ẩm",
+     "qty": "2 bộ",
+     "unit_price": 40,
+     "total": 80,
+     "note": "Giữ nguyên (nhiệm vụ quan trắc không đổi)"
+    },
+    {
+     "item": "PPE cho đội HSE",
+     "qty": "12 bộ",
+     "unit_price": 5,
+     "total": 60,
+     "note": "Thiết kế gốc: 23 bộ = 115"
+    },
+    {
+     "item": "Biển báo an toàn + rào chắn/barricade (đợt đầu)",
+     "qty": "1 đợt",
+     "unit_price": 200,
+     "total": 200,
+     "note": "Giữ nguyên (toàn công trường)"
+    },
+    {
+     "item": "Bộ đàm + trạm lặp sóng",
+     "qty": "13 máy + 1 trạm",
+     "unit_price": 3,
+     "total": 89,
+     "note": "Thiết kế gốc: 25 máy + 1 trạm = 125"
+    },
+    {
+     "item": "Máy khử rung tim tự động (AED)",
+     "qty": "5 cái",
+     "unit_price": 35,
+     "total": 175,
+     "note": "Giữ nguyên (5 vị trí toàn công trường)"
+    },
+    {
+     "item": "Camera giám sát khu vực trọng điểm",
+     "qty": "10 camera + đầu ghi",
+     "unit_price": 80,
+     "total": 80,
+     "note": "Giữ nguyên"
+    },
+    {
+     "item": "Drone khảo sát/giám sát",
+     "qty": "2 cái",
+     "unit_price": 30,
+     "total": 60,
+     "note": "Giữ nguyên"
+    },
+    {
+     "item": "Thiết bị đào tạo",
+     "qty": "1 bộ",
+     "unit_price": 30,
+     "total": 30,
+     "note": "Giữ nguyên"
+    },
+    {
+     "item": "Bình chữa cháy bổ sung + tủ PCCC",
+     "qty": "1 đợt",
+     "unit_price": 50,
+     "total": 50,
+     "note": "Giữ nguyên"
+    }
+   ],
+   "equipment_total": 924,
+   "operations": [
+    {
+     "item": "Thuê xe (2 xe bán tải/van + nhiên liệu)",
+     "monthly": 70,
+     "note": "Giữ nguyên (3 trưởng khu + Phó ban vẫn cần 2 xe cho 5 khu vực)"
+    },
+    {
+     "item": "Xe cứu thương trực 24/7 (thuê xe + lái xe)",
+     "monthly": 50,
+     "note": "Giữ nguyên (dự phòng ngoài xe của EPC)"
+    },
+    {
+     "item": "Thuê container văn phòng HSE + điện nước",
+     "monthly": 20,
+     "note": "Thiết kế gốc: 3 container = 30 → 2 container (văn phòng + đào tạo/kho PPE)"
+    },
+    {
+     "item": "Vật tư tiêu hao (PPE thay thế, vật tư y tế, in ấn)",
+     "monthly": 13,
+     "note": "Thiết kế gốc: 25 × 12/23 ≈ 13"
+    },
+    {
+     "item": "Quan trắc môi trường lao động định kỳ",
+     "monthly": 10,
+     "note": "Giữ nguyên (4 đợt/năm × ~30 triệu/đợt)"
+    },
+    {
+     "item": "Diễn tập ứng phó khẩn cấp",
+     "monthly": 7,
+     "note": "Giữ nguyên (4 đợt/năm × ~20 triệu/đợt)"
+    },
+    {
+     "item": "Đào tạo công nhân (nhập môn, START, nhắc lại)",
+     "monthly": 25,
+     "note": "Giữ nguyên (tính theo 3.000 lao động, không theo số người HSE)"
+    },
+    {
+     "item": "Hiệu chuẩn thiết bị đo",
+     "monthly": 3,
+     "note": "Thiết kế gốc: 5 × 4/6 máy đo khí ≈ 3"
+    },
+    {
+     "item": "Liên lạc (SIM, internet công trường)",
+     "monthly": 6,
+     "note": "Thiết kế gốc: 8 (ít SIM hơn)"
+    }
+   ],
+   "operations_total": 204,
+   "summary": {
+    "caption": "36 tháng · 39,5 tỷ (định kỳ 34,9 · một lần 1,1 · dự phòng 10% 3,6)",
+    "one_time": {
+     "software_setup": 150,
+     "equipment": 924,
+     "total": 1074
+    },
+    "monthly_peak": {
+     "personnel": 747,
+     "software": 54,
+     "operations": 204,
+     "services": 55,
+     "total": 1060
+    },
+    "phases": [
+     {
+      "phase": "GĐ1 — Huy động & chuẩn bị (T1–6)",
+      "total": 4272
+     },
+     {
+      "phase": "GĐ2 — Thi công chính / cao điểm (T7–30)",
+      "total": 25435
+     },
+     {
+      "phase": "GĐ3 — Chạy thử & bàn giao (T31–36)",
+      "total": 4746
+     }
+    ],
+    "lump": 420,
+    "total_36_months": 35946,
+    "contingency_10pct": 3595,
+    "total_with_contingency": 39541,
+    "note": "GĐ1 8 người (T1–6) 4.272 triệu; GĐ2 12 người (T7–30) 25.435 triệu; GĐ3 8 người (T31–36) 4.746 triệu; dịch vụ khoán gọn (tư vấn giám sát dự phòng + tư vấn PSSR) 420 triệu — cộng lại 34.873 triệu, chênh 1 triệu so với tổng định kỳ 34.872 triệu do làm tròn từng giai đoạn. Một lần 1.074 triệu. Tổng chưa dự phòng 35.946 triệu; dự phòng 10% 3.595 triệu; tổng cộng dự phòng 39.541 triệu."
+   },
+   "context": "39,5 tỷ / 57.524 tỷ tổng mức đầu tư ≈ 0,069%. Con số nhỏ vì đây chỉ là đội bảo đảm của chủ đầu tư; chi phí HSSE của EPC (đội thực thi ~60 người, phòng khám, PPE cho 3.000 công nhân, giàn giáo, thiết bị) nằm trong giá thầu EPC — thông lệ ngành thường chiếm 1–2% giá trị gói EPC. Tiết kiệm 9,7 tỷ (−19,8%) so với thiết kế gốc 23 người (49,3 tỷ). Không bao gồm trong ngân sách này: bảo hiểm dự án, chi phí khắc phục sự cố lớn, chi phí y tế điều trị dài hạn, tiền phạt/vi phạm, và chi phí vận hành sau bàn giao (đội HSE vận hành nhà máy là ngân sách khác)."
+  },
+  "roadmap1": [
+   {
+    "phase": "GĐ 0 — Một mình",
+    "time": "Trước T1 (~3 tháng)",
+    "context": "BQLDA mới lập; Trưởng ban HSE là người HSE đầu tiên",
+    "team": "1 người (chỉ Trưởng ban HSE) + SEC dịch vụ (BQLDA bố trí)",
+    "work": "Viết HSE Specification cho gói thầu EPC; xây tiêu chí tiền kiểm & chấm điểm HSE; lập hệ thống quản lý HSE của chủ đầu tư; chuẩn an ninh + hợp đồng bảo vệ; làm việc với cơ quan chức năng",
+    "workers": "0 (chưa có công trường)"
+   },
+   {
+    "phase": "GĐ 1a — Chuẩn bị (T1–T2)",
+    "time": "Tháng 1–2",
+    "context": "EPC trúng thầu, chuẩn bị huy động; san nền, làm đường, dựng lán trại",
+    "team": "4 người: A1, A2, A6, A3",
+    "work": "Điều hành chuẩn bị, xây hệ thống quản lý HSE, thẩm định thiết kế, tiền kiểm EPC",
+    "workers": "< 500"
+   },
+   {
+    "phase": "GĐ 1b — Chuẩn bị (T3–T4)",
+    "time": "Tháng 3–4",
+    "context": "Thi công biển/hạ tầng bắt đầu sớm",
+    "team": "8 người: + A9, A10, A7, B3",
+    "work": "Ma trận đào tạo, nền tảng dữ liệu, giấy phép môi trường, thi công biển/hạ tầng",
+    "workers": "< 500"
+   },
+   {
+    "phase": "GĐ 2 — Thi công chính / cao điểm",
+    "time": "Tháng 7–30 (24 tháng)",
+    "context": "5 khu vực cùng thi công; cẩu nặng, bồn chứa, tuabin; SIMOPS bắt đầu xuất hiện",
+    "team": "12 người: đủ biên chế Phương án 1",
+    "work": "Điều hành assurance toàn công trường; audit EPC hàng tháng/quý; kiểm tra đột xuất đêm/cuối tuần; chủ trì họp HSSE tuần/tháng; diễn tập khẩn cấp theo quý; báo cáo TRIR cho Giám đốc Dự án",
+    "workers": "~3.000 ở cao điểm"
+   },
+   {
+    "phase": "GĐ 3 — Chạy thử & bàn giao",
+    "time": "Tháng 31–36 (6 tháng)",
+    "context": "Chạy thử từng phần, SIMOPS mạnh (thi công cạnh hệ thống đã có khí/điện), bàn giao từng gói cho vận hành",
+    "team": "8 người: A1, A2, A4, A6, A7, A8, A10, A3 + tư vấn PSSR",
+    "work": "PSSR từng gói; PTW riêng cho SIMOPS; họp SIMOPS hằng ngày; nghiệm thu an toàn; đóng punch list; bàn giao hồ sơ HSE (as-built, HAZOP close-out, hồ sơ đào tạo) cho đội vận hành; viết Lessons Learned",
+    "workers": "Giảm dần 3.000 → ~500"
+   },
+   {
+    "phase": "Sau bàn giao",
+    "time": "Vận hành",
+    "context": "Nhà máy vận hành thương mại",
+    "team": "Chuyển giao cho đội HSE vận hành của nhà máy (ngân sách khác, không thuộc bảng này)",
+    "work": "Hỗ trợ chuyển đổi; đóng dự án",
+    "workers": "~200–300 nhân sự vận hành (tham chiếu: CELSE ~200; Thai Binh LNG ~300)"
+   }
+  ],
+  "sources1": [
+   {
+    "item": "Quy mô dự án 1.500 MW, vốn 57.524 tỷ, bồn 230.000 m³, tái hóa khí 1,2 triệu tấn/năm, đê chắn sóng ~1 km",
+    "level": "Đã kiểm chứng",
+    "source": "Hồ sơ mời thầu (qua báo cáo nghiên cứu 23/11/2026); Quy hoạch điện VIII điều chỉnh"
+   },
+   {
+    "item": "Sơ đồ tổ chức HSSE công trường & theo khu vực; vai trò HSSEM/HSSE SV; tỉ lệ sơ cứu 1:50; mục tiêu TRIR < 0,18; họp HSSE tháng/tuần; Ủy ban HSSE",
+    "level": "Đã kiểm chứng",
+    "source": "S-000-1654-0001V (Phụ lục 1, 2; §1.2, §4.6, §5, §6.4, §7.5); S-000-1654-0004V (§3, §5.3, §6)"
+   },
+   {
+    "item": "Vai trò chủ đầu tư: assurance, tiền kiểm, audit, quyền dừng việc; Nghị định 207/2026/NĐ-CP Điều 16 khoản 20",
+    "level": "Đã kiểm chứng",
+    "source": "Báo cáo nghiên cứu HSE Manager phía chủ đầu tư, 23/11/2026"
+   },
+   {
+    "item": "Lao động cao điểm: Nhơn Trạch 3&4 > 3.200 người; CELSE ~2.200; Thai Binh ~2.000; Lackawanna 900–1.200; Bison ~1.000; Engen ~1.000",
+    "level": "Đã kiểm chứng",
+    "source": "Báo Nhân Dân, Báo Đồng Nai, IDB Invest, VIR, ENR, Basin Electric, FTI Consulting (tra cứu web 08/12/2026)"
+   },
+   {
+    "item": "Tỉ lệ 1 cán bộ HSSE / 50 công nhân (thông lệ ngành); ASCE ~1:75; OSHA không quy định bắt buộc tỉ lệ này",
+    "level": "Đã kiểm chứng (là thông lệ, không phải luật)",
+    "source": "ADOSH CoP; HSE Plan Balikpapan; Hinze (2002); Evolution Safety Resources 2026"
+   },
+   {
+    "item": "Lao động cao điểm Nghi Sơn 3.000 người (khoảng 2.500–3.500); thời gian thi công 36 tháng",
+    "level": "Ước tính",
+    "source": "Suy ra từ bảng đối chiếu Mục 0.2 + phạm vi có bồn chứa trên bờ"
+   },
+   {
+    "item": "Biên chế Ban HSE 12 người; tỉ lệ assurance 1:250; giám sát trực tiếp 1:1.000",
+    "level": "Ước tính (quyết định thiết kế)",
+    "source": "Thiết kế của bản sơ đồ này, dựa trên danh sách 56 đầu việc đã rà soát + điểm neo BP Khazzan"
+   },
+   {
+    "item": "Toàn bộ đơn giá lương, phần mềm, thiết bị, vận hành; tổng ngân sách 39,5 tỷ (+10% dự phòng)",
+    "level": "Ước tính",
+    "source": "Mặt bằng thị trường 12/2026; phải lấy báo giá thật trước khi trình"
+   },
+   {
+    "item": "Kinh nghiệm Nguyễn Bá Thắng: Lọc hóa dầu Nghi Sơn — 42 nhà thầu, 3.500 lao động, 7+ triệu giờ không LTI",
+    "level": "Hồ sơ cá nhân (tự khai trên portfolio)",
+    "source": "Chưa kiểm chứng độc lập — chỉ dùng khi trình bày trước hội đồng"
+   }
+  ],
   "title": "Sơ đồ tổ chức HSSE",
   "updated": "12/2026",
   "author": "Nguyễn Bá Thắng",
