@@ -609,3 +609,18 @@ assert ".topbar .mode-toggle{display:none!important}" in _tpl, "mobile topbar mu
 assert ".topbar .mobile-menu-btn{width:auto" in _tpl and ".topbar .mobile-menu-btn span{white-space:nowrap}" in _tpl, "mobile Menu button must size to its full label (no clipping)"
 assert "pageintro" in _tpl, "v2 module ledes must sit behind a Giới thiệu label"
 print("PASS v2 design: orange-gradient CTA, group colours, robot Trợ lý AI fab, collapsed-by-default hero/cards/detail sections, mobile single appbar + menu; no content change (uiVersion kept)")
+
+# Portfolio premium theme (10/12/2026, theo phong cách portfolio cá nhân của anh
+# Thắng: cv-nguyen-ba-thang-portfolio.vercel.app) — giấy ấm #f3f1ea, mực navy
+# #102335, hổ phách #f4b63a, font Manrope/Space Grotesk/mono; theme sáng làm
+# mặc định (nút đổi theme vẫn giữ, bấm là về navy tối). Chỉ trình bày, không
+# đổi nội dung nên uiVersion không đổi.
+assert "fonts.googleapis.com/css2?family=Manrope" in _tpl and "Space+Grotesk" in _tpl, "portfolio fonts (Manrope + Space Grotesk) must be linked"
+assert 'content="#f3f1ea"' in _tpl, "portfolio theme-color must be the warm paper"
+assert "--bg:#f3f1ea" in _tpl and "--text:#102335" in _tpl and "--cta2:#f4b63a" in _tpl and "--accent:#a56f00" in _tpl, "portfolio paper tokens must be in the light theme"
+assert "--green:#1d7a4d" in _tpl and "--cyan:#0e7490" in _tpl, "portfolio group colours must have dark-on-paper variants"
+assert "localStorage.getItem('hse_theme')||'light'" in _tpl, "portfolio paper theme must be the default"
+assert ".hero-diagram{background:#081622" in _tpl, "portfolio hero schematic must sit in a dark #081622 block"
+assert "backdrop-filter:blur(10px)" in _tpl, "portfolio topbar must use backdrop blur"
+assert "@keyframes rise" in _tpl, "portfolio enter animation must be defined"
+print("PASS portfolio premium theme: warm paper #f3f1ea, navy ink #102335, amber #f4b63a, Manrope/Space Grotesk/mono, light by default, dark schematic block; no content change (uiVersion kept)")
