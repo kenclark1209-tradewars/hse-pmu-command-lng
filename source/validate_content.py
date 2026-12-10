@@ -618,14 +618,16 @@ print("PASS v2 design: orange-gradient CTA, group colours, robot Trợ lý AI fa
 
 # Portfolio premium theme (10/12/2026, theo phong cách portfolio cá nhân của anh
 # Thắng: cv-nguyen-ba-thang-portfolio.vercel.app) — giấy ấm #f3f1ea, mực navy
-# #102335, hổ phách #f4b63a, font Manrope/Space Grotesk/mono; theme sáng làm
-# mặc định (nút đổi theme vẫn giữ, bấm là về navy tối). Chỉ trình bày, không
-# đổi nội dung nên uiVersion không đổi.
+# #102335, hổ phách #f4b63a, font Manrope/Space Grotesk/mono. VÒNG 4
+# (10/12/2026): anh Thắng thích màu nền kiểu của ảnh nên theme tối navy đậm
+# #081622 làm mặc định; theme giấy sáng thành lựa chọn phụ qua nút đổi theme
+# (bấm là về giấy, toàn bộ override light vòng 1–3 giữ nguyên). Chỉ trình
+# bày, không đổi nội dung nên uiVersion không đổi.
 assert "fonts.googleapis.com/css2?family=Manrope" in _tpl and "Space+Grotesk" in _tpl, "portfolio fonts (Manrope + Space Grotesk) must be linked"
-assert 'content="#f3f1ea"' in _tpl, "portfolio theme-color must be the warm paper"
+assert 'content="#081622"' in _tpl, "portfolio theme-color must be the dark navy photo colour (dark is the default)"
 assert "--bg:#f3f1ea" in _tpl and "--text:#102335" in _tpl and "--cta2:#f4b63a" in _tpl and "--accent:#a56f00" in _tpl, "portfolio paper tokens must be in the light theme"
 assert "--green:#1d7a4d" in _tpl and "--cyan:#0e7490" in _tpl, "portfolio group colours must have dark-on-paper variants"
-assert "localStorage.getItem('hse_theme')||'light'" in _tpl, "portfolio paper theme must be the default"
+assert "localStorage.getItem('hse_theme')||'dark'" in _tpl, "portfolio navy-dark theme must be the default"
 assert "thang-hero-industrial-sheq.jpg" in _tpl and "linear-gradient(90deg,#07141ff2,#07141fbf 38%,#07141f38 75%)" in _tpl, "portfolio hero photo + exact desktop gradient must be the hero background"
 assert "background-position:62% 50%" in _tpl and "linear-gradient(90deg,#07141ff0,#07141f9e)" in _tpl, "portfolio mobile hero must use 62% position + darker gradient"
 assert ".hero-diagram{background-color:#081622;background-image:linear-gradient(90deg,#081622cc,#081622de),url(https://raw.githubusercontent.com/kenclark1209-tradewars/nguyen-ba-thang-portfolio-assets/main/thang-blueprint-texture.jpg)" in _tpl, "portfolio hero schematic must sit on the blueprint texture"
@@ -634,7 +636,7 @@ assert "thang-control-mark.png" in _tpl and ".coverage-card::after" in _tpl and 
 assert "background-color:#07141f" in _tpl, "portfolio hero must have a dark fallback colour when the photo cannot load"
 assert "backdrop-filter:blur(10px)" in _tpl, "portfolio topbar must use backdrop blur"
 assert "@keyframes rise" in _tpl, "portfolio enter animation must be defined"
-print("PASS portfolio premium theme: warm paper #f3f1ea, navy ink #102335, amber #f4b63a, Manrope/Space Grotesk/mono, light by default, dark schematic block; no content change (uiVersion kept)")
+print("PASS portfolio premium theme: warm paper #f3f1ea, navy ink #102335, amber #f4b63a, Manrope/Space Grotesk/mono, dark navy #081622 by default (paper light on toggle), dark schematic block; no content change (uiVersion kept)")
 
 # Background thật portfolio — vòng 2 (10/12/2026): anh Thắng chê vòng 1 chưa
 # sang ("Background đâu?") — vòng 1 chỉ đổi màu nền phẳng + lưới CSS; cái làm
@@ -666,3 +668,22 @@ print("PASS portfolio real backgrounds (round 2): hero refinery photo + exact po
 assert ':root[data-theme="light"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url(https://raw.githubusercontent.com/kenclark1209-tradewars/nguyen-ba-thang-portfolio-assets/main/thang-blueprint-texture.jpg);background-size:cover;background-position:50% 50%;background-repeat:no-repeat;opacity:.45;filter:invert(1)}' in _tpl, "round-3 full-page blueprint watermark must be a fixed light-theme body::before with the inverted texture at opacity .45"
 assert 'body::before{display:none!important}' in _tpl, "round-3 watermark must be hidden when printing"
 print("PASS portfolio full-page blueprint background (round 3): fixed inverted texture at opacity .45 across the whole light-theme page; no content change (uiVersion kept)")
+
+# Nền navy đậm phủ toàn app — VÒNG 4 (10/12/2026): anh Thắng thích màu nền
+# kiểu của ảnh (navy đậm #081622 của ảnh blueprint + ảnh hero) và muốn phủ
+# toàn app (anh đã cho phép bằng lời thường 12:40). Token theme tối (khối V5
+# :root) viết lại bằng màu ảnh: nền #081622, panel #102335/#102b40/#16324a,
+# chữ giấy #f3f1ea, nhấn duy nhất hổ phách #f4b63a; CTA giữ gradient
+# #FF7A18 → #f4b63a. Lớp body::before texture blueprint KHÔNG đảo màu cho
+# theme tối (scope :root:not([data-theme="light"]) để background-color
+# #081622 không rò sang theme sáng; lớp phủ #081622b3→#081622c2 nhạt hơn
+# portfolio để texture thấy rõ hơn). Mặc định đổi sang tối; theme giấy sáng
+# vẫn đầy đủ (override light vòng 1–3 giữ nguyên) và bật được qua nút đổi
+# theme. --accent đổi teal→hổ phách nên nhóm mindmap "Lãnh đạo Ban HSE"
+# trùng màu nhóm "Ngân sách & nhân lực" (cả hai #f4b63a) — nhóm ngân sách
+# tách sang cam #FF8A3D ở theme tối để 5 nhóm vẫn phân biệt được.
+assert ":root{--bg:#081622;--panel:#102335;--panel2:#102b40;--panel3:#16324a;--line:#2b4258;--text:#f3f1ea;--muted:#a9c3d1;--faint:#7e93ac;--accent:#f4b63a;--accent2:#60A5FA;--amber:#f4b63a;--red:#FF5C5C;--purple:#A78BFA;--green:#34D399;--cyan:#22D3EE;--cta1:#FF7A18;--cta2:#f4b63a;--cta-text:#221303" in _tpl, "round-4 dark tokens must use the photo navy #081622 with paper text #f3f1ea and a single amber accent #f4b63a"
+assert ':root:not([data-theme="light"]) body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:#081622;background-image:linear-gradient(90deg,#081622b3,#081622c2),url(https://raw.githubusercontent.com/kenclark1209-tradewars/nguyen-ba-thang-portfolio-assets/main/thang-blueprint-texture.jpg);background-size:cover;background-position:50% 50%;background-repeat:no-repeat}' in _tpl, "round-4 dark full-page blueprint must be a fixed non-inverted body::before scoped away from the light theme"
+assert ':root:not([data-theme="light"]) .mm-leg-budget i{background:#FF8A3D}' in _tpl and ':root:not([data-theme="light"]) .mm-node.budget{--mmc:#FF8A3D;border-color:#FF8A3D}' in _tpl, "round-4 budget family must be orange in the dark theme so it stays distinct from the amber lead family"
+assert "--bg:#f3f1ea" in _tpl and "--text:#102335" in _tpl, "round-4 light paper theme must remain fully available on toggle"
+print("PASS navy-dark full app (round 4): dark tokens #081622/#f3f1ea/amber #f4b63a, fixed non-inverted blueprint texture across the whole dark page, dark by default, paper light on toggle, budget family orange to stay distinct; no content change (uiVersion kept)")
