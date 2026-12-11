@@ -88,6 +88,20 @@
     if (core && core.canonicalIncidentType) return core.canonicalIncidentType(i);
     return String((i && i.type) || '').trim().toUpperCase();
   }
+  /* Thẩm quyền mô phỏng một nguồn với WsCore: GUEST chỉ đọc (khai role khác
+     không nâng quyền); vai thường khai role khác vai mô phỏng là spoof; chỉ
+     A1 quản trị workspace được ghi nhận thay vai. */
+  function actorGuard(state, role, actionLabel) {
+    var current = (state && state.currentRole) || '';
+    if (current === 'GUEST')
+      return { ok: false, blocked: true, code: 'ROLE_NOT_AUTHORIZED',
+        reason: 'Khách xem (GUEST) chỉ đọc — không được ' + (actionLabel || 'thực hiện thao tác')
+          + (role && role !== 'GUEST' ? ' (khai vai "' + role + '" không nâng quyền được)' : '') + '.' };
+    if (role && current && role !== current && current !== 'A1')
+      return { ok: false, blocked: true, code: 'ACTOR_SPOOF',
+        reason: 'Vai khai "' + role + '" không trùng vai đang mô phỏng "' + current + '" — không thao tác thay vai khác.' };
+    return null;
+  }
   function findStopWork(state, id) {
     return (state.stopWorks || []).find(function (s) { return s.id === id; }) || null;
   }
@@ -215,7 +229,15 @@
     if (contractor && contractor.doNotUse === true) return { blocked: true, code: 'DO_NOT_USE', reason: 'Nhà thầu ' + contractor.id + ' đang Do Not Use chính thức — không cấp PTW/EA.' };
     var lc = norm(contract.lifecycleState || '');
     if (lc === 'tam dinh chi') return { blocked: true, code: 'CONTRACT_SUSPENDED', reason: 'Hợp đồng ' + contract.id + ' đang Tạm đình chỉ — không cấp PTW/EA việc mới.' };
-    if (lc === 'da dong hop dong') return { blocked: true, code: 'CONTRACT_CLOSED', reason: 'Hợp đồng ' + contract.id + ' đã đóng — không cấp PTW/EA việc mới.' };
+    if (lc === 'da dong hop dong' || lc === 'da dong' || lc === 'da hoan thanh' || contract.archived)
+      return { blocked: true, code: 'CONTRACT_CLOSED', reason: 'Hợp đồng ' + contract.id + ' đã đóng/hoàn thành/lưu trữ — không cấp PTW/EA việc mới.' };
+    var openFat = (state.incidents || []).filter(function (i) {
+      return i && i.contractId === contract.id && incidentType(i) === 'FAT'
+        && !/da dong|hoan thanh|closed/.test(norm(i.status || '')) && i.responseClosed !== true && !i.closedAt;
+    });
+    if (openFat.length) return { blocked: true, code: 'FAT_RESPONSE_OPEN',
+      reason: 'Sự cố tử vong đang mở/đang ứng phó (' + openFat.map(function (i) { return i.id; }).join(', ')
+        + ') — giữ phạm vi liên quan chờ điều tra + quyết định cấp có thẩm quyền; FAT lịch sử đã đóng không tự đình chỉ toàn bộ.' };
     if (lc === 'dang rut quan') return { blocked: true, code: 'CONTRACT_DEMOBILISING', reason: 'Hợp đồng ' + contract.id + ' đang rút quân — không cấp PTW/EA việc mới ngoài phạm vi rút quân đã duyệt.' };
     if (contract.incidentHold) return { blocked: true, code: 'INCIDENT_HOLD', reason: 'Hợp đồng ' + contract.id + ' đang bị giữ phạm vi do sự cố nghiêm trọng — chờ quyết định A1.' };
     return { blocked: false };
@@ -317,10 +339,16 @@
       return x.zone === job.zone && isStopWorkOpen(x);
     });
     var degB = degradedBlock(state, job.zone, opts);
-    add('G4-4 Kiểm soát trọng yếu hiệu lực trong khu vực', !ccBad.length && !degB.blocked && !swZone.length,
+    var coreCc = wsCore();
+    var ccUnverified = coreCc && coreCc.ccWorkBlockers
+      ? coreCc.ccWorkBlockers(state, (state.criticalControls || []).filter(function (c) { return c.zone === job.zone; }))
+          .filter(function (c) { return !isCcBlocking(c); })
+      : [];
+    add('G4-4 Kiểm soát trọng yếu hiệu lực trong khu vực', !ccBad.length && !degB.blocked && !swZone.length && !ccUnverified.length,
       ccBad.length ? ('mất hiệu lực: ' + ccBad.map(function (c) { return c.id; }).join(', '))
         : (swZone.length ? ('còn Stop Work đang mở: ' + swZone.map(function (x) { return x.id; }).join(', '))
-        : (degB.blocked ? degB.reason : '')));
+        : (degB.blocked ? degB.reason
+        : (ccUnverified.length ? ('CC bắt buộc chưa xác minh/suy giảm: ' + ccUnverified.map(function (c) { return c.id + ' (' + c.status + ')'; }).join(', ')) : ''))));
     var coreInd = wsCore();
     var noInd = (state.workers || []).filter(function (w) {
       if (w.contractId !== job.contractId) return false;
@@ -445,6 +473,7 @@
   }
 
   function liftStopWork(state, role, stopWorkId, opts) {
+    var _ag = actorGuard(state, role, 'gỡ Stop Work'); if (_ag) return _ag;
     opts = opts || {};
     var sw = findStopWork(state, stopWorkId);
     if (!sw) return { ok: false, code: 'NOT_FOUND', reason: 'Không tìm thấy lệnh Stop Work ' + stopWorkId + '.' };
@@ -550,6 +579,7 @@
   }
 
   function liftStopWorkFlow(state, role, stopWorkId, opts) {
+    var _ag = actorGuard(state, role, 'gỡ Stop Work'); if (_ag) return _ag;
     opts = opts || {};
     var done = [];
     // Kiểm tra tiên quyết của bước 3/4 TRƯỚC khi đổi bất kỳ trạng thái nào:
@@ -651,6 +681,7 @@
   // Stop Work mở, CC mất hiệu lực/suy giảm không biện pháp bù, ERW thiếu nguồn
   // lực, gate G3/G4, hạn hiệu lực, xung đột SIMOPS, 7 điều kiện G4 từng việc.
   function issuePTW(state, role, ptw, opts) {
+    var _ag = actorGuard(state, role, 'cấp PTW'); if (_ag) return _ag;
     opts = opts || {};
     var code = roleCode(role, opts);
     if (code !== 'EPC') {
@@ -856,6 +887,8 @@
   // sau đánh giá ban đầu (HSE-012).
   function handleFatalIncident(state, incidentId, opts) {
     opts = opts || {};
+    var _agf = actorGuard(state, opts.actor || opts.role, 'xử lý sự cố tử vong'); if (_agf) return _agf;
+    opts = opts || {};
     var actor = roleCode(opts.actor || opts.role, opts) || state.currentRole;
     if (['A1', 'A2', 'A8'].indexOf(actor) < 0) {
       return { ok: false, code: 'ROLE_NOT_AUTHORIZED', reason: (actor || '(không rõ vai trò)') + ' không có thẩm quyền kích hoạt ứng phó sự cố nghiêm trọng (A1/A2/A8 theo phân công ứng cứu). Vai "Khách xem" chỉ đọc.' };
@@ -920,6 +953,7 @@
     return { ok: true, code: 'OK', reason: capaId + ' đã chuyển sang "Chờ xác minh hiệu quả" — chờ A6 xác minh mới được đóng.', changed: true };
   }
   function verifyCapa(state, role, capaId, opts) {
+    var _ag = actorGuard(state, role, 'xác minh CAPA'); if (_ag) return _ag;
     opts = opts || {};
     var code = roleCode(role, opts);
     if (code !== 'A6' && code !== 'A1') {
@@ -943,6 +977,7 @@
     return { ok: true, code: 'OK', reason: capaId + ' đã được xác minh hiệu quả và đóng.', changed: true };
   }
   function closeNCR(state, role, ncrId, opts) {
+    var _ag = actorGuard(state, role, 'đóng NCR'); if (_ag) return _ag;
     opts = opts || {};
     var code = roleCode(role, opts);
     if (code !== 'A6' && code !== 'A1') {
@@ -1020,6 +1055,7 @@
 
   // ---------- Xử lý tình huống SIMOPS / điểm thiếu hụt ERW (Giai đoạn 2) ----------
   function resolveSimopsScenario(state, role, scenarioId, resolution, opts) {
+    var _ag = actorGuard(state, role, 'xử lý SIMOPS'); if (_ag) return _ag;
     opts = opts || {};
     var code = roleCode(role, opts);
     if (code !== 'A4' && code !== 'A2') {
@@ -1095,6 +1131,7 @@
       reason: 'Đã xử lý ' + scenarioId + ': ' + resolution + (affected.length ? ' (PTW tác động: ' + affected.join(', ') + ')' : '') + (conflictsBefore !== null ? '. Cặp xung đột tính lại: ' + conflictsBefore + ' → ' + conflictsAfter + '.' : '.') };
   }
   function resolveErwGap(state, role, gapId, opts) {
+    var _ag = actorGuard(state, role, 'đóng khoảng trống ứng cứu'); if (_ag) return _ag;
     opts = opts || {};
     var code = roleCode(role, opts);
     if (code !== 'A8' && code !== 'A1') {
@@ -1172,6 +1209,7 @@
   }
 
   function requestExecutionAuthorization(state, role, workPlanId, opts) {
+    var _ag = actorGuard(state, role, 'cho phép bắt đầu công việc'); if (_ag) return _ag;
     opts = opts || {};
     var code = roleCode(role, opts);
     var wp = (state.workPlans || []).find(function (w) { return w.id === workPlanId; });

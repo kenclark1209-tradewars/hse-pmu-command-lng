@@ -165,7 +165,8 @@
       hsseTeam: HSSE_TEMPLATE.map(function (r) {
         return { code: r[0], role: r[1], name: '', note: 'Mẫu thiết kế đề xuất (V4-A) — chưa bố trí thực tế' };
       }),
-      contractors: [], packages: [], contracts: [], contractAddenda: [], relationships: [],
+      schemaRev: 2,
+      contractors: [], packages: [], participations: [], contracts: [], contractAddenda: [], relationships: [],
       prequalifications: [], scorecardCompany: [], gates: [], gateAssessments: [], gateItems: [],
       workPlans: [], executionAuthorizations: [], tasks: [], shifts: [], workerAssignments: [],
       ptw: [], ptwClosed: [], ptwOtherSamples: [], criticalControls: [], controlVerifications: [],
@@ -197,6 +198,46 @@
     st.auditLog.push({ ts: now, snapshotTs: now, machineTs: now, actor: st.currentRole || 'A1', action: action, detail: detail || '' });
   }
   function find(arr, id) { return (arr || []).find(function (x) { return x.id === id; }) || null; }
+  /* ===== THẨM QUYỀN MÔ PHỎNG MỘT NGUỒN (Final Release Blocker) =====
+     Vai hiệu lực = st.currentRole (vai đang mô phỏng). Actor truyền vào chỉ được
+     TRÙNG vai hiện tại — truyền actor khác là spoof, bị chặn ở tầng rules.
+     GUEST chỉ đọc: mọi mutator workspace bị chặn. Thiếu actor không mặc định
+     A2/A1: dùng vai hiện tại và kiểm tra vai đó có thẩm quyền hay không. */
+  var ROLE_CODES = ['A1','A2','A3','A4','A6','A7','A8','A9','A10','B1','B2','B3','SEC','EPC','contract-authority','GĐDA','GUEST'];
+  function actorRoleOf(v) {
+    var t = String(v == null ? '' : v).trim();
+    if (!t) return '';
+    for (var i = 0; i < ROLE_CODES.length; i++) {
+      var r = ROLE_CODES[i];
+      if (t === r || t.indexOf(r + ' ') === 0 || t.indexOf(r + '—') === 0 || t.indexOf(r + '-') === 0
+          || t.indexOf(r + '·') === 0 || t.indexOf(r + ':') === 0) return r;
+    }
+    return '';
+  }
+  function assertActor(st, opts, allowed, actionLabel) {
+    opts = opts || {};
+    var current = (st && st.currentRole) || '';
+    if (!current || ROLE_CODES.indexOf(current) < 0)
+      return { ok: false, blocked: true, code: 'ROLE_NOT_AUTHORIZED',
+        error: 'Chưa xác định vai trò mô phỏng hợp lệ — không thực hiện ' + (actionLabel || 'thao tác') + '.' };
+    var claimed = actorRoleOf(opts.actor || opts.actorRole || opts.role || '');
+    if (current === 'GUEST')
+      return { ok: false, blocked: true, code: 'ROLE_NOT_AUTHORIZED',
+        error: 'Khách xem (GUEST) chỉ đọc — không được ' + (actionLabel || 'thay đổi dữ liệu')
+          + (claimed ? ' (khai actor "' + claimed + '" không nâng quyền được)' : '') + '.' };
+    /* Chống spoof: chỉ A1 (quản trị workspace cá nhân) được ghi nhận hành động
+       thay vai khác; vai thường khai actor khác vai mô phỏng là spoof. */
+    if (claimed && claimed !== current && current !== 'A1')
+      return { ok: false, blocked: true, code: 'ACTOR_SPOOF',
+        error: 'Actor khai "' + claimed + '" không trùng vai đang mô phỏng "' + current
+          + '" — không thao tác thay vai khác. Hãy đổi vai mô phỏng rồi thực hiện lại.' };
+    var effective = claimed || current;
+    if (allowed && allowed.length && allowed.indexOf(effective) < 0)
+      return { ok: false, blocked: true, code: 'ROLE_NOT_AUTHORIZED',
+        error: 'Vai ' + effective + ' không có thẩm quyền ' + (actionLabel || 'thực hiện thao tác này')
+          + ' (thẩm quyền: ' + allowed.join('/') + ').' };
+    return null;
+  }
   var FIELD_LABELS_VI = { name: 'Tên pháp nhân', contractorId: 'Nhà thầu', contractId: 'Hợp đồng',
     title: 'Tên/tiêu đề', reason: 'Lý do', code: 'Mã', catalogueCode: 'Mã yêu cầu hồ sơ',
     hoursWorked: 'Số giờ công', taxCode: 'Mã số thuế', contactEmail: 'Email liên hệ' };
@@ -212,6 +253,7 @@
     'Đạt tiền kiểm — chờ hồ sơ huy động', 'Đang huy động', 'Đang thi công',
     'Tạm dừng', 'Đã hoàn thành hợp đồng', 'Đã lưu trữ'];
   function addContractor(st, data) {
+    var _g = assertActor(st, (typeof opts !== 'undefined' ? opts : (typeof data !== 'undefined' ? data : {})), null, 'tạo nhà thầu'); if (_g) return _g;
     data = data || {};
     var bad = reqFields(data, ['name']); if (bad) return bad;
     if (data.contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.contactEmail).trim()))
@@ -232,6 +274,7 @@
     return { ok: true, contractor: c, nextSteps: ['Tạo gói thầu/hợp đồng', 'Thiết lập danh mục hồ sơ theo hợp đồng', 'Tiền kiểm (G1)', 'Readiness huy động (G3)'] };
   }
   function updateContractor(st, id, patch) {
+    var _g = assertActor(st, (typeof opts !== 'undefined' ? opts : (typeof data !== 'undefined' ? data : {})), null, 'sửa nhà thầu'); if (_g) return _g;
     patch = patch || {};
     var c = find(st.contractors, id); if (!c) return { ok: false, error: 'Không tìm thấy nhà thầu ' + id };
     if (patch.name !== undefined && !String(patch.name).trim())
@@ -254,6 +297,7 @@
     return { ok: true, contractor: c };
   }
   function archiveContractor(st, id, archived) {
+    var _g = assertActor(st, (typeof opts !== 'undefined' ? opts : (typeof data !== 'undefined' ? data : {})), null, 'lưu trữ nhà thầu'); if (_g) return _g;
     var c = find(st.contractors, id); if (!c) return { ok: false, error: 'Không tìm thấy nhà thầu ' + id };
     c.archived = archived !== false;
     c.status = c.archived ? 'Đã lưu trữ' : 'Mới đăng ký — chưa đánh giá';
@@ -269,10 +313,13 @@
     });
   }
   function addPackage(st, data) {
+    var _g = assertActor(st, (typeof opts !== 'undefined' ? opts : (typeof data !== 'undefined' ? data : {})), null, 'tạo gói thầu'); if (_g) return _g;
     data = data || {}; var bad = reqFields(data, ['name']); if (bad) return bad;
     var badPkgDate = badDateField(data, ['plannedStart', 'plannedEnd']); if (badPkgDate) return badPkgDate;
     var p = { id: (data.code || '').trim() || uid('GT'), name: data.name.trim(), scope: data.scope || '',
       zone: data.zone || '', mode: data.mode || 'Mode 2',
+      profile: normalizeProfile(data.profile || data),
+      plannedWorkers: Number(data.plannedWorkers) || 0, plannedEquipment: Number(data.plannedEquipment) || 0,
       status: ['Dự kiến — chưa trao thầu', 'Đang đấu thầu', 'Đã trao thầu', 'Đã hủy'].indexOf(data.status) >= 0
         ? data.status : 'Dự kiến — chưa trao thầu',
       plannedStart: data.plannedStart || '', plannedEnd: data.plannedEnd || '', createdAt: new Date().toISOString() };
@@ -280,23 +327,100 @@
     st.packages.push(p); log(st, 'package-created', 'Gói thầu dự kiến ' + p.id + ' — ' + p.name);
     return { ok: true, package: p };
   }
-  function instantiateRequirements(st, contract) {
+  function normalizeProfile(profile) {
+    profile = profile || {};
+    function arr(v) { return Array.isArray(v) ? v.map(String).filter(Boolean)
+      : String(v || '').split(/[,;]/).map(function (x) { return x.trim(); }).filter(Boolean); }
+    return { contractorType: profile.contractorType || profile.type || '',
+      workTypes: arr(profile.workTypes || profile.workType), roles: arr(profile.roles || profile.role),
+      equipmentTypes: arr(profile.equipmentTypes || profile.equipmentType),
+      zone: profile.zone || '', risks: arr(profile.risks || profile.risk),
+      phase: profile.phase || '', includeCodes: arr(profile.includeCodes),
+      excludeCodes: arr(profile.excludeCodes) };
+  }
+  function profileTokens(profile) {
+    profile = normalizeProfile(profile);
+    return [profile.contractorType, profile.zone, profile.phase]
+      .concat(profile.workTypes, profile.roles, profile.equipmentTypes, profile.risks)
+      .map(function (x) { return norm(x); }).filter(function (x) { return x.length >= 3; });
+  }
+  function profileIsEmpty(profile) { return profileTokens(profile).length === 0; }
+  /* 127 yêu cầu là danh mục MẪU: áp dụng theo loại hợp đồng/công việc/rủi ro/
+     nghĩa vụ phê duyệt. Không có profile = áp dụng toàn bộ (grandfather dữ liệu
+     cũ + hợp đồng tạo không khai phạm vi). Có profile: mục conditional thường
+     chỉ áp dụng khi khớp phạm vi hoặc được chọn tường minh; mục LAW/khóa cứng
+     luôn giữ để không tắt nghĩa vụ pháp luật bằng cách khai profile hẹp. */
+  function catalogueApplicable(cat, profile) {
+    profile = normalizeProfile(profile);
+    if (profile.excludeCodes.indexOf(cat.code) >= 0 && cat.obligation !== 'law' && !cat.hardGate) return false;
+    if (profile.includeCodes.indexOf(cat.code) >= 0) return true;
+    if (profileIsEmpty(profile)) return true;
+    /* Loại nhà thầu: catalogue ghi contractorTypes[] cho từng yêu cầu. */
+    var typeKey = norm(profile.contractorType || '');
+    if (typeKey && Array.isArray(cat.contractorTypes) && cat.contractorTypes.length) {
+      var typesNorm = cat.contractorTypes.map(function (t) { return norm(t); }).join(' | ');
+      var typeMatches = (typeKey.indexOf('epc') >= 0 && typesNorm.indexOf('epc') >= 0)
+        || (typeKey.indexOf('thau phu') >= 0 && typesNorm.indexOf('thau phu') >= 0)
+        || (typeKey.indexOf('dich vu') >= 0 && typesNorm.indexOf('dich vu') >= 0)
+        || ((typeKey.indexOf('vat tu') >= 0 || typeKey.indexOf('thiet bi') >= 0)
+            && typesNorm.indexOf('vat tu') >= 0)
+        || (typeKey.indexOf('tu van') >= 0 && typesNorm.indexOf('tu van') >= 0)
+        || typesNorm.indexOf(typeKey) >= 0;
+      if (!typeMatches) return false;
+    }
+    /* Phạm vi có điều kiện ("khi áp dụng/nếu…") chỉ áp dụng khi khớp công việc/
+       rủi ro/chức danh/thiết bị đã khai; mục LAW/khóa cứng luôn giữ. */
+    var scopeNorm = norm(cat.scope || '');
+    if (/(khi ap dung|neu |truong hop|chi khi)/.test(scopeNorm)
+        && cat.obligation !== 'law' && !cat.hardGate) {
+      var hay = norm([cat.title, cat.group, cat.scope, cat.evidence].join(' '));
+      var matched = profileTokens(profile).some(function (tok) {
+        return tok.length >= 4 && hay.indexOf(tok) >= 0;
+      });
+      if (!matched) return false;
+    }
+    return true;
+  }
+  function applicableCatalogue(profile, gateMax) {
+    var gi = gateMax ? GATES.indexOf(gateMax) : 99;
+    return CATALOGUE.filter(function (cat) {
+      return GATES.indexOf(cat.gate) <= gi && catalogueApplicable(cat, profile);
+    });
+  }
+  function instantiateCatalogueFor(st, subject, profile, gateMax) {
     var created = [];
-    CATALOGUE.forEach(function (cat) {
-      var inst = { id: uid('REQ'), contractId: contract.id, contractorId: contract.contractorId,
+    applicableCatalogue(profile, gateMax).forEach(function (cat) {
+      var exists = st.requirements.some(function (r) {
+        return r.catalogueCode === cat.code && r.subjectType === subject.subjectType
+          && r.subjectId === subject.subjectId;
+      });
+      if (exists) return;
+      var inst = { id: uid('REQ'), contractId: subject.contractId || '', contractorId: subject.contractorId || '',
+        packageId: subject.packageId || '', participationId: subject.participationId || '',
+        subjectType: subject.subjectType, subjectId: subject.subjectId,
         catalogueCode: cat.code, group: cat.group, title: cat.title, source: cat.source, scope: cat.scope,
         gate: cat.gate, contractorTypes: cat.contractorTypes, obligation: cat.obligation,
         reviewer: cat.reviewer, dueRule: cat.dueRule, approvalStatus: cat.approvalStatus,
         rItem: cat.rItem || '', hardGate: !!cat.hardGate, enabled: true,
         groupNo: cat.groupNo || '', groupVi: cat.groupVi || '', gateText: cat.gateText || cat.gate,
         mandatoryCode: cat.mandatory_code || '', gateBlocking: cat.gateBlocking || '', evidence: cat.evidence || '',
-        enabledNote: '',
-        dueDate: '', custom: false, history: [{ at: new Date().toISOString(), action: 'instantiated', detail: 'Từ danh mục mẫu 14 nhóm.' }] };
+        enabledNote: '', dueDate: '', custom: false,
+        history: [{ at: new Date().toISOString(), action: 'instantiated',
+          detail: 'Từ danh mục mẫu 14 nhóm, áp dụng theo phạm vi đã khai.' }] };
       st.requirements.push(inst); created.push(inst);
     });
     return created;
   }
+  function instantiateRequirements(st, contract, profile) {
+    var prof = normalizeProfile(profile || contract.profile || {});
+    contract.profile = prof;
+    contract.applicableCodes = applicableCatalogue(prof).map(function (c) { return c.code; });
+    return instantiateCatalogueFor(st,
+      { subjectType: 'contract', subjectId: contract.id, contractId: contract.id, contractorId: contract.contractorId },
+      prof, null);
+  }
   function addContract(st, data) {
+    var _g = assertActor(st, (typeof opts !== 'undefined' ? opts : (typeof data !== 'undefined' ? data : {})), null, 'tạo hợp đồng'); if (_g) return _g;
     data = data || {};
     var bad = reqFields(data, ['contractorId']); if (bad) return bad;
     var contractor = find(st.contractors, data.contractorId);
@@ -323,6 +447,11 @@
       stageGateState: 'Chưa đủ điều kiện', headcountPeak: null, ptwOpen: 0, ptwOverdue: 0,
       ncrOpen: 0, ncrMajorOpen: 0, recordableIncidentsYTD: 0, scorecard: null,
       nonSubcontractableScope: data.nonSubcontractableScope || '', archived: false,
+      profile: normalizeProfile(data.profile || (data.packageId && find(st.packages, data.packageId)
+        ? find(st.packages, data.packageId).profile : {})),
+      plannedWorkers: Number(data.plannedWorkers) || 0, plannedEquipment: Number(data.plannedEquipment) || 0,
+      scopeConfirmed: false, workforceListConfirmed: false, equipmentListConfirmed: false,
+      insuranceCoveredWorkerIds: Array.isArray(data.insuranceCoveredWorkerIds) ? data.insuranceCoveredWorkerIds : [],
       readinessConfirmedAt: null, readinessConfirmedBy: '', createdAt: new Date().toISOString() };
     st.contracts.push(c);
     GATES.forEach(function (g) {
@@ -338,6 +467,7 @@
       nextSteps: ['Rà soát bật/tắt danh mục hồ sơ cho hợp đồng', 'Tiền kiểm G1', 'Nộp hồ sơ huy động G3', 'Xác nhận readiness khi đủ hồ sơ bắt buộc'] };
   }
   function addAddendum(st, data) {
+    var _g = assertActor(st, (typeof opts !== 'undefined' ? opts : (typeof data !== 'undefined' ? data : {})), null, 'thêm phụ lục'); if (_g) return _g;
     var c = find(st.contracts, data.contractId); if (!c) return { ok: false, error: 'Không tìm thấy hợp đồng.' };
     var a = { id: (data.code || '').trim() || uid('PL'), contractId: c.id, title: data.title || '',
       signedDate: data.signedDate || '', scopeChange: data.scopeChange || '', hsseImpact: data.hsseImpact || '' };
@@ -345,6 +475,7 @@
     return { ok: true, addendum: a };
   }
   function addRelationship(st, data) {
+    var _g = assertActor(st, (typeof opts !== 'undefined' ? opts : (typeof data !== 'undefined' ? data : {})), null, 'khai báo nhà thầu phụ'); if (_g) return _g;
     data = data || {};
     var c = find(st.contracts, data.contractId); if (!c) return { ok: false, error: 'Không tìm thấy hợp đồng.' };
     var sub = find(st.contractors, data.subcontractorId);
@@ -407,6 +538,7 @@
     return eff;
   }
   function setRequirementEnabled(st, reqId, enabled, note, opts) {
+    var _g = assertActor(st, (typeof opts !== 'undefined' ? opts : (typeof data !== 'undefined' ? data : {})), null, 'bật/tắt yêu cầu hồ sơ'); if (_g) return _g;
     opts = opts || {};
     if (note && typeof note === 'object') { opts = note; note = opts.reason || opts.note || ''; }
     var r = find(st.requirements, reqId); if (!r) return { ok: false, error: 'Không tìm thấy yêu cầu ' + reqId };
@@ -445,6 +577,7 @@
     });
   }
   function addCustomRequirement(st, data) {
+    var _g = assertActor(st, (typeof opts !== 'undefined' ? opts : (typeof data !== 'undefined' ? data : {})), null, 'thêm yêu cầu hồ sơ'); if (_g) return _g;
     var c = find(st.contracts, data.contractId); if (!c) return { ok: false, error: 'Không tìm thấy hợp đồng.' };
     var bad = reqFields(data, ['title']); if (bad) return bad;
     var r = { id: uid('REQ'), contractId: c.id, contractorId: c.contractorId,
@@ -475,6 +608,7 @@
   }
   function latestDoc(st, reqId) { var ds = docsForRequirement(st, reqId); return ds.length ? ds[ds.length - 1] : null; }
   function submitDocument(st, data) {
+    var _g = assertActor(st, (typeof opts !== 'undefined' ? opts : (typeof data !== 'undefined' ? data : {})), null, 'nộp hồ sơ'); if (_g) return _g;
     data = data || {};
     var req = find(st.requirements, data.requirementId);
     if (!req) return { ok: false, error: 'Không tìm thấy yêu cầu hồ sơ — chọn yêu cầu trong danh mục của hợp đồng.' };
@@ -484,8 +618,17 @@
     if (prev && ['Đã nộp','Đang xem xét'].indexOf(prev.status) >= 0 && !data.forceNewVersion)
       return { ok: false, error: 'Hồ sơ phiên bản ' + prev.version + ' đang ' + prev.status + ' — chờ kết quả kiểm tra hoặc tạo phiên bản mới có lý do.' };
     var version = prev ? (prev.version || 1) + 1 : 1;
+    var attIds = Array.isArray(data.attachmentIds) ? data.attachmentIds : [];
+    var missingAtt = attIds.filter(function (aid) {
+      return !(st.attachments || []).some(function (a) { return a.id === aid; });
+    });
+    if (missingAtt.length)
+      return { ok: false, error: 'File bằng chứng chưa lưu thành công (' + missingAtt.join(', ')
+        + ') — không ghi nhận hồ sơ đã nộp đầy đủ. Hãy tải file lại.' };
     var doc = { id: (data.code || '').trim() || uid('DOC'), requirementId: req.id,
       catalogueCode: req.catalogueCode, contractId: req.contractId, contractorId: req.contractorId,
+      subjectType: req.subjectType || 'contract', subjectId: req.subjectId || req.contractId,
+      packageId: req.packageId || '', participationId: req.participationId || '', checklist: [],
       title: data.title || req.title, type: data.type || req.title, scope: data.scope || req.scope || '',
       version: version, supersedesId: prev ? prev.id : '',
       status: 'Đã nộp', requestedDate: data.requestedDate || '', dueDate: data.dueDate || req.dueDate || '',
@@ -502,6 +645,7 @@
     return { ok: true, document: doc };
   }
   function transitionDocument(st, docId, action, opts) {
+    var _g = assertActor(st, (typeof opts !== 'undefined' ? opts : (typeof data !== 'undefined' ? data : {})), null, 'kết luận hồ sơ'); if (_g) return _g;
     opts = opts || {};
     var doc = find(st.documents, docId);
     if (!doc) return { ok: false, error: 'Không tìm thấy hồ sơ ' + docId };
@@ -518,9 +662,28 @@
        "Đang xem xét"; gọi API accept thẳng từ "Đã nộp" vẫn phải khai reviewer và
        bước xem xét được ghi vào lịch sử trước kết luận — không accept trần. */
     var reviewer = String(opts.reviewer || '').trim();
+    if (action === 'accept' || action === 'reject' || action === 'startReview') {
+      var req0 = find(st.requirements, doc.requirementId);
+      var allowedRev = ['A1','A2'];
+      var revText = String((req0 && req0.reviewer) || '');
+      if (/B-khu vực|B-trưởng khu/.test(revText)) allowedRev.push('B1','B2','B3');
+      (revText.match(/\b(A10|A1|A2|A3|A4|A6|A7|A8|A9|B1|B2|B3|SEC|EPC)\b/g) || [])
+        .forEach(function (r) { allowedRev.push(r); });
+      var revRole = actorRoleOf(reviewer);
+      var _grv = assertActor(st, Object.assign({}, opts, { actor: revRole || opts.actor }),
+        allowedRev, 'kiểm tra/kết luận hồ sơ'); if (_grv) return _grv;
+    }
     if ((action === 'startReview' || action === 'accept' || action === 'reject') && !reviewer)
       return { ok: false, error: 'Phải ghi người kiểm tra khi ' + (action === 'startReview' ? 'bắt đầu xem xét' : 'kết luận Đạt/Không đạt') + ' hồ sơ.' };
     var expiry = String(opts.expiryDate || doc.expiryDate || '').trim();
+    if (action === 'accept' && Array.isArray(doc.checklist) && doc.checklist.length) {
+      var badCrit = doc.checklist.filter(function (ci) {
+        return ci.mandatory !== false && ci.result !== 'Đạt';
+      });
+      if (badCrit.length)
+        return { ok: false, blocked: true, error: 'Chưa thể kết luận Đạt: checklist còn '
+          + badCrit.length + ' tiêu chí bắt buộc chưa Đạt (' + badCrit.map(function (ci) { return ci.criterion; }).join('; ') + ').' };
+    }
     if (action === 'accept') {
       if (expiry && !isDateStr(expiry))
         return { ok: false, error: 'Ngày hết hạn không tồn tại hoặc sai định dạng YYYY-MM-DD: ' + expiry };
@@ -545,33 +708,78 @@
     log(st, 'document-' + action, doc.id + ' v' + doc.version + ' → ' + next + (opts.comment ? ' — ' + opts.comment : ''));
     return { ok: true, document: doc };
   }
+  /* Hồ sơ đạt hiệu lực: Đạt + đúng subject/scope + reviewer đích danh +
+     effectiveFrom <= hôm nay <= expiry (hoặc xác nhận không thời hạn).
+     Phiên bản mới bị reject/yêu cầu bổ sung KHÔNG làm mất satisfied của
+     phiên bản cũ còn hiệu lực. Hồ sơ effectiveFrom tương lai = chưa hiệu lực. */
+  function docEffectiveState(st, req, doc, now) {
+    var t = today(now);
+    if (!doc) return null;
+    if (req) {
+      if (doc.requirementId && doc.requirementId !== req.id) return 'scope-mismatch';
+      if (req.contractId && doc.contractId && doc.contractId !== req.contractId) return 'scope-mismatch';
+      if (req.contractorId && doc.contractorId && doc.contractorId !== req.contractorId) return 'scope-mismatch';
+      if (req.subjectType && doc.subjectType && doc.subjectType !== req.subjectType) return 'scope-mismatch';
+      if (req.subjectId && doc.subjectId && doc.subjectId !== req.subjectId) return 'scope-mismatch';
+    }
+    if (doc.status !== 'Đạt') return null;
+    if (!String(doc.reviewer || '').trim()) return 'no-reviewer';
+    if (doc.effectiveFrom && !isDateStr(doc.effectiveFrom)) return 'bad-effective-from';
+    if (doc.effectiveFrom && doc.effectiveFrom > t) return 'not-yet-effective';
+    if (doc.expiryDate) {
+      if (!isDateStr(doc.expiryDate)) return 'bad-expiry';
+      if (doc.effectiveFrom && doc.expiryDate < doc.effectiveFrom) return 'bad-validity-window';
+      if (doc.expiryDate < t) return 'expired';
+    } else if (!(doc.noExpiryConfirmed === true && String(doc.noExpiryConfirmedBy || '').trim())) {
+      return 'no-expiry-confirmation';
+    }
+    return 'effective';
+  }
   function requirementStatus(st, req, now) {
     var t = today(now);
     if (!req.enabled && !isHardRequirement(req))
       return { state: 'disabled', label: 'Không áp dụng (đã tắt'
         + (req.disabledBy ? ' · xác nhận: ' + req.disabledBy : '') + ')', doc: latestDoc(st, req.id) };
-    /* Mục khóa cứng/LAW bị tắt (dữ liệu cũ/tiêm/restore) không được coi là không áp dụng:
-       trạng thái tính như mục đang bật, gate vẫn chặn tới khi hồ sơ đạt. */
-    var doc = latestDoc(st, req.id);
+    var docs = docsForRequirement(st, req.id);
+    var doc = docs.length ? docs[docs.length - 1] : null;
     if (!doc) {
       var overdue = req.dueDate && req.dueDate < t;
       return { state: overdue ? 'overdue' : 'missing', label: overdue ? 'Chưa nộp — quá hạn' : 'Chưa nộp', doc: null };
     }
-    if (doc.status === 'Đạt') {
-      if (doc.expiryDate && doc.expiryDate < t)
-        return { state: 'expired', label: 'Hết hiệu lực (' + doc.expiryDate + ') — cần tái đánh giá/nộp lại', doc: doc };
-      if (doc.expiryDate && daysBetween(t, doc.expiryDate) <= 30)
-        return { state: 'expiring', label: 'Đạt — sắp hết hạn ' + doc.expiryDate, doc: doc, satisfied: true };
-      return { state: 'satisfied', label: 'Đạt yêu cầu', doc: doc, satisfied: true };
+    // Ưu tiên phiên bản Đạt còn hiệu lực (kể cả khi bản mới nhất đang bị reject/bổ sung).
+    var effective = null;
+    for (var i = docs.length - 1; i >= 0; i--) {
+      if (docEffectiveState(st, req, docs[i], now) === 'effective') { effective = docs[i]; break; }
     }
-    if (doc.status === 'Hết hiệu lực') return { state: 'expired', label: 'Hết hiệu lực — cần tái đánh giá', doc: doc };
+    if (effective) {
+      var expiring = effective.expiryDate && daysBetween(t, effective.expiryDate) <= 30;
+      var newerNote = doc.id !== effective.id
+        ? ' (phiên bản mới v' + doc.version + ' đang "' + doc.status + '" — bản đạt v' + effective.version + ' còn hiệu lực)' : '';
+      return { state: expiring ? 'expiring' : 'satisfied',
+        label: (expiring ? 'Đạt — sắp hết hạn ' + effective.expiryDate : 'Đạt yêu cầu') + newerNote,
+        doc: effective, satisfied: true };
+    }
+    var latestState = docEffectiveState(st, req, doc, now);
+    if (latestState === 'not-yet-effective')
+      return { state: 'not-yet-effective', label: 'Đạt nhưng chưa tới ngày hiệu lực ' + doc.effectiveFrom + ' — chưa tính đạt', doc: doc };
+    if (latestState === 'expired' || doc.status === 'Hết hiệu lực')
+      return { state: 'expired', label: 'Hết hiệu lực' + (doc.expiryDate ? ' (' + doc.expiryDate + ')' : '') + ' — cần tái đánh giá/nộp lại', doc: doc };
+    if (latestState && latestState !== 'effective')
+      return { state: 'invalid-acceptance', label: 'Kết luận Đạt không hợp lệ (' + latestState + ') — cần kiểm tra lại', doc: doc };
     if (doc.status === 'Không đạt') return { state: 'rejected', label: 'Không đạt — nộp lại sau khắc phục', doc: doc };
     if (doc.status === 'Yêu cầu bổ sung/sửa đổi') return { state: 'revision', label: 'Yêu cầu bổ sung/sửa đổi', doc: doc };
     var od = doc.dueDate && doc.dueDate < t;
     return { state: od ? 'overdue' : 'in-progress', label: doc.status + (od ? ' — quá hạn kiểm tra/nộp' : '') + ' (đã nộp ≠ đạt)', doc: doc };
   }
   function contractRequirements(st, contractId) {
-    return st.requirements.filter(function (r) { return r.contractId === contractId; });
+    return st.requirements.filter(function (r) {
+      return r.contractId === contractId && (!r.subjectType || r.subjectType === 'contract');
+    });
+  }
+  function subjectRequirements(st, subjectType, subjectId) {
+    return st.requirements.filter(function (r) {
+      return r.subjectType === subjectType && r.subjectId === subjectId;
+    });
   }
   function registerSummary(st, contractId, now) {
     /* Mục khóa cứng/LAW bị tắt vẫn nằm trong mẫu số bắt buộc — tắt không làm % đẹp lên.
@@ -588,8 +796,12 @@
       if (s.satisfied) satisfied++;
       if (r.obligation !== 'proposed') { mandatory++; if (s.satisfied) mandatorySatisfied++; }
     });
-    var missingCat = find(st.contracts, contractId)
-      ? CATALOGUE.filter(function (cat) { return !present[cat.code]; }) : [];
+    var _ct = find(st.contracts, contractId);
+    var missingCat = _ct
+      ? CATALOGUE.filter(function (cat) {
+          return !present[cat.code]
+            && (!_ct.applicableCodes || _ct.applicableCodes.indexOf(cat.code) >= 0);
+        }) : [];
     missingCat.forEach(function (cat) {
       byState.missing = (byState.missing || 0) + 1;
       if (cat.obligation !== 'proposed') mandatory++;
@@ -608,7 +820,13 @@
      mục catalogue bị xoá khỏi hợp đồng tính là blocker "thiếu trong danh mục" —
      đường nạp file chế tác không thể xoá/phân loại lại để qua gate (R07). */
   function gateEvaluation(st, contractId, gate, now) {
-    var gi = GATES.indexOf(gate || 'G3');
+    gate = gate || 'G3';
+    if (GATES.indexOf(gate) < 0)
+      return { contractId: contractId, gate: gate, ready: false, warnings: [], satisfied: [], disabled: [],
+        blockers: [{ requirementId: '', code: '—', title: 'Cổng không hợp lệ: ' + gate, gate: gate,
+          obligation: 'contract', hardGate: true, state: 'invalid-gate', label: 'Cổng không hợp lệ',
+          approvalStatus: '', reason: 'Cổng "' + gate + '" không thuộc Stage-Gate G0–G7 — không thể kết luận đủ điều kiện.' }] };
+    var gi = GATES.indexOf(gate);
     var blockers = [], warnings = [], satisfied = [];
     var contract = find(st.contracts, contractId);
     if (!contract) {
@@ -639,6 +857,7 @@
     });
     CATALOGUE.forEach(function (cat) {
       if (present[cat.code] || GATES.indexOf(cat.gate) > gi) return;
+      if (contract.applicableCodes && contract.applicableCodes.indexOf(cat.code) < 0) return;
       var item = { requirementId: '', code: cat.code, title: cat.title, gate: cat.gate,
         obligation: cat.obligation, hardGate: !!cat.hardGate, state: 'missing',
         label: 'Thiếu trong danh mục hợp đồng', approvalStatus: cat.approvalStatus || '',
@@ -675,6 +894,16 @@
   function effectiveStageGateState(st, c, now) {
     if (!c) return 'Chưa đủ điều kiện';
     if (c.stageGateState !== 'Đủ điều kiện' && c.stageGateState !== 'Đạt có điều kiện')
+      return 'Chưa đủ điều kiện';
+    var g3rec = (st.gates || []).find(function (x) { return x.contractId === c.id && x.gateCode === 'G3'; });
+    if (g3rec) {
+      var tNow = today(now);
+      if (g3rec.validUntil && (!isDateStr(g3rec.validUntil) || g3rec.validUntil < tNow)) return 'Chưa đủ điều kiện';
+      if (g3rec.reassessmentDue && isDateStr(g3rec.reassessmentDue) && g3rec.reassessmentDue < tNow) return 'Chưa đủ điều kiện';
+      if (g3rec.validFrom && isDateStr(g3rec.validFrom) && g3rec.validFrom > tNow) return 'Chưa đủ điều kiện';
+    }
+    if (c.stageGateState === 'Đạt có điều kiện'
+        && c.conditionalDeadline && (!isDateStr(c.conditionalDeadline) || c.conditionalDeadline < today(now)))
       return 'Chưa đủ điều kiện';
     var ev = gateEvaluation(st, c.id, 'G3', now);
     if (c.stageGateState === 'Đủ điều kiện')
@@ -820,12 +1049,33 @@
     var sameContract = cc.contractId && repl.contractId && cc.contractId === repl.contractId;
     var sameContractor = !cc.contractId && !repl.contractId && cc.contractorId
       && repl.contractorId === cc.contractorId;
+    var typeOf = function (x) { return statusKey(x.ccType || x.type || x.controlType || x.name || x.title || ''); };
     return !!(sameContract || sameContractor)
-      && statusKey(cc.zone || '') === statusKey(repl.zone || '');
+      && statusKey(cc.zone || '') === statusKey(repl.zone || '')
+      && typeOf(cc) !== '' && typeOf(cc) === typeOf(repl);
   }
   function blockingCriticalControls(st, list) {
     return (list || []).filter(function (cc) {
       return isCcBlocking(cc) && !isCcSuperseded(st, cc);
+    });
+  }
+  /* CC bắt buộc chưa xác minh/chờ xác minh lại/suy giảm không biện pháp bù đã
+     xác minh: chặn BẮT ĐẦU việc trong phạm vi (authorize/canStart/G4), kể cả
+     khi eligibility tổng thể chưa hạ cấp. Suy giảm có biện pháp bù ghi văn bản
+     + người xác minh A1/A2/A4/B trưởng khu thì không chặn. */
+  function ccWorkBlockers(st, list) {
+    return (list || []).filter(function (cc) {
+      if (isCcSuperseded(st, cc)) return false;
+      if (isCcBlocking(cc)) return true;
+      if (cc.mandatory === false) return false;
+      var c = canonicalCcStatus(cc.status);
+      if (c === 'Chưa xác minh' || c === 'Chờ xác minh lại') return true;
+      if (c === 'Suy giảm') {
+        var compOk = String(cc.compensatingMeasureDoc || cc.compensatingMeasure || '').trim() !== ''
+          && ['A1','A2','A4','B1','B2','B3'].indexOf(actorRoleOf(cc.compensatingVerifiedBy || '')) >= 0;
+        return !compOk;
+      }
+      return false;
     });
   }
   /* J1+K2: induction FAIL-CLOSED — chỉ inductionCompleted === true (boolean)
@@ -928,14 +1178,26 @@
         grade = ksc && ksc.performanceRating ? ksc.performanceRating.grade : null;
       } catch (e) { grade = null; }
     }
-    var hasFAT = (st.incidents || []).some(function (i) {
+    /* FAT lịch sử đã đóng/ứng phó xong KHÔNG tự đình chỉ vô thời hạn: chỉ FAT
+       đang mở/đang ứng phó mới giữ phạm vi; đình chỉ toàn bộ cần quyết định
+       của cấp có thẩm quyền (A1/GĐDA/contract-authority) ghi rõ phạm vi. */
+    var fatIncidents = (st.incidents || []).filter(function (i) {
       return i && i.contractId === c.id && isFatIncident(i);
     });
+    var isIncidentClosed = function (i) {
+      return /da dong|hoan thanh|closed|da xu ly xong/.test(statusKey(i.status || ''))
+        || i.responseClosed === true || !!i.closedAt;
+    };
+    var openFAT = fatIncidents.filter(function (i) { return !isIncidentClosed(i); });
+    var hasFAT = openFAT.length > 0;
     var lifecycleN = statusKey(c.lifecycleState);
     var suspended = lifecycleN === 'tam dinh chi';
     var paused = lifecycleN === 'tam dung';
     var incidentHold = !!c.incidentHold;
-    var holdFull = incidentHold && c.incidentHold.scope === 'full-suspension';
+    var suspDec = c.suspensionDecision || (incidentHold && c.incidentHold.decision) || null;
+    var suspValid = !!(suspDec && ['A1','GĐDA','contract-authority'].indexOf(actorRoleOf(suspDec.by || suspDec.decidedBy || '')) >= 0
+      && !suspDec.releasedAt && (!suspDec.until || !isDateStr(suspDec.until) || suspDec.until >= today(now)));
+    var holdFull = suspValid && (suspDec.scope === 'full-suspension' || suspDec.scope === 'toàn bộ hợp đồng');
     var openStopWorks = (st.stopWorks || []).filter(function (sw) {
       return isStopWorkOpen(sw)
         && (sw.contractId === c.id || (c.zone && sw.zone === c.zone));
@@ -957,15 +1219,21 @@
           : 'chưa có lao động nào đang làm việc được nhập cho hợp đồng (induction chưa áp dụng — lao động nhập sau phải xác nhận induction mới được làm việc).')
         + ' Bắt đầu từng công việc vẫn cần đủ điều kiện G4 của công việc đó và Execution Authorization.',
       downgrade = null;
-    if (hasFAT || suspended || holdFull) {
-      status = 'Tạm đình chỉ toàn bộ'; downgrade = hasFAT ? 'fat' : 'suspended';
-      reason = hasFAT ? 'Có sự cố tử vong (FAT) trong kỳ — chờ điều tra + quyết định A1.'
-        : (holdFull ? 'A1 đã quyết đình chỉ toàn bộ sau sự cố nghiêm trọng.'
-        : 'Hợp đồng đang ở trạng thái Tạm đình chỉ.');
-    } else if (incidentHold) {
+    if (suspended || holdFull) {
+      status = 'Tạm đình chỉ toàn bộ'; downgrade = 'suspended';
+      reason = holdFull ? 'Cấp có thẩm quyền đã quyết đình chỉ toàn bộ sau sự cố nghiêm trọng (quyết định ghi trong hồ sơ hợp đồng).'
+        : 'Hợp đồng đang ở trạng thái Tạm đình chỉ.';
+    } else if (hasFAT || incidentHold) {
+      if (hasFAT && !incidentHold) {
+        status = 'Tạm dừng có điều kiện'; downgrade = 'fat-response';
+        scope = 'Phạm vi liên quan sự cố ' + openFAT.map(function (i) { return i.id; }).join(', ');
+        reason = 'Có sự cố tử vong (FAT) đang mở/đang ứng phó (' + openFAT.map(function (i) { return i.id; }).join(', ')
+          + ') — giữ phạm vi liên quan chờ điều tra + quyết định cấp có thẩm quyền; không tự đình chỉ toàn bộ hợp đồng vô thời hạn chỉ vì tồn tại bản ghi FAT.';
+      } else {
       status = 'Tạm dừng có điều kiện'; downgrade = 'incident-hold';
       scope = 'Phạm vi liên quan sự cố ' + (c.incidentHold.incidentId || '');
       reason = 'Giữ phạm vi liên quan chờ đánh giá ban đầu + quyết định A1 — chưa đình chỉ toàn bộ hợp đồng.';
+      }
     } else if (paused) {
       status = 'Tạm dừng có điều kiện'; downgrade = 'paused';
       scope = 'Toàn bộ hợp đồng (vòng đời Tạm dừng)';
@@ -980,9 +1248,6 @@
       reason = 'Có ' + ineff.length + ' CC mất/hết hiệu lực (' + ineff.map(function (x) {
         return x.id + ': ' + (canonicalCcStatus(x.status) || x.status); }).join(', ')
         + ') — chặn bắt đầu việc trong phạm vi cho tới khi CC được khôi phục/xác minh lại (Mất hiệu lực) hoặc đăng ký CC thay thế Có hiệu lực cùng hợp đồng + khu vực (CC cũ được đánh dấu đã thay thế, giữ lịch sử; Hết hiệu lực là trạng thái cuối, không kích hoạt lại bản ghi cũ).';
-    } else if (grade === 'D') {
-      status = 'Không được xét thầu mới'; downgrade = 'grade-d';
-      reason = 'Performance Rating hạng D trong kỳ.';
     } else if (noInduction.length) {
       status = 'Tạm dừng có điều kiện'; downgrade = 'no-induction';
       scope = 'Nhóm ' + noInduction.length + ' lao động chưa xác nhận induction (' + noInduction.map(function (w) { return w.id; }).join(', ') + ')';
@@ -1006,12 +1271,24 @@
           + '", cổng G3 "' + (opts.g3Status || '—') + '" — chưa đủ điều kiện huy động, chưa được phép làm việc.')
         : ('Stage-Gate G3 chưa đạt: còn ' + blockers + ' hồ sơ bắt buộc chưa đạt — chưa đủ điều kiện huy động, chưa được phép làm việc.');
     }
+    var allBlockers = [];
+    if (suspended || holdFull) allBlockers.push('Đình chỉ toàn bộ hợp đồng');
+    if (hasFAT) allBlockers.push('FAT đang mở: ' + openFAT.map(function (i) { return i.id; }).join(', '));
+    if (incidentHold && !holdFull) allBlockers.push('Incident hold phạm vi liên quan');
+    if (paused) allBlockers.push('Vòng đời Tạm dừng');
+    openStopWorks.forEach(function (sw) { allBlockers.push('Stop Work đang mở ' + sw.id); });
+    ineff.forEach(function (x) { allBlockers.push('CC mất/hết hiệu lực ' + x.id); });
+    if (noInduction.length) allBlockers.push(noInduction.length + ' lao động chưa induction');
+    if (stage !== 'Đủ điều kiện') allBlockers.push('Stage-Gate G3: ' + stage);
     return { status: status, scope: scope, reason: reason, stageGateState: stage,
-      gateBlockers: blockers, downgrade: downgrade,
+      gateBlockers: blockers, downgrade: downgrade, blockers: allBlockers,
+      newTenderBlocked: grade === 'D',
+      gradeNote: grade === 'D' ? 'Performance Rating hạng D — không xét thầu mới; không tự cấm hoạt động đang thực hiện.' : '',
       openStopWorks: openStopWorks.map(function (sw) { return sw.id; }) };
   }
   function confirmReadiness(st, contractId, opts) {
     opts = opts || {};
+    var _gr = assertActor(st, opts, ['A1','A2'], 'xác nhận readiness'); if (_gr) return _gr;
     var c = find(st.contracts, contractId);
     if (!c) return { ok: false, error: 'Không tìm thấy hợp đồng ' + contractId };
     var ev = gateEvaluation(st, contractId, 'G3', opts.now);
@@ -1019,7 +1296,9 @@
     if (!ev.ready) {
       var hard = ev.blockers.filter(function (b) { return b.hardGate; });
       var canConditional = opts.conditional && !hard.length && ev.blockers.length <= 2 &&
-        (opts.actor || st.currentRole) === 'A1' && String(opts.conditionalPlan || '').trim();
+        (actorRoleOf(opts.actor || '') || st.currentRole) === 'A1' && String(opts.conditionalPlan || '').trim()
+        && String(opts.conditionalScope || '').trim()
+        && isDateStr(opts.conditionalDeadline || '') && opts.conditionalDeadline >= today(opts.now);
       if (!canConditional) {
         log(st, 'readiness-blocked', contractId + ': chặn xác nhận readiness — ' + ev.blockers.length + ' hồ sơ bắt buộc chưa đạt' + (hard.length ? ' (gồm ' + hard.length + ' mục khóa cứng R1/R3/R6/R7/R12 — không đạt có điều kiện)' : '') + '.');
         return { ok: false, blocked: true, error: 'Chưa thể xác nhận sẵn sàng huy động: còn ' + ev.blockers.length + ' hồ sơ bắt buộc chưa đạt.' +
@@ -1032,9 +1311,15 @@
     c.conditionalPlan = conditional ? opts.conditionalPlan : '';
     if (c.lifecycleState === 'Đã trao thầu') c.lifecycleState = 'Đang huy động';
     c.readinessConfirmedAt = new Date().toISOString();
-    c.readinessConfirmedBy = opts.actor || st.currentRole || 'A2';
+    c.readinessConfirmedBy = actorRoleOf(opts.actor || '') || st.currentRole;
+    c.conditionalScope = conditional ? opts.conditionalScope : '';
+    c.conditionalDeadline = conditional ? opts.conditionalDeadline : '';
     var g = st.gates.find(function (x) { return x.contractId === contractId && x.gateCode === 'G3'; });
-    if (g) { g.status = c.stageGateState; g.validFrom = today(opts.now); g.history = g.history || [];
+    if (g) { g.status = c.stageGateState; g.validFrom = today(opts.now);
+      g.validUntil = opts.validUntil && isDateStr(opts.validUntil) ? opts.validUntil : '';
+      g.reassessmentDue = opts.reassessmentDue && isDateStr(opts.reassessmentDue) ? opts.reassessmentDue
+        : (conditional ? opts.conditionalDeadline : '');
+      g.history = g.history || [];
       g.history.push({ at: c.readinessConfirmedAt, action: 'confirmed', by: c.readinessConfirmedBy }); }
     st.gateAssessments.push({ id: uid('GA'), contractId: contractId, assessmentRound: st.gateAssessments.filter(function (x) { return x.contractId === contractId; }).length + 1,
       result: c.stageGateState, assessedBy: c.readinessConfirmedBy, assessedDate: today(opts.now), isCurrent: true,
@@ -1069,6 +1354,7 @@
       blockers: ev.blockers, warnings: ev.warnings, disabledRequirements: ev.disabled };
   }
   function createWorkPlan(st, data) {
+    var _g = assertActor(st, (typeof opts !== 'undefined' ? opts : (typeof data !== 'undefined' ? data : {})), null, 'lập kế hoạch công việc'); if (_g) return _g;
     data = data || {};
     var c = find(st.contracts, data.contractId); if (!c) return { ok: false, error: 'Không tìm thấy hợp đồng.' };
     var badWpDate = badDateField(data, ['plannedStartDate', 'plannedEndDate']);
@@ -1077,7 +1363,10 @@
     if (st.workPlans.some(function (x) { return norm(x.id) === norm(wpId); }))
       return { ok: false, error: 'Trùng mã kế hoạch công việc: ' + wpId };
     var w = { id: wpId, contractId: c.id, name: data.name || 'Kế hoạch công việc',
-      scope: data.scope || '', zone: data.zone || c.zone || '', status: data.status || 'Đã lên kế hoạch',
+      scope: data.scope || '', zone: data.zone || c.zone || '', status: 'Đã lên kế hoạch',
+      workType: data.workType || '', workerIds: Array.isArray(data.workerIds) ? data.workerIds : [],
+      equipmentIds: Array.isArray(data.equipmentIds) ? data.equipmentIds : [],
+      criticalControlIds: Array.isArray(data.criticalControlIds) ? data.criticalControlIds : [],
       plannedStartDate: data.plannedStartDate || '', plannedEndDate: data.plannedEndDate || '',
       actualStartDate: '', actualEndDate: '', supervisorId: data.supervisorId || '', executionAuthorizationId: '' };
     st.workPlans.push(w); log(st, 'workplan-created', w.id + ' · ' + c.id + ' (lập kế hoạch được kể cả khi gate chưa đạt)');
@@ -1085,15 +1374,45 @@
   }
   function authorizeExecution(st, workPlanId, opts) {
     opts = opts || {};
+    var _ga = assertActor(st, opts, ['A1','A2','A4'], 'cho phép bắt đầu công việc'); if (_ga) return _ga;
     var w = find(st.workPlans, workPlanId); if (!w) return { ok: false, error: 'Không tìm thấy kế hoạch công việc ' + workPlanId };
     var ev = gateEvaluation(st, w.contractId, 'G4', opts.now);
     var reasons = ev.blockers.map(function (b) { return b.reason; });
-    var swmsOk = st.swms.some(function (s) { return s.contractId === w.contractId && /da phe duyet/.test(norm(s.status)); });
-    if (!swmsOk) reasons.push('Chưa có SWMS đã phê duyệt cho hợp đồng (G4-1, Q11: EPC phê duyệt Mode 2).');
-    var ccBad = blockingCriticalControls(st, st.criticalControls.filter(function (x) { return x.contractId === w.contractId; }));
-    ccBad.forEach(function (x) { reasons.push('Kiểm soát trọng yếu ' + x.id + ' đang ' + x.status + ' — chặn bắt đầu việc trong phạm vi.'); });
-    (st.equipment || []).filter(function (x) { return x.contractId === w.contractId && x.inspectionExpiry && x.inspectionExpiry < today(opts.now); })
-      .forEach(function (x) { reasons.push('Thiết bị ' + x.id + ' hết hạn kiểm định ' + x.inspectionExpiry + ' — chặn dùng, không override (X3).'); });
+    var contractPre = find(st.contracts, w.contractId);
+    if (contractPre) {
+      var lcPre = canonicalLifecycleState(contractPre.lifecycleState);
+      if (contractPre.archived || lcPre === 'Đã đóng' || lcPre === 'Đã hoàn thành')
+        reasons.push('Hợp đồng ' + contractPre.id + ' đã đóng/hoàn thành/lưu trữ — không cho phép bắt đầu công việc.');
+      if ((st.doNotUseDecisions || []).some(function (d) { return d.contractorId === contractPre.contractorId && /da quyet|do not use|khong duoc/.test(norm(d.status || d.decision || '')); }))
+        reasons.push('Pháp nhân đang có quyết định Do Not Use hiệu lực — không cho phép bắt đầu công việc mới.');
+    }
+    if (w.executionAuthorizationId || /da cho phep bat dau|dang thuc hien/.test(norm(w.status || '')))
+      reasons.push('Kế hoạch công việc ' + w.id + ' đã được cho phép bắt đầu/đang thực hiện — không authorize lặp.');
+    var swmsOk = st.swms.some(function (s) {
+      return s.contractId === w.contractId && /da phe duyet/.test(norm(s.status))
+        && (!s.workPlanId || s.workPlanId === w.id)
+        && (!s.zone || !w.zone || statusKey(s.zone) === statusKey(w.zone))
+        && (!s.expiryDate || (isDateStr(s.expiryDate) && s.expiryDate >= today(opts.now)));
+    });
+    if (!swmsOk) reasons.push('Chưa có SWMS đã phê duyệt đúng công việc/khu vực và còn hiệu lực (G4-1, Q11: EPC phê duyệt Mode 2).');
+    var ccScope = st.criticalControls.filter(function (x) {
+      return x.contractId === w.contractId
+        && (!(w.criticalControlIds || []).length || w.criticalControlIds.indexOf(x.id) >= 0
+          || !x.zone || !w.zone || statusKey(x.zone) === statusKey(w.zone));
+    });
+    var ccBad = ccWorkBlockers(st, ccScope);
+    ccBad.forEach(function (x) { reasons.push('Kiểm soát trọng yếu bắt buộc ' + x.id + ' đang ' + x.status + ' — chặn bắt đầu việc trong phạm vi tới khi xác minh/khôi phục hoặc có biện pháp bù đã xác minh.'); });
+    (st.equipment || []).filter(function (x) {
+        return x.contractId === w.contractId
+          && (!(w.equipmentIds || []).length || w.equipmentIds.indexOf(x.id) >= 0)
+          && x.inspectionExpiry && x.inspectionExpiry < today(opts.now);
+      })
+      .forEach(function (x) { reasons.push('Thiết bị ' + x.id + ' hết hạn kiểm định ' + x.inspectionExpiry + ' — chặn dùng thiết bị này, không override (X3).'); });
+    (w.workerIds || []).forEach(function (wid) {
+      var wk = (st.workers || []).find(function (x) { return x.id === wid; });
+      if (!wk) reasons.push('Lao động phân công ' + wid + ' không tồn tại trong danh sách huy động.');
+      else if (!workerInducted(wk, opts.now)) reasons.push('Lao động ' + wid + ' chưa xác nhận induction — không phân công việc.');
+    });
     var contract0 = find(st.contracts, w.contractId);
     var workZone = w.zone || (contract0 && contract0.zone) || '';
     var swOpen = (st.stopWorks || []).filter(function (x) {
@@ -1113,7 +1432,7 @@
       return { ok: false, blocked: true, error: 'Chưa thể cho phép bắt đầu công việc.', reasons: reasons };
     }
     var ea = { id: uid('EA'), workPlanId: w.id, contractId: w.contractId, gateCode: 'G4', gateId: '',
-      gateStatus: 'Đủ điều kiện', status: 'Đã cho phép bắt đầu', issuedBy: opts.actor || st.currentRole || 'A2',
+      gateStatus: 'Đủ điều kiện', status: 'Đã cho phép bắt đầu', issuedBy: actorRoleOf(opts.actor || '') || st.currentRole,
       issuedAt: new Date().toISOString(), scope: w.scope };
     st.executionAuthorizations.push(ea); w.executionAuthorizationId = ea.id; w.status = 'Đã cho phép bắt đầu';
     var c = find(st.contracts, w.contractId); if (c && c.lifecycleState === 'Đang huy động') c.lifecycleState = 'Đang thi công';
@@ -1240,9 +1559,10 @@
     return { inductionDate: date, inductionCompleted: completed, warning: warning };
   }
   function updateOperational(st, collection, id, patch, opts) {
+    var _g = assertActor(st, (typeof opts !== 'undefined' ? opts : (typeof data !== 'undefined' ? data : {})), null, 'sửa bản ghi vận hành'); if (_g) return _g;
     opts = opts || {}; patch = patch || {};
-    if (collection !== 'workers' && collection !== 'criticalControls')
-      return { ok: false, error: 'Chỉ hỗ trợ sửa bản ghi Lao động/Kiểm soát trọng yếu qua đường này. '
+    if (collection !== 'workers' && collection !== 'criticalControls' && collection !== 'equipment')
+      return { ok: false, error: 'Chỉ hỗ trợ sửa bản ghi Lao động/Thiết bị/Kiểm soát trọng yếu qua đường này. '
         + 'Sự cố/Stop Work không sửa/xoá để giữ dấu vết — dùng workflow sự cố/gỡ dừng riêng.' };
     var spec = OPS[collection];
     var rec = (st[collection] || []).find(function (x) { return norm(x.id) === norm(id); });
@@ -1328,6 +1648,7 @@
     return { ok: true, record: rec, updated: true, changes: changes, warning: warning };
   }
   function deleteOperational(st, collection, id, opts) {
+    var _g = assertActor(st, (typeof opts !== 'undefined' ? opts : (typeof data !== 'undefined' ? data : {})), null, 'xoá bản ghi vận hành'); if (_g) return _g;
     opts = opts || {};
     if (collection !== 'workers' && collection !== 'criticalControls')
       return { ok: false, error: 'Chỉ hỗ trợ xoá bản ghi Lao động/Kiểm soát trọng yếu qua đường này. '
@@ -1354,9 +1675,11 @@
   function supersedeBlockingCcs(st, newRec, opts) {
     opts = opts || {};
     if (canonicalCcStatus(newRec.status) !== 'Có hiệu lực') return [];
+    var _typeOf = function (x) { return statusKey(x.ccType || x.type || x.controlType || x.name || x.title || ''); };
     var olds = blockingCriticalControls(st, (st.criticalControls || []).filter(function (x) {
       return norm(x.id) !== norm(newRec.id) && x.contractId === newRec.contractId
-        && statusKey(x.zone || '') === statusKey(newRec.zone || '');
+        && statusKey(x.zone || '') === statusKey(newRec.zone || '')
+        && _typeOf(x) !== '' && _typeOf(x) === _typeOf(newRec);
     }));
     olds.forEach(function (old) {
       old.supersededBy = newRec.id;
@@ -1371,6 +1694,7 @@
     return olds.map(function (x) { return x.id; });
   }
   function addOperational(st, collection, data, opts) {
+    var _g = assertActor(st, (typeof opts !== 'undefined' ? opts : (typeof data !== 'undefined' ? data : {})), null, 'tạo bản ghi vận hành'); if (_g) return _g;
     opts = opts || {}; data = data || {};
     var spec = OPS[collection];
     if (!spec) return { ok: false, error: 'Phân hệ không hợp lệ: ' + collection };
@@ -1424,7 +1748,7 @@
       rec.type = canonicalIncidentType(data) || String(data.type || '').trim();
     rec.id = String(data.code || data.id || '').trim() || uid(spec.prefix);
     var existingOps = (st[collection] || []).find(function (x) { return norm(x.id) === norm(rec.id); });
-    if (existingOps && (collection === 'workers' || collection === 'criticalControls')) {
+    if (existingOps && (collection === 'workers' || collection === 'criticalControls' || collection === 'equipment')) {
       /* K1: ghi lại cùng mã lao động/CC = cập nhật bản ghi có audit (đường khôi
          phục sau induction bổ sung/khôi phục CC), không còn kẹt trùng mã. */
       var patchOps = clone(data); delete patchOps.code; delete patchOps.id;
@@ -1456,6 +1780,8 @@
       if (!row) { row = { contractId: rec.contractId, contractorId: rec.contractorId, zone: rec.zone || '', headcountPeak: null, hoursWorkedYTD: 0, method: 'Nhập trực tiếp' }; st.contractHoursYTD.push(row); }
       row.hoursWorkedYTD += hrs;
     }
+    if (collection === 'workers') generateWorkerRequirements(st, rec);
+    if (collection === 'equipment') generateEquipmentRequirements(st, rec);
     log(st, 'ops-created', spec.label + ' ' + rec.id + (rec.contractId ? ' · ' + rec.contractId : ''));
     var superseded = collection === 'criticalControls' ? supersedeBlockingCcs(st, rec, opts) : [];
     if (superseded.length)
@@ -1465,6 +1791,7 @@
     return { ok: true, record: rec, superseded: superseded, warning: opsWarning };
   }
   function addSimopsScenario(st, data) {
+    var _g = assertActor(st, (typeof opts !== 'undefined' ? opts : (typeof data !== 'undefined' ? data : {})), null, 'tạo kịch bản SIMOPS'); if (_g) return _g;
     var s = { id: (data.code || '').trim() || uid('SIMOPS'), title: data.title || 'Kịch bản SIMOPS',
       zone: data.zone || '', contractIds: data.contractIds || [], conflict: data.conflict || '',
       control: data.control || '', status: data.status || 'Đang đánh giá', createdAt: new Date().toISOString() };
@@ -1473,6 +1800,7 @@
   }
   function evaluatePrequalification(st, contractId, verdict, opts) {
     opts = opts || {};
+    var _gp = assertActor(st, opts, ['A1','A2','A6'], 'kết luận tiền kiểm'); if (_gp) return _gp;
     /* H2: API không nhận verdict tự do — chỉ whitelist chuẩn (UI select cũng cố định
        đúng danh mục này). Biến thể "Đủ điều kiện — tự phong"/"Pass"/"ĐẠT" bị từ chối,
        không ghi vào state. */
@@ -1485,6 +1813,8 @@
     if (opts.validUntil && !isDateStr(opts.validUntil))
       return { ok: false, error: 'Ngày hiệu lực tiền kiểm không tồn tại hoặc sai định dạng YYYY-MM-DD: ' + opts.validUntil };
     var pq = st.prequalifications.find(function (x) { return x.contractId === contractId; });
+    if (!pq && (st.participations || []).some(function (x) { return x.id === contractId; }))
+      return evaluateParticipationPrequalification(st, contractId, verdict, opts);
     if (!pq) return { ok: false, error: 'Không có bản tiền kiểm cho hợp đồng.' };
     var ev = gateEvaluation(st, contractId, 'G1', opts.now);
     if ((verdict === 'Đạt' || verdict === 'Đạt có điều kiện (HSEIP)') && !ev.ready)
@@ -1634,8 +1964,10 @@
       required: ['name'], key: function (r) { return norm(r.code || r.taxCode || r.name); } },
     documents: { label: 'Hồ sơ đầu vào', fields: ['code','contractId','catalogueCode','title','receivedDate','dueDate','expiryDate','reviewer','fileName','comment'],
       required: ['contractId','catalogueCode'], key: function (r) { return norm(r.code || (r.contractId + '|' + r.catalogueCode)); } },
-    workers: { label: 'Lao động', fields: ['code','contractId','name','role','zone','inductionDate'],
+    workers: { label: 'Lao động', fields: ['code','contractId','name','role','workType','zone','batch','inductionDate','insuranceCovered','healthExpiry','certNo','certExpiry'],
       required: ['contractId'], key: function (r) { return norm(r.code || (r.contractId + '|' + r.name)); } },
+    equipment: { label: 'Thiết bị', fields: ['code','contractId','name','type','serial','zone','batch','inspectionExpiry','operatorId'],
+      required: ['contractId'], key: function (r) { return norm(r.code || (r.contractId + '|' + (r.serial || r.name))); } },
     workHours: { label: 'Giờ công', fields: ['contractId','workDate','hoursWorked','workerId'],
       required: ['contractId','hoursWorked'], key: function (r) { return norm(r.contractId + '|' + r.workDate + '|' + (r.workerId || '')); } }
   };
@@ -1646,8 +1978,13 @@
     documents: { code: 'Mã hồ sơ', contractId: 'Mã hợp đồng', catalogueCode: 'Mã yêu cầu hồ sơ', title: 'Tên hồ sơ',
       receivedDate: 'Ngày nhận', dueDate: 'Hạn nộp', expiryDate: 'Ngày hết hạn', reviewer: 'Người kiểm tra',
       fileName: 'Tên file', comment: 'Ghi chú' },
-    workers: { code: 'Mã lao động', contractId: 'Mã hợp đồng', name: 'Họ tên lao động', role: 'Vị trí/công việc',
-      zone: 'Khu vực', inductionDate: 'Ngày induction' },
+    workers: { code: 'Mã lao động', contractId: 'Mã hợp đồng', name: 'Họ tên lao động', role: 'Chức danh',
+      workType: 'Công việc', zone: 'Khu vực', batch: 'Đợt huy động', inductionDate: 'Ngày induction',
+      insuranceCovered: 'Bảo hiểm bao phủ (Có/Không)', healthExpiry: 'Hết hạn khám sức khỏe',
+      certNo: 'Số chứng chỉ', certExpiry: 'Hết hạn chứng chỉ' },
+    equipment: { code: 'Mã thiết bị', contractId: 'Mã hợp đồng', name: 'Tên thiết bị', type: 'Loại thiết bị',
+      serial: 'Serial/biển số', zone: 'Khu vực', batch: 'Đợt huy động',
+      inspectionExpiry: 'Hết hạn kiểm định', operatorId: 'Mã người vận hành' },
     workHours: { contractId: 'Mã hợp đồng', workDate: 'Ngày làm việc', hoursWorked: 'Số giờ công', workerId: 'Mã lao động' }
   };
   function fieldLabel(kind, field) {
@@ -1660,9 +1997,9 @@
   }
   var FIELD_ALIASES = {
     code: ['code','ma','id','ma so'],
-    name: ['name','ten','ten nha thau','ten phap nhan','contractor name','company name','ho ten','ho va ten',
+    name: ['name','ten','ten nha thau','ten phap nhan','contractor name','company name','ho ten','ho va ten','ten thiet bi','equipment name','ten lao dong',
       'ten lao dong','ten nhan su','worker name','employee name'],
-    type: ['type','loai','loai nha thau','contractor type','hinh thuc'],
+    type: ['type','loai','loai nha thau','contractor type','hinh thuc','loai thiet bi','equipment type'],
     taxCode: ['taxcode','tax code','ma so thue','mst','ma so dang ky','so dang ky kinh doanh','registration no','registration number'],
     address: ['address','dia chi','dia chi tru so','tru so'],
     contactName: ['contactname','contact name','nguoi lien he','ten nguoi lien he','dau moi lien he'],
@@ -1683,13 +2020,23 @@
     inductionDate: ['inductiondate','induction date','ngay induction','ngay dao tao dau vao','ngay huan luyen','ngay vao lam'],
     workDate: ['workdate','work date','ngay','ngay lam viec','date','ngay cong','ngay cham cong'],
     hoursWorked: ['hoursworked','hours worked','gio cong','so gio','so gio cong','hours','tong gio','gio lam viec'],
-    workerId: ['workerid','worker id','ma lao dong','ma nhan su','ma cong nhan','employee id']
+    workerId: ['workerid','worker id','ma lao dong','ma nhan su','ma cong nhan','employee id'],
+    workType: ['worktype','work type','cong viec','loai cong viec','pham vi cong viec'],
+    batch: ['batch','dot huy dong','dot','mobilization batch','wave'],
+    insuranceCovered: ['insurancecovered','bao hiem','bao hiem bao phu','co bao hiem','insurance'],
+    healthExpiry: ['healthexpiry','het han kham suc khoe','han kham suc khoe','suc khoe den'],
+    certNo: ['certno','so chung chi','chung chi so','certificate no'],
+    certExpiry: ['certexpiry','het han chung chi','han chung chi'],
+    serial: ['serial','so serial','bien so','so khung','serial number'],
+    inspectionExpiry: ['inspectionexpiry','het han kiem dinh','han kiem dinh','kiem dinh den'],
+    operatorId: ['operatorid','nguoi van hanh','ma nguoi van hanh','operator']
   };
   /* Alias riêng theo loại nhập cho trường "code" (mã nhà thầu ≠ mã hồ sơ ≠ mã lao động). */
   var CODE_ALIASES_BY_KIND = {
     contractors: ['ma nha thau','ma phap nhan','contractor code','contractor id','id nha thau','ma so nha thau'],
     documents: ['ma ho so','ma tai lieu','document code','document id','ma ban nop'],
     workers: ['ma lao dong','ma nhan su','ma cong nhan','worker code','employee code'],
+    equipment: ['ma thiet bi','equipment code','equipment id','ma may'], 
     workHours: []
   };
   function aliasesFor(kind, field) {
@@ -1756,14 +2103,14 @@
         rowErrs.push('thiếu ' + fieldLabel(kind, 'code') + ' (cột mã đã ánh xạ nhưng ô trống)');
       if (r.contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.contactEmail))
         rowErrs.push(fieldLabel(kind, 'contactEmail') + ' không đúng định dạng email: ' + r.contactEmail);
-      ['receivedDate','dueDate','expiryDate','workDate','inductionDate'].forEach(function (f) {
+      ['receivedDate','dueDate','expiryDate','workDate','inductionDate','healthExpiry','certExpiry','inspectionExpiry'].forEach(function (f) {
         if (r[f] && !isDateStr(r[f])) rowErrs.push(fieldLabel(kind, f) + ' không đúng định dạng YYYY-MM-DD: ' + r[f]);
       });
       if (kind === 'workHours' && r.hoursWorked && isNaN(Number(r.hoursWorked)))
         rowErrs.push(fieldLabel(kind, 'hoursWorked') + ' không phải số: ' + r.hoursWorked);
       else if (kind === 'workHours' && r.hoursWorked && Number(r.hoursWorked) <= 0)
         rowErrs.push(fieldLabel(kind, 'hoursWorked') + ' phải lớn hơn 0: ' + r.hoursWorked);
-      if ((kind === 'documents' || kind === 'workers' || kind === 'workHours') && r.contractId && !find(st.contracts, r.contractId))
+      if ((kind === 'documents' || kind === 'workers' || kind === 'workHours' || kind === 'equipment') && r.contractId && !find(st.contracts, r.contractId))
         rowErrs.push('không tìm thấy hợp đồng ' + r.contractId);
       if (kind === 'documents' && r.contractId && r.catalogueCode &&
           !st.requirements.some(function (x) { return x.contractId === r.contractId && norm(x.catalogueCode) === norm(r.catalogueCode); }))
@@ -1802,6 +2149,7 @@
       validCount: planRows.filter(function (x) { return !x.errors.length && !x.duplicate; }).length };
   }
   function commitImport(st, plan) {
+    var _g = assertActor(st, (typeof opts !== 'undefined' ? opts : (typeof data !== 'undefined' ? data : {})), null, 'ghi dữ liệu nhập hàng loạt'); if (_g) return _g;
     if (!plan || !plan.ok) return { ok: false, error: 'Kế hoạch nhập không hợp lệ.' };
     var added = 0, updated = 0, skipped = 0, failures = [];
     plan.rows.forEach(function (pr) {
@@ -1813,7 +2161,10 @@
         res = submitDocument(st, { code: r.code, requirementId: req.id, title: r.title, receivedDate: r.receivedDate,
           dueDate: r.dueDate, expiryDate: r.expiryDate, reviewer: r.reviewer, fileName: r.fileName, comment: r.comment });
       }
-      else if (plan.kind === 'workers') res = addOperational(st, 'workers', { code: r.code, contractId: r.contractId, name: r.name, role: r.role, zone: r.zone, inductionDate: r.inductionDate });
+      else if (plan.kind === 'workers') res = addOperational(st, 'workers', { code: r.code, contractId: r.contractId, name: r.name, role: r.role, workType: r.workType, zone: r.zone, mobilizationBatch: r.batch, inductionDate: r.inductionDate,
+          insuranceCovered: /^(co|yes|true|1|x)$/i.test(norm(r.insuranceCovered || '')) ? true : (r.insuranceCovered ? false : undefined),
+          healthExpiry: r.healthExpiry, certNo: r.certNo, certExpiry: r.certExpiry });
+      else if (plan.kind === 'equipment') res = addOperational(st, 'equipment', { code: r.code, contractId: r.contractId, name: r.name, type: r.type, serial: r.serial, zone: r.zone, mobilizationBatch: r.batch, inspectionExpiry: r.inspectionExpiry, operatorId: r.operatorId });
       else if (plan.kind === 'workHours') res = addOperational(st, 'workHoursRecords', { contractId: r.contractId, workDate: r.workDate, hoursWorked: Number(r.hoursWorked), workerId: r.workerId });
       if (res && res.ok) { if (res.updated) updated++; else added++; }
       else { skipped++; failures.push({ row: pr.row, error: res ? res.error : 'lỗi không rõ' }); }
@@ -1825,7 +2176,8 @@
     var spec = IMPORT_SPECS[kind];
     var examples = { contractors: ['NT-001','Công ty TNHH Ví Dụ','Nhà thầu phụ','0100000000','Địa chỉ','Người liên hệ','email@example.com','0900000000'],
       documents: ['DOC-001','HD-001','HSSE-01','HSSE Plan bản nộp','2026-12-15','2026-12-20','2027-12-15','A6','hsse-plan.pdf',''],
-      workers: ['LD-001','HD-001','Nguyễn Văn A','Thợ hàn','Z1','2026-12-15'],
+      workers: ['LD-001','HD-001','Nguyễn Văn A','Thợ hàn','Hàn kết cấu','Z1','Đợt 1','2026-12-15','Có','2027-12-15','CC-HAN-001','2028-12-15'],
+      equipment: ['TB-001','HD-001','Cần trục 50T','Cần trục','SN-12345','Z1','Đợt 1','2027-06-15','LD-001'],
       workHours: ['HD-001','2026-12-15','8','LD-001'] };
     return { headers: spec.fields, rows: [examples[kind] || []],
       note: 'Xóa dòng ví dụ trước khi nhập. Ngày định dạng YYYY-MM-DD. Không bịa nội dung trích xuất từ file.' };
@@ -1902,6 +2254,30 @@
           sc.performanceRating.grade, pct(sc.groups.cc), pct(sc.groups.assurance), pct(sc.groups.cow), pct(sc.groups.ncrcapa),
           pct(sc.groups.competency), sc.hours, sc.hours > 0 ? (k.trir == null ? 'N/A' : k.trir) : 'N/A — Chưa đủ dữ liệu',
           sc.operatingEligibility.status]; }) };
+    if (kind === 'mobilization-gaps') {
+      var rowsG = [];
+      st.contracts.forEach(function (c) {
+        mobilizationSummary(st, c.id, now).gaps.forEach(function (g) {
+          rowsG.push([c.id, contractorName(st, c.contractorId), g.subject, g.code, g.title,
+            OBLIGATION_LABEL[g.obligation] || g.obligation, g.mandatory ? 'Bắt buộc' : 'Đề xuất',
+            g.state, g.label, 'Nhà thầu/EPC bổ sung — HSSE chủ đầu tư xác minh theo rủi ro']);
+        });
+      });
+      return { name: 'Ho-so-huy-dong-can-bo-sung', title: 'Danh sách hồ sơ huy động cần bổ sung theo 4 cấp',
+        headers: ['Hợp đồng','Pháp nhân','Đối tượng','Mã yêu cầu','Tên hồ sơ','Mức bắt buộc','Tính bắt buộc','Trạng thái','Chi tiết','Hành động'], rows: rowsG };
+    }
+    if (kind === 'worker-matrix') return { name: 'Ma-tran-nhan-su', title: 'Ma trận hồ sơ nhân sự',
+      headers: ['Hợp đồng','Mã lao động','Họ tên','Chức danh','Công việc','Đợt','Induction','Bảo hiểm','Đủ điều kiện','Hồ sơ thiếu'],
+      rows: (st.workers || []).map(function (w) { var comp = workerCompliance(st, w, now);
+        return [w.contractId, w.id, w.name || '', w.role || '', w.workType || '', w.mobilizationBatch || w.batch || '',
+          workerInducted(w, now) ? 'Đã induction' : 'Chưa induction', comp.insured ? 'Đã bao phủ' : 'Chưa đối chiếu',
+          comp.eligible ? 'Đủ điều kiện' : 'Chưa đủ', comp.missing.map(function (m) { return m.code + ' ' + m.title; }).join(' | ')]; }) };
+    if (kind === 'equipment-matrix') return { name: 'Ma-tran-thiet-bi', title: 'Ma trận hồ sơ thiết bị',
+      headers: ['Hợp đồng','Mã thiết bị','Tên','Loại','Serial/biển số','Đợt','Hết hạn kiểm định','Người vận hành','Đủ điều kiện','Hồ sơ thiếu'],
+      rows: (st.equipment || []).map(function (e) { var comp = equipmentCompliance(st, e, now);
+        return [e.contractId, e.id, e.name || '', e.type || '', e.serial || '', e.mobilizationBatch || e.batch || '',
+          e.inspectionExpiry || '', e.operatorId || '', comp.eligible ? 'Đủ điều kiện' : 'Chưa đủ',
+          comp.missing.map(function (m) { return m.code + ' ' + m.title; }).join(' | ')]; }) };
     // head: tổng hợp Trưởng ban HSSE
     var k2 = kpiSummary(st, now);
     return { name: 'Tong-hop-Truong-ban-HSSE', title: 'Báo cáo tổng hợp Trưởng ban HSSE — ' + (st.project.name || 'Dự án chưa đặt tên') + ' (' + t + ')',
@@ -1927,6 +2303,8 @@
             + ' · Operating Eligibility: ' + ((d.operatingEligibility || {}).status || '')]; })) };
   }
   var REPORT_KINDS = [['contractors','Danh sách nhà thầu/hợp đồng'],['register','Danh mục hồ sơ yêu cầu'],
+    ['mobilization-gaps','Hồ sơ huy động cần bổ sung (4 cấp)'],['worker-matrix','Ma trận hồ sơ nhân sự'],
+    ['equipment-matrix','Ma trận hồ sơ thiết bị'],
     ['gaps','Hồ sơ thiếu/lỗi/quá hạn/sắp hết hạn'],['prequal','Kết quả tiền kiểm'],['readiness','Báo cáo readiness'],
     ['tasks','Nhiệm vụ/người phụ trách'],['scorecard','Báo cáo nhà thầu + Scorecard'],['head','Tổng hợp Trưởng ban HSSE']];
   function exportReport(st, kind, format, now) {
@@ -2028,8 +2406,9 @@
   function normalizeWorkspaceState(st) {
     var repairs = [];
     if (!st || typeof st !== 'object') return { state: st, repairs: repairs };
+    st.schemaRev = 2;
     ['contractors','contracts','requirements','documents','gates','prequalifications',
-     'executionAuthorizations','auditLog','stopWorks'].forEach(function (k) {
+     'executionAuthorizations','auditLog','stopWorks','participations','attachments'].forEach(function (k) {
       if (!Array.isArray(st[k])) st[k] = [];
     });
     // Pháp nhân/hợp đồng trùng mã trong file: giữ bản đầu, bỏ bản trùng.
@@ -2130,10 +2509,20 @@
         rebuilt.push(r);
       });
     });
-    var orphanReqs = st.requirements.filter(function (r) { return !r || !contractIds[r.contractId]; });
+    rebuilt.forEach(function (r) {
+      if (!r.subjectType) { r.subjectType = 'contract'; r.subjectId = r.contractId; }
+    });
+    var subjectReqs = st.requirements.filter(function (r) {
+      return r && r.subjectType && r.subjectType !== 'contract';
+    });
+    var orphanReqs = st.requirements.filter(function (r) {
+      return !r || (!contractIds[r.contractId] && (!r.subjectType || r.subjectType === 'contract'));
+    });
     if (orphanReqs.length)
       repairs.push('Bỏ ' + orphanReqs.length + ' yêu cầu không thuộc hợp đồng nào trong file nạp.');
-    st.requirements = rebuilt;
+    st.requirements = rebuilt.concat(subjectReqs.filter(function (r) {
+      return rebuilt.indexOf(r) < 0;
+    }));
     st.documents.forEach(function (d) {
       if (d && remapReqId[d.requirementId]) d.requirementId = remapReqId[d.requirementId];
     });
@@ -2382,6 +2771,504 @@
     return out.slice(0, 100);
   }
 
+  /* ============ TIỀN KIỂM TRƯỚC HỢP ĐỒNG + HUY ĐỘNG BỐN CẤP ============
+     Subject của yêu cầu hồ sơ: contract | participation | worker | equipment | work.
+     Một yêu cầu phát sinh cho nhiều đối tượng; bằng chứng bao phủ nhiều đối tượng
+     chỉ khi phạm vi bao phủ được xác minh (coveredSubjectIds trên hồ sơ). */
+  function addParticipation(st, data) {
+    var _g = assertActor(st, data || {}, null, 'đăng ký nhà thầu dự thầu'); if (_g) return _g;
+    data = data || {};
+    var pkg = find(st.packages, data.packageId);
+    if (!pkg) return { ok: false, error: 'Không tìm thấy gói thầu ' + data.packageId + ' — tạo gói thầu trước.' };
+    var contractor = find(st.contractors, data.contractorId);
+    if (!contractor) return { ok: false, error: 'Không tìm thấy pháp nhân ' + data.contractorId };
+    if (contractor.archived) return { ok: false, error: 'Pháp nhân đã lưu trữ.' };
+    if ((st.participations || []).some(function (x) {
+      return x.packageId === pkg.id && x.contractorId === contractor.id && x.status !== 'Đã rút';
+    })) return { ok: false, error: contractor.id + ' đã dự thầu gói ' + pkg.id + ' (trùng tham dự).' };
+    if (!Array.isArray(st.participations)) st.participations = [];
+    var profile = normalizeProfile(data.profile || pkg.profile || {});
+    var part = { id: (data.code || '').trim() || uid('PART'), packageId: pkg.id,
+      contractorId: contractor.id, status: 'Đang dự thầu — tiền kiểm', profile: profile,
+      applicableCodes: applicableCatalogue(profile, 'G2').map(function (c) { return c.code; }),
+      awardAssessment: null, contractId: '', createdAt: new Date().toISOString(), history: [] };
+    st.participations.push(part);
+    ['G0','G1','G2'].forEach(function (g) {
+      st.gates.push({ id: uid('GATE'), contractId: '', participationId: part.id, packageId: pkg.id,
+        contractorId: contractor.id, gateCode: g, type: GATE_NAMES[g], scope: pkg.scope || '',
+        version: 1, status: 'Chưa đủ điều kiện', validFrom: '', validUntil: '', reassessmentDue: '', history: [] });
+    });
+    var reqs = instantiateCatalogueFor(st,
+      { subjectType: 'participation', subjectId: part.id, packageId: pkg.id,
+        participationId: part.id, contractorId: contractor.id }, profile, 'G2');
+    st.prequalifications.push({ id: uid('PQ'), contractorId: contractor.id, contractId: '',
+      participationId: part.id, packageId: pkg.id, status: 'Chưa đánh giá', score: null,
+      validUntil: '', criteriaNote: 'Tiền kiểm trước hợp đồng — chưa đánh giá.' });
+    log(st, 'participation-created', contractor.id + ' dự thầu gói ' + pkg.id + ' — '
+      + reqs.length + ' yêu cầu hồ sơ G0–G2 theo phạm vi đã khai.');
+    return { ok: true, participation: part, requirements: reqs.length,
+      nextSteps: ['Nộp hồ sơ năng lực G0–G1', 'Đánh giá tiền kiểm', 'Đánh giá trao thầu G2', 'Trao thầu → tạo hợp đồng, hồ sơ đã xác minh chuyển sang hợp đồng'] };
+  }
+  function subjectGateEvaluation(st, subjectType, subjectId, gate, now) {
+    gate = gate || 'G1';
+    if (GATES.indexOf(gate) < 0)
+      return { ready: false, blockers: [{ code: '—', reason: 'Cổng không hợp lệ: ' + gate }], warnings: [], satisfied: [] };
+    var gi = GATES.indexOf(gate), blockers = [], warnings = [], satisfied = [];
+    subjectRequirements(st, subjectType, subjectId).forEach(function (r0) {
+      var r = effectiveRequirement(r0);
+      if (!r.enabled && !isHardRequirement(r)) return;
+      if (GATES.indexOf(r.gate) > gi) return;
+      var s = requirementStatus(st, r, now);
+      var item = { requirementId: r.id, code: r.catalogueCode, title: r.title, gate: r.gate,
+        obligation: r.obligation, hardGate: !!r.hardGate, state: s.state, label: s.label,
+        reason: r.catalogueCode + ' · ' + r.title + ' — ' + s.label };
+      if (s.satisfied) satisfied.push(item);
+      else if (r.obligation === 'proposed') warnings.push(item);
+      else blockers.push(item);
+    });
+    return { subjectType: subjectType, subjectId: subjectId, gate: gate,
+      blockers: blockers, warnings: warnings, satisfied: satisfied, ready: blockers.length === 0 };
+  }
+  function evaluateParticipationPrequalification(st, participationId, verdict, opts) {
+    opts = opts || {};
+    var _g = assertActor(st, opts, ['A1','A2','A6'], 'kết luận tiền kiểm'); if (_g) return _g;
+    if (PREQUAL_STATUSES.indexOf(verdict) < 0)
+      return { ok: false, error: 'Kết luận tiền kiểm phải theo danh mục chuẩn (' + PREQUAL_STATUSES.join(' · ') + ').' };
+    var part = find(st.participations || [], participationId);
+    if (!part) return { ok: false, error: 'Không tìm thấy tham dự thầu ' + participationId };
+    var pq = st.prequalifications.find(function (x) { return x.participationId === part.id; });
+    if (!pq) return { ok: false, error: 'Không có bản tiền kiểm cho tham dự ' + part.id };
+    if (opts.score != null && opts.score !== '' && validPrequalScore(opts.score) === null)
+      return { ok: false, error: 'Điểm tiền kiểm phải là số 0–100.' };
+    var ev = subjectGateEvaluation(st, 'participation', part.id, 'G1', opts.now);
+    if ((verdict === 'Đạt' || verdict === 'Đạt có điều kiện (HSEIP)') && !ev.ready)
+      return { ok: false, blocked: true, error: 'Chưa thể kết luận tiền kiểm ' + verdict + ': hồ sơ G0–G1 bắt buộc chưa đạt.',
+        reasons: ev.blockers.map(function (b) { return b.reason; }) };
+    pq.status = verdict;
+    pq.score = opts.score != null && opts.score !== '' ? validPrequalScore(opts.score) : pq.score;
+    pq.validUntil = opts.validUntil || pq.validUntil;
+    pq.assessedBy = st.currentRole; pq.assessedDate = today(opts.now);
+    pq.criteriaNote = opts.note || pq.criteriaNote;
+    log(st, 'prequalification', 'Tham dự ' + part.id + ' (' + part.contractorId + ') → ' + verdict);
+    return { ok: true, prequalification: pq, evaluation: ev };
+  }
+  function awardParticipation(st, participationId, data) {
+    data = data || {};
+    var _g = assertActor(st, data, ['A1','A2','contract-authority','GĐDA'], 'trao thầu'); if (_g) return _g;
+    var part = find(st.participations || [], participationId);
+    if (!part) return { ok: false, error: 'Không tìm thấy tham dự thầu ' + participationId };
+    if (part.contractId) return { ok: false, error: 'Tham dự ' + part.id + ' đã trao thầu thành hợp đồng ' + part.contractId + '.' };
+    var pq = st.prequalifications.find(function (x) { return x.participationId === part.id; });
+    var pqStatus = pq ? pq.status : 'Chưa đánh giá';
+    if (pqStatus !== 'Đạt' && pqStatus !== 'Đạt có điều kiện (HSEIP)' && data.overrideAward !== true)
+      return { ok: false, blocked: true, error: 'Chưa thể trao thầu: tiền kiểm đang "' + pqStatus
+        + '". Hoàn thành tiền kiểm Đạt/Đạt có điều kiện (HSEIP) trước, hoặc ghi quyết định trao thầu ngoại lệ có thẩm quyền.' };
+    var pkg = find(st.packages, part.packageId) || {};
+    var res = addContract(st, Object.assign({}, data, {
+      contractorId: part.contractorId, packageId: part.packageId,
+      profile: data.profile || part.profile, zone: data.zone || pkg.zone,
+      mode: data.mode || pkg.mode, scope: data.scope || pkg.scope,
+      name: data.name || pkg.name, plannedWorkers: data.plannedWorkers || pkg.plannedWorkers,
+      plannedEquipment: data.plannedEquipment || pkg.plannedEquipment }));
+    if (!res.ok) return res;
+    var contract = res.contract;
+    /* Chuyển hồ sơ/kết quả đã xác minh sang hợp đồng: giữ nguyên ID requirement/
+       document/version/history/attachment; requirement participation đổi subject
+       sang contract, bản catalogue trùng ở hợp đồng bị gỡ để không nhân đôi. */
+    var transferred = 0;
+    subjectRequirements(st, 'participation', part.id).slice().forEach(function (r) {
+      var dup = st.requirements.find(function (x) {
+        return x.contractId === contract.id && x.subjectType === 'contract'
+          && x.catalogueCode === r.catalogueCode && x.id !== r.id;
+      });
+      if (dup) {
+        st.requirements.splice(st.requirements.indexOf(dup), 1);
+        st.documents.forEach(function (d) { if (d.requirementId === dup.id) d.requirementId = r.id; });
+      }
+      r.subjectType = 'contract'; r.subjectId = contract.id; r.contractId = contract.id;
+      r.history = r.history || [];
+      r.history.push({ at: new Date().toISOString(), action: 'transferred-on-award',
+        detail: 'Chuyển từ tham dự ' + part.id + ' sang hợp đồng ' + contract.id + ' khi trao thầu — giữ nguyên lịch sử/phiên bản.' });
+      st.documents.forEach(function (d) {
+        if (d.requirementId === r.id) { d.contractId = contract.id; d.subjectType = 'contract'; d.subjectId = contract.id; }
+      });
+      transferred++;
+    });
+    if (pq) { pq.contractId = contract.id; }
+    var pqDup = st.prequalifications.find(function (x) {
+      return x.contractId === contract.id && x !== pq && !x.participationId;
+    });
+    if (pqDup && pq) st.prequalifications.splice(st.prequalifications.indexOf(pqDup), 1);
+    part.status = 'Đã trao thầu'; part.contractId = contract.id;
+    part.awardAssessment = { by: st.currentRole, at: new Date().toISOString(),
+      prequalStatus: pqStatus, note: data.awardNote || '' };
+    part.history.push({ at: part.awardAssessment.at, action: 'awarded', detail: 'Hợp đồng ' + contract.id });
+    if (pkg.id) { var p2 = find(st.packages, pkg.id); if (p2) p2.status = 'Đã trao thầu'; }
+    log(st, 'participation-awarded', part.id + ' → hợp đồng ' + contract.id + ' (' + transferred
+      + ' yêu cầu hồ sơ tiền kiểm chuyển sang, giữ nguyên lịch sử).');
+    return { ok: true, contract: contract, participation: part, transferredRequirements: transferred };
+  }
+
+  /* ===== Checklist bốn cấp: lao động / thiết bị / công việc =====
+     obligation: law | contract | project. LAW ghi nguồn cần xác minh hiệu lực;
+     không khẳng định điều khoản chưa kiểm chứng. */
+  var WORKER_BASE_ITEMS = [
+    ['MOB-W-ID','Thẻ ID / kiểm soát ra vào','contract',true,'G3','Thẻ đã cấp, đúng người'],
+    ['MOB-W-IND','Induction dự án + Life-Saving Rules','contract',true,'G3','Chứng nhận induction còn hiệu lực'],
+    ['MOB-W-ATVSLD','Huấn luyện ATVSLĐ theo nhóm đối tượng (NĐ 44 — xác minh nhóm/hiệu lực)','law',true,'G3','Chứng nhận huấn luyện, số hiệu, hết hạn'],
+    ['MOB-W-HEALTH','Khám sức khỏe / xác nhận đủ sức khỏe làm việc','law',true,'G3','Giấy khám sức khỏe còn hiệu lực, kết luận phù hợp'],
+    ['MOB-W-INS','Bảo hiểm tai nạn lao động + bảo hiểm người lao động thi công (theo nghĩa vụ áp dụng — xác minh)','contract',true,'G3','Danh sách bảo hiểm có tên người, thời hạn bao phủ'],
+    ['MOB-W-PPE','Cấp phát PPE theo công việc','contract',true,'G3','Biên bản cấp phát PPE'],
+    ['MOB-W-LABOR','Quan hệ lao động / BHXH (xác nhận tổng hợp)','law',false,'G3','Xác nhận của nhà thầu, không lưu giấy tờ gốc mặc định']
+  ];
+  var WORKER_ROLE_ITEMS = [
+    [/han|weld/, [['MOB-W-WELD','Chứng chỉ nghề hàn + phạm vi quy trình hàn','law',true,'G4','Chứng chỉ hàn, phạm vi, hết hạn']]],
+    [/dien|electric/, [['MOB-W-ELEC','Chứng chỉ an toàn điện / bậc thợ điện','law',true,'G4','Chứng chỉ điện, bậc, hết hạn']]],
+    [/nang|crane|rigg|lifting/, [['MOB-W-RIG','Chứng chỉ nâng hạ / tín hiệu viên / móc cáp','law',true,'G4','Chứng chỉ nâng hạ còn hiệu lực']]],
+    [/lai|driver|xe|may xuc|may dao|operator|van hanh/, [['MOB-W-DRIVE','Giấy phép lái xe / chứng chỉ vận hành máy','law',true,'G4','GPLX/chứng chỉ vận hành đúng hạng, hết hạn']]],
+    [/cao|height|scaffold|gian giao/, [['MOB-W-HEIGHT','Đào tạo làm việc trên cao + sức khỏe phù hợp','contract',true,'G4','Chứng nhận đào tạo trên cao + khám phù hợp']]],
+    [/kin|confined/, [['MOB-W-CS','Đào tạo không gian hạn chế + vai trò entrant/attendant','contract',true,'G4','Chứng nhận không gian hạn chế']]],
+    [/hse|an toan|safety/, [['MOB-W-HSE','Chứng chỉ chuyên môn HSE theo vị trí','contract',true,'G3','Chứng chỉ HSE/CV nhân sự chủ chốt']]],
+    [/y te|so cuu|medic|first aid/, [['MOB-W-FA','Chứng nhận sơ cấp cứu','contract',true,'G3','Chứng nhận sơ cứu còn hiệu lực']]],
+    [/pccc|ung cuu|fire|rescue/, [['MOB-W-FIRE','Huấn luyện PCCC/ứng cứu theo diện áp dụng','contract',true,'G3','Chứng nhận huấn luyện PCCC/ứng cứu']]],
+    [/an ninh|security|bao ve/, [['MOB-W-SEC','Hồ sơ an ninh / chứng chỉ nghiệp vụ bảo vệ (nếu áp dụng)','contract',false,'G3','Hồ sơ an ninh theo yêu cầu dự án']]],
+    [/giam sat|supervisor|quan ly|manager/, [['MOB-W-SUP','Quyết định bổ nhiệm + CV giám sát/quản lý','contract',true,'G3','Quyết định bổ nhiệm, CV, kinh nghiệm']]]
+  ];
+  var EQUIPMENT_BASE_ITEMS = [
+    ['MOB-E-REG','Đăng ký thiết bị + hồ sơ nguồn gốc','contract',true,'G3','Danh mục thiết bị, serial/biển số'],
+    ['MOB-E-INSP','Kiểm tra nội bộ trước huy động + pre-start check','contract',true,'G3','Biên bản kiểm tra đạt'],
+    ['MOB-E-MAINT','Hồ sơ bảo trì/bảo dưỡng','contract',false,'G3','Sổ bảo trì cập nhật'],
+    ['MOB-E-INS','Bảo hiểm thiết bị/xe cơ giới (nếu áp dụng)','contract',false,'G3','Giấy chứng nhận bảo hiểm còn hiệu lực']
+  ];
+  var EQUIPMENT_TYPE_ITEMS = [
+    [/can truc|crane|nang/, [['MOB-E-LIFT','Kiểm định thiết bị nâng (pháp định)','law',true,'G3','Giấy chứng nhận kiểm định, hết hạn'],
+      ['MOB-E-RIGGEAR','Kiểm tra cáp/dây/chằng buộc nâng','contract',true,'G4','Thẻ kiểm tra phụ kiện nâng']]],
+    [/xe nang|forklift/, [['MOB-E-FORK','Kiểm định xe nâng (pháp định nếu thuộc diện)','law',true,'G3','Chứng nhận kiểm định xe nâng']]],
+    [/ap luc|pressure|binh/, [['MOB-E-PRESS','Kiểm định thiết bị áp lực (pháp định)','law',true,'G3','Chứng nhận kiểm định áp lực']]],
+    [/gian giao|scaffold/, [['MOB-E-SCAF','Nghiệm thu giàn giáo + thẻ Scafftag','contract',true,'G4','Biên bản nghiệm thu, thẻ còn hiệu lực']]],
+    [/do khi|gas|hieu chuan|calibrat/, [['MOB-E-CAL','Hiệu chuẩn thiết bị đo','contract',true,'G4','Chứng nhận hiệu chuẩn, hết hạn']]],
+    [/xe|truck|may xuc|may dao|generator|may phat/, [['MOB-E-VEH','Đăng kiểm/bảo hiểm phương tiện (nếu áp dụng)','law',true,'G3','Đăng kiểm + bảo hiểm TNDS còn hiệu lực']]],
+    [/dien|electric|han|weld/, [['MOB-E-ELEC','Kiểm tra an toàn điện thiết bị','contract',true,'G4','Biên bản kiểm tra điện, thẻ kiểm tra']]],
+    [/sling|shackle|phu kien nang|day cap|moc cau/, [['MOB-E-ACC','Kiểm tra phụ kiện nâng + tải trọng cho phép','contract',true,'G4','Thẻ kiểm tra phụ kiện, WLL']]],
+    [/may mai|dung cu dien|cartridge/, [['MOB-E-TOOL','Kiểm tra dụng cụ điện cầm tay + bảo vệ','contract',true,'G4','Thẻ kiểm tra dụng cụ']]],
+    [/tau|thuyen|watercraft|phuong tien thuy/, [['MOB-E-BOAT','Đăng kiểm phương tiện thủy + trang bị cứu sinh','law',true,'G3','Đăng kiểm còn hiệu lực, danh mục cứu sinh']]]
+  ];
+  function templateItems(base, roleMap, keyText) {
+    var items = base.slice();
+    var n = norm(keyText || '');
+    roleMap.forEach(function (pair) { if (pair[0].test(n)) items = items.concat(pair[1]); });
+    var seen = {};
+    return items.filter(function (it) { if (seen[it[0]]) return false; seen[it[0]] = true; return true; });
+  }
+  function generateSubjectChecklist(st, subjectType, subject, items) {
+    var created = [];
+    items.forEach(function (it) {
+      var exists = st.requirements.some(function (r) {
+        return r.subjectType === subjectType && r.subjectId === subject.id && r.catalogueCode === it[0];
+      });
+      if (exists) return;
+      var r = { id: uid('REQ'), contractId: subject.contractId || '', contractorId: subject.contractorId || '',
+        subjectType: subjectType, subjectId: subject.id, catalogueCode: it[0],
+        group: subjectType === 'worker' ? 'workforce' : subjectType === 'equipment' ? 'equipment' : 'method',
+        title: it[1], source: it[2] === 'law'
+          ? 'Pháp luật VN hiện hành — xác minh văn bản/hiệu lực/đối tượng áp dụng trước khi áp dụng'
+          : 'Nghĩa vụ hợp đồng/quy trình dự án — đối chiếu điều khoản đã ký',
+        scope: subjectType + ' ' + subject.id, gate: it[4], contractorTypes: 'conditional',
+        obligation: it[2] === 'project' ? 'proposed' : it[2], reviewer: subjectType === 'worker' ? 'A9' : 'B-khu vực',
+        dueRule: 'Trước huy động/công việc', approvalStatus: it[2] === 'law'
+          ? 'Bắt buộc theo pháp luật — xác minh văn bản/hiệu lực trước khi áp dụng'
+          : 'Bắt buộc theo hợp đồng/quy trình dự án — đối chiếu điều khoản đã ký',
+        rItem: '', hardGate: !!it[3], enabled: true, enabledNote: '', dueDate: '', custom: true,
+        mandatory: !!it[3], evidence: it[5] || '',
+        history: [{ at: new Date().toISOString(), action: 'generated-mobilization',
+          detail: 'Tự sinh theo chức danh/loại thiết bị/công việc.' }] };
+      st.requirements.push(r); created.push(r);
+    });
+    return created;
+  }
+  function generateWorkerRequirements(st, worker) {
+    return generateSubjectChecklist(st, 'worker', worker,
+      templateItems(WORKER_BASE_ITEMS, WORKER_ROLE_ITEMS,
+        [worker.role, worker.workType, worker.position].join(' ')));
+  }
+  function generateEquipmentRequirements(st, equipment) {
+    return generateSubjectChecklist(st, 'equipment', equipment,
+      templateItems(EQUIPMENT_BASE_ITEMS, EQUIPMENT_TYPE_ITEMS,
+        [equipment.type, equipment.equipmentType, equipment.name].join(' ')));
+  }
+  function generateWorkRequirements(st, workPlan) {
+    return generateSubjectChecklist(st, 'work', workPlan, [
+      ['MOB-J-SWMS','SWMS đã phê duyệt cho công việc','contract',true,'G4','SWMS đúng phạm vi/khu vực'],
+      ['MOB-J-JSA','JSA đã rà soát cho công việc','contract',true,'G4','JSA có chữ ký rà soát'],
+      ['MOB-J-CREW','Danh sách tổ đội + người giám sát công việc','contract',true,'G4','Danh sách tổ đội đủ điều kiện'],
+      ['MOB-J-CC','Kiểm soát trọng yếu của công việc đã xác minh','contract',true,'G4','Bằng chứng xác minh CC']
+    ]);
+  }
+  function subjectCompliance(st, subjectType, subject, now) {
+    var reqs = subjectRequirements(st, subjectType, subject.id)
+      .filter(function (r) { return r.enabled || isHardRequirement(r); });
+    var items = reqs.map(function (r0) {
+      var r = effectiveRequirement(r0); var s = requirementStatus(st, r, now);
+      return { requirementId: r.id, code: r.catalogueCode, title: r.title,
+        obligation: r.obligation, mandatory: r.mandatory !== false && r.obligation !== 'proposed',
+        state: s.state, label: s.label, satisfied: !!s.satisfied, doc: s.doc };
+    });
+    var missing = items.filter(function (i) { return i.mandatory && !i.satisfied; });
+    return { subjectType: subjectType, subjectId: subject.id, items: items,
+      missing: missing, eligible: missing.length === 0 && items.length > 0,
+      hasChecklist: items.length > 0 };
+  }
+  function workerCompliance(st, worker, now) {
+    var base = subjectCompliance(st, 'worker', worker, now);
+    var contract = find(st.contracts, worker.contractId);
+    var insured = worker.insuranceCovered === true
+      || (contract && (contract.insuranceCoveredWorkerIds || []).indexOf(worker.id) >= 0);
+    var extra = [];
+    if (!workerInducted(worker, now))
+      extra.push({ code: 'MOB-W-IND-DATA', title: 'Induction (dữ liệu lao động)', mandatory: true,
+        state: 'missing', label: 'Chưa xác nhận induction', satisfied: false });
+    if (!insured)
+      extra.push({ code: 'MOB-W-INS-DATA', title: 'Bảo hiểm bao phủ người lao động', mandatory: true,
+        state: 'missing', label: 'Chưa đối chiếu được bảo hiểm bao phủ người này', satisfied: false });
+    if (worker.healthExpiry && worker.healthExpiry < today(now))
+      extra.push({ code: 'MOB-W-HEALTH-DATA', title: 'Sức khỏe làm việc', mandatory: true,
+        state: 'expired', label: 'Khám sức khỏe hết hạn ' + worker.healthExpiry, satisfied: false });
+    if (worker.certExpiry && worker.certExpiry < today(now))
+      extra.push({ code: 'MOB-W-CERT-DATA', title: 'Chứng chỉ nghề', mandatory: true,
+        state: 'expired', label: 'Chứng chỉ hết hạn ' + worker.certExpiry, satisfied: false });
+    var seenCodes = {};
+    base.items.forEach(function (i) { seenCodes[i.code] = i.satisfied; });
+    extra = extra.filter(function (e) {
+      var map = { 'MOB-W-IND-DATA': 'MOB-W-IND', 'MOB-W-INS-DATA': 'MOB-W-INS',
+        'MOB-W-HEALTH-DATA': 'MOB-W-HEALTH' };
+      /* Không liệt kê trùng: yêu cầu tương ứng đã nằm trong checklist thì
+         mục dữ liệu suy ra chỉ bổ sung khi yêu cầu đó đã đạt mà dữ liệu gốc
+         vẫn thiếu (hai nguồn lệch nhau cần xử lý). */
+      return !(map[e.code] in seenCodes) || seenCodes[map[e.code]];
+    });
+    base.items = base.items.concat(extra);
+    base.missing = base.items.filter(function (i) { return i.mandatory && !i.satisfied; });
+    base.eligible = base.hasChecklist && base.missing.length === 0 && isWorkerActive(worker);
+    base.insured = insured;
+    return base;
+  }
+  function equipmentCompliance(st, equipment, now) {
+    var base = subjectCompliance(st, 'equipment', equipment, now);
+    if (equipment.inspectionExpiry && equipment.inspectionExpiry < today(now)
+        && !base.items.some(function (i) { return /kiem dinh/i.test(norm(i.title)) && i.satisfied; })) {
+      base.items.push({ code: 'MOB-E-INSP-DATA', title: 'Kiểm định thiết bị', mandatory: true,
+        state: 'expired', label: 'Hết hạn kiểm định ' + equipment.inspectionExpiry, satisfied: false });
+      base.missing = base.items.filter(function (i) { return i.mandatory && !i.satisfied; });
+    }
+    base.eligible = base.hasChecklist && base.missing.length === 0;
+    return base;
+  }
+  function confirmMobilizationScope(st, contractId, data) {
+    data = data || {};
+    var _g = assertActor(st, data, ['A1','A2','A6','A10'], 'xác nhận phạm vi huy động'); if (_g) return _g;
+    var c = find(st.contracts, contractId);
+    if (!c) return { ok: false, error: 'Không tìm thấy hợp đồng ' + contractId };
+    if (data.scope !== undefined) c.scopeConfirmed = data.scope === true;
+    if (data.workforce !== undefined) c.workforceListConfirmed = data.workforce === true;
+    if (data.equipment !== undefined) c.equipmentListConfirmed = data.equipment === true;
+    c.mobilizationScopeConfirmedBy = st.currentRole;
+    c.mobilizationScopeConfirmedAt = new Date().toISOString();
+    log(st, 'mobilization-scope', contractId + ': phạm vi=' + !!c.scopeConfirmed
+      + ' nhân sự=' + !!c.workforceListConfirmed + ' thiết bị=' + !!c.equipmentListConfirmed);
+    return { ok: true, contract: c };
+  }
+  function mobilizationSummary(st, contractId, now) {
+    var c = find(st.contracts, contractId);
+    var counts = { applicable: 0, submitted: 0, verified: 0, missing: 0, rejected: 0,
+      notYetEffective: 0, expired: 0, expiring: 0 };
+    var gaps = [];
+    function tally(items, subjectLabel) {
+      items.forEach(function (i) {
+        counts.applicable++;
+        if (i.satisfied) counts.verified++;
+        else if (i.state === 'missing' || i.state === 'overdue') counts.missing++;
+        else if (i.state === 'rejected' || i.state === 'revision' || i.state === 'invalid-acceptance') counts.rejected++;
+        else if (i.state === 'not-yet-effective') counts.notYetEffective++;
+        else if (i.state === 'expired') counts.expired++;
+        else counts.submitted++;
+        if (i.state === 'expiring') counts.expiring++;
+        if (!i.satisfied) gaps.push({ subject: subjectLabel, code: i.code, title: i.title,
+          obligation: i.obligation, state: i.state, label: i.label, mandatory: i.mandatory });
+      });
+    }
+    contractRequirements(st, contractId).filter(function (r) { return r.enabled || isHardRequirement(r); })
+      .forEach(function (r0) {
+        var r = effectiveRequirement(r0); var s = requirementStatus(st, r, now);
+        tally([{ code: r.catalogueCode, title: r.title, obligation: r.obligation,
+          mandatory: r.obligation !== 'proposed', state: s.state, label: s.label, satisfied: !!s.satisfied }],
+          'Hợp đồng ' + contractId);
+      });
+    var workers = (st.workers || []).filter(function (w) { return w.contractId === contractId && isWorkerActive(w); });
+    var equipment = (st.equipment || []).filter(function (e) { return e.contractId === contractId; });
+    var workerRows = workers.map(function (w) {
+      var comp = workerCompliance(st, w, now); tally(comp.items, 'Lao động ' + w.id);
+      return { worker: w, compliance: comp };
+    });
+    var equipmentRows = equipment.map(function (e) {
+      var comp = equipmentCompliance(st, e, now); tally(comp.items, 'Thiết bị ' + e.id);
+      return { equipment: e, compliance: comp };
+    });
+    function byBatch(rows, keyFn, eligFn) {
+      var out = {};
+      rows.forEach(function (r) {
+        var b = keyFn(r) || 'Đợt 1';
+        out[b] = out[b] || { batch: b, eligible: 0, total: 0 };
+        out[b].total++; if (eligFn(r)) out[b].eligible++;
+      });
+      return Object.keys(out).map(function (k) { return out[k]; });
+    }
+    var scopeConfirmed = !!(c && c.scopeConfirmed && c.workforceListConfirmed && c.equipmentListConfirmed);
+    var mandatoryGaps = gaps.filter(function (g) { return g.mandatory; });
+    return { contractId: contractId, counts: counts, gaps: gaps, mandatoryGaps: mandatoryGaps,
+      workers: { eligible: workerRows.filter(function (r) { return r.compliance.eligible; }).length,
+        total: workers.length, planned: c ? (c.plannedWorkers || 0) : 0,
+        byBatch: byBatch(workerRows, function (r) { return r.worker.mobilizationBatch || r.worker.batch; },
+          function (r) { return r.compliance.eligible; }), rows: workerRows },
+      equipment: { eligible: equipmentRows.filter(function (r) { return r.compliance.eligible; }).length,
+        total: equipment.length, planned: c ? (c.plannedEquipment || 0) : 0,
+        byBatch: byBatch(equipmentRows, function (r) { return r.equipment.mobilizationBatch || r.equipment.batch; },
+          function (r) { return r.compliance.eligible; }), rows: equipmentRows },
+      scopeConfirmed: scopeConfirmed,
+      scopeNote: scopeConfirmed ? 'Đã xác nhận phạm vi + danh sách nhân sự/thiết bị áp dụng.'
+        : 'Chưa xác nhận đủ phạm vi/danh sách nhân sự/danh sách thiết bị áp dụng — không kết luận đủ hồ sơ.',
+      ready: scopeConfirmed && mandatoryGaps.length === 0
+        && workerRows.every(function (r) { return r.compliance.eligible; })
+        && equipmentRows.every(function (r) { return r.compliance.eligible; }) };
+  }
+
+  /* ===== Checklist kiểm tra tài liệu + đính kèm toàn vẹn ===== */
+  var CHECKLIST_BY_GROUP = {
+    legal: ['Đúng pháp nhân/tên gọi', 'Còn hiệu lực', 'Bản sao/chứng thực hợp lệ'],
+    prequal: ['Đủ nội dung theo mẫu', 'Số liệu có bằng chứng', 'Cam kết lãnh đạo ký'],
+    contract: ['Đã ký/đóng dấu', 'Đủ phụ lục HSSE', 'Đúng phạm vi hợp đồng'],
+    'hsse-system': ['Đúng phạm vi dự án', 'Đã phê duyệt', 'Phân công trách nhiệm rõ'],
+    'key-personnel': ['CV/chứng chỉ khớp vị trí', 'Quyết định bổ nhiệm', 'Tỉ lệ nhân sự HSE đạt'],
+    workforce: ['Danh sách khớp đợt huy động', 'Đủ thông tin từng người', 'Không trùng lặp'],
+    training: ['Đúng đối tượng/nhóm', 'Còn hiệu lực', 'Đơn vị đào tạo hợp lệ'],
+    health: ['Kết luận đủ sức khỏe', 'Còn hiệu lực', 'Phù hợp công việc đặc thù'],
+    equipment: ['Đúng serial/biển số', 'Kiểm định còn hiệu lực', 'Biên bản kiểm tra đạt'],
+    method: ['Đúng phạm vi/khu vực', 'Đã phê duyệt theo Mode', 'Biện pháp kiểm soát đủ'],
+    insurance: ['Bao phủ đúng đối tượng', 'Thời hạn bao phủ đủ', 'Hạn mức theo hợp đồng'],
+    emergency: ['Sơ đồ liên lạc 24/7', 'Nguồn lực đã kiểm tra', 'Diễn tập theo kế hoạch'],
+    environment: ['Đúng phạm vi phát sinh', 'Giấy phép/xác nhận áp dụng', 'Biện pháp kiểm soát đủ'],
+    readiness: ['Finding nghiêm trọng đã đóng', 'Bridging đã ký', 'Điều kiện huy động rõ']
+  };
+  function checklistTemplateFor(req) {
+    var items = CHECKLIST_BY_GROUP[req && req.group] || ['Đúng đối tượng/phạm vi', 'Còn hiệu lực', 'Đủ bằng chứng'];
+    return items.map(function (c) { return { criterion: c, mandatory: true, result: '', comment: '' }; });
+  }
+  function setDocChecklist(st, docId, items, opts) {
+    opts = opts || {};
+    var _g = assertActor(st, opts, ['A1','A2','A3','A4','A6','A7','A8','A9','A10','B1','B2','B3','EPC'],
+      'ghi checklist kiểm tra hồ sơ'); if (_g) return _g;
+    var doc = find(st.documents, docId);
+    if (!doc) return { ok: false, error: 'Không tìm thấy hồ sơ ' + docId };
+    if (!Array.isArray(items) || !items.length)
+      return { ok: false, error: 'Checklist phải có ít nhất một tiêu chí.' };
+    var bad = items.filter(function (i) {
+      return !String(i.criterion || '').trim()
+        || ['Đạt','Không đạt','Không áp dụng',''].indexOf(i.result || '') < 0;
+    });
+    if (bad.length) return { ok: false, error: 'Tiêu chí checklist không hợp lệ (kết quả: Đạt/Không đạt/Không áp dụng).' };
+    doc.checklist = items.map(function (i) {
+      return { criterion: String(i.criterion).trim(), mandatory: i.mandatory !== false,
+        result: i.result || '', comment: i.comment || '', reviewer: st.currentRole,
+        at: new Date().toISOString() };
+    });
+    doc.history = doc.history || [];
+    doc.history.push({ at: new Date().toISOString(), action: 'checklist',
+      detail: doc.checklist.filter(function (i) { return i.result === 'Đạt'; }).length
+        + '/' + doc.checklist.length + ' tiêu chí Đạt · Người kiểm tra: ' + st.currentRole });
+    log(st, 'document-checklist', doc.id + ' checklist cập nhật bởi ' + st.currentRole);
+    return { ok: true, document: doc };
+  }
+  function registerAttachment(st, meta, opts) {
+    opts = opts || {};
+    var _g = assertActor(st, opts, null, 'đính kèm file bằng chứng'); if (_g) return _g;
+    meta = meta || {};
+    if (!meta.id || !meta.name) return { ok: false, error: 'Đính kèm phải có mã và tên file.' };
+    if (!/^[0-9a-f]{64}$/i.test(String(meta.sha256 || '')))
+      return { ok: false, error: 'Đính kèm phải có SHA-256 hợp lệ (64 ký tự hex) để kiểm tra toàn vẹn.' };
+    if (!Array.isArray(st.attachments)) st.attachments = [];
+    var rec = { id: meta.id, docId: meta.docId || '', name: meta.name,
+      size: Number(meta.size) || 0, type: meta.type || 'application/octet-stream',
+      sha256: String(meta.sha256).toLowerCase(), version: meta.version || 1,
+      uploadedBy: st.currentRole, uploadedAt: new Date().toISOString(), storage: 'indexeddb' };
+    var idx = st.attachments.findIndex(function (a) { return a.id === rec.id; });
+    if (idx >= 0) st.attachments[idx] = rec; else st.attachments.push(rec);
+    if (rec.docId) {
+      var doc = find(st.documents, rec.docId);
+      if (doc) {
+        doc.attachmentIds = Array.isArray(doc.attachmentIds) ? doc.attachmentIds : [];
+        if (doc.attachmentIds.indexOf(rec.id) < 0) doc.attachmentIds.push(rec.id);
+      }
+    }
+    log(st, 'attachment-registered', rec.id + ' · ' + rec.name + ' · SHA-256 ' + rec.sha256.slice(0, 12) + '…');
+    return { ok: true, attachment: rec };
+  }
+  function verifyAttachments(st, blobs) {
+    var byId = {};
+    (blobs || []).forEach(function (b) { if (b && b.id) byId[b.id] = b; });
+    var missing = [], mismatch = [], ok = [];
+    (st.attachments || []).forEach(function (a) {
+      var b = byId[a.id];
+      if (!b) { missing.push(a.id); return; }
+      if (a.sha256 && b.sha256 && String(b.sha256).toLowerCase() !== String(a.sha256).toLowerCase())
+        mismatch.push(a.id);
+      else if (a.size && b.size && Number(b.size) !== Number(a.size)) mismatch.push(a.id);
+      else ok.push(a.id);
+    });
+    var docMissing = [];
+    (st.documents || []).forEach(function (d) {
+      (d.attachmentIds || []).forEach(function (aid) {
+        if (!(st.attachments || []).some(function (a) { return a.id === aid; }))
+          docMissing.push(d.id + ':' + aid);
+      });
+    });
+    return { ok: missing.length === 0 && mismatch.length === 0 && docMissing.length === 0,
+      verified: ok, missing: missing, mismatch: mismatch, docMissing: docMissing };
+  }
+  function decideSuspension(st, contractId, data) {
+    data = data || {};
+    var _g = assertActor(st, data, ['A1','GĐDA','contract-authority'], 'quyết định đình chỉ'); if (_g) return _g;
+    var c = find(st.contracts, contractId);
+    if (!c) return { ok: false, error: 'Không tìm thấy hợp đồng ' + contractId };
+    if (!String(data.reason || '').trim()) return { ok: false, error: 'Quyết định đình chỉ phải ghi lý do.' };
+    c.suspensionDecision = { by: st.currentRole, at: new Date().toISOString(),
+      scope: data.scope || 'full-suspension', reason: data.reason,
+      until: data.until || '', releasedAt: '', releasedBy: '' };
+    if (c.suspensionDecision.scope === 'full-suspension') {
+      c.lifecycleStateBeforeSuspension = c.lifecycleState;
+      c.lifecycleState = 'Tạm đình chỉ';
+    }
+    log(st, 'suspension-decided', contractId + ' đình chỉ phạm vi ' + c.suspensionDecision.scope
+      + ' bởi ' + st.currentRole + ' — ' + data.reason);
+    return { ok: true, contract: c };
+  }
+  function releaseSuspension(st, contractId, data) {
+    data = data || {};
+    var _g = assertActor(st, data, ['A1','GĐDA','contract-authority'], 'gỡ đình chỉ'); if (_g) return _g;
+    var c = find(st.contracts, contractId);
+    if (!c) return { ok: false, error: 'Không tìm thấy hợp đồng ' + contractId };
+    if (!String(data.evidence || data.reason || '').trim())
+      return { ok: false, error: 'Gỡ đình chỉ phải ghi bằng chứng/lý do đã xác minh.' };
+    if (c.suspensionDecision) {
+      c.suspensionDecision.releasedAt = new Date().toISOString();
+      c.suspensionDecision.releasedBy = st.currentRole;
+      c.suspensionDecision.releaseEvidence = data.evidence || data.reason;
+    }
+    c.incidentHold = null;
+    if (c.lifecycleState === 'Tạm đình chỉ')
+      c.lifecycleState = c.lifecycleStateBeforeSuspension || 'Đang thi công';
+    log(st, 'suspension-released', contractId + ' gỡ đình chỉ bởi ' + st.currentRole);
+    return { ok: true, contract: c };
+  }
+
   var api = { VERSION: VERSION, GROUPS: GROUPS, CATALOGUE: CATALOGUE, OBLIGATION_LABEL: OBLIGATION_LABEL,
     GATES: GATES, GATE_NAMES: GATE_NAMES, DOC_STATES: DOC_STATES, OPS: OPS, IMPORT_SPECS: IMPORT_SPECS,
     REPORT_KINDS: REPORT_KINDS, uid: uid, clone: clone, norm: norm, today: today, emptyWorkspace: emptyWorkspace,
@@ -2420,7 +3307,22 @@
     canonicalIncidentType: canonicalIncidentType, isFatIncident: isFatIncident,
     LIFECYCLE_STATES: LIFECYCLE_STATES, canonicalLifecycleState: canonicalLifecycleState,
     operatingEligibility: operatingEligibility, validPrequalScore: validPrequalScore,
-    detectLegacy: detectLegacy, searchWorkspace: searchWorkspace, contractorName: contractorName };
+    detectLegacy: detectLegacy, searchWorkspace: searchWorkspace, contractorName: contractorName,
+    assertActor: assertActor, actorRoleOf: actorRoleOf, docEffectiveState: docEffectiveState,
+    ccWorkBlockers: ccWorkBlockers, normalizeProfile: normalizeProfile,
+    catalogueApplicable: catalogueApplicable, applicableCatalogue: applicableCatalogue,
+    addParticipation: addParticipation, subjectGateEvaluation: subjectGateEvaluation,
+    evaluateParticipationPrequalification: evaluateParticipationPrequalification,
+    awardParticipation: awardParticipation, subjectRequirements: subjectRequirements,
+    generateWorkerRequirements: generateWorkerRequirements,
+    generateEquipmentRequirements: generateEquipmentRequirements,
+    generateWorkRequirements: generateWorkRequirements,
+    workerCompliance: workerCompliance, equipmentCompliance: equipmentCompliance,
+    subjectCompliance: subjectCompliance, mobilizationSummary: mobilizationSummary,
+    confirmMobilizationScope: confirmMobilizationScope,
+    checklistTemplateFor: checklistTemplateFor, setDocChecklist: setDocChecklist,
+    registerAttachment: registerAttachment, verifyAttachments: verifyAttachments,
+    decideSuspension: decideSuspension, releaseSuspension: releaseSuspension };
   if (typeof window !== 'undefined') { window.CCC = window.CCC || {}; window.CCC.WsCore = api; }
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();

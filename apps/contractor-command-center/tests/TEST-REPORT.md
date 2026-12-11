@@ -1,85 +1,99 @@
-# TEST-REPORT — Contractor Command Center Demo
+# TEST-REPORT — V6.1 Mobilization & Compliance Control + Final Release Blocker
 
-Báo cáo duy nhất, kết quả chạy thật ngày **11/12/2026** (vòng sửa sau review
-HSE/QA/UX). Bản cũ tự mâu thuẫn (68/21 ở nửa đầu, 130/27 ở cuối) đã bị thay thế.
-
-- Thời điểm mô phỏng: 11/12/2026 07:00 +07. Dữ liệu GIẢ ĐỊNH: 45 nhà thầu,
-  46 hợp đồng, 3.000 lao động cao điểm, 5 khu vực Z1–Z5.
-- Môi trường: Node (unit), Chromium headless
-  `~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome` qua CDP (smoke),
-  server `python3 -m http.server` local. Viewport: 1440×900, 1024×768, 768×1024.
-- Lệnh: `node tests/test-kpi-rules.js` · `node tests/smoke.js`
+Kết quả chạy thật ngày **11/12/2026** trên bản làm việc V6.1 (baseline main
+`2884edb5`). Báo cáo demo cũ (212/38) đã thay thế bằng số liệu vòng này.
+Không tuyên bố Production Ready.
 
 ## Tổng kết
 
 | Bộ test | PASS | FAIL | BLOCKED | NOT RUN |
 |---|---|---|---|---|
-| Unit (`test-kpi-rules.js`) | 212 | 0 | 0 | 0 |
-| Smoke UI (`smoke.js`, S01–S38) | 38 | 0 | 0 | 0 |
-| Thiết bị iPad thật | — | — | — | 1 (giới hạn dưới) |
+| Huy động + blocker (`test-mobilization-v61.js`) | 41 | 0 | 0 | 0 |
+| Workspace (`test-workspace-v61.js`) | 99 | 0 | 0 | 0 |
+| KPI/Rules Present (`test-kpi-rules.js`) | 212 | 0 | 0 | 0 |
+| Smoke UI (`smoke.js`) | 39 | 0 | 0 | 0 |
+| E2E workspace (`e2e-workspace-v61.js`) | 32 | 0 | 0 | 0 |
+| App chính (`source/test_app.js`) | PASS | 0 | 0 | 0 |
+| Visual QA PC/iPad dọc/ngang/mobile + file:// | 9 ảnh, 0 lỗi JS, không tràn ngang mobile | 0 | 0 | 0 |
+| `source/validate_content.py` | — | — | 1 | 0 |
+| iPad/iPhone/Safari thật | — | — | — | 1 |
+| `/api/chat` production câu hỏi thật | — | — | — | 1 |
+| Mở .xls bằng Excel thật | — | — | — | 1 |
+| Đính kèm >10MB IndexedDB thiết bị thật | — | — | — | 1 |
 
-NOT RUN duy nhất: **iPad thật** — không có thiết bị; chỉ kiểm chứng viewport
-giả lập 1024×768 và 768×1024 (tràn ngang, touch target ≥44px qua CSS).
-Viewport giả lập không thay thế kiểm chứng cảm ứng/hiệu năng trên thiết bị thật.
+`validate_content.py` BLOCKED trên bản làm việc rút gọn (thiếu thư mục
+`assets/forms/...` trong working copy, không phải lỗi vòng này); gói offline
+đóng từ tài sản đã đối chiếu số lượng/kích thước với main.
 
-## Unit — 212 checks (130 gốc + 2 cập nhật kỳ vọng + 80 hồi quy section R)
+## Phạm vi đã kiểm chứng
 
-Nhóm gốc giữ nguyên: KPI/scorecard (5 hợp đồng có hạng, 41 chưa đủ dữ liệu,
-trọng số 30/25/15/15/15), TRIR 0,25 / LTIR 0,0833 không chấm hạng, PTW quá hạn
-8/85 gồm PTW-1042, NCR quá due 5 gồm NCR-098, gates 368 (359 gắn hợp đồng +
-9 G0–G2), Stop Work 4 bước, EA/G3 có điều kiện chỉ A1, import trùng ID,
-reset về dữ liệu gốc, quy mô đủ 3.000 lao động Σ giờ 4.800.000.
+- **Business rules một nguồn (Present + Workspace):** GUEST bị chặn mọi
+  mutator + confirmReadiness/authorizeExecution kể cả khai actor A1; vai
+  thường khai actor khác vai mô phỏng bị chặn spoof (chỉ A1 quản trị ghi
+  nhận thay vai); thiếu actor không mặc định A2. Hồ sơ effectiveFrom tương
+  lai không tính đạt; phiên bản mới bị reject không mất satisfied của bản
+  cũ còn hiệu lực; reviewer sai thẩm quyền bị chặn; checklist còn tiêu chí
+  bắt buộc chưa Đạt thì không kết luận Đạt.
+- **Critical Control:** bắt buộc chưa xác minh/chờ xác minh/suy giảm không
+  biện pháp bù đã xác minh chặn bắt đầu việc (authorize + canStart + G4);
+  CC khác loại không gỡ chặn sai; suy giảm có biện pháp bù văn bản + người
+  xác minh A4 thì mở.
+- **FAT/grade/đình chỉ:** FAT lịch sử đã đóng không tự đình chỉ toàn bộ;
+  FAT đang mở giữ phạm vi liên quan; đình chỉ toàn bộ cần quyết định
+  A1/GĐDA/contract-authority + lý do, gỡ cần bằng chứng; grade D chặn thầu
+  mới, không tự cấm việc đang thực hiện; hợp đồng đóng/DNU không authorize;
+  không authorize lặp; gate không hợp lệ không ready; simultaneous
+  blockers hiển thị đầy đủ.
+- **Tiền kiểm trước hợp đồng:** participations[] + subject
+  package/participation/contract; hồ sơ G0–G2 sinh theo phạm vi gói thầu;
+  trao thầu bị chặn khi tiền kiểm chưa Đạt; chuyển hồ sơ sang hợp đồng giữ
+  nguyên ID/version/history/attachment; 127 yêu cầu là danh mục mẫu áp
+  dụng theo loại nhà thầu/phạm vi (EPC 124/127 trong ca kiểm), LAW giữ
+  nguyên, phân biệt LAW/CONTRACT/PROJECT REQUIREMENT; migration
+  schemaRev=2 grandfather dữ liệu cũ.
+- **Huy động bốn cấp:** checklist từng lao động theo chức danh/công việc
+  (hàn ≠ điện), từng thiết bị theo loại (kiểm định pháp định/kiểm tra nội
+  bộ/hiệu chuẩn/bảo trì), từng công việc; ma trận nhân sự/thiết bị màu +
+  bấm người mở hồ sơ thiếu; bảo hiểm đối chiếu từng người; thiết bị hết
+  hạn kiểm định chặn riêng thiết bị đó; đổi chức danh/công việc phát sinh
+  yêu cầu mới; hai hợp đồng một pháp nhân không lẫn; chưa xác nhận phạm
+  vi/danh sách thì không kết luận đủ hồ sơ; dashboard đếm áp dụng/đã xác
+  minh/thiếu/không đạt/chưa hiệu lực/hết hạn/sắp hết hạn + đủ điều kiện
+  theo đợt; xuất danh sách cần bổ sung + bộ biểu mẫu Excel gửi nhà thầu;
+  nhập hàng loạt xem trước/ánh xạ/trùng/lỗi.
+- **Tài liệu/đính kèm:** mở/xem trước PDF-ảnh (allowlist chống XSS)/tải
+  gốc; nhiều evidence/version; checklist theo loại hồ sơ + kết quả từng
+  tiêu chí; attachment metadata + SHA-256; nộp file lưu IndexedDB + đọc
+  lại kiểm chứng hash trước khi ghi nhận đã nộp (lưu lỗi không báo đã
+  nộp/đã lưu, rollback trạng thái); backup đối chiếu metadata–Blob,
+  thiếu/lệch hash thì không xuất/không khôi phục, restore rollback giữ
+  dữ liệu hiện tại.
+- **Offline FULL:** 302 file, 236,6 MB, zip 208,1 MB; manifest SHA-256
+  từng file; 254/258 đường dẫn nội bộ được tham chiếu có trong gói; 4 ref
+  thiếu là ảnh hero/texture + Toolkit ZIP ở repo ngoài (có fallback
+  gradient/link remote, ghi rõ trong manifest); training-docs nhúng vào
+  index khi build để mở file://; AI ghi rõ cần mạng; ẩn trình xem
+  PowerPoint đám mây khi offline; mở file:// đúng hướng dẫn đã kiểm thử
+  bằng Chromium headless (trang chính + CCC, 0 lỗi JS).
 
-Hồi quy section (R) theo ID: HSE-001 EPC cấp PTW/A4-A1 bị chặn · HSE-002
-canStart 36/46 theo G3 · HSE-003 eligibility đọc Stop Work · HSE-004/QA-003
-issuePTW chặn đình chỉ/đóng/Do Not Use/rút quân/SWMS sai/ERW/CC suy giảm/
-SIMOPS/expiry · HSE-005/QA-004 EA + 7 điều kiện G4 · HSE-006 CAPA EPC→A6→A1 ·
-HSE-007/QA-006 Do Not Use cần trigger/căn cứ, reject gỡ cờ · HSE-008/QA-012
-5 đầu ra, kỳ 62,5 C vs hiện tại 92,5 A · HSE-009/QA-010 NCR-098 6 ngày ·
-HSE-010 SIMOPS 162 cặp + xử lý đổi PTW thật · HSE-011 ERW hai bước ·
-HSE-012 fatal phạm vi liên quan, idempotent · HSE-013/UX-010 adoption theo
-cặp (p,e), tham số rác bị clamp + báo lỗi · QA-005 Stop Work cùng khu vực ·
-QA-009 import hỏng bị từ chối, dữ liệu nguyên · QA-014 phòng thủ Rules ·
-HSE-017 bằng chứng cấu trúc, khu vực phụ trách, CC-08 7 ngày · UX-018 số vi-VN.
+## Expected cũ đã sửa kèm lý do
 
-Kỳ vọng cũ đã cập nhật kèm lý do nghiệp vụ: ghi trong `BUILD-LOG.md`
-mục "Vòng sửa sau review".
+- Reviewer kết luận hồ sơ phải đúng thẩm quyền catalogue (trước đây A6
+  kết luận mọi hồ sơ): helper test chọn reviewer theo yêu cầu.
+- Đạt có điều kiện bắt buộc phạm vi + hạn đóng (trước chỉ kế hoạch).
+- FAT đang mở: giữ phạm vi thay vì đình chỉ toàn bộ; lifecycle Tạm đình
+  chỉ: đình chỉ toàn bộ (expected cũ ghi Tạm dừng có điều kiện là sai).
+- Grade D: chặn thầu mới thay vì cấm việc đang thực hiện.
+- CC Chưa xác minh/Suy giảm: không hạ eligibility tổng thể nhưng chặn
+  bắt đầu việc; CC thay thế phải cùng loại kiểm soát.
+- Báo cáo 8 → 11 loại (thêm 3 báo cáo huy động).
+- App chính: nhãn bài giảng riêng theo quy trình khi trainingDocs nhúng
+  cho offline; tiêu đề mục 02 dài hơn tương ứng.
 
-## Smoke UI — 38 checks (S01–S38)
+## Giới hạn còn lại
 
-- S01–S08: app load + 6 route render số liệu thật (62,5 · TRIR 0,25).
-- S09/S27: EN thân trang chính + chrome Present; bản ghi giả lập giữ tiếng Việt.
-- S10–S11: Export JSON sạch, nút Export bấm được.
-- S12–S19: Present 7 bước; bước 5 B1 ca đêm bị chặn, khôi phục CC-07,
-  SW-014 vẫn dừng, chọn SWMS + JSA/LOTO rồi gỡ 4 bước + EPC cấp lại PTW;
-  bước 6 kỳ 62,5 C / hiện tại 92,5 A; Reset + localStorage sau reload.
-- S20: 14 screenshot kỳ vọng (6 route 1440 + present bước 1/4/6 +
-  768×3 + 1024×2); thêm step5/step7. Đã xem ảnh thật: không tràn, không vỡ
-  layout, bảng 30 giây ở đầu trang, A10 một số 27,67h·86,5%.
-- S21: không JS exception / console.error trong phiên.
-- S22–S26: bảng điều hành 30 giây + sơ đồ khu vực; simulator 94%→~141% khi
-  1 người vắng; chuyển quy mô 3.000 lao động giữ thay đổi phiên (QA-008);
-  Q&A mặc định ẩn, bấm hiện được; bước 2 đúng 359 + 9 = 368.
-- S28: bấm thật 4 nút Khắc phục (QA-001) — EPC hoàn thành CAPA-094 → A6 xác
-  minh → A1 đóng NCR-118; ứng phó INC-021 bị chặn rõ.
-- S29: giao nhiệm vụ Present bước 5 thành công, người nhận đổi thật (QA-002).
-- S30: không tràn ngang 6 route × 3 viewport, 18/18 vừa khung (QA-007).
-- S31: import bản ghi null/snapshot tương lai bị từ chối, dữ liệu nguyên (QA-009).
-- S32: modal trùng mã lỗi inline, giữ dữ liệu đã nhập (UX-011).
-- S33: thẻ KPI bấm drill-down tới Hiện trường (UX-003).
-- S34: simulator nghỉ 99 báo ngoài miền, không null%/NaN (UX-010).
-- S35: lọc không kết quả có trạng thái trống + xóa lọc (UX-012).
-- S36: khách xem bị chặn ngay ở nút Thêm (QA-015/UX-011).
-- S37: Esc tạm dừng giữ bước, vào lại đúng bước (UX-007/QA-013).
-- S38: PTW + EA cho hợp đồng tạm đình chỉ đều bị chặn (HSE-004/005).
-
-Present chạy trọn 7 bước liên tục trong smoke (S12–S19, S25–S27, S29, S37)
-và chạy lại sau Reset (S17–S19): PASS.
-
-## Screenshot đã xem thật
-
-`tests/screenshots/`: 1440-my-work, 1440-contractors, 1440-readiness,
-1440-field, 1440-remediation, 1440-evaluation, 1440-present-step1/4/5/6/7,
-1024-my-work, 1024-evaluation, 768-my-work, 768-field, 768-evaluation.
-Kết luận xem ảnh: không tràn ngang, bảng 30 giây vừa màn hình đầu ở 1440 và
-iPad, số vi-VN nhất quán, badge đỏ chỉ nơi có cảnh báo thật.
+- Vai trò là mô phỏng thẩm quyền single-user, không phải phân quyền thật;
+  A1 quản trị workspace ghi nhận thay vai được (ghi audit).
+- Nghĩa vụ LAW trong checklist huy động ghi nguồn cần xác minh văn
+  bản/hiệu lực/đối tượng áp dụng trước khi áp dụng chính thức.
+- Chưa kiểm chứng thiết bị thật, Excel thật, /api/chat production.

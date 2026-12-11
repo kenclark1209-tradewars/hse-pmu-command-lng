@@ -511,3 +511,13 @@ select,input,textarea{max-width:100%}
 @media (min-width:1400px){.creator{display:inline}}
 @media (max-width:820px){.creator{display:inline}}
 @media (max-width:820px){.creator{order:6}}
+
+/* Mobilization matrices: decision columns must stay visible on phones —
+   stack rows as cards instead of horizontal scroll hiding Điều kiện/thiếu. */
+@media (max-width:640px){
+  .mob-matrix table{min-width:0}
+  .mob-matrix thead{display:none}
+  .mob-matrix tbody tr{display:block;border:1px solid var(--line,#2b4258);border-radius:10px;
+    padding:8px 10px;margin:0 0 10px}
+  .mob-matrix tbody td{display:block;border:0;padding:3px 0}
+}
