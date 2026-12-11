@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contractor Command Center — LNG Nghi Sơn (Demo)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23081622'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' fill='%23f4b63a' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">CCC</div>
+    <div class="brand-text">
+      <h1 data-i18n="app.title">Contractor Command Center — LNG Nghi Sơn</h1>
+      <p class="brand-sub"><span data-i18n="app.subtitle">Trung tâm điều hành nhà thầu · Phía chủ đầu tư · EPC execution + Owner assurance</span></p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="badge-demo" data-i18n="app.demoBadge">DEMO — DỮ LIỆU GIẢ ĐỊNH</span>
+    <span class="creator" data-i18n="app.creator">Created by Nguyễn Bá Thắng</span>
+    <div class="lang-switch" role="group" aria-label="Ngôn ngữ / Language">
+      <button id="btnLangVi" type="button" class="lang-btn active" data-lang="vi">VI</button>
+      <button id="btnLangEn" type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+    <span id="enScopeNote" class="en-scope-note" hidden>Main screens in English; simulated records remain in Vietnamese.</span>
+    <label class="role-switch">
+      <span data-i18n="app.roleLabel">MÔ PHỎNG VAI TRÒ</span>
+      <select id="roleSelect" aria-label="Mô phỏng vai trò" title="Mô phỏng thẩm quyền nghiệp vụ — không phải phân quyền thật. Đổi vai để diễn từng phía: Ban HSSE (A/B), EPC cấp PTW, cấp quyết định, khách xem.">
+        <option value="A1">A1 — Trưởng ban HSSE</option>
+        <option value="A2">A2 — Phó Trưởng ban</option>
+        <option value="A3">A3 — Quản lý xây dựng</option>
+        <option value="A4">A4 — Control of Work / SIMOPS</option>
+        <option value="A6">A6 — Assurance Lead</option>
+        <option value="A7">A7 — Môi trường</option>
+        <option value="A8">A8 — Ứng cứu khẩn cấp</option>
+        <option value="A9">A9 — Đào tạo &amp; Năng lực</option>
+        <option value="A10">A10 — Hồ sơ &amp; Dữ liệu</option>
+        <option value="B1">B1 — Trưởng khu LNG (Z2/Z4)</option>
+        <option value="B2">B2 — Trưởng khu Nhà máy điện (Z3/Z4)</option>
+        <option value="B3">B3 — Trưởng khu Biển (Z1/Z5)</option>
+        <option value="SEC">SEC — An ninh (ngoài biên chế)</option>
+        <option value="EPC">EPC — PTW Coordinator phía nhà thầu (mô phỏng)</option>
+        <option value="contract-authority">Cấp có thẩm quyền hợp đồng</option>
+        <option value="GĐDA">Giám đốc Dự án</option>
+        <option value="GUEST">Khách xem (chỉ đọc)</option>
+      </select>
+    </label>
+    <button id="btnPresent" type="button" class="btn btn-amber" title="Trình diễn 7 bước cho phỏng vấn — có tạm dừng/tiếp tục đúng bước" data-i18n="app.present">▶ Bắt đầu trình diễn</button>
+    <button id="btnExport" type="button" class="btn" title="Tải file JSON dữ liệu demo hiện tại kèm nhật ký thao tác" data-i18n="app.export">Export</button>
+    <button id="btnImport" type="button" class="btn" title="Nạp file JSON đã Export từ demo này — file hỏng bị từ chối, dữ liệu hiện tại giữ nguyên" data-i18n="app.import">Import</button>
+    <button id="btnReset" type="button" class="btn btn-danger" title="Về dữ liệu giả lập gốc — mất mọi thay đổi trong phiên (có hỏi xác nhận)" data-i18n="app.reset">Reset Demo</button>
+    <input id="importFile" type="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+    <div class="nav-section" data-i18n="nav.groups">6 NHÓM NGHIỆP VỤ</div>
+    <a class="nav-item" href="#/my-work" data-route="my-work"><span class="nav-ico">◈</span><span class="nav-txt"><b data-i18n="nav.myWork">Việc của tôi</b><small data-i18n="nav.myWorkSub">Dashboard Trưởng ban</small></span><span class="nav-count" id="count-my-work"></span></a>
+    <a class="nav-item" href="#/contractors" data-route="contractors"><span class="nav-ico">▣</span><span class="nav-txt"><b data-i18n="nav.contractors">Nhà thầu</b><small data-i18n="nav.contractorsSub">Passport 360°</small></span><span class="nav-count" id="count-contractors"></span></a>
+    <a class="nav-item" href="#/readiness" data-route="readiness"><span class="nav-ico">✓</span><span class="nav-txt"><b data-i18n="nav.readiness">Sẵn sàng</b><small data-i18n="nav.readinessSub">Tiền kiểm · Stage-Gate G0–G7</small></span><span class="nav-count" id="count-readiness"></span></a>
+    <a class="nav-item" href="#/field" data-route="field"><span class="nav-ico">⬡</span><span class="nav-txt"><b data-i18n="nav.field">Hiện trường</b><small data-i18n="nav.fieldSub">PTW · SIMOPS · Kiểm soát trọng yếu</small></span><span class="nav-count" id="count-field"></span></a>
+    <a class="nav-item" href="#/remediation" data-route="remediation"><span class="nav-ico">⚠</span><span class="nav-txt"><b data-i18n="nav.remediation">Khắc phục</b><small data-i18n="nav.remediationSub">Sự cố · NCR · CAPA · Stop Work</small></span><span class="nav-count" id="count-remediation"></span></a>
+    <a class="nav-item" href="#/evaluation" data-route="evaluation"><span class="nav-ico">▲</span><span class="nav-txt"><b data-i18n="nav.evaluation">Đánh giá</b><small data-i18n="nav.evaluationSub">KPI · Scorecard · Xếp hạng</small></span><span class="nav-count" id="count-evaluation"></span></a>
+    <div class="nav-note">
+      <p data-i18n="nav.simNote">Vai trò, thẩm quyền và luồng phê duyệt trong demo này chỉ là <b>mô phỏng nghiệp vụ</b>, không phải phân quyền thật.</p>
+      <p class="nav-note-small"><span data-i18n="nav.org">Cơ cấu 12 người · V4-A · 45 nhà thầu · 3.000 lao động cao điểm · 5 khu vực</span></p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div id="view" aria-live="polite"></div>
+    <footer class="footer">
+      <p data-i18n="footer.sim">MÔ PHỎNG — Mọi vai trò, thẩm quyền, luồng phê duyệt và số liệu trong demo này là giả định để luyện tập và trình diễn, không phải phân quyền thật, không phải số liệu thật của dự án LNG Nghi Sơn.</p>
+      <p class="footer-small"><span data-i18n="footer.design">Thiết kế V1.1 · 32 Owner Decisions · BRS / FRS / ERD / RACI / RTM / Workflow / Test</span> · <span id="footState"></span></p>
+    </footer>
+  </main>
+</div>
+
+<div id="modalRoot"></div>
+
+<script src="js/seed.js"></script>
+<script src="js/store.js"></script>
+<script src="js/kpi.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/views.js"></script>
+<script src="js/present.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
