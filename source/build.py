@@ -3,6 +3,7 @@
 """Build the standalone offline HTML from the version-controlled JSON and template."""
 from pathlib import Path
 import json
+import shutil
 
 ROOT = Path(__file__).resolve().parent.parent
 content = json.loads((ROOT / "source" / "content.json").read_text(encoding="utf-8"))
@@ -15,3 +16,11 @@ path = ROOT / "index.html"
 path.write_text(result, encoding="utf-8")
 print(f"Wrote {path} ({path.stat().st_size} bytes): "
       f"{len(content['tasks'])} procedures, {len(content['sources'])} legal references")
+# Keep the lazy-loaded training docs copy in sync (template fetches
+# assets/data/training-docs.json at runtime).
+_td_src = ROOT / "source" / "training-docs.json"
+if _td_src.is_file():
+    _td_dst = ROOT / "assets" / "data" / "training-docs.json"
+    _td_dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(_td_src, _td_dst)
+    print(f"Copied {_td_src} -> {_td_dst} ({_td_dst.stat().st_size} bytes)")
