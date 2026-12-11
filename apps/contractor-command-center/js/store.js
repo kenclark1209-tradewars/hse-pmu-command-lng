@@ -277,21 +277,42 @@
   function restoreWorkspaceBackup(obj) {
     var c = core(); var r = c.restoreBackup(obj);
     if (!r.ok) return r;
-    workspaceState = r.state; state = r.state; mode = 'workspace';
-    saveAsync();
-    // Khôi phục đính kèm (base64 → Blob trong IndexedDB)
-    var jobs = (r.attachments || []).map(function (a) {
+    var prevState = workspaceState; var prevMode = mode;
+    var attRecs = [];
+    var prep = Promise.all((r.attachments || []).map(function (a) {
       var blob = null;
       try {
         var bin = atob(a.dataBase64 || ''); var bytes = new Uint8Array(bin.length);
         for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
         blob = new Blob([bytes], { type: a.type || 'application/octet-stream' });
       } catch (e) {}
-      return idbPut('attachments', { id: a.id, docId: a.docId || '', name: a.name, size: a.size, type: a.type, blob: blob });
+      if (!blob || !(a.dataBase64 || ''))
+        throw new Error('Backup thiếu nội dung file đính kèm ' + a.id + ' — không khôi phục, dữ liệu hiện tại giữ nguyên.');
+      return sha256Hex(blob).then(function (sha) {
+        if (a.sha256 && sha !== a.sha256)
+          throw new Error('File đính kèm ' + a.id + ' trong backup không khớp SHA-256 — không khôi phục.');
+        attRecs.push({ id: a.id, docId: a.docId || '', name: a.name, size: blob.size,
+          type: a.type, sha256: sha, blob: blob });
+      });
+    }));
+    return prep.then(function () {
+      var verify = c.verifyAttachments ? c.verifyAttachments(r.state, attRecs) : { ok: true };
+      var metaMissing = (verify.missing || []).filter(function (id) {
+        return (r.state.attachments || []).some(function (a) { return a.id === id; });
+      });
+      if (metaMissing.length)
+        throw new Error('Backup thiếu file cho metadata đính kèm (' + metaMissing.join(', ')
+          + ') — không khôi phục, dữ liệu hiện tại giữ nguyên.');
+      return commitStateWithAttachments(r.state, attRecs);
+    }).then(function () {
+      workspaceState = r.state; state = r.state; mode = 'workspace';
+      notify();
+      return { ok: true, counts: r.counts, workspace: true, repairs: r.repairs || [],
+        contracts: r.state.contracts.length, workers: r.state.workers.length };
+    }).catch(function (err) {
+      workspaceState = prevState; state = prevState; mode = prevMode;
+      return { ok: false, error: String(err && err.message || err) };
     });
-    return Promise.all(jobs).then(function () { notify(); return { ok: true, counts: r.counts, workspace: true,
-      repairs: r.repairs || [],
-      contracts: r.state.contracts.length, workers: r.state.workers.length }; });
   }
   function makeBackup() {
     return idbAll('attachments').then(function (all) {
@@ -302,20 +323,97 @@
           for (var i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode.apply(null, bytes.slice(i, i + 8192));
           return { id: a.id, docId: a.docId, name: a.name, size: a.size, type: a.type, dataBase64: btoa(bin) };
         });
-      })).then(function (atts) { return core().makeBackup(workspaceState || get(), atts); });
+      })).then(function (atts) {
+        var st = workspaceState || get();
+        var meta = {};
+        (st.attachments || []).forEach(function (a) { meta[a.id] = a; });
+        var missing = Object.keys(meta).filter(function (id) {
+          return !atts.some(function (a) { return a.id === id && a.dataBase64; });
+        });
+        if (missing.length)
+          throw new Error('Không xuất backup: thiếu nội dung file đính kèm (' + missing.join(', ')
+            + ') — metadata còn nhưng Blob đã mất. Hãy bổ sung file trước khi sao lưu.');
+        return Promise.all(atts.map(function (a) {
+          if (!a.dataBase64) return a;
+          var bin = atob(a.dataBase64); var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return sha256Hex(bytes.buffer).then(function (sha) {
+            a.sha256 = sha;
+            if (meta[a.id] && meta[a.id].sha256 && meta[a.id].sha256 !== sha)
+              throw new Error('Không xuất backup: file ' + a.id + ' không khớp SHA-256 đã đăng ký.');
+            return a;
+          });
+        })).then(function (verified) { return core().makeBackup(st, verified); });
+      });
     });
   }
-  /* ---------- đính kèm ---------- */
+  /* ---------- đính kèm: SHA-256 + commit nguyên tử + readback ---------- */
+  function sha256Hex(data) {
+    var bufPromise = data && data.arrayBuffer ? data.arrayBuffer()
+      : Promise.resolve(data instanceof ArrayBuffer ? data : new Uint8Array(data || []).buffer);
+    return bufPromise.then(function (buf) {
+      if (typeof crypto === 'undefined' || !crypto.subtle || !crypto.subtle.digest)
+        throw new Error('Trình duyệt không hỗ trợ SHA-256 (crypto.subtle) — không lưu file khi chưa kiểm tra được toàn vẹn.');
+      return crypto.subtle.digest('SHA-256', buf).then(function (digest) {
+        return Array.from(new Uint8Array(digest)).map(function (b) {
+          return b.toString(16).padStart(2, '0');
+        }).join('');
+      });
+    });
+  }
   function putAttachment(meta, blob) {
-    var rec = { id: meta.id || ('ATT-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)), docId: meta.docId || '', name: meta.name, size: meta.size, type: meta.type, blob: blob };
-    return idbPut('attachments', rec).then(function (ok) {
-      if (!ok) throw new Error('IndexedDB không khả dụng — không lưu được file đính kèm trên trình duyệt này.');
-      return rec;
+    return sha256Hex(blob).then(function (sha) {
+      var rec = { id: meta.id || ('ATT-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)),
+        docId: meta.docId || '', name: meta.name, size: blob ? blob.size : meta.size,
+        type: meta.type || (blob && blob.type) || 'application/octet-stream', sha256: sha, blob: blob };
+      return idbPut('attachments', rec).then(function (ok) {
+        if (!ok) throw new Error('IndexedDB không khả dụng — không lưu được file đính kèm trên trình duyệt này.');
+        return idbGet('attachments', rec.id).then(function (back) {
+          if (!back || !back.blob) throw new Error('Lưu file thất bại khi đọc lại kiểm chứng — chưa ghi nhận đã lưu.');
+          return sha256Hex(back.blob).then(function (sha2) {
+            if (sha2 !== sha) throw new Error('File đọc lại không khớp SHA-256 — chưa ghi nhận đã lưu.');
+            return rec;
+          });
+        });
+      });
+    });
+  }
+  /* Commit state + Blob trong MỘT transaction IndexedDB (kv + attachments),
+     đọc lại kiểm chứng hash; lỗi bất kỳ bước nào thì reject để UI rollback
+     trạng thái trong bộ nhớ — không báo "Đã nộp/Đã lưu" khi chưa bền. */
+  function commitStateWithAttachments(nextState, attRecs) {
+    attRecs = attRecs || [];
+    return openDb().then(function (db) {
+      if (!db) {
+        if (attRecs.length)
+          throw new Error('IndexedDB không khả dụng — không lưu được file đính kèm, hồ sơ chưa được ghi nhận.');
+        var store = ls(); var raw = JSON.stringify(nextState);
+        if (store) store.setItem(WS_LS_KEY, raw); else memFallback = raw;
+        return { ok: true, fallback: true };
+      }
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(['kv', 'attachments'], 'readwrite');
+        tx.objectStore('kv').put(clone(nextState), 'workspace');
+        attRecs.forEach(function (r) { tx.objectStore('attachments').put(r); });
+        tx.oncomplete = function () { resolve(true); };
+        tx.onerror = function () { reject(new Error('Ghi IndexedDB thất bại — dữ liệu chưa được lưu.')); };
+        tx.onabort = function () { reject(new Error('Ghi IndexedDB bị hủy — dữ liệu chưa được lưu.')); };
+      }).then(function () {
+        return Promise.all(attRecs.map(function (r) {
+          return idbGet('attachments', r.id).then(function (back) {
+            if (!back || !back.blob) throw new Error('Đọc lại file ' + r.id + ' thất bại sau khi ghi.');
+            return sha256Hex(back.blob).then(function (sha) {
+              if (r.sha256 && sha !== r.sha256)
+                throw new Error('File ' + r.id + ' đọc lại không khớp SHA-256.');
+            });
+          });
+        })).then(function () { return { ok: true }; });
+      });
     });
   }
   function listAttachments() {
     return idbAll('attachments').then(function (all) {
-      return all.map(function (a) { return { id: a.id, docId: a.docId, name: a.name, size: a.size, type: a.type }; });
+      return all.map(function (a) { return { id: a.id, docId: a.docId, name: a.name, size: a.size, type: a.type, sha256: a.sha256 || '' }; });
     });
   }
   function getAttachment(id) { return idbGet('attachments', id); }
@@ -361,6 +459,7 @@
     legacyBackupText: legacyBackupText, openLegacyInPresent: openLegacyInPresent,
     makeBackup: makeBackup, restoreWorkspaceBackup: restoreWorkspaceBackup,
     putAttachment: putAttachment, listAttachments: listAttachments,
+    sha256Hex: sha256Hex, commitStateWithAttachments: commitStateWithAttachments,
     getAttachment: getAttachment, deleteAttachment: deleteAttachment,
     storageEstimate: storageEstimate
   };

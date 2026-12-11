@@ -16,11 +16,18 @@ function check(group, name, cond, detail) {
   results.push({ group, name, pass: !!cond });
   console.log((cond ? 'PASS' : 'FAIL') + ' [' + group + '] ' + name + (detail ? ' — ' + detail : ''));
 }
+function reviewerFor(req) {
+  const text = String(req.reviewer || 'A6');
+  if (/B-khu vực|B-trưởng khu/.test(text)) return 'B1';
+  const m = text.match(/\b(A10|A1|A2|A3|A4|A6|A7|A8|A9|B1|B2|B3|SEC|EPC)\b/);
+  return m ? m[1] : 'A1';
+}
 function acceptReq(st, req) {
   const r = W.submitDocument(st, { requirementId: req.id, expiryDate: '2028-12-31' });
   if (!r.ok) return r;
-  W.transitionDocument(st, r.document.id, 'startReview', { reviewer: 'A6' });
-  return W.transitionDocument(st, r.document.id, 'accept', { reviewer: 'A6', expiryDate: '2028-12-31' });
+  const rev = reviewerFor(req);
+  W.transitionDocument(st, r.document.id, 'startReview', { reviewer: rev });
+  return W.transitionDocument(st, r.document.id, 'accept', { reviewer: rev, expiryDate: '2028-12-31' });
 }
 (async function () {
   // (a) Trống + KPI N/A + catalogue chính thức
@@ -66,7 +73,7 @@ function acceptReq(st, req) {
     && ev0.blockers.every(b => b.reason.includes(b.code)));
   check('c', 'PROPOSED/PENDING không chặn cứng (nằm ở warnings)',
     ev0.warnings.length > 0 && ev0.blockers.every(b => b.obligation !== 'proposed' && !/PENDING|DEMO/.test(b.approvalStatus)));
-  const conf0 = W.confirmReadiness(st, 'HD-QA1', { actor: 'A1', conditional: true, conditionalPlan: 'x' });
+  const conf0 = W.confirmReadiness(st, 'HD-QA1', { actor: 'A1', conditional: true, conditionalPlan: 'x', conditionalScope: 'Z1', conditionalDeadline: '2027-01-15' });
   check('c', 'Khóa cứng R1/R3/R6/R7/R12: không đạt có điều kiện', conf0.ok === false && /khóa cứng/.test(conf0.error));
   const hsse = st.requirements.find(r => r.contractId === 'HD-QA1' && r.catalogueCode === 'DR-04-01');
   const sub = W.submitDocument(st, { requirementId: hsse.id, fileName: 'hsse-plan.pdf' });
@@ -205,7 +212,7 @@ function acceptReq(st, req) {
     xls.content.includes('<Workbook') && xls.content.includes('DR-04-01'));
   const csvOut = W.exportReport(st, 'gaps', 'csv');
   check('e', 'Xuất CSV hồ sơ thiếu có BOM + header', csvOut.content.charCodeAt(0) === 0xFEFF && csvOut.content.includes('Mã yêu cầu'));
-  check('e', 'Đủ 8 loại báo cáo', W.REPORT_KINDS.length === 8
+  check('e', 'Đủ 11 loại báo cáo (8 cũ + 3 huy động)', W.REPORT_KINDS.length === 11
     && W.REPORT_KINDS.every(([kind]) => W.reportData(st, kind).headers.length > 2));
   // XLSX parser thuần (shared strings + sheet xml)
   const shared = W.parseSharedStrings('<sst><si><t>code</t></si><si><t>name</t></si><si><t>NT-X</t></si><si><t>X Co</t></si></sst>');
@@ -257,7 +264,7 @@ function acceptReq(st, req) {
     W.setRequirementEnabled(rt, b.requirementId, false, '', {}));
   hardReq.enabled = false; // tiêm thẳng vào state (dữ liệu cũ/restore) — gate vẫn phải chặn
   check('g', 'F1 tắt toàn bộ blocker + tiêm tắt khóa cứng vẫn không qua readiness',
-    W.confirmReadiness(rt, 'HD-RT', { actor: 'A1', conditional: true, conditionalPlan: 'x' }).ok === false
+    W.confirmReadiness(rt, 'HD-RT', { actor: 'A1', conditional: true, conditionalPlan: 'x', conditionalScope: 'Z1', conditionalDeadline: '2027-01-15' }).ok === false
     && rt.contracts[0].stageGateState === 'Chưa đủ điều kiện'
     && W.gateEvaluation(rt, 'HD-RT', 'G3').blockers.some(b => b.requirementId === hardReq.id));
   hardReq.enabled = true;
@@ -400,7 +407,7 @@ function acceptReq(st, req) {
       && rs.state.contractors[0].status === 'Đang tiền kiểm'
       && rs.state.prequalifications[0].status === 'Chưa đánh giá'
       && rs.state.gates.every(g => g.status === 'Chưa đủ điều kiện')
-      && W.confirmReadiness(rs.state, 'HD-H4', { actor: 'A1', conditional: true, conditionalPlan: 'x' }).ok === false
+      && W.confirmReadiness(rs.state, 'HD-H4', { actor: 'A1', conditional: true, conditionalPlan: 'x', conditionalScope: 'Z1', conditionalDeadline: '2027-01-15' }).ok === false
       && W.scorecard(rs.state, 'HD-H4').operatingEligibility.status === 'Chưa đủ điều kiện huy động');
   }
   // Hồ sơ Đạt chế tác thiếu người kiểm tra/hạn hiệu lực trong backup bị hạ về Đang xem xét.
@@ -453,7 +460,7 @@ function acceptReq(st, req) {
     const keep = blockers.find(b => !b.hardGate);
     blockers.filter(b => b.requirementId !== keep.requirementId)
       .forEach(b => acceptReq(x, x.requirements.find(r => r.id === b.requirementId)));
-    const conf = W.confirmReadiness(x, 'HD-H7', { actor: 'A1', conditional: true, conditionalPlan: 'Đóng trong 14 ngày' });
+    const conf = W.confirmReadiness(x, 'HD-H7', { actor: 'A1', conditional: true, conditionalPlan: 'Đóng trong 14 ngày', conditionalScope: 'Khu Z1 — huy động giới hạn', conditionalDeadline: '2027-01-15' });
     const rs = W.restoreBackup(cloneH(W.makeBackup(x, [])));
     const y = freshH('H8');
     y.contracts[0].stageGateState = 'Đạt có điều kiện';
@@ -523,7 +530,7 @@ function acceptReq(st, req) {
     const keep = W.gateEvaluation(x, 'HD-I3', 'G3').blockers.find(b => !b.hardGate);
     acceptBlockersI(x, 'HD-I3', 'G3', keep.requirementId);
     const conf = W.confirmReadiness(x, 'HD-I3',
-      { actor: 'A1', conditional: true, conditionalPlan: 'Đóng trong 14 ngày' });
+      { actor: 'A1', conditional: true, conditionalPlan: 'Đóng trong 14 ngày', conditionalScope: 'Khu Z1 — huy động giới hạn', conditionalDeadline: '2027-01-15' });
     const e = eligKpi(x, 'HD-I3');
     check('i', 'H1 Đạt có điều kiện hợp lệ: KPI text có điều kiện, không nâng Được phép đầy đủ',
       conf.ok && /^Đạt có điều kiện/.test(e.status) && !/Được phép làm việc/.test(e.status)
@@ -679,8 +686,8 @@ function acceptReq(st, req) {
     // Hạng D: truyền grade tường minh vào hàm một nguồn + KPI fixture có hạng D thật.
     const x = readyJ('J2');
     const gradeD = W.operatingEligibility(x, x.contracts[0], null, { grade: 'D' }).status;
-    check('j', 'I1 CC mất hiệu lực/chưa induction/FAT/incidentHold/đình chỉ/hạng D hạ cấp mọi bề mặt + chặn canStart/authorize',
-      allOk && gradeD === 'Không được xét thầu mới', JSON.stringify(out) + ' gradeD=' + gradeD);
+    check('j', 'I1 CC mất hiệu lực/chưa induction/FAT/incidentHold/đình chỉ hạ cấp + hạng D chặn thầu mới mọi bề mặt + chặn canStart/authorize',
+      allOk && gradeD !== 'Không được xét thầu mới' && W.operatingEligibility(x, x.contracts[0], null, { grade: 'D' }).newTenderBlocked === true, JSON.stringify(out) + ' gradeD=' + gradeD);
   }
   {
     const x = readyJ('J3');
@@ -778,13 +785,19 @@ function acceptReq(st, req) {
       if (mustBlock) {
         if (!(cc.ok && sf.kpi === 'Tạm dừng có điều kiện' && sf.kpi === sf.ws && sf.ws === sf.report
           && !sf.canStart && !auth.ok)) allOk = false;
-      } else if (!(cc.ok && sf.kpi === 'Được phép làm việc' && sf.canStart && auth.ok)) allOk = false;
+      } else if (status === 'Có hiệu lực') {
+        if (!(cc.ok && sf.kpi === 'Được phép làm việc' && sf.canStart && auth.ok)) allOk = false;
+      } else {
+        // CC bắt buộc Chưa xác minh/Suy giảm: không hạ eligibility tổng thể
+        // nhưng chặn bắt đầu việc (canStart + authorize) tới khi xác minh.
+        if (!(cc.ok && sf.kpi === 'Được phép làm việc' && !sf.canStart && !auth.ok)) allOk = false;
+      }
     }
     const bad = W.addOperational(readyJ('K2'), 'criticalControls',
       { contractId: 'HD-K2', name: 'CC lạ', status: 'Ổn rồi' });
     out.badStatus = bad.ok;
     if (bad.ok) allOk = false;
-    check('k', 'J2 đủ 5 trạng thái CC UI + biến thể × KPI/WsCore/báo cáo/canStart/authorize nhất quán; Suy giảm/Chưa xác minh/Có hiệu lực không hạ oan',
+    check('k', 'J2 đủ 5 trạng thái CC UI + biến thể × KPI/WsCore/báo cáo/canStart/authorize nhất quán; Suy giảm/Chưa xác minh không hạ eligibility nhưng chặn bắt đầu việc; Có hiệu lực không chặn',
       allOk, JSON.stringify(out));
   }
   {
@@ -799,15 +812,15 @@ function acceptReq(st, req) {
       const sf = surfacesJ(x, 'HD-K3');
       const auth = W.authorizeExecution(cloneH(x), 'WP-K3', { actor: 'A2' });
       out[label] = (inc.record && inc.record.type) + '/' + sf.kpi + '/auth=' + auth.ok;
-      if (!(inc.record.type === 'FAT' && sf.kpi === 'Tạm đình chỉ toàn bộ' && sf.kpi === sf.ws
+      if (!(inc.record.type === 'FAT' && sf.kpi === 'Tạm dừng có điều kiện' && sf.kpi === sf.ws
         && sf.ws === sf.report && !sf.canStart && !auth.ok)) allOk = false;
     }
     const x = readyJ('K3');
     W.addOperational(x, 'incidents', { contractId: 'HD-K3', title: 'LTI', type: 'LTI', status: 'Mở' });
     const sf = surfacesJ(x, 'HD-K3');
     out.LTI = sf.kpi;
-    if (sf.kpi === 'Tạm đình chỉ toàn bộ') allOk = false;
-    check('k', 'U09 FAT biến thể type/classification/tiêu đề UI → đình chỉ toàn bộ mọi bề mặt; LTI không nâng oan thành FAT',
+    if (sf.kpi === 'Tạm dừng có điều kiện') allOk = false;
+    check('k', 'U09 FAT biến thể type/classification/tiêu đề UI → giữ phạm vi (không tự đình chỉ toàn bộ) mọi bề mặt; LTI không nâng oan thành FAT',
       allOk, JSON.stringify(out));
   }
   {
@@ -892,12 +905,12 @@ function acceptReq(st, req) {
     const out = {}; let allOk = true;
     for (const status of ['Hết hiệu lực', 'Mất hiệu lực']) {
       const x = readyJ('L2');
-      W.addOperational(x, 'criticalControls', { code: 'CC-L2', contractId: 'HD-L2', name: 'CC cũ', status, zone: 'Z1' });
+      W.addOperational(x, 'criticalControls', { code: 'CC-L2', contractId: 'HD-L2', name: 'Đầu dò khí gas', status, zone: 'Z1' });
       const before = surfacesJ(x, 'HD-L2');
       const reAdd = W.addOperational(x, 'criticalControls',
-        { code: 'CC-L2', contractId: 'HD-L2', name: 'CC cũ', status: 'Có hiệu lực', zone: 'Z1' });
+        { code: 'CC-L2', contractId: 'HD-L2', name: 'Đầu dò khí gas', status: 'Có hiệu lực', zone: 'Z1' });
       const repl = W.addOperational(x, 'criticalControls',
-        { code: 'CC-L2-NEW', contractId: 'HD-L2', name: 'CC thay thế', status: 'Có hiệu lực', zone: 'Z1' });
+        { code: 'CC-L2-NEW', contractId: 'HD-L2', name: 'Đầu dò khí gas', status: 'Có hiệu lực', zone: 'Z1' });
       const after = surfacesJ(x, 'HD-L2');
       const auth = W.authorizeExecution(cloneH(x), 'WP-L2', { actor: 'A2' });
       const old = x.criticalControls.find(c => c.id === 'CC-L2');
@@ -918,7 +931,7 @@ function acceptReq(st, req) {
     if (!(rs.state.criticalControls[0].supersededBy === ''
       && surfacesJ(rs.state, 'HD-L2').kpi === 'Tạm dừng có điều kiện')) allOk = false;
     const y = readyJ('L2');
-    W.addOperational(y, 'criticalControls', { code: 'CC-L2', contractId: 'HD-L2', name: 'CC cũ', status: 'Hết hiệu lực', zone: 'Z1' });
+    W.addOperational(y, 'criticalControls', { code: 'CC-L2', contractId: 'HD-L2', name: 'Đầu dò khí gas', status: 'Hết hiệu lực', zone: 'Z1' });
     W.addOperational(y, 'criticalControls', { code: 'CC-L2-Z9', contractId: 'HD-L2', name: 'CC khu khác', status: 'Có hiệu lực', zone: 'Z9' });
     out.otherZone = surfacesJ(y, 'HD-L2').kpi;
     if (surfacesJ(y, 'HD-L2').kpi !== 'Tạm dừng có điều kiện') allOk = false;
@@ -989,7 +1002,7 @@ function acceptReq(st, req) {
       const inc = W.addOperational(x, 'incidents', Object.assign(
         { contractId: 'HD-L4', title: 'Sự cố', status: 'Mở' }, fields));
       out['fat:' + label] = inc.record.type + '/' + surfacesJ(x, 'HD-L4').kpi;
-      if (!(inc.record.type === 'FAT' && surfacesJ(x, 'HD-L4').kpi === 'Tạm đình chỉ toàn bộ')) allOk = false;
+      if (!(inc.record.type === 'FAT' && surfacesJ(x, 'HD-L4').kpi === 'Tạm dừng có điều kiện')) allOk = false;
     }
     const nm = readyJ('L4');
     W.addOperational(nm, 'incidents', { contractId: 'HD-L4', title: 'Suýt tử vong do rơi vật',

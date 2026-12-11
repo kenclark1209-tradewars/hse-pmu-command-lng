@@ -118,7 +118,8 @@ class CDP {
     // Tiền kiểm + bổ sung blocker G3 bằng API lõi (bulk) rồi xác nhận readiness qua UI
     const bulk = await cdp.eval(`(function(){var st=CCC.Store.get(),W=CCC.WsCore,n=0;
       function acc(req){var r=W.submitDocument(st,{requirementId:req.id,expiryDate:'2028-12-31'});
-        if(r.ok){W.transitionDocument(st,r.document.id,'startReview',{reviewer:'A6'});W.transitionDocument(st,r.document.id,'accept',{reviewer:'A6',expiryDate:'2028-12-31'});n++;}}
+        var rev=/B-khu/.test(req.reviewer||'')?'B1':((String(req.reviewer||'').match(/\b(A10|A1|A2|A3|A4|A6|A7|A8|A9|B1|B2|B3|SEC|EPC)\b/)||['','A1'])[1]);
+        if(r.ok){W.transitionDocument(st,r.document.id,'startReview',{reviewer:rev});W.transitionDocument(st,r.document.id,'accept',{reviewer:rev,expiryDate:'2028-12-31'});n++;}}
       W.gateEvaluation(st,'${HID}','G1').blockers.forEach(b=>acc(st.requirements.find(r=>r.id===b.requirementId)));
       var pq=W.evaluatePrequalification(st,'${HID}','Đạt');
       W.gateEvaluation(st,'${HID}','G3').blockers.forEach(b=>acc(st.requirements.find(r=>r.id===b.requirementId)));
@@ -134,7 +135,8 @@ class CDP {
     await cdp.eval(`(function(){var st=CCC.Store.get(),W=CCC.WsCore;
       W.gateEvaluation(st,'${HID}','G4').blockers.forEach(b=>{var req=st.requirements.find(r=>r.id===b.requirementId);
         var r=W.submitDocument(st,{requirementId:req.id,expiryDate:'2028-12-31'});
-        if(r.ok){W.transitionDocument(st,r.document.id,'startReview',{reviewer:'A6'});W.transitionDocument(st,r.document.id,'accept',{reviewer:'A6',expiryDate:'2028-12-31'});}});
+        var rev=/B-khu/.test(req.reviewer||'')?'B1':((String(req.reviewer||'').match(/\b(A10|A1|A2|A3|A4|A6|A7|A8|A9|B1|B2|B3|SEC|EPC)\b/)||['','A1'])[1]);
+        if(r.ok){W.transitionDocument(st,r.document.id,'startReview',{reviewer:rev});W.transitionDocument(st,r.document.id,'accept',{reviewer:rev,expiryDate:'2028-12-31'});}});
       W.addOperational(st,'swms',{code:'SWMS-QA',contractId:'${HID}',title:'SWMS QA',status:'Đã phê duyệt'});
       CCC.Store.save();})()`);
     await go('ws-register?contract=' + HID);
@@ -143,7 +145,7 @@ class CDP {
     // Vận hành: lao động/giờ công/kiểm soát/phát hiện/NCR-CAPA qua API+UI ops
     await go('ws-ops');
     await cdp.eval('document.getElementById("opsColl").value="workers"');
-    await setVal('opsTitle', 'Lao động QA'); await click('#btnAddOps');
+    await setVal('opsTitle', 'Lao động QA'); await setVal('opsDate', '2026-12-01'); await click('#btnAddOps');
     const ops = await cdp.eval(`(function(){var st=CCC.Store.get(),W=CCC.WsCore;
       W.addOperational(st,'workHoursRecords',{contractId:'${HID}',hoursWorked:5000,workDate:'2026-12-01'});
       W.addOperational(st,'criticalControls',{code:'CC-QA',contractId:'${HID}',name:'Kiểm soát QA',status:'Có hiệu lực'});
@@ -161,7 +163,7 @@ class CDP {
       return {kinds:CCC.WsCore.REPORT_KINDS.length,
         xls:CCC.WsCore.exportReport(st,'head','xls').content.includes('<Workbook'),
         csv:CCC.WsCore.exportReport(st,'gaps','csv').content.includes('Mã yêu cầu')};})()`);
-    check('E18', 'Xuất báo cáo CSV/XLS 8 loại', rep.kinds === 8 && rep.xls && rep.csv);
+    check('E18', 'Xuất báo cáo CSV/XLS 11 loại', rep.kinds === 11 && rep.xls && rep.csv);
     await cdp.shot('ccc-1440-reports.png');
     // Backup → reset → restore
     const bk = await cdp.eval('CCC.Store.makeBackup().then(b=>JSON.stringify(b))');

@@ -631,6 +631,16 @@
     if (elig.downgrade && elig.downgrade !== 'stage') {
       ok = false; reasons.push('Operating Eligibility: ' + elig.status + ' — ' + elig.reason);
     }
+    if (core && core.ccWorkBlockers) {
+      var ccBlock = core.ccWorkBlockers(state, (state.criticalControls || [])
+        .filter(function (x) { return x.contractId === contractId; }));
+      if (ccBlock.length) {
+        ok = false;
+        reasons.push('Kiểm soát trọng yếu bắt buộc chưa xác minh/suy giảm/mất hiệu lực: '
+          + ccBlock.map(function (x) { return x.id + ' (' + x.status + ')'; }).join(', ')
+          + ' — chặn bắt đầu việc trong phạm vi.');
+      }
+    }
     var contractor = findContractor(state, contract.contractorId);
     if (contractor && contractor.doNotUse === true) { ok = false; reasons.push('Nhà thầu đang Do Not Use chính thức.'); }
     var conditional = stageInfo.stage === 'Đạt có điều kiện';
