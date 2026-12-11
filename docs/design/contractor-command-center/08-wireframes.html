@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contractor Command Center — Wireframes (GIẢ ĐỊNH) — LNG Nghi Sơn</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#081622;color:#f3f1ea;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5}
+a{color:#60A5FA}
+.topbar{background:#0a1a2b;border-bottom:2px solid #f4b63a;padding:12px 20px;position:sticky;top:0;z-index:50}
+.topbar h1{font-size:20px;color:#f4b63a}
+.topbar p{color:#a9c3d1;font-size:13px}
+.assump{background:#7a1f1f;color:#fff;padding:8px 20px;font-weight:bold;font-size:14px;text-align:center}
+.layout{display:flex;align-items:flex-start}
+nav.side{width:250px;flex:0 0 250px;background:#0a1a2b;min-height:100vh;padding:14px 10px;position:sticky;top:0}
+nav.side h2{font-size:12px;color:#a9c3d1;text-transform:uppercase;letter-spacing:1px;margin:6px 8px 10px}
+nav.side button{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;color:#f3f1ea;padding:9px 10px;border-radius:6px;cursor:pointer;font-size:14px;margin-bottom:3px}
+nav.side button:hover{background:#102335}
+nav.side button.active{background:#f4b63a;color:#081622;font-weight:bold}
+nav.side button .n{color:#60A5FA;font-weight:bold;margin-right:6px}
+nav.side button.active .n{color:#081622}
+main{flex:1;min-width:0;padding:20px 22px 60px}
+.screen{display:none}
+.screen.active{display:block}
+.screen>h2{font-size:22px;color:#f4b63a;margin-bottom:4px}
+.screen>.sub{color:#a9c3d1;margin-bottom:16px;font-size:14px}
+.card{background:#102335;border:1px solid #1d3a52;border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.card h3{font-size:16px;color:#f4b63a;margin-bottom:10px}
+.card h4{font-size:14px;color:#f3f1ea;margin:12px 0 6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#102b40;border:1px solid #1d3a52;border-radius:10px;padding:14px}
+.kpi .v{font-size:28px;font-weight:bold;color:#f3f1ea}
+.kpi .v.red{color:#ff6b6b}.kpi .v.amber{color:#f4b63a}.kpi .v.green{color:#4ade80}
+.kpi .l{color:#a9c3d1;font-size:13px}
+.kpi .s{font-size:12px;color:#a9c3d1;margin-top:4px}
+.alert{border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:14px}
+.alert.red{background:#4a1414;border:2px solid #ff6b6b}
+.alert.amber{background:#4a3410;border:2px solid #f4b63a}
+.alert.blue{background:#102b40;border:1px solid #60A5FA}
+.alert b{color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid #1d3a52;padding:8px 10px;text-align:left;vertical-align:top}
+th{color:#f4b63a;font-size:13px;text-transform:uppercase;letter-spacing:.4px;background:#0d1f31}
+tr.hl td{background:#3d1a1a}
+tr.hl2 td{background:#3d2f10}
+.tblwrap{overflow-x:auto}
+.bd{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap;background:#334155;color:#fff}
+.bd.ok{background:#14532d}.bd.warn{background:#713f12}.bd.bad{background:#7f1d1d}.bd.mut{background:#334155}
+.btn{display:inline-block;background:#f4b63a;color:#081622;border:none;border-radius:6px;padding:9px 16px;font-weight:bold;cursor:pointer;font-size:14px;margin:2px 4px 2px 0}
+.btn.ghost{background:none;color:#60A5FA;border:1px solid #60A5FA}
+.btn.danger{background:#b91c1c;color:#fff}
+.btn:disabled,.btn.dis{background:#334155;color:#94a3b8;cursor:not-allowed}
+.note{border-top:1px dashed #1d3a52;margin-top:18px;padding-top:10px;color:#a9c3d1;font-size:13px}
+.note b{color:#f4b63a}
+.small{font-size:13px;color:#a9c3d1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+select,input[type=text]{background:#0d1f31;color:#f3f1ea;border:1px solid #1d3a52;border-radius:6px;padding:9px 10px;font-size:14px;max-width:100%}
+label{font-size:13px;color:#a9c3d1;display:block;margin-bottom:4px}
+.roletabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.roletabs button{background:#102b40;color:#f3f1ea;border:1px solid #1d3a52;border-radius:20px;padding:7px 14px;cursor:pointer;font-size:14px}
+.roletabs button.active{background:#f4b63a;color:#081622;font-weight:bold}
+.rolepane{display:none}.rolepane.active{display:block}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.steps .st{background:#102b40;border:1px solid #1d3a52;border-radius:6px;padding:6px 10px;font-size:13px}
+.steps .st.on{background:#f4b63a;color:#081622;font-weight:bold}
+.steps .arr{color:#a9c3d1}
+ul.tight{margin-left:20px}
+ul.tight li{margin-bottom:4px}
+details{background:#0d1f31;border:1px solid #1d3a52;border-radius:8px;padding:10px 12px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:bold;color:#f4b63a}
+.tag{display:inline-block;background:#102b40;border:1px solid #60A5FA;color:#60A5FA;border-radius:4px;padding:1px 7px;font-size:12px;margin-right:4px}
+footer{color:#a9c3d1;font-size:13px;padding:20px;text-align:center}
+@media(max-width:900px){
+ .layout{flex-direction:column;align-items:stretch}
+ main{width:100%}
+ nav.side{width:100%;flex:none;min-height:0;position:static;padding:10px}
+ nav.side button{display:inline-block;width:auto;margin:0 4px 6px 0}
+ .grid2,.grid3{grid-template-columns:1fr}
+ main{padding:14px 12px 40px}
+ .topbar h1{font-size:17px}
+ .screen>h2{font-size:19px}
+ table{font-size:13px}
+ th,td{padding:6px 7px}
+}
+</style></head>
+<body>
+<div class="topbar"><h1>🏗️ CONTRACTOR COMMAND CENTER — LNG Nghi Sơn (phía chủ đầu tư)</h1>
+<p>Wireframe giao diện (mô hình — không phải code app thật) · Ban HSSE V4-A 12 người + SEC ngoài biên chế · 5 khu vực Z1–Z5 · Quy mô GIẢ ĐỊNH: 45 nhà thầu / 3.000 lao động · Snapshot tháng T18 (GĐ2 cao điểm) · Nguồn số liệu duy nhất: <code>10-mock-data.json</code></p></div>
+<div class="assump">⚠ DỮ LIỆU GIẢ ĐỊNH — CHƯA PHẢI DỮ LIỆU THẬT · Mọi ngưỡng hiển thị dạng tham số (VD: mục tiêu TRIR 0,18 — PROPOSED, chờ phê duyệt) · Không trình bày dữ liệu giả định như dữ liệu thật</div>
+<div class="layout">
+<nav class="side"><h2>Điều hướng — 14 màn hình</h2>
+<button class="active" onclick="showScreen('s1',this)"><span class="n">01</span>Executive Command Center</button>
+<button class="" onclick="showScreen('s2',this)"><span class="n">02</span>Passport 360°</button>
+<button class="" onclick="showScreen('s3',this)"><span class="n">03</span>Prequalification & Tender</button>
+<button class="" onclick="showScreen('s4',this)"><span class="n">04</span>Mobilization Stage-Gate</button>
+<button class="" onclick="showScreen('s5',this)"><span class="n">05</span>Control of Work / PTW / SIMOPS</button>
+<button class="" onclick="showScreen('s6',this)"><span class="n">06</span>Critical Control Verification</button>
+<button class="" onclick="showScreen('s7',this)"><span class="n">07</span>Verification / Monitoring / Audit</button>
+<button class="" onclick="showScreen('s8',this)"><span class="n">08</span>Incident / NCR / CAPA / Stop Work</button>
+<button class="" onclick="showScreen('s9',this)"><span class="n">09</span>Training / Manpower / Equipment</button>
+<button class="" onclick="showScreen('s10',this)"><span class="n">10</span>Document Control & Legal</button>
+<button class="" onclick="showScreen('s11',this)"><span class="n">11</span>Performance Scorecard</button>
+<button class="" onclick="showScreen('s12',this)"><span class="n">12</span>MoC / Demob / Close-out</button>
+<button class="" onclick="showScreen('s13',this)"><span class="n">13</span>My Work Dashboard</button>
+<button class="" onclick="showScreen('s14',this)"><span class="n">14</span>Contractor Portal (EPC)</button>
+<p class="small" style="padding:10px 8px">Tông giao diện theo app hiện tại: nền navy #081622 · panel #102335/#102b40 · chữ #f3f1ea · chữ phụ #a9c3d1 · accent amber #f4b63a · link #60A5FA.</p>
+<p class="small" style="padding:0 8px">Từ vựng trạng thái chuẩn theo file 06 §0.4. Phân quyền theo file 07: EPC chỉ thấy dữ liệu của mình · A10 không phê duyệt chuyên môn · AuditTrail chỉ đọc (không ai sửa/xóa, kể cả A1).</p>
+</nav>
+<main>
+
+<section class="screen active" id="s1">
+<h2>1 · Executive Contractor Command Center</h2>
+<p class="sub">Dashboard điều hành ngày cho A1 / A2 — toàn cảnh 45 nhà thầu · Snapshot tháng T18 (Giai đoạn 2, cao điểm) · GIẢ ĐỊNH</p>
+<div class="alert red"><b>🔴 CẢNH BÁO ĐỎ — KHÔNG ĐƯỢC CHE BẰNG KPI XANH:</b> 01 kiểm soát trọng yếu <b>CC-07 (LOTO điện tạm Z2, EPC-02) MẤT HIỆU LỰC</b> từ 10/12 — 2/5 khóa LOTO không có thẻ, 01 mạch chưa cô lập nhưng đã cấp PTW điện.
+Stop Work <b>SW-014</b> đang dừng (B1, 10/12 10:30). TRIR <b>0,25</b> vượt mục tiêu đề xuất 0,18 (PROPOSED, chờ phê duyệt). NCR Major quá hạn: <b>4</b> (ngưỡng leo thang PROPOSED: 0).</div>
+<div class="kpis">
+<div class="kpi"><div class="v">45</div><div class="l">Nhà thầu (5 EPC + 40 NTP)</div><div class="s">Đang thi công 34 · Đang huy động 3 · Tiền kiểm 3 · Đang rút quân 2 · Tạm đình chỉ 2 · Đã đóng 1</div></div>
+<div class="kpi"><div class="v">3.000</div><div class="l">Lao động cao điểm (GIẢ ĐỊNH)</div><div class="s">Hiện diện 2.987 · Đã induction 2.961 (99,1%)</div></div>
+<div class="kpi"><div class="v red">0,25</div><div class="l">TRIR YTD (FAT 0 · LTI 2 · MTC 3 · RWDC 1)</div><div class="s">Mục tiêu 0,18 — PROPOSED, chờ phê duyệt · 4.800.000 giờ YTD</div></div>
+<div class="kpi"><div class="v">0,0833</div><div class="l">LTIR YTD</div><div class="s">Mục tiêu LTIR 0,10 — PROPOSED, chờ phê duyệt</div></div>
+<div class="kpi"><div class="v amber">85 / 7</div><div class="l">PTW đang mở / quá hạn</div><div class="s">Vi phạm PTW YTD: 9 · PTW-1050 bị chặn: SWMS chưa phê duyệt</div></div>
+<div class="kpi"><div class="v amber">23 / 5 / 4</div><div class="l">NCR mở / Major mở / quá hạn</div><div class="s">Minor 12 · Observation 6 · % NCR đóng đúng hạn 76%</div></div>
+<div class="kpi"><div class="v red">1</div><div class="l">Stop Work đang dừng (SW-014)</div><div class="s">EPC-02 · Z2 · LOTO điện tạm · Chỉ A1/A2 được gỡ</div></div>
+<div class="kpi"><div class="v red">1</div><div class="l">Critical Control mất hiệu lực (CC-07)</div><div class="s">CC-10 suy giảm (cần theo dõi) · 10/12 hiệu lực</div></div>
+</div>
+<div class="grid2">
+<div class="card"><h3>Bản đồ 5 khu vực — trạng thái theo khu (GIẢ ĐỊNH)</h3>
+<div class="tblwrap"><table><tr><th>Khu</th><th>Tên khu</th><th>Nhà thầu</th><th>Lao động</th><th>PTW mở</th><th>Quá hạn</th><th>NCR mở</th></tr>
+<tr><td><b>Z1</b></td><td>Cảng & công trình biển</td><td>5</td><td>491</td><td>18</td><td>1</td><td>4</td></tr>
+<tr><td><b>Z2</b></td><td>Kho chứa & tái hóa khí LNG</td><td>11</td><td>780</td><td>24</td><td>4</td><td>10</td></tr>
+<tr><td><b>Z3</b></td><td>Khối nhà máy điện</td><td>9</td><td>846</td><td>23</td><td>2</td><td>5</td></tr>
+<tr><td><b>Z4</b></td><td>Hạ tầng / bãi tập kết / văn phòng</td><td>13</td><td>547</td><td>14</td><td>0</td><td>3</td></tr>
+<tr><td><b>Z5</b></td><td>Khu lưu trú & cộng đồng</td><td>7</td><td>336</td><td>6</td><td>0</td><td>1</td></tr></table></div>
+<p class="small">Sơ đồ mặt bằng chi tiết (vị trí từng khu, ranh giới SIMOPS) là bản vẽ CAD — wireframe chỉ mô hình bảng trạng thái theo khu.</p></div>
+<div class="card"><h3>KPI dẫn đầu — quá trình bảo đảm (GIẢ ĐỊNH)</h3>
+<table>
+<tr><th>KPI</th><th>Thực tế</th><th>Ngưỡng đạt</th><th>Trạng thái</th></tr>
+<tr><td>% Verification hoàn thành theo kế hoạch</td><td>87,5%</td><td>90% — PROPOSED</td><td><span class="bd warn">DƯỚI NGƯỠNG</span></td></tr>
+<tr><td>% Monitoring mẫu đã thực hiện</td><td>82,0%</td><td>90% — PROPOSED</td><td><span class="bd warn">DƯỚI NGƯỠNG</span></td></tr>
+<tr><td>% START đúng hạn</td><td>91,0%</td><td>95% — PROPOSED</td><td><span class="bd warn">DƯỚI NGƯỠNG</span></td></tr>
+<tr><td>Điểm chất lượng JSA (0–100)</td><td>78</td><td>80 — PROPOSED</td><td><span class="bd warn">DƯỚI NGƯỠNG</span></td></tr>
+<tr><td>Suýt xảy ra đã báo cáo YTD</td><td>47</td><td>—</td><td><span class="bd ok">ĐANG BÁO CÁO</span></td></tr>
+<tr><td>% Audit finding đóng đúng hạn</td><td>71,0%</td><td>90% — PROPOSED</td><td><span class="bd bad">THẤP</span></td></tr>
+<tr><td>% Chứng chỉ còn hiệu lực</td><td>96,4%</td><td>100% — PROPOSED</td><td><span class="bd warn">DƯỚI NGƯỠNG</span></td></tr>
+<tr><td>Sơ cứu YTD / tháng này · TNGT YTD · Khiếu nại YTD</td><td>58 / 14 · 3 · 6</td><td>—</td><td><span class="bd mut">THEO DÕI</span></td></tr>
+</table></div>
+</div>
+<div class="grid2">
+<div class="card"><h3>Quyết định đang chờ (A1 / A2) — có hạn xử lý</h3>
+<ul class="tight">
+<li><b>A1:</b> Ngoại lệ Do Not Use — NTP-31 (hạng D, điểm 52) · quyết cuối A1 + Giám đốc Dự án, bằng văn bản.</li>
+<li><b>A1:</b> Rà soát Stop Work SW-014 quá 24h/lần (mở từ 10/12 10:30) — gia hạn / đình chỉ phạm vi / leo thang.</li>
+<li><b>A2:</b> Điều tra INC-038 (RWDC, 02/12) và INC-040 (MTC, 06/12) — báo cáo cuối hạn 20 ngày (0120 §6).</li>
+<li><b>A2:</b> Quyết cho phép làm việc — NTP-33 / NTP-34 (Đang huy động, Stage-Gate “Chưa đủ điều kiện”).</li>
+<li><b>A1:</b> Phê duyệt ngoại lệ Stage-Gate “Đạt có điều kiện” (nếu có) — chỉ A1, theo P-A (chờ Q3 chốt).</li>
+</ul>
+<button class="btn">Mở My Work Dashboard →</button></div>
+<div class="card"><h3>Workload Ban HSSE V4-A — sau công cụ (file 12, ASSUMPTION)</h3>
+<table><tr><th>Vai trò</th><th>Trước</th><th>Sau công cụ</th><th>Ghi chú</th></tr>
+<tr><td>A1 Trưởng ban</td><td>48%</td><td>45%</td><td>Tải quyết định</td></tr>
+<tr><td>A2 Phó ban</td><td>89%</td><td>82%</td><td>Vẫn cao — đệm 8 giờ</td></tr>
+<tr><td>A4 Control of Work</td><td>92%</td><td>76%</td><td>Giảm rõ nhất nhóm điều phối</td></tr>
+<tr><td>A6 System &amp; Assurance</td><td>84%</td><td>69%</td><td>—</td></tr>
+<tr><td>A9 Đào tạo</td><td>88%</td><td>66%</td><td>—</td></tr>
+<tr><td>A10 Hồ sơ &amp; Dữ liệu</td><td>97%</td><td>55%</td><td>Nút thắt được gỡ (có điều kiện)</td></tr>
+<tr><td>B1/B2/B3 hiện trường (nhóm)</td><td>~99%</td><td>~94%</td><td>Không còn dư — phát sinh lấy từ tư vấn/dời việc</td></tr>
+</table>
+<p class="small">Stress test S2 (thiếu người hiện trường: 148,8% → 141,0%) KHÔNG được công cụ giải quyết — xem file 12 §5.2.</p></div>
+</div>
+<div class="note"><b>Ghi chú thiết kế:</b> FR-1.1 → FR-1.7 (dashboard điều hành, quyết định chờ, cảnh báo đỏ, workload, xem tổng hợp cho GĐDA). · Actor chính: A1, A2; A10 vận hành dữ liệu. Mọi số liệu trên màn hình này là GIẢ ĐỊNH từ <code>10-mock-data.json</code> (snapshot tháng T18, Giai đoạn 2 cao điểm) — chưa phải dữ liệu thật.</div>
+</section>
+
+
+<section class="screen" id="s2">
+<h2>2 · Contractor Digital Passport 360°</h2>
+<p class="sub">Một hồ sơ duy nhất cho mỗi nhà thầu — vòng đời, Mode, liên hệ, nhân sự HSE, tài liệu, lịch sử · GIẢ ĐỊNH</p>
+<div class="card"><h3>Chọn nhà thầu</h3>
+<label for="ppSel">Nhà thầu (45 nhà thầu — chọn để xem hồ sơ 360°)</label>
+<select id="ppSel" onchange="showPassport(this.value)"><option value="EPC-01" >EPC-01 — EPC Cảng &amp; Bến — Liên danh Cảng Nghi Sơn</option>
+<option value="EPC-02" selected>EPC-02 — EPC Bồn chứa LNG &amp; Tái hóa khí — Liên danh Bồn LNG</option>
+<option value="EPC-03" >EPC-03 — EPC Nhà máy điện — Liên danh Điện Nghi Sơn</option>
+<option value="EPC-04" >EPC-04 — EPC Hạ tầng, Bãi tập kết &amp; Văn phòng</option>
+<option value="EPC-05" >EPC-05 — EPC Khu lưu trú &amp; Tiện ích</option>
+<option value="NTP-01" >NTP-01 — NTP Giàn giáo &amp; Tiếp cận trên cao</option>
+<option value="NTP-02" >NTP-02 — NTP Nâng hạ &amp; Cẩu</option>
+<option value="NTP-03" >NTP-03 — NTP Kết cấu thép</option>
+<option value="NTP-04" >NTP-04 — NTP Ống &amp; Hàn</option>
+<option value="NTP-05" >NTP-05 — NTP Điện &amp; Thiết bị điện</option>
+<option value="NTP-06" >NTP-06 — NTP Nạo vét &amp; Thi công biển</option>
+<option value="NTP-07" >NTP-07 — NTP Sơn &amp; Cách nhiệt</option>
+<option value="NTP-08" >NTP-08 — NTP Bê tông &amp; Cốt thép</option>
+<option value="NTP-09" >NTP-09 — NTP Cơ khí &amp; Lắp máy</option>
+<option value="NTP-10" >NTP-10 — NTP Vận chuyển nội bộ</option>
+<option value="NTP-11" >NTP-11 — NTP PCCC &amp; Thiết bị chữa cháy</option>
+<option value="NTP-12" >NTP-12 — NTP Cấp thoát nước &amp; HVAC</option>
+<option value="NTP-13" >NTP-13 — NTP Kiểm định không phá hủy (NDT)</option>
+<option value="NTP-14" >NTP-14 — NTP Đào đất &amp; Nền móng</option>
+<option value="NTP-15" >NTP-15 — NTP Bảo vệ &amp; Kiểm soát ra vào</option>
+<option value="NTP-16" >NTP-16 — NTP Vệ sinh công nghiệp</option>
+<option value="NTP-17" >NTP-17 — NTP Lắp đặt bồn &amp; Thiết bị áp lực</option>
+<option value="NTP-18" >NTP-18 — NTP Lắp đặt đường ống LNG</option>
+<option value="NTP-19" >NTP-19 — NTP Thử áp &amp; Thử thủy lực</option>
+<option value="NTP-20" >NTP-20 — NTP Tự động hóa &amp; Điều khiển</option>
+<option value="NTP-21" >NTP-21 — NTP Cọc &amp; Xử lý nền</option>
+<option value="NTP-22" >NTP-22 — NTP San lấp &amp; Mặt bằng</option>
+<option value="NTP-23" >NTP-23 — NTP Lặn &amp; Công việc dưới nước</option>
+<option value="NTP-24" >NTP-24 — NTP Chụp X-quang &amp; Kiểm tra mối hàn</option>
+<option value="NTP-25" >NTP-25 — NTP Cung cấp giàn giáo (cho thuê)</option>
+<option value="NTP-26" >NTP-26 — NTP Cung cấp thiết bị nâng (cho thuê)</option>
+<option value="NTP-27" >NTP-27 — NTP Xây dựng nhà tạm &amp; Lán trại</option>
+<option value="NTP-28" >NTP-28 — NTP Cung ứng suất ăn công trường</option>
+<option value="NTP-29" >NTP-29 — NTP Xử lý chất thải</option>
+<option value="NTP-30" >NTP-30 — NTP Quan trắc môi trường</option>
+<option value="NTP-31" >NTP-31 — NTP Vận chuyển biển &amp; Sà lan</option>
+<option value="NTP-32" >NTP-32 — NTP Lắp đặt thang máy &amp; Thiết bị nâng người</option>
+<option value="NTP-33" >NTP-33 — NTP Cây xanh &amp; Cảnh quan</option>
+<option value="NTP-34" >NTP-34 — NTP Sơn phủ chống cháy</option>
+<option value="NTP-35" >NTP-35 — NTP Lắp đặt hệ thống báo cháy</option>
+<option value="NTP-36" >NTP-36 — NTP Tháo dỡ &amp; Hoàn trả mặt bằng</option>
+<option value="NTP-37" >NTP-37 — NTP Dọn dẹp &amp; Bàn giao khu vực</option>
+<option value="NTP-38" >NTP-38 — NTP Cung cấp bê tông thương phẩm</option>
+<option value="NTP-39" >NTP-39 — NTP Cung cấp vật liệu xây dựng</option>
+<option value="NTP-40" >NTP-40 — NTP Cung cấp nhiên liệu &amp; Dầu nhờn</option></select>
+<p class="small">Mặc định hiển thị EPC-02 (nhà thầu có nhiều cờ nhất trong dữ liệu mẫu). EPC chỉ xem được hồ sơ của chính mình — xem màn hình 14 (Contractor Portal).</p></div>
+<div id="ppDetail"></div>
+<div class="card"><h3>Lịch sử EPC-02 — dòng thời gian (GIẢ ĐỊNH, lấy từ dữ liệu mẫu)</h3>
+<ul class="tight">
+<li>08/2026 — HSSE Plan Rev.3 phê duyệt (DOC-001) · Bridging Document Rev.2 ký (DOC-006) · Bảo hiểm phê duyệt, hiệu lực tới 31/12/2026 (DOC-002).</li>
+<li>14/09/2026 — INC-021 (LTI, ngã giàn giáo 2,4m) · CAPA-087 đang thực hiện, hạn 20/12/2026.</li>
+<li>19/11/2026 — INC-034 (MTC, bỏng nhẹ do tia lửa hàn) — đã đóng.</li>
+<li>20/11/2026 — NCR-112 (Major, SWMS cẩu lớn không cập nhật) — <b>Quá hạn 7 ngày</b> · CAPA-082 quá hạn 04/12/2026.</li>
+<li>27/11/2026 — DA-022: sa thải ngay 01 thợ điện (23 lỗi nghiêm trọng — tháo thẻ lockout không phép, 0230 Phụ lục 1).</li>
+<li>08/12/2026 — MOC-009 đề xuất: thay HSSE Manager EPC-02 — <b>Đang đánh giá</b> (chưa phê duyệt thì nhân sự chủ chốt không được đổi).</li>
+<li>10/12/2026 — CC-07 mất hiệu lực · NCR-118 (Major) mở · SW-014 dừng việc (B1, 10:30) · INC-042 suýt xảy ra (rò rỉ khí gas nhỏ) đang điều tra.</li>
+<li>Tháng T18 — Scorecard: điểm 84,95, hạng theo điểm B → <b>hiển thị C (khóa cứng G-1)</b> + cờ đỏ CRITICAL CONTROL INEFFECTIVE.</li>
+</ul></div>
+<div class="note"><b>Ghi chú thiết kế:</b> FR-2.1 → FR-2.7 (hồ sơ 360°, cây thầu phụ, lịch sử, cảnh báo hết hạn, xuất báo cáo). · Actor chính: A6 (sở hữu hồ sơ), A2, A10; EPC cập nhật hồ sơ của mình qua Portal. Mọi số liệu trên màn hình này là GIẢ ĐỊNH từ <code>10-mock-data.json</code> (snapshot tháng T18, Giai đoạn 2 cao điểm) — chưa phải dữ liệu thật.</div>
+</section>
+
+
+<section class="screen" id="s3">
+<h2>3 · Prequalification, Tender Assessment &amp; Contractual Obligations</h2>
+<p class="sub">HSE là điều kiện loại (gate) trong đấu thầu — không phải “điểm cộng” · Bộ tiêu chí Q2 CHƯA CHỐT · GIẢ ĐỊNH</p>
+<div class="alert amber"><b>⚠ BỘ TIÊU CHÍ CHƯA ĐƯỢC PHÊ DUYỆT (Q2):</b> Mẫu 423-01 dưới đây là dự thảo (10 yếu tố IOGP 510, thang A–D 10/6/3/0, trọng số Cao nhân đôi — nguồn thứ cấp, CHƯA đối chiếu bản chính thức).
+Cho tới khi Q2 chốt, hệ thống <b>chỉ cho phép nhập tiêu chí ở trạng thái PROPOSED và không dùng để chặn hay loại nhà thầu</b> (FR-3.1). Điểm tiền kiểm trong bảng kết quả là GIẢ ĐỊNH từ file mẫu.</div>
+<div class="card"><h3>Bảng chấm điểm 423-01 — dự thảo (PROPOSED, chờ Q2)</h3>
+<div class="tblwrap"><table><tr><th>#</th><th>Yếu tố năng lực HSE (IOGP 510)</th><th>Trọng số</th><th>Thang điểm</th></tr>
+<tr><td>1</td><td>Hệ thống quản lý HSE (HSE-MS) & cam kết lãnh đạo</td><td>Cao</td><td>A–D (10/6/3/0)</td></tr>
+<tr><td>2</td><td>Hồ sơ an toàn quá khứ (TRIR/LTIR, FAT, vi phạm)</td><td>Cao</td><td>A–D (10/6/3/0)</td></tr>
+<tr><td>3</td><td>Nhân sự HSE chủ chốt & năng lực (tỉ lệ 1:50)</td><td>Cao</td><td>A–D (10/6/3/0)</td></tr>
+<tr><td>4</td><td>Đào tạo & chứng chỉ năng lực</td><td>Trung bình</td><td>A–D (10/6/3/0)</td></tr>
+<tr><td>5</td><td>Quy trình làm việc nguy hiểm (PTW, LOTO, không gian hạn chế)</td><td>Cao</td><td>A–D (10/6/3/0)</td></tr>
+<tr><td>6</td><td>Quản lý nhà thầu phụ (khai báo, từ chối vì HSE)</td><td>Trung bình</td><td>A–D (10/6/3/0)</td></tr>
+<tr><td>7</td><td>Thiết bị, kiểm định & bảo trì</td><td>Trung bình</td><td>A–D (10/6/3/0)</td></tr>
+<tr><td>8</td><td>Ứng phó sự cố & y tế (sơ cứu 1:50, diễn tập)</td><td>Trung bình</td><td>A–D (10/6/3/0)</td></tr>
+<tr><td>9</td><td>Môi trường & quản lý chất thải</td><td>Trung bình</td><td>A–D (10/6/3/0)</td></tr>
+<tr><td>10</td><td>Hồ sơ pháp lý, bảo hiểm & tuân thủ</td><td>Cao</td><td>A–D (10/6/3/0)</td></tr></table></div>
+<p class="small">Quy tắc đề xuất (Q2): điểm 0 ở bất kỳ mục nào = Không đạt · Trọng số “Cao” nhân đôi · Hiệu lực kết quả tiền kiểm 24 tháng (PROPOSED).</p>
+<button class="btn">Chấm điểm nhà thầu mới</button> <button class="btn ghost">Xem Requirement Register (màn hình 10)</button></div>
+<div class="card"><h3>Kết quả tiền kiểm — 45 nhà thầu (GIẢ ĐỊNH)</h3>
+<p class="small">Đạt: 37 · Đạt có điều kiện (HSEIP): 5 · Không đạt: 2 · Hết hạn: 1</p>
+<div class="tblwrap"><table><tr><th>Mã</th><th>Nhà thầu</th><th>Điểm</th><th>Trạng thái</th><th>HSEIP / hệ quả</th><th>Người quyết</th></tr>
+<tr><td><b>EPC-01</b></td><td>EPC Cảng &amp; Bến — Liên danh Cảng Nghi Sơn</td><td>86</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr class="hl"><td><b>EPC-02</b></td><td>EPC Bồn chứa LNG &amp; Tái hóa khí — Liên danh Bồn LNG</td><td>74</td><td><span class="bd warn">Đạt có điều kiện (HSEIP)</span></td><td>HSEIP — phải đóng đủ điều kiện trước khi xét thầu tiếp (hạn tối đa 90 ngày — PROPOSED)</td><td>A6 chấm · A1 quyết</td></tr>
+<tr><td><b>EPC-03</b></td><td>EPC Nhà máy điện — Liên danh Điện Nghi Sơn</td><td>81</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>EPC-04</b></td><td>EPC Hạ tầng, Bãi tập kết &amp; Văn phòng</td><td>88</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>EPC-05</b></td><td>EPC Khu lưu trú &amp; Tiện ích</td><td>92</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-01</b></td><td>NTP Giàn giáo &amp; Tiếp cận trên cao</td><td>84</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-02</b></td><td>NTP Nâng hạ &amp; Cẩu</td><td>72</td><td><span class="bd warn">Đạt có điều kiện (HSEIP)</span></td><td>HSEIP — phải đóng đủ điều kiện trước khi xét thầu tiếp (hạn tối đa 90 ngày — PROPOSED)</td><td>A6 chấm · A1 quyết</td></tr>
+<tr><td><b>NTP-03</b></td><td>NTP Kết cấu thép</td><td>80</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-04</b></td><td>NTP Ống &amp; Hàn</td><td>78</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-05</b></td><td>NTP Điện &amp; Thiết bị điện</td><td>85</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-06</b></td><td>NTP Nạo vét &amp; Thi công biển</td><td>79</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-07</b></td><td>NTP Sơn &amp; Cách nhiệt</td><td>76</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-08</b></td><td>NTP Bê tông &amp; Cốt thép</td><td>82</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-09</b></td><td>NTP Cơ khí &amp; Lắp máy</td><td>81</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-10</b></td><td>NTP Vận chuyển nội bộ</td><td>77</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-11</b></td><td>NTP PCCC &amp; Thiết bị chữa cháy</td><td>86</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-12</b></td><td>NTP Cấp thoát nước &amp; HVAC</td><td>83</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-13</b></td><td>NTP Kiểm định không phá hủy (NDT)</td><td>88</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-14</b></td><td>NTP Đào đất &amp; Nền móng</td><td>70</td><td><span class="bd warn">Đạt có điều kiện (HSEIP)</span></td><td>HSEIP — phải đóng đủ điều kiện trước khi xét thầu tiếp (hạn tối đa 90 ngày — PROPOSED)</td><td>A6 chấm · A1 quyết</td></tr>
+<tr><td><b>NTP-15</b></td><td>NTP Bảo vệ &amp; Kiểm soát ra vào</td><td>80</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-16</b></td><td>NTP Vệ sinh công nghiệp</td><td>79</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-17</b></td><td>NTP Lắp đặt bồn &amp; Thiết bị áp lực</td><td>75</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-18</b></td><td>NTP Lắp đặt đường ống LNG</td><td>83</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-19</b></td><td>NTP Thử áp &amp; Thử thủy lực</td><td>87</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-20</b></td><td>NTP Tự động hóa &amp; Điều khiển</td><td>84</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-21</b></td><td>NTP Cọc &amp; Xử lý nền</td><td>78</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-22</b></td><td>NTP San lấp &amp; Mặt bằng</td><td>76</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-23</b></td><td>NTP Lặn &amp; Công việc dưới nước</td><td>71</td><td><span class="bd warn">Đạt có điều kiện (HSEIP)</span></td><td>HSEIP — phải đóng đủ điều kiện trước khi xét thầu tiếp (hạn tối đa 90 ngày — PROPOSED)</td><td>A6 chấm · A1 quyết</td></tr>
+<tr><td><b>NTP-24</b></td><td>NTP Chụp X-quang &amp; Kiểm tra mối hàn</td><td>85</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-25</b></td><td>NTP Cung cấp giàn giáo (cho thuê)</td><td>81</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-26</b></td><td>NTP Cung cấp thiết bị nâng (cho thuê)</td><td>80</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-27</b></td><td>NTP Xây dựng nhà tạm &amp; Lán trại</td><td>76</td><td><span class="bd bad">Hết hạn</span></td><td>Phải tái thẩm định trước khi tiếp tục (tiền kiểm hết hạn)</td><td>A6 chấm · A1 quyết</td></tr>
+<tr><td><b>NTP-28</b></td><td>NTP Cung ứng suất ăn công trường</td><td>82</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-29</b></td><td>NTP Xử lý chất thải</td><td>79</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-30</b></td><td>NTP Quan trắc môi trường</td><td>86</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-31</b></td><td>NTP Vận chuyển biển &amp; Sà lan</td><td>58</td><td><span class="bd bad">Không đạt</span></td><td>Không được mời thầu mới; phản hồi lý do cho nhà thầu (IOGP 423 GĐ2)</td><td>A6 chấm · A1 quyết</td></tr>
+<tr><td><b>NTP-32</b></td><td>NTP Lắp đặt thang máy &amp; Thiết bị nâng người</td><td>81</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-33</b></td><td>NTP Cây xanh &amp; Cảnh quan</td><td>78</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-34</b></td><td>NTP Sơn phủ chống cháy</td><td>80</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-35</b></td><td>NTP Lắp đặt hệ thống báo cháy</td><td>73</td><td><span class="bd warn">Đạt có điều kiện (HSEIP)</span></td><td>HSEIP — phải đóng đủ điều kiện trước khi xét thầu tiếp (hạn tối đa 90 ngày — PROPOSED)</td><td>A6 chấm · A1 quyết</td></tr>
+<tr><td><b>NTP-36</b></td><td>NTP Tháo dỡ &amp; Hoàn trả mặt bằng</td><td>77</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-37</b></td><td>NTP Dọn dẹp &amp; Bàn giao khu vực</td><td>79</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-38</b></td><td>NTP Cung cấp bê tông thương phẩm</td><td>55</td><td><span class="bd bad">Không đạt</span></td><td>Không được mời thầu mới; phản hồi lý do cho nhà thầu (IOGP 423 GĐ2)</td><td>A6 chấm · A1 quyết</td></tr>
+<tr><td><b>NTP-39</b></td><td>NTP Cung cấp vật liệu xây dựng</td><td>82</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr>
+<tr><td><b>NTP-40</b></td><td>NTP Cung cấp nhiên liệu &amp; Dầu nhờn</td><td>84</td><td><span class="bd ok">Đạt</span></td><td>—</td><td>A6</td></tr></table></div></div>
+<div class="card"><h3>Nghĩa vụ hợp đồng (HSE Plan = một phần hợp đồng)</h3>
+<ul class="tight">
+<li>HSE Plan đã thống nhất + Bridging Document kèm phiên bản, ngày phê duyệt, người phê duyệt — mọi thay đổi sau đó qua MoC (màn hình 12).</li>
+<li>Điều khoản HSE theo dõi (không soạn thảo hợp đồng tại đây): phần việc không được thầu phụ · nghĩa vụ khai báo mọi nhà thầu phụ · quyền từ chối thầu phụ vì lý do HSE · quyền đình chỉ/chấm dứt · KPI an toàn trong hợp đồng cho hoạt động hậu quả cao.</li>
+<li>Nhà thầu “Không đạt” (NTP-31, NTP-38) không vào danh sách mời thầu mới; nhà thầu “Hết hạn” (NTP-27) phải tái thẩm định trước khi tiếp tục.</li>
+</ul></div>
+<div class="note"><b>Ghi chú thiết kế:</b> FR-3.1 → FR-3.9 (tiêu chí + thang điểm, bảng hỏi 10 yếu tố, trạng thái Đạt / Đạt có điều kiện / Không đạt, phản hồi nhà thầu, danh sách đủ điều kiện). · Actor chính: A6 (chủ trì đánh giá), A1 (quyết loại / Đạt có điều kiện). Mọi số liệu trên màn hình này là GIẢ ĐỊNH từ <code>10-mock-data.json</code> (snapshot tháng T18, Giai đoạn 2 cao điểm) — chưa phải dữ liệu thật.</div>
+</section>
+
+
+<section class="screen" id="s4">
+<h2>4 · Mobilization &amp; Readiness Stage-Gate</h2>
+<p class="sub">Cổng kiểm soát duy nhất trước khi làm việc — khóa cứng, không đủ thì không vào công trường · GIẢ ĐỊNH</p>
+<div class="alert amber"><b>⚠ AI BẤM “CHO PHÉP LÀM VIỆC” — THAM SỐ CHỜ Q3 (CHƯA CHỐT):</b> Phương án mặc định trình bày là <b>P-A (đề xuất)</b>: A2 quyết trường hợp thông thường (“Đủ điều kiện”); A1 quyết trường hợp “Đạt có điều kiện”.
+P-B (A1 mọi trường hợp) và P-C (A4 — không khuyến nghị) xem file 06 §3.2. App lưu người bấm là tham số <code>GATE_APPROVER</code> — đổi tham số không đổi code workflow.
+<b>5 mục KHÔNG BAO GIỜ được “có điều kiện”:</b> R1 (HSSE Plan), R3 (SWMS), R6 (nhân sự HSE 1:50), R7 (induction/thẻ ID), R12 (HSEIP).</div>
+<div class="roletabs">
+<button class="active" onclick="gateTab('g-epc02',this)">EPC-02 — Đạt có điều kiện</button>
+<button onclick="gateTab('g-ntp33',this)">NTP-33 — Chưa đủ điều kiện (khóa cứng)</button>
+</div>
+<div class="rolepane active" id="g-epc02">
+<div class="card"><h3>EPC-02 — Bồn chứa LNG &amp; Tái hóa khí · Z2 · Stage-Gate: <span class="bd warn">Đạt có điều kiện</span></h3>
+<p class="small">Tiền kiểm: Đạt có điều kiện (74 điểm, HSEIP) · 13/14 mục đủ — R12 (HSEIP) đang thực hiện, hạn tối đa 90 ngày (PROPOSED). Quá deadline chưa đóng → tự động về “Chưa đủ điều kiện” + Stop Work phạm vi liên quan.</p>
+<div class="tblwrap"><table><tr><th>Mục</th><th>Checklist R1–R14 (bằng chứng bắt buộc)</th><th>Người xác minh</th><th>Trạng thái</th><th>Bằng chứng</th></tr>
+<tr><td><b>R1</b></td><td>HSSE Plan + Policy đã phê duyệt (nộp trong 30 ngày sau trao thầu — 0250 §8.7)</td><td>A6 nội dung + A10 hồ sơ</td><td><span class='bd ok'>Đủ</span> <span class=tag>KHÓA CỨNG TUYỆT ĐỐI</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R2</b></td><td>Sơ đồ tổ chức HSSE đã phê duyệt + niêm yết công khai (0250 §8.1)</td><td>A2</td><td><span class='bd ok'>Đủ</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R3</b></td><td>SWMS đã phê duyệt (≥7 ngày trước làm việc — 0250 §8.3)</td><td>Theo §3.8 (đầu mối TO BE CONFIRMED)</td><td><span class='bd ok'>Đủ</span> <span class=tag>KHÓA CỨNG TUYỆT ĐỐI</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R4</b></td><td>JSA đã rà soát (luồng 8 bước 0100 §7)</td><td>B-khu vực</td><td><span class='bd ok'>Đủ</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R5</b></td><td>Bảo hiểm: bồi thường lao động, y tế gồm sơ tán khẩn cấp, xe/cơ giới/bên thứ ba (0250 §5.8)</td><td>A10 hồ sơ + A1 xác nhận</td><td><span class='bd ok'>Đủ</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R6</b></td><td>Nhân sự HSE chủ chốt đã xác minh đúng cam kết thầu — tỉ lệ 1:50/ca (0250 §5.6)</td><td>A2 + A9</td><td><span class='bd ok'>Đủ</span> <span class=tag>KHÓA CỨNG TUYỆT ĐỐI</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R7</b></td><td>Induction + thẻ ID: 100% nhân sự đã induction; danh sách + ảnh nộp 7 ngày trước (0210 §2, 0250 §8.2)</td><td>A9 + SEC</td><td><span class='bd ok'>Đủ</span> <span class=tag>KHÓA CỨNG TUYỆT ĐỐI</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R8</b></td><td>Thiết bị đã đăng ký + hồ sơ kiểm tra/bảo trì; thẻ kiểm tra dụng cụ cầm tay hằng quý (0250 §13)</td><td>B-khu vực</td><td><span class='bd ok'>Đủ</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R9</b></td><td>Pre-mobilisation audit đã thực hiện + finding nghiêm trọng đã đóng (IOGP 423 §4.2)</td><td>A6</td><td><span class='bd ok'>Đủ</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R10</b></td><td>Readiness review đã thực hiện (IOGP 423 §4.6; 0250 §5.5)</td><td>A2 chủ trì + A1 phê duyệt</td><td><span class='bd ok'>Đủ</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R11</b></td><td>Lịch nhân lực ≥2 tháng trước huy động, cập nhật hằng tháng (0250 §6)</td><td>A10</td><td><span class='bd ok'>Đủ</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R12</b></td><td>HSEIP (nếu tiền kiểm “Đạt có điều kiện”) đã đóng đủ điều kiện</td><td>A6</td><td><span class='bd warn'>Đang thực hiện</span> <span class=tag>KHÓA CỨNG TUYỆT ĐỐI</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R13</b></td><td>Khai báo nhà thầu phụ đầy đủ (tên, phạm vi, HSE plan đã chấp nhận) — PROPOSED, G9</td><td>A6</td><td><span class='bd ok'>Đủ</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R14</b></td><td>Bridging document đã ký (nối HSE-MS EPC với HSE-MS CĐT) — PROPOSED, G3</td><td>A6 soạn + A1 phê duyệt</td><td><span class='bd ok'>Đủ</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr></table></div>
+<button class="btn" onclick="alert('Wireframe: nút chỉ mở với vai trò A1 (Đạt có điều kiện — P-A). Quyết định ghi: người quyết, thời gian, điều kiện kèm theo, hạn khắc phục.')">✓ Cho phép làm việc (có điều kiện) — chỉ A1</button>
+<button class="btn danger">Từ chối — chỉ A1</button>
+<p class="small">Mọi lần “cho phép làm việc” đều ghi AuditTrailEntry (ai bấm, lúc nào, checklist đính kèm, phương án Q3 đang áp dụng). Không ai được sửa/xóa AuditTrail — kể cả A1.</p></div>
+</div>
+<div class="rolepane" id="g-ntp33">
+<div class="card"><h3>NTP-33 — Cây xanh &amp; Cảnh quan · Z5 · Stage-Gate: <span class="bd warn">Chưa đủ điều kiện</span></h3>
+<p class="small">Đang huy động · Tiền kiểm Đạt (78 điểm) · 4/14 mục thiếu — trong đó R1 và R3 là khóa cứng tuyệt đối.</p>
+<div class="tblwrap"><table><tr><th>Mục</th><th>Checklist R1–R14 (bằng chứng bắt buộc)</th><th>Người xác minh</th><th>Trạng thái</th><th>Bằng chứng</th></tr>
+<tr><td><b>R1</b></td><td>HSSE Plan + Policy đã phê duyệt (nộp trong 30 ngày sau trao thầu — 0250 §8.7)</td><td>A6 nội dung + A10 hồ sơ</td><td><span class='bd bad'>Thiếu</span> <span class=tag>KHÓA CỨNG TUYỆT ĐỐI</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R2</b></td><td>Sơ đồ tổ chức HSSE đã phê duyệt + niêm yết công khai (0250 §8.1)</td><td>A2</td><td><span class='bd ok'>Đủ</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R3</b></td><td>SWMS đã phê duyệt (≥7 ngày trước làm việc — 0250 §8.3)</td><td>Theo §3.8 (đầu mối TO BE CONFIRMED)</td><td><span class='bd bad'>Thiếu</span> <span class=tag>KHÓA CỨNG TUYỆT ĐỐI</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R4</b></td><td>JSA đã rà soát (luồng 8 bước 0100 §7)</td><td>B-khu vực</td><td><span class='bd ok'>Đủ</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R5</b></td><td>Bảo hiểm: bồi thường lao động, y tế gồm sơ tán khẩn cấp, xe/cơ giới/bên thứ ba (0250 §5.8)</td><td>A10 hồ sơ + A1 xác nhận</td><td><span class='bd ok'>Đủ</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R6</b></td><td>Nhân sự HSE chủ chốt đã xác minh đúng cam kết thầu — tỉ lệ 1:50/ca (0250 §5.6)</td><td>A2 + A9</td><td><span class='bd ok'>Đủ</span> <span class=tag>KHÓA CỨNG TUYỆT ĐỐI</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R7</b></td><td>Induction + thẻ ID: 100% nhân sự đã induction; danh sách + ảnh nộp 7 ngày trước (0210 §2, 0250 §8.2)</td><td>A9 + SEC</td><td><span class='bd ok'>Đủ</span> <span class=tag>KHÓA CỨNG TUYỆT ĐỐI</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R8</b></td><td>Thiết bị đã đăng ký + hồ sơ kiểm tra/bảo trì; thẻ kiểm tra dụng cụ cầm tay hằng quý (0250 §13)</td><td>B-khu vực</td><td><span class='bd ok'>Đủ</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R9</b></td><td>Pre-mobilisation audit đã thực hiện + finding nghiêm trọng đã đóng (IOGP 423 §4.2)</td><td>A6</td><td><span class='bd bad'>Thiếu</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R10</b></td><td>Readiness review đã thực hiện (IOGP 423 §4.6; 0250 §5.5)</td><td>A2 chủ trì + A1 phê duyệt</td><td><span class='bd bad'>Thiếu</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R11</b></td><td>Lịch nhân lực ≥2 tháng trước huy động, cập nhật hằng tháng (0250 §6)</td><td>A10</td><td><span class='bd ok'>Đủ</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R12</b></td><td>HSEIP (nếu tiền kiểm “Đạt có điều kiện”) đã đóng đủ điều kiện</td><td>A6</td><td><span class='bd ok'>Đủ</span> <span class=tag>KHÓA CỨNG TUYỆT ĐỐI</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R13</b></td><td>Khai báo nhà thầu phụ đầy đủ (tên, phạm vi, HSE plan đã chấp nhận) — PROPOSED, G9</td><td>A6</td><td><span class='bd ok'>Đủ</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr>
+<tr><td><b>R14</b></td><td>Bridging document đã ký (nối HSE-MS EPC với HSE-MS CĐT) — PROPOSED, G3</td><td>A6 soạn + A1 phê duyệt</td><td><span class='bd ok'>Đủ</span></td><td>Bằng chứng đính kèm (bắt buộc — không tick miệng)</td></tr></table></div>
+<button class="btn dis" disabled>🔒 Cho phép làm việc — BỊ KHÓA (thiếu R1, R3, R9, R10)</button>
+<p class="small">Hệ thống chặn thao tác tiếp theo cho tới khi bằng chứng bắt buộc được đính kèm và người có quyền xác nhận. Khóa cứng chỉ mở bằng bằng chứng, không mở bằng lời hứa (file 06 §0.2). Trạng thái từng mục R ở đây là <b>ví dụ minh họa wireframe</b> — trạng thái thật do dữ liệu huy động quyết định, chưa có trong file mẫu.</p></div>
+</div>
+<div class="note"><b>Ghi chú thiết kế:</b> FR-4.1 → FR-4.6 (checklist R1–R14, khóa cứng, quyết cho phép làm việc, nhắc hạn 30 ngày / 7 ngày, nhân sự mới <6 tháng). · Actor chính: A2 (thông thường), A1 (có điều kiện / ngoại lệ / từ chối); A4, A9, A10 xác minh từng mục. Mọi số liệu trên màn hình này là GIẢ ĐỊNH từ <code>10-mock-data.json</code> (snapshot tháng T18, Giai đoạn 2 cao điểm) — chưa phải dữ liệu thật.</div>
+</section>
+
+
+<section class="screen" id="s5">
+<h2>5 · Control of Work, PTW, SIMOPS &amp; Interface Management</h2>
+<p class="sub">Chủ đầu tư KIỂM CHỨNG hệ thống cấp phép — KHÔNG cấp PTW thường quy thay EPC (BRS X1) · GIẢ ĐỊNH</p>
+<div class="alert red"><b>🔴 7 PTW QUÁ HẠN</b> (trên 85 đang mở — 8,2%, vượt ngưỡng cảnh báo PROPOSED 5%): PTW-1043, PTW-1044, PTW-1045, PTW-1046, PTW-1047, PTW-1048, PTW-1049.
+<b>PTW-1050 (EPC-02, hàn cắt) bị chặn:</b> SWMS-EPC02-141 chưa phê duyệt — hệ thống PHẢI chặn cấp PTW (quy tắc khóa cứng). Vi phạm PTW YTD: 9.</div>
+<div class="kpis">
+<div class="kpi"><div class="v">85</div><div class="l">PTW đang mở</div><div class="s">Tổng từ bảng nhà thầu: khớp 85</div></div>
+<div class="kpi"><div class="v red">7</div><div class="l">PTW quá hạn</div><div class="s">EPC-02: 3 · EPC-03: 2 · EPC-01: 1 · NTP-02: 1 — theo bảng nhà thầu (tổng 7)</div></div>
+<div class="kpi"><div class="v">9</div><div class="l">Vi phạm PTW YTD</div><div class="s">Theo dõi hiệu quả hệ thống cấp phép</div></div>
+<div class="kpi"><div class="v">1</div><div class="l">PTW bị chặn (PTW-1050)</div><div class="s">SWMS chưa phê duyệt</div></div>
+</div>
+<div class="card"><h3>Danh sách PTW — trạng thái kiểm chứng phía chủ đầu tư (10 PTW mẫu chi tiết)</h3>
+<div class="tblwrap"><table><tr><th>Mã PTW</th><th>Nhà thầu</th><th>Khu</th><th>Loại công việc</th><th>Trạng thái</th><th>SWMS</th><th>Cấp / hết hạn</th></tr>
+<tr><td><b>PTW-1042</b></td><td>EPC-02</td><td>Z2</td><td>Vao khong gian han che</td><td><span class="bd warn">Đang thực hiện</span></td><td>SWMS-EPC02-118<br>SWMS đã phê duyệt</td><td>2026-12-10T07:00 → 2026-12-10T19:00</td></tr>
+<tr><td><b>PTW-1043</b></td><td>EPC-03</td><td>Z3</td><td>Lam viec tren cao</td><td><span class="bd bad">Quá hạn</span></td><td>SWMS-EPC03-204<br>SWMS đã phê duyệt</td><td>2026-12-09T07:00 → 2026-12-09T19:00</td></tr>
+<tr><td><b>PTW-1044</b></td><td>EPC-02</td><td>Z2</td><td>Han cat (hot work)</td><td><span class="bd bad">Quá hạn</span></td><td>SWMS-EPC02-121<br>SWMS đã phê duyệt</td><td>2026-12-09T08:00 → 2026-12-09T17:00</td></tr>
+<tr><td><b>PTW-1045</b></td><td>EPC-01</td><td>Z1</td><td>Lam viec tren mat nuoc</td><td><span class="bd bad">Quá hạn</span></td><td>SWMS-EPC01-087<br>SWMS đã phê duyệt</td><td>2026-12-09T07:30 → 2026-12-09T18:00</td></tr>
+<tr><td><b>PTW-1046</b></td><td>NTP-02</td><td>Z2</td><td>Nang ha (cau lon)</td><td><span class="bd bad">Quá hạn</span></td><td>SWMS-NTP02-033<br>SWMS đã phê duyệt</td><td>2026-12-08T07:00 → 2026-12-08T17:00</td></tr>
+<tr><td><b>PTW-1047</b></td><td>EPC-03</td><td>Z3</td><td>Dien (dong cat/thu nghiem)</td><td><span class="bd bad">Quá hạn</span></td><td>SWMS-EPC03-211<br>SWMS đã phê duyệt</td><td>2026-12-09T09:00 → 2026-12-09T16:00</td></tr>
+<tr><td><b>PTW-1048</b></td><td>EPC-02</td><td>Z2</td><td>Thu ap</td><td><span class="bd bad">Quá hạn</span></td><td>SWMS-EPC02-130<br>SWMS đã phê duyệt</td><td>2026-12-08T08:00 → 2026-12-08T18:00</td></tr>
+<tr><td><b>PTW-1049</b></td><td>EPC-03</td><td>Z3</td><td>Vao khong gian han che</td><td><span class="bd bad">Quá hạn</span></td><td>SWMS-EPC03-215<br>SWMS đã phê duyệt</td><td>2026-12-09T07:00 → 2026-12-09T19:00</td></tr>
+<tr class="hl2"><td><b>PTW-1050</b></td><td>EPC-02</td><td>Z2</td><td>Han cat (hot work)</td><td><span class="bd mut">Du thao</span></td><td>SWMS-EPC02-141<br><span class=bd bad>SWMS CHƯA PHÊ DUYỆT — CHẶN CẤP PTW</span></td><td>— → —</td></tr>
+<tr><td><b>PTW-1051</b></td><td>EPC-01</td><td>Z1</td><td>Dao sau &gt;1,5m</td><td><span class="bd mut">Da cap</span></td><td>SWMS-EPC01-092<br>SWMS đã phê duyệt</td><td>2026-12-11T07:00 → 2026-12-11T18:00</td></tr></table></div>
+<p class="small">Trạng thái chuẩn (file 06 §0.4): Dự thảo / Đã cấp / Đang thực hiện / Quá hạn / Đóng / Vi phạm — đây là trạng thái <b>kiểm chứng</b> phía CĐT đối với giấy phép do EPC cấp theo hệ thống PTW đã được CĐT phê duyệt. Quy trình PTW chi tiết S-000-1654-0200V <b>không có trong 59 tài liệu</b> — thiết kế không bịa nội dung 0200V.</p></div>
+<div class="grid2">
+<div class="card"><h3>Họp SIMOPS hằng ngày — 07:00 (A4 chủ trì)</h3>
+<ul class="tight">
+<li><b>Hôm nay:</b> cẩu lớn 250T Z2 (NTP-02, CC-04) × thử áp Z2 (EPC-02) × làm việc trên cao Z3 (EPC-03) — 3 việc rủi ro cao trùng khung giờ.</li>
+<li><b>Quy tắc:</b> việc trọng yếu không có người chứng kiến thì <b>dời lịch</b> (kiểm soát bằng lịch, không bằng thêm người — B1/B2/B3 đã ~99% tải).</li>
+<li><b>Tham dự:</b> A4 + B1 (Z2) + B2 (Z3) + B3 (Z1) + PTW Coordinator các EPC liên quan.</li>
+<li><b>Biên bản:</b> việc nào làm / việc nào dời + lý do — lưu AuditTrail.</li>
+</ul>
+<button class="btn">Mở biên bản SIMOPS hôm nay</button></div>
+<div class="card"><h3>Interface Register — sổ đăng ký giao diện nhà thầu</h3>
+<table><tr><th>#</th><th>Giao diện</th><th>Nhà thầu liên quan</th><th>Trạng thái</th></tr>
+<tr><td>IF-01</td><td>Giao lộ Z2/Z3 — xe cẩu × xe vận chuyển nội bộ</td><td>EPC-02 × EPC-04</td><td><span class="bd warn">Đang theo dõi</span></td></tr>
+<tr><td>IF-02</td><td>Cô lập năng lượng chung — điện tạm Z2 (liên quan CC-07)</td><td>EPC-02 × NTP-02</td><td><span class="bd bad">XUNG ĐỘT — SW-014</span></td></tr>
+<tr><td>IF-03</td><td>Bàn giao khu vực — custody transfer (NSRP-0001 §11.2)</td><td>EPC-01 → EPC-02 (Z1→Z2)</td><td><span class="bd ok">Đã bàn giao</span></td></tr>
+<tr><td>IF-04</td><td>Công việc trên mặt nước Z1 × vận chuyển biển</td><td>EPC-01 × NTP-31</td><td><span class="bd mut">Tạm ngưng — NTP-31 đã đóng HĐ</span></td></tr>
+</table>
+<p class="small">Các mục IF là cấu trúc wireframe minh họa luồng quản lý giao diện (G8); chỉ IF-02 gắn dữ kiện thật từ file mẫu (CC-07 / SW-014).</p></div>
+</div>
+<div class="note"><b>Ghi chú thiết kế:</b> FR-5.x (theo dõi hiệu quả hệ thống PTW, SIMOPS hằng ngày, interface register, bàn giao khu vực). A4 kiểm chứng hệ thống, KHÔNG ký giấy phép thường quy thay EPC. · Actor chính: A4 (chủ trì SIMOPS, kiểm chứng PTW, giao diện); B1/B2/B3 chứng kiến tại khu; A2 quyết giấy phép rủi ro cao / dời việc. Mọi số liệu trên màn hình này là GIẢ ĐỊNH từ <code>10-mock-data.json</code> (snapshot tháng T18, Giai đoạn 2 cao điểm) — chưa phải dữ liệu thật.</div>
+</section>
+
+
+<section class="screen" id="s6">
+<h2>6 · Critical Risk &amp; Critical Control Verification</h2>
+<p class="sub">Hiệu lực của TỪNG biện pháp kiểm soát trọng yếu — một biện pháp mất hiệu lực thì báo ngay, dù KPI tổng thể vẫn đẹp (P7/P8) · GIẢ ĐỊNH</p>
+<div class="alert red"><b>🔴 CC-07 MẤT HIỆU LỰC — Cô lập năng lượng (LOTO), hệ thống điện tạm Z2 (EPC-02)</b><br>
+Bằng chứng (kiểm tra lấy mẫu 10/12, B1): 2/5 khóa LOTO không có thẻ, 01 mạch chưa cô lập nhưng đã cấp PTW điện — vi phạm kiểm soát trọng yếu.<br>
+Hệ quả: Scorecard EPC-02 bị <b>khóa cứng tối đa hạng C (G-1)</b> + cờ đỏ CRITICAL CONTROL INEFFECTIVE · NCR-118 (Major) mở · Stop Work SW-014 đang dừng.
+Khóa chỉ gỡ khi CC-07 chuyển sang “Hiệu lực” sau khi được xác minh lại bởi B1/B2/B3 + A6 xác nhận.</div>
+<div class="kpis">
+<div class="kpi"><div class="v">12</div><div class="l">Critical Control theo dõi</div><div class="s">10 hiệu lực · 1 mất hiệu lực · 1 suy giảm</div></div>
+<div class="kpi"><div class="v red">1</div><div class="l">Mất hiệu lực (CC-07)</div><div class="s">EPC-02 · Z2 · từ 10/12/2026</div></div>
+<div class="kpi"><div class="v amber">1</div><div class="l">Suy giảm, cần theo dõi (CC-10)</div><div class="s">01 máy đo khí hết hạn hiệu chuẩn 02/12 — khắc phục trong 7 ngày</div></div>
+<div class="kpi"><div class="v green">10</div><div class="l">Hiệu lực</div><div class="s">Kiểm chứng lần cuối 04–10/12/2026</div></div>
+</div>
+<div class="card"><h3>Danh sách Critical Control theo trạng thái hiệu lực</h3>
+<div class="tblwrap"><table><tr><th>Mã</th><th>Biện pháp kiểm soát trọng yếu</th><th>Nhà thầu</th><th>Khu</th><th>Trạng thái</th><th>Kiểm chứng lần cuối</th><th>Bằng chứng / ghi chú</th></tr>
+<tr><td><b>CC-01</b></td><td>Co lap nang luong (LOTO) — thu ap Z2</td><td>EPC-02</td><td>Z2</td><td><span class="bd ok">Hiệu lực</span></td><td>2026-12-09 · B1</td><td>—</td></tr>
+<tr><td><b>CC-02</b></td><td>Giam sat khong gian han che (standby man + do khi)</td><td>EPC-02</td><td>Z2</td><td><span class="bd ok">Hiệu lực</span></td><td>2026-12-10 · B1</td><td>—</td></tr>
+<tr><td><b>CC-03</b></td><td>He thong chong roi — lam viec tren cao Z3</td><td>EPC-03</td><td>Z3</td><td><span class="bd ok">Hiệu lực</span></td><td>2026-12-08 · B2</td><td>—</td></tr>
+<tr><td><b>CC-04</b></td><td>Ke hoach nang ha — cau lon 250T Z2</td><td>NTP-02</td><td>Z2</td><td><span class="bd ok">Hiệu lực</span></td><td>2026-12-07 · B1</td><td>—</td></tr>
+<tr><td><b>CC-05</b></td><td>Kiem soat nhiet do thap (lanh sau) — bon LNG</td><td>EPC-02</td><td>Z2</td><td><span class="bd ok">Hiệu lực</span></td><td>2026-12-09 · A3</td><td>—</td></tr>
+<tr><td><b>CC-06</b></td><td>He thong PCCC co dinh — khu bon chua</td><td>EPC-02</td><td>Z2</td><td><span class="bd ok">Hiệu lực</span></td><td>2026-12-05 · A8</td><td>—</td></tr>
+<tr class="hl"><td><b>CC-07</b></td><td>Co lap nang luong (LOTO) — he thong dien tam Z2 (tu dien chinh)</td><td>EPC-02</td><td>Z2</td><td><span class="bd bad">Mất hiệu lực</span></td><td>2026-12-10 · B1</td><td>Kiem tra lay mau 10/12: 2/5 khoa LOTO khong co the, 1 mach chua co lap nhung da cap PTW dien — vi pham kiem soat trong yeu</td></tr>
+<tr><td><b>CC-08</b></td><td>Rao chan sinh mang — mep san Z3</td><td>EPC-03</td><td>Z3</td><td><span class="bd ok">Hiệu lực</span></td><td>2026-12-10 · B2</td><td>—</td></tr>
+<tr><td><b>CC-09</b></td><td>Kiem soat giao thong noi bo — giao lo Z2/Z3</td><td>EPC-04</td><td>Z4</td><td><span class="bd ok">Hiệu lực</span></td><td>2026-12-06 · B2</td><td>—</td></tr>
+<tr class="hl2"><td><b>CC-10</b></td><td>Giam sat khi de chay — khu vuc han cat Z3</td><td>EPC-03</td><td>Z3</td><td><span class="bd warn">Suy giảm</span></td><td>2026-12-09 · B2</td><td>1 may do khi het han hieu chuan 02/12 — chua mat hieu luc nhung phai khac phuc trong 7 ngay</td></tr>
+<tr><td><b>CC-11</b></td><td>Ung pho tran do — cang Z1</td><td>EPC-01</td><td>Z1</td><td><span class="bd ok">Hiệu lực</span></td><td>2026-12-04 · B3</td><td>—</td></tr>
+<tr><td><b>CC-12</b></td><td>Kiem soat ra vao — cong chinh Z4</td><td>NTP-15</td><td>Z4</td><td><span class="bd ok">Hiệu lực</span></td><td>2026-12-10 · SEC</td><td>—</td></tr></table></div></div>
+<div class="card"><h3>Rủi ro trọng yếu LNG &amp; thi công (khung theo dõi)</h3>
+<p class="small">LNG: BOG · rollover · RPT · lạnh sâu · PSSR từng gói (GĐ3 cao điểm) · HAZOP/QRA/SIL close-out (A3).
+Thi công: làm việc trên cao · nâng hạ · không gian hạn chế · điện · đào sâu · công việc nóng.
+Bộ quy tắc sinh mạng tối thiểu (10–12 quy tắc, từ 23 lỗi nghiêm trọng NSRP-0230 Phụ lục 1 + 12 Life-Saving Rules Shell/IOGP) — <b>PROPOSED, chờ Q7 duyệt</b>.</p>
+<button class="btn">Ghi nhận kiểm chứng CC-07 lại (B1/B2/B3 + A6 xác nhận)</button></div>
+<div class="note"><b>Ghi chú thiết kế:</b> FR-6.x (danh mục kiểm soát trọng yếu, trạng thái hiệu lực riêng từng biện pháp, cảnh báo mất hiệu lực, HAZOP/QRA/SIL close-out, PSSR). · Actor chính: A3 (an toàn quy trình); B1/B2/B3 (kiểm chứng hiện trường); A6 (theo dõi hệ thống). Mọi số liệu trên màn hình này là GIẢ ĐỊNH từ <code>10-mock-data.json</code> (snapshot tháng T18, Giai đoạn 2 cao điểm) — chưa phải dữ liệu thật.</div>
+</section>
+
+
+<section class="screen" id="s7">
+<h2>7 · Verification, Monitoring, Inspection &amp; Audit — 3 lớp phân biệt rõ</h2>
+<p class="sub">IOGP 423 §6.2 — không lớp nào lặp lại việc của lớp khác · GIẢ ĐỊNH</p>
+<div class="grid3">
+<div class="card"><h3>Lớp 1 — VERIFICATION (EPC tự xác minh)</h3>
+<p><b>Ai làm:</b> EPC (R) theo Verification Plan của chính mình — đây là dòng duy nhất A = EPC (file 07, dòng 6.33).</p>
+<p><b>Nội dung:</b> tần suất theo rủi ro, tên/chức danh người kiểm tra, xử lý không phù hợp.</p>
+<p><b>CĐT làm gì:</b> chỉ rà soát plan (C) — không viết plan thay nhà thầu, không làm thay verification.</p>
+<div class="kpi"><div class="v amber">87,5%</div><div class="l">% Verification hoàn thành theo kế hoạch (KPI-D1)</div><div class="s">Ngưỡng đạt 90% — PROPOSED · Dưới ngưỡng</div></div></div>
+<div class="card"><h3>Lớp 2 — MONITORING (CĐT kiểm tra theo mẫu, theo rủi ro)</h3>
+<p><b>Ai làm:</b> B1/B2/B3 hiện trường; A6 sở hữu kế hoạch monitoring; A2 rà soát plan.</p>
+<p><b>Nội dung:</b> kiểm tra theo mẫu, dồn về nơi có việc trọng yếu (G-T5); tuần tra, kiểm tra chuyên đề (giàn giáo LNG-0400, rào chắn LNG-0405, dụng cụ LNG-0410, thiết bị LNG-0425, bình khí LNG-0550, vật liệu nguy hiểm LNG-0450).</p>
+<p><b>Không làm:</b> không lặp lại verification của EPC.</p>
+<div class="kpi"><div class="v amber">82,0%</div><div class="l">% Monitoring mẫu đã thực hiện (KPI-D2)</div><div class="s">Ngưỡng đạt 90% — PROPOSED · Dưới ngưỡng</div></div></div>
+<div class="card"><h3>Lớp 3 — AUDIT (độc lập, ngẫu nhiên)</h3>
+<p><b>Ai làm:</b> A6 sở hữu; tư vấn audit độc lập hằng năm (TVĐL); A2 tham gia audit EPC.</p>
+<p><b>Nội dung:</b> audit EPC hằng tháng (kiểm tra theo mẫu) + audit độc lập hằng năm — PROPOSED (Q6).</p>
+<p><b>Ranh giới:</b> A6 không tự audit quy trình do chính mình xây (cross-audit).</p>
+<div class="kpi"><div class="v red">71,0%</div><div class="l">% Audit finding đóng đúng hạn (KPI-D7)</div><div class="s">Ngưỡng đạt 90% — PROPOSED · Thấp</div></div></div>
+</div>
+<div class="card"><h3>Lịch kiểm tra theo rủi ro — tuần này (minh họa cấu trúc; lịch thật do A6 + B1/B2/B3 lập)</h3>
+<div class="tblwrap"><table><tr><th>Ngày</th><th>Hoạt động</th><th>Khu</th><th>Lớp</th><th>Người thực hiện</th><th>Liên quan</th></tr>
+<tr><td>11/12</td><td>Kiểm chứng lại CC-07 (LOTO điện tạm) sau khắc phục</td><td>Z2</td><td>Monitoring</td><td>B1 + A6 xác nhận</td><td>NCR-118 · SW-014</td></tr>
+<tr><td>11/12</td><td>Lấy mẫu PTW điện — kiểm chứng cô lập</td><td>Z2</td><td>Monitoring</td><td>A4 + B1</td><td>PTW-1044 (quá hạn)</td></tr>
+<tr><td>12/12</td><td>Kiểm tra chuyên đề giàn giáo (LNG-0400)</td><td>Z3</td><td>Monitoring</td><td>B2</td><td>INC-021 (ngã giàn giáo)</td></tr>
+<tr><td>12/12</td><td>Audit EPC — EPC-03 (theo mẫu tháng)</td><td>Z3</td><td>Audit</td><td>A6 + A2</td><td>NCR-105 (rào chắn sinh mạng)</td></tr>
+<tr><td>13/12</td><td>Kiểm tra đêm — ca đêm Z2</td><td>Z2</td><td>Monitoring</td><td>B1</td><td>—</td></tr>
+</table></div>
+<p class="small">Nhập liệu hiện trường bằng mobile/iPad + offline (G-T6): tuần tra, quan sát, kiểm tra chuyên đề ghi ngay tại chỗ (ảnh + vị trí + checklist), đồng bộ khi có mạng — không ghi giấy rồi về văn phòng nhập lại. Ghi nhận nhanh hơn KHÔNG có nghĩa kiểm chứng nhanh hơn — thời gian đứng xem cẩu/giàn giáo/cô lập là không đổi (file 12).</p></div>
+<div class="note"><b>Ghi chú thiết kế:</b> FR-7.x (kế hoạch verification của EPC, kế hoạch monitoring theo mẫu/rủi ro, audit độc lập, KPI-D1/D2/D7). · Actor chính: A6 (sở hữu assurance/audit); B1/B2/B3 (monitoring); A2 (audit EPC); EPC (verification); TVĐL (audit độc lập). Mọi số liệu trên màn hình này là GIẢ ĐỊNH từ <code>10-mock-data.json</code> (snapshot tháng T18, Giai đoạn 2 cao điểm) — chưa phải dữ liệu thật.</div>
+</section>
+
+
+<section class="screen" id="s8">
+<h2>8 · Incident, NCR, CAPA &amp; Stop Work Management</h2>
+<p class="sub">BỐN luồng tách bạch — không trộn: (i) NCR hệ thống/CAPA · (ii) vi phạm hành vi/kỷ luật · (iii) sự cố/điều tra · (iv) chế tài cấp nhà thầu · GIẢ ĐỊNH</p>
+<div class="card"><h3>Mốc thời gian sự cố — NSRP-0120 §6 (VERIFIED, lấy 0120 làm chuẩn)</h3>
+<div class="steps"><span class="st on">Thông báo ban đầu — 4 giờ</span><span class="arr">→</span><span class="st">Báo cáo tạm thời — 5 ngày</span><span class="arr">→</span><span class="st">Báo cáo cuối cùng — 20 ngày</span><span class="arr">→</span><span class="st">Bắt đầu khắc phục + báo cáo tiến độ — 60 ngày</span></div>
+<p class="small">Mốc 24h trong 0250 §10 mâu thuẫn với 0120 — ghi TO BE CONFIRMED, không dùng làm timeout hệ thống. Báo cáo cho bên cho vay: tạm thời 5 ngày / tiến độ 60 ngày (0120 §6).</p></div>
+<div class="kpis">
+<div class="kpi"><div class="v">6</div><div class="l">Sự cố ghi nhận YTD (FAT 0 · LTI 2 · MTC 3 · RWDC 1)</div><div class="s">+ 2 suýt xảy ra đang điều tra (INC-041, INC-042) · Sơ cứu YTD 58 · Suýt xảy ra YTD 47</div></div>
+<div class="kpi"><div class="v amber">23</div><div class="l">NCR mở (Major 5 · Minor 12 · Observation 6)</div><div class="s">Quá hạn 4 · % NCR đóng đúng hạn 76% (ngưỡng 90% PROPOSED)</div></div>
+<div class="kpi"><div class="v red">1</div><div class="l">Stop Work đang dừng (SW-014)</div><div class="s">Rà soát 24h/lần (PROPOSED) — tránh lệnh dừng “treo” vô hạn</div></div>
+<div class="kpi"><div class="v">3</div><div class="l">Hành động kỷ luật mẫu (luồng riêng 0230)</div><div class="s">Trong đó 1 sa thải ngay (23 lỗi nghiêm trọng)</div></div>
+</div>
+<div class="card"><h3>Sự cố &amp; suýt xảy ra — 8 hồ sơ mẫu (YTD: 6 ghi nhận + 2 suýt xảy ra)</h3>
+<div class="tblwrap"><table><tr><th>Mã</th><th>Nhà thầu</th><th>Khu</th><th>Loại</th><th>Mô tả</th><th>Ngày</th><th>Mốc 4h / 5d / 20d</th><th>Trạng thái</th></tr>
+<tr><td><b>INC-021</b></td><td>EPC-02</td><td>Z2</td><td>LTI</td><td>Cong nhan bi nga tu gian giao 2,4m — gay tay (GIA DINH)</td><td>2026-09-14</td><td>Ban đầu: 3h (hạn 4h)<br>Tạm thời: 4 ngày (hạn 5d)<br>Cuối cùng: 18 ngày (hạn 20d)</td><td><span class="bd warn">Chờ hành động khắc phục</span></td></tr>
+<tr><td><b>INC-027</b></td><td>EPC-03</td><td>Z3</td><td>LTI</td><td>Vat roi tu tren cao trung chan — gay ban chan (GIA DINH)</td><td>2026-10-22</td><td>Ban đầu: 2h (hạn 4h)<br>Tạm thời: 5 ngày (hạn 5d)<br>Cuối cùng: 20 ngày (hạn 20d)</td><td><span class="bd warn">Chờ hành động khắc phục</span></td></tr>
+<tr><td><b>INC-031</b></td><td>EPC-01</td><td>Z1</td><td>MTC</td><td>Dap tay khi thao tac cap thep — dieu tri y te (GIA DINH)</td><td>2026-11-05</td><td>Ban đầu: 4h (hạn 4h)<br>Tạm thời: 5 ngày (hạn 5d)<br>Cuối cùng: 17 ngày (hạn 20d)</td><td><span class="bd ok">Đã đóng</span></td></tr>
+<tr><td><b>INC-034</b></td><td>EPC-02</td><td>Z2</td><td>MTC</td><td>Bong nhe do tia lua han — dieu tri y te (GIA DINH)</td><td>2026-11-19</td><td>Ban đầu: 3h (hạn 4h)<br>Tạm thời: 4 ngày (hạn 5d)<br>Cuối cùng: 15 ngày (hạn 20d)</td><td><span class="bd ok">Đã đóng</span></td></tr>
+<tr><td><b>INC-038</b></td><td>EPC-03</td><td>Z3</td><td>RWDC</td><td>Dau lung — chuyen viec nhe 5 ngay (GIA DINH)</td><td>2026-12-02</td><td>Ban đầu: 2h (hạn 4h)<br>Tạm thời: — ngày (hạn 5d)<br>Cuối cùng: — ngày (hạn 20d)</td><td><span class="bd warn">Đang điều tra</span></td></tr>
+<tr><td><b>INC-040</b></td><td>NTP-07</td><td>Z2</td><td>MTC</td><td>Dinh hoa chat tay nhe — dieu tri y te (GIA DINH)</td><td>2026-12-06</td><td>Ban đầu: 4h (hạn 4h)<br>Tạm thời: — ngày (hạn 5d)<br>Cuối cùng: — ngày (hạn 20d)</td><td><span class="bd warn">Đang điều tra</span></td></tr>
+<tr><td><b>INC-041</b></td><td>EPC-03</td><td>Z3</td><td>Suyt xay ra (tiem nang cao)</td><td>Cau lon di chuyen qua khu vuc co nguoi — khong thuong tich (GIA DINH)</td><td>2026-12-09</td><td>Ban đầu: 1h (hạn 4h)<br>Tạm thời: — ngày (hạn 5d)<br>Cuối cùng: — ngày (hạn 20d)</td><td><span class="bd warn">Đang điều tra</span></td></tr>
+<tr><td><b>INC-042</b></td><td>EPC-02</td><td>Z2</td><td>Suyt xay ra</td><td>Ro ri khi gas nho tai moi noi — da co lap (GIA DINH)</td><td>2026-12-10</td><td>Ban đầu: 1h (hạn 4h)<br>Tạm thời: — ngày (hạn 5d)<br>Cuối cùng: — ngày (hạn 20d)</td><td><span class="bd warn">Đang điều tra</span></td></tr></table></div></div>
+<div class="card"><h3>NCR hệ thống — 12 NCR mẫu (tổng 23 mở / 4 quá hạn)</h3>
+<div class="tblwrap"><table><tr><th>Mã</th><th>Nhà thầu</th><th>Mức</th><th>Tiêu đề</th><th>Trạng thái</th><th>Mở → hạn</th><th>Quá hạn</th><th>CC liên quan</th></tr>
+<tr><td><b>NCR-118</b></td><td>EPC-02</td><td><span class="bd bad">Major</span></td><td>LOTO dien tam khong day du — 2/5 khoa thieu the</td><td><span class="bd bad">Mở</span></td><td>2026-12-10 → hạn 2026-12-17</td><td>0 ngày</td><td>CC-07</td></tr>
+<tr><td><b>NCR-112</b></td><td>EPC-02</td><td><span class="bd bad">Major</span></td><td>SWMS cau lon khong cap nhat sau thay doi thiet bi</td><td><span class="bd bad">Quá hạn</span></td><td>2026-11-20 → hạn 2026-12-04</td><td>7 ngày</td><td>CC-04</td></tr>
+<tr><td><b>NCR-105</b></td><td>EPC-03</td><td><span class="bd bad">Major</span></td><td>Rao chan sinh mang bi thao 3 vi tri khong phep</td><td><span class="bd warn">Đang khắc phục</span></td><td>2026-11-28 → hạn 2026-12-12</td><td>0 ngày</td><td>—</td></tr>
+<tr><td><b>NCR-098</b></td><td>EPC-01</td><td><span class="bd bad">Major</span></td><td>Ho so kiem dinh can cau qua han hieu chuan</td><td><span class="bd warn">Chờ xác minh</span></td><td>2026-11-15 → hạn 2026-12-05</td><td>0 ngày</td><td>—</td></tr>
+<tr><td><b>NCR-121</b></td><td>NTP-14</td><td><span class="bd bad">Major</span></td><td>HSE Plan nha thau phu chua duoc phe duyet nhung da huy dong</td><td><span class="bd bad">Quá hạn</span></td><td>2026-11-25 → hạn 2026-12-02</td><td>9 ngày</td><td>—</td></tr>
+<tr><td><b>NCR-120</b></td><td>EPC-02</td><td><span class="bd warn">Minor</span></td><td>Ho so START thieu chu ky to truong 2 ca</td><td><span class="bd bad">Mở</span></td><td>2026-12-09 → hạn 2026-12-23</td><td>0 ngày</td><td>—</td></tr>
+<tr><td><b>NCR-119</b></td><td>EPC-03</td><td><span class="bd warn">Minor</span></td><td>PPE khong dung chung loai tai khu han</td><td><span class="bd bad">Quá hạn</span></td><td>2026-11-30 → hạn 2026-12-07</td><td>4 ngày</td><td>—</td></tr>
+<tr><td><b>NCR-117</b></td><td>NTP-07</td><td><span class="bd warn">Minor</span></td><td>Nhan su moi chua duoc kem cap theo ke hoach</td><td><span class="bd warn">Đang khắc phục</span></td><td>2026-12-06 → hạn 2026-12-20</td><td>0 ngày</td><td>—</td></tr>
+<tr><td><b>NCR-115</b></td><td>NTP-02</td><td><span class="bd warn">Minor</span></td><td>Nhat ky thiet bi nang ghi thieu 3 ngay</td><td><span class="bd warn">Chờ xác minh</span></td><td>2026-12-03 → hạn 2026-12-17</td><td>0 ngày</td><td>—</td></tr>
+<tr><td><b>NCR-113</b></td><td>EPC-03</td><td><span class="bd mut">Observation</span></td><td>Bien bao khu vuc han mo, kho doc</td><td><span class="bd bad">Mở</span></td><td>2026-12-02 → hạn 2026-12-30</td><td>0 ngày</td><td>—</td></tr>
+<tr><td><b>NCR-111</b></td><td>NTP-23</td><td><span class="bd warn">Minor</span></td><td>Ke hoach lan chua kem so do dong chay</td><td><span class="bd bad">Quá hạn</span></td><td>2026-11-22 → hạn 2026-12-06</td><td>5 ngày</td><td>—</td></tr>
+<tr><td><b>NCR-109</b></td><td>EPC-04</td><td><span class="bd mut">Observation</span></td><td>Ve sinh bai tap ket chua dat sau mua</td><td><span class="bd ok">Đóng</span></td><td>2026-11-18 → hạn 2026-12-02</td><td>0 ngày</td><td>—</td></tr></table></div>
+<p class="small">Phân cấp Major/Minor/Observation + hạn đóng Major 30 ngày / Minor 14 ngày / Observation 30 ngày — <b>PROPOSED</b> (chưa có quy trình NCR/CAPA — khoảng trống G5). NCR Major quá hạn &gt; 0 → leo thang E3, báo A1.</p></div>
+<div class="grid2">
+<div class="card"><h3>CAPA — 5 hành động mẫu</h3>
+<div class="tblwrap"><table><tr><th>Mã</th><th>Liên kết</th><th>Hành động</th><th>Trạng thái</th><th>Hạn</th><th>Chủ sở hữu</th></tr>
+<tr><td><b>CAPA-087</b></td><td>INC-021</td><td>Lap lai lan can khu vuc gian giao Z2 + kiem tra dinh ky tuan</td><td><span class="bd warn">Đang thực hiện</span></td><td>2026-12-20</td><td>EPC-02</td></tr>
+<tr><td><b>CAPA-091</b></td><td>INC-027</td><td>Luoi chan vat roi toan bo tang thi cong Z3</td><td><span class="bd warn">Chờ xác minh hiệu quả</span></td><td>2026-12-05</td><td>EPC-03</td></tr>
+<tr><td><b>CAPA-094</b></td><td>NCR-118</td><td>Bo sung the LOTO + dao tao lai 100% tho dien Z2</td><td><span class="bd bad">Mở</span></td><td>2026-12-17</td><td>EPC-02</td></tr>
+<tr><td><b>CAPA-082</b></td><td>NCR-112</td><td>Cap nhat SWMS cau lon theo thiet bi moi</td><td><span class="bd bad">Quá hạn</span></td><td>2026-12-04</td><td>EPC-02</td></tr>
+<tr><td><b>CAPA-079</b></td><td>INC-031</td><td>Doi cap thep dat chuan + kiem tra dinh ky</td><td><span class="bd ok">Đóng</span></td><td>2026-11-30</td><td>EPC-01</td></tr></table></div>
+<p class="small">Trạng thái CAPA: Mở / Đang thực hiện / Chờ xác minh hiệu quả / Đóng / Quá hạn. Hạn xác minh hiệu quả sau thực hiện: 14 ngày (PROPOSED). Không đóng sự cố bằng một CAPA; không đóng NCR bằng một quyết định kỷ luật.</p></div>
+<div class="card"><h3>Stop Work — sổ dừng việc</h3>
+<table><tr><th>Mã</th><th>Nhà thầu / Khu</th><th>Lý do</th><th>Người dừng</th><th>Trạng thái</th><th>Gỡ bởi</th></tr>
+<tr class="hl"><td><b>SW-014</b></td><td>EPC-02 / Z2</td><td>LOTO điện tạm không đầy đủ (CC-07 / NCR-118)</td><td>B1 — 10/12 10:30</td><td><span class="bd bad">Đang dừng</span></td><td>—</td></tr>
+<tr><td><b>SW-011</b></td><td>EPC-03 / Z3</td><td>Rào chắn sinh mạng bị tháo không phép</td><td>B2 — 28/11 14:00</td><td><span class="bd ok">Đã gỡ</span></td><td>A2 — 29/11 09:00</td></tr>
+</table>
+<button class="btn danger" onclick="alert('Wireframe: chỉ A1/A2 được gỡ dừng việc. Người dừng được bảo vệ — NSRP-0250 §5.4: không phát sinh chi phí thêm cho nhà thầu chính từ việc dừng việc.')">Gỡ dừng việc SW-014 — chỉ A1/A2</button>
+<p class="small">Đường đi thẳng: hiện trường → trưởng khu → A2 → A1, không qua EPC. Mọi lần dừng/gỡ đều ghi AuditTrail.</p>
+<h4>Kỷ luật hành vi cá nhân — luồng RIÊNG (NSRP-0230, VERIFIED)</h4>
+<table><tr><th>Mã</th><th>Nhà thầu</th><th>Mức</th><th>Lý do</th><th>Ngày</th></tr>
+<tr><td>DA-031</td><td>EPC-03 (W-0001)</td><td>Cảnh cáo bằng văn bản</td><td>Không đeo dây an toàn trên 1,8m (lần 1)</td><td>03/12/2026</td></tr>
+<tr><td>DA-028</td><td>NTP-07 (W-0005)</td><td>Cảnh cáo miệng + đào tạo lại</td><td>Chứng chỉ làm việc trên cao hết hạn vẫn làm việc</td><td>05/12/2026</td></tr>
+<tr><td>DA-022</td><td>EPC-02 (W-0009)</td><td><b>Sa thải ngay</b></td><td>1 trong 23 lỗi nghiêm trọng — tháo thẻ lockout không phép (0230 Phụ lục 1)</td><td>27/11/2026</td></tr>
+</table>
+<p class="small">Thang kỷ luật 4 bậc + quy tắc 3 lần + 23 lỗi nghiêm trọng = sa thải ngay. Quyết định cuối khi bất đồng về sa thải thuộc về Giám đốc dự án của <b>nhà thầu</b> (0230 §6) — CĐT chỉ giám sát.</p></div>
+</div>
+<div class="note"><b>Ghi chú thiết kế:</b> FR-8.x (báo cáo/điều tra sự cố 4h/5d/20d/60d, NCR/CAPA hệ thống, sổ dừng việc, kỷ luật 0230 tách riêng, báo cáo bên cho vay). · Actor chính: A2 (chủ trì điều tra, quyết dừng việc); A6 (RCA hệ thống, NCR/CAPA); A1 (sự cố cấp 3); B1/B2/B3 (xác minh khắc phục); A10 (dữ liệu NCR/CAPA). Mọi số liệu trên màn hình này là GIẢ ĐỊNH từ <code>10-mock-data.json</code> (snapshot tháng T18, Giai đoạn 2 cao điểm) — chưa phải dữ liệu thật.</div>
+</section>
+
+
+<section class="screen" id="s9">
+<h2>9 · Training, Competency, Manpower &amp; Equipment</h2>
+<p class="sub">Đúng người (đủ năng lực, đủ chứng chỉ, đã induction) + đúng thiết bị mới được vào công trường · GIẢ ĐỊNH</p>
+<div class="alert red"><b>🔴 CHẶN Ở CỔNG:</b> W-0005 (NTP-07, thợ sơn) — chứng chỉ làm việc trên cao <b>HẾT HẠN 05/12/2026</b> · W-0008 (EPC-04) — <b>chưa induction</b> = không thẻ ID = không vào công trường (NSRP-0210 §2).
+<b>⚠ Sắp hết hạn:</b> W-0003 (chứng chỉ vận hành cần cẩu, hết 20/12/2026) · W-0012 (chứng chỉ giàn giáo, hết 28/12/2026).</div>
+<div class="kpis">
+<div class="kpi"><div class="v">2.987</div><div class="l">Lao động hiện diện (cao điểm 3.000)</div><div class="s">Đã induction 2.961 · Tỉ lệ 99,1% (ngưỡng 100% — VERIFIED yêu cầu)</div></div>
+<div class="kpi"><div class="v">412</div><div class="l">Lao động mới &lt;6 tháng</div><div class="s">Cần kế hoạch hỗ trợ HSE (G10) — induction, kèm cặp, giám sát</div></div>
+<div class="kpi"><div class="v">61 / 60</div><div class="l">Sơ cứu viên / Nhân sự HSE tầng thi hành EPC</div><div class="s">Tỉ lệ HSE 1:50 · Sơ cứu 1:50 · Tổ trưởng 1:10 · Giám sát chuyên ngành 1:200 (0250 §5.6 — VERIFIED)</div></div>
+<div class="kpi"><div class="v amber">96,4%</div><div class="l">% Chứng chỉ còn hiệu lực (KPI-D9)</div><div class="s">Ngưỡng 100% — PROPOSED</div></div>
+</div>
+<div class="card"><h3>Ma trận đào tạo &amp; năng lực — 12 lao động mẫu (tổng 2.987 người; ma trận đầy đủ tự cập nhật từ dữ liệu huy động)</h3>
+<div class="tblwrap"><table><tr><th>Mã</th><th>Lao động</th><th>Nhà thầu</th><th>Khu</th><th>Vai trò</th><th>Induction</th><th>Chứng chỉ</th><th>Mới &lt;6 tháng</th></tr>
+<tr><td><b>W-0001</b></td><td>Nguyen Van A (GIA DINH)</td><td>EPC-03</td><td>Z3</td><td>Tho han</td><td>Đã induction 2026-11-02</td><td>Chung chi han<br>2027-05-01 · <span class="bd mut">Còn hiệu lực</span></td><td>Không</td></tr>
+<tr><td><b>W-0002</b></td><td>Tran Thi B (GIA DINH)</td><td>EPC-02</td><td>Z2</td><td>Giam sat gian giao</td><td>Đã induction 2026-10-15</td><td>Chung chi giam sat gian giao (ben thu ba)<br>2027-10-15 · <span class="bd mut">Còn hiệu lực</span></td><td>Không</td></tr>
+<tr class="hl2"><td><b>W-0003</b></td><td>Le Van C (GIA DINH)</td><td>NTP-02</td><td>Z2</td><td>Tho cau</td><td>Đã induction 2026-12-01</td><td>Chung chi van hanh can cau<br>2026-12-20 · <span class="bd mut">Sắp hết hạn</span></td><td>Có — cần kế hoạch hỗ trợ HSE (G10)</td></tr>
+<tr><td><b>W-0004</b></td><td>Pham Van D (GIA DINH)</td><td>EPC-01</td><td>Z1</td><td>Tho lan</td><td>Đã induction 2026-09-20</td><td>Chung chi lan<br>2027-03-10 · <span class="bd mut">Còn hiệu lực</span></td><td>Không</td></tr>
+<tr><td><b>W-0005</b></td><td>Hoang Van E (GIA DINH)</td><td>NTP-07</td><td>Z2</td><td>Tho son</td><td>Đã induction 2026-11-25</td><td>Chung chi lam viec tren cao<br>2026-12-05 · <span class="bd bad">Hết hạn</span></td><td>Có — cần kế hoạch hỗ trợ HSE (G10)</td></tr>
+<tr><td><b>W-0006</b></td><td>Vu Thi F (GIA DINH)</td><td>EPC-05</td><td>Z5</td><td>So cuu vien</td><td>Đã induction 2026-08-10</td><td>Chung chi so cuu<br>2027-08-10 · <span class="bd mut">Còn hiệu lực</span></td><td>Không</td></tr>
+<tr><td><b>W-0007</b></td><td>Dang Van G (GIA DINH)</td><td>NTP-14</td><td>Z4</td><td>Lai xe</td><td>Đã induction 2026-10-05</td><td>Bang lai hang C<br>2028-01-01 · <span class="bd mut">Còn hiệu lực</span></td><td>Không</td></tr>
+<tr class="hl"><td><b>W-0008</b></td><td>Bui Thi H (GIA DINH)</td><td>EPC-04</td><td>Z4</td><td>Nhan vien ve sinh cong nghiep</td><td><span class=bd bad>CHƯA INDUCTION — KHÔNG ĐƯỢC CẤP THẺ ID</span></td><td>—</td><td>Có — cần kế hoạch hỗ trợ HSE (G10)</td></tr>
+<tr><td><b>W-0009</b></td><td>Ngo Van I (GIA DINH)</td><td>EPC-02</td><td>Z2</td><td>Tho dien</td><td>Đã induction 2026-11-11</td><td>Chung chi dien<br>2027-02-01 · <span class="bd mut">Còn hiệu lực</span></td><td>Không</td></tr>
+<tr><td><b>W-0010</b></td><td>Do Van K (GIA DINH)</td><td>NTP-23</td><td>Z1</td><td>Tho lan chuyen nghiep</td><td>Đã induction 2026-12-08</td><td>Chung chi lan thuong mai<br>2027-06-08 · <span class="bd mut">Còn hiệu lực</span></td><td>Có — cần kế hoạch hỗ trợ HSE (G10)</td></tr>
+<tr><td><b>W-0011</b></td><td>Mai Van L (GIA DINH)</td><td>EPC-03</td><td>Z3</td><td>Can lua (fire watcher)</td><td>Đã induction 2026-11-18</td><td>Chung chi canh lua<br>2027-11-18 · <span class="bd mut">Còn hiệu lực</span></td><td>Không</td></tr>
+<tr class="hl2"><td><b>W-0012</b></td><td>Trinh Van M (GIA DINH)</td><td>NTP-01</td><td>Z3</td><td>Tho gian giao</td><td>Đã induction 2026-10-28</td><td>Chung chi gian giao<br>2026-12-28 · <span class="bd mut">Sắp hết hạn</span></td><td>Không</td></tr></table></div>
+<p class="small">Yêu cầu năng lực (0250 Phụ lục 2 — VERIFIED): HSSE Manager 10 năm · Supervisor/Officer/Trainer/PTW Coordinator 5 năm · signaller/rigger/fire watcher 2 năm + chứng chỉ bên thứ ba.
+11 vai trò cần thẻ ủy quyền (0250 §8.8). Huấn luyện NĐ 44/2016: Nhóm 2 ≥48 giờ, chứng chỉ 2 năm; Nhóm 5 tổng ≥56 giờ.
+Ngưỡng kích hoạt (v4-review §10.2): ma trận đào tạo hoàn thành &lt;95% tại mốc huy động → <b>giữ quân số ở cổng</b>.</p></div>
+<div class="grid2">
+<div class="card"><h3>Sổ đăng ký thiết bị (cấu trúc)</h3>
+<div class="tblwrap"><table><tr><th>Thiết bị</th><th>Nhà thầu</th><th>Đăng ký / kiểm định</th><th>Trạng thái</th></tr>
+<tr><td colspan="4" class="small">— Chưa có dữ liệu mẫu thiết bị trong 10-mock-data.json — bảng này mô hình cấu trúc: thiết bị đã đăng ký + hồ sơ kiểm tra/bảo trì + thẻ kiểm tra dụng cụ cầm tay hằng quý (0250 §13). Cần dữ liệu đăng ký thiết bị thật để điền.</td></tr>
+</table></div>
+<p class="small">Ví dụ liên kết từ dữ liệu mẫu: cẩu lớn 250T (NTP-02, CC-04) — hồ sơ kiểm định quá hạn hiệu chuẩn là NCR-098 (EPC-01, Major, Chờ xác minh).</p></div>
+<div class="card"><h3>Nhân lực huy động — lịch ≥2 tháng (0250 §6)</h3>
+<p class="small">Lịch nhân lực nộp ≥2 tháng trước huy động, cập nhật hằng tháng (A10 theo dõi — R11). Lao động mới &lt;6 tháng: 412 người — danh sách + kế hoạch hỗ trợ HSE từng người do EPC nộp qua Portal; A9 rà soát (FR-4.6).</p>
+<button class="btn">Xem danh sách 412 lao động mới &lt;6 tháng</button> <button class="btn ghost">Cảnh báo chứng chỉ sắp hết hạn (30 / 7 ngày — PROPOSED)</button></div>
+</div>
+<div class="note"><b>Ghi chú thiết kế:</b> FR-9.x (ma trận đào tạo tự cập nhật, cảnh báo chứng chỉ, nhân sự mới <6 tháng G10, thẻ ủy quyền, sổ thiết bị). · Actor chính: A9 (ma trận, năng lực/chứng chỉ); A8 (sơ cứu/y tế); EPC (giảng dạy, nộp hồ sơ); A10 (hồ sơ). Mọi số liệu trên màn hình này là GIẢ ĐỊNH từ <code>10-mock-data.json</code> (snapshot tháng T18, Giai đoạn 2 cao điểm) — chưa phải dữ liệu thật.</div>
+</section>
+
+
+<section class="screen" id="s10">
+<h2>10 · Document Control, Legal &amp; Compliance</h2>
+<p class="sub">Một nơi duy nhất quản lý tài liệu HSE, yêu cầu pháp lý và tuân thủ — chỉ đọc/liên kết tới 59 quy trình, KHÔNG sửa nội dung cũ (P5) · GIẢ ĐỊNH</p>
+<div class="alert amber"><b>⚠ HẾT HẠN:</b> DOC-003 — HSSE Plan NTP-27 Rev.1 hết hạn 30/11/2026 (tiền kiểm hết hạn — phải tái thẩm định trước khi tiếp tục).
+DOC-007 (HSSE Plan NTP-14) tạm đình chỉ — không được dùng để huy động thêm. DOC-002 (bảo hiểm EPC-02) hết hiệu lực 31/12/2026 — cảnh báo sớm 30 ngày đã bật.</div>
+<div class="card"><h3>Master Document Register — 7 tài liệu mẫu</h3>
+<div class="tblwrap"><table><tr><th>Mã</th><th>Nhà thầu</th><th>Loại</th><th>Tài liệu</th><th>Phiên bản</th><th>Trạng thái</th><th>Hiệu lực</th><th>Ghi chú</th></tr>
+<tr><td><b>DOC-001</b></td><td>EPC-02</td><td>HSE Plan</td><td>HSSE Plan EPC-02 Rev.3</td><td>v3.0</td><td><span class="bd ok">Đã phê duyệt</span></td><td>2026-08-01 → 2027-07-31</td><td>—</td></tr>
+<tr><td><b>DOC-002</b></td><td>EPC-02</td><td>Bao hiem</td><td>Bao hiem boi thuong lao dong + ben thu ba</td><td>v1.0</td><td><span class="bd ok">Đã phê duyệt</span></td><td>2026-08-01 → 2026-12-31</td><td>—</td></tr>
+<tr><td><b>DOC-003</b></td><td>NTP-27</td><td>HSE Plan</td><td>HSSE Plan NTP-27 Rev.1</td><td>v1.0</td><td><span class="bd bad">Hết hạn</span></td><td>2026-06-01 → 2026-11-30</td><td>Tien kiem het han — phai tai tham dinh truoc khi tiep tuc</td></tr>
+<tr><td><b>DOC-004</b></td><td>EPC-03</td><td>SWMS</td><td>SWMS lap dat ket cau thep Z3 Rev.5</td><td>v5.0</td><td><span class="bd ok">Đã phê duyệt</span></td><td>2026-11-01 → 2027-05-01</td><td>—</td></tr>
+<tr><td><b>DOC-005</b></td><td>EPC-01</td><td>Giay phep moi truong</td><td>Giay phep moi truong — thi cong cang</td><td>v1.0</td><td><span class="bd ok">Đã phê duyệt</span></td><td>2026-07-15 → 2027-07-14</td><td>—</td></tr>
+<tr><td><b>DOC-006</b></td><td>EPC-02</td><td>Bridging document</td><td>Bridging Document CĐT–EPC-02 Rev.2</td><td>v2.0</td><td><span class="bd ok">Đã phê duyệt</span></td><td>2026-08-15 → 2027-08-14</td><td>—</td></tr>
+<tr><td><b>DOC-007</b></td><td>NTP-14</td><td>HSE Plan</td><td>HSSE Plan NTP-14 Rev.1</td><td>v1.0</td><td><span class="bd bad">Tạm đình chỉ</span></td><td>2026-09-01 → 2027-08-31</td><td>Nha thau dang tam dinh chi — HSE Plan khong duoc dung de huy dong them</td></tr></table></div>
+<p class="small"><b>Phân quyền:</b> A10 quản trị hồ sơ/phiên bản (CRUDA trên Document ở nghĩa quản trị) — <b>A10 KHÔNG phê duyệt nội dung chuyên môn</b> (nội dung do A1/A6/A3/A4/A7/A8/A9 phê duyệt theo mảng). Bản ghi đã phê duyệt/đã đóng thì không ai sửa trực tiếp — muốn sửa phải mở phiên bản mới / MoC / bút toán điều chỉnh.</p></div>
+<div class="card"><h3>Requirement Register — yêu cầu &amp; ngưỡng (nơi duy nhất ghi ngưỡng — P4)</h3>
+<div class="tblwrap"><table><tr><th>Mã</th><th>Nguồn</th><th>Yêu cầu</th><th>Áp dụng</th><th>Trạng thái</th></tr>
+<tr><td><b>REQ-001</b></td><td>NSRP-0250 §5.6</td><td>Ti le HSE staff 1:50 cong nhan (tang thi hanh)</td><td>Tat ca EPC/NTP</td><td><span class="bd mut">Đang áp dụng</span></td></tr>
+<tr><td><b>REQ-002</b></td><td>NSRP-0250 §8.7</td><td>HSSE Plan nop trong 30 ngay sau trao thau, phe duyet truoc khi lam viec</td><td>Tat ca EPC/NTP</td><td><span class="bd mut">Đang áp dụng</span></td></tr>
+<tr><td><b>REQ-003</b></td><td>NSRP-0250 §8.3</td><td>SWMS nop &gt;=7 ngay truoc khi lam viec; khong lam viec truoc khi phe duyet</td><td>Tat ca EPC/NTP</td><td><span class="bd mut">Đang áp dụng</span></td></tr>
+<tr><td><b>REQ-004</b></td><td>NSRP-0001 §12.2</td><td>TRIR = (FAT+LTI+MTC+RWDC)x200000/tong gio; LTIR = (FAT+LTI)x200000/tong gio</td><td>Toan du an</td><td><span class="bd mut">Đang áp dụng</span></td></tr>
+<tr><td><b>REQ-005</b></td><td>NSRP-0120 §6</td><td>Su co: thong bao ban dau 4h / tam thoi 5 ngay / cuoi cung 20 ngay / hanh dong 60 ngay</td><td>Tat ca EPC/NTP</td><td><span class="bd mut">Đang áp dụng</span></td></tr>
+<tr><td><b>REQ-006</b></td><td>NSRP-0230 Phu luc 1</td><td>23 loi nghiem trong = sa thai ngay</td><td>Tat ca lao dong</td><td><span class="bd mut">Đang áp dụng</span></td></tr></table></div>
+<p class="small">Mọi ngưỡng hiển thị trong toàn bộ hệ thống đều trích từ đây, kèm trạng thái phê duyệt (đã phê duyệt / đề xuất / chờ phê duyệt / hết hiệu lực) và nguồn. Ngưỡng PROPOSED hiển thị cờ “chưa phê duyệt” và không được dùng làm căn cứ chế tài cho tới khi phê duyệt.</p></div>
+<div class="card"><h3>Pháp lý &amp; tuân thủ — theo dõi cập nhật</h3>
+<ul class="tight">
+<li><b>7 tài liệu được viện dẫn nhưng THIẾU</b> trong 59 tài liệu (VERIFIED — GĐ0): quy trình PTW chi tiết S-000-1654-0200V · 0002V (kế hoạch kiểm tra/audit) · 0003V (Kế hoạch Quản lý Môi trường) · 0200V PTW · và 3 tài liệu khác — xem BRS §9.2. Hệ thống theo dõi trạng thái bổ sung từng tài liệu thiếu.</li>
+<li><b>Viện dẫn pháp luật lỗi thời</b> trong 0210/0990/0980/0120 (M3–M6): TT 37/2005 trong NSRP-0210 §4.1 đã lỗi thời — TO BE CONFIRMED.</li>
+<li><b>ĐTM / Giấy phép môi trường</b> (A7): DOC-005 — Giấy phép môi trường thi công cảng (EPC-01), hiệu lực tới 14/07/2027.</li>
+<li><b>An ninh</b> (SEC, ngoài biên chế, báo cáo A1): kiểm soát ra vào — CC-12 hiệu lực, kiểm chứng 10/12/2026 bởi SEC. Cảng có thuộc ISPS không — TO BE CONFIRMED.</li>
+</ul></div>
+<div class="note"><b>Ghi chú thiết kế:</b> FR-10.x (Master Document Register, kiểm soát phiên bản/phê duyệt/quá hạn, danh mục pháp lý + đánh giá tuân thủ, giấy phép môi trường/ĐTM). · Actor chính: A10 (quản trị MDR); A6 (danh mục pháp lý); A7 (môi trường); SEC (an ninh). Mọi số liệu trên màn hình này là GIẢ ĐỊNH từ <code>10-mock-data.json</code> (snapshot tháng T18, Giai đoạn 2 cao điểm) — chưa phải dữ liệu thật.</div>
+</section>
+
+
+<section class="screen" id="s11">
+<h2>11 · Contractor Performance Scorecard</h2>
+<p class="sub">Thẻ điểm theo nhà thầu, theo tháng — lưu lịch sử để dùng cho lần thầu sau (IOGP 423 GĐ8) · GIẢ ĐỊNH</p>
+<div class="alert red"><b>🔴 VÍ DỤ CHẶN CỨNG — EPC-02 (tháng T18, GIẢ ĐỊNH):</b><br>
+Điểm tổng <b>84,95</b> (file 10-mock-data.json) → hạng theo điểm <b>B (Tốt)</b>. Nhưng CC-07 “Cô lập năng lượng (LOTO) — hệ thống điện tạm Z2” có trạng thái <b>Mất hiệu lực</b> tại thời điểm chốt.<br>
+Áp dụng <b>G-1</b>: hạng tối đa = C → hạng sau chặn = <b>MIN(B, C) = C (Cần cải thiện)</b> + cờ đỏ <b>CRITICAL CONTROL INEFFECTIVE</b>.
+Điểm 84,95 vẫn được ghi (để thấy nhà thầu làm tốt ở các mặt khác), nhưng <b>hạng hiển thị là C và mọi quyết định dùng hạng (thầu sau, thưởng/phạt, Do Not Use) đều dùng hạng C, không dùng điểm 84,95</b>.
+Cờ đỏ đi kèm mọi bản in/xuất scorecard bị chặn — không được xuất scorecard bị chặn mà giấu cờ.<br>
+<span class="small">Đối chiếu file 09 §3.3: điểm thành phần (Lagging 72 · Leading 85 · Assurance 92 · Compliance 88 · Training 94 → tổng 84,95) — khớp điểm tổng 84,95 trong file JSON (đã đối chiếu chéo 11/12).</span></div>
+<div class="grid3">
+<div class="card"><h3>G-1 · Kiểm soát trọng yếu (chặn cứng)</h3><p>Có ≥01 CriticalControl “Mất hiệu lực” → khóa hạng tối đa <b>C</b>, bất kể điểm. Gỡ khóa chỉ khi CC được xác minh lại “Hiệu lực” (B1/B2/B3 + A6 xác nhận).</p></div>
+<div class="card"><h3>G-2 · Tử vong (chặn cứng)</h3><p>Có Incident FAT trong kỳ → khóa hạng tối đa <b>D (Không đạt)</b>, bất kể điểm + xem xét Do Not Use. Hiện tại: FAT = 0 nên G-2 chưa kích hoạt với nhà thầu nào.</p></div>
+<div class="card"><h3>G-3 · Đình chỉ (chặn cứng)</h3><p>Cờ “Tạm đình chỉ” đang hiệu lực → khóa hạng tối đa <b>C</b> tới khi gỡ bằng văn bản. Hiện tại: <b>NTP-14</b> (điểm 64, hạng C) + <b>NTP-27</b> (điểm 65, hạng C) — cả 2 đều Tạm đình chỉ.</p></div>
+</div>
+<div class="card"><h3>Thành phần &amp; trọng số (tham số — PROPOSED, chờ phê duyệt)</h3>
+<table><tr><th>Thành phần</th><th>Đo bằng KPI</th><th>Trọng số</th><th>Trần khi vi phạm</th></tr>
+<tr><td>Lagging (kết quả)</td><td>TRIR, LTIR, sơ cứu, TNGT</td><td>25</td><td>TRIR vượt mục tiêu → tối đa 40/100</td></tr>
+<tr><td>Leading (quá trình)</td><td>Near miss, % START, điểm JSA</td><td>25</td><td>0 near miss trong 4 tuần + việc rủi ro cao → tối đa 50/100</td></tr>
+<tr><td>Assurance (bảo đảm)</td><td>% Verification, % Monitoring, % Audit đúng hạn</td><td>20</td><td>—</td></tr>
+<tr><td>Compliance (tuân thủ)</td><td>% NCR đóng đúng hạn, NCR Major quá hạn, vi phạm PTW</td><td>15</td><td>NCR Major quá hạn &gt; 0 → tối đa 30/100</td></tr>
+<tr><td>Training (năng lực)</td><td>% Induction, % Chứng chỉ</td><td>15</td><td>% Induction &lt; 100% → tối đa 50/100</td></tr>
+</table>
+<p class="small">Điểm tổng = Σ(điểm thành phần × trọng số)/100 · Tổng trọng số phải = 100. Hạng theo điểm (PROPOSED): A ≥ 90 · B ≥ 75 · C ≥ 60 · D &lt; 60.
+Quy tắc 2 kỳ liên tiếp: C 2 kỳ → hạ 1 hạng trong hồ sơ năng lực + HSEIP mới · A 2 kỳ → nâng hạng năng lực · D 1 kỳ → đình chỉ xét thầu mới ngay.
+Do Not Use: hạng D 2 kỳ liên tiếp HOẶC FAT trong kỳ HOẶC TRIR lăn 12 tháng &gt; 0,50 (PROPOSED) + NCR Major quá hạn &gt; 0 — quyết cuối A1 + Giám đốc Dự án, bằng văn bản.</p></div>
+<div class="card"><h3>Thẻ điểm tháng T18 — 45 nhà thầu (sắp theo điểm giảm dần)</h3>
+<p class="small">Hạng A: 4 · B: 26 · C: 11 · D: 1 (NTP-31) · Chưa chấm: 3 (NTP-38/39/40 — đang Tiền kiểm)</p>
+<div class="tblwrap"><table><tr><th>Mã</th><th>Nhà thầu</th><th>Điểm tổng</th><th>Hạng theo điểm</th><th>Hạng sau chặn</th><th>Cờ / khóa</th></tr>
+<tr><td><b>EPC-05</b></td><td>EPC Khu lưu trú &amp; Tiện ích</td><td>91</td><td><span class="bd ok">A</span></td><td><span class="bd ok">A</span></td><td>—</td></tr>
+<tr><td><b>NTP-13</b></td><td>NTP Kiểm định không phá hủy (NDT)</td><td>90</td><td><span class="bd ok">A</span></td><td><span class="bd ok">A</span></td><td>—</td></tr>
+<tr><td><b>NTP-19</b></td><td>NTP Thử áp &amp; Thử thủy lực</td><td>89</td><td><span class="bd ok">A</span></td><td><span class="bd ok">A</span></td><td>—</td></tr>
+<tr><td><b>NTP-30</b></td><td>NTP Quan trắc môi trường</td><td>88</td><td><span class="bd ok">A</span></td><td><span class="bd ok">A</span></td><td>—</td></tr>
+<tr class="hl"><td><b>EPC-02</b></td><td>EPC Bồn chứa LNG &amp; Tái hóa khí — Liên danh Bồn LNG</td><td>84,95</td><td>B (theo điểm)</td><td>C — khóa cứng G-1</td><td><span class=bd bad>🔴 CRITICAL CONTROL INEFFECTIVE (CC-07)</span></td></tr>
+<tr><td><b>EPC-04</b></td><td>EPC Hạ tầng, Bãi tập kết &amp; Văn phòng</td><td>84</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-11</b></td><td>NTP PCCC &amp; Thiết bị chữa cháy</td><td>84</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-24</b></td><td>NTP Chụp X-quang &amp; Kiểm tra mối hàn</td><td>84</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-01</b></td><td>NTP Giàn giáo &amp; Tiếp cận trên cao</td><td>83</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-20</b></td><td>NTP Tự động hóa &amp; Điều khiển</td><td>83</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>EPC-01</b></td><td>EPC Cảng &amp; Bến — Liên danh Cảng Nghi Sơn</td><td>82</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-05</b></td><td>NTP Điện &amp; Thiết bị điện</td><td>82</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-18</b></td><td>NTP Lắp đặt đường ống LNG</td><td>82</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-09</b></td><td>NTP Cơ khí &amp; Lắp máy</td><td>81</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-28</b></td><td>NTP Cung ứng suất ăn công trường</td><td>81</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-08</b></td><td>NTP Bê tông &amp; Cốt thép</td><td>80</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-12</b></td><td>NTP Cấp thoát nước &amp; HVAC</td><td>80</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-32</b></td><td>NTP Lắp đặt thang máy &amp; Thiết bị nâng người</td><td>80</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-03</b></td><td>NTP Kết cấu thép</td><td>79</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-25</b></td><td>NTP Cung cấp giàn giáo (cho thuê)</td><td>79</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-34</b></td><td>NTP Sơn phủ chống cháy</td><td>79</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-06</b></td><td>NTP Nạo vét &amp; Thi công biển</td><td>78</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-15</b></td><td>NTP Bảo vệ &amp; Kiểm soát ra vào</td><td>78</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-26</b></td><td>NTP Cung cấp thiết bị nâng (cho thuê)</td><td>78</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-37</b></td><td>NTP Dọn dẹp &amp; Bàn giao khu vực</td><td>78</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-04</b></td><td>NTP Ống &amp; Hàn</td><td>77</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-21</b></td><td>NTP Cọc &amp; Xử lý nền</td><td>77</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-29</b></td><td>NTP Xử lý chất thải</td><td>77</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-16</b></td><td>NTP Vệ sinh công nghiệp</td><td>76</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-33</b></td><td>NTP Cây xanh &amp; Cảnh quan</td><td>76</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-36</b></td><td>NTP Tháo dỡ &amp; Hoàn trả mặt bằng</td><td>75</td><td><span class="bd ok">B</span></td><td><span class="bd ok">B</span></td><td>—</td></tr>
+<tr><td><b>NTP-10</b></td><td>NTP Vận chuyển nội bộ</td><td>72</td><td><span class="bd warn">C</span></td><td><span class="bd warn">C</span></td><td>—</td></tr>
+<tr><td><b>EPC-03</b></td><td>EPC Nhà máy điện — Liên danh Điện Nghi Sơn</td><td>71</td><td><span class="bd warn">C</span></td><td><span class="bd warn">C</span></td><td>—</td></tr>
+<tr><td><b>NTP-22</b></td><td>NTP San lấp &amp; Mặt bằng</td><td>71</td><td><span class="bd warn">C</span></td><td><span class="bd warn">C</span></td><td>—</td></tr>
+<tr><td><b>NTP-07</b></td><td>NTP Sơn &amp; Cách nhiệt</td><td>70</td><td><span class="bd warn">C</span></td><td><span class="bd warn">C</span></td><td>—</td></tr>
+<tr><td><b>NTP-35</b></td><td>NTP Lắp đặt hệ thống báo cháy</td><td>70</td><td><span class="bd warn">C</span></td><td><span class="bd warn">C</span></td><td>—</td></tr>
+<tr><td><b>NTP-17</b></td><td>NTP Lắp đặt bồn &amp; Thiết bị áp lực</td><td>69</td><td><span class="bd warn">C</span></td><td><span class="bd warn">C</span></td><td>—</td></tr>
+<tr><td><b>NTP-02</b></td><td>NTP Nâng hạ &amp; Cẩu</td><td>68</td><td><span class="bd warn">C</span></td><td><span class="bd warn">C</span></td><td>—</td></tr>
+<tr><td><b>NTP-23</b></td><td>NTP Lặn &amp; Công việc dưới nước</td><td>66</td><td><span class="bd warn">C</span></td><td><span class="bd warn">C</span></td><td>—</td></tr>
+<tr><td><b>NTP-27</b></td><td>NTP Xây dựng nhà tạm &amp; Lán trại</td><td>65</td><td><span class="bd warn">C</span></td><td><span class="bd warn">C</span></td><td><span class=bd bad>Tạm đình chỉ (G-3)</span></td></tr>
+<tr><td><b>NTP-14</b></td><td>NTP Đào đất &amp; Nền móng</td><td>64</td><td><span class="bd warn">C</span></td><td><span class="bd warn">C</span></td><td><span class=bd bad>Tạm đình chỉ (G-3)</span></td></tr>
+<tr class="hl2"><td><b>NTP-31</b></td><td>NTP Vận chuyển biển &amp; Sà lan</td><td>52</td><td><span class="bd bad">D</span></td><td><span class="bd bad">D</span></td><td><span class=bd bad>Do Not Use</span></td></tr>
+<tr><td><b>NTP-38</b></td><td>NTP Cung cấp bê tông thương phẩm</td><td>—</td><td><span class="bd mut">—</span></td><td><span class="bd mut">—</span></td><td>—</td></tr>
+<tr><td><b>NTP-39</b></td><td>NTP Cung cấp vật liệu xây dựng</td><td>—</td><td><span class="bd mut">—</span></td><td><span class="bd mut">—</span></td><td>—</td></tr>
+<tr><td><b>NTP-40</b></td><td>NTP Cung cấp nhiên liệu &amp; Dầu nhờn</td><td>—</td><td><span class="bd mut">—</span></td><td><span class="bd mut">—</span></td><td>—</td></tr></table></div></div>
+<div class="note"><b>Ghi chú thiết kế:</b> FR-11.x (scorecard theo tháng, trọng số, quy tắc chặn cứng G-1/G-2/G-3, nâng/hạ hạng, Do Not Use, lưu lịch sử cho lần thầu sau). · Actor chính: A6 (thẻ điểm); A1 (quyết Do Not Use / ngoại lệ); A10 (dữ liệu). Mọi số liệu trên màn hình này là GIẢ ĐỊNH từ <code>10-mock-data.json</code> (snapshot tháng T18, Giai đoạn 2 cao điểm) — chưa phải dữ liệu thật.</div>
+</section>
+
+
+<section class="screen" id="s12">
+<h2>12 · Contractor MoC, Demobilization &amp; Close-out</h2>
+<p class="sub">Mọi thay đổi điều kiện đã phê duyệt đều qua MoC (P9) · Đánh giá cuối hợp đồng → xếp hạng lại → dùng cho lần thầu sau · GIẢ ĐỊNH</p>
+<div class="card"><h3>Management of Change (MoC) — 5 hồ sơ mẫu</h3>
+<div class="tblwrap"><table><tr><th>Mã</th><th>Nhà thầu</th><th>Nội dung thay đổi</th><th>Trạng thái</th><th>Đề xuất</th><th>Phê duyệt</th><th>Ghi chú</th></tr>
+<tr><td><b>MOC-009</b></td><td>EPC-02</td><td>Thay doi nhan su chu chot: HSSE Manager EPC-02</td><td><span class="bd warn">Đang đánh giá</span></td><td>2026-12-08</td><td>—</td><td>—</td></tr>
+<tr><td><b>MOC-010</b></td><td>EPC-03</td><td>Thay doi pham vi: them cong tac lap dat ong cao ap Z3</td><td><span class="bd ok">Đã phê duyệt</span></td><td>2026-12-01</td><td>2026-12-05</td><td>—</td></tr>
+<tr><td><b>MOC-011</b></td><td>NTP-02</td><td>Thay doi thiet bi: doi cau 250T sang cau 300T</td><td><span class="bd mut">Đề xuất</span></td><td>2026-12-10</td><td>—</td><td>—</td></tr>
+<tr><td><b>MOC-012</b></td><td>EPC-01</td><td>Thay doi phuong phap thi cong bien (neo tau)</td><td><span class="bd ok">Đã thực hiện</span></td><td>2026-11-20</td><td>2026-11-25</td><td>—</td></tr>
+<tr><td><b>MOC-013</b></td><td>EPC-02</td><td>Thay doi nha thau phu cap 2: them NTP moi cho son chong chay</td><td><span class="bd bad">Từ chối</span></td><td>2026-11-15</td><td>—</td><td>NTP de xuat chua qua tien kiem HSE</td></tr></table></div>
+<p class="small">Trạng thái MoC: Đề xuất / Đang đánh giá / Đã phê duyệt / Đã thực hiện / Từ chối. Hạn đánh giá MoC: 14 ngày kể từ đề xuất (PROPOSED).
+MOC-013 bị từ chối vì NTP đề xuất chưa qua tiền kiểm HSE — nhà thầu phụ mới không được huy động khi chưa qua tiền kiểm.
+MOC-009 (thay HSSE Manager EPC-02) đang đánh giá — nhân sự chủ chốt đã phê duyệt KHÔNG được tự đổi khi chưa qua MoC (FR-2.6).</p></div>
+<div class="grid2">
+<div class="card"><h3>Demobilization — checklist rút quân (NTP-36, NTP-37 đang rút quân)</h3>
+<table><tr><th>#</th><th>Mục rút quân</th><th>NTP-36</th><th>NTP-37</th></tr>
+<tr><td>D1</td><td>NCR/CAPA còn mở đã đóng hoặc bàn giao</td><td>— (0 NCR mở)</td><td>— (0 NCR mở)</td></tr>
+<tr><td>D2</td><td>PTW đã đóng hết / bàn giao khu vực</td><td>0 PTW mở</td><td>0 PTW mở</td></tr>
+<tr><td>D3</td><td>Thiết bị rút khỏi công trường + kiểm kê</td><td>Đang thực hiện</td><td>Đang thực hiện</td></tr>
+<tr><td>D4</td><td>Nhân sự rút quân + thu hồi thẻ ID</td><td>Đang thực hiện</td><td>Đang thực hiện</td></tr>
+<tr><td>D5</td><td>Hồ sơ bàn giao (as-built HSE, hồ sơ kiểm định)</td><td>Chưa nộp</td><td>Chưa nộp</td></tr>
+<tr><td>D6</td><td>Đánh giá cuối hợp đồng + thẻ điểm cuối kỳ</td><td>Chờ D5</td><td>Chờ D5</td></tr>
+</table>
+<p class="small">Trạng thái từng mục D1–D6 là cấu trúc wireframe — dữ liệu mẫu chỉ cho biết NTP-36/NTP-37 đang ở trạng thái “Đang rút quân”, 0 NCR/PTW mở.</p></div>
+<div class="card"><h3>Close-out &amp; Do Not Use — NTP-31 (đã đóng hợp đồng)</h3>
+<p><b>NTP-31 — Vận chuyển biển &amp; Sà lan:</b> tiền kiểm <b>Không đạt (58 điểm)</b> · Scorecard hạng <b>D (52 điểm)</b> · vòng đời <b>Đã đóng hợp đồng</b>.</p>
+<p><span class="bd bad">⛔ DO NOT USE</span> — bị khóa khỏi danh sách mời thầu cho tới khi có quyết định gỡ bằng văn bản của cùng cấp đã quyết (A1 + Giám đốc Dự án).</p>
+<p><b>Đánh giá cuối hợp đồng:</b> hồ sơ hiệu quả + xếp hạng được lưu — nhà thầu tệ không thể quay lại bằng hồ sơ trắng (F4).</p>
+<p><b>Ngoại lệ Do Not Use:</b> chỉ A1 + Giám đốc Dự án được quyết, từng trường hợp, có lý do bằng văn bản + điều kiện khắc phục + thời hạn; người không có quyền bấm ngoại lệ phải bị hệ thống chặn.</p>
+<button class="btn danger">Đề xuất Do Not Use — chỉ A1 + GĐDA</button> <button class="btn ghost">Xem hồ sơ đóng hợp đồng NTP-31</button></div>
+</div>
+<div class="note"><b>Ghi chú thiết kế:</b> FR-12.x (MoC nhà thầu, checklist rút quân, đánh giá cuối hợp đồng, xếp hạng lại, Do Not Use + ngoại lệ). · Actor chính: A3 (MoC kỹ thuật); A6 (đánh giá cuối, Do Not Use); A1 + Giám đốc Dự án (quyết Do Not Use / ngoại lệ). Mọi số liệu trên màn hình này là GIẢ ĐỊNH từ <code>10-mock-data.json</code> (snapshot tháng T18, Giai đoạn 2 cao điểm) — chưa phải dữ liệu thật.</div>
+</section>
+
+
+<section class="screen" id="s13">
+<h2>13 · My Work Dashboard — việc cần làm hôm nay, theo vai trò V4-A</h2>
+<p class="sub">Mỗi người mở app thấy đúng việc của mình — việc tới hạn, quá hạn, chờ mình phê duyệt, leo thang tới mình · GIẢ ĐỊNH</p>
+<div class="alert blue"><b>Cơ chế giảm tải G-T1:</b> A2 không còn gom thông tin bằng điện thoại trước họp sáng; A1 chỉ thấy quyết định + ngoại lệ, không thấy dữ liệu thô.
+Khi một vị trí vắng, hệ thống hiển thị ngay người backup được chỉ định + tải hiện tại của người đó (G-T10) — nếu backup đã quá tải thì báo A1 thay vì âm thầm dồn việc.</div>
+<div class="roletabs"><button class="active" onclick="roleTab('r-A1',this)">A1 — Trưởng ban HSE</button>
+<button class="" onclick="roleTab('r-A2',this)">A2 — Phó Trưởng ban</button>
+<button class="" onclick="roleTab('r-A4',this)">A4 — Control of Work & Interface Coordinator</button>
+<button class="" onclick="roleTab('r-A6',this)">A6 — System & Assurance Lead</button>
+<button class="" onclick="roleTab('r-A9',this)">A9 — Đào tạo & Năng lực</button>
+<button class="" onclick="roleTab('r-A10',this)">A10 — Hồ sơ & Dữ liệu</button>
+<button class="" onclick="roleTab('r-B1',this)">B1 — Trưởng khu LNG</button></div>
+
+<div class="rolepane active" id="r-A1">
+<div class="card"><h3>A1 · Trưởng ban HSE — Nguyễn Bá Thắng</h3>
+<p><b>Tải GĐ2 cao điểm (file 12, ASSUMPTION):</b> 48% → 45% · Quyết định + ngoại lệ (không thấy dữ liệu thô)</p>
+<h4>Việc cần làm hôm nay — từ dữ liệu mẫu tháng T18 (GIẢ ĐỊNH)</h4>
+<ul class="tight"><li>Quyết ngoại lệ Do Not Use — NTP-31 (hạng D, 52 điểm) — cùng Giám đốc Dự án, bằng văn bản.</li>
+<li>Rà soát Stop Work SW-014 (mở từ 10/12 10:30) — quá 24h/lần: gia hạn / đình chỉ phạm vi / leo thang (E3).</li>
+<li>Quyết ngoại lệ Stage-Gate “Đạt có điều kiện” nếu A2 trình lên (P-A, chờ Q3 chốt).</li>
+<li>Duyệt báo cáo tháng + KPI (TRIR 0,25 vượt mục tiêu 0,18 PROPOSED) — chỉ đọc bản tổng hợp, không đối chiếu tay.</li>
+<li>Giao diện lãnh đạo EPC-02 về CC-07 mất hiệu lực + SW-014.</li></ul>
+<button class="btn">Đánh dấu đã xử lý (ghi AuditTrail)</button> <button class="btn ghost">Chuyển cho backup (theo ma trận backup file 07 §4)</button></div>
+</div>
+<div class="rolepane " id="r-A2">
+<div class="card"><h3>A2 · Phó Trưởng ban — Lê Văn Hùng (GIẢ ĐỊNH)</h3>
+<p><b>Tải GĐ2 cao điểm (file 12, ASSUMPTION):</b> 89% → 82% · Điều hành ngày — nút thắt vận hành; B1 là Phó ban thay thế</p>
+<h4>Việc cần làm hôm nay — từ dữ liệu mẫu tháng T18 (GIẢ ĐỊNH)</h4>
+<ul class="tight"><li>Điều tra INC-038 (RWDC, 02/12) + INC-040 (MTC, 06/12) — báo cáo cuối hạn 20 ngày (0120 §6).</li>
+<li>Quyết cho phép làm việc thông thường: NTP-33 / NTP-34 (Stage-Gate “Chưa đủ điều kiện” — đang chờ).</li>
+<li>Rà soát 5 PTW rủi ro cao A4 trình lên (PTW-1044, PTW-1048 quá hạn — Z2).</li>
+<li>Tham gia audit EPC-03 (12/12) + rà soát monitoring plan.</li>
+<li>Điều phối an ninh: họp tuần với SEC (CC-12 kiểm soát ra vào).</li></ul>
+<button class="btn">Đánh dấu đã xử lý (ghi AuditTrail)</button> <button class="btn ghost">Chuyển cho backup (theo ma trận backup file 07 §4)</button></div>
+</div>
+<div class="rolepane " id="r-A4">
+<div class="card"><h3>A4 · Control of Work &amp; Interface Coordinator — Đỗ Minh Tuấn (GIẢ ĐỊNH)</h3>
+<p><b>Tải GĐ2 cao điểm (file 12, ASSUMPTION):</b> 92% → 76% · SIMOPS + kiểm chứng hệ thống PTW — KHÔNG ký PTW thường quy thay EPC</p>
+<h4>Việc cần làm hôm nay — từ dữ liệu mẫu tháng T18 (GIẢ ĐỊNH)</h4>
+<ul class="tight"><li>Chủ trì họp SIMOPS 07:00 — cẩu 250T Z2 × thử áp Z2 × làm việc trên cao Z3 trùng giờ.</li>
+<li>Kiểm chứng hệ thống PTW: 7 PTW quá hạn (PTW-1043→1049) — báo cáo hiệu quả hệ thống cấp phép tuần.</li>
+<li>PTW-1050 bị chặn (SWMS chưa phê duyệt) — xác nhận EPC-02 không được cấp PTW hàn cắt.</li>
+<li>Kiểm chứng cô lập LOTO lấy mẫu Z2 (liên quan CC-07) cùng B1.</li>
+<li>Cập nhật Interface Register: IF-02 xung đột Z2 (CC-07 / SW-014).</li></ul>
+<button class="btn">Đánh dấu đã xử lý (ghi AuditTrail)</button> <button class="btn ghost">Chuyển cho backup (theo ma trận backup file 07 §4)</button></div>
+</div>
+<div class="rolepane " id="r-A6">
+<div class="card"><h3>A6 · System &amp; Assurance Lead — Hoàng Thị Lan (GIẢ ĐỊNH)</h3>
+<p><b>Tải GĐ2 cao điểm (file 12, ASSUMPTION):</b> 84% → 69% · Tiền kiểm, audit, NCR/CAPA hệ thống, thẻ điểm</p>
+<h4>Việc cần làm hôm nay — từ dữ liệu mẫu tháng T18 (GIẢ ĐỊNH)</h4>
+<ul class="tight"><li>Theo dõi NCR-118 (Major, CC-07) + NCR-112 (Major, quá hạn 7 ngày) — leo thang E3, báo A1.</li>
+<li>Xác nhận gỡ khóa G-1 cho EPC-02 chỉ sau khi CC-07 được B1 xác minh lại “Hiệu lực”.</li>
+<li>Chốt scorecard tháng T18 (45 nhà thầu) — kiểm tra cờ G-1/G-2/G-3 trước khi xếp hạng.</li>
+<li>Rà soát DUP-001 (giờ làm việc trùng EPC-03/NTP-01, tuần 49/2026) cùng A10.</li>
+<li>Chuẩn bị audit EPC-03 (12/12) — không tự audit quy trình do chính mình xây.</li></ul>
+<button class="btn">Đánh dấu đã xử lý (ghi AuditTrail)</button> <button class="btn ghost">Chuyển cho backup (theo ma trận backup file 07 §4)</button></div>
+</div>
+<div class="rolepane " id="r-A9">
+<div class="card"><h3>A9 · Đào tạo &amp; Năng lực — Vũ Thanh Sơn (GIẢ ĐỊNH)</h3>
+<p><b>Tải GĐ2 cao điểm (file 12, ASSUMPTION):</b> 88% → 66% · Ma trận đào tạo 2.987 lao động — tự cập nhật từ dữ liệu huy động</p>
+<h4>Việc cần làm hôm nay — từ dữ liệu mẫu tháng T18 (GIẢ ĐỊNH)</h4>
+<ul class="tight"><li>Xử lý W-0005 (NTP-07): chứng chỉ làm việc trên cao HẾT HẠN 05/12 — giữ ở cổng + đào tạo lại.</li>
+<li>Xử lý W-0008 (EPC-04): chưa induction — không cấp thẻ ID.</li>
+<li>Nhắc hạn W-0003 (cần cẩu, hết 20/12) + W-0012 (giàn giáo, hết 28/12) — cảnh báo 30/7 ngày.</li>
+<li>Rà soát kế hoạch hỗ trợ HSE cho 412 lao động mới <6 tháng (G10).</li>
+<li>Kiểm chứng năng lực/chứng chỉ lấy mẫu — HSSE Manager EPC-02 sắp thay (MOC-009).</li></ul>
+<button class="btn">Đánh dấu đã xử lý (ghi AuditTrail)</button> <button class="btn ghost">Chuyển cho backup (theo ma trận backup file 07 §4)</button></div>
+</div>
+<div class="rolepane " id="r-A10">
+<div class="card"><h3>A10 · Hồ sơ &amp; Dữ liệu — Đặng Ngọc Mai (GIẢ ĐỊNH)</h3>
+<p><b>Tải GĐ2 cao điểm (file 12, ASSUMPTION):</b> 97% → 55% · Quản trị dữ liệu/MDR/dashboard — KHÔNG phê duyệt nội dung chuyên môn</p>
+<h4>Việc cần làm hôm nay — từ dữ liệu mẫu tháng T18 (GIẢ ĐỊNH)</h4>
+<ul class="tight"><li>Xác nhận DUP-001 (giờ trùng EPC-03/NTP-01) + DUP-002 đã xử lý (INC-040 chỉ tính 1 lần cho NTP-07).</li>
+<li>Nhắc hạn tài liệu: DOC-002 bảo hiểm EPC-02 hết 31/12/2026 · DOC-003 NTP-27 đã hết hạn 30/11.</li>
+<li>Tổng hợp dashboard ngày + báo cáo tháng (tự sinh từ dữ liệu gốc — G-T7).</li>
+<li>Quản trị NCR/CAPA dữ liệu: 23 NCR mở (4 quá hạn) — nhắc quá hạn tự động.</li>
+<li>60 giao dịch/tuần — ngưỡng >100 giao dịch/tuần trong 2 tuần liên tiếp → DCC BQLDA hỗ trợ (v4-review §10.2).</li></ul>
+<button class="btn">Đánh dấu đã xử lý (ghi AuditTrail)</button> <button class="btn ghost">Chuyển cho backup (theo ma trận backup file 07 §4)</button></div>
+</div>
+<div class="rolepane " id="r-B1">
+<div class="card"><h3>B1 · Trưởng khu LNG — Bùi Văn Nam (GIẢ ĐỊNH) · Z2 + Z4 Bắc</h3>
+<p><b>Tải GĐ2 cao điểm (file 12, ASSUMPTION):</b> ~99% → ~94% (nhóm B1/B2/B3) · Hiện trường — Phó ban thay thế được chỉ định</p>
+<h4>Việc cần làm hôm nay — từ dữ liệu mẫu tháng T18 (GIẢ ĐỊNH)</h4>
+<ul class="tight"><li>Xác minh lại CC-07 sau khắc phục (LOTO điện tạm Z2) — cùng A6 xác nhận để gỡ khóa G-1.</li>
+<li>Theo dõi SW-014 (đang dừng, Z2) — rà soát 24h/lần; chỉ A1/A2 được gỡ.</li>
+<li>Chứng kiến việc rủi ro cao Z2: thử áp (PTW-1048 quá hạn) + cẩu lớn 250T (CC-04).</li>
+<li>Xác minh khắc phục NCR-118 (LOTO) + NCR-112 (SWMS cẩu lớn) tại hiện trường.</li>
+<li>Báo cáo ngày Z2 cho A2 — nhập mobile tại chỗ, không về văn phòng nhập lại.</li></ul>
+<button class="btn">Đánh dấu đã xử lý (ghi AuditTrail)</button> <button class="btn ghost">Chuyển cho backup (theo ma trận backup file 07 §4)</button></div>
+</div>
+<div class="note"><b>Ghi chú thiết kế:</b> FR-1.2 + PF-06 (danh sách quyết định chờ có hạn xử lý; workload/bypass/backup hiển thị trực tiếp). Tải từng vai trò theo file 12 (ASSUMPTION — Tần suất × Thời lượng, năng lực 32 giờ/tuần). · Actor chính: Từng vai trò V4-A (tab chuyển vai trò để xem). Mọi số liệu trên màn hình này là GIẢ ĐỊNH từ <code>10-mock-data.json</code> (snapshot tháng T18, Giai đoạn 2 cao điểm) — chưa phải dữ liệu thật.</div>
+</section>
+
+
+<section class="screen" id="s14">
+<h2>14 · Contractor Portal — góc nhìn EPC (đăng nhập với tư cách EPC-02)</h2>
+<p class="sub">EPC chỉ thấy dữ liệu của CHÍNH MÌNH + nhà thầu phụ của mình — không thấy đánh giá nội bộ, thẻ điểm nội bộ, hay dữ liệu của EPC khác · GIẢ ĐỊNH</p>
+<div class="alert amber"><b>🔒 PHẠM VI XEM — EPC-02:</b> Bạn đang xem với quyền <b>EPC-02</b>. Bạn CHỈ thấy dữ liệu của EPC-02 và 10 nhà thầu phụ thuộc gói EPC-02 (NTP-02, NTP-04, NTP-07, NTP-13, NTP-17, NTP-18, NTP-19, NTP-24, NTP-26, NTP-34).
+Bạn <b>KHÔNG</b> thấy: đánh giá nội bộ của chủ đầu tư về mình · thẻ điểm nội bộ · dữ liệu EPC-01/03/04/05 · kỷ luật cá nhân của nhà thầu khác. Thay đổi nhân sự chủ chốt đã phê duyệt phải qua MoC — không tự đổi.</div>
+<div class="kpis">
+<div class="kpi"><div class="v">22 / 3</div><div class="l">PTW của EPC-02 đang mở / quá hạn</div><div class="s">PTW-1050 bị chặn: SWMS chưa phê duyệt</div></div>
+<div class="kpi"><div class="v">6</div><div class="l">NCR mở của EPC-02 (Major 2)</div><div class="s">NCR-118 (Major, CC-07) · NCR-112 (Major, quá hạn 7 ngày)</div></div>
+<div class="kpi"><div class="v red">C</div><div class="l">Hạng scorecard tháng T18 (khóa G-1)</div><div class="s">Điểm 84,95 → hạng theo điểm B → hiển thị C vì CC-07</div></div>
+<div class="kpi"><div class="v red">1</div><div class="l">Stop Work đang dừng (SW-014)</div><div class="s">LOTO điện tạm Z2 — khắc phục rồi chờ B1 xác minh lại</div></div>
+</div>
+<div class="grid2">
+<div class="card"><h3>Nộp hồ sơ — EPC-02 (nhập một lần, dùng nhiều nơi)</h3>
+<label>Loại hồ sơ</label>
+<select><option>HSSE Plan (nộp trong 30 ngày sau trao thầu — 0250 §8.7)</option><option>SWMS (nộp ≥7 ngày trước làm việc — 0250 §8.3)</option><option>JSA (luồng 8 bước 0100 §7)</option><option>Danh sách nhân sự + ảnh thẻ ID (7 ngày trước — 0250 §8.2)</option><option>Báo cáo sự cố / suýt xảy ra (mốc 4h — 0120 §6)</option><option>Báo cáo tháng (giờ công, nhân sự, NCR)</option><option>Khai báo nhà thầu phụ</option></select>
+<p class="small" style="margin-top:8px">Mẫu nộp: <button class="btn">Chọn tệp…</button> <button class="btn">Nộp hồ sơ</button></p>
+<p class="small">Dữ liệu gốc do EPC nhập một lần; dashboard, báo cáo tháng, thẻ điểm, hồ sơ bàn giao đều suy ra từ cùng một nguồn (O4). Chủ đầu tư không sửa được dữ liệu gốc của EPC — chỉ ghi nhận kiểm chứng / không phù hợp.</p></div>
+<div class="card"><h3>Việc EPC-02 phải làm — theo hạn (GIẢ ĐỊNH)</h3>
+<ul class="tight">
+<li><b>Ngay:</b> khắc phục CC-07 — bổ sung thẻ LOTO + đào tạo lại 100% thợ điện Z2 (CAPA-094, hạn 17/12/2026).</li>
+<li><b>17/12/2026:</b> đóng NCR-118 (Major) — hạn 7 ngày từ 10/12.</li>
+<li><b>04/12/2026 (đã quá hạn):</b> CAPA-082 — cập nhật SWMS cẩu lớn theo thiết bị mới.</li>
+<li><b>20/12/2026:</b> CAPA-087 — lắp lại lan can khu vực giàn giáo Z2 + kiểm tra định kỳ tuần.</li>
+<li><b>31/12/2026:</b> gia hạn bảo hiểm (DOC-002 hết hiệu lực).</li>
+<li><b>Chờ đánh giá:</b> MOC-009 — thay HSSE Manager (chưa phê duyệt thì chưa được đổi người).</li>
+</ul>
+<button class="btn ghost">Xem cây thầu phụ của EPC-02 (10 NTP)</button></div>
+</div>
+<div class="card"><h3>Hồ sơ của EPC-02 — trạng thái</h3>
+<div class="tblwrap"><table><tr><th>Tài liệu</th><th>Phiên bản</th><th>Trạng thái</th><th>Hiệu lực</th></tr>
+<tr><td>HSSE Plan EPC-02 Rev.3 (DOC-001)</td><td>3.0</td><td><span class="bd ok">Đã phê duyệt</span></td><td>01/08/2026 → 31/07/2027</td></tr>
+<tr><td>Bảo hiểm bồi thường lao động + bên thứ ba (DOC-002)</td><td>1.0</td><td><span class="bd ok">Đã phê duyệt</span></td><td>01/08/2026 → <b>31/12/2026</b></td></tr>
+<tr><td>Bridging Document CĐT–EPC-02 Rev.2 (DOC-006)</td><td>2.0</td><td><span class="bd ok">Đã phê duyệt</span></td><td>15/08/2026 → 14/08/2027</td></tr>
+<tr><td>SWMS-EPC02-141 (hàn cắt — PTW-1050)</td><td>—</td><td><span class="bd bad">Chưa phê duyệt — PTW bị chặn</span></td><td>—</td></tr>
+</table></div></div>
+<div class="note"><b>Ghi chú thiết kế:</b> FR-2.6 + PF-03 (EPC cập nhật hồ sơ của mình qua Portal; nộp HSSE Plan/SWMS/JSA/nhân sự/báo cáo; khai báo thầu phụ). Phân quyền file 07 §5: EPC chỉ thấy/sửa dữ liệu của chính mình + NTP của mình. · Actor chính: EPC / nhà thầu chính (đại diện EPC-02); NTP nộp qua EPC. Mọi số liệu trên màn hình này là GIẢ ĐỊNH từ <code>10-mock-data.json</code> (snapshot tháng T18, Giai đoạn 2 cao điểm) — chưa phải dữ liệu thật.</div>
+</section>
+
+</main>
+</div>
+<footer>Wireframe 08 — Contractor Command Center · DRAFT, chờ anh duyệt · Chỉ viết file wireframe — không sửa site, không đẩy git · Số liệu GIẢ ĐỊNH từ 10-mock-data.json (snapshot T18).</footer>
+
+<script>
+var CONTRACTORS = [{"id": "EPC-01", "name": "EPC Cảng & Bến — Liên danh Cảng Nghi Sơn", "package": "EPC-01", "zone": "Z1", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 86}, "stageGate": "Đủ điều kiện", "headcountPeak": 420, "ptwOpen": 18, "ptwOverdue": 1, "ncrOpen": 3, "ncrMajorOpen": 1, "recordableIncidentsYTD": 1, "scorecard": {"grade": "B", "score": 82, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "EPC-02", "name": "EPC Bồn chứa LNG & Tái hóa khí — Liên danh Bồn LNG", "package": "EPC-02", "zone": "Z2", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt có điều kiện (HSEIP)", "score": 74}, "stageGate": "Đạt có điều kiện", "headcountPeak": 560, "ptwOpen": 22, "ptwOverdue": 3, "ncrOpen": 6, "ncrMajorOpen": 2, "recordableIncidentsYTD": 2, "scorecard": {"grade": "C", "score": 84.95, "hardGateLocked": true}, "doNotUse": false, "suspended": false}, {"id": "EPC-03", "name": "EPC Nhà máy điện — Liên danh Điện Nghi Sơn", "package": "EPC-03", "zone": "Z3", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 81}, "stageGate": "Đủ điều kiện", "headcountPeak": 640, "ptwOpen": 20, "ptwOverdue": 2, "ncrOpen": 5, "ncrMajorOpen": 1, "recordableIncidentsYTD": 2, "scorecard": {"grade": "C", "score": 71, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "EPC-04", "name": "EPC Hạ tầng, Bãi tập kết & Văn phòng", "package": "EPC-04", "zone": "Z4", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 88}, "stageGate": "Đủ điều kiện", "headcountPeak": 380, "ptwOpen": 12, "ptwOverdue": 0, "ncrOpen": 2, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 84, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "EPC-05", "name": "EPC Khu lưu trú & Tiện ích", "package": "EPC-05", "zone": "Z5", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 92}, "stageGate": "Đủ điều kiện", "headcountPeak": 260, "ptwOpen": 6, "ptwOverdue": 0, "ncrOpen": 1, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "A", "score": 91, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-01", "name": "NTP Giàn giáo & Tiếp cận trên cao", "package": "EPC-03", "zone": "Z3", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 84}, "stageGate": "Đủ điều kiện", "headcountPeak": 55, "ptwOpen": 2, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 83, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-02", "name": "NTP Nâng hạ & Cẩu", "package": "EPC-02", "zone": "Z2", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt có điều kiện (HSEIP)", "score": 72}, "stageGate": "Đạt có điều kiện", "headcountPeak": 50, "ptwOpen": 2, "ptwOverdue": 1, "ncrOpen": 2, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "C", "score": 68, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-03", "name": "NTP Kết cấu thép", "package": "EPC-03", "zone": "Z3", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 80}, "stageGate": "Đủ điều kiện", "headcountPeak": 45, "ptwOpen": 1, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 79, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-04", "name": "NTP Ống & Hàn", "package": "EPC-02", "zone": "Z2", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 78}, "stageGate": "Đủ điều kiện", "headcountPeak": 42, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 77, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-05", "name": "NTP Điện & Thiết bị điện", "package": "EPC-03", "zone": "Z3", "mode": "Mode 1", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 85}, "stageGate": "Đủ điều kiện", "headcountPeak": 38, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 82, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-06", "name": "NTP Nạo vét & Thi công biển", "package": "EPC-01", "zone": "Z1", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 79}, "stageGate": "Đủ điều kiện", "headcountPeak": 35, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 78, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-07", "name": "NTP Sơn & Cách nhiệt", "package": "EPC-02", "zone": "Z2", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 76}, "stageGate": "Đủ điều kiện", "headcountPeak": 28, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 1, "ncrMajorOpen": 0, "recordableIncidentsYTD": 1, "scorecard": {"grade": "C", "score": 70, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-08", "name": "NTP Bê tông & Cốt thép", "package": "EPC-04", "zone": "Z4", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 82}, "stageGate": "Đủ điều kiện", "headcountPeak": 26, "ptwOpen": 1, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 80, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-09", "name": "NTP Cơ khí & Lắp máy", "package": "EPC-03", "zone": "Z3", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 81}, "stageGate": "Đủ điều kiện", "headcountPeak": 25, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 81, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-10", "name": "NTP Vận chuyển nội bộ", "package": "EPC-04", "zone": "Z4", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 77}, "stageGate": "Đủ điều kiện", "headcountPeak": 24, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "C", "score": 72, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-11", "name": "NTP PCCC & Thiết bị chữa cháy", "package": "EPC-05", "zone": "Z5", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 86}, "stageGate": "Đủ điều kiện", "headcountPeak": 22, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 84, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-12", "name": "NTP Cấp thoát nước & HVAC", "package": "EPC-04", "zone": "Z4", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 83}, "stageGate": "Đủ điều kiện", "headcountPeak": 22, "ptwOpen": 1, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 80, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-13", "name": "NTP Kiểm định không phá hủy (NDT)", "package": "EPC-02", "zone": "Z2", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 88}, "stageGate": "Đủ điều kiện", "headcountPeak": 20, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "A", "score": 90, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-14", "name": "NTP Đào đất & Nền móng", "package": "EPC-04", "zone": "Z4", "mode": "Mode 2", "lifecycle": "Tạm đình chỉ", "prequalification": {"status": "Đạt có điều kiện (HSEIP)", "score": 70}, "stageGate": "Đủ điều kiện", "headcountPeak": 20, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 1, "ncrMajorOpen": 1, "recordableIncidentsYTD": 0, "scorecard": {"grade": "C", "score": 64, "hardGateLocked": false}, "doNotUse": false, "suspended": true}, {"id": "NTP-15", "name": "NTP Bảo vệ & Kiểm soát ra vào", "package": "EPC-04", "zone": "Z4", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 80}, "stageGate": "Đủ điều kiện", "headcountPeak": 18, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 78, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-16", "name": "NTP Vệ sinh công nghiệp", "package": "EPC-05", "zone": "Z5", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 79}, "stageGate": "Đủ điều kiện", "headcountPeak": 18, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 76, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-17", "name": "NTP Lắp đặt bồn & Thiết bị áp lực", "package": "EPC-02", "zone": "Z2", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 75}, "stageGate": "Đủ điều kiện", "headcountPeak": 16, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 1, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "C", "score": 69, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-18", "name": "NTP Lắp đặt đường ống LNG", "package": "EPC-02", "zone": "Z2", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 83}, "stageGate": "Đủ điều kiện", "headcountPeak": 16, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 82, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-19", "name": "NTP Thử áp & Thử thủy lực", "package": "EPC-02", "zone": "Z2", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 87}, "stageGate": "Đủ điều kiện", "headcountPeak": 15, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "A", "score": 89, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-20", "name": "NTP Tự động hóa & Điều khiển", "package": "EPC-03", "zone": "Z3", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 84}, "stageGate": "Đủ điều kiện", "headcountPeak": 15, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 83, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-21", "name": "NTP Cọc & Xử lý nền", "package": "EPC-01", "zone": "Z1", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 78}, "stageGate": "Đủ điều kiện", "headcountPeak": 14, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 77, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-22", "name": "NTP San lấp & Mặt bằng", "package": "EPC-04", "zone": "Z4", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 76}, "stageGate": "Đủ điều kiện", "headcountPeak": 14, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "C", "score": 71, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-23", "name": "NTP Lặn & Công việc dưới nước", "package": "EPC-01", "zone": "Z1", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt có điều kiện (HSEIP)", "score": 71}, "stageGate": "Đạt có điều kiện", "headcountPeak": 13, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 1, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "C", "score": 66, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-24", "name": "NTP Chụp X-quang & Kiểm tra mối hàn", "package": "EPC-02", "zone": "Z2", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 85}, "stageGate": "Đủ điều kiện", "headcountPeak": 13, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 84, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-25", "name": "NTP Cung cấp giàn giáo (cho thuê)", "package": "EPC-03", "zone": "Z3", "mode": "Mode 3", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 81}, "stageGate": "Đủ điều kiện", "headcountPeak": 12, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 79, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-26", "name": "NTP Cung cấp thiết bị nâng (cho thuê)", "package": "EPC-02", "zone": "Z2", "mode": "Mode 3", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 80}, "stageGate": "Đủ điều kiện", "headcountPeak": 12, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 78, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-27", "name": "NTP Xây dựng nhà tạm & Lán trại", "package": "EPC-05", "zone": "Z5", "mode": "Mode 2", "lifecycle": "Tạm đình chỉ", "prequalification": {"status": "Hết hạn", "score": 76}, "stageGate": "Chưa đủ điều kiện", "headcountPeak": 11, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "C", "score": 65, "hardGateLocked": false}, "doNotUse": false, "suspended": true}, {"id": "NTP-28", "name": "NTP Cung ứng suất ăn công trường", "package": "EPC-05", "zone": "Z5", "mode": "Mode 3", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 82}, "stageGate": "Đủ điều kiện", "headcountPeak": 11, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 81, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-29", "name": "NTP Xử lý chất thải", "package": "EPC-04", "zone": "Z4", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 79}, "stageGate": "Đủ điều kiện", "headcountPeak": 10, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 77, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-30", "name": "NTP Quan trắc môi trường", "package": "EPC-04", "zone": "Z4", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 86}, "stageGate": "Đủ điều kiện", "headcountPeak": 10, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "A", "score": 88, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-31", "name": "NTP Vận chuyển biển & Sà lan", "package": "EPC-01", "zone": "Z1", "mode": "Mode 2", "lifecycle": "Đã đóng hợp đồng", "prequalification": {"status": "Không đạt", "score": 58}, "stageGate": "Từ chối", "headcountPeak": 9, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "D", "score": 52, "hardGateLocked": false}, "doNotUse": true, "suspended": false}, {"id": "NTP-32", "name": "NTP Lắp đặt thang máy & Thiết bị nâng người", "package": "EPC-03", "zone": "Z3", "mode": "Mode 2", "lifecycle": "Đang thi công", "prequalification": {"status": "Đạt", "score": 81}, "stageGate": "Đủ điều kiện", "headcountPeak": 9, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 80, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-33", "name": "NTP Cây xanh & Cảnh quan", "package": "EPC-05", "zone": "Z5", "mode": "Mode 2", "lifecycle": "Đang huy động", "prequalification": {"status": "Đạt", "score": 78}, "stageGate": "Chưa đủ điều kiện", "headcountPeak": 8, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 76, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-34", "name": "NTP Sơn phủ chống cháy", "package": "EPC-02", "zone": "Z2", "mode": "Mode 2", "lifecycle": "Đang huy động", "prequalification": {"status": "Đạt", "score": 80}, "stageGate": "Chưa đủ điều kiện", "headcountPeak": 8, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 79, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-35", "name": "NTP Lắp đặt hệ thống báo cháy", "package": "EPC-03", "zone": "Z3", "mode": "Mode 2", "lifecycle": "Đang huy động", "prequalification": {"status": "Đạt có điều kiện (HSEIP)", "score": 73}, "stageGate": "Đạt có điều kiện", "headcountPeak": 7, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "C", "score": 70, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-36", "name": "NTP Tháo dỡ & Hoàn trả mặt bằng", "package": "EPC-04", "zone": "Z4", "mode": "Mode 2", "lifecycle": "Đang rút quân", "prequalification": {"status": "Đạt", "score": 77}, "stageGate": "Đủ điều kiện", "headcountPeak": 7, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 75, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-37", "name": "NTP Dọn dẹp & Bàn giao khu vực", "package": "EPC-05", "zone": "Z5", "mode": "Mode 2", "lifecycle": "Đang rút quân", "prequalification": {"status": "Đạt", "score": 79}, "stageGate": "Đủ điều kiện", "headcountPeak": 6, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "B", "score": 78, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-38", "name": "NTP Cung cấp bê tông thương phẩm", "package": "EPC-04", "zone": "Z4", "mode": "Mode 3", "lifecycle": "Tiền kiểm", "prequalification": {"status": "Không đạt", "score": 55}, "stageGate": "Từ chối", "headcountPeak": 6, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "—", "score": 0, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-39", "name": "NTP Cung cấp vật liệu xây dựng", "package": "EPC-04", "zone": "Z4", "mode": "Mode 3", "lifecycle": "Tiền kiểm", "prequalification": {"status": "Đạt", "score": 82}, "stageGate": "Chưa đủ điều kiện", "headcountPeak": 5, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "—", "score": 0, "hardGateLocked": false}, "doNotUse": false, "suspended": false}, {"id": "NTP-40", "name": "NTP Cung cấp nhiên liệu & Dầu nhờn", "package": "EPC-04", "zone": "Z4", "mode": "Mode 3", "lifecycle": "Tiền kiểm", "prequalification": {"status": "Đạt", "score": 84}, "stageGate": "Chưa đủ điều kiện", "headcountPeak": 5, "ptwOpen": 0, "ptwOverdue": 0, "ncrOpen": 0, "ncrMajorOpen": 0, "recordableIncidentsYTD": 0, "scorecard": {"grade": "—", "score": 0, "hardGateLocked": false}, "doNotUse": false, "suspended": false}];
+function showScreen(id, btn){
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav.side button').forEach(function(b){ b.classList.remove('active'); });
+  if(btn) btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+function roleTab(id, btn){
+  var pane = document.getElementById(id);
+  var wrap = btn.parentElement.parentElement;
+  wrap.querySelectorAll('.rolepane').forEach(function(p){ p.classList.remove('active'); });
+  pane.classList.add('active');
+  btn.parentElement.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+}
+function gateTab(id, btn){
+  var pane = document.getElementById(id);
+  var wrap = btn.parentElement.parentElement;
+  wrap.querySelectorAll('.rolepane').forEach(function(p){ p.classList.remove('active'); });
+  pane.classList.add('active');
+  btn.parentElement.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+}
+function badge(t, k){ return '<span class="bd '+k+'">'+t+'</span>'; }
+function showPassport(id){
+  var c = null; for(var i=0;i<CONTRACTORS.length;i++){ if(CONTRACTORS[i].id===id){ c=CONTRACTORS[i]; break; } }
+  if(!c) return;
+  var kids = CONTRACTORS.filter(function(x){ return x.package===c.id && x.id!==c.id; });
+  var kidHtml = kids.length ? kids.map(function(k){ return '<span class="tag">'+k.id+' — '+k.name+'</span>'; }).join(' ') : '<span class="small">Không có nhà thầu phụ trực thuộc trong dữ liệu mẫu.</span>';
+  var lcK = {'Đang thi công':'ok','Tiền kiểm':'mut','Đang huy động':'warn','Đang rút quân':'warn','Tạm đình chỉ':'bad','Đã đóng hợp đồng':'mut'}[c.lifecycle]||'mut';
+  var pqK = c.prequalification.status==='Đạt'?'ok':(c.prequalification.status.indexOf('Không')===0||c.prequalification.status==='Hết hạn'?'bad':'warn');
+  var gK = c.stageGate==='Đủ điều kiện'?'ok':(c.stageGate==='Từ chối'?'bad':'warn');
+  var g = c.scorecard.grade;
+  var gK2 = g==='A'||g==='B'?'ok':(g==='C'?'warn':(g==='D'?'bad':'mut'));
+  var lock = c.scorecard.hardGateLocked ? ' <span class="bd bad">KHÓA CỨNG G-1 — hiển thị C</span>' : '';
+  var dnu = c.doNotUse ? ' <span class="bd bad">Do Not Use</span>' : '';
+  var sus = c.suspended ? ' <span class="bd bad">Tạm đình chỉ (G-3)</span>' : '';
+  document.getElementById('ppDetail').innerHTML =
+   '<div class="card"><h3>'+c.id+' — '+c.name+'</h3>'
+   +'<div class="steps"><span class="st">Tiền kiểm</span><span class="arr">→</span><span class="st">Đã phê duyệt tiền kiểm</span><span class="arr">→</span><span class="st">Đang huy động</span><span class="arr">→</span><span class="st">Đang thi công</span><span class="arr">→</span><span class="st">Đang rút quân</span><span class="arr">→</span><span class="st">Đã đóng hợp đồng</span></div>'
+   +'<table><tr><th>Gói thầu</th><th>Khu vực</th><th>Mode</th><th>Vòng đời</th><th>Tiền kiểm</th><th>Stage-Gate</th></tr>'
+   +'<tr><td>'+c.package+'</td><td>'+c.zone+'</td><td>'+c.mode+'</td><td>'+badge(c.lifecycle,lcK)+'</td><td>'+badge(c.prequalification.status,pqK)+' '+c.prequalification.score+'</td><td>'+badge(c.stageGate,gK)+'</td></tr></table>'
+   +'<h4>Nhân sự &amp; hiệu quả (GIẢ ĐỊNH)</h4>'
+   +'<table><tr><th>Lao động cao điểm</th><th>PTW mở (quá hạn)</th><th>NCR mở (Major)</th><th>Sự cố ghi nhận YTD</th><th>Scorecard</th></tr>'
+   +'<tr><td>'+c.headcountPeak+'</td><td>'+c.ptwOpen+' ('+c.ptwOverdue+')</td><td>'+c.ncrOpen+' ('+c.ncrMajorOpen+')</td><td>'+c.recordableIncidentsYTD+'</td><td>Điểm '+c.scorecard.score+' · Hạng '+badge(c.scorecard.grade,gK2)+lock+dnu+sus+'</td></tr></table>'
+   +'<h4>Cây thầu phụ (khai báo theo gói thầu — dữ liệu mẫu)</h4><p>'+kidHtml+'</p>'
+   +'<h4>Liên hệ &amp; nhân sự HSE chủ chốt</h4><p class="small">— Chưa có trong 10-mock-data.json — wireframe giữ chỗ: Giám đốc dự án EPC · Giám đốc HSSE công trường · PTW Coordinator · nhân sự HSE theo tỉ lệ 1:50/ca (0250 §5.6). Cần dữ liệu liên hệ thật để điền.</p>'
+   +'<button class="btn">Xuất hồ sơ 360° (PDF)</button> <button class="btn ghost">Mở thẻ điểm (màn hình 11)</button></div>';
+}
+if('scrollRestoration' in history){ history.scrollRestoration='manual'; }
+document.addEventListener('DOMContentLoaded', function(){ showPassport('EPC-02');
+  var h = location.hash.replace('#','');
+  if(h && document.getElementById(h)){
+    var btns = document.querySelectorAll('nav.side button');
+    var btn = null;
+    for(var i=0;i<btns.length;i++){ if((btns[i].getAttribute("onclick")||"").indexOf("'"+h+"'")>=0){ btn = btns[i]; break; } }
+    setTimeout(function(){ showScreen(h, btn); }, 80);
+  }
+});
+</script>
+
+</body>
+</html>
