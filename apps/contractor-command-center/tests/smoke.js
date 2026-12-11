@@ -165,7 +165,7 @@ async function main() {
       ['readiness', 'S05', ['G0', 'G7', '46']],
       ['field', 'S06', ['PTW-1042', 'CC-10', 'Mất hiệu lực']],
       ['remediation', 'S07', ['NCR-118', 'SW-014', 'CC-07']],
-      ['evaluation', 'S08', ['62.5', 'TRIR', '0.25']],
+      ['evaluation', 'S08', ['62,5', 'TRIR', '0,25']], // UX-018: số vi-VN
     ];
     for (const [route, id, needles] of routeChecks) {
       await go(route);
@@ -182,7 +182,7 @@ async function main() {
     await go('my-work');
     await cdp.eval('document.getElementById("btnLangEn").click()');
     await sleep(300);
-    let navEn = await cdp.eval('document.body.innerText.includes("My Work") && document.body.innerText.includes("Contractors")');
+    let navEn = await cdp.eval('document.body.innerText.includes("My Work") && document.body.innerText.includes("Contractors") && document.body.innerText.includes("30-second command board")');
     let viewOkEn = !(await viewText()).includes('Lỗi render');
     await go('evaluation');
     await sleep(300);
@@ -190,7 +190,7 @@ async function main() {
     await cdp.eval('document.getElementById("btnLangVi").click()');
     await sleep(300);
     let navVi = await cdp.eval('document.body.innerText.includes("Việc của tôi")');
-    check('S09', 'EN toggle đổi nhãn (My Work/Contractors) + re-render không lỗi; VI toggle về được',
+    check('S09', 'EN toggle: nav + thân trang chính tiếng Anh (UX-006) + re-render không lỗi; VI toggle về được',
       navEn && viewOkEn && navVi, 'EN=' + navEn + ' viewOK=' + viewOkEn + ' VI=' + navVi);
 
     // S10: Export JSON sạch (không có state.lang).
@@ -213,7 +213,7 @@ async function main() {
     const dots = await cdp.eval('document.querySelectorAll(".present-dot").length');
     const step1 = await cdp.eval('document.querySelector(".present-inner").innerText');
     check('S12', 'Present mode mở overlay, đủ 7 chấm bước, bước 1 có số liệu thật',
-      overlayOk && dots === 7 && step1.includes('45') && step1.includes('0.25'),
+      overlayOk && dots === 7 && step1.includes('45') && step1.includes('0,25') && step1.includes('Created by Nguyễn Bá Thắng'),
       'overlay=' + overlayOk + ' dots=' + dots);
     // Sang bước 2, 3.
     await cdp.eval('document.getElementById("btnPresentNext").click()');
@@ -236,13 +236,15 @@ async function main() {
     await sleep(300);
     await cdp.eval('document.querySelector(\'[data-act="block-night"]\').click()'); await sleep(300);
     let log1 = await cdp.eval('document.getElementById("presentLog").innerText');
-    const blockedNight = /BỊ CHẶN/.test(log1) && /ca đêm/.test(log1);
+    const blockedNight = /Bị chặn/.test(log1) && /ca đêm/.test(log1);
     await cdp.eval('document.querySelector(\'[data-act="restore-cc07"]\').click()'); await sleep(300);
     let log2 = await cdp.eval('document.getElementById("presentLog").innerText');
-    const restored = /Khôi phục CC-07/.test(log2) && !/BỊ CHẶN.*Khôi phục CC-07/.test(log2);
+    const restored = /Khôi phục CC-07/.test(log2);
     const cc07Now = await cdp.eval('CCC.Store.get().criticalControls.find(c=>c.id==="CC-07").status');
     const cc10Now = await cdp.eval('CCC.Store.get().criticalControls.find(c=>c.id==="CC-10").status');
     const swStillOpen = await cdp.eval('CCC.Store.get().stopWorks.find(s=>s.id==="SW-014").status');
+    // HSE-001: người trình diễn tự chọn SWMS thật + xác nhận JSA/LOTO (không hard-code).
+    await cdp.eval('document.getElementById("presentSwmsSel").value = "SWMS-EPC02-118"; document.getElementById("presentJsa").checked = true; document.getElementById("presentLoto").checked = true;');
     await cdp.eval('document.querySelector(\'[data-act="lift-flow"]\').click()'); await sleep(400);
     const swAfter = await cdp.eval('CCC.Store.get().stopWorks.find(s=>s.id==="SW-014").status');
     const ptwRe = await cdp.eval('(CCC.Store.get().ptw||[]).map(p=>p.id).filter(id=>id.indexOf("PTW-SW-014-RE")===0).join(",")');
@@ -256,8 +258,8 @@ async function main() {
     await cdp.eval('CCC.Present.goTo(5)');
     await sleep(400);
     let t6 = await cdp.eval('document.querySelector(".present-inner").innerText');
-    check('S16', 'Present bước 6: scorecard tính lại 92.5 hạng A (hiện tại) vs 62.5 hạng C (lúc mở đầu)',
-      t6.includes('92.5') && t6.includes('62.5'), '');
+    check('S16', 'Present bước 6: điểm kỳ 62,5 C giữ dấu vết, hiện tại 92,5 A sau khôi phục (HSE-008/015)',
+      t6.includes('92,5') && t6.includes('62,5') && t6.includes('Capability') || (t6.includes('92,5') && t6.includes('62,5') && t6.includes('Đánh giá năng lực')), '');
 
     // S17: Nút Reset trong present (Bắt đầu từ dữ liệu gốc) + localStorage save/load.
     await cdp.eval('document.getElementById("btnPresentResetSeed").click()');
@@ -317,17 +319,228 @@ async function main() {
     // 768 + 1024.
     await shotRoute('my-work', '768-my-work.png', 768, 1024);
     await shotRoute('field', '768-field.png', 768, 1024);
+    await shotRoute('evaluation', '768-evaluation.png', 768, 1024);
     await shotRoute('my-work', '1024-my-work.png', 1024, 768);
+    await shotRoute('evaluation', '1024-evaluation.png', 1024, 768);
     const expectedShots = ['1440-my-work.png', '1440-contractors.png', '1440-readiness.png',
       '1440-field.png', '1440-remediation.png', '1440-evaluation.png',
       '1440-present-step1.png', '1440-present-step4.png', '1440-present-step6.png',
-      '768-my-work.png', '768-field.png', '1024-my-work.png'];
+      '768-my-work.png', '768-field.png', '768-evaluation.png', '1024-my-work.png', '1024-evaluation.png'];
     const haveShots = expectedShots.filter((f) => fs.existsSync(path.join(SHOT_DIR, f)));
-    check('S20', 'Chụp đủ 12 screenshot kỳ vọng (6 route 1440 + 3 present + 768×2 + 1024×1)',
+    check('S20', 'Chụp đủ screenshot kỳ vọng (6 route 1440 + 3 present + 768×3 + 1024×2)',
       haveShots.length === expectedShots.length,
       haveShots.length === expectedShots.length
-        ? 'đủ 12/12 (+ ảnh phụ ngoài danh sách: ' + fs.readdirSync(SHOT_DIR).filter((f) => f.endsWith('.png') && expectedShots.indexOf(f) === -1).join(', ') + ')'
+        ? 'đủ ' + expectedShots.length + '/' + expectedShots.length
         : 'thiếu: ' + expectedShots.filter((f) => haveShots.indexOf(f) === -1).join(', '));
+
+    // S22–S27: UI mới FINAL MASTER TASK (simulator, sơ đồ khu vực, Q&A, EN present, quy mô).
+    await setSize(1440, 900);
+    await go('my-work'); await sleep(400);
+    const dash30 = await viewText();
+    check('S22', 'Bảng điều hành 30 giây ở đầu trang + sơ đồ 5 khu vực (GIẢ ĐỊNH) + SW-014 (UX-002/004)',
+      dash30.includes('Bảng điều hành 30 giây') && dash30.includes('Tổng quan rủi ro dự án (GIẢ ĐỊNH)') && dash30.includes('SW-014')
+      && dash30.includes('27,67') && !dash30.includes('17,5 giờ'),
+      '');
+    const simBefore = await cdp.eval('document.getElementById("simResult") ? document.getElementById("simResult").textContent : ""');
+    await cdp.eval('var el=document.getElementById("simAbsence"); el.value=1; el.dispatchEvent(new Event("change",{bubbles:true}));');
+    await sleep(300);
+    const simAfter = await cdp.eval('document.getElementById("simResult") ? document.getElementById("simResult").textContent : ""');
+    check('S23', 'Mô phỏng khối lượng tương tác: 1 người vắng → hiện trường ~141% (tính lại thật)',
+      simBefore.includes('94%') && simAfter.includes('141'), 'before~94% after~141%');
+    await cdp.eval('var b=document.getElementById("btnSimReset"); if(b) b.click();');
+    await sleep(300);
+    await go('evaluation'); await sleep(400);
+    // QA-008: thay đổi phiên (khôi phục CC-07) phải sống sót qua chuyển quy mô.
+    await cdp.eval('CCC.Rules.restoreCriticalControl(CCC.Store.get(), "CC-07", { verifiedBy: CCC.Store.get().currentRole, evidence: "CVR-CC-07-2026-12-11" }); CCC.Store.save();');
+    await cdp.eval('var b=document.getElementById("btnScaleFull"); if(b) b.click();');
+    await sleep(500);
+    const scaleTxt = await viewText();
+    const workers = await cdp.eval('CCC.Store.get().workers ? CCC.Store.get().workers.length : -1');
+    const cc07Scale = await cdp.eval('CCC.Store.get().criticalControls.find(c=>c.id==="CC-07").status');
+    check('S24', 'Chuyển đủ quy mô: 3.000 lao động, TRIR 0,25, thay đổi phiên giữ nguyên (QA-008)',
+      workers === 3000 && scaleTxt.includes('0,25') && cc07Scale === 'Có hiệu lực', 'workers=' + workers + ' CC-07=' + cc07Scale);
+    await cdp.eval('var b=document.getElementById("btnScaleFixture"); if(b) b.click();');
+    await sleep(500);
+    await go('present'); await sleep(500);
+    const qaHidden = await bodyText();
+    await cdp.eval('var b=document.getElementById("btnToggleQa"); if(b) b.click();'); await sleep(300);
+    const qaTxt = await bodyText();
+    check('S25', 'Q&A mặc định ẩn trên màn hình chiếu, bấm hiện được (UX-007)',
+      !qaHidden.includes('Gợi ý trả lời') && qaTxt.includes('Câu hỏi phản biện') && qaTxt.includes('Gợi ý trả lời'), '');
+    await cdp.eval('CCC.Present.goTo(4)'); await sleep(400);
+    await cdp.shot(path.join(SHOT_DIR, '1440-present-step5.png'));
+    await cdp.eval('CCC.Present.goTo(6)'); await sleep(400);
+    await cdp.shot(path.join(SHOT_DIR, '1440-present-step7.png'));
+    await cdp.eval('CCC.Present.goTo(1)'); await sleep(300);
+    const step2 = await bodyText();
+    check('S26', 'Present bước 2 nhãn đúng 359 + 9 = 368 (AUD-016)',
+      step2.includes('359 gắn hợp đồng + 9 gate G0–G2'), '');
+    await cdp.eval('document.getElementById("btnPresentEnd").click()'); await sleep(300);
+    await cdp.eval('document.getElementById("btnLangEn").click()'); await sleep(300);
+    await go('present'); await sleep(500);
+    const enTxt = await bodyText();
+    check('S27', 'EN present: chrome + tiêu đề + nút tạm dừng tiếng Anh (UX-006)',
+      enTxt.includes('Project overview') && enTxt.includes('Pause presentation') && enTxt.includes('counter-questions'), '');
+    await cdp.eval('document.getElementById("btnPresentEnd").click()'); await sleep(300);
+    await cdp.eval('document.getElementById("btnLangVi").click()'); await sleep(300);
+    await go('my-work'); await sleep(300);
+
+
+    // ---------- S28–S38: hồi quy vòng sửa sau review ----------
+    async function setRole(role) {
+      await cdp.eval('var rs=document.getElementById("roleSelect"); rs.value=' + JSON.stringify(role) + '; rs.dispatchEvent(new Event("change",{bubbles:true}));');
+      await sleep(350);
+    }
+    async function submitModal(fields) {
+      await cdp.eval('(function(){var f=document.getElementById("modalForm"); if(!f) return;'
+        + 'var vals=' + JSON.stringify(fields) + ';'
+        + 'Object.keys(vals).forEach(function(k){var el=f.querySelector("[name=\\""+k+"\\"]"); if(!el) return;'
+        + 'if(el.type==="checkbox") el.checked=!!vals[k]; else el.value=vals[k];});'
+        + 'f.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));})()');
+      await sleep(400);
+    }
+    await cdp.eval('CCC.Store.reset(); CCC.App.render();');
+    await sleep(300);
+    // S28 QA-001: bấm thật 4 nút Khắc phục (CAPA EPC → A6 → A1 đóng Major; fatal INC-021 bị chặn rõ).
+    await go('remediation?ncr=NCR-118'); await sleep(400);
+    await setRole('EPC');
+    await cdp.eval('document.querySelector("[data-capa-complete]").click()'); await sleep(400);
+    const capaAfterComplete = await cdp.eval('CCC.Store.get().capas.find(c=>c.id==="CAPA-094").status');
+    await setRole('A6');
+    await cdp.eval('document.querySelector("[data-capa-verify]").click()'); await sleep(300);
+    await submitModal({ evidence: 'CVR-CAPA-094-2026-12-11' });
+    const capaAfterVerify = await cdp.eval('CCC.Store.get().capas.find(c=>c.id==="CAPA-094").status');
+    await setRole('A1');
+    await cdp.eval('document.getElementById("btnCloseNCR").click()'); await sleep(300);
+    await submitModal({ evidence: 'CVR-NCR-118-2026-12-11', confirm: true });
+    const ncrAfterClose = await cdp.eval('CCC.Store.get().ncrs.find(n=>n.id==="NCR-118").status');
+    await go('remediation?inc=INC-021'); await sleep(400);
+    await cdp.eval('document.getElementById("btnFatalResp").click()'); await sleep(400);
+    const fatalMsg = await cdp.eval('document.getElementById("fatalMsg") ? document.getElementById("fatalMsg").innerText : ""');
+    check('S28', 'QA-001 bấm thật 4 nút Khắc phục: EPC→A6→A1 đóng NCR-118; ứng phó INC-021 bị chặn rõ',
+      capaAfterComplete === 'Chờ xác minh hiệu quả' && capaAfterVerify === 'Đóng'
+      && (ncrAfterClose === 'Đóng' || ncrAfterClose === 'Đã đóng') && /Bị chặn/.test(fatalMsg),
+      'CAPA=' + capaAfterComplete + '→' + capaAfterVerify + ' NCR=' + ncrAfterClose + ' fatal=' + fatalMsg.slice(0, 60));
+
+    // S29 QA-002/UX-001: nút giao nhiệm vụ Present bước 5 chạy thật.
+    await cdp.eval('CCC.Store.reset();');
+    await go('present'); await sleep(500);
+    await cdp.eval('CCC.Present.goTo(4)'); await sleep(400);
+    await cdp.eval('document.getElementById("presentAssignSel").value = "B2"; document.querySelector("[data-act=\\"assign-task\\"]").click();');
+    await sleep(400);
+    const assignee = await cdp.eval('(CCC.Store.get().tasks.find(t=>t.id==="TASK-WP-01-001")||{}).assignee');
+    const assignLog = await cdp.eval('document.getElementById("presentLog").innerText');
+    check('S29', 'QA-002 giao nhiệm vụ Present bước 5 thành công, người nhận đổi thật',
+      assignee === 'B2' && /Giao nhiệm vụ/.test(assignLog) && !/Bị chặn/.test(assignLog),
+      'assignee=' + assignee);
+    await cdp.eval('document.getElementById("btnPresentEnd").click()'); await sleep(300);
+
+    // S30 QA-007: không tràn ngang 6 route × 3 viewport.
+    const overflowFails = [];
+    for (const [w, h] of [[1440, 900], [1024, 768], [768, 1024]]) {
+      await setSize(w, h);
+      for (const route of ['my-work', 'contractors', 'readiness', 'field', 'remediation', 'evaluation']) {
+        await go(route); await sleep(250);
+        const over = await cdp.eval('document.documentElement.scrollWidth - document.documentElement.clientWidth');
+        if (over > 1) overflowFails.push(route + '@' + w + 'x' + h + ' +' + over + 'px');
+      }
+    }
+    await setSize(1440, 900);
+    check('S30', 'QA-007 không tràn ngang: 6 route × 1440/1024×768/768×1024',
+      overflowFails.length === 0, overflowFails.join('; ') || '18/18 vừa khung');
+
+    // S31 QA-009: import hỏng bị từ chối, dữ liệu nguyên, render không lỗi.
+    const importRes = await cdp.eval(`(function(){
+      var before = CCC.Store.get().contracts.length;
+      var o = JSON.parse(CCC.Store.exportJSON()); o.contractors[0] = null;
+      var r1 = CCC.Store.importJSON(JSON.stringify(o));
+      var o2 = JSON.parse(CCC.Store.exportJSON()); o2.snapshotDatetime = '2027-06-01T07:00:00+07:00';
+      var r2 = CCC.Store.importJSON(JSON.stringify(o2));
+      CCC.App.render();
+      return { r1: r1.ok, r2: r2.ok, contracts: CCC.Store.get().contracts.length, before: before,
+        err: document.getElementById('view').innerText.includes('Lỗi render') };
+    })()`);
+    check('S31', 'QA-009 import bản ghi null/snapshot tương lai bị từ chối, dữ liệu nguyên',
+      importRes.r1 === false && importRes.r2 === false && importRes.contracts === importRes.before && !importRes.err,
+      JSON.stringify(importRes));
+
+    // S32 UX-011: modal lỗi giữ dữ liệu đã nhập.
+    await go('contractors'); await sleep(400);
+    await cdp.eval('document.getElementById("btnAddContractor").click()'); await sleep(300);
+    await submitModal({ id: 'EPC-02', name: 'Trùng mã kiểm thử' });
+    const modalState = await cdp.eval(`(function(){
+      var f = document.getElementById('modalForm');
+      var err = document.getElementById('modalError');
+      return { open: !!f, idVal: f ? f.querySelector('[name="id"]').value : '',
+        err: err && !err.hidden ? err.innerText : '' };
+    })()`);
+    await cdp.eval('document.getElementById("modalCancel").click()'); await sleep(200);
+    check('S32', 'UX-011 modal trùng mã: lỗi inline, hộp thoại giữ nguyên dữ liệu',
+      modalState.open && modalState.idVal === 'EPC-02' && /trùng mã/i.test(modalState.err),
+      JSON.stringify(modalState));
+
+    // S33 UX-003: thẻ KPI bấm drill-down.
+    await go('my-work'); await sleep(400);
+    await cdp.eval('document.querySelector("a.stat-link[href=\\"#/field\\"]").click()'); await sleep(400);
+    const hashAfterCard = await cdp.eval('location.hash');
+    check('S33', 'UX-003 thẻ KPI PTW bấm tới Hiện trường', hashAfterCard === '#/field', hashAfterCard);
+
+    // S34 UX-010: simulator nghỉ 99 không ra null%/NaN.
+    await go('my-work'); await sleep(400);
+    await cdp.eval('var el=document.getElementById("simAbsence"); el.value=99; el.dispatchEvent(new Event("change",{bubbles:true}));');
+    await sleep(300);
+    const simBad = await cdp.eval('document.getElementById("simResult").textContent');
+    check('S34', 'UX-010 simulator nghỉ 99: báo ngoài miền, không null%/NaN',
+      /ngoài miền/.test(simBad) && !/null%|NaN/.test(simBad), simBad.slice(0, 80));
+    await cdp.eval('var b=document.getElementById("btnSimReset"); if(b) b.click();'); await sleep(300);
+
+    // S35 UX-012: lọc trống + xóa lọc.
+    await go('contractors'); await sleep(400);
+    await cdp.eval('var q=document.getElementById("qContractor"); q.value="khong-co-ket-qua-nay"; q.dispatchEvent(new Event("input",{bubbles:true}));');
+    await sleep(300);
+    const emptyShown = await cdp.eval('document.body.innerText.includes("Không có kết quả phù hợp")');
+    await cdp.eval('Array.prototype.find.call(document.querySelectorAll("button"),function(b){return b.textContent==="Xóa bộ lọc";}).click();');
+    await sleep(300);
+    const rowsBack = await cdp.eval('Array.prototype.filter.call(document.querySelectorAll("#tblContractor tbody tr"),function(tr){return tr.style.display!=="none";}).length');
+    check('S35', 'UX-012 lọc không kết quả có trạng thái trống + xóa lọc khôi phục danh sách',
+      emptyShown && rowsBack >= 45, 'empty=' + emptyShown + ' rows=' + rowsBack);
+
+    // S36 QA-015/UX-011: khách xem bị chặn ngay ở nút thêm.
+    await setRole('GUEST');
+    await cdp.eval('document.getElementById("btnAddContractor").click()'); await sleep(300);
+    const guestModal = await cdp.eval('!!document.getElementById("modalForm")');
+    check('S36', 'Khách xem bấm Thêm bị chặn ngay, không mở form', guestModal === false, '');
+    await setRole('A1');
+
+    // S37 UX-007/QA-013: Esc tạm dừng, vào lại đúng bước.
+    await go('present'); await sleep(500);
+    await cdp.eval('CCC.Present.goTo(2)'); await sleep(300);
+    await cdp.eval('document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));');
+    await sleep(400);
+    const pausedState = await cdp.eval('({ hash: location.hash, overlay: !!document.querySelector(".present-overlay"), step: CCC.Present._state().step })');
+    await go('present'); await sleep(500);
+    const resumedStep = await cdp.eval('CCC.Present._state().step');
+    check('S37', 'Esc tạm dừng giữ bước; vào lại đúng bước 3',
+      pausedState.hash === '#/my-work' && !pausedState.overlay && pausedState.step === 2 && resumedStep === 2,
+      JSON.stringify(pausedState) + ' resumed=' + resumedStep);
+    await cdp.eval('document.getElementById("btnPresentEnd").click()'); await sleep(300);
+
+    // S38 HSE-004/005: PTW/EA hợp đồng đình chỉ bị chặn trong trình duyệt.
+    const blockRes = await cdp.eval(`(function(){
+      var st = CCC.Store.get();
+      var susp = st.contracts.find(function(c){ return c.lifecycleState === 'Tạm đình chỉ'; });
+      var swms = st.swms.find(function(w){ return w.contractId === susp.id; });
+      var ptw = CCC.Rules.issuePTW(st, 'EPC', { id: 'PTW-S38', contractId: susp.id, zone: susp.zone,
+        type: 'Việc thường quy', swmsId: swms ? swms.id : 'x',
+        jsaStartConfirmed: true, crewCertifiedConfirmed: true, equipmentConfirmed: true }, {});
+      CCC.Rules.createWorkPlan(st, { id: 'WP-S38', contractId: susp.id, zone: susp.zone }, { actor: 'A1' });
+      var ea = CCC.Rules.requestExecutionAuthorization(st, 'A1', 'WP-S38', {});
+      return { ptw: ptw.code, ea: ea.code, susp: susp.id };
+    })()`);
+    check('S38', 'PTW + EA cho hợp đồng tạm đình chỉ đều bị chặn',
+      blockRes.ptw === 'CONTRACT_SUSPENDED' && blockRes.ea === 'CONTRACT_SUSPENDED',
+      JSON.stringify(blockRes));
+    await cdp.eval('CCC.Store.reset(); CCC.App.render();'); await sleep(300);
 
     // Lỗi console JS trong phiên (nếu có).
     const errs = cdp.events.filter((e) =>

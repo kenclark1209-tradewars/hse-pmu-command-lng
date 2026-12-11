@@ -9,16 +9,48 @@ Vanilla JS, không build step, không npm dep, không URL ngoài.
 
 ## Cách chạy
 
+Chạy **offline hoàn toàn**, không cần mạng/tài khoản/cài đặt:
+
 ```bash
+# Từ gói ZIP bàn giao: giải nén contractor-command-center-demo.zip
 # Cách 1: mở trực tiếp file index.html bằng trình duyệt
 # Cách 2: server local (khuyên dùng — tránh lỗi file:// với một số trình duyệt)
-cd ~/workspace/.scratch-hse-cmd/ccc-demo
+cd <thư-mục-demo-đã-giải-nén>
 python3 -m http.server 8000
 # mở http://localhost:8000/
 ```
 
+## Hướng dẫn sử dụng ngắn
+
+- **6 nhóm nghiệp vụ** (sidebar): Việc của tôi (dashboard Trưởng ban) · Nhà thầu
+  (Passport 360°) · Sẵn sàng (tiền kiểm, Stage-Gate G0–G7) · Hiện trường
+  (PTW/SIMOPS/kiểm soát trọng yếu) · Khắc phục (sự cố/NCR/CAPA/Stop Work) ·
+  Đánh giá (KPI/Scorecard/xếp hạng).
+- **Present Mode:** nút **▶ Bắt đầu trình diễn** — 7 bước, ←/→ chuyển bước,
+  Esc tạm dừng giữ bước. Kịch bản luyện tập: `PRESENT-SCRIPT.md`. Phương án mở
+  trên iPad (chưa triển khai): `IPAD-PREVIEW-PLAN.md`.
+- **Reset Demo** (thanh trên cùng): về dữ liệu giả lập gốc, xóa thay đổi phiên.
+- **Export/Import:** Export tải JSON dữ liệu hiện tại + nhật ký thao tác;
+  Import nạp lại JSON đã Export từ demo này (file hỏng bị từ chối, dữ liệu
+  hiện tại giữ nguyên).
+- **Mô phỏng vai trò** (thanh trên cùng: A1–A4, A6–A10, B1–B3, SEC, EPC, cấp
+  thẩm quyền hợp đồng, Giám đốc Dự án, khách xem): chỉ là **mô phỏng nghiệp
+  vụ để diễn từng phía, KHÔNG phải phân quyền thật** — không đăng nhập, ai mở
+  demo cũng đổi vai được.
+- **VI/EN:** nút VI/EN ở thanh trên cùng; EN dịch màn hình chính + trình diễn,
+  bản ghi giả lập giữ tiếng Việt.
+- **Dữ liệu:** toàn bộ là **giả lập**, lưu ở localStorage trên máy chạy demo,
+  không gửi đi đâu. Created by Nguyễn Bá Thắng.
+
 Dữ liệu lưu ở localStorage (`ccc-demo-v1`) trên máy chạy demo. Nút **Reset
-Demo** (hoặc “Bắt đầu từ dữ liệu gốc” trong trình diễn) reset về seed gốc.
+Demo** reset về dữ liệu gốc. Trong trình diễn: Esc = tạm dừng giữ bước,
+Q&A mặc định ẩn (nút hiện/ẩn), hai nút reset phân biệt "Diễn lại từ đầu" và
+"Khôi phục dữ liệu gốc (giữ bước)". Vai trò mô phỏng gồm A1–A4, A6–A10,
+B1–B3, SEC, EPC (PTW Coordinator phía nhà thầu — Mode 2: EPC cấp PTW, A4 kiểm
+chứng), cấp thẩm quyền hợp đồng, Giám đốc Dự án, khách xem. EN dịch nội dung
+màn hình chính + trình diễn; bản ghi giả lập giữ tiếng Việt (ghi rõ trên
+thanh trên cùng). Chuyển dữ liệu đủ quy mô chỉ thay quần thể lao động, giữ
+mọi thay đổi của phiên.
 
 ## Cấu trúc file
 
@@ -36,6 +68,8 @@ Demo** (hoặc “Bắt đầu từ dữ liệu gốc” trong trình diễn) re
 | `tests/test-kpi-rules.js` | Test không dep — chạy `node tests/test-kpi-rules.js` |
 | `tests/smoke.js` | Smoke test trình duyệt headless (CDP, không dep) — chạy `node tests/smoke.js` |
 | `tests/TEST-REPORT.md` | Kết quả kiểm thử từng ca (PASS/FAIL/BLOCKED/NOT RUN + số liệu thật) |
+| `PRESENT-SCRIPT.md` | Kịch bản trình diễn 5–7 phút trích từ `js/present.js` (lời thoại, thao tác, Q&A) |
+| `IPAD-PREVIEW-PLAN.md` | Phương án mở demo trên iPad — CHƯA triển khai, chỉ làm khi Owner cho phép |
 | `BACKLOG.md` | Mục dời sau khi nhận việc + điểm mở (trend tháng, SIMOPS, ERW, ngưỡng workload, 45 hợp đồng chờ tính lại) |
 | `tools/gen-seed.py` + `tools/seed-template.js` | Sinh lại `js/seed.js` từ template + 2 file JSON nguồn |
 
@@ -47,7 +81,7 @@ Thứ tự script tags: `seed.js` → `store.js` → `kpi.js` → `rules.js` →
 
 Bấm **▶ Bắt đầu trình diễn** (hoặc `#/present`). Overlay toàn màn hình, có
 thanh tiến độ 7 bước (bấm vào từng chấm để nhảy bước), phím ←/→ để chuyển
-bước, Esc để thoát. Mỗi bước có 1 câu “nói gì” (~30–45 giây) + nội dung trực
+bước, Esc để tạm dừng giữ bước (vào lại đúng bước). Mỗi bước có 1 câu “nói gì” (~30–45 giây) + nội dung trực
 quan tính lại từ state hiện tại.
 
 1. **Tổng quan dự án** — 45 pháp nhân / 46 hợp đồng / 3.000 lao động cao điểm,
@@ -64,16 +98,16 @@ quan tính lại từ state hiện tại.
    phục → bị chặn; khôi phục CC-07 (cần verifiedBy + bằng chứng); chạy 4 bước
    gỡ Stop Work SW-014 (an toàn → gỡ dừng → cấp lại PTW → thực hiện lại).
    Khôi phục CC **không tự gỡ** lệnh dừng nào; CC-10 vẫn mất hiệu lực.
-6. **Đánh giá bằng Scorecard** — 4 đầu ra độc lập; EPC-02 lúc mở đầu 62,5
+6. **Đánh giá bằng Scorecard** — 5 đầu ra độc lập; EPC-02 lúc mở đầu 62,5
    hạng C; sau khi khôi phục CC-07 ở bước 5, scorecard tính lại ngay trong
    buổi diễn (nhóm CC 30% từ 0đ lên 100đ).
 7. **Bộ máy HSSE 12 người + dự phòng** — cơ cấu V4-A, workload B1/B2/B3/A10
    (file 12), stress test (1 người nghỉ 141%, 1 nghỉ + 1 sự cố 282%),
    phương án standby.
 
-Nút trong trình diễn: **↺ Bắt đầu từ dữ liệu gốc** (reset về seed + về bước
-1 — để diễn lặp lại được), **Khôi phục dữ liệu demo** (reset về seed, giữ
-nguyên bước hiện tại), **✕ Kết thúc trình diễn** (về dashboard).
+Nút trong trình diễn: **⏸ Tạm dừng trình diễn** (về dashboard, vào lại đúng
+bước), **↺ Diễn lại từ đầu (xóa thay đổi, về bước 1)**, **Khôi phục dữ liệu
+gốc (giữ bước)**, **✕ Kết thúc trình diễn** (về dashboard).
 
 ## Quy tắc đã chốt trong code
 
@@ -100,13 +134,13 @@ nguyên bước hiện tại), **✕ Kết thúc trình diễn** (về dashboard
   bản). Scorecard KHÔNG tự đình chỉ hợp đồng.
 - **Adoption p (RR-06)** = toàn bộ giao dịch qua portal / tổng giao dịch
   (18/20 = 0,90).
-- **RR-01**: gates độc lập theo từng hợp đồng (46×8 = 368; G0–G2 trước khi ký
+- **RR-01**: gates độc lập theo từng hợp đồng (368 gate đã đánh giá = 359 gắn hợp đồng + 9 gate G0–G2 trước khi ký
   có `contractId` null); tạo WorkPlan được khi gate chưa đạt, chỉ
   ExecutionAuthorization bị chặn.
 - **Workload B1/B2/B3/A10 (file 12, V1.1)**: năng lực kế hoạch 32h/tuần/người
   (ASSUMPTION v4-review); nhóm hiện trường 95,25h → 99,2% trước, 90,25h →
   ~94% sau công cụ (74,25h kiểm chứng/tuần tra không giảm được); A10 31h →
-  97% trước, 17,5h → 55% sau. Ngưỡng: ≤75% thoải mái, 76–90% cao chấp nhận
+  97% trước, 27,67h → 86,5% sau (100 giao dịch/tuần, portal 90%, lỗi 11,11%). Ngưỡng: ≤75% thoải mái, 76–90% cao chấp nhận
   được, 91–100% sát trần, >100% quá tải. Stress test: 1 người nghỉ 141%,
   1 nghỉ + 1 sự cố 282%. A6 baseline 24h/27h (X6 báo cáo cả hai; 3h chênh
   chưa giải trình).
@@ -132,11 +166,12 @@ nguyên bước hiện tại), **✕ Kết thúc trình diễn** (về dashboard
 ## Test
 
 ```bash
-node tests/test-kpi-rules.js   # 68/68 PASS (KPI + Rules, không dep)
-node tests/smoke.js            # smoke test trình duyệt headless (CDP, không dep):
-                               # 6 route render, số liệu thật, EN toggle,
-                               # present 7 bước, Reset/Export, localStorage;
-                               # chụp screenshot vào tests/screenshots/
+node tests/test-kpi-rules.js   # 212/212 PASS (KPI + Rules + hồi quy vòng sửa sau review, không dep)
+node tests/smoke.js            # 38/38 PASS — smoke trình duyệt headless (CDP, không dep):
+                               # 6 route × 3 viewport không tràn ngang, EN thân trang,
+                               # present 7 bước + tạm dừng/resume + Q&A ẩn/hiện,
+                               # bấm thật nút Khắc phục/giao việc, import hỏng,
+                               # Reset/Export, localStorage, screenshot tests/screenshots/
 ```
 
 Kết quả chi tiết từng ca: `tests/TEST-REPORT.md`.

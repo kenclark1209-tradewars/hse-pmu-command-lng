@@ -35,11 +35,14 @@
 
   function navCounts() {
     var st = state();
-    var set = function (id, n, okWhenZero) {
+    // UX-024: badge trung tính mặc định; đỏ chỉ khi có cảnh báo thật.
+    var set = function (id, n, alert, title) {
       var el = document.getElementById(id);
       if (!el) return;
       el.textContent = (n > 0) ? String(n) : '';
-      el.classList.toggle('ok', !!okWhenZero && n === 0);
+      el.classList.toggle('alert', !!alert && n > 0);
+      el.classList.toggle('ok', !alert && n > 0);
+      if (title) { el.title = title; el.setAttribute('aria-label', title); }
     };
     if (!st) return;
     var arr = function (k) { return (st[k] && st[k].slice) ? st[k] : []; };
@@ -54,7 +57,7 @@
       if (window.CCC && CCC.KPI) {
         ['overduePTW', 'overdueNCR'].forEach(function (fnName) {
           if (!CCC.KPI[fnName]) return;
-          var r = CCC.KPI[fnName](st, new Date());
+          var r = CCC.KPI[fnName](st, (window.CCC && CCC.Clock) ? CCC.Clock.now(st) : undefined); // AUD-001: badge nav tính theo snapshot, không theo giờ máy
           overdue += Array.isArray(r) ? r.length : ((r && (r.count !== undefined ? r.count : (r.items || []).length)) || 0);
         });
       }
@@ -62,17 +65,28 @@
     var decisions = sws.filter(isOpen).length
       + ccs.filter(function (c) { return /mat hieu luc/.test(norm(c.status || '')); }).length
       + ncrs.filter(function (n) { return /major/i.test(String(n.level || n.severity || '')) && isOpen(n); }).length;
-    set('count-my-work', decisions);
-    set('count-contractors', arr('contractors').length);
-    set('count-readiness', arr('contracts').filter(function (c) { return !/du dieu kien/.test(norm(c.stageGateState || c.gateState || '')); }).length);
-    set('count-field', ptws.filter(isOpen).length + ccs.filter(function (c) { var s = norm(c.status || ''); return !/hieu luc/.test(s) || /suy giam|mat|het/.test(s); }).length);
-    set('count-remediation', incs.filter(isOpen).length + ncrs.filter(isOpen).length + sws.filter(isOpen).length);
-    var el = document.getElementById('count-evaluation');
-    if (el) el.textContent = '';
+    var openSw = sws.filter(isOpen).length;
+    var badCc = ccs.filter(function (c) { return /mat hieu luc/.test(norm(c.status || '')); }).length;
+    set('count-my-work', decisions, openSw + badCc > 0, decisions + ' việc cần quyết định (Stop Work mở + CC mất hiệu lực + NCR Major mở)');
+    set('count-contractors', arr('contractors').length, false, arr('contractors').length + ' nhà thầu (GIẢ ĐỊNH)');
+    var notReady = arr('contracts').filter(function (c) { return !/du dieu kien/.test(norm(c.stageGateState || c.gateState || '')); }).length;
+    set('count-readiness', notReady, false, notReady + ' hợp đồng chưa đủ điều kiện Stage-Gate');
+    var openPtw = ptws.filter(isOpen).length;
+    set('count-field', openPtw, badCc > 0, openPtw + ' PTW đang mở' + (badCc ? ' · ' + badCc + ' kiểm soát trọng yếu mất hiệu lực' : ''));
+    var openRem = incs.filter(isOpen).length + ncrs.filter(isOpen).length + openSw;
+    set('count-remediation', openRem, openSw > 0, openRem + ' mục khắc phục đang mở (sự cố + NCR + Stop Work)');
+    var graded = 0;
+    try {
+      if (window.CCC && CCC.KPI && CCC.KPI.dashboard) {
+        var dash = CCC.KPI.dashboard(st, (window.CCC && CCC.Clock) ? CCC.Clock.now(st) : undefined);
+        graded = (dash.scorecards && dash.scorecards.graded) || 0;
+      }
+    } catch (e) {}
+    set('count-evaluation', graded, false, graded + ' hợp đồng đã có hạng scorecard (còn lại chưa đủ dữ liệu)');
     var foot = document.getElementById('footState');
     if (foot && st) {
-      foot.textContent = 'State v' + (st.version || '?') + ' · ' + arr('contractors').length
-        + ' nhà thầu · ' + arr('contracts').length + ' hợp đồng · audit log '
+      foot.textContent = 'Dữ liệu mô phỏng · ' + arr('contractors').length
+        + ' nhà thầu · ' + arr('contracts').length + ' hợp đồng · nhật ký thao tác '
         + (arr('auditLog').length) + ' mục';
     }
   }
@@ -95,8 +109,11 @@
       el.innerHTML = '<div class="notice warn"><b>Lỗi render route “' + current.route + '”:</b> '
         + String(err && err.message || err) + '</div>';
     }
+    if (window.CCC && CCC.I18N && CCC.I18N.translateDom) CCC.I18N.translateDom(el);
     navCounts();
-    window.scrollTo(0, 0);
+    // Chỉ cuộn về đầu khi đổi route; thao tác trong trang giữ vị trí cuộn.
+    if (render._lastRoute !== current.route) window.scrollTo(0, 0);
+    render._lastRoute = current.route;
   }
 
   function renderPresent(el) {
@@ -112,7 +129,7 @@
       + '<div class="panel"><h3>Các bước trình diễn dự kiến (theo thiết kế V1.1)</h3>'
       + '<ol><li>Bối cảnh dự án + cơ cấu 12 người V4-A</li><li>Passport 360° nhà thầu</li>'
       + '<li>Stage-Gate G0–G7: lập kế hoạch vs cho phép bắt đầu</li><li>Hiện trường: PTW, SIMOPS, kiểm soát trọng yếu</li>'
-      + '<li>Khắc phục: sự cố → NCR → CAPA → Stop Work</li><li>Scorecard 4 đầu ra độc lập + xếp hạng</li>'
+      + '<li>Khắc phục: sự cố → NCR → CAPA → Stop Work</li><li>Scorecard 5 đầu ra độc lập + xếp hạng</li>'
       + '<li>Kết luận + đề xuất cải thiện</li></ol></div>';
   }
 
@@ -134,6 +151,27 @@
       if (s && s.save) { try { s.save(); } catch (e) {} }
     }
     render();
+    // UX-023: phản hồi nhìn thấy khi đổi vai.
+    var labels = { A1: 'Trưởng ban HSSE — quyết gỡ Stop Work, EA có điều kiện, đóng NCR Major',
+      A2: 'Phó Trưởng ban — gỡ Stop Work khi có ủy quyền', A3: 'Quản lý xây dựng',
+      A4: 'Control of Work — kiểm chứng SIMOPS/PTW, không cấp PTW thay EPC',
+      A6: 'Assurance Lead — xác minh CAPA, đề xuất Do Not Use', A7: 'Môi trường',
+      A8: 'Ứng cứu khẩn cấp — quyết điểm thiếu hụt ứng cứu', A9: 'Đào tạo & Năng lực',
+      A10: 'Hồ sơ & Dữ liệu', B1: 'Trưởng khu LNG (Z2/Z4)', B2: 'Trưởng khu Nhà máy điện (Z3/Z4)',
+      B3: 'Trưởng khu Biển (Z1/Z5)', SEC: 'An ninh (ngoài biên chế)',
+      EPC: 'PTW Coordinator phía nhà thầu — cấp PTW, đánh dấu CAPA hoàn thành',
+      'contract-authority': 'Cấp có thẩm quyền hợp đồng — quyết Do Not Use',
+      'GĐDA': 'Giám đốc Dự án — quyết Do Not Use', GUEST: 'Khách xem — chỉ đọc' };
+    var toast = document.getElementById('roleToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'roleToast'; toast.className = 'role-toast'; toast.setAttribute('role', 'status');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = 'Đang mô phỏng vai ' + role + ' — ' + (labels[role] || '');
+    toast.classList.add('show');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(function () { toast.classList.remove('show'); }, 3500);
   }
 
   function bindChrome() {
@@ -154,7 +192,9 @@
       var blob = new Blob([text], { type: 'application/json' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'ccc-demo-export-' + new Date().toISOString().slice(0, 10) + '.json';
+      var st = state();
+      var day = (window.CCC && CCC.Clock && st) ? CCC.Clock.dayStr(st) : '2026-12-11';
+      a.download = 'ccc-demo-export-' + day + '.json';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
       if (s && s.log) { try { s.log('export', {}); } catch (e) {} }
@@ -172,10 +212,11 @@
           try {
             var res = (s && s.importJSON) ? s.importJSON(String(r.result)) : null;
             // Store thật trả {ok:false, error} thay vì throw.
-            if (res && res.ok === false) { alert('Import lỗi: ' + (res.error || 'dữ liệu không hợp lệ')); return; }
-            if (!res) throw new Error('Store.importJSON chưa có');
+            if (res && res.ok === false) { alert(res.error || 'File không hợp lệ. Dữ liệu hiện tại còn nguyên.'); return; }
+            if (!res) throw new Error('chưa nạp được');
             render();
-          } catch (e) { alert('Import lỗi: ' + e.message); }
+            alert('Đã nạp dữ liệu từ file (' + res.contracts + ' hợp đồng, ' + res.workers + ' lao động).');
+          } catch (e) { alert('Không nạp được file. Hãy chọn file JSON đã Export từ demo này. Dữ liệu hiện tại còn nguyên.'); }
         };
         r.readAsText(f);
         fi.value = '';

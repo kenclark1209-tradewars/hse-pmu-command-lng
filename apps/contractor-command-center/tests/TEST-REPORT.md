@@ -1,89 +1,85 @@
-# TEST REPORT — Contractor Command Center DEMO (tích hợp + Present Mode)
+# TEST-REPORT — Contractor Command Center Demo
 
-Ngày chạy: **11/12/2026**. Môi trường: Chromium headless
-`~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome`, server local tạm
-`python3 -m http.server` (dọn sau mỗi lần chạy). Không ghi PASS cho ca chưa chạy.
+Báo cáo duy nhất, kết quả chạy thật ngày **11/12/2026** (vòng sửa sau review
+HSE/QA/UX). Bản cũ tự mâu thuẫn (68/21 ở nửa đầu, 130/27 ở cuối) đã bị thay thế.
 
-## 1. Test KPI + Rules (không dep)
+- Thời điểm mô phỏng: 11/12/2026 07:00 +07. Dữ liệu GIẢ ĐỊNH: 45 nhà thầu,
+  46 hợp đồng, 3.000 lao động cao điểm, 5 khu vực Z1–Z5.
+- Môi trường: Node (unit), Chromium headless
+  `~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome` qua CDP (smoke),
+  server `python3 -m http.server` local. Viewport: 1440×900, 1024×768, 768×1024.
+- Lệnh: `node tests/test-kpi-rules.js` · `node tests/smoke.js`
 
-Lệnh: `node tests/test-kpi-rules.js`
+## Tổng kết
 
-| Ca | Kết quả | Số liệu thật |
-|---|---|---|
-| 68 checks KPI/Rules (scorecard, overdue PTW/NCR, Stop Work 4 bước, khôi phục CC, tần suất xác minh, Do Not Use, RR-01, Store) | **PASS 68 / FAIL 0** | Scorecard EPC-02 = 62,5 hạng C; PTW quá hạn = 8 (gồm PTW-1042); NCR quá due = 5 (gồm NCR-098) |
+| Bộ test | PASS | FAIL | BLOCKED | NOT RUN |
+|---|---|---|---|---|
+| Unit (`test-kpi-rules.js`) | 212 | 0 | 0 | 0 |
+| Smoke UI (`smoke.js`, S01–S38) | 38 | 0 | 0 | 0 |
+| Thiết bị iPad thật | — | — | — | 1 (giới hạn dưới) |
 
-## 2. Smoke test trình duyệt headless (CDP, không dep)
+NOT RUN duy nhất: **iPad thật** — không có thiết bị; chỉ kiểm chứng viewport
+giả lập 1024×768 và 768×1024 (tràn ngang, touch target ≥44px qua CSS).
+Viewport giả lập không thay thế kiểm chứng cảm ứng/hiệu năng trên thiết bị thật.
 
-Lệnh: `node tests/smoke.js` — chạy thật 11/12/2026, lần cuối **PASS 21 / FAIL 0 / BLOCKED 0**.
+## Unit — 212 checks (130 gốc + 2 cập nhật kỳ vọng + 80 hồi quy section R)
 
-| ID | Ca kiểm tra | Kết quả | Kết quả thật |
-|---|---|---|---|
-| S01 | App load: #view render nội dung | PASS | view có nội dung sau navigate |
-| S02 | Không có "Lỗi render" ở my-work | PASS | — |
-| S03 | Route #/my-work render + số liệu thật | PASS | đủ: 45, 85, SW-014 |
-| S04 | Route #/contractors render + số liệu thật | PASS | đủ: EPC-02, 45, HĐ-EPC-02-2026 |
-| S05 | Route #/readiness render + số liệu thật | PASS | đủ: G0, G7, 46 |
-| S06 | Route #/field render + số liệu thật | PASS | đủ: PTW-1042, CC-10, Mất hiệu lực |
-| S07 | Route #/remediation render + số liệu thật | PASS | đủ: NCR-118, SW-014, CC-07 |
-| S08 | Route #/evaluation render + số liệu thật | PASS | đủ: 62.5, TRIR, 0.25 |
-| S09 | EN toggle đổi nhãn + re-render không lỗi; VI toggle về được | PASS | EN=true (My Work/Contractors), viewOK=true, VI=true |
-| S10 | Export JSON: đúng version, không có khóa lang trong state | PASS | version=ccc-demo-v1, contracts=46, hasLang=false |
-| S11 | Nút Export bấm được (không throw) | PASS | — |
-| S12 | Present mode mở overlay, đủ 7 chấm bước, bước 1 có số liệu thật | PASS | overlay=true, dots=7, có 45 + 0.25 |
-| S13 | Present bước 2 (Stage-Gate) render | PASS | có G0, G7 |
-| S14 | Present bước 4: bấm qua 3 bước phát hiện | PASS | đủ CC-10/CC-07/CC-03 + Mất hiệu lực |
-| S15 | Bước 5: B1 ca đêm bị chặn; khôi phục CC-07 OK; SW-014 vẫn dừng sau khôi phục; 4 bước gỡ xong + cấp lại PTW | PASS | blockedNight=true, CC-07=Có hiệu lực, CC-10=Mất hiệu lực, SW sau khôi phục=Đang dừng, SW sau 4 bước=Đã gỡ, PTW cấp lại=PTW-SW-014-RE1 |
-| S16 | Bước 6: scorecard tính lại sau thay đổi | PASS | 92.5 hạng A (hiện tại) vs 62.5 hạng C (lúc mở đầu) |
-| S17 | Reset present về seed + localStorage lưu/tải lại sau reload | PASS | SW=Đang dừng, CC-07=Mất hiệu lực, ls=true, sau reload SW=Đang dừng |
-| S18 | Nút Reset Demo topbar hoạt động (confirm chấp nhận, state về seed) | PASS | SW=Đang dừng |
-| S19 | Kết thúc trình diễn: về #/my-work, overlay đóng | PASS | (đã sửa bug: `end` nhận MouseEvent làm `silent` nên không đổi hash — xem §4) |
-| S20 | Chụp đủ 12 screenshot kỳ vọng | PASS | đủ 12/12 (+ 3 ảnh phụ: workload, present-step5, present-step7) |
-| S21 | Không có JS exception / console.error trong phiên smoke | PASS | 0 lỗi |
+Nhóm gốc giữ nguyên: KPI/scorecard (5 hợp đồng có hạng, 41 chưa đủ dữ liệu,
+trọng số 30/25/15/15/15), TRIR 0,25 / LTIR 0,0833 không chấm hạng, PTW quá hạn
+8/85 gồm PTW-1042, NCR quá due 5 gồm NCR-098, gates 368 (359 gắn hợp đồng +
+9 G0–G2), Stop Work 4 bước, EA/G3 có điều kiện chỉ A1, import trùng ID,
+reset về dữ liệu gốc, quy mô đủ 3.000 lao động Σ giờ 4.800.000.
 
-Lịch sử chạy smoke: lần 1 **17/21** (S03/S04/S05 kỳ vọng sai + S19 bug thật);
-sau sửa, lần 2 **20/21** (S20 đếm tổng file thay vì 12 file kỳ vọng); lần 3
-**21/21**.
+Hồi quy section (R) theo ID: HSE-001 EPC cấp PTW/A4-A1 bị chặn · HSE-002
+canStart 36/46 theo G3 · HSE-003 eligibility đọc Stop Work · HSE-004/QA-003
+issuePTW chặn đình chỉ/đóng/Do Not Use/rút quân/SWMS sai/ERW/CC suy giảm/
+SIMOPS/expiry · HSE-005/QA-004 EA + 7 điều kiện G4 · HSE-006 CAPA EPC→A6→A1 ·
+HSE-007/QA-006 Do Not Use cần trigger/căn cứ, reject gỡ cờ · HSE-008/QA-012
+5 đầu ra, kỳ 62,5 C vs hiện tại 92,5 A · HSE-009/QA-010 NCR-098 6 ngày ·
+HSE-010 SIMOPS 162 cặp + xử lý đổi PTW thật · HSE-011 ERW hai bước ·
+HSE-012 fatal phạm vi liên quan, idempotent · HSE-013/UX-010 adoption theo
+cặp (p,e), tham số rác bị clamp + báo lỗi · QA-005 Stop Work cùng khu vực ·
+QA-009 import hỏng bị từ chối, dữ liệu nguyên · QA-014 phòng thủ Rules ·
+HSE-017 bằng chứng cấu trúc, khu vực phụ trách, CC-08 7 ngày · UX-018 số vi-VN.
 
-## 3. Screenshots (đã xem toàn bộ, `tests/screenshots/`)
+Kỳ vọng cũ đã cập nhật kèm lý do nghiệp vụ: ghi trong `BUILD-LOG.md`
+mục "Vòng sửa sau review".
 
-| File | Kích thước | Đã xem | Ghi chú |
-|---|---|---|---|
-| 1440-my-work.png | 1440×900 | ✓ | Tốt |
-| 1440-my-work-workload.png | 1440×900 | ✓ | Panel Workload mới: B1/B2/B3 95.25h·99% → 90.25h·94%, 100 mục; A10 31h·97% → 17.5h·55%, 23 mục (đã sửa min-width bảng) |
-| 1440-contractors.png | 1440×900 | ✓ | Tốt; EPC-02 hạng C, còn lại “—” (chưa đủ dữ liệu) |
-| 1440-readiness.png | 1440×900 | ✓ | Tốt |
-| 1440-field.png | 1440×900 | ✓ | Tốt |
-| 1440-remediation.png | 1440×900 | ✓ | Tốt (không phát hiện lỗi hiển thị) |
-| 1440-evaluation.png | 1440×900 | ✓ | Tốt; 62.5 hạng C, 45 chờ tính lại |
-| 1440-present-step1.png | 1440×900 | ✓ | Tốt |
-| 1440-present-step4.png | 1440×900 | ✓ | Tốt; đủ 3 bước phát hiện CC-10/CC-07/CC-03 |
-| 1440-present-step5.png | 1440×900 | ✓ | Tốt; sau mô phỏng SW-014 “Đã gỡ”, CC-07 “Có hiệu lực” |
-| 1440-present-step6.png | 1440×900 | ✓ | Tốt sau sửa cỡ chữ giá trị dài (“Tạm dừng có điều kiện” 20px thay vì 28px) |
-| 1440-present-step7.png | 1440×900 | ✓ | Tốt; bảng 12 người + SEC |
-| 768-my-work.png | 768×1024 | ✓ | Tốt; sidebar xếp lưới, không tràn |
-| 768-field.png | 768×1024 | ✓ | Tốt; bảng cuộn ngang, không tràn |
-| 1024-my-work.png | 1024×768 | ✓ | Tốt |
+## Smoke UI — 38 checks (S01–S38)
 
-## 4. Lỗi tìm thấy và đã sửa
+- S01–S08: app load + 6 route render số liệu thật (62,5 · TRIR 0,25).
+- S09/S27: EN thân trang chính + chrome Present; bản ghi giả lập giữ tiếng Việt.
+- S10–S11: Export JSON sạch, nút Export bấm được.
+- S12–S19: Present 7 bước; bước 5 B1 ca đêm bị chặn, khôi phục CC-07,
+  SW-014 vẫn dừng, chọn SWMS + JSA/LOTO rồi gỡ 4 bước + EPC cấp lại PTW;
+  bước 6 kỳ 62,5 C / hiện tại 92,5 A; Reset + localStorage sau reload.
+- S20: 14 screenshot kỳ vọng (6 route 1440 + present bước 1/4/6 +
+  768×3 + 1024×2); thêm step5/step7. Đã xem ảnh thật: không tràn, không vỡ
+  layout, bảng 30 giây ở đầu trang, A10 một số 27,67h·86,5%.
+- S21: không JS exception / console.error trong phiên.
+- S22–S26: bảng điều hành 30 giây + sơ đồ khu vực; simulator 94%→~141% khi
+  1 người vắng; chuyển quy mô 3.000 lao động giữ thay đổi phiên (QA-008);
+  Q&A mặc định ẩn, bấm hiện được; bước 2 đúng 359 + 9 = 368.
+- S28: bấm thật 4 nút Khắc phục (QA-001) — EPC hoàn thành CAPA-094 → A6 xác
+  minh → A1 đóng NCR-118; ứng phó INC-021 bị chặn rõ.
+- S29: giao nhiệm vụ Present bước 5 thành công, người nhận đổi thật (QA-002).
+- S30: không tràn ngang 6 route × 3 viewport, 18/18 vừa khung (QA-007).
+- S31: import bản ghi null/snapshot tương lai bị từ chối, dữ liệu nguyên (QA-009).
+- S32: modal trùng mã lỗi inline, giữ dữ liệu đã nhập (UX-011).
+- S33: thẻ KPI bấm drill-down tới Hiện trường (UX-003).
+- S34: simulator nghỉ 99 báo ngoài miền, không null%/NaN (UX-010).
+- S35: lọc không kết quả có trạng thái trống + xóa lọc (UX-012).
+- S36: khách xem bị chặn ngay ở nút Thêm (QA-015/UX-011).
+- S37: Esc tạm dừng giữ bước, vào lại đúng bước (UX-007/QA-013).
+- S38: PTW + EA cho hợp đồng tạm đình chỉ đều bị chặn (HSE-004/005).
 
-1. **Bug thật — nút “Kết thúc trình diễn” không đổi hash (S19).** `end` được
-   gắn trực tiếp làm click handler nên nhận MouseEvent làm tham số `silent`
-   (truthy) → overlay đóng nhưng hash vẫn `#/present`. Sửa: gắn qua
-   `function () { end(); }` trong `js/present.js`. Kiểm chứng lại: S19 PASS.
-2. **Hiển thị — giá trị dài ở bước 6 trình diễn** (“Tạm dừng có điều kiện”)
-   vỡ cỡ 28px. Sửa: `stat()` trong `js/present.js` hạ xuống 20px khi chuỗi
-   dài > 12 ký tự. Đã xem lại ảnh.
-3. **Hiển thị — bảng Workload bị ép hẹp** trong cột half-width ở my-work.
-   Sửa: `min-width:560px` cho bảng (cuộn ngang trong `.table-wrap`). Đã xem
-   lại ảnh.
-4. **Kỳ vọng test sai (không phải bug app)** — S03/S04/S05 lúc đầu đòi chuỗi
-   TRIR / 46 / 368 ở route không chứa chúng; đã sửa needle về đúng route
-   (TRIR 0.25 kiểm ở S08/S12, 62.5 ở S08/S16).
+Present chạy trọn 7 bước liên tục trong smoke (S12–S19, S25–S27, S29, S37)
+và chạy lại sau Reset (S17–S19): PASS.
 
-## 5. Chưa kiểm tra (NOT RUN — không ghi PASS)
+## Screenshot đã xem thật
 
-- Import JSON bằng file thật qua UI (chỉ kiểm `importJSON` ở mức unit trong
-  test-kpi-rules; chưa bấm nút Import chọn file trong smoke vì cần file picker).
-- Trình diễn bằng bàn phím (←/→/Esc) — code đã có, chưa chạy ca kiểm thử.
-- `generateFullScale()` trên trình duyệt (chỉ kiểm qua node; chưa nối nút
-  chuyển đổi vào UI — xem BACKLOG.md O-08).
+`tests/screenshots/`: 1440-my-work, 1440-contractors, 1440-readiness,
+1440-field, 1440-remediation, 1440-evaluation, 1440-present-step1/4/5/6/7,
+1024-my-work, 1024-evaluation, 768-my-work, 768-field, 768-evaluation.
+Kết luận xem ảnh: không tràn ngang, bảng 30 giây vừa màn hình đầu ở 1440 và
+iPad, số vi-VN nhất quán, badge đỏ chỉ nơi có cảnh báo thật.

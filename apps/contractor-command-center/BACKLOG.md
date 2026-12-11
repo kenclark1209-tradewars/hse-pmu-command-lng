@@ -28,14 +28,14 @@ Demo hiện tại: vanilla JS, không đăng nhập, không chi phí, chỉ dữ
 
 | # | Điểm mở | Hiện trạng trong demo | Điều kiện mở lại |
 |---|---|---|---|
-| O-01 | Xu hướng theo tháng (trend TRIR/NCR/PTW) | Seed không có dữ liệu theo kỳ → **không bịa trend**; view Đánh giá chỉ tổng hợp toàn bộ seed + ghi rõ. | Bổ sung dữ liệu theo kỳ vào seed (mỗi tháng 1 bản ghi KPI) rồi vẽ trend từ đó |
-| O-02 | Ma trận SIMOPS đầy đủ | Chưa có `state.simops`; view Hiện trường + bước 3 trình diễn chỉ **suy ra từ PTW đang mở theo khu vực** (ghi rõ “suy ra từ dữ liệu đang mở”) | Seed có ma trận tương tác công việc theo khu vực/ca + quy tắc xung đột |
-| O-03 | `state.emergencyReadiness` | Chưa có trong seed (diễn tập, thiết bị ứng cứu, ca trực, điểm tập kết); Emergency Readiness Workspace hiện **suy ra từ CC + Stop Work + sự cố đang mở** (ghi rõ trong view) | Bổ sung `emergencyReadiness` vào seed theo thiết kế ERW |
+| O-01 | Xu hướng theo tháng (trend TRIR/NCR/PTW) | **ĐÃ LÀM (FINAL MASTER TASK):** `KPI.monthlyTrends` tính chỉ từ bản ghi có ngày thật (2026-10/11/12) + ghi rõ phạm vi, không bịa kỳ. | Dữ liệu theo kỳ đầy đủ hơn khi vận hành thật |
+| O-02 | Ma trận SIMOPS đầy đủ | **ĐÃ LÀM:** `state.simops` (ca, 4 quy tắc xung đột, 3 tình huống đại diện có thao tác xử lý) + `KPI.simopsConflicts` tính cặp xung đột từ PTW đang mở. | Ma trận tương tác chi tiết theo loại việc khi có dữ liệu thật |
+| O-03 | `state.emergencyReadiness` | **ĐÃ LÀM:** seed có đội PCCC/cứu hộ/y tế, thiết bị, bao phủ 5 khu vực × 2 ca, diễn tập, 3 điểm thiếu hụt có hành động khắc phục (A8/A1). | Dữ liệu ứng cứu thật khi nhận việc |
 | O-04 | Ngưỡng workload chưa chốt | Năng lực 32h/tuần/người + ngưỡng 75/90/100% là **ASSUMPTION** kế thừa v4-review (file 12 §1.2); A6 baseline 24h/27h — **3h chênh chưa giải trình** (X6: báo cáo cả hai); mức giảm sau công cụ là ASSUMPTION, đo lại sau 3 tháng | Đo thực tế sau 3 tháng vận hành theo ngưỡng v4-review §10.2; v4-review đính chính 3h chênh của A6 |
-| O-05 | 45/46 hợp đồng “CHỜ TÍNH LẠI” | Chỉ **HĐ-EPC-02-2026** đủ dữ liệu 5/5 nhóm → có hạng (62,5 hạng C); 45 hợp đồng còn lại có ≥2 nhóm N/A nên **không công bố hạng** (đúng quy tắc file 09 §3.2) | Bổ sung dữ liệu verification / PTW đã đóng / NCR đã đóng / training cho từng hợp đồng trong seed |
+| O-05 | Hợp đồng “CHỜ TÍNH LẠI” | **ĐÃ LÀM MỘT PHẦN:** bổ sung dữ liệu giả lập nhất quán cho EPC-01/EPC-03/EPC-04/NTP-02 → 5 hợp đồng có hạng (A×2, B, C, D), 41 còn lại Insufficient Data (không sinh điểm giả). | Dữ liệu giao dịch đầy đủ cho 41 hợp đồng còn lại |
 | O-06 | Hạng ở bảng Nhà thầu | Lấy trực tiếp từ `KPI.scorecard` theo band V1.1 (A ≥90 · B ≥75 · C ≥60 · D <60); hợp đồng chưa đủ dữ liệu hiển thị “—” (không bịa hạng) | Cùng O-05 |
-| O-07 | Ngôn ngữ EN | EN chỉ dịch nhãn chrome (header/sidebar/footer/nút) qua `CCC.I18N`; nội dung nghiệp vụ trong views + kịch bản trình diễn giữ tiếng Việt (phỏng vấn bằng tiếng Việt) | Dịch toàn bộ chuỗi nghiệp vụ sang EN khi có yêu cầu trình diễn bằng tiếng Anh |
-| O-08 | Dữ liệu đủ quy mô | Fixture mặc định: 118 lao động mẫu / 370 WorkHoursRecord, samplingWeight đại diện ~4,8 triệu giờ — chỉ đủ kiểm thử công thức; `Seed.generateFullScale()` sinh 3.000 lao động nhưng chưa nối vào UI chuyển đổi | Nối nút chuyển fixture/full-scale vào UI (hiện chỉ gọi được từ console) + kiểm thử lại toàn bộ KPI trên full-scale |
+| O-07 | Ngôn ngữ EN | **ĐÃ MỞ RỘNG:** EN cho chrome/nav/nút chính + toàn bộ 7 bước trình diễn (tiêu đề, lời thuyết trình, câu hỏi phản biện + gợi ý trả lời). Nội dung bản ghi giả lập giữ tiếng Việt (ghi rõ phạm vi trong BUILD-LOG). | Dịch nội dung bản ghi khi có yêu cầu trình diễn EN toàn phần |
+| O-08 | Dữ liệu đủ quy mô | **ĐÃ LÀM:** nút chuyển fixture ↔ đủ quy mô (3.000 lao động) trong view Đánh giá; KPI tính lại ngay (smoke S24 kiểm chứng workers=3000, TRIR giữ 0,25). | — |
 
 ## 4. Đã xong trong demo (không backlog)
 

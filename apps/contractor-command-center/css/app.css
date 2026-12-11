@@ -209,3 +209,81 @@ body.present-open{overflow:hidden}
   .g2,.g3,.g4,.g5{grid-template-columns:1fr}
   .nav-item{flex-basis:100%}
 }
+
+/* ---------- vòng sửa sau review: tràn ngang, chạm, gập panel, modal ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+.content,.panel,.detail,.two-col>*,.grid>*,.view-head>div{min-width:0}
+.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table-wrap table{min-width:520px}
+.q7-table{min-width:0}
+.q7-panel{padding:12px 14px;margin-bottom:12px}
+.q7-table td{padding:6px 8px;font-size:14px}
+.q7-table td:first-child{width:210px}
+.decision-tag{display:inline-block;padding:1px 7px;border:1px solid var(--amber);border-radius:999px;
+  color:var(--amber);font-size:10.5px;font-weight:800;letter-spacing:.04em;vertical-align:middle;white-space:nowrap}
+.stat-link{display:block;color:var(--text)}
+.stat-link:hover{border-color:var(--amber);text-decoration:none}
+.stat-link:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.stat-go{color:var(--amber);font-weight:700;font-size:12px}
+.nav-count{background:#334155;color:#e2e8f0}
+.nav-count.alert{background:var(--red-bg);color:#fff}
+.nav-count.ok{background:#334155;color:#e2e8f0}
+.en-scope-note{color:var(--amber);font-size:12px;max-width:260px;line-height:1.3}
+.role-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);z-index:300;
+  background:var(--panel2);border:1px solid var(--amber);color:var(--text);border-radius:10px;
+  padding:10px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:92vw;text-align:center}
+.role-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.fold-panel,.alerts-fold{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  padding:12px 16px;margin-bottom:16px}
+.fold-panel summary,.alerts-fold summary{cursor:pointer;font-weight:700;font-size:15.5px;min-height:44px;
+  display:flex;align-items:center;gap:8px}
+.fold-body{margin-top:12px}
+.alerts-fold{padding:8px 14px;margin-bottom:12px}
+.alerts-fold summary{min-height:36px;font-size:14px}
+.modal-error{background:var(--red-bg);color:#fecaca;border:1px solid var(--red);border-radius:8px;
+  padding:10px 12px;margin-bottom:12px;font-size:14px}
+.req{color:var(--red);font-weight:800}
+.big-check{width:20px;height:20px;vertical-align:middle;accent-color:var(--amber)}
+.filter-count{white-space:nowrap}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:var(--amber)}
+th.sortable.sorted{color:var(--amber)}
+th.sortable[data-dir="asc"]::after{content:" ↑"}
+th.sortable[data-dir="desc"]::after{content:" ↓"}
+.empty-row td{text-align:center;color:var(--muted);padding:16px}
+.dec-link{display:inline-block;padding:4px 0}
+.present-nav{position:sticky;bottom:0;background:var(--bg);padding:12px 0;z-index:5}
+.present-footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 4px;border-top:1px solid var(--border)}
+.present-qa-toggle{margin:12px 0}
+.toolbar input[type=search]{min-width:120px}
+.toolbar select{min-width:110px}
+
+/* Mục tiêu chạm tối thiểu ~44px trên iPad (UX-015) */
+@media (max-width:1024px){
+  .btn,.btn-sm,.tab-btn,.nav-item,.lang-btn{min-height:44px}
+  .btn-sm{padding:8px 12px}
+  .present-dot{flex-basis:44px;width:44px;height:44px}
+  .dec-link{padding:10px 0}
+  .timeline li a{padding:6px 0;display:inline-block}
+  .topbar{gap:8px;padding:8px 12px}
+  .brand{flex-basis:260px}
+  .brand-sub{display:none}
+  .creator{font-size:11.5px}
+  .role-switch select{max-width:210px;min-height:44px}
+  input,select,textarea{min-height:44px}
+  .q7-table td:first-child{width:170px}
+}
+@media (max-width:768px){
+  .brand{flex-basis:200px}
+  .brand-text h1{font-size:15px}
+  .badge-demo{font-size:11px;padding:4px 8px}
+  .role-switch span{display:none}
+  .role-switch select{max-width:220px}
+  .top-actions{gap:6px}
+  .kv{grid-template-columns:110px 1fr}
+  .q7-table td:first-child{width:130px}
+  .q7-table td{font-size:13.5px;padding:5px 6px}
+  .present-top-actions .btn{flex:1 1 46%}
+  .present-nav .btn{flex:1 1 40%}
+  .present-nav .muted{order:3;flex-basis:100%;text-align:center}
+}

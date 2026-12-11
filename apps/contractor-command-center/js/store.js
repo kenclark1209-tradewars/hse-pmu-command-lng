@@ -74,46 +74,93 @@
     return JSON.stringify(get(), null, 2);
   }
 
-  // Import: validate version + cấu trúc tối thiểu, báo lỗi rõ nếu sai.
-  // KHÔNG tự sửa dữ liệu sai — trả {ok:false, error} để UI hiển thị.
+  // Import: kiểm tra đầy đủ TRƯỚC khi thay dữ liệu đang dùng — file hỏng bị
+  // từ chối với lý do tiếng Việt, dữ liệu hiện tại còn nguyên (QA-009).
+  var CORE_ARRAYS = ['contractors', 'contracts', 'workers', 'ptw', 'ncrs', 'criticalControls',
+    'gates', 'stopWorks', 'hsseTeam', 'swms', 'incidents', 'tasks', 'capas',
+    'verificationChecks', 'trainingRecords', 'workHoursRecords', 'contractHoursYTD',
+    'prequalifications', 'relationships', 'workPlans', 'executionAuthorizations'];
+  var ID_ARRAYS = ['contractors', 'contracts', 'workers', 'ptw', 'ncrs', 'criticalControls',
+    'stopWorks', 'incidents', 'tasks', 'capas', 'swms', 'workPlans'];
+  var VALID_ROLES = ['A1', 'A2', 'A3', 'A4', 'A6', 'A7', 'A8', 'A9', 'A10',
+    'B1', 'B2', 'B3', 'SEC', 'EPC', 'contract-authority', 'GĐDA', 'GUEST'];
+  var SNAPSHOT = '2026-12-11T07:00:00+07:00';
+
   function importJSON(text) {
     var o;
     try {
       o = JSON.parse(text);
     } catch (e) {
-      return { ok: false, error: 'JSON không hợp lệ: ' + e.message };
+      return { ok: false, error: 'File không phải JSON hợp lệ. Hãy chọn file đã xuất (Export) từ demo này. Dữ liệu hiện tại còn nguyên.' };
     }
-    if (!o || typeof o !== 'object') {
-      return { ok: false, error: 'Dữ liệu import phải là một object JSON.' };
+    if (!o || typeof o !== 'object' || Array.isArray(o)) {
+      return { ok: false, error: 'File import phải là dữ liệu demo dạng object JSON. Dữ liệu hiện tại còn nguyên.' };
     }
     if (o.version !== VERSION) {
-      return { ok: false, error: 'version không khớp: cần "' + VERSION + '", nhận "' + (o.version || '(thiếu)') + '".' };
+      return { ok: false, error: 'Phiên bản dữ liệu không khớp (cần bản demo hiện tại, nhận "' + (o.version || '(thiếu)') + '"). Hãy Export lại từ demo này rồi Import. Dữ liệu hiện tại còn nguyên.' };
     }
-    var missing = [];
-    if (!Array.isArray(o.contractors)) missing.push('contractors');
-    if (!Array.isArray(o.contracts)) missing.push('contracts');
-    if (!Array.isArray(o.workers)) missing.push('workers');
-    if (!Array.isArray(o.ptw)) missing.push('ptw');
-    if (!Array.isArray(o.ncrs)) missing.push('ncrs');
-    if (!Array.isArray(o.criticalControls)) missing.push('criticalControls');
+    var missing = CORE_ARRAYS.filter(function (k) { return !Array.isArray(o[k]); });
     if (missing.length) {
-      return { ok: false, error: 'Thiếu mảng bắt buộc: ' + missing.join(', ') + '.' };
+      return { ok: false, error: 'File thiếu dữ liệu lõi (' + missing.join(', ') + ') — không nạp file chưa đủ cấu trúc. Dữ liệu hiện tại còn nguyên.' };
+    }
+    if (!o.simops || !Array.isArray(o.simops.scenarios) ||
+        !o.emergencyReadiness || !Array.isArray(o.emergencyReadiness.gaps) ||
+        !Array.isArray(o.emergencyReadiness.coverage)) {
+      return { ok: false, error: 'File thiếu khối SIMOPS/ứng cứu — không nạp. Dữ liệu hiện tại còn nguyên.' };
+    }
+    // Bản ghi null/không phải object trong mảng lõi → từ chối (không phá màn hình).
+    for (var ai = 0; ai < CORE_ARRAYS.length; ai++) {
+      var arr = o[CORE_ARRAYS[ai]];
+      for (var aj = 0; aj < arr.length; aj++) {
+        if (!arr[aj] || typeof arr[aj] !== 'object' || Array.isArray(arr[aj])) {
+          return { ok: false, error: 'File có bản ghi hỏng trong "' + CORE_ARRAYS[ai] + '" (vị trí ' + (aj + 1) + '). Import bị từ chối, dữ liệu hiện tại còn nguyên.' };
+        }
+      }
+    }
+    // Trùng mã ở mọi quần thể có mã (kể cả lao động).
+    for (var di = 0; di < ID_ARRAYS.length; di++) {
+      var key = ID_ARRAYS[di];
+      var seen = {};
+      for (var dj = 0; dj < o[key].length; dj++) {
+        var rec = o[key][dj];
+        var id = rec.id != null ? rec.id : rec.code;
+        if (id == null || id === '') continue;
+        if (seen[id]) return { ok: false, error: 'Trùng mã trong file import: "' + key + '" có 2 bản ghi "' + id + '". Import bị từ chối, dữ liệu hiện tại còn nguyên.' };
+        seen[id] = true;
+      }
+    }
+    var snap = o.snapshotDatetime ? new Date(o.snapshotDatetime) : null;
+    if (!snap || isNaN(snap.getTime())) {
+      return { ok: false, error: 'File thiếu thời điểm mô phỏng hợp lệ — không nạp. Dữ liệu hiện tại còn nguyên.' };
+    }
+    if (snap.getTime() > new Date(SNAPSHOT).getTime()) {
+      return { ok: false, error: 'Thời điểm mô phỏng trong file (' + o.snapshotDatetime + ') ở tương lai so với mốc demo 11/12/2026 07:00 — nạp sẽ làm sai mọi hạn quá hạn. Import bị từ chối, dữ liệu hiện tại còn nguyên.' };
+    }
+    if (o.currentRole && VALID_ROLES.indexOf(o.currentRole) < 0) {
+      return { ok: false, error: 'Vai trò mô phỏng "' + o.currentRole + '" trong file không thuộc cơ cấu Ban HSSE — không nạp. Dữ liệu hiện tại còn nguyên.' };
     }
     if (!Array.isArray(o.auditLog)) o.auditLog = [];
     state = o;
     save();
-    log('import', 'Import JSON thành công (' + o.contracts.length + ' hợp đồng, ' + o.workers.length + ' lao động).');
+    log('import', 'Nạp dữ liệu JSON thành công (' + o.contracts.length + ' hợp đồng, ' + o.workers.length + ' lao động).');
     save();
     return { ok: true, contracts: o.contracts.length, workers: o.workers.length };
   }
 
   // Ghi audit log mô phỏng: mọi thao tác (gỡ dừng, khôi phục CC, quyết định...)
   // đều ghi lại với vai trò mô phỏng hiện tại (state.currentRole).
+  // AUD-001: audit log ghi cả snapshotTs (giờ mô phỏng) và machineTs (giờ máy).
   function log(action, detail) {
     var s = get();
     if (!Array.isArray(s.auditLog)) s.auditLog = [];
+    var snap = null;
+    try {
+      if (window.CCC && window.CCC.Clock) snap = window.CCC.Clock.iso(s);
+      else if (s.snapshotDatetime) snap = new Date(s.snapshotDatetime).toISOString();
+    } catch (e) {}
+    if (!snap) snap = new Date().toISOString();
     var entry = {
-      ts: new Date().toISOString(),
+      ts: snap, snapshotTs: snap, machineTs: new Date().toISOString(),
       actor: s.currentRole || 'A1',
       action: action,
       detail: detail || ''
