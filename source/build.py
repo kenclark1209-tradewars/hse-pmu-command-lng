@@ -3,6 +3,7 @@
 """Build the standalone offline HTML from the version-controlled JSON and template."""
 from pathlib import Path
 import json
+import os
 import shutil
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -10,7 +11,7 @@ content = json.loads((ROOT / "source" / "content.json").read_text(encoding="utf-
 # Embed training docs so file:// offline opening works (fetch is blocked on
 # file:// in browsers); the lazy fetch remains for the hosted site.
 _td_embed = ROOT / "source" / "training-docs.json"
-if _td_embed.is_file():
+if _td_embed.is_file() and os.environ.get("HSE_OFFLINE_EMBED") == "1":
     content["trainingDocs"] = json.loads(_td_embed.read_text(encoding="utf-8"))
 template = (ROOT / "source" / "template.html").read_text(encoding="utf-8")
 if template.count("__DATA__") != 1:
