@@ -1181,18 +1181,21 @@ function roleDetailHtml(){
    <img> data-URI theo chi so 0-based da chuan hoa o merge. */
 const TRAINING_DOCS_URLS=['assets/data/training-docs.json','source/training-docs.json'];
 let trainingDocsCache=null, trainingDocsLoading=null, trainingImgCache={};
-function trainingDocsData(){return trainingDocsCache||DATA.trainingDocs||null}
+function trainingDocsData(){return trainingDocsCache||null}
 function trainingDocsAll(){let d=trainingDocsData();if(!d)return [];return (d.docs||[]).concat(d.common||[])}
 function trainingDocById(id){return trainingDocsAll().find(x=>x.id===id)||null}
 function trainingDocsEnsure(){
  if(trainingDocsCache)return Promise.resolve(trainingDocsCache);
+ if(DATA.trainingDocs&&typeof location!=='undefined'&&location.protocol==='file:'){trainingDocsCache=DATA.trainingDocs;return Promise.resolve(trainingDocsCache)}
  if(trainingDocsLoading)return trainingDocsLoading;
  if(typeof fetch!=='function')return Promise.resolve(null);
  trainingDocsLoading=(async()=>{
   for(let u of TRAINING_DOCS_URLS){
    try{let r=await fetch(u);if(r&&r.ok){let j=await r.json();if(j&&(Array.isArray(j.docs)||Array.isArray(j.common))){trainingDocsCache=j;chatbotIndex=null;return j}}}catch(e){}
   }
-  trainingDocsLoading=null;return null;
+  trainingDocsLoading=null;
+  if(DATA.trainingDocs&&typeof location!=='undefined'&&location.protocol==='file:'){trainingDocsCache=DATA.trainingDocs;chatbotIndex=null;return DATA.trainingDocs}
+  return null;
  })();
  return trainingDocsLoading;
 }
@@ -1326,6 +1329,9 @@ function pptViewerUrl(pptx,viewer){
 }
 function pptOverlayHtml(){
  let p=ui.ppt;if(!p)return '';
+ if(typeof location!=='undefined'&&location.protocol==='file:'){
+  return `<div class="deck-overlay ppt-overlay" role="dialog" aria-label="PowerPoint ${esc(p.title)}"><div class="deck-topbar"><span class="deck-crumb">${esc(p.title)}</span><span class="deck-count">${p.slides?esc(p.slides)+' slide · ':''}Bản offline</span><div class="btnrow deck-tools"><a class="btn small" href="${esc(p.url)}" download>Mở/tải file PowerPoint trong gói offline ↓</a><button class="btn small" data-action="ppt-close">Đóng ✕</button></div></div><p class="caption" style="padding:12px 4px">Đang mở offline (file://): trình xem PowerPoint đám mây (Office/Google) cần mạng nên đã ẩn. File .pptx nằm trong gói offline — bấm nút trên để mở bằng PowerPoint/LibreOffice trên máy.</p></div>`;
+ }
  let gview=pptViewerUrl(p.url,'gview'),office=pptViewerUrl(p.url,'office');
  let count=p.slides?esc(p.slides)+' slide · ':'';
  return `<div class="deck-overlay ppt-overlay" role="dialog" aria-label="Xem PowerPoint ${esc(p.title)}"><div class="deck-topbar"><span class="deck-crumb">${esc(p.title)}</span><span class="deck-count">${count}PowerPoint · Office Online</span><div class="btnrow deck-tools"><a class="btn small" href="${esc(gview)}" target="_blank" rel="noopener noreferrer">Mở bằng Google ↗</a><a class="btn small" href="${esc(office)}" target="_blank" rel="noopener noreferrer">Mở bằng Office ↗</a><a class="btn small" href="${esc(p.url)}" download>Tải về ↓</a><button class="btn small" data-action="ppt-close">Đóng ✕</button></div></div><p class="caption" style="padding:8px 4px 0">Nếu trình xem không tải được file, bấm “Mở bằng Google” hoặc “Tải về”.</p><div class="deck-body"><iframe class="ppt-frame" src="${esc(office)}" title="Xem PowerPoint ${esc(p.title)}" allowfullscreen></iframe></div></div>`;
@@ -2295,6 +2301,7 @@ function chatbotAiClearLoading(){
 }
 async function chatbotAskAI(q){
  q=String(q||'').trim();if(!q)return;
+ if(typeof location!=='undefined'&&location.protocol==='file:'){chatbotAiFallback(q,'Đang mở offline: trợ lý AI cần mạng (gọi máy chủ) nên không dùng được trong gói offline. Tra cứu ngoại tuyến bên dưới vẫn hoạt động.');return}
  if(typeof fetch!=='function'){chatbotAiFallback(q,'Lớp AI chưa dùng được trên trình duyệt này.');return}
  let used=0;try{used=chatbotAiToday()}catch(e){used=0}
  if(used>=30){chatbotAiFallback(q,'Lớp AI đã hết 30 lượt hôm nay (giới hạn miễn phí). Hỏi lại vào ngày mai.');return}
