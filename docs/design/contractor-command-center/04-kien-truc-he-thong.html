@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 — Kiến trúc hệ thống · Contractor Command Center · LNG Nghi Sơn</title>
+<style>
+  :root{--navy:#0b2a4a;--blue:#145da0;--teal:#0e7a6b;--amber:#b7791f;--red:#b42318;--green:#157347;
+    --ink:#1c2733;--mut:#5a6b7c;--line:#d5dde5;--bg:#f4f7fa;--card:#ffffff;--soft:#eef3f8;--soft2:#e7f2ec;
+    --warn:#fdf3d7;--bad:#fdecea;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:15px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px 60px}
+  header.hero{background:var(--navy);color:#fff;padding:34px 0 28px}
+  header.hero .wrap{padding-bottom:0}
+  header.hero h1{margin:0 0 6px;font-size:28px;line-height:1.25}
+  header.hero p.sub{margin:0;color:#c8d9e8;font-size:15px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .meta span{background:#14385e;border:1px solid #2c5a86;border-radius:20px;padding:4px 12px;font-size:13px;color:#dcebf7}
+  .meta span b{color:#fff}
+  h2{color:var(--navy);font-size:21px;border-bottom:3px solid var(--blue);padding-bottom:6px;margin:44px 0 14px}
+  h3{color:var(--navy);font-size:17px;margin:26px 0 8px}
+  h4{color:#234a68;font-size:15px;margin:18px 0 6px}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 8px 22px;padding:0}
+  li{margin:4px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+  .note{background:var(--soft);border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+  .warn{background:var(--warn);border-left:4px solid var(--amber);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+  .bad{background:var(--bad);border-left:4px solid var(--red);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+  .good{background:var(--soft2);border-left:4px solid var(--teal);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px;background:#fff}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-weight:600}
+  td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+  tr:nth-child(even) td{background:#f7fafc}
+  .tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:12px;font-weight:700;white-space:nowrap}
+  .t-ver{background:#d9ecff;color:#0b4a8a}.t-pro{background:#fff1cc;color:#7a5b00}.t-ass{background:#e6e0f5;color:#4b2e83}
+  .t-tbc{background:#fbdcdc;color:#8f1d1d}.t-gia{background:#ffe4c7;color:#7a3c00}
+  .small{font-size:13px;color:var(--mut)}
+  .fig{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}
+  .fig svg{display:block;max-width:100%;height:auto;margin:0 auto}
+  .figcap{font-size:13px;color:var(--mut);text-align:center;margin-top:8px}
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:14px 0}
+  .step{flex:1 1 150px;background:#fff;border:2px solid var(--blue);border-radius:10px;padding:10px 12px;margin:4px 18px 4px 0;position:relative;min-width:150px}
+  .step:after{content:"➜";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--blue);font-weight:700}
+  .step:last-child:after{content:""}
+  .step b{display:block;color:var(--navy);font-size:14px}
+  .step span{font-size:13px;color:var(--mut)}
+  .step.red{border-color:var(--red)} .step.red b{color:var(--red)}
+  .step.green{border-color:var(--teal)} .step.green b{color:var(--teal)}
+  .step.amber{border-color:var(--amber)} .step.amber b{color:#7a5b00}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.cols{grid-template-columns:1fr}header.hero h1{font-size:22px}body{font-size:14px}table{display:block;overflow-x:auto}}
+  .toc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:18px 0}
+  .toc a{color:var(--blue);text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+  code{background:#eef2f6;border-radius:4px;padding:1px 6px;font-size:13px}
+  .kpi{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+  .kpi div{flex:1 1 160px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:10px 12px}
+  .kpi b{font-size:19px;color:var(--navy);display:block}
+  .kpi span{font-size:12.5px;color:var(--mut)}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding-top:14px;font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <h1>04 — Kiến trúc hệ thống<br>Contractor Command Center · LNG Nghi Sơn</h1>
+  <p class="sub">Hệ thống điều hành nhà thầu phía chủ đầu tư · IOGP 423 Mode 2 mặc định · Ban HSSE V4-A (12 người + SEC ngoài biên chế)</p>
+  <div class="meta">
+    <span>Trạng thái: <b>DRAFT — CHỜ ANH DUYỆT</b></span>
+    <span>Ngày: <b>11/12/2026</b></span>
+    <span>Nhóm: <b>Kiến trúc &amp; Dữ liệu</b></span>
+    <span>Quy mô: <b>GIẢ ĐỊNH — 45 nhà thầu · 3.000 lao động · 5 khu vực Z1–Z5</b></span>
+  </div>
+</div></header>
+
+<div class="wrap">
+
+<div class="note"><b>Cách đọc tài liệu này.</b> Đây là tài liệu <b>thiết kế kiến trúc</b>, không phải code, không phải cam kết hệ thống đã xây.
+Mọi khẳng định dùng nhãn: <span class="tag t-ver">VERIFIED</span> đã đọc trực tiếp trong 59 quy trình · <span class="tag t-pro">PROPOSED</span> đề xuất mới, cần anh duyệt ·
+<span class="tag t-ass">ASSUMPTION</span> giả định thiết kế · <span class="tag t-tbc">TO BE CONFIRMED</span> chưa kiểm chứng / chưa có quyết định ·
+<span class="tag t-gia">GIẢ ĐỊNH</span> số liệu giả lập để chạy thử thiết kế. Mọi ngưỡng chưa duyệt viết dạng <b>tham số</b>, không hard-code.
+Chi phí / hạ tầng trong tài liệu này chỉ nêu <b>bậc chi phí</b> (thấp / trung bình), <b>không bịa giá cụ thể</b> — con số thật là <span class="tag t-tbc">TO BE CONFIRMED</span>, cần anh quyết sau khi có báo giá (Q4 đã chốt phương án Vercel + PostgreSQL, ưu tiên Supabase).</div>
+
+<div class="note"><b>Ghi chú phiên bản V1.1 — 11/12/2026 (Worker C — Authority Matrix + Bảo mật, verdict Independent Design Review, commit e29e4167).</b> <b>Thay đổi V1.1:</b> (1) Thêm <b>§7.4 thiết kế bảo mật chi tiết — 10 mục</b> (P0-07): RLS, phân quyền đa hợp đồng, quản lý ủy quyền, chống phê duyệt đồng thời, quản lý phiên bản file, audit trail, offline synchronization, idempotency, notification retry, backup/restore. (2) <b>File 07 §0.4 là nguồn thẩm quyền duy nhất</b> — API/Rules Engine trong tài liệu này tham chiếu tới đó, không định nghĩa actor riêng (P0-06). (3) Mâu thuẫn M1/M2 ở §8 nay được quản bằng tham số <code>NCR_CLOSER</code> / <code>SWMS_APPROVER</code> (file 07 §0.4). (4) <b>Văn bản thay thế RC-15 đầy đủ tại §7.4</b> — hàng RC-15 cũ trong file 05 §6 không còn áp dụng. (5) RPO/RTO và kênh thông báo nay đã chốt theo Q-KT1/Q-KT2 (xem §7.3 và §7.4 mục 9–10). (6) Wave 2 — hợp nhất V1.1 (11/12/2026): cập nhật toàn bộ 32 quyết định owner (Q1–Q14, Q-KT1–Q-KT7, (a)–(e), X1–X6); G-1/G-2/G-3 đã xóa, scorecard 4 đầu ra (file 09 §3.3); thêm §1.1 (15 màn hình + 6 nhóm điều hướng, ERW, i18n VI/EN, tuỳ chọn persona) và INT-07 (tier 3 → app V6.0); văn bản RC-15 tại §7.4 đã đổi sang HMAC theo Q-KT6. Các cơ chế trong V1.1 là thiết kế cho MVP vận hành thử bằng dữ liệu GIẢ ĐỊNH; áp dụng chính thức cho dữ liệu thật cần quyết định phê duyệt riêng của dự án.</div>
+
+<div class="toc"><b>Mục lục</b>
+<ol>
+  <li><a href="#s1">Kiến trúc tổng thể</a></li>
+  <li><a href="#s2">Đối mặt thực tế: site tĩnh làm được gì — và không làm được gì</a></li>
+  <li><a href="#s3">Luồng dữ liệu end-to-end (3 luồng chính + luồng mất mạng)</a></li>
+  <li><a href="#s4">Điểm tích hợp với app hiện có (thanghse.vercel.app)</a></li>
+  <li><a href="#s5">Phương án kỹ thuật backend — so sánh &amp; khuyến nghị</a></li>
+  <li><a href="#s6">Lộ trình triển khai theo giai đoạn</a></li>
+  <li><a href="#s7">Yêu cầu phi chức năng kiến trúc</a></li>
+  <li><a href="#s7">7.4 Bảo mật V1.1 — chi tiết thiết kế (P0-07)</a></li>
+  <li><a href="#s8">Mâu thuẫn phát hiện (giữa các file đợt 1)</a></li>
+  <li><a href="#s9">Quyết định cần anh chốt</a></li>
+</ol></div>
+
+<h2 id="s1">1. Kiến trúc tổng thể</h2>
+<p><b>Nguyên tắc kiến trúc (bám BRS §4):</b> một nguồn dữ liệu thống nhất (P2); EPC cung cấp dữ liệu gốc, chủ đầu tư kiểm chứng (P3);
+ngưỡng là tham số có trạng thái phê duyệt (P4); không phá app hiện có (P5); Stage-Gate xuyên suốt (P6). Hệ thống mới là một <b>lớp động đặt cạnh — không đặt đè lên — site tĩnh hiện có</b>;
+site tĩnh giữ vai trò kho tham chiếu (quy trình / tổ chức / đào tạo), lớp động giữ vai trò vận hành (trạng thái, phê duyệt, cảnh báo, leo thang).</p>
+
+<div class="fig">
+<svg viewBox="0 0 1160 800" width="1160" height="800" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="So do kien truc tong the">
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#145da0"/></marker>
+    <marker id="arR" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#b42318"/></marker>
+    <marker id="arG" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#0e7a6b"/></marker>
+  </defs>
+  <!-- Environments -->
+  <rect x="8" y="8" width="572" height="784" rx="12" fill="none" stroke="#b7791f" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="24" y="34" font-size="14" font-weight="700" fill="#7a5b00">MÔI TRƯỜNG DEMO CÔNG KHAI — dữ liệu GIẢ ĐỊNH, watermark “DEMO” (PF-11)</text>
+  <rect x="588" y="8" width="564" height="784" rx="12" fill="none" stroke="#b42318" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="604" y="34" font-size="14" font-weight="700" fill="#b42318">MÔI TRƯỜNG VẬN HÀNH NỘI BỘ — dữ liệu thật, đăng nhập bắt buộc (PF-11)</text>
+  <text x="604" y="52" font-size="11.5" fill="#5a6b7c">Không có đường dữ liệu nào giữa 2 môi trường. Cùng giao diện, khác project / khác database.</text>
+
+  <!-- USERS -->
+  <g font-size="12">
+    <rect x="24" y="52" width="540" height="86" rx="8" fill="#eef3f8" stroke="#145da0"/>
+    <text x="36" y="72" font-weight="700" fill="#0b2a4a">NGƯỜI DÙNG — DEMO (xem, không nhập dữ liệu thật)</text>
+    <text x="36" y="92">Anh (duyệt thiết kế) · Khách xem công khai · Dữ liệu mẫu 45 nhà thầu (file 10-mock-data.json)</text>
+    <text x="36" y="110">Chỉ đọc. Mọi màn hình + báo cáo xuất ra đều có watermark “DEMO — GIẢ ĐỊNH”.</text>
+    <text x="36" y="128" fill="#b42318">Không có tài khoản EPC thật, không có dữ liệu vận hành thật trong môi trường này.</text>
+  </g>
+  <g font-size="12">
+    <rect x="604" y="62" width="532" height="86" rx="8" fill="#eef3f8" stroke="#145da0"/>
+    <text x="616" y="82" font-weight="700" fill="#0b2a4a">NGƯỜI DÙNG — VẬN HÀNH (theo V4-A + phạm vi hợp đồng, PF-02)</text>
+    <text x="616" y="102">Ban HSSE 12 người (A1, A2, A3, A4, A6, A7, A8, A9, A10, B1/B2/B3) + SEC · GĐDA/BQLDA (xem)</text>
+    <text x="616" y="120">EPC qua Contractor Portal (chỉ thấy hợp đồng của mình) · HR (mảng cộng đồng/lao động)</text>
+    <text x="616" y="138">Tư vấn độc lập (theo phạm vi được giao, có thời hạn)</text>
+  </g>
+
+  <!-- STATIC APP -->
+  <g font-size="12">
+    <rect x="24" y="158" width="540" height="196" rx="8" fill="#ffffff" stroke="#145da0" stroke-width="1.6"/>
+    <text x="36" y="180" font-weight="700" font-size="13" fill="#0b2a4a">A · APP TĨNH HIỆN CÓ — thanghse.vercel.app (GIỮ NGUYÊN, chỉ đọc)</text>
+    <text x="36" y="200">Build: source/content.json + source/template.html → index.html · Host: Vercel</text>
+    <text x="36" y="218">• Thư viện 59 quy trình NSRP (toàn văn, lưu đồ, biểu mẫu)</text>
+    <text x="36" y="236">• Sơ đồ tổ chức V4-A · 65 tài liệu đào tạo · Quy trình BQLDA (35)</text>
+    <text x="36" y="254">• Chatbot AI Gemini — proxy api/chat.js (đã live 10/12/2026)</text>
+    <text x="36" y="272">• Không backend · Không database động · Không đăng nhập</text>
+    <text x="36" y="296" font-weight="700" fill="#0e7a6b">Vai trò mới: KHO THAM CHIẾU — trích dẫn, không lưu trạng thái vận hành.</text>
+    <text x="36" y="316">Thay đổi duy nhất: thêm mục “Quản lý nhà thầu” vào điều hướng (INT-05) — xem §4.</text>
+    <text x="36" y="334" fill="#5a6b7c">Nội dung 59 quy trình chỉ đổi qua quy trình soát xét tài liệu hiện có (P5).</text>
+  </g>
+
+  <!-- BACKEND -->
+  <g font-size="12">
+    <rect x="604" y="168" width="532" height="300" rx="8" fill="#ffffff" stroke="#b42318" stroke-width="1.8"/>
+    <text x="616" y="190" font-weight="700" font-size="13" fill="#b42318">B · LỚP BACKEND ĐỘNG MỚI — bắt buộc mới có vận hành (PF-01)</text>
+    <rect x="616" y="200" width="250" height="62" rx="6" fill="#eef3f8" stroke="#145da0"/>
+    <text x="626" y="220" font-weight="700" fill="#0b2a4a">API (REST) + Auth</text>
+    <text x="626" y="238">Đăng nhập, JWT/session,</text>
+    <text x="626" y="254">phân quyền PF-02 ở tầng dữ liệu</text>
+    <rect x="876" y="200" width="248" height="62" rx="6" fill="#eef3f8" stroke="#145da0"/>
+    <text x="886" y="220" font-weight="700" fill="#0b2a4a">Workflow / Rules Engine</text>
+    <text x="886" y="238">Stage-Gate khóa cứng, timeout</text>
+    <text x="886" y="254">4h/5d/20d/60d, scorecard 4 đầu ra</text>
+    <rect x="616" y="272" width="250" height="62" rx="6" fill="#eef3f8" stroke="#145da0"/>
+    <text x="626" y="292" font-weight="700" fill="#0b2a4a">Notification / Escalation</text>
+    <text x="626" y="310">Nhắc trước hạn, leo thang</text>
+    <text x="626" y="326">R-01…R-05, gộp 1 lần/ngày</text>
+    <rect x="876" y="272" width="248" height="62" rx="6" fill="#eef3f8" stroke="#145da0"/>
+    <text x="886" y="292" font-weight="700" fill="#0b2a4a">Báo cáo / KPI Engine</text>
+    <text x="886" y="310">TRIR/LTIR, scorecard, báo cáo</text>
+    <text x="886" y="326">ngày/tuần/tháng tự sinh</text>
+    <rect x="616" y="344" width="508" height="58" rx="6" fill="#fdf3d7" stroke="#b7791f"/>
+    <text x="626" y="364" font-weight="700" fill="#7a5b00">Audit Trail — append-only (PF-07.1)</text>
+    <text x="626" y="382">Mọi tạo/sửa/phê duyệt/từ chối đều ghi log. Không ai sửa/xóa được — kể cả A1.</text>
+    <text x="626" y="398">Phiên bản tài liệu (SWMS v1/v2…) + bằng chứng đính kèm → Object Storage.</text>
+    <rect x="616" y="412" width="508" height="44" rx="6" fill="#e7f2ec" stroke="#0e7a6b"/>
+    <text x="626" y="432" font-weight="700" fill="#0e7a6b">Requirement Register (BRS §7.9) — nơi duy nhất ghi ngưỡng</text>
+    <text x="626" y="448">Ngưỡng = tham số + trạng thái phê duyệt + nguồn. Màn hình chỉ trích từ đây.</text>
+  </g>
+
+  <!-- DATA -->
+  <g font-size="12">
+    <rect x="24" y="374" width="540" height="130" rx="8" fill="#ffffff" stroke="#145da0" stroke-width="1.6"/>
+    <text x="36" y="396" font-weight="700" font-size="13" fill="#0b2a4a">C · DỮ LIỆU — một nguồn thống nhất (PF-01, P2)</text>
+    <rect x="36" y="406" width="250" height="80" rx="6" fill="#eef3f8" stroke="#145da0"/>
+    <text x="46" y="426" font-weight="700" fill="#0b2a4a">Database động (Postgres)</text>
+    <text x="46" y="444">43 thực thể (26 chuẩn + 5 PROPOSED + 12 mới V1.1)</text>
+    <text x="46" y="462">(xem file 05) · Row-Level Security</text>
+    <text x="46" y="478">theo vai trò + hợp đồng + khu vực</text>
+    <rect x="302" y="406" width="250" height="80" rx="6" fill="#eef3f8" stroke="#145da0"/>
+    <text x="312" y="426" font-weight="700" fill="#0b2a4a">Object Storage (file/ảnh)</text>
+    <text x="312" y="444">SWMS, HSSE Plan, chứng chỉ, ảnh</text>
+    <text x="312" y="462">hiện trường, biên bản. DB chỉ lưu</text>
+    <text x="312" y="478">metadata + đường dẫn, không lưu file.</text>
+  </g>
+
+  <!-- PORTAL + MOBILE -->
+  <g font-size="12">
+    <rect x="604" y="488" width="262" height="130" rx="8" fill="#ffffff" stroke="#0e7a6b" stroke-width="1.6"/>
+    <text x="616" y="510" font-weight="700" font-size="13" fill="#0e7a6b">D · CONTRACTOR PORTAL</text>
+    <text x="616" y="530">EPC nộp HSSE Plan, SWMS,</text>
+    <text x="616" y="548">JSA, nhân sự, thiết bị, báo cáo</text>
+    <text x="616" y="566">sự cố, khai báo thầu phụ (PF-03).</text>
+    <text x="616" y="584">Chỉ thấy phạm vi hợp đồng</text>
+    <text x="616" y="602">của mình. Song ngữ Việt–Anh.</text>
+    <rect x="874" y="488" width="250" height="130" rx="8" fill="#ffffff" stroke="#0e7a6b" stroke-width="1.6"/>
+    <text x="886" y="510" font-weight="700" font-size="13" fill="#0e7a6b">E · MOBILE / iPad OFFLINE</text>
+    <text x="886" y="530">B1/B2/B3, A4 ghi nhận tại chỗ:</text>
+    <text x="886" y="548">tuần tra, kiểm tra, quan sát,</text>
+    <text x="886" y="566">ảnh + vị trí + checklist.</text>
+    <text x="886" y="584">Local-first + outbox queue;</text>
+    <text x="886" y="602">đồng bộ khi có mạng (xem §3.4).</text>
+  </g>
+
+  <!-- AI -->
+  <g font-size="12">
+    <rect x="24" y="524" width="540" height="150" rx="8" fill="#ffffff" stroke="#7a5b00" stroke-width="1.6"/>
+    <text x="36" y="546" font-weight="700" font-size="13" fill="#7a5b00">F · AI ASSISTANT — mở rộng proxy Gemini hiện có (PF-10, INT-04)</text>
+    <text x="36" y="566">RAG 2 nguồn: 59 quy trình + Register · dữ liệu nhà thầu có phân quyền.</text>
+    <text x="36" y="584">Mọi câu trả lời phải trích nguồn (quy trình + mục / mã yêu cầu / mã bản ghi).</text>
+    <text x="36" y="602">Không có nguồn → ghi “chưa kiểm chứng được”. AI tuân thủ PF-02:</text>
+    <text x="36" y="620">EPC hỏi đánh giá nội bộ → từ chối. AI gợi ý, không quyết.</text>
+    <text x="36" y="638" font-weight="700" fill="#b42318">GIỚI HẠN THẨM QUYỀN — AI không được phê duyệt, không cho phép làm việc,</text>
+    <text x="36" y="656" font-weight="700" fill="#b42318">không đóng NCR / dừng việc, không quyết ngoại lệ, không xếp hạng (PF-10.3).</text>
+  </g>
+
+  <!-- Arrows -->
+  <g stroke="#145da0" stroke-width="1.8" fill="none">
+    <path d="M 294 344 L 294 368" marker-end="url(#ar)"/>
+    <path d="M 870 468 L 870 484" marker-end="url(#ar)"/>
+    <path d="M 580 240 L 600 240" marker-end="url(#ar)"/>
+    <path d="M 580 560 L 600 560" marker-end="url(#ar)"/>
+    <path d="M 300 504 L 300 520" marker-end="url(#ar)"/>
+  </g>
+  <text x="298" y="362" font-size="11" fill="#145da0">đọc</text>
+  <text x="878" y="480" font-size="11" fill="#145da0">ghi</text>
+  <text x="588" y="230" font-size="11" fill="#145da0">link</text>
+
+  <!-- Bottom bar -->
+  <g font-size="12">
+    <rect x="24" y="694" width="1100" height="78" rx="8" fill="#0b2a4a"/>
+    <text x="40" y="718" font-weight="700" fill="#ffffff">LUỒNG DỮ LIỆU GỐC — “NHẬP MỘT LẦN, DÙNG NHIỀU NƠI” (BRS O4 / P2)</text>
+    <text x="40" y="740" fill="#c8d9e8">EPC nhập dữ liệu gốc (Portal) → Database động → Workflow/Rules Engine (chặn / nhắc / leo thang) → Dashboard + Báo cáo + Scorecard + AI (cùng một nguồn).</text>
+    <text x="40" y="760" fill="#c8d9e8">Chủ đầu tư không sửa dữ liệu gốc của EPC — chỉ ghi nhận kết quả kiểm chứng / không phù hợp (P3). Mọi thay đổi trạng thái đều sinh AuditTrailEntry.</text>
+  </g>
+</svg>
+<div class="figcap">Hình 1 — Kiến trúc tổng thể. Khối A giữ nguyên site tĩnh; khối B–F là lớp động mới. Hai môi trường Demo / Vận hành tách biệt hoàn toàn (PF-11).</div>
+</div>
+
+<h3>Chú thích từng khối</h3>
+<table>
+<tr><th style="width:170px">Khối</th><th>Chức năng trong hệ thống</th><th>Nguồn / căn cứ</th></tr>
+<tr><td><b>A · App tĩnh hiện có</b></td><td>Kho tham chiếu chỉ-đọc: 59 quy trình, sơ đồ tổ chức V4-A, 65 tài liệu đào tạo, chatbot Gemini. Không chứa trạng thái vận hành nào. Mọi liên kết từ lớp động trỏ về đây theo đúng mã quy trình + mục (INT-01).</td><td>Repo <code>source/content.json + template.html → index.html</code>; FRS §6, INT-01…INT-07</td></tr>
+<tr><td><b>B · Backend động mới</b></td><td>API + Auth (đăng nhập, phân quyền PF-02 ở tầng dữ liệu); Workflow/Rules Engine (Stage-Gate khóa cứng, timeout VERIFIED 30 ngày / 7 ngày / 4h / 5d / 20d / 60d, scorecard 4 đầu ra riêng biệt (file 09 §3.3, G-1/G-2/G-3 đã xóa ở V1.1); Notification/Escalation (R-01…R-05); Báo cáo/KPI Engine (TRIR/LTIR, scorecard — công thức VERIFIED NSRP-0001 §12.2, ngưỡng là tham số PROPOSED); Audit Trail append-only; Requirement Register là nơi duy nhất ghi ngưỡng.</td><td>FRS PF-01, PF-02, PF-05, PF-07, PF-09; BRS §7.9; file 06 §1.1; file 09 §3–§4</td></tr>
+<tr><td><b>C · Dữ liệu</b></td><td>Postgres động: 43 thực thể (26 chuẩn + 5 PROPOSED + 12 mới V1.1, gồm ContractMode — xem file 05). Row-Level Security theo vai trò + hợp đồng + khu vực. Object Storage chứa file/ảnh; database chỉ lưu metadata + đường dẫn. Sao lưu định kỳ (xem §7).</td><td>FRS PF-01, NFR-02, NFR-07; file 05</td></tr>
+<tr><td><b>D · Contractor Portal</b></td><td>EPC nộp hồ sơ, xem yêu cầu + hạn + trạng thái Stage-Gate + NCR/sự cố đang mở của mình. Không thấy đánh giá nội bộ, thẻ điểm nội bộ, dữ liệu EPC khác. Nhà thầu phụ nộp qua EPC; X1 đã chốt: tài khoản nhà thầu phụ tách riêng theo nhu cầu/phạm vi.</td><td>FRS PF-03; BRS P3; file 07 §3</td></tr>
+<tr><td><b>E · Mobile / iPad offline</b></td><td>Local-first: ghi nhận tại hiện trường khi mất mạng, hàng đợi đồng bộ (outbox), giải quyết xung đột theo quy tắc §3.4. Xem offline được lịch hôm nay, checklist, hồ sơ nhà thầu liên quan, kiểm soát trọng yếu cần kiểm chứng.</td><td>FRS PF-08; BRS G-T6; file 12 (B1/B2/B3 là nút thắt — ghi nhận phải ≤5 phút/lần, PROPOSED)</td></tr>
+<tr><td><b>F · AI Assistant</b></td><td>Mở rộng proxy Gemini <code>api/chat.js</code> hiện có: RAG trên quy trình + dữ liệu nhà thầu có phân quyền. Trích dẫn bắt buộc; không quyết thay người (xem giới hạn thẩm quyền trong sơ đồ).</td><td>FRS PF-10, INT-04; BRS G-T9</td></tr>
+</table>
+
+<div class="warn"><b>Quyết định kiến trúc đã chốt trong tài liệu này (không chờ anh):</b> (1) Database động ngay từ MVP — theo BRS Q4 (đề xuất ngược GĐ0), vì Stage-Gate khóa cứng / cảnh báo / leo thang không làm được trên file tĩnh (lý do chi tiết ở §2).
+(2) Phân quyền kiểm tra ở <b>tầng dữ liệu</b> (Row-Level Security), không chỉ ở giao diện (NFR-02) — EPC không thể lấy dữ liệu EPC khác bằng cách gọi API trực tiếp.
+(3) Audit trail append-only, không ai sửa/xóa (PF-07.1). (4) Hai môi trường tách biệt hoàn toàn, không có đường dữ liệu chéo (PF-11).
+<br><b>Chưa chốt — chờ anh:</b> phương án backend cụ thể + chi phí (§5; Q4 đã chốt Vercel + PostgreSQL, ưu tiên Supabase — chi phí thật vẫn TO BE CONFIRMED sau báo giá). RPO/RTO và kênh thông báo đã chốt theo Q-KT1/Q-KT2 (§7.3, §7.4 mục 9–10).</div>
+
+<h3>1.1. Màn hình, nhóm điều hướng, ERW, i18n &amp; tuỳ chọn persona (file 08 — V1.1 wave 2)</h3>
+<p>Wireframe file 08 định nghĩa <b>15 màn hình</b> trong <b>6 nhóm điều hướng</b> (sidebar mặc định chỉ hiện 6 nhóm + Trang chủ). Bảng dưới là route chuẩn để backend/API và kiểm thử bám theo; tên màn hình tiếng Anh dùng cho toggle VI/EN (xem i18n).</p>
+<table>
+<tr><th style="width:170px">Nhóm điều hướng</th><th>Màn hình</th><th>Phân hệ / vai trò chính</th></tr>
+<tr><td><b>g-mywork · Việc của tôi</b> (My Work)</td><td>1 · Trang chủ — theo vai trò · 13 · My Work Dashboard</td><td>Trang chủ 4 persona; việc của tôi theo vai trò</td></tr>
+<tr><td><b>g-contractor · Nhà thầu</b> (Contractors)</td><td>2 · Passport 360° · 3 · Prequalification &amp; Tender · 14 · Contractor Portal (EPC)</td><td>Hồ sơ nhà thầu; tiền kiểm/mời thầu; cổng EPC</td></tr>
+<tr><td><b>g-ready · Sẵn sàng</b> (Readiness)</td><td>4 · Mobilization Stage-Gate · 9 · Training / Manpower / Equipment · 15 · Emergency Readiness Workspace (ERW)</td><td>Huy động G0–G7; đào tạo/năng lực/thiết bị; sẵn sàng ứng phó (A8)</td></tr>
+<tr><td><b>g-field · Hiện trường</b> (Field)</td><td>5 · Control of Work / PTW / SIMOPS · 6 · Critical Control Verification · 7 · Verification / Monitoring / Audit</td><td>Cấp phép làm việc; kiểm chứng kiểm soát trọng yếu; kiểm tra/audit</td></tr>
+<tr><td><b>g-fix · Khắc phục</b> (Remediation)</td><td>8 · Incident / NCR / CAPA / Stop Work · 12 · MoC / Demob / Close-out</td><td>Sự cố/NCR/CAPA/dừng việc; thay đổi/rút quân/đóng hợp đồng</td></tr>
+<tr><td><b>g-eval · Đánh giá</b> (Evaluation)</td><td>10 · Document Control &amp; Legal · 11 · Performance Scorecard</td><td>Tài liệu/pháp lý; scorecard 4 đầu ra</td></tr>
+</table>
+<p><b>ERW — Emergency Readiness Workspace (màn hình 15, nhóm Sẵn sàng, vai trò A8).</b> ERW là <b>view tổng hợp chỉ-đọc</b> trên dữ liệu sẵn có — không nhân bản dữ liệu, không ghi dữ liệu riêng: trạng thái sẵn sàng ứng phó khẩn cấp, danh sách đội ứng phó, điểm tập kết, liên hệ cơ quan/y tế. Quyết định (a) đã chốt: workspace riêng, dữ liệu chung, không trùng lặp. <b>6 trường còn thiếu ở tầng dữ liệu</b> (file 08 S15 — phải bổ sung trước khi ERW đầy đủ): (1) hồ sơ diễn tập (drill records); (2) phiên bản ERP NSRP-0130; (3) điểm tập kết (muster points); (4) danh sách đội ứng phó/đội chữa cháy (response/fire team rosters); (5) liên hệ cơ quan/y tế (authority/medical contacts); (6) <b>ngưỡng sẵn sàng (readiness threshold) — chưa có quyết định owner, vẫn mở</b> (không thuộc 32 quyết định V1.1).</p>
+<p><b>i18n — song ngữ VI/EN (Q8 đã chốt).</b> i18n từ MVP; <b>tiếng Việt mặc định</b>; toggle VI/EN cho toàn bộ giao diện vận hành chính (tên màn hình, nhóm điều hướng, nhãn, trạng thái, KPI); không hiển thị song ngữ trên mọi nút/bảng. Bundle: <code>i18n/vi.json</code> + <code>i18n/en.json</code> (khóa theo màn hình/nhóm, ví dụ <code>screens.s11</code>, <code>groups.g-field</code>); chuyển ngôn ngữ không làm mất dữ liệu, không tải lại dữ liệu; nội dung quy trình giữ tiếng Việt (NFR-05). Ngôn ngữ mặc định là tham số cấu hình (<code>DEFAULT_LOCALE = vi</code>), không hard-code trong component.</p>
+<p><b>Tuỳ chọn persona (trang chủ 4 persona — Trưởng ban/Quản lý · Kỹ sư HSE hiện trường · Người học/Tra cứu · Lãnh đạo/Khách tham quan).</b> Nơi lưu: <b><code>User.preferences</code> (JSON, phía server, theo tài khoản)</b> — tuỳ chọn theo người dùng trên mọi thiết bị; mobile cache bản sao local để dùng offline, đồng bộ khi có mạng. Persona chỉ đổi thứ tự ưu tiên hiển thị, không giấu nội dung; toàn bộ nội dung dashboard giữ nguyên trong nhóm Trưởng ban/Quản lý. <b>Persona mặc định: Trưởng ban/Quản lý</b> — đây là mặc định thiết kế theo prototype V6.0, KHÔNG phải giá trị owner decision (câu hỏi Q6 V6.0 về persona mặc định không thuộc 32 quyết định OWNER DECISION V1.1).</p>
+<p><b>Progressive disclosure 3 tầng (đồng bộ UX V6.0).</b> Tầng 1 Tổng quan (KPI &amp; cảnh báo) → Tầng 2 Công việc (bảng/tab/master-detail) → Tầng 3 Toàn văn &amp; căn cứ: mở “Ghi chú thiết kế” cuối trang + tra cứu 59 quy trình trong app V6.0, không gian <b>Thư viện</b> (xem INT-07 ở §4). CCC nằm trong không gian “Điều hành dự án” của app V6.0; sơ đồ tổ chức không vẽ lại trong wireframe — xem trong app V6.0.</p>
+
+<h2 id="s2">2. Đối mặt thực tế: site tĩnh làm được gì — và không làm được gì</h2>
+<p>App hiện tại là site tĩnh: nội dung được build một lần từ <code>content.json</code> thành file HTML, host trên Vercel, không có server chạy thường trực, không có database, không có đăng nhập.
+Đây không phải là lỗi của app hiện tại — nó được xây để làm <b>kho tham chiếu</b>, và nó làm tốt vai trò đó. Vấn đề là <b>vận hành nhà thầu không phải là tra cứu</b>:
+trạng thái thay đổi theo giờ, quyết định chặn phải xảy ra ngay tại thời điểm bấm nút, cảnh báo phải tự chạy khi không ai đang mở trang. Không có thứ nào trong ba thứ đó làm được bằng file tĩnh.</p>
+
+<table>
+<tr><th style="width:30%">Nhu cầu vận hành (theo BRS/FRS)</th><th style="width:20%">Site tĩnh làm được?</th><th>Vì sao — và phần nào bắt buộc cần backend</th></tr>
+<tr><td><b>Stage-Gate khóa cứng</b> — thiếu SWMS đã phê duyệt thì hệ thống không cho bấm “cho phép làm việc” (BRS AC-02, FRS FR-4.2)</td><td><span class="tag t-tbc">KHÔNG</span></td><td>Khóa cứng là một <b>quyết định có trạng thái tại thời điểm thao tác</b>: hệ thống phải biết SWMS của nhà thầu X <i>ngay lúc này</i> đang ở trạng thái nào, ai đã phê duyệt, phiên bản nào đang hiệu lực. File tĩnh không có trạng thái “ngay lúc này” — nội dung chỉ đổi khi có người build lại site. <b>Bắt buộc: database động + Rules Engine kiểm tra điều kiện R1–R14 trước khi cho phép chuyển trạng thái.</b></td></tr>
+<tr><td><b>Cảnh báo hết hạn + leo thang tự động</b> — HSSE Plan 30 ngày, SWMS 7 ngày, thẻ ID 7 ngày, chứng chỉ, NCR, mốc sự cố 4h/5d/20d/60d (BRS AC-03, FRS PF-05.2)</td><td><span class="tag t-tbc">KHÔNG</span></td><td>Cảnh báo phải <b>tự chạy theo đồng hồ</b> (job định kỳ quét hạn, gửi nhắc, leo thang khi quá hạn) dù không ai đang mở trang. Site tĩnh không có tiến trình chạy nền, không có đồng hồ, không gửi được thông báo. <b>Bắt buộc: scheduler + Notification/Escalation Engine + bảng hạn (due date) trong database.</b></td></tr>
+<tr><td><b>Dashboard thời gian thực + KPI theo thời gian</b> — một màn hình duy nhất cho A2 điều hành ngày (BRS O1, FRS FR-1.1)</td><td><span class="tag t-tbc">KHÔNG</span></td><td>Dashboard là <b>phép tính trên dữ liệu vận hành đang đổi</b> (NCR đang mở, PTW quá hạn, TRIR lăn 12 tháng). File tĩnh chỉ hiển thị số đã “chốt” lúc build. <b>Bắt buộc: database động + KPI Engine tính lại theo kỳ.</b></td></tr>
+<tr><td><b>EPC nộp hồ sơ, chủ đầu tư phê duyệt</b> — luồng 2 chiều có trạng thái (FRS PF-03, PF-05.1)</td><td><span class="tag t-tbc">KHÔNG</span></td><td>Nộp/phê duyệt là <b>ghi có xác thực + phân quyền + lịch sử phiên bản</b>. File tĩnh không có đăng nhập, không phân biệt được ai là EPC-02 và ai là EPC-03, không lưu được “ai nộp lúc nào”. <b>Bắt buộc: Auth + API ghi + versioning (file 05 §3).</b></td></tr>
+<tr><td><b>Nhập một lần, dùng nhiều nơi</b> — dashboard, báo cáo tháng, thẻ điểm cùng một con số (BRS O4, AC-04)</td><td><span class="tag t-tbc">KHÔNG</span></td><td>Cần <b>một nguồn dữ liệu duy nhất</b> mà mọi màn hình cùng đọc. Trên site tĩnh, mỗi con số là một đoạn text trong <code>content.json</code> — sửa ở chỗ này không đổi ở chỗ kia. <b>Bắt buộc: database động làm nguồn chân lý duy nhất.</b></td></tr>
+<tr><td><b>Phân quyền theo V4-A + phạm vi hợp đồng</b> — EPC chỉ thấy dữ liệu của mình (FRS PF-02, NFR-02)</td><td><span class="tag t-tbc">KHÔNG</span></td><td>Site tĩnh công khai: ai mở được link thì thấy hết. Không có cơ chế ẩn một phần nội dung theo người xem. <b>Bắt buộc: đăng nhập + kiểm tra quyền ở tầng dữ liệu (RLS).</b></td></tr>
+<tr><td><b>Audit trail bất biến</b> — mọi hành động đều có log không sửa/xóa được (FRS PF-07.1, BRS AC-11)</td><td><span class="tag t-tbc">KHÔNG</span></td><td>Log phải được <b>ghi bởi hệ thống tại thời điểm hành động xảy ra</b>, append-only. File tĩnh không ghi được gì. <b>Bắt buộc: bảng AuditTrailEntry append-only trong database (file 05).</b></td></tr>
+<tr><td><b>Tra cứu quy trình, tổ chức, đào tạo, chatbot trích dẫn quy trình</b></td><td><span class="tag t-ver">ĐƯỢC — GIỮ TĨNH</span></td><td>Đây là <b>nội dung tham chiếu ít đổi</b>, đọc nhiều — đúng sở trường của site tĩnh: nhanh, rẻ, không cần đăng nhập, đã live và đã được kiểm tra. <b>Giữ nguyên, không động vào.</b> Chỉ thêm mục điều hướng “Quản lý nhà thầu” (§4).</td></tr>
+<tr><td><b>AI trả lời câu hỏi về quy trình (hành vi hiện tại của chatbot)</b></td><td><span class="tag t-ver">ĐƯỢC — GIỮ NGUYÊN</span></td><td>Proxy Gemini <code>api/chat.js</code> đã live. <b>Không sửa hành vi hiện tại</b> (INT-04, kiểm thử hồi quy). Chỉ mở rộng thêm nguồn dữ liệu nhà thầu — và chỉ khi người hỏi có quyền thấy dữ liệu đó (PF-10.2).</td></tr>
+</table>
+
+<div class="bad"><b>Kết luận thẳng (BRS Q4):</b> Nếu giữ dữ liệu tĩnh, các phân hệ 4 (Stage-Gate khóa cứng), 1 (dashboard thời gian thực) và toàn bộ cảnh báo/leo thang tự động đều <b>không làm được</b> — công cụ còn lại chỉ là danh sách tra cứu, mục tiêu O2/O3 không đạt.
+Vì vậy tài liệu này chốt <b>database động ngay từ MVP</b>, thay đề xuất GĐ0 “bắt đầu bằng dữ liệu tĩnh rồi chuyển động”.
+Dữ liệu tĩnh chỉ giữ vai trò nội dung tham chiếu (59 quy trình), không bao giờ làm nơi lưu trạng thái vận hành.</div>
+
+<div class="note"><b>Ranh giới “không làm thay EPC” trong kiến trúc.</b> Backend này <b>không</b> thay thế hệ thống PTW của EPC (BRS X1 — chỉ theo dõi/kiểm chứng hiệu quả hệ thống cấp phép),
+<b>không</b> thay thế giám sát trực tiếp của EPC (X2), <b>không</b> thay thế HSE-MS của EPC (X4) hay đào tạo/y tế/PCCC của EPC (X5, X6).
+Về dữ liệu, điều đó có nghĩa: bảng <code>PTW</code> trong database của chủ đầu tư chỉ lưu <b>trạng thái kiểm chứng</b> (Đã cấp / Đang thực hiện / Quá hạn / Đóng / Vi phạm — file 06 §0.4),
+không lưu quy trình cấp phép chi tiết của EPC; hệ thống PTW chi tiết S-000-1654-0200V vẫn đang thiếu (xem §6 — PH5 chỉ làm được ở mức theo dõi chỉ số cho tới khi có 0200V hoặc Q5 chốt xây mới).</div>
+
+<h2 id="s3">3. Luồng dữ liệu end-to-end (3 luồng chính + luồng mất mạng)</h2>
+<p>Quy ước chung cho cả 3 luồng: <b>mọi chuyển trạng thái đều sinh AuditTrailEntry</b> (ai, lúc nào, từ → sang, lý do, bằng chứng);
+mọi quyết định có thẩm quyền đều ghi người quyết + thời gian + lý do (FRS §1); dữ liệu gốc do EPC nhập, chủ đầu tư chỉ ghi nhận kiểm chứng (P3);
+ngưỡng/timeout đọc từ Requirement Register, không hard-code trong luồng (P4). Trạng thái dùng đúng từ vựng chuẩn file 06 §0.4.</p>
+
+<h3>3.1. Luồng 1 — EPC nộp SWMS → phê duyệt → Stage-Gate (PH4, PH3, PH2)</h3>
+<p><b>Mốc VERIFIED:</b> SWMS nộp ≥7 ngày trước khi làm việc, không làm việc trước khi phê duyệt (NSRP-0250 §8.3).
+<b>Đã chốt (Q11):</b> đầu mối phê duyệt SWMS là EPC ở Mode 2 (<code>SWMS_APPROVER</code> = <code>EPC_Mode2</code>, file 07 §0.4.1); chủ đầu tư kiểm tra tính tuân thủ hợp đồng + tính đầy đủ của kiểm soát trọng yếu; công việc đặc biệt có thể yêu cầu Owner hold point / HSE concurrence. Mâu thuẫn gốc (0250 §8.3 Area Construction Manager vs 0004 §7 IPMT — BRS M2) đã được thay thế bằng phương án mới này; P-1/P-2/P-3 đã xóa ở V1.1.</p>
+<div class="flow">
+  <div class="step"><b>1 · EPC nộp (Portal)</b><span>EPC nộp SWMS + JSA (luồng 8 bước NSRP-0100 §7, B1–B6) qua Portal. Hệ thống ghi thời gian nộp, tạo phiên bản v1, trạng thái <b>Dự thảo</b>. Nộp muộn (&lt;7 ngày) → cờ đỏ, vẫn được rà soát nhưng cần lý do + A1 chấp nhận bằng văn bản.</span></div>
+  <div class="step"><b>2 · Định tuyến tự động</b><span>Workflow Engine định tuyến tới EPC phê duyệt theo <code>SWMS_APPROVER</code> = <code>EPC_Mode2</code> (Q11 đã chốt; P-1/P-2/P-3 đã xóa ở V1.1). Hạn rà soát <code>TIMEOUT_SWMS_REVIEW</code> = 5 ngày làm việc <span class="tag t-pro">PROPOSED</span>. Quá hạn → nhắc + leo thang A1.</span></div>
+  <div class="step"><b>3 · Rà soát → quyết</b><span>Đầu mối rà soát → phê duyệt hoặc từ chối (ghi lý do từng mục). Trạng thái <b>Đã phê duyệt</b> / <b>Từ chối</b>. SWMS bị từ chối không được sửa — EPC nộp phiên bản mới (v2).</span></div>
+  <div class="step green"><b>4 · Stage-Gate kiểm tra</b><span>Rules Engine đối chiếu mục R3 trong checklist huy động 14 mục (file 06 §3.2). SWMS <b>Đã phê duyệt</b> là điều kiện bắt buộc — cùng R1 (HSSE Plan), R6 (nhân sự HSE 1:50), R7 (induction/thẻ ID), R12 (HSEIP): 5 mục này <b>không bao giờ</b> được “Đạt có điều kiện”.</span></div>
+  <div class="step green"><b>5 · Cho phép làm việc</b><span>Đủ 14/14 mục → A2 bấm “cho phép làm việc” (P-A sửa đổi — Q3 đã chốt: A2 thường; A1 chỉ cho phép có điều kiện với mục không trọng yếu, khắc phục được sau). Thiếu mục bắt buộc → hệ thống <b>khóa cứng</b>, không cho bấm. Thiếu tối đa 2 mục không chặn an toàn trực tiếp → “Đạt có điều kiện” do A1 quyết, kèm kế hoạch đóng ≤14 ngày <span class="tag t-pro">PROPOSED</span> + biện pháp bù đắp.</span></div>
+</div>
+<div class="note"><b>Dữ liệu đi qua các bảng (file 05):</b> <code>SWMS</code> (phiên bản, trạng thái, đầu mối phê duyệt đang áp dụng) → <code>Document</code> (bản file đính kèm trong Object Storage) → <code>Contract</code> (trạng thái Stage-Gate) → <code>AuditTrailEntry</code> (mọi chuyển đổi) → <code>Requirement</code> (mốc 7 ngày trích từ NSRP-0250 §8.3, trạng thái Đang áp dụng).
+<b>Ví dụ dữ liệu mẫu:</b> PTW-1050 (EPC-02, hàn cắt) có SWMS-EPC02-141 chưa phê duyệt — hệ thống <b>phải chặn</b> cấp PTW này (file 10-mock-data.json). Ngược lại PTW-1042 có SWMS-EPC02-118 đã phê duyệt nên được phép đi tiếp.</div>
+
+<h3>3.2. Luồng 2 — Kiểm tra hiện trường offline → đồng bộ → NCR (PH7, PH8, PH6)</h3>
+<p><b>Bài toán workload (file 12):</b> nhóm hiện trường B1/B2/B3 đã ~99% tải trước công cụ, ~94% sau công cụ — công cụ <b>không giảm được một phút nào</b> giờ kiểm chứng thực địa.
+Vì vậy luồng này được thiết kế để <b>không tạo thêm việc nhập liệu</b>: ghi ngay tại chỗ, không ghi giấy rồi về nhập lại (BRS G-T6); khâu ghi nhận mục tiêu ≤5 phút/lần <span class="tag t-pro">PROPOSED</span> (FRS PF-08.1).</p>
+<div class="flow">
+  <div class="step"><b>1 · Chuẩn bị offline</b><span>Trước khi xuống hiện trường (khi còn mạng), mobile tải về: lịch công việc hôm nay, checklist kiểm tra, hồ sơ nhà thầu liên quan, danh mục kiểm soát trọng yếu cần kiểm chứng (PF-08.3).</span></div>
+  <div class="step"><b>2 · Ghi nhận tại chỗ (offline)</b><span>B1/B2/B3 chọn biện pháp → kiểm tra → ghi Đạt/Không đạt + ảnh bằng chứng (tự ghi thời gian + vị trí nếu thiết bị cho phép) + vị trí + thời gian. Bản ghi lưu local-first, có mã định danh duy nhất + dấu thời gian tạo trên thiết bị.</span></div>
+  <div class="step amber"><b>3 · Hàng đợi đồng bộ (outbox)</b><span>Bản ghi vào hàng đợi outbox trên thiết bị, trạng thái “chưa đồng bộ”. Người dùng vẫn làm việc tiếp được khi mất mạng. Không có thao tác nào của người dùng bị chặn vì mất mạng.</span></div>
+  <div class="step"><b>4 · Đồng bộ khi có mạng</b><span>Outbox đẩy từng bản ghi lên API theo thứ tự thời gian. Server kiểm tra trùng bằng mã bản ghi + thời gian (PF-08.2): đã có → bỏ qua, không tạo trùng. 100% bản ghi offline phải được đồng bộ, 0 mất mát, 0 trùng lặp (BRS AC-12).</span></div>
+  <div class="step red"><b>5 · Phát hiện → NCR</b><span>Phát hiện không phù hợp hệ thống → tạo <code>NCR</code> (Mở, phân cấp đề xuất Major/Minor/Observation <span class="tag t-pro">PROPOSED</span>). A6 phân cấp chính thức trong 2 ngày làm việc <span class="tag t-pro">PROPOSED</span>. NCR Major → báo A1 ngay; NCR Major lặp lại → leo thang E4.</span></div>
+  <div class="step green"><b>6 · Khắc phục → xác minh → đóng</b><span>EPC khắc phục → nộp bằng chứng → trạng thái Chờ xác minh → người xác minh theo <code>NCR_CLOSER</code> = <code>A6_thuong_A1_Major</code> (Q3 đã chốt: A6 đóng NCR thường sau xác minh độc lập; NCR Major: A6 rà soát + chuyên gia/trưởng khu vực xác minh, A1 hoặc người được ủy quyền phê duyệt đóng) xác minh tại hiện trường → Đóng. Không đóng NCR bằng lời cam kết của EPC.</span></div>
+</div>
+<div class="note"><b>Ví dụ dữ liệu mẫu:</b> B1 kiểm tra lấy mẫu 10/12 tại Z2: 2/5 khóa LOTO không có thẻ, 1 mạch chưa cô lập nhưng đã cấp PTW điện →
+<code>CriticalControl</code> CC-07 chuyển sang <b>Mất hiệu lực</b> → <code>NCR</code> NCR-118 (Major, Mở) + <code>StopWork</code> SW-014 (Đang dừng, B1 ra lệnh) →
+scorecard EPC-02 theo 4 đầu ra (file 09 §3.3): Performance Rating C 62,5; Critical Control Status: hiệu lực 4, mất hiệu lực [CC-07]; Operating Eligibility: “Tạm dừng có điều kiện” (điện tạm Z2 — SW-014); Contractual Status: “Bình thường” + yêu cầu HSEIP (hạng C 1 kỳ). G-1/G-2/G-3 đã xóa ở V1.1. Luồng này cho thấy 4 thực thể tách bạch (NCR / vi phạm hành vi / sự cố / chế tài — BRS BR-07):
+cùng một sự kiện có thể sinh cả NCR hệ thống, hồ sơ kỷ luật (nếu có hành vi cá nhân) và lệnh dừng việc — ba hồ sơ độc lập, đóng riêng, liên kết bằng mã tham chiếu chéo.</div>
+
+<h3>3.3. Luồng 3 — Sự cố 4h → leo thang → CAPA (PH8)</h3>
+<p><b>Mốc VERIFIED (lấy NSRP-0120 §6 làm chuẩn):</b> thông báo ban đầu 4 giờ (lớn/tiềm năng cao) · báo cáo tạm thời 5 ngày · báo cáo cuối cùng 20 ngày · hành động khắc phục 60 ngày.
+<b>Mâu thuẫn đã biết:</b> NSRP-0250 §10 nói “mẫu báo cáo điều tra trong vòng 24h” — mốc 24h này đã chốt theo Q12: báo cáo sơ bộ 24h nếu quy trình dự án yêu cầu (cùng bộ mốc: thông báo ngay; thông báo ban đầu bằng văn bản 4h cho sự cố lớn/tiềm năng cao — DEMO PARAMETER; 5d/20d/60d theo NSRP-0120 — TO BE CONFIRMED trước khi vận hành) (FRS PF-05.2).</p>
+<div class="flow">
+  <div class="step red"><b>1 · Báo cáo (≤4h)</b><span>EPC hoặc bất kỳ ai báo cáo sự cố/suýt xảy ra qua Portal hoặc mobile. Hệ thống tạo <code>Incident</code> (Đã báo cáo), ghi giờ báo cáo, tính mốc 4h. Quá 4h chưa báo → cờ đỏ + leo thang A2.</span></div>
+  <div class="step"><b>2 · Phân cấp + điều tra</b><span>Phân cấp 1/2/3 (v4-review §3.3): cấp 1 trưởng khu tự xử lý; cấp 2 A2 chủ trì (7 ngày); cấp 3 A1 chỉ huy + điều tra viên độc lập. Trạng thái <b>Đang điều tra</b>.</span></div>
+  <div class="step"><b>3 · Báo cáo tạm thời (5 ngày)</b><span>Rules Engine nhắc trước mốc 5 ngày; quá mốc → leo thang. Báo cáo tạm thời gửi bên cho vay qua kênh chính thức (NSRP-0120 §6 — <span class="tag t-ver">VERIFIED</span>).</span></div>
+  <div class="step"><b>4 · Báo cáo cuối cùng (20 ngày)</b><span>Kết luận điều tra + RCA. Quá mốc 20 ngày → leo thang A1. Trạng thái <b>Chờ hành động khắc phục</b>.</span></div>
+  <div class="step"><b>5 · CAPA (60 ngày)</b><span>Từ điều tra sinh <code>CAPA</code> gắn nguyên nhân gốc (không chỉ triệu chứng). EPC thực hiện → <b>Chờ xác minh hiệu quả</b> → A6 xác minh trong 14 ngày <span class="tag t-pro">PROPOSED</span> → <b>Đóng</b>. Quá 60 ngày → leo thang + báo cáo tiến độ cho bên cho vay.</span></div>
+  <div class="step green"><b>6 · Đóng + học bài học</b><span><code>Incident</code> → <b>Đã đóng</b> chỉ khi CAPA đã đóng. Hồ sơ đầy đủ nối vào Passport 360° của nhà thầu (PH2) và tính vào TRIR/LTIR + scorecard kỳ đó.</span></div>
+</div>
+<div class="note"><b>Kiểm soát trùng lặp sự cố (file 09 §6, D-3):</b> EPC và NTP cùng báo một vụ (khớp ngày + khu vực + người liên quan) → hệ thống đánh dấu “Nghi ngờ trùng”, giữ nguyên cả hai bản gốc, không tự xóa/không tự chọn.
+A10 chủ trì đối chiếu; hai bên xác nhận bằng văn bản trong 7 ngày <span class="tag t-pro">PROPOSED</span>; quy tắc chọn bản chính: ưu tiên nhà thầu trực tiếp quản lý người bị nạn.
+<b>Ví dụ mẫu:</b> DUP-002 — INC-040 (NTP-07, MTC 06/12) chỉ tính 1 lần vào TRIR của NTP-07; EPC-02 giữ bản sao tham chiếu, không tính vào TRIR của mình.</div>
+
+<h3>3.4. Luồng dữ liệu khi mất mạng (offline) — thiết kế chi tiết</h3>
+<p>Hiện trường Z1 (biển) và nhiều vị trí trong Z2/Z3 không có sóng ổn định. Thiết kế offline là <b>local-first</b>, không phải “cache đọc”:</p>
+<table>
+<tr><th style="width:200px">Khía cạnh</th><th>Thiết kế</th><th>Căn cứ</th></tr>
+<tr><td><b>Lưu trữ trên thiết bị</b></td><td>Database cục bộ trên mobile/iPad (SQLite/IndexedDB — quyết định ở bước implement, không chốt ở đây): bản ghi kiểm tra, NCR nháp, ảnh, checklist, lịch hôm nay, hồ sơ nhà thầu liên quan. Mọi bản ghi tạo offline đều có <b>mã định danh duy nhất sinh trên thiết bị</b> (UUID) + dấu thời gian tạo + người tạo + phiên bản thiết bị.</td><td>FRS PF-08.2, PF-08.3</td></tr>
+<tr><td><b>Hàng đợi đồng bộ (outbox)</b></td><td>Bản ghi offline vào outbox theo thứ tự thời gian, trạng thái <code>pending → syncing → synced / conflict</code>. Đồng bộ là <b>idempotent</b>: gửi lại cùng mã bản ghi thì server chỉ nhận 1 lần (kiểm tra trùng bằng mã bản ghi + thời gian — PF-08.2).</td><td>FRS PF-08.2; BRS AC-12</td></tr>
+<tr><td><b>Giải quyết xung đột</b></td><td>Quy tắc theo loại dữ liệu, ghi rõ trong thiết kế (không để server tự quyết ngầm): (a) <b>Bản ghi kiểm tra / NCR / sự cố mới</b> — không xung đột được (mã duy nhất, chỉ append); trùng mã → bỏ bản gửi sau, giữ bản đầu. (b) <b>Cập nhật trạng thái cùng một bản ghi</b> (VD: NCR vừa được EPC cập nhật trên Portal, vừa được B1 cập nhật offline) — <b>không ghi đè tự động</b>: server giữ cả hai phiên bản, đánh dấu “xung đột”, A10/A6 phân xử bằng tay, quyết định ghi vào AuditTrailEntry. (c) <b>Tham số / ngưỡng</b> — thiết bị offline không được đổi ngưỡng; ngưỡng chỉ đổi trên bản online đã phê duyệt. (d) <b>Lệnh dừng việc</b> — lệnh dừng tạo offline có hiệu lực ngay tại hiện trường (người ra lệnh thông báo miệng + ghi nhận), đồng bộ lên server ngay khi có mạng; lệnh gỡ dừng <b>không được tạo offline</b> (chỉ A1/A2 gỡ, trên bản online).</td><td><b>Q-KT3 đã chốt (DESIGN ACCEPTED):</b> phê duyệt Complaint, Delegation, Notification, DuplicateCase, KpiSnapshot; bản ghi offline giữ mọi phiên bản xung đột, không tự ghi đè phê duyệt/trạng thái an toàn; lệnh dừng việc tại hiện trường có hiệu lực ngay</td></tr>
+<tr><td><b>Dữ liệu nào không làm được offline</b></td><td>Phê duyệt SWMS / cho phép làm việc / đóng NCR Major / gỡ Stop Work / quyết Do Not Use — các quyết định có thẩm quyền <b>chỉ thực hiện trên bản online</b> (cần trạng thái mới nhất + kiểm tra khóa cứng). Mobile offline chỉ <b>chuẩn bị</b> (soạn biên bản, chụp ảnh) rồi gửi khi có mạng.</td><td>FRS PF-05.1, PF-08; BRS X9</td></tr>
+<tr><td><b>Mất thiết bị / mất dữ liệu local</b></td><td>Bản ghi đã đồng bộ thì an toàn trên server. Bản ghi chưa đồng bộ mà mất thiết bị thì mất — giảm thiểu bằng: nhắc đồng bộ khi về vùng có mạng (banner “còn N bản chưa đồng bộ”), và quy định vận hành: trưởng khu đồng bộ cuối ca (quy định vận hành, không phải tính năng phần mềm).</td><td><span class="tag t-ass">ASSUMPTION</span> — cần anh chốt quy định vận hành này</td></tr>
+</table>
+
+<h2 id="s4">4. Điểm tích hợp với app hiện có (thanghse.vercel.app)</h2>
+<p>Nguyên tắc BRS P5 + FRS §6: <b>tích hợp chỉ-đọc / liên kết, không sửa nội dung hiện có</b>. Mọi thay đổi nội dung 59 quy trình đều đi qua quy trình soát xét tài liệu hiện có, không đi qua công cụ này.
+Kiểm thử hồi quy AC-07: 59 quy trình, sơ đồ tổ chức, 65 tài liệu đào tạo, chatbot vẫn hoạt động như trước — 0 nội dung bị sửa, 0 chức năng bị hỏng.</p>
+<table>
+<tr><th style="width:110px">Mã (FRS §6)</th><th>Tích hợp</th><th>Cái gì thay đổi / Cái gì không đổi</th></tr>
+<tr><td><b>INT-05</b> (Should)</td><td><b>Điều hướng:</b> thêm mục mới “Quản lý nhà thầu” ngang hàng với 59 quy trình / Sơ đồ tổ chức / Đào tạo trong thanh điều hướng chính.</td><td><b>Đổi:</b> thêm 1 mục menu + trang đích của phân hệ mới (đặt trên lớp backend động, không phải trang tĩnh). <b>Không đổi:</b> thứ tự, tên, nội dung các mục cũ; mục mới không chèn vào giữa nội dung cũ.</td></tr>
+<tr><td><b>INT-01</b> (Must)</td><td><b>Liên kết tới quy trình:</b> mỗi yêu cầu trong Requirement Register liên kết tới quy trình + mục gốc.</td><td><b>Đổi:</b> thêm trường liên kết (mã quy trình + mục) trong bảng <code>Requirement</code>; màn hình yêu cầu bấm vào mở đúng mục quy trình hiện có (chỉ đọc). <b>Không đổi:</b> nội dung quy trình, ID, cấu trúc trang chi tiết tài liệu.<br><b>Ví dụ:</b> checklist huy động R3 → NSRP-0250 §8.3 (SWMS ≥7 ngày); R1 → NSRP-0250 §8.7 (HSSE Plan 30 ngày); R6 → NSRP-0250 §5.6 (tỉ lệ 1:50); mốc sự cố → NSRP-0120 §6.</td></tr>
+<tr><td><b>INT-02</b> (Must)</td><td><b>Liên kết tới sơ đồ tổ chức V4-A:</b> mỗi vai trò trong phân quyền liên kết tới vị trí tương ứng trên sơ đồ tổ chức.</td><td><b>Đổi:</b> thêm liên kết vai trò → vị trí sơ đồ trong bảng <code>User</code>/cấu hình phân quyền. <b>Không đổi:</b> sơ đồ tổ chức; khi sơ đồ đổi theo quyết định anh duyệt thì phân quyền phải được rà soát lại (không tự đổi theo).</td></tr>
+<tr><td><b>INT-03</b> (Must)</td><td><b>Liên kết tới tài liệu đào tạo:</b> ma trận đào tạo (PH9) liên kết tới từng tài liệu trong 65 tài liệu đào tạo.</td><td><b>Đổi:</b> <code>TrainingRecord</code> liên kết tới mã tài liệu đào tạo gốc; trạng thái hoàn thành hiển thị cùng tài liệu gốc (chỉ đọc). <b>Không đổi:</b> nội dung đào tạo, ma trận 59 quy trình hiện có.</td></tr>
+<tr><td><b>INT-04</b> (Must)</td><td><b>Chatbot AI Gemini:</b> mở rộng dữ liệu trả lời sang dữ liệu nhà thầu (PF-10).</td><td><b>Đổi:</b> thêm nguồn RAG thứ hai (dữ liệu nhà thầu có phân quyền) sau lớp kiểm tra quyền; câu trả lời mới phải trích mã bản ghi. <b>Không đổi:</b> hành vi trả lời về 59 quy trình hiện tại; proxy <code>api/chat.js</code> giữ nguyên endpoint; kiểm thử hồi quy chatbot trước khi nghiệm thu.</td></tr>
+<tr><td><b>INT-06</b> (Should)</td><td><b>Soát xét quy trình → báo Requirement Register:</b> khi 59 quy trình được soát xét/cập nhật, Register tự báo các yêu cầu liên quan cần rà soát lại.</td><td><b>Đổi:</b> thêm cơ chế “đổi phiên bản quy trình → yêu cầu trích từ quy trình đó báo ‘cần rà soát’” (dựa trên trường liên kết INT-01 + trường phiên bản nguồn trong <code>Requirement</code>). <b>Không đổi:</b> quy trình soát xét tài liệu hiện có; hệ thống chỉ báo, không tự sửa ngưỡng.</td></tr>
+<tr><td><b>INT-07</b> (Should)</td><td><b>Progressive disclosure tầng 3 → app V6.0:</b> từ màn hình CCC, tầng 3 (toàn văn &amp; căn cứ) liên kết sang không gian Thư viện của app V6.0 để tra cứu 59 quy trình + 65 tài liệu đào tạo.</td><td><b>Đổi:</b> thêm liên kết tầng 3 → trang Thư viện V6.0 (chỉ đọc, mở trong ngữ cảnh app V6.0). <b>Không đổi:</b> nội dung quy trình/đào tạo; CCC không nhân bản nội dung Thư viện; khi V6.0 đổi cấu trúc không gian thì liên kết rà soát lại, không tự đổi theo.</td></tr>
+</table>
+<div class="note"><b>Điểm chạm kỹ thuật với repo hiện có (chỉ đọc để hiểu, không sửa):</b> repo làm việc <code>~/workspace/.scratch-hse-cmd/repo/</code> gồm <code>source/content.json</code> (nội dung tĩnh), <code>source/template.html</code> + <code>source/build.py</code> (build ra <code>index.html</code>), <code>api/chat.js</code> (proxy Gemini).
+Lớp động mới <b>không sửa</b> các file này. Về mặt triển khai, mục “Quản lý nhà thầu” là một ứng dụng web riêng (deploy cùng project Vercel theo phương án A — xem §5) trỏ liên kết về các trang tĩnh hiện có, và ngược lại menu tĩnh thêm 1 link ra ứng dụng mới.
+Việc build site tĩnh (<code>build.py</code>) không bị ảnh hưởng; dữ liệu vận hành không bao giờ đi qua <code>content.json</code>.</div>
+
+<h2 id="s5">5. Phương án kỹ thuật backend — so sánh &amp; khuyến nghị</h2>
+<p><b>Phạm vi của mục này:</b> phương án kỹ thuật cho lớp backend động (khối B + C trong Hình 1). Không bao gồm nội dung nghiệp vụ (đã có trong BRS/FRS) và không bao gồm chi phí nhân sự vận hành Ban HSSE.
+<b>Không bịa giá cụ thể:</b> bảng dưới chỉ nêu <b>bậc chi phí</b> và <b>yếu tố quyết định giá</b>. Chi phí thật là <span class="tag t-tbc">TO BE CONFIRMED</span> — cần anh quyết sau khi chốt quy mô lưu trữ, tần suất gọi AI và số người dùng (BRS Q4).</p>
+
+<table>
+<tr><th style="width:200px">Tiêu chí</th><th style="width:40%"><b>Phương án A — Vercel + serverless + Postgres quản lý</b><br><span class="small">(Supabase / Neon + Storage S3-tương thích)</span></th><th><b>Phương án B — Một máy chủ thuê riêng (VPS) chạy tất cả</b><br><span class="small">(1 máy: app + API + Postgres + storage, Docker)</span></th></tr>
+<tr><td><b>Mô tả ngắn</b></td><td>API viết dạng serverless functions trên cùng project Vercel với site tĩnh; database Postgres do nhà cung cấp quản lý; file/ảnh vào object storage; auth + Row-Level Security; sao lưu tự động phía nhà cung cấp. Demo và vận hành là 2 project tách biệt.</td><td>Thuê 1 máy chủ ảo, tự chạy toàn bộ: web server, API, Postgres, lưu file trên ổ máy. Demo và vận hành là 2 máy (hoặc 2 container tách biệt trên cùng máy — <b>không khuyến nghị</b> vì chung điểm hỏng).</td></tr>
+<tr><td><b>Chi phí hạ tầng (bậc)</b></td><td><b>Thấp – Trung bình.</b> Ban đầu có thể ở bậc thấp (dùng ít). Tăng theo: dung lượng object storage (ảnh hiện trường là yếu tố lớn nhất), số lượt gọi Gemini, số request API. Không có chi phí máy chủ cố định phải trả dù không dùng.</td><td><b>Thấp (cố định / tháng).</b> Một khoản thuê máy cố định, dễ dự toán. Nhưng có <b>chi phí ẩn</b>: người vận hành máy (vá lỗi, sao lưu, giám sát), và chi phí khắc phục khi máy hỏng.</td></tr>
+<tr><td><b>Vận hành hằng ngày</b></td><td><b>Thấp.</b> Không quản trị máy chủ; deploy theo git như site hiện tại; sao lưu + cập nhật bảo mật database do nhà cung cấp lo. A10 chỉ quản trị dữ liệu/người dùng (đã tính +1 giờ/tuần “quản trị nền tảng” trong file 12 §4.6), không quản trị máy chủ.</td><td><b>Cao.</b> Ai đó phải vá hệ điều hành, sao lưu, theo dõi ổ đầy, khôi phục khi hỏng. Ban 12 người đã 97–99% tải (file 12) — <b>không có người để giao việc này</b> nếu không thuê ngoài; thuê ngoài thì chi phí ẩn thành chi phí thật.</td></tr>
+<tr><td><b>Bảo mật</b></td><td><b>Cao.</b> Auth quản lý + RLS ở tầng database; secrets qua biến môi trường (NFR-02: không lưu mật khẩu/khóa trong code hay file tĩnh); TLS + mã hóa lúc nghỉ do nhà cung cấp; tách demo/ops bằng 2 project.</td><td><b>Trung bình, phụ thuộc tay nghề người cấu hình.</b> Bảo mật tốt hay kém hoàn toàn do người dựng máy quyết định; một lỗi cấu hình (quên vá, mở cổng, sao lưu không mã hóa) là mất cả hệ thống. Khó kiểm chứng độc lập.</td></tr>
+<tr><td><b>Độ phức tạp triển khai</b></td><td><b>Trung bình.</b> Cần viết API + RLS + đồng bộ offline + scheduler leo thang — nhưng khớp hạ tầng Vercel + quy trình deploy git hiện có của site; không học thêm nền tảng mới.</td><td><b>Thấp lúc đầu, cao về sau.</b> Dựng nhanh (1 máy chạy được ngay), nhưng mọi thứ sau đó — sao lưu, mở rộng, tách môi trường, khôi phục — đều phải tự làm tay và tự chịu trách nhiệm.</td></tr>
+<tr><td><b>Khả năng mở rộng</b></td><td><b>Tốt.</b> Serverless co giãn theo request; thêm nhà thầu/khu vực/gói thầu chỉ bằng cấu hình, không sửa code (NFR-09); dung lượng storage tăng theo nhu cầu.</td><td><b>Kém.</b> Mở rộng = đổi máy lớn hơn / chuyển dữ liệu; dung lượng ổ đầy là điểm dừng cứng; thêm môi trường mới = thêm máy mới.</td></tr>
+<tr><td><b>Khả dụng / phục hồi</b></td><td>Sao lưu tự động phía nhà cung cấp; khôi phục theo điểm (point-in-time) là tính năng có sẵn. RPO/RTO đã chốt theo Q-KT1 (demo RPO ≤24h / RTO ≤4h / 99%; SLA vận hành thật PENDING PROJECT APPROVAL — xem §7).</td><td>Phụ thuộc hoàn toàn vào kỷ luật sao lưu tay. Một máy hỏng mà không có sao lưu ngoài máy = mất dữ liệu vận hành. Đây là rủi ro lớn nhất của phương án B.</td></tr>
+<tr><td><b>Rủi ro lớn nhất</b></td><td>Phụ thuộc nhà cung cấp (khóa nhà cung cấp mức vừa — Postgres chuẩn nên chuyển được); chi phí tăng nếu ảnh/bằng chứng phình to không kiểm soát (giảm thiểu bằng giới hạn dung lượng ảnh + chính sách lưu trữ, xem §7).</td><td>Một điểm hỏng duy nhất (máy) + một người vận hành duy nhất (ai nghỉ là mất người giữ máy). Quá tải hiện trường đã 141–282% khi thiếu người (file 12 §5.2) — hệ thống không được phép có cùng điểm yếu đó ở tầng hạ tầng.</td></tr>
+</table>
+
+<div class="good"><b>KHUYẾN NGHỊ: Phương án A — Vercel + serverless + Postgres quản lý (Supabase/Neon) + object storage.</b>
+Lý do, theo thứ tự quan trọng: (1) <b>Khớp hạ tầng hiện có</b> — site đã chạy trên Vercel, deploy bằng git; không thêm nền tảng mới, không thêm gánh vận hành máy chủ cho một Ban vốn đã 97% (A10) và ~99% (hiện trường) tải.
+(2) <b>Không tạo thêm điểm yếu con người</b> — sao lưu, vá lỗi, mã hóa do nhà cung cấp lo; phương án B đặt toàn bộ hệ thống lên vai 1 máy + 1 người vận hành chưa có.
+(3) <b>Tách demo/ops sạch</b> bằng 2 project (PF-11) — phương án B muốn tách sạch phải thuê 2 máy, mất luôn lợi thế “rẻ”.
+(4) <b>Mở rộng bằng cấu hình</b> (NFR-09), đúng nguyên tắc “thêm nhà thầu/khu vực không sửa code”.
+<br><b>Điều kiện của khuyến nghị:</b> anh chốt (a) nhà cung cấp Postgres quản lý cụ thể — Q4 đã chốt ưu tiên Supabase; Supabase hay Neon chốt ở bước implement theo tính năng storage/auth đi kèm, không khác nhau ở nguyên tắc kiến trúc;
+(b) bậc chi phí chấp nhận được sau khi có báo giá theo quy mô lưu trữ + tần suất AI thật; (c) RPO/RTO và kênh thông báo đã chốt theo Q-KT1/Q-KT2 (§7).
+Nếu anh không chấp nhận chi phí bậc Trung bình khi dùng nhiều, phương án dự phòng là B — nhưng phải kèm theo quyết định thuê ngoài vận hành máy + sao lưu ngoài máy, nếu không phương án B không đủ điều kiện an toàn dữ liệu.</div>
+
+<div class="note"><b>Phương án đã xem xét và loại:</b> giữ nguyên site tĩnh + Google Sheets/Excel làm “database” — <b>loại</b> vì không đạt AC-02 (khóa cứng), AC-03 (leo thang tự động), AC-11 (audit trail bất biến), NFR-02 (phân quyền tầng dữ liệu); và tạo ra 2 nguồn dữ liệu song song, vi phạm P2.
+<b>Phương án chưa xem xét:</b> xây hệ thống quản lý dự án/HSE mua sẵn (SaaS nước ngoài) — ngoài phạm vi tài liệu này vì chưa có nghiên cứu đối chiếu sản phẩm (theo quy trình chuẩn: phải nghiên cứu 2–3 nhà cung cấp đầu ngành trước khi đề xuất); Q-KT4 đã chốt: giữ tự xây, không mở vòng nghiên cứu SaaS mới (§9).</div>
+
+<h2 id="s6">6. Lộ trình triển khai theo giai đoạn</h2>
+<p>Lộ trình bám <b>BRS Q5</b> (thứ tự xây mới quy trình thiếu: (1) 0200V PTW + (2) 0002V Audit &amp; Inspection → (3) NCR/CAPA → (4) bridging → (5) đánh giá cuối + rút quân) và nguyên tắc:
+<b>phân hệ nào phụ thuộc tài liệu thiếu thì chỉ làm được ở mức theo dõi chỉ số</b> cho tới khi có tài liệu gốc hoặc quyết định xây mới.
+Mỗi giai đoạn có điều kiện vào/ra rõ ràng; không chuyển giai đoạn khi điều kiện ra chưa đạt.</p>
+
+<table>
+<tr><th style="width:130px">Giai đoạn</th><th>Phạm vi (phân hệ)</th><th>Điều kiện vào</th><th>Điều kiện ra (mới được chuyển giai đoạn)</th></tr>
+<tr><td><b>GĐ0 — Chuẩn bị</b><br><span class="small">Thiết kế → chốt tham số</span></td><td>Không xây tính năng. Chốt: Q1 (Mode từng hợp đồng, nhiều Mode trong một hợp đồng), Q3 (P-A sửa đổi + <code>NCR_CLOSER</code> + Do Not Use), Q4 (Vercel + PostgreSQL, ưu tiên Supabase; chi phí thật sau báo giá), <code>SWMS_APPROVER</code> = <code>EPC_Mode2</code> (Q11), Requirement Register mẫu (mốc VERIFIED 30 ngày / 7 ngày / 4h / 5d / 20d / 60d), dữ liệu demo từ file 10-mock-data.json.</td><td>Anh duyệt BRS + FRS + kiến trúc (file 04/05) + workflow (file 06) + RACI (file 07).</td><td>Tham số đã phê duyệt có trạng thái rõ ràng trong Register; môi trường demo dựng được; bộ kiểm thử chấp nhận §8 (BRS) đã viết xong.</td></tr>
+<tr><td><b>GĐ1 — MVP</b><br><span class="small">Cổng huy động + hồ sơ sống</span></td><td><b>PH2</b> Passport 360° · <b>PH4</b> Stage-Gate khóa cứng (R1–R14) · <b>PH3</b> tiền kiểm theo Q2 (5 thành phần tách biệt; tiêu chí bắt buộc/điều kiện loại trừ PENDING PROJECT APPROVAL — <b>không dùng để chặn hay loại</b> cho tới khi chốt) · <b>PH8</b> NCR/CAPA cơ bản + Stop Work · <b>PH1</b> dashboard tối thiểu (A1/A2) · Contractor Portal · Mobile ghi nhận offline (PF-08) · Audit trail · Cảnh báo R-01/R-03.<br><b>PH5/PH7 chỉ ở mức theo dõi chỉ số</b> (chưa có 0200V/0002V — xem dưới).</td><td>GĐ0 đạt điều kiện ra; Q4 đã chốt phương án (Vercel + PostgreSQL, ưu tiên Supabase — chi phí thật sau báo giá); tài khoản demo/vận hành tách biệt.</td><td>Chạy thử với dữ liệu <span class="tag t-gia">GIẢ ĐỊNH</span> 45 nhà thầu: AC-02 (100% thiếu điều kiện bị chặn), AC-03 (100% nhắc trước hạn + leo thang), AC-12 (100% bản ghi offline đồng bộ, 0 trùng), AC-07 (0 nội dung cũ bị sửa) đạt. PTW-1050 (SWMS chưa phê duyệt) bị chặn đúng trong kiểm thử.</td></tr>
+<tr><td><b>GĐ2 — Mở rộng</b><br><span class="small">Thi công + assurance</span></td><td><b>PH5</b> SIMOPS/interface (theo dõi hiệu quả hệ thống cấp phép; kiểm chứng chi tiết từng bước chỉ khi có 0200V hoặc Q5 chốt xây mới) · <b>PH7</b> monitoring/audit 3 lớp (kế hoạch audit theo tần suất dựa trên rủi ro — Q6) · <b>PH6</b> Critical Control (hiệu lực từng biện pháp; bộ Life-Saving Rules của dự án — Q7 đã chốt) · <b>PH9</b> đào tạo/năng lực/thiết bị (ma trận tự cập nhật từ huy động) · <b>PH10</b> Document/Legal (MDR, danh mục pháp lý; kế hoạch môi trường 0003V ở mức theo dõi ĐTM/giấy phép) · <b>PH11</b> Scorecard (trọng số demo 30/25/15/15/15 + band điểm minh bạch theo (b); ngưỡng/band mốc K-3 vẫn mở — file 09 §8) · AI RAG có phân quyền (PF-10).</td><td>GĐ1 đạt điều kiện ra; Q2/(b) đã chốt bộ khung scorecard; Q5 đã chốt thứ tự P0 trước P1 (0200V/0002V thuộc P0).</td><td>Dashboard hiển thị đủ 3 nhóm KPI tách riêng (AC-05: tụt hậu / dẫn đầu / kiểm soát trọng yếu) và đỏ khi nhóm kiểm soát trọng yếu đỏ dù TRIR = 0; kiểm thử hồi quy chatbot (INT-04) đạt.</td></tr>
+<tr><td><b>GĐ3 — Vận hành đầy đủ</b><br><span class="small">MoC → đóng hợp đồng</span></td><td><b>PH12</b> MoC/close-out + Do Not Use + đánh giá cuối hợp đồng + rút quân · Báo cáo bên cho vay tự động (5 ngày / 60 ngày — NSRP-0120 §6) · Báo cáo tháng tự sinh (PF-09) · Đo lại workload sau 3 tháng vận hành (AC-08: A10 ≤60 giao dịch/tuần ổn định, ≤8 phút/giao dịch — <span class="tag t-pro">PROPOSED</span>, chờ đo thực tế).</td><td>GĐ2 đạt điều kiện ra; Q5 đã chốt: P0 (10 quy trình) trước khi nghiệp vụ tương ứng đi vào vận hành; P1 (7 quy trình) trước giai đoạn liên quan.</td><td>100% nhà thầu đóng hợp đồng có hồ sơ hiệu quả + xếp hạng (AC-06); 0 nhà thầu Do Not Use lọt vào danh sách mời thầu không có ngoại lệ; workload đo lại sau 3 tháng, sửa bảng file 12 bằng số đo thật nếu lệch.</td></tr>
+</table>
+
+<div class="warn"><b>Mức hoàn thiện tối đa khi chưa có tài liệu thiếu (BRS §9.2 — áp dụng cho lộ trình):</b>
+<b>PH5</b> (chưa có 0200V PTW): chỉ theo dõi <b>hiệu quả</b> hệ thống cấp phép (quá hạn/vi phạm/thời gian chờ) theo chỉ số chung; không kiểm chứng chi tiết từng bước cấp phép; không xây module PTW chi tiết.
+<b>PH7</b> (chưa có 0002V): không có kế hoạch/tần suất/người thực hiện kiểm tra-audit đã phê duyệt để bám; tần suất audit theo rủi ro (Q6 đã chốt soát xét theo rủi ro), kế hoạch audit cụ thể chờ 0002V (P0 theo Q5).
+<b>PH10</b> (chưa có 0003V): môi trường chỉ theo dõi ở mức ĐTM/giấy phép + quan trắc. <b>PH7/PH9</b> (chưa có 0105V BBS, 0500V đào, 0820V chất cấm, 0220V khen thưởng): thiếu chương trình chi tiết đi kèm.
+Không giai đoạn nào được viết/chạy như thể các tài liệu này đã có.</div>
+
+<h2 id="s7">7. Yêu cầu phi chức năng kiến trúc</h2>
+<h3>7.1. Bảo mật</h3>
+<ul>
+<li><b>Đăng nhập bắt buộc</b> cho môi trường vận hành; không có truy cập ẩn danh vào dữ liệu vận hành (PF-11.2). Mọi truy cập đều ghi log.</li>
+<li><b>Phân quyền ở tầng dữ liệu (RLS):</b> vai trò V4-A (16 cột file 07 §2.2) + phạm vi hợp đồng (EPC chỉ thấy hợp đồng của mình) + phạm vi khu vực (B1: Z2 + Z4 Bắc; B2: Z3 + Z4 Nam; B3: Z1 + Z4 khi biển nghỉ đợt) + phạm vi giai đoạn vòng đời. Kiểm thử NFR-02: không lấy được dữ liệu ngoài phạm vi bằng cách gọi API trực tiếp.</li>
+<li><b>Quyền phê duyệt gắn với người được nêu tên</b> (PF-02.5), ủy quyền bằng văn bản có thời hạn + phạm vi, hết hạn tự thu hồi (PF-02.6). <code>AuditTrailEntry</code>: không ai sửa/xóa, kể cả A1 (file 07 §2.2).</li>
+<li><b>Secrets:</b> mật khẩu/khóa API không lưu trong code hay file tĩnh (NFR-02) — qua biến môi trường của project; khóa Gemini hiện có giữ nguyên cách quản lý qua <code>api/chat.js</code>.</li>
+<li><b>Mã hóa:</b> TLS khi truyền; mã hóa lúc nghỉ do nhà cung cấp hạ tầng (phương án A). SEC chỉ thấy phần an ninh (file 07 §3); TVĐL chỉ thấy phạm vi được giao, quyền có thời hạn theo hợp đồng audit/điều tra.</li>
+<li><b>Demo tách biệt:</b> dữ liệu thật không xuất hiện trong demo; dữ liệu demo không lọt vào báo cáo vận hành (PF-11.1); watermark “DEMO” trên mọi màn hình và báo cáo xuất ra (PF-11.3).</li>
+<li><b>Chi tiết V1.1:</b> xem §7.4 — 10 mục bảo mật (RLS, đa hợp đồng, ủy quyền, chống phê duyệt đồng thời, phiên bản file, audit trail, offline, idempotency, notification retry, backup/restore) + văn bản thay thế RC-15.</li>
+</ul>
+<h3>7.2. Hiệu năng (quy mô GIẢ ĐỊNH)</h3>
+<div class="kpi">
+<div><b>45</b><span>nhà thầu (5 EPC + 40 NTP) — GIẢ ĐỊNH</span></div>
+<div><b>3.000</b><span>lao động cao điểm — GIẢ ĐỊNH</span></div>
+<div><b>20–30</b><span>người dùng đồng thời cao điểm — GIẢ ĐỊNH, chưa đo (Ban 13 + EPC/NTP nộp hồ sơ cùng lúc)</span></div>
+<div><b>≤3 giây</b><span>tải dashboard PH1 với dữ liệu mock — PROPOSED (NFR-01), chờ phê duyệt + đo kiểm thử hiệu năng</span></div>
+<div><b>≤5 phút</b><span>ghi nhận hiện trường/lần, 0 lần nhập lại — PROPOSED (PF-08.1)</span></div>
+<div><b>≤2 phút/câu</b><span>trả lời câu hỏi điều hành, ≤1 màn hình — PROPOSED (AC-01)</span></div>
+</div>
+<p>Danh sách (nhà thầu, NCR, sự cố) có phân trang và lọc, không tải toàn bộ một lần (NFR-01). KPI TRIR/LTIR tính theo tháng (lăn 12 tháng) + YTD — không tính theo tuần (mẫu quá nhỏ, file 09 §1).
+Ảnh hiện trường là yếu tố lớn nhất của dung lượng/băng thông: chính sách lưu trữ (giới hạn dung lượng ảnh, nén khi tải lên) là tham số vận hành cần anh chốt cùng chi phí (§9) — không hard-code trong kiến trúc.</p>
+<h3>7.3. Khả dụng &amp; phục hồi</h3>
+<table>
+<tr><th style="width:220px">Hạng mục</th><th>Thiết kế</th><th>Trạng thái</th></tr>
+<tr><td>Sao lưu dữ liệu vận hành</td><td>Sao lưu tự động định kỳ phía nhà cung cấp (phương án A); kiểm thử khôi phục từ bản sao lưu: dữ liệu đầy đủ, không mất bản ghi đã đóng (NFR-07).</td><td>Chu kỳ sao lưu cụ thể là TO BE CONFIRMED; RPO/RTO đã chốt theo Q-KT1 (xem dưới)</td></tr>
+<tr><td>RPO / RTO (đề xuất)</td><td>Q-KT1 đã chốt (DEMO PARAMETER): RPO ≤24 giờ (mất tối đa 1 ngày dữ liệu), RTO ≤4 giờ (khôi phục trong nửa ngày làm việc) cho demo; SLA vận hành thật (khắt khe hơn) PENDING PROJECT APPROVAL. Không phải cam kết của nhà cung cấp — cam kết thật phụ thuộc gói dịch vụ đã chọn.</td><td>DEMO PARAMETER (Q-KT1)</td></tr>
+<tr><td>Mục tiêu khả dụng</td><td>Q-KT1 đã chốt (DEMO PARAMETER): 99% thời gian hoạt động cho demo (tương đương ~7 giờ ngừng/tháng); SLA vận hành thật PENDING PROJECT APPROVAL. Không cam kết 99,9% vì quy mô và ngân sách chưa cho phép đặt mục tiêu đó.</td><td>DEMO PARAMETER (Q-KT1)</td></tr>
+<tr><td>Khi backend chết</td><td>Site tĩnh (59 quy trình, đào tạo, chatbot tra cứu quy trình) <b>vẫn chạy độc lập</b> — vì nó không phụ thuộc backend động. Mobile offline vẫn ghi nhận được tại hiện trường, đồng bộ sau. Mất khả năng tạm thời: phê duyệt, Stage-Gate, cảnh báo tự động — quay lại quy trình giấy/tay theo quy trình hiện có cho tới khi khôi phục (quy định vận hành, cần anh chốt).</td><td><span class="tag t-ass">ASSUMPTION</span> — quy định dự phòng vận hành cần anh chốt</td></tr>
+<tr><td>Tương thích</td><td>Trình duyệt hiện đại (Chrome/Edge/Safari), không cài thêm phần mềm (NFR-08). Giao diện dùng được trên máy tính văn phòng + iPad hiện trường, chữ đủ lớn, thao tác một tay khi đeo găng tay mỏng — <span class="tag t-pro">PROPOSED</span>, cần kiểm thử thực tế với B1/B2/B3 trước nghiệm thu (NFR-06).</td><td>NFR-06/NFR-08</td></tr>
+<tr><td>Song ngữ</td><td>Việt–Anh cho các trường dữ liệu chính (tên nhà thầu, trạng thái, KPI, tên phân hệ); nội dung quy trình giữ tiếng Việt (NFR-05). <b>Q8 đã chốt:</b> i18n từ MVP, tiếng Việt mặc định, toggle VI/EN cho toàn bộ giao diện vận hành chính; không hiển thị song ngữ trên mọi nút/bảng. Bundle i18n xem §1.1. Chuyển ngôn ngữ không làm mất dữ liệu.</td><td>NFR-05</td></tr>
+</table>
+<h3>7.4. Bảo mật V1.1 — chi tiết thiết kế (P0-07)</h3>
+<p><b>Phạm vi mục này:</b> hoàn thiện thiết kế bảo mật còn ghi vắn tắt ở §7.1 và §3.4, theo verdict Independent Design Review. Quy tắc phân quyền tương ứng (phía RACI) xem <b>file 07 §7</b> — hai mục không định nghĩa vênh nhau: file 04 ghi cơ chế tầng hệ thống, file 07 ghi quy tắc phân quyền phải thực thi. <b>Trạng thái:</b> thiết kế cho MVP vận hành thử bằng dữ liệu GIẢ ĐỊNH; áp dụng chính thức cho dữ liệu thật cần quyết định phê duyệt riêng của dự án. Nguồn thẩm quyền cho mọi quyết định phê duyệt trong mục này là <b>file 07 §0.4</b> (bảng thẩm quyền chuẩn — nguồn duy nhất); API không định nghĩa actor riêng.</p>
+<table>
+<tr><th style="width:130px">Mục</th><th>Cơ chế</th><th>Vị trí áp dụng</th><th>Điều kiện kích hoạt</th></tr>
+<tr><td><b>1 · RLS — phân quyền tầng dữ liệu</b></td><td>Chính sách Row-Level Security trên Postgres: mọi truy vấn đều kèm điều kiện vai trò + hợp đồng + khu vực + giai đoạn vòng đời (FRS PF-02, NFR-02). EPC chỉ thấy hợp đồng của mình; NTP chỉ thấy dữ liệu của mình; SEC chỉ phần an ninh; TVĐL chỉ phạm vi được giao có thời hạn; GĐDA chỉ đọc. Kiểm tra ở tầng dữ liệu, không chỉ ở giao diện — gọi API trực tiếp cũng không lấy được dữ liệu ngoài phạm vi.</td><td>Mọi bảng có <code>contractor_id</code> / khu vực / vòng đời; API (khối B) + Postgres (khối C)</td><td>Mọi request đã đăng nhập; request không có ngữ cảnh hợp đồng/khu vực hợp lệ → từ chối (401/403 + log)</td></tr>
+<tr><td><b>2 · Phân quyền đa hợp đồng</b></td><td>Quyền gắn theo cặp (User, Contract), không gắn theo tài khoản chung: một tài khoản có thể có quyền khác nhau trên từng hợp đồng (EPC nhiều gói; B1/B2 thay khu vực tạm thời). Người dùng chọn ngữ cảnh hợp đồng đang làm việc; mọi hành động ghi rõ ngữ cảnh hợp đồng đó trong AuditTrailEntry.</td><td>Bảng <code>User</code> + <code>ContractWorkerAssignment</code> (PROPOSED) + RLS; Contractor Portal + màn hình Ban</td><td>Khi user có &gt;1 hợp đồng; khi được giao khu vực/hợp đồng tạm thời; khi đổi ngữ cảnh hợp đồng</td></tr>
+<tr><td><b>3 · Quản lý ủy quyền (delegation)</b></td><td>Ủy quyền bằng văn bản, lưu có cấu trúc trong thực thể <code>Delegation</code> ★ (PROPOSED — file 05 §1.1): người ủy quyền, người được ủy quyền, việc được ủy quyền, thời hạn, giới hạn. API kiểm tra ủy quyền còn hiệu lực tại thời điểm quyết định; hết hạn tự thu hồi; ủy quyền miệng không có hiệu lực; quyền A không tự chuyển khi người chính vắng; ủy quyền không được ủy quyền tiếp (file 07 §4.2–§4.3; FRS PF-02.5/PF-02.6).</td><td>Thực thể <code>Delegation</code> ★ + API kiểm tra quyền trước mọi quyết định A</td><td>Khi tạo ủy quyền; khi người giữ quyền A vắng; tại thời điểm thực hiện quyết định (không phải lúc đăng nhập)</td></tr>
+<tr><td><b>4 · Chống phê duyệt đồng thời</b></td><td>Khóa lạc quan bằng phiên bản bản ghi (version/etag) + kiểm tra trạng thái hiện tại trong cùng một giao dịch DB: hai người cùng bấm phê duyệt một bản ghi → chỉ người đầu tiên thành công, người sau nhận thông báo "đã có quyết định" kèm quyết định đó; không tạo hai AuditTrailEntry phê duyệt cho cùng một chuyển đổi; nút phê duyệt bị vô hiệu ngay sau lần bấm đầu (chống bấm đúp).</td><td>Mọi chuyển đổi cần A: SWMS, stage-gate, đóng NCR, Do Not Use, MoC; API + Rules Engine</td><td>Khi có 2 yêu cầu phê duyệt cùng bản ghi trong cùng cửa sổ thời gian; khi cùng một người bấm 2 lần</td></tr>
+<tr><td><b>5 · Quản lý phiên bản file</b></td><td>Mọi tài liệu (HSSE Plan, SWMS, JSA, bridging document) có số phiên bản + người ban hành + ngày phê duyệt + trạng thái (hiệu lực / hết hiệu lực / thay thế bởi phiên bản mới); chỉ phiên bản hiệu lực được dùng làm căn cứ kiểm chứng; phiên bản bị từ chối không được sửa — EPC nộp phiên bản mới; bằng chứng đính kèm vào đúng bản ghi và không xóa được khi bản ghi đã đóng; file trong Object Storage, DB chỉ lưu metadata + đường dẫn không đoán được (FRS PF-07.2/PF-07.3).</td><td><code>Document</code> + <code>SWMS</code> + <code>HSEPlan</code>; Object Storage (khối C)</td><td>Mỗi lần nộp / sửa / phê duyệt / thay thế / từ chối tài liệu</td></tr>
+<tr><td><b>6 · Audit trail</b></td><td>Append-only: mọi tạo/sửa/phê duyệt/từ chối/xóa đều ghi ai / lúc nào / làm gì / giá trị trước → sau vào <code>AuditTrailEntry</code>; không UPDATE/DELETE trên bảng này ở tầng database (revoke quyền + trigger chặn); không ai sửa/xóa, kể cả A1 (FRS PF-07.1; file 07 §2.2); mọi lần xóa (D) đều sinh AuditTrailEntry kèm lý do; cả lần đọc dữ liệu nhạy cảm (HMAC, hồ sơ cá nhân) cũng ghi log truy cập.</td><td><code>AuditTrailEntry</code> + mọi thực thể; tầng DB + API</td><td>Mọi hành động ghi dữ liệu; mọi lần đọc dữ liệu nhạy cảm</td></tr>
+<tr><td><b>7 · Offline synchronization</b></td><td>Local-first (chi tiết §3.4): bản ghi offline có UUID sinh trên thiết bị + dấu thời gian tạo + người tạo + phiên bản thiết bị; outbox theo thứ tự thời gian (<code>pending → syncing → synced / conflict</code>); bản ghi kiểm tra/NCR/sự cố mới chỉ append nên không xung đột (trùng mã → bỏ bản gửi sau, giữ bản đầu); cập nhật trạng thái cùng một bản ghi vênh nhau → không ghi đè tự động: giữ cả hai phiên bản, đánh dấu xung đột, A10/A6 phân xử bằng tay, quyết định ghi AuditTrailEntry; tham số/ngưỡng không được đổi offline; lệnh gỡ Stop Work và các quyết định thẩm quyền không được tạo offline (FRS PF-08.2; BRS AC-12).</td><td>Mobile/iPad hiện trường (khối E) + API đồng bộ</td><td>Khi thiết bị có mạng trở lại; khi hai bản cập nhật cùng bản ghi vênh nhau; khi bản ghi chưa đồng bộ cuối ca (nhắc đồng bộ)</td></tr>
+<tr><td><b>8 · Idempotency</b></td><td>Mọi thao tác ghi mang khóa idempotency (mã bản ghi + mã yêu cầu duy nhất, vd: UUID của lần bấm/nộp): gửi lại cùng mã → server chỉ nhận 1 lần và trả kết quả lần đầu; áp dụng cho đồng bộ offline, nộp hồ sơ qua Portal, bấm phê duyệt, gửi thông báo; server lưu kết quả theo khóa trong cửa sổ lưu trữ đủ dài để bao phủ retry (cửa sổ cụ thể là tham số vận hành, do bước implement ghi rõ).</td><td>API ghi + outbox mobile + Portal</td><td>Khi request lặp lại: mất mạng gửi lại, người dùng bấm đúp, retry tự động của client/scheduler</td></tr>
+<tr><td><b>9 · Notification retry</b></td><td>Thông báo (nhắc trước hạn, leo thang R-01…R-05) lưu lịch sử trong <code>Notification</code> ★ (PROPOSED — file 05 §1.1): ai nhận / khi nào / qua kênh nào / đã đọc chưa; gửi thất bại → retry có giới hạn rồi leo thang khi vẫn thất bại (số lần retry + cửa sổ chờ là tham số vận hành; kênh và quy tắc gộp đã chốt theo Q-KT2: trong app + email, digest hằng ngày cho việc thường, báo ngay + xác nhận đã đọc + leo thang cho việc khẩn, kênh độc lập tại hiện trường theo ERP); thông báo khẩn (sự cố cấp 2–3, kiểm soát trọng yếu mất hiệu lực, dừng việc) chưa được xác nhận đã đọc trong thời hạn do Requirement Register quy định → leo thang lên cấp trên; không gửi lại vô hạn, không im lặng khi gửi thất bại.</td><td><code>Notification</code> ★ + Notification/Escalation Engine (khối B); FRS PF-05.5; file 09 §4</td><td>Khi gửi thông báo thất bại; khi thông báo khẩn chưa được xác nhận đã đọc trong thời hạn quy định</td></tr>
+<tr><td><b>10 · Backup / restore</b></td><td>Sao lưu tự động định kỳ phía nhà cung cấp (phương án A) + khôi phục theo điểm (point-in-time); kiểm thử khôi phục định kỳ: dữ liệu đầy đủ, không mất bản ghi đã đóng (NFR-07); site tĩnh vẫn chạy độc lập khi backend chết; mobile offline vẫn ghi nhận được, đồng bộ sau. RPO ≤24h / RTO ≤4h / khả dụng 99% đã chốt theo Q-KT1 (DEMO PARAMETER); SLA vận hành thật PENDING PROJECT APPROVAL; không phải cam kết của nhà cung cấp; chu kỳ sao lưu cụ thể là TO BE CONFIRMED.</td><td>Database vận hành + Object Storage; nhà cung cấp hạ tầng (phương án A)</td><td>Theo lịch sao lưu; khi mất dữ liệu / sự cố hạ tầng; khi kiểm thử khôi phục định kỳ</td></tr>
+</table>
+<div class="warn"><b>Văn bản thay thế RC-15 (V1.1) — áp dụng nguyên văn thay cho hàng RC-15 cũ trong file 05 §6 "Ràng buộc toàn vẹn chính".</b> <b>Điều chỉnh bắt buộc theo Q-KT6 (ghi rõ như file 05 §6):</b> mọi “hash có muối/salted hash” trong bản gốc Worker C đã đổi thành “HMAC có khóa bí mật ở backend”; trường <code>Worker.national_id_hash</code> đổi thành <code>Worker.national_id_hmac</code>. Vị trí cũ: file 05 §6, hàng <b>RC-15 — "Bảo mật dữ liệu cá nhân (khóa trùng D-1)"</b> (nội dung cũ: số CMND/hộ chiếu chỉ lưu dạng hash + ngày sinh, không lưu số gốc dạng text thường; truy vấn trùng chạy trên hash; chỉ A10/HR xem khi cần đối chiếu). Toàn văn mới như sau:
+<ol>
+<li><b>HMAC không phải dữ liệu ẩn danh.</b> Số CMND/CCCD/hộ chiếu của lao động chỉ được lưu dưới dạng HMAC có khóa bí mật ở backend trong trường <code>Worker.national_id_hmac</code>, kèm ngày sinh để đối chiếu trùng lặp (khóa trùng D-1). HMAC — kể cả hash thông thường — <b>không được coi là dữ liệu ẩn danh</b>; đó là dữ liệu giả danh (pseudonymised): vẫn là dữ liệu cá nhân, vẫn có thể liên kết lại với một người cụ thể khi kết hợp với ngày sinh, tên, nhà thầu hoặc các trường khác, và vẫn chịu đầy đủ quy tắc phân quyền, ghi log truy cập và tách môi trường như dữ liệu cá nhân.</li>
+<li><b>Không khôi phục được số gốc từ HMAC — và không tuyên bố ngược lại.</b> HMAC là một chiều: không ai — kể cả A1, A10 hay HR — có thể xem lại số giấy tờ gốc từ <code>Worker.national_id_hmac</code>. Hệ thống <b>không có</b> chức năng "xem số gốc", "giải mã" hay "hiển thị số giấy tờ" từ HMAC. Khi cần đối chiếu một giấy tờ thật (ví dụ: kiểm tra lao động có đúng là người đã đăng ký không), cách duy nhất là: người có thẩm quyền nhập lại số giấy tờ từ bản gốc do lao động xuất trình → hệ thống tính HMAC của số vừa nhập (cùng khóa, cùng cách chuẩn hóa) → so sánh với HMAC đã lưu → trả về chỉ kết quả "khớp / không khớp", không hiển thị số đã nhập sau khi so sánh. Lần đối chiếu này được ghi log (ai, lúc nào, worker nào, kết quả khớp/không khớp, lý do).</li>
+<li><b>Không lưu số gốc dạng text thường.</b> Không lưu số CMND/CCCD/hộ chiếu gốc dưới dạng text thường trong database, file, log hay bản sao lưu. Khóa bí mật HMAC được quản lý như secret: lưu riêng khỏi database, qua biến môi trường / secrets manager của project, không lưu trong code hay file tĩnh; việc đổi khóa phải được ghi nhận và có kế hoạch tính lại HMAC, không tự ý đổi.</li>
+<li><b>Tách dữ liệu thật khỏi demo, log và AI.</b> (a) Môi trường demo và dữ liệu giả lập (file 10-mock-data.json, wireframe, báo cáo demo) chỉ dùng số giấy tờ giả lập và HMAC giả lập — không bao giờ chứa số giấy tờ thật hay HMAC thật; (b) log hệ thống và AuditTrailEntry không được chứa số giấy tờ gốc, HMAC, hay ngày sinh đầy đủ của lao động; (c) AI Assistant không được nhận <code>Worker.national_id_hmac</code>, ngày sinh hay số giấy tờ — kể cả qua RAG hay qua prompt; câu hỏi về một lao động cụ thể chỉ được trả lời bằng mã Worker và trạng thái hồ sơ, không trích dữ liệu định danh.</li>
+<li><b>Quyền đối chiếu và trạng thái quyết định.</b> Truy vấn trùng lặp (D-1) chạy trên HMAC, không hiển thị số gốc cho bất kỳ người dùng nào. Quyền chạy đối chiếu theo mục (2) chỉ thuộc A10/HR theo phân quyền file 07 §2.2/§3, mỗi lần đối chiếu phải có lý do ghi rõ và được ghi log. <b>Trạng thái: DESIGN ACCEPTED theo OWNER DECISION V1.1 (Q-KT6) cho thiết kế MVP; việc dùng dữ liệu cá nhân thật trong vận hành chính thức vẫn PENDING PROJECT APPROVAL.</b></li>
+</ol></div>
+<div class="note"><b>Cảnh báo trung thực từ file 12 (ảnh hưởng trực tiếp tới kiến trúc):</b> toàn bộ hiệu quả giảm tải của công cụ đứng trên giả định “EPC nhập dữ liệu đúng, đủ, đúng hạn qua Portal”.
+Ở 100 giao dịch/tuần, chỉ cần tỉ lệ hồ sơ lỗi ~37% là A10 lại quá tải ngay cả sau công cụ (file 12 §7.1). Vì vậy kiến trúc phải có <b>kiểm soát chất lượng dữ liệu đầu vào</b>:
+Portal kiểm tra đầy đủ trường bắt buộc trước khi cho nộp (FR-2.1); khóa nhập trùng (Worker + tuần — file 09 §6.3); đánh dấu “Nghi ngờ trùng” thay vì tự xóa/tự chọn (file 09 §6.2);
+và dashboard chất lượng dữ liệu cho A10 (tỉ lệ hồ sơ lỗi theo EPC) để A2/A6 can thiệp sớm với EPC nộp kém — thay vì để A10 gánh. Đây là yêu cầu kiến trúc, không phải tính năng “thêm cho đẹp”.</div>
+
+<h2 id="s8">8. Mâu thuẫn phát hiện (giữa các file đợt 1)</h2>
+<p>Các mâu thuẫn dưới đây được ghi lại đúng như đã thấy — <b>không tự ý sửa file của nhóm khác</b>. Thiết kế trong tài liệu này chạy được với mọi phương án còn mở bằng tham số, và ghi rõ phương án mặc định đang dùng (nếu có).</p>
+<p><b>V1.1:</b> M1 và M2 nay được quản bằng tham số trong file 07 §0.4 (<code>NCR_CLOSER</code>, <code>SWMS_APPROVER</code>) — bảng dưới ghi đúng như đã thấy ở đợt 1; cách xử lý thống nhất xem file 07 §0.4.3 (C-01/C-02/C-03).</p>
+<p><b>Wave 2 (hợp nhất V1.1, 11/12/2026):</b> M1/M2/M3/M5 đã chốt theo Q3/Q11/Q12/Q-KT7; M4 đã giải quyết bằng từ vựng 6 trạng thái CC + vòng đời hợp đồng (file 09 §3.5, file 06 §0.4); M7 dùng Performance Rating A/B/C/D + <code>grade_label</code>; M8 đã chốt theo X6 (báo cáo cả 24 và 27 giờ). Các hàng dưới giữ lại làm hồ sơ lịch sử — giá trị hiện hành xem cột “Cách kiến trúc xử lý” đã cập nhật.</p>
+<table>
+<tr><th style="width:60px">Mã</th><th>Mâu thuẫn</th><th>Các nguồn vênh nhau</th><th>Cách kiến trúc xử lý (tạm thời) + cần anh chốt</th></tr>
+<tr><td><b>M1</b></td><td><b>Ai đóng NCR hệ thống?</b> Ba phương án khác nhau trong ba file.</td><td>File 06 §3.3 + file 07 §2.2 (A4 đóng — ĐỀ XUẤT chờ Q3; A6 không đóng để tránh vừa phân cấp vừa đóng) · File 09 §5 (A6 quyết đóng NCR Major sau khi B1/B2/B3 xác minh) · BRS §7.6 (A6 đóng Major; A2/A4 đóng Minor/Observation — PROPOSED, chờ Q3).</td><td>Schema lưu <code>closed_by</code> + <code>closed_by_role</code> chung chung, không hard-code vai trò đóng; workflow dùng tham số <code>NCR_CLOSER</code>. <b>Q3 đã chốt: <code>NCR_CLOSER</code> = <code>A6_thuong_A1_Major</code></b> (A6 đóng NCR thường sau xác minh độc lập; NCR Major: A6 rà soát + chuyên gia/trưởng khu vực xác minh, A1 hoặc người được ủy quyền phê duyệt đóng). Quy tắc bất biến (không phụ thuộc phương án): người thực hiện khắc phục không được phê duyệt đóng NCR của chính mình; người phát hiện không được đóng một mình.</td></tr>
+<tr><td><b>M2</b></td><td><b>Đầu mối phê duyệt SWMS:</b> Area Construction Manager (0250 §8.3) vs IPMT (0004 §7).</td><td>BRS §9.3 M2 · File 06 §3.7 (tham số <code>SWMS_APPROVER</code>, 3 phương án P-1/P-2/P-3) · File 07 §2.2 (ghi theo P-2: IPMT CRA, kèm chú thích TO BE CONFIRMED).</td><td><b>Q11 đã chốt: <code>SWMS_APPROVER</code> = <code>EPC_Mode2</code></b> (EPC phê duyệt SWMS ở Mode 2; chủ đầu tư kiểm tra tuân thủ hợp đồng + tính đầy đủ kiểm soát trọng yếu; công việc đặc biệt có thể yêu cầu Owner hold point / HSE concurrence). P-1/P-2/P-3 đã xóa ở V1.1.</td></tr>
+<tr><td><b>M3</b></td><td><b>Mốc sự cố 24h:</b> NSRP-0250 §10 nói “mẫu báo cáo điều tra trong vòng 24h” vs NSRP-0120 §6 (4h/5d/20d/60d).</td><td>BRS §9.3 M1 · File 06 §1.1 · FRS PF-05.2 · File 09 §4 R-03.</td><td><b>Q12 đã chốt:</b> thông báo ngay; thông báo ban đầu bằng văn bản 4h cho sự cố lớn/tiềm năng cao (DEMO PARAMETER); báo cáo sơ bộ 24h nếu quy trình dự án yêu cầu; 5d/20d/60d theo NSRP-0120 — TO BE CONFIRMED trước khi vận hành. 0120 làm chuẩn cho Rules Engine.</td></tr>
+<tr><td><b>M4</b></td><td><b>Dữ liệu mẫu dùng trạng thái ngoài từ vựng chuẩn file 06 §0.4.</b> (a) NTP-14 có lifecycle “Tạm đình chỉ” — file 06 quy định đây là <b>cờ độc lập</b>, không phải trạng thái vòng đời. (b) CC-10 có trạng thái “Suy giảm (cần theo dõi)” — không có trong từ vựng hiệu lực kiểm soát trọng yếu (Hiệu lực / Mất hiệu lực / Chưa kiểm chứng / Hết hạn kiểm chứng — FR-6.2). (c) Các <code>Incident</code> mẫu dùng trạng thái tự do (“Đã đóng điều tra, CAPA đang thực hiện”) thay vì 5 trạng thái chuẩn (Đã báo cáo / Đang điều tra / Chờ hành động khắc phục / Đã đóng / Quá hạn).</td><td>File 10-mock-data.json (NTP-14, CC-10, INC-021/027/031…) vs file 06 §0.4, FRS FR-6.2.</td><td><b>Đã giải quyết ở V1.1:</b> (a) “Tạm đình chỉ” nay là một giá trị của <code>Contract.lifecycle_state</code> (file 06 §0.4); (b) “Suy giảm” nay là một trong 6 trạng thái CC chuẩn (file 09 §3.5 — Q-KT5); (c) mock V1.1 đã chuẩn hóa trạng thái <code>Incident</code> về từ vựng chuẩn (file 10-mock-data.json, wave 2).</td></tr>
+<tr><td><b>M5</b></td><td><b>NTP-27: tiền kiểm “Hết hạn” nhưng lifecycle “Đang thi công”.</b> Nhà thầu đang thi công trong khi kết quả tiền kiểm đã hết hiệu lực (24 tháng — PROPOSED, file 06 §1.1).</td><td>File 10-mock-data.json (NTP-27) vs file 06 §3.1 chuyển 1.8 (hết hạn → phải đánh giá lại trước khi mời thầu tiếp).</td><td><b>Q-KT7 đã chốt:</b> tiền kiểm hết hạn → cờ đỏ trên Passport + Stage-Gate, chặn mời thầu mới/huy động mới, yêu cầu đánh giá lại; KHÔNG tự động đình chỉ thi công đang diễn ra. Ba trường tách biệt: Prequalification Status / Contract Lifecycle / Operating Eligibility (file 06 §3.1).</td></tr>
+<tr><td><b>M6</b></td><td><b>Ai nhập giờ làm việc / sự cố?</b> File 09 §5 ghi “A10 R (nhập)” trong khi BRS P2 / FRS PF-01.3 quy định EPC nhập dữ liệu gốc, A10 chỉ kiểm tra/đối chiếu.</td><td>File 09 §5 vs BRS §4 P2, FRS PF-01.3.</td><td>Schema tách 2 trường: <code>reported_by</code> (bên báo cáo — EPC/NTP) và <code>entered_by</code> (người nhập vào hệ thống) để cả hai cách đều truy vết được; luồng chính: EPC nhập qua Portal, A10 chỉ nhập hộ trong trường hợp ngoại lệ có ghi chú. Cần nhóm KPI xác nhận lại dòng RACI §5 của file 09.</td></tr>
+<tr><td><b>M7</b></td><td><b>Thang hạng scorecard dùng 2 bộ từ:</b> file 06 §0.4 (Xuất sắc / Đạt / Cần cải thiện / Không đạt) vs file 09 §3.4 (A / B / C / D) vs dữ liệu mẫu (grade “A”–“D” + score số).</td><td>File 06 §0.4 · File 09 §3.4 · File 10-mock-data.json (scorecard.grade).</td><td><b>V1.1:</b> Performance Rating dùng hạng A/B/C/D (file 09 §3.2, band điểm minh bạch) + <code>grade_label</code> (Xuất sắc/Đạt/Cần cải thiện/Không đạt); ánh xạ A=Xuất sắc, B=Đạt, C=Cần cải thiện, D=Không đạt. Ngưỡng hạng/band mốc K-3 vẫn mở (file 09 §8).</td></tr>
+<tr><td><b>M8</b></td><td><b>Số học baseline workload A6 không khớp:</b> file 12 §2.2 ghi các dòng liệt kê của A6 cộng được 24 giờ nhưng v4-review ghi tổng 27 giờ — chênh 3 giờ không giải thích được (file 12 đã ghi rõ và mang nguyên 3 giờ sang bảng sau công cụ).</td><td>File 12 §2.2 vs v4-review §2.4.</td><td>Kiến trúc không dùng con số 3 giờ này để tính quy mô hạ tầng hay nhân sự; chỉ ghi nhận làm caveat. Sau 3 tháng vận hành, đo lại bằng số thật (AC-08) rồi sửa bảng. <b>X6 đã chốt:</b> báo cáo cả hai baseline 24h và 27h (24h = công việc đã liệt kê, 3h chưa giải thích trình bày riêng là dự phòng/chưa phân bổ; 27h = baseline kiểm thử ứng suất thận trọng).</td></tr>
+</table>
+
+<h2 id="s9">9. Quyết định cần anh chốt</h2>
+<p>Các quyết định dưới đây thuộc phạm vi kiến trúc/dữ liệu của tài liệu này (kế thừa Q1–Q14 của BRS §10, chỉ liệt kê phần liên quan trực tiếp tới kiến trúc; quyết định nghiệp vụ đầy đủ xem BRS §10 và file 06 §1.3). <b>V1.1 (wave 2): tất cả các quyết định dưới đây đã có giá trị thật theo OWNER DECISION V1.1 — không còn dòng nào “chờ anh chốt” ở bảng này;</b> các điểm còn mở thật (chi phí, SLA vận hành thật, chu kỳ sao lưu) ghi rõ trong từng hàng.</p>
+<table>
+<tr><th style="width:70px">Mã</th><th>Quyết định</th><th>Đề xuất trong tài liệu này (không phải quyết định thay anh)</th></tr>
+<tr><td><b>Q4</b></td><td>Phương án backend + chi phí/hạ tầng (database động ngay từ MVP đã chốt ở BRS; còn lại là chọn phương án kỹ thuật + ngân sách).</td><td><b>Đã chốt (Q4 — DESIGN ACCEPTED):</b> Vercel + PostgreSQL, ưu tiên Supabase; demo và vận hành tách biệt hoàn toàn; database động từ MVP. Phương án A (§5) khớp quyết định này. Chi phí thật vẫn TO BE CONFIRMED sau báo giá theo quy mô lưu trữ + tần suất AI.</td></tr>
+<tr><td><b>Q3</b></td><td>Ai quyết cái gì: (a) ai bấm “cho phép làm việc” (P-A: A2 thường / A1 có điều kiện — đề xuất); (b) ai đóng NCR (M1: A4 vs A6 vs A6-Major/A2-A4-Minor); (c) ai quyết ngoại lệ Do Not Use (A1 + GĐDA?).</td><td><b>Đã chốt (Q3 — DESIGN ACCEPTED):</b> P-A sửa đổi (A2 thường; A1 chỉ cho phép có điều kiện với mục không trọng yếu, khắc phục được sau); <code>NCR_CLOSER</code> = <code>A6_thuong_A1_Major</code>; Do Not Use/ngoại lệ: A6 đánh giá, A1 cho ý kiến HSE, cấp có thẩm quyền hợp đồng/GĐDA quyết, có tham vấn hợp đồng + pháp lý; ai cũng được dừng việc không an toàn; lệnh dừng của chủ đầu tư chỉ người có thẩm quyền gỡ sau xác minh đầy đủ.</td></tr>
+<tr><td><b>Q11</b></td><td>Đầu mối phê duyệt SWMS duy nhất (M2).</td><td><b>Đã chốt (Q11 — DESIGN ACCEPTED):</b> <code>SWMS_APPROVER</code> = <code>EPC_Mode2</code> — ở Mode 2 EPC phê duyệt SWMS của mình; chủ đầu tư kiểm tra tuân thủ hợp đồng + tính đầy đủ kiểm soát trọng yếu; công việc đặc biệt có thể yêu cầu Owner hold point / HSE concurrence. P-1/P-2/P-3 đã xóa ở V1.1.</td></tr>
+<tr><td><b>Q12</b></td><td>Mốc sự cố 24h của NSRP-0250 §10 là mẫu nào (M3).</td><td><b>Đã chốt (Q12):</b> thông báo ngay; thông báo ban đầu bằng văn bản 4h cho sự cố lớn/tiềm năng cao (DEMO PARAMETER); báo cáo sơ bộ 24h nếu quy trình dự án yêu cầu; 5d/20d/60d theo NSRP-0120 (VERIFIED REQUIREMENT) — TO BE CONFIRMED trước khi vận hành.</td></tr>
+<tr><td><b>Q5</b></td><td>Có xây mới quy trình thiếu không, thứ tự nào (0200V, 0002V, NCR/CAPA, bridging, đánh giá cuối, rút quân).</td><td><b>Đã chốt (Q5 — DESIGN ACCEPTED):</b> mở rộng + sắp xếp lại: P0 (10 quy trình) trước khi nghiệp vụ tương ứng đi vào vận hành; P1 (7 quy trình) trước giai đoạn liên quan. 0200V và 0002V thuộc P0. Ảnh hưởng trực tiếp tới mức hoàn thiện của PH5/PH7 ở GĐ1/GĐ2 (§6).</td></tr>
+<tr><td><b>Q2/Q6</b></td><td>Bộ tiêu chí tiền kiểm + thang điểm scorecard + ngưỡng KPI + tần suất audit + phân cấp NCR.</td><td><b>Đã chốt (Q2 — DESIGN ACCEPTED; Q6 — DESIGN ACCEPTED + DEMO PARAMETER):</b> Q2 tách thành 5 thành phần (Capability Assessment / Performance Rating / Critical Control Status / Operating Eligibility / Contractual Status); không loại tự động, không khóa hạng. Q6: soát xét theo rủi ro; TRIR 0,18 chỉ là tham chiếu lịch sử, không phải chuẩn ngành hay điều kiện loại; KPI hành chính mục tiêu demo 90–95%; kiểm soát trọng yếu phải 100%. G-1/G-2/G-3 đã xóa ở V1.1; Rules Engine dùng scorecard 4 đầu ra + R-01…R-05. Trọng số demo 30/25/15/15/15 là DEMO PARAMETER; ngưỡng/band mốc K-3 vẫn mở (file 09 §8).</td></tr>
+<tr><td><b>Q7</b></td><td>Bộ quy tắc sinh mạng tối thiểu (Life-Saving Rules) — có làm không, gồm những quy tắc nào?</td><td><b>Đã chốt (Q7 — DESIGN ACCEPTED):</b> bộ Life-Saving Rules của dự án. PH6 thêm danh mục quy tắc vào <code>CriticalControl</code>.</td></tr>
+<tr><td><b>Q-KT1</b></td><td><b>Mới (nhóm kiến trúc):</b> RPO ≤24h / RTO ≤4h / khả dụng 99% — có chốt các mục tiêu này không, hay đặt mục tiêu khác?</td><td><b>Đã chốt (Q-KT1 — DEMO PARAMETER + PENDING PROJECT APPROVAL):</b> demo RPO ≤24h / RTO ≤4h / khả dụng 99% (§7.3, §7.4 mục 10); SLA khắt khe hơn cho vận hành thật PENDING PROJECT APPROVAL. Cam kết thật phụ thuộc gói dịch vụ đã chọn sau Q4.</td></tr>
+<tr><td><b>Q-KT2</b></td><td><b>Mới (nhóm kiến trúc):</b> Kênh thông báo (email / tin nhắn trong app / cả hai) + quy tắc gộp thông báo (gộp 1 lần/ngày cho việc thường, báo ngay cho việc khẩn — PF-05.5).</td><td><b>Đã chốt (Q-KT2 — DESIGN ACCEPTED):</b> trong app + email; digest hằng ngày cho việc thường; báo ngay + xác nhận đã đọc + leo thang cho việc khẩn; kênh độc lập tại hiện trường theo ERP; retry/chống trùng lặp. Kênh cụ thể không hard-code vào quy tắc nghiệp vụ (file 09 §4).</td></tr>
+<tr><td><b>Q-KT3</b></td><td><b>Mới (nhóm kiến trúc):</b> Quy tắc giải quyết xung đột đồng bộ offline (§3.4) + trạng thái “Suy giảm” của kiểm soát trọng yếu (M4) + quy tắc tiền kiểm hết hạn khi đang thi công (M5) + bổ sung thực thể <code>Complaint</code> (PROPOSED — file 05 §1) và 4 thực thể PROPOSED khác (Delegation, Notification, DuplicateCase, KpiSnapshot — file 05 §1).</td><td><b>Đã chốt (Q-KT3 — DESIGN ACCEPTED):</b> phê duyệt Complaint, Delegation, Notification, DuplicateCase, KpiSnapshot; bản ghi offline giữ mọi phiên bản xung đột, không tự ghi đè phê duyệt/trạng thái an toàn; lệnh dừng việc tại hiện trường có hiệu lực ngay (§3.4). “Suy giảm” là trạng thái CC chuẩn (Q-KT5); quy tắc tiền kiểm hết hạn theo Q-KT7. Các thực thể PROPOSED giữ trong schema 43 thực thể (file 05).</td></tr>
+<tr><td><b>Q-KT4</b></td><td><b>Mới (nhóm kiến trúc):</b> Có cần nghiên cứu thêm phương án mua SaaS HSE có sẵn (thay vì tự xây lớp backend) trước khi chốt Q4 không?</td><td><b>Đã chốt (Q-KT4 — DESIGN ACCEPTED):</b> giữ tự xây, không mở vòng nghiên cứu SaaS mới.</td></tr>
+</table>
+
+<div class="note"><b>Tài liệu đi kèm:</b> <code>05-database-schema-erd.html</code> (schema + ERD — 43 thực thể: 26 chuẩn + 5 PROPOSED + 12 mới V1.1, versioning, audit trail, ràng buộc toàn vẹn).
+<b>Đầu vào đã dùng:</b> 01-brs.md · 02-frs.md · 06-workflow-state-machine.md · 07-raci-role-permission-matrix.md · 09-kpi-scorecard-canh-bao.md · 10-mock-data.json · 12-phan-tich-workload.md · repo app tĩnh (chỉ đọc).
+<b>Không viết code app, không sửa site, không đẩy git</b> — theo đúng phạm vi nhiệm vụ.</div>
+
+<footer>
+04 — Kiến trúc hệ thống · Contractor Command Center · LNG Nghi Sơn · DRAFT — CHỜ ANH DUYỆT · V1.1 wave 2 (hợp nhất 32 quyết định owner) · 11/12/2026 · Nhóm Kiến trúc &amp; Dữ liệu.<br>
+Mọi số liệu quy mô (45 nhà thầu / 3.000 lao động / 5 khu vực / 12 nhân sự) đều là GIẢ ĐỊNH. Mọi ngưỡng chưa duyệt đều là tham số PROPOSED. Chi phí/hạ tầng là TO BE CONFIRMED.
+</footer>
+</div>
+</body>
+</html>
