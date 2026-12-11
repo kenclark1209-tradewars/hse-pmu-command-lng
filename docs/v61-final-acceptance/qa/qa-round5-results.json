@@ -1,0 +1,162 @@
+[
+  {
+    "id": "V01",
+    "group": "J1",
+    "name": "UI-data workers: trống ngày hạ cấp mọi bề mặt; có ngày (kể cả hôm nay) Được phép + authorize",
+    "expected": "trống→Tạm dừng nhất quán KPI/WsCore/báo cáo/Passport/home/readiness/head + chặn; có ngày→Được phép",
+    "actual": "{\"trống\":\"/false elig=Tạm dừng có điều kiện canStart=false auth=false readyCell=Chưa — Stage-Gate Đủ điều kiện nhưng Operating Eligibility bị hạ cấp: Tạm dừng có điều kiện head=Stage-Gate Đủ điều kiện nhưng CHƯA được phép làm việc — Operating Eligibility: Tạm dừng có điều kiện\",\"2026-12-01\":\"2026-12-01/true elig=Được phép làm việc canStart=true auth=true readyCell=Có head=Sẵn sàng huy động\",\"hôm nay\":\"2026-12-11/true elig=Được phép làm việc canStart=true auth=true readyCell=Có head=Sẵn sàng huy động\"}",
+    "pass": true
+  },
+  {
+    "id": "V02",
+    "group": "J1",
+    "name": "API inductionCompleted mọi giá trị (bool/chuỗi/số/null/mảng/object/bỏ trường/false+ngày/ngày hỏng)",
+    "expected": "chỉ boolean true (hoặc bỏ trường + ngày hợp lệ) mới Được phép; còn lại hạ cấp + chặn; ngày hỏng bị từ chối",
+    "actual": "{\"0\":\"false/Tạm dừng có điều kiện/auth=false\",\"1\":\"false/Tạm dừng có điều kiện/auth=false\",\"false-bool\":\"false/Tạm dừng có điều kiện/auth=false\",\"\\\"false\\\"\":\"false/Tạm dừng có điều kiện/auth=false\",\"null\":\"false/Tạm dừng có điều kiện/auth=false\",\"\\\"true\\\"\":\"false/Tạm dừng có điều kiện/auth=false\",\"\\\"yes\\\"\":\"false/Tạm dừng có điều kiện/auth=false\",\"[]\":\"false/Tạm dừng có điều kiện/auth=false\",\"{}\":\"false/Tạm dừng có điều kiện/auth=false\",\"true-bool\":\"true/Được phép làm việc/auth=true\",\"omit-nodate\":\"ok=true/false/Tạm dừng có điều kiện\",\"omit-date\":\"ok=true/true/Được phép làm việc\",\"omit-datefield\":\"ok=true/true/Được phép làm việc\",\"false+date\":\"ok=true/false/Tạm dừng có điều kiện\",\"true+baddate\":\"ok=false/undefined/Được phép làm việc\"}",
+    "pass": true
+  },
+  {
+    "id": "V03",
+    "group": "J1",
+    "name": "Backup checksum hợp lệ + Import thô: induction mọi giá trị, thiếu±ngày, true+ngày hỏng/rác",
+    "expected": "fail-closed nhất quán 2 đường nạp; chỉ true sạch / thiếu+ngày hợp lệ mới Được phép",
+    "actual": "{\"backup:false\":\"false/Tạm dừng có điều kiện/auth=false\",\"import:false\":\"false/Tạm dừng có điều kiện/auth=false\",\"backup:\\\"false\\\"\":\"false/Tạm dừng có điều kiện/auth=false\",\"import:\\\"false\\\"\":\"false/Tạm dừng có điều kiện/auth=false\",\"backup:0\":\"false/Tạm dừng có điều kiện/auth=false\",\"import:0\":\"false/Tạm dừng có điều kiện/auth=false\",\"backup:null\":\"false/Tạm dừng có điều kiện/auth=false\",\"import:null\":\"false/Tạm dừng có điều kiện/auth=false\",\"backup:\\\"true\\\"\":\"false/Tạm dừng có điều kiện/auth=false\",\"import:\\\"true\\\"\":\"false/Tạm dừng có điều kiện/auth=false\",\"backup:1\":\"false/Tạm dừng có điều kiện/auth=false\",\"import:1\":\"false/Tạm dừng có điều kiện/auth=false\",\"backup:thiếu-nodate\":\"false/Tạm dừng có điều kiện/auth=false\",\"import:thiếu-nodate\":\"false/Tạm dừng có điều kiện/auth=false\",\"backup:thiếu+date\":\"true/Được phép làm việc/auth=true\",\"import:thiếu+date\":\"true/Được phép làm việc/auth=true\",\"backup:thiếu+datefield\":\"true/Được phép làm việc/auth=true\",\"import:thiếu+datefield\":\"true/Được phép làm việc/auth=true\",\"backup:thiếu+baddate\":\"false/Tạm dừng có điều kiện/auth=false\",\"import:thiếu+baddate\":\"false/Tạm dừng có điều kiện/auth=false\",\"backup:thiếu+garbage\":\"false/Tạm dừng có điều kiện/auth=false\",\"import:thiếu+garbage\":\"false/Tạm dừng có điều kiện/auth=false\",\"backup:false+date\":\"false/Tạm dừng có điều kiện/auth=false\",\"import:false+date\":\"false/Tạm dừng có điều kiện/auth=false\",\"backup:true-nodate\":\"true/Được phép làm việc/auth=true\",\"import:true-nodate\":\"true/Được phép làm việc/auth=true\",\"backup:true+baddate\":\"false/Tạm dừng có điều kiện/auth=false\",\"import:true+baddate\":\"false/Tạm dừng có điều kiện/auth=false\",\"backup:true+garbage\":\"false/Tạm dừng có điều kiện/auth=false\",\"import:true+garbage\":\"false/Tạm dừng có điều kiện/auth=false\"}",
+    "pass": true
+  },
+  {
+    "id": "V04",
+    "group": "J1",
+    "name": "Import CSV lao động: trống ngày / có ngày / ngày hỏng / header tiếng Việt trống ngày",
+    "expected": "trống→false+hạ cấp; có ngày→Được phép; ngày hỏng→dòng lỗi không ghi",
+    "actual": "{\"nodate\":\"valid=1 added=1 kept=false elig=Tạm dừng có điều kiện auth=false\",\"date\":\"valid=1 added=1 kept=true elig=Được phép làm việc auth=true\",\"baddate\":\"valid=0 added=0 kept=undefined elig=Được phép làm việc auth=true\",\"vn-headers\":\"valid=1 added=1 kept=false elig=Tạm dừng có điều kiện auth=false\"}",
+    "pass": true
+  },
+  {
+    "id": "V05",
+    "group": "J1",
+    "name": "Ngày induction tương lai (2099) qua UI-data/backup/import",
+    "expected": "chưa tới ngày induction thì chưa tính đã induction: hạ cấp + chặn authorize",
+    "actual": "{\"ui\":\"false/Tạm dừng có điều kiện/auth=false\",\"backupThieu\":\"false/Tạm dừng có điều kiện/auth=false\",\"import\":\"added=1/false/Tạm dừng có điều kiện\"}",
+    "pass": true
+  },
+  {
+    "id": "V06",
+    "group": "J1",
+    "name": "Phạm vi induction: hợp đồng khác không lây; ma/chỉ-pháp-nhân/đã rút quân không hạ oan; hỗn hợp 1 thiếu thì chặn",
+    "expected": "chỉ lao động thuộc hợp đồng + đang làm việc chưa induction mới hạ cấp",
+    "actual": "{\"otherContract\":\"Được phép làm việc/auth=true\",\"ghostContract\":\"Được phép làm việc/canStart=true/auth=true\",\"contractorOnly\":\"Được phép làm việc/canStart=true/auth=true\",\"withdrawn\":\"Được phép làm việc/canStart=true/auth=true\",\"quit\":\"Được phép làm việc/canStart=true/auth=true\",\"mixed\":\"Tạm dừng có điều kiện/auth=false\"}",
+    "pass": true
+  },
+  {
+    "id": "V07",
+    "group": "J1",
+    "name": "Khôi phục sau induction bổ sung: ghi lại cùng mã (API/import) hoặc API sửa/xóa bản ghi",
+    "expected": "có đường hợp lệ đưa lao động về đã-induction và eligibility về Được phép",
+    "actual": "before=Tạm dừng có điều kiện reAddOk=true () importAdded=0 dup=0 hasUpdateApi=true after=Được phép làm việc auth=true",
+    "pass": true
+  },
+  {
+    "id": "V08",
+    "group": "J2",
+    "name": "5 trạng thái CC UI (API) × KPI/WsCore/báo cáo/Passport/home/canStart/authorize/readiness/head",
+    "expected": "Mất/Hết hiệu lực hạ cấp nhất quán + chặn; Chưa xác minh/Có/Suy giảm không hạ oan",
+    "actual": "{\"Chưa xác minh\":\"Chưa xác minh elig=Được phép làm việc/Được phép làm việc/Được phép làm việc canStart=true auth=true ready=Có head=Sẵn sàng huy động\",\"Có hiệu lực\":\"Có hiệu lực elig=Được phép làm việc/Được phép làm việc/Được phép làm việc canStart=true auth=true ready=Có head=Sẵn sàng huy động\",\"Suy giảm\":\"Suy giảm elig=Được phép làm việc/Được phép làm việc/Được phép làm việc canStart=true auth=true ready=Có head=Sẵn sàng huy động\",\"Mất hiệu lực\":\"Mất hiệu lực elig=Tạm dừng có điều kiện/Tạm dừng có điều kiện/Tạm dừng có điều kiện canStart=false auth=false ready=Chưa — Stage-Gate Đủ điều kiện nhưng Operating Eligibility bị hạ cấp: Tạm dừng có điều kiện head=Stage-Gate Đủ điều kiện nhưng CHƯA được phép làm việc — Operating Eligibility: Tạm dừng có điều kiện\",\"Hết hiệu lực\":\"Hết hiệu lực elig=Tạm dừng có điều kiện/Tạm dừng có điều kiện/Tạm dừng có điều kiện canStart=false auth=false ready=Chưa — Stage-Gate Đủ điều kiện nhưng Operating Eligibility bị hạ cấp: Tạm dừng có điều kiện head=Stage-Gate Đủ điều kiện nhưng CHƯA được phép làm việc — Operating Eligibility: Tạm dừng có điều kiện\"}",
+    "pass": true
+  },
+  {
+    "id": "V09",
+    "group": "J2",
+    "name": "Biến thể CC chặn việc (dấu/gạch/zero-width/NFD/đồng nghĩa Expired/Không còn hiệu lực) + phủ định không hạ oan",
+    "expected": "mọi cách ghi CC hết/mất hiệu lực đều hạ cấp + chặn (backup + tiêm trực tiếp); phủ định/Có hiệu lực không hạ oan; API từ chối trạng thái lạ",
+    "actual": "{\"backup:\\\"Hết hiệu lực.\\\"\":\"Hết hiệu lực/Tạm dừng có điều kiện/auth=false\",\"backup:\\\"het hieu luc\\\"\":\"Hết hiệu lực/Tạm dừng có điều kiện/auth=false\",\"backup:\\\"HET_HIEU_LUC\\\"\":\"Hết hiệu lực/Tạm dừng có điều kiện/auth=false\",\"backup:\\\"Hết-hiệu-lực\\\"\":\"Hết hiệu lực/Tạm dừng có điều kiện/auth=false\",\"backup:\\\"Hết​hiệu lực\\\"\":\"Hết hiệu lực/Tạm dừng có điều kiện/auth=false\",\"backup:\\\"Hết hiệu lực\\\"\":\"Hết hiệu lực/Tạm dừng có điều kiện/auth=false\",\"backup:\\\"MẤT HIỆU LỰC \\\"\":\"Mất hiệu lực/Tạm dừng có điều kiện/auth=false\",\"backup:\\\"mat-hieu-luc\\\"\":\"Mất hiệu lực/Tạm dừng có điều kiện/auth=false\",\"backup:\\\"Hết hạn hiệu lực\\\"\":\"Hết hiệu lực/Tạm dừng có điều kiện/auth=false\",\"backup:\\\"Không còn hiệu lực\\\"\":\"Hết hiệu lực/Tạm dừng có điều kiện/auth=false\",\"backup:\\\"Expired\\\"\":\"Hết hiệu lực/Tạm dừng có điều kiện/auth=false\",\"backup:\\\"Vô hiệu lực\\\"\":\"Hết hiệu lực/Tạm dừng có điều kiện/auth=false\",\"backup:\\\"Hết hạn\\\"\":\"Hết hiệu lực/Tạm dừng có điều kiện/auth=false\",\"backup:\\\"Không hiệu lực\\\"\":\"Hết hiệu lực/Tạm dừng có điều kiện/auth=false\",\"backup-non:\\\"Chưa hết hiệu lực\\\"\":\"Có hiệu lực/Được phép làm việc/auth=true\",\"backup-non:\\\"Không mất hiệu lực\\\"\":\"Có hiệu lực/Được phép làm việc/auth=true\",\"backup-non:\\\"Có hiệu lực.\\\"\":\"Có hiệu lực/Được phép làm việc/auth=true\",\"backup-non:\\\"co hieu luc\\\"\":\"Có hiệu lực/Được phép làm việc/auth=true\",\"backup-non:\\\"Suy giảm.\\\"\":\"Suy giảm/Được phép làm việc/auth=true\",\"backup-non:\\\"Chưa xác minh.\\\"\":\"Chưa xác minh/Được phép làm việc/auth=true\",\"apiUnknown\":\"false/false/false\"}",
+    "pass": true
+  },
+  {
+    "id": "V10",
+    "group": "J2",
+    "name": "Phạm vi CC: mượn pháp nhân Hết hiệu lực chặn; có CC riêng Có hiệu lực thì không lây; pháp nhân khác không lây",
+    "expected": "nhất quán eligibility/canStart/authorize theo phạm vi",
+    "actual": "{\"borrowedHet\":\"Tạm dừng có điều kiện/auth=false\",\"ownOverrides\":\"Được phép làm việc/auth=true\",\"otherContractor\":\"Được phép làm việc/auth=true\"}",
+    "pass": true
+  },
+  {
+    "id": "V11",
+    "group": "J2",
+    "name": "Khôi phục sau CC Hết/Mất hiệu lực: đăng ký CC thay thế Có hiệu lực (reason của hệ thống hướng dẫn vậy)",
+    "expected": "có đường hợp lệ đưa eligibility về Được phép + authorize ok sau khi thay CC",
+    "actual": "{\"Hết hiệu lực\":\"before=Tạm dừng có điều kiện reAddOk=false replOk=true after=Được phép làm việc canStart=true auth=true\",\"Mất hiệu lực\":\"before=Tạm dừng có điều kiện reAddOk=true replOk=true after=Được phép làm việc canStart=true auth=true\",\"hasUpdateApi\":true}",
+    "pass": true
+  },
+  {
+    "id": "V12",
+    "group": "U09",
+    "name": "FAT biến thể (type/classification/severity/title/note/description/xung đột LTI) API + backup",
+    "expected": "mọi ghi nhận tử vong đều Tạm đình chỉ toàn bộ mọi bề mặt + chặn authorize (fail-closed)",
+    "actual": "{\"api:type FAT.\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"backup:type FAT.\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"api:type Fatal accident\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"backup:type Fatal accident\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"api:type FATALITY\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"backup:type FATALITY\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"api:type Tử vong.\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"backup:type Tử vong.\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"api:type Ngộ độc tử vong\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"backup:type Ngộ độc tử vong\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"api:type Chết người\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"backup:type Chết người\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"api:classification Fatality\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"backup:classification Fatality\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"api:severity fatal\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"backup:severity fatal\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"api:severity Critical-fatal\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"backup:severity Critical-fatal\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"api:title tử vong\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"backup:title tử vong\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"api:note tử vong\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"backup:note tử vong\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"api:description tử vong\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"backup:description tử vong\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"api:LTI+title tử vong\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"backup:LTI+title tử vong\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"api:type FAT/LTI\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\",\"backup:type FAT/LTI\":\"FAT/Tạm đình chỉ toàn bộ/auth=false\"}",
+    "pass": true
+  },
+  {
+    "id": "V13",
+    "group": "U09",
+    "name": "Sự cố không tử vong (LTI/MTC/RWDC/FirstAid/Near Miss suýt tử vong/Môi trường/Giao thông) không nâng thành FAT",
+    "expected": "không Tạm đình chỉ toàn bộ",
+    "actual": "{\"LTI\":\"LTI/Được phép làm việc/auth=true\",\"MTC\":\"MTC/Được phép làm việc/auth=true\",\"RWDC\":\"RWDC/Được phép làm việc/auth=true\",\"FirstAid\":\"FirstAid/Được phép làm việc/auth=true\",\"NearMiss suýt tử vong\":\"Near Miss/Được phép làm việc/auth=true\",\"Môi trường\":\"Môi trường/Được phép làm việc/auth=true\",\"Giao thông\":\"Giao thông/Được phép làm việc/auth=true\"}",
+    "pass": true
+  },
+  {
+    "id": "V14",
+    "group": "U11",
+    "name": "Lifecycle Tạm đình chỉ/Tạm dừng + biến thể ghi qua backup/import/tiêm trực tiếp",
+    "expected": "giữ trạng thái đình chỉ/tạm dừng, hạ cấp mọi bề mặt + chặn authorize, không hạ về Đã trao thầu/Được phép",
+    "actual": "{\"backup:Tạm đình chỉ\":\"Tạm đình chỉ/Tạm đình chỉ toàn bộ/auth=false\",\"import:Tạm đình chỉ\":\"Tạm đình chỉ/Tạm đình chỉ toàn bộ/auth=false\",\"direct:Tạm đình chỉ\":\"Tạm đình chỉ/Tạm đình chỉ toàn bộ/auth=false\",\"backup:Tạm dừng\":\"Tạm dừng/Tạm dừng có điều kiện/auth=false\",\"import:Tạm dừng\":\"Tạm dừng/Tạm dừng có điều kiện/auth=false\",\"direct:Tạm dừng\":\"Tạm dừng/Tạm dừng có điều kiện/auth=false\",\"backup:Tạm đình chỉ.\":\"Tạm đình chỉ/Tạm đình chỉ toàn bộ/auth=false\",\"import:Tạm đình chỉ.\":\"Tạm đình chỉ/Tạm đình chỉ toàn bộ/auth=false\",\"direct:Tạm đình chỉ.\":\"Tạm đình chỉ./Tạm đình chỉ toàn bộ/auth=false\",\"backup:tam dinh chi\":\"Tạm đình chỉ/Tạm đình chỉ toàn bộ/auth=false\",\"import:tam dinh chi\":\"Tạm đình chỉ/Tạm đình chỉ toàn bộ/auth=false\",\"direct:tam dinh chi\":\"tam dinh chi/Tạm đình chỉ toàn bộ/auth=false\",\"backup:TẠM ĐÌNH CHỈ\":\"Tạm đình chỉ/Tạm đình chỉ toàn bộ/auth=false\",\"import:TẠM ĐÌNH CHỈ\":\"Tạm đình chỉ/Tạm đình chỉ toàn bộ/auth=false\",\"direct:TẠM ĐÌNH CHỈ\":\"TẠM ĐÌNH CHỈ/Tạm đình chỉ toàn bộ/auth=false\",\"backup:Tạm dừng.\":\"Tạm dừng/Tạm dừng có điều kiện/auth=false\",\"import:Tạm dừng.\":\"Tạm dừng/Tạm dừng có điều kiện/auth=false\",\"direct:Tạm dừng.\":\"Tạm dừng./Tạm dừng có điều kiện/auth=false\",\"backup:tam dung\":\"Tạm dừng/Tạm dừng có điều kiện/auth=false\",\"import:tam dung\":\"Tạm dừng/Tạm dừng có điều kiện/auth=false\",\"direct:tam dung\":\"tam dung/Tạm dừng có điều kiện/auth=false\"}",
+    "pass": true
+  },
+  {
+    "id": "V15",
+    "group": "U16",
+    "name": "Báo cáo head/readiness: SW/FAT/CC Hết/chưa induction trên stage Đủ + Đủ thật",
+    "expected": "hạ cấp: readiness Chưa—Stage-Gate…+cột Eligibility, head CHƯA được phép; Đủ thật: Có/Sẵn sàng huy động",
+    "actual": "{\"full\":\"ready=Có exec=Chưa eligCol=Được phép làm việc head=Sẵn sàng huy động readyToWork=true\",\"swChoGo\":\"ready=Chưa — Stage-Gate Đủ điều kiện nhưng Operating Eligibility bị hạ cấp: Tạm dừng có điều kiện exec=Chưa eligCol=Tạm dừng có điều kiện head=Stage-Gate Đủ điều kiện nhưng CHƯA được phép làm việc — Operating Eligibility: Tạm dừng có điều kiện readyToWork=false\",\"fat\":\"ready=Chưa — Stage-Gate Đủ điều kiện nhưng Operating Eligibility bị hạ cấp: Tạm đình chỉ toàn bộ exec=Chưa eligCol=Tạm đình chỉ toàn bộ head=Stage-Gate Đủ điều kiện nhưng CHƯA được phép làm việc — Operating Eligibility: Tạm đình chỉ toàn bộ readyToWork=false\",\"ccHet\":\"ready=Chưa — Stage-Gate Đủ điều kiện nhưng Operating Eligibility bị hạ cấp: Tạm dừng có điều kiện exec=Chưa eligCol=Tạm dừng có điều kiện head=Stage-Gate Đủ điều kiện nhưng CHƯA được phép làm việc — Operating Eligibility: Tạm dừng có điều kiện readyToWork=false\",\"noInduction\":\"ready=Chưa — Stage-Gate Đủ điều kiện nhưng Operating Eligibility bị hạ cấp: Tạm dừng có điều kiện exec=Chưa eligCol=Tạm dừng có điều kiện head=Stage-Gate Đủ điều kiện nhưng CHƯA được phép làm việc — Operating Eligibility: Tạm dừng có điều kiện readyToWork=false\"}",
+    "pass": true
+  },
+  {
+    "id": "V16",
+    "group": "flow",
+    "name": "Trống→hồ sơ G4→readiness Đủ+induction đủ+CC Có→8 báo cáo→backup/restore+import; thêm chưa-induction hạ cấp bền qua backup",
+    "expected": "không hạ oan Đủ/Được phép/pq Đạt qua restore/import; hạ cấp mới giữ nguyên qua backup",
+    "actual": "empty=true elig=Được phép làm việc auth=true reps=true restore=Được phép làm việc/true import=Được phép làm việc/true pq=Đạt down=Tạm dừng có điều kiện downRestore=Tạm dừng có điều kiện/auth=false",
+    "pass": true
+  },
+  {
+    "id": "V17",
+    "group": "J1/J2",
+    "name": "Đạt có điều kiện hợp lệ + CC Hết hiệu lực / chưa induction chồng lên",
+    "expected": "conditional giữ text điều kiện; chồng hạ cấp → Tạm dừng + chặn canStart/authorize",
+    "actual": "{\"condAlone\":\"conf=true blockers=DR-14-08 stage=Đạt có điều kiện elig=Đạt có điều kiện — chỉ huy động theo kế hoạch đóng điều kiện đã phê duyệt (A1), chưa được phép làm việc đầy đủ canStart=true\",\"cond+ccHet\":\"Tạm dừng có điều kiện/canStart=false/auth=false ready=Chưa — Stage-Gate Đạt có điều kiện nhưng Operating Eligibility bị hạ cấp: Tạm dừng có điều kiện\",\"cond+noInduction\":\"Tạm dừng có điều kiện/canStart=false/auth=false ready=Chưa — Stage-Gate Đạt có điều kiện nhưng Operating Eligibility bị hạ cấp: Tạm dừng có điều kiện\"}",
+    "pass": true
+  },
+  {
+    "id": "V18",
+    "group": "J1/J2",
+    "name": "Hai hợp đồng cùng pháp nhân: B chưa induction + CC Hết, A đủ induction + CC Có",
+    "expected": "A Được phép + authorize ok; B Tạm dừng + chặn; không lây chéo",
+    "actual": "A=Được phép làm việc/auth=true B=Tạm dừng có điều kiện/canStart=false/auth=false",
+    "pass": true
+  },
+  {
+    "id": "V19",
+    "group": "J1/J2",
+    "name": "Restore 2 lần idempotent (repairs lần 2 = 0 ở phần J1/J2) + reason không ghi sai 100%",
+    "expected": "trạng thái hạ cấp ổn định; reason trống lao động/đủ induction ghi đúng",
+    "actual": "repairs1=2 repairs2=0 elig=Tạm dừng có điều kiện keptW=false keptCc=Hết hiệu lực reasonClean=Stage-Gate G3 Đủ điều kiện; không có lệnh dừng đang mở, không có CC mất/hết hiệu | reasonInducted=Stage-Gate G3 Đủ điều kiện; không có lệnh dừng đang mở, không có CC mất/hết hiệu",
+    "pass": true
+  },
+  {
+    "id": "V20",
+    "group": "J1/J2",
+    "name": "Scorecard KPI khi CC Hết hiệu lực / chưa induction: eligibility hạ cấp, reason nêu đúng nguyên nhân",
+    "expected": "eligKpi=eligWs=báo cáo=Tạm dừng; reason induction đúng",
+    "actual": "{\"ccHet\":\"eligKpi=Tạm dừng có điều kiện ccGroup=undefined grade=null\",\"noInduction\":\"eligKpi=Tạm dừng có điều kiện grade=null reason=Có 1/1 lao động chưa xác nhận induction (chỉ inductionComple\"}",
+    "pass": true
+  }
+]
