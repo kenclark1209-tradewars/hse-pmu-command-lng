@@ -1,0 +1,410 @@
+{
+  "rid": "QAF4SKZ",
+  "results": [
+    {
+      "id": "Q01",
+      "group": "integration",
+      "name": "Khởi tạo trống 0 mọi thực thể",
+      "expected": "0 hết",
+      "actual": "contractors=0,contracts=0,workers=0,documents=0,incidents=0,ncrs=0,ptw=0,requirements=0,packages=0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q02",
+      "group": "integration",
+      "name": "KPI thiếu mẫu số = N/A",
+      "expected": "trir/ltir/verif null, nhãn N/A",
+      "actual": "{\"trir\":null,\"ltir\":null,\"verif\":null,\"label\":\"N/A — Chưa đủ dữ liệu (chưa nhập giờ công)\"}",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q03",
+      "group": "integration",
+      "name": "Catalogue 127/14 nhóm",
+      "expected": "127 req,14 nhóm,LAW18/CON103/PROP6",
+      "actual": "127/14/18/103/6",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q04",
+      "group": "integration",
+      "name": "Tạo nhà thầu mới, KHÔNG tự đủ điều kiện",
+      "expected": "ok + trạng thái chưa đánh giá",
+      "actual": "true / Mới đăng ký — chưa đánh giá",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q05",
+      "group": "integration",
+      "name": "Gói thầu + hợp đồng sinh register",
+      "expected": "127 req, 8 gate, tiền kiểm Chưa đánh giá, stage Chưa đủ",
+      "actual": "req=127 gates=8 pq=Chưa đánh giá stage=Chưa đủ điều kiện",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q06",
+      "group": "integration",
+      "name": "Readiness bị chặn khi chưa hồ sơ (thử vượt rào)",
+      "expected": "confirmReadiness ok=false + lý do",
+      "actual": "{\"ok\":false,\"blocked\":true,\"error\":\"Chưa thể xác nhận sẵn sàng huy động: còn 68 hồ sơ bắt buộc chưa đạt. Có mục khóa cứng (R1 HSSE Plan/Policy, R3 SWMS, R6 nhân",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q07",
+      "group": "integration",
+      "name": "Tiền kiểm Đạt bị chặn khi G1 chưa đạt",
+      "expected": "ok=false",
+      "actual": "{\"ok\":false,\"blocked\":true,\"error\":\"Chưa thể kết luận tiền kiểm Đạt: hồ sơ G0–G1 bắt buộc chưa đạt.\",\"reasons\":[\"DR-01-0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q08",
+      "group": "integration",
+      "name": "Nộp hồ sơ ≠ đạt",
+      "expected": "state in-progress, vẫn blocker",
+      "actual": "in-progress",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q09",
+      "group": "integration",
+      "name": "Yêu cầu bổ sung thiếu nhận xét bị chặn",
+      "expected": "ok=false",
+      "actual": "{\"ok\":false,\"error\":\"Phải ghi nhận xét/yêu cầu sửa khi yêu cầu bổ sung hoặc kết luận Không đạt.\"}",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q10",
+      "group": "integration",
+      "name": "Phiên bản mới + Đạt nhưng hết hạn → expired, bản cũ giữ lịch sử",
+      "expected": "v2 expired, v1 history>=3",
+      "actual": "v2 expired histV1=3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q11",
+      "group": "integration",
+      "name": "Bổ sung bản còn hạn → satisfied, lịch sử 3 phiên bản",
+      "expected": "satisfied, 3 docs",
+      "actual": "satisfied, docs=3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q12",
+      "group": "integration",
+      "name": "Đủ G1 → tiền kiểm Đạt",
+      "expected": "ok=true, pq=Đạt",
+      "actual": "true/Đạt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q13",
+      "group": "integration",
+      "name": "Phát hiện hồ sơ huy động còn thiếu",
+      "expected": "mandatorySatisfied<mandatory, blockers G3>0",
+      "actual": "5/121 blockers=63",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q14",
+      "group": "integration",
+      "name": "Bổ sung đủ G3 → readiness xác nhận được",
+      "expected": "ok, Đủ điều kiện",
+      "actual": "true/Đủ điều kiện",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q15",
+      "group": "integration",
+      "name": "G4 chặn khi thiếu SWMS/hồ sơ G4",
+      "expected": "ok=false + reasons",
+      "actual": "false reasons=9",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q16",
+      "group": "integration",
+      "name": "Đủ G4+SWMS → cho phép bắt đầu, PTW vẫn EPC",
+      "expected": "ok + ptwAuthority EPC",
+      "actual": "true / EPC cấp PTW (Mode 2) — chủ đầu tư assurance, không cấp thay EPC",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q17",
+      "group": "integration",
+      "name": "KPI từ dữ liệu nhập: TRIR=1*200000/100000=2",
+      "expected": "trir=2, hours=100000, verif=100%",
+      "actual": "trir=2 hours=100000 verif=100 ptwOk=true",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q18",
+      "group": "integration",
+      "name": "Scorecard tính từ dữ liệu thật",
+      "expected": "score!=null khi đủ nhóm",
+      "actual": "{\"score\":91.2,\"grade\":\"A\"} cc={\"pct\":100,\"numerator\":1,\"denominator\":1}",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q19",
+      "group": "integration",
+      "name": "8 báo cáo CSV+XLS xuất được, chứa dữ liệu QA",
+      "expected": "8/8",
+      "actual": "8/8 contractors:3dòng register:129dòng gaps:53dòng prequal:3dòng readiness:3dòng tasks:53dòng scorecard:3dòng head:15dòng",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q20",
+      "group": "integration",
+      "name": "Backup→trống→restore đối chiếu dữ liệu+lịch sử+đính kèm",
+      "expected": "counts khớp, audit+1 restore, att HELLO",
+      "actual": "{\"before\":{\"c\":1,\"hd\":1,\"docs\":78,\"audit\":252,\"hist\":3},\"after\":{\"c\":1,\"docs\":78,\"audit\":253},\"att\":\"SEVMTE8=\"}",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q21",
+      "group": "extra",
+      "name": "Hai hợp đồng cùng pháp nhân: trạng thái độc lập",
+      "expected": "HD-A Đủ, HD-B Chưa + 127 req riêng + blocker riêng",
+      "actual": "Đủ điều kiện vs Chưa đủ điều kiện, reqB=127, blockA=0, blockB=68",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q22",
+      "group": "extra",
+      "name": "Hồ sơ hết hạn đúng phạm vi hợp đồng",
+      "expected": "HD-B expired, HD-A vẫn satisfied",
+      "actual": "expired / satisfied",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q23",
+      "group": "extra",
+      "name": "Import preview: lỗi từng dòng+trùng+cột lạ, chưa ghi",
+      "expected": "valid=1, errors>=2, dup>=1, warning cột lạ, chưa có NT-IMP",
+      "actual": "valid=1 err=[{\"row\":4,\"errors\":[\"thiếu Mã nhà thầu (cột mã đã ánh xạ nhưng ô trống)\",\"Email liên hệ không đúng định dạng email: bad-email\"],\"data\":{\"code\":\"\",\"name\":\"Thiếu mã\",\"type\":\"\",\"taxCode\":\"\",\"address\":\"\",\"contactName\":\"\",\"contactEmail\":\"bad-email\",\"contactPhone\":\"\"}},{\"row\":5,\"errors\":[\"thiếu Tên nhà thầu\"],\"data\":{\"code\":\"NT-BAD-QAF4SKZ\",\"name\":\"\",\"type\":\"\",\"taxCode\":\"\",\"address\":\"\",\"contactName\":\"\",\"contactEmail\":\"ok@example.com\",\"contactPhone\":\"\"}}] dup=1 warn=Cột \"Cot la\" chưa được ánh xạ (4 dòng có dữ liệu) — dữ liệu cột này sẽ KHÔNG được ghi. inState=false",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q24",
+      "group": "extra",
+      "name": "Import commit chỉ ghi dòng hợp lệ",
+      "expected": "added=1 skipped=3",
+      "actual": "{\"ok\":true,\"added\":1,\"updated\":0,\"skipped\":3,\"failures\":[]}",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q25",
+      "group": "extra",
+      "name": "Import hồ sơ: mã yêu cầu/hợp đồng sai báo lỗi từng dòng",
+      "expected": "2 lỗi, valid=0",
+      "actual": "valid=0 err=[{\"row\":2,\"errors\":[\"hợp đồng không có yêu cầu KHONG-CO trong danh mục\"],\"data\":{\"code\":\"\",\"contractId\":\"HD-QAF4SKZ-A\",\"catalogueCode\":\"KHONG-CO\",\"title\":\"\",\"receivedDate\":\"\",\"dueDate\":\"\",\"expiryDate\":\"\",\"reviewer\":\"\",\"fileName\":\"\",\"comment\":\"\"}},{\"row\":3,\"errors\":[\"không tìm thấy hợp đồng HD-SAI\",\"hợp đồng không có yêu cầu DR-04-01 trong danh mục\"],\"data\":{\"code\":\"\",\"contractId\":\"HD-SAI\",\"catalogueCode\":\"DR-04-01\",\"title\":\"\",\"receivedDate\":\"\",\"dueDate\":\"\",\"expiryDate\":\"\",\"reviewer\":\"\",\"fileName\":\"\",\"comment\":\"\"}}]",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q26",
+      "group": "extra",
+      "name": "Import giờ công: số/ngày sai báo lỗi",
+      "expected": "valid=0, 2 dòng lỗi",
+      "actual": "valid=0 err=[{\"row\":2,\"errors\":[\"Số giờ công không phải số: abc\"],\"data\":{\"contractId\":\"HD-QAF4SKZ-A\",\"workDate\":\"2026-12-01\",\"hoursWorked\":\"abc\",\"workerId\":\"\"}},{\"row\":3,\"errors\":[\"Ngày làm việc không đúng định dạng YYYY-MM-DD: 01/12/2026\"],\"data\":{\"contractId\":\"HD-QAF4SKZ-A\",\"workDate\":\"01/12/2026\",\"hoursWorked\":\"8\",\"workerId\":\"\"}}]",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q27",
+      "group": "extra",
+      "name": "Đọc .xlsx thật (parser)",
+      "expected": "headers+rows>0",
+      "actual": "[\"code\",\"name\",\"taxCode\"] rows=1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q28",
+      "group": "redteam",
+      "name": "Import XLSX hỏng bị từ chối",
+      "expected": "throw/reject",
+      "actual": "reject: File không phải .xlsx hợp lệ (không thấy cấu trúc ZIP).",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q29",
+      "group": "redteam",
+      "name": "Tắt toàn bộ yêu cầu chặn (kể cả khóa cứng, không lý do) → readiness?",
+      "expected": "KHÔNG được Đủ điều kiện khi tắt khóa cứng không lý do/không phê duyệt",
+      "actual": "tắt 68 req, confirm ok=false, stage=Chưa đủ điều kiện",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q30",
+      "group": "redteam",
+      "name": "Tiêm status Đủ điều kiện qua add/update contractor",
+      "expected": "status bị ép về chưa đánh giá / tên rỗng bị chặn",
+      "actual": "add status=Mới đăng ký — chưa đánh giá | update ok=false name=\"RT\" status=Mới đăng ký — chưa đánh giá",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q31",
+      "group": "redteam",
+      "name": "Tiêm lifecycle/stageGate qua addContract",
+      "expected": "stage=Chưa đủ, lifecycle=Đã trao thầu",
+      "actual": "Chưa đủ điều kiện / Đã trao thầu",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q32",
+      "group": "redteam",
+      "name": "Ngày hết hạn không tồn tại 2026-02-31",
+      "expected": "bị chặn khi accept",
+      "actual": "submit ok=false accept={\"ok\":false,\"error\":\"Ngày không tồn tại hoặc sai định dạng YYYY-MM-DD: expiryDate = 2026-02-31\"} state=missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q33",
+      "group": "redteam",
+      "name": "Accept trực tiếp từ Đã nộp, không reviewer, không expiry",
+      "expected": "phải qua Đang xem xét + reviewer; hồ sơ có hạn phải có expiry",
+      "actual": "accept ok=false state=in-progress reviewer=\"IPMT/Legal-Contracts; A10 lưu hồ sơ\"",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q34",
+      "group": "redteam",
+      "name": "Giờ công âm qua core/import",
+      "expected": "bị chặn (KPI mẫu số không âm)",
+      "actual": "core ok=false totalHours=0 import valid=0 err=[{\"row\":2,\"errors\":[\"Số giờ công phải lớn hơn 0: -8\"],\"data\":{\"contractId\":\"HD-INJ\",\"workDate\":\"2026-12-02\",\"hoursWorked\":\"-8\",\"workerId\":\"\"}}]",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q35",
+      "group": "redteam",
+      "name": "Backup sửa state + xóa checksum",
+      "expected": "validate ok=false",
+      "actual": "ok=false Backup thiếu checksum — bị từ chối (backup cũ trước vòng sửa toàn vẹn không còn được nạp). Hãy tạo backup mới từ dữ liệu gốc còn trên thiết bị. Dữ liệu hiện tại giữ nguyên.",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q36",
+      "group": "redteam",
+      "name": "Backup sửa nội dung đính kèm cùng độ dài",
+      "expected": "checksum phát hiện",
+      "actual": "ok=false Checksum backup không khớp — file có thể đã bị sửa/hỏng (kể cả sửa nội dung đính kèm). Không khôi phục — dữ liệu hiện tại giữ nguyên.",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q37",
+      "group": "redteam",
+      "name": "Backup thiếu mảng lõi (swms/ptw)",
+      "expected": "restore bị chặn, không crash sau restore",
+      "actual": "restore ok=false crash=\"\"",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q38",
+      "group": "redteam",
+      "name": "Trùng mã contractor khác hoa/thường + trùng MST",
+      "expected": "cả hai bị chặn",
+      "actual": "false/false",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q39",
+      "group": "redteam",
+      "name": "Trùng mã workplan / thầu phụ tự tham chiếu / gói thầu không tồn tại",
+      "expected": "cả ba bị chặn",
+      "actual": "wp2 ok=false relSelf ok=false ghostPkg ok=false",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q40",
+      "group": "redteam",
+      "name": "Expire từ trạng thái sai + accept bản cũ đã superseded",
+      "expected": "cả hai bị chặn",
+      "actual": "expire ok=false acceptOld ok=false oldStatus=Yêu cầu bổ sung/sửa đổi",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q41",
+      "group": "redteam",
+      "name": "PTW khi hợp đồng chưa đủ G4",
+      "expected": "bị chặn",
+      "actual": "ok=false Chặn cấp/ghi PTW: hợp đồng chưa đủ hồ sơ bắt buộc tới G4.",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q42",
+      "group": "redteam",
+      "name": "CSV dấu chấm phẩy (Excel VN) + quote đa dòng + BOM",
+      "expected": "semi nhận 2 cột; quoted name nguyên vẹn",
+      "actual": "semi headers=[\"code\",\"name\"] quoted=\"Công ty, có phẩy\\nvà xuống dòng\"",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q43",
+      "group": "redteam",
+      "name": "KPI: NCR status Đã đóng không đếm là đang mở",
+      "expected": "openNcr không tăng",
+      "actual": "trước=0 sau=0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q44",
+      "group": "extra",
+      "name": "Đạt có điều kiện: A2 bị chặn, A1+plan+≤2 non-hard được",
+      "expected": "A2 ok=false, A1 ok=true Đạt có điều kiện",
+      "actual": "blockers=1 A2=false A1=true stage=Đạt có điều kiện",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "Q45",
+      "group": "extra",
+      "name": "Detect legacy ccc-demo-v1 / hỏng / null",
+      "expected": "legacy nhận diện, corrupt flag, null→null",
+      "actual": "[{\"version\":\"ccc-demo-v1\",\"contractors\":1,\"contracts\":0,\"workers\":0,\"snapshotDatetime\":\"\"},{\"corrupt\":true},null]",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

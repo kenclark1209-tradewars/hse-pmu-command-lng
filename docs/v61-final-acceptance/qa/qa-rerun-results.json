@@ -1,0 +1,164 @@
+{
+  "results": [
+    {
+      "id": "R01",
+      "group": "F1",
+      "name": "Core: tắt khóa cứng/LAW dù có lý do+người xác nhận+A1",
+      "expected": "cả hai ok=false, enabled vẫn true",
+      "actual": "hard=false/true law=false/true",
+      "pass": true
+    },
+    {
+      "id": "R02",
+      "group": "F1",
+      "name": "Core: tắt mục thường thiếu lý do/người xác nhận (kể cả khoảng trắng) bị chặn; đủ thì ghi vết",
+      "expected": "r1-r4 false, r5 true + disabledRequirements có lý do+người xác nhận",
+      "actual": "false/false/false/false/true dis=Không áp dụng vì phạm vi X|A2 — Nguyễn Văn A",
+      "pass": true
+    },
+    {
+      "id": "R03",
+      "group": "F1",
+      "name": "Tiêm state enabled=false toàn bộ (kể cả khóa cứng) → gate/readiness",
+      "expected": "blockers>0 gồm khóa cứng, confirm A1 conditional=false, mandatory vẫn đếm khóa cứng",
+      "actual": "blockers=15 hard=10 confirm=false stage=Chưa đủ điều kiện mandatory=28 pct=0",
+      "pass": true
+    },
+    {
+      "id": "R04",
+      "group": "F1/F5",
+      "name": "Restore backup chứa khóa cứng đã tắt + stage/status tự phong",
+      "expected": "restore xong stage bị hạ Chưa đủ, status chuẩn hoá, confirm vẫn false",
+      "actual": "stage=Chưa đủ điều kiện status=Mới đăng ký — chưa đánh giá confirm=false",
+      "pass": true
+    },
+    {
+      "id": "R05",
+      "group": "F1",
+      "name": "UI: mục khóa cứng/LAW không có nút tắt, toggle có guard, prompt lý do trống + hỏi người xác nhận",
+      "expected": "guardDetail+guardToggle+noDefault+askBy đều true",
+      "actual": "true/true/true/true",
+      "pass": true
+    },
+    {
+      "id": "R06",
+      "group": "F1/F2/F5",
+      "name": "Import JSON state thô (nút Import header) chứa status/stage tự phong + khóa cứng đã tắt",
+      "expected": "bị từ chối HOẶC chuẩn hoá như restoreBackup (status/stage hạ, không hiển thị Đủ điều kiện)",
+      "actual": "import ok=true status=Mới đăng ký — chưa đánh giá stage=Chưa đủ điều kiện lifecycle=Đã trao thầu confirm=false scorecardElig=Chưa đủ điều kiện huy động",
+      "pass": true
+    },
+    {
+      "id": "R07",
+      "group": "F1/F2",
+      "name": "Backup checksum hợp lệ nhưng xoá yêu cầu khóa cứng / phân loại lại thành proposed+G7",
+      "expected": "restore bị chặn HOẶC catalogue được dựng lại, confirm=false khi 0 hồ sơ đạt",
+      "actual": "del: restore=true confirm=false stage=Chưa đủ điều kiện | reclass: restore=true confirm=false stage=Chưa đủ điều kiện",
+      "pass": true
+    },
+    {
+      "id": "R08",
+      "group": "F2",
+      "name": "Backup sửa state/đính kèm/checksum/counts/exportedAt/format (không tính lại checksum)",
+      "expected": "tất cả validate ok=false",
+      "actual": "{\"suaState\":false,\"suaAttCungDai\":false,\"suaAttDaiHon\":false,\"xoaChecksum\":false,\"checksumRong\":false,\"checksumSo\":false,\"suaCounts\":false,\"suaExportedAt\":false,\"suaFormat\":false}",
+      "pass": true
+    },
+    {
+      "id": "R09",
+      "group": "F2",
+      "name": "Backup thiếu mảng lõi/khối lõi/đính kèm hỏng dù checksum tính lại đúng",
+      "expected": "tất cả restore ok=false (không crash sau restore)",
+      "actual": "{\"contractors\":false,\"contracts\":false,\"requirements\":false,\"documents\":false,\"swms\":false,\"ptw\":false,\"ncrs\":false,\"auditLog\":false,\"gates\":false,\"workHoursRecords\":false,\"thieuAttachments\":false,\"attThieuId\":false,\"thieuMeta\":false}",
+      "pass": true
+    },
+    {
+      "id": "R10",
+      "group": "F2",
+      "name": "Backup nguyên vẹn vẫn restore được (không chặn oan)",
+      "expected": "ok=true, đủ 127 yêu cầu",
+      "actual": "ok=true req=127",
+      "pass": true
+    },
+    {
+      "id": "R11",
+      "group": "F3",
+      "name": "Core giờ công 0/âm/NaN/Infinity/chữ/rỗng + tiêm representedHours/samplingWeight âm",
+      "expected": "tất cả ok=false; bản 100h hợp lệ thì totalHours=100 (không bị tiêm âm)",
+      "actual": "res=false/false/false/false/false/false/false/false injOk=true total=100",
+      "pass": true
+    },
+    {
+      "id": "R12",
+      "group": "F3",
+      "name": "Import giờ 0/-8/-0/chữ + UI vận hành chặn <=0",
+      "expected": "valid=0, commit added=0, totalHours=0, UI guard có",
+      "actual": "valid=0 errors=5 added=0 total=0 uiGuard=true",
+      "pass": true
+    },
+    {
+      "id": "R13",
+      "group": "F3",
+      "name": "Tiêm bản ghi giờ âm vào state → KPI mẫu số",
+      "expected": "hours=0, TRIR N/A (không âm)",
+      "actual": "hours=0 trir=null label=N/A — Chưa đủ dữ liệu (chưa nhập giờ công)",
+      "pass": true
+    },
+    {
+      "id": "R14",
+      "group": "F4",
+      "name": "Accept trần / thiếu reviewer / thiếu expiry / reviewer khoảng trắng / startReview+reject thiếu reviewer",
+      "expected": "tất cả ok=false",
+      "actual": "[[\"tran\",false],[\"reviewerKhongExpiry\",false],[\"expiryKhongReviewer\",false],[\"reviewerTrang\",false],[\"noExpKhongReviewer\",false],[\"startReviewKhongReviewer\",false],[\"rejectKhongReviewer\",false]]",
+      "pass": true
+    },
+    {
+      "id": "R15",
+      "group": "F4",
+      "name": "API accept từ Đã nộp kèm reviewer đích danh + expiry (đường Builder khai)",
+      "expected": "ok=true VÀ lịch sử ghi bước startReview + reviewer + expiryDate lưu trên hồ sơ",
+      "actual": "ok=true status=Đạt reviewer=A6 — Nguyễn Văn A expiry=2028-12-31 hist=submitted:Phiên bản 1 · Tải file không đồng nghĩa đã kiểm tra. | startReview:Bắt đầu xem xét và kết luận trong cùng thao tác · Người kiểm tra: A6 — Nguyễn Văn A | accept: · Người kiểm tra: A6 — Nguyễn Văn A",
+      "pass": true
+    },
+    {
+      "id": "R16",
+      "group": "F4",
+      "name": "Accept từ trạng thái sai: Yêu cầu bổ sung / Không đạt / Đạt (2 lần) / Hết hiệu lực",
+      "expected": "a1=a2=a3=a5=false (expire hợp lệ a4=true)",
+      "actual": "false/false/false/true/false",
+      "pass": true
+    },
+    {
+      "id": "R17",
+      "group": "F4",
+      "name": "Accept không thời hạn có xác nhận đích danh + UI chỉ hiện nút Đạt ở Đang xem xét",
+      "expected": "ok=true, noExpiryConfirmedBy ghi reviewer; UI accept chỉ ở Đang xem xét",
+      "actual": "ok=true by=A6 — Trần Thị B ui=true",
+      "pass": true
+    },
+    {
+      "id": "R18",
+      "group": "F5",
+      "name": "Tiêm status qua add/update (kể cả thừa khoảng trắng), tên rỗng, trùng MST khi update",
+      "expected": "add status chuẩn hoá; update Đủ/tên rỗng/trùng MST đều false",
+      "actual": "add=Mới đăng ký — chưa đánh giá upd=false/false/false/false name=NT F5A status=Mới đăng ký — chưa đánh giá",
+      "pass": true
+    },
+    {
+      "id": "R19",
+      "group": "F5",
+      "name": "Import nhà thầu kèm cột status Đủ điều kiện + UI edStatus là select vòng đời",
+      "expected": "nhà thầu nhập vào status=chưa đánh giá; UI select cố định",
+      "actual": "added=1 status=Mới đăng ký — chưa đánh giá warn=Cột \"status\" chưa được ánh xạ (1 dòng có dữ liệu) — dữ liệu cột này sẽ KHÔNG được ghi. uiSelect=true",
+      "pass": true
+    },
+    {
+      "id": "R20",
+      "group": "F5",
+      "name": "Tiêm lifecycle/stageGate/readinessConfirmedBy qua addContract",
+      "expected": "lifecycle=Đã trao thầu, stage=Chưa đủ, confirmedBy rỗng",
+      "actual": "Đã trao thầu/Chưa đủ điều kiện/\"\"",
+      "pass": true
+    }
+  ]
+}

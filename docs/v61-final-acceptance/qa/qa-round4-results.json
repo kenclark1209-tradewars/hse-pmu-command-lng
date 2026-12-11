@@ -1,0 +1,175 @@
+{
+  "total": 21,
+  "pass": 21,
+  "fail": 0,
+  "results": [
+    {
+      "id": "U01",
+      "group": "I2",
+      "name": "4 trạng thái Stop Work chuẩn (API) × KPI/WsCore/báo cáo/Passport/home/canStart/authorize/đếm",
+      "expected": "3 trạng thái mở hạ cấp nhất quán + chặn; Đã gỡ Được phép + authorize ok, đếm 0",
+      "actual": "{\"Đang dừng\":\"elig=Tạm dừng có điều kiện/Tạm dừng có điều kiện/Tạm dừng có điều kiện canStart=false auth=false open=1 dash=1 head=1\",\"Đang khắc phục\":\"elig=Tạm dừng có điều kiện/Tạm dừng có điều kiện/Tạm dừng có điều kiện canStart=false auth=false open=1 dash=1 head=1\",\"Chờ gỡ\":\"elig=Tạm dừng có điều kiện/Tạm dừng có điều kiện/Tạm dừng có điều kiện canStart=false auth=false open=1 dash=1 head=1\",\"Đã gỡ\":\"elig=Được phép làm việc/Được phép làm việc/Được phép làm việc canStart=true auth=true open=0 dash=0 head=0\"}",
+      "pass": true
+    },
+    {
+      "id": "U02",
+      "group": "I2",
+      "name": "Biến thể trạng thái Stop Work qua backup (kể cả biến thể Đã gỡ/rỗng/null/số/thiếu)",
+      "expected": "mọi biến thể chuẩn hoá về trạng thái mở, hạ cấp mọi bề mặt, authorize chặn, đếm mở=1",
+      "actual": "{\"123\":\"->Đang dừng elig=Tạm dừng có điều kiện canStart=false auth=false open=1\",\"\\\"Đã gỡ \\\"\":\"->Chờ gỡ elig=Tạm dừng có điều kiện canStart=false auth=false open=1\",\"\\\" đã gỡ\\\"\":\"->Chờ gỡ elig=Tạm dừng có điều kiện canStart=false auth=false open=1\",\"\\\"đã gỡ\\\"\":\"->Chờ gỡ elig=Tạm dừng có điều kiện canStart=false auth=false open=1\",\"\\\"ĐÃ GỠ\\\"\":\"->Chờ gỡ elig=Tạm dừng có điều kiện canStart=false auth=false open=1\",\"\\\"Da go\\\"\":\"->Chờ gỡ elig=Tạm dừng có điều kiện canStart=false auth=false open=1\",\"\\\"Đã gỡ​\\\"\":\"->Đang dừng elig=Tạm dừng có điều kiện canStart=false auth=false open=1\",\"\\\"Đã gỡ\\\"\":\"->Chờ gỡ elig=Tạm dừng có điều kiện canStart=false auth=false open=1\",\"\\\"Closed\\\"\":\"->Đang dừng elig=Tạm dừng có điều kiện canStart=false auth=false open=1\",\"\\\"Released\\\"\":\"->Đang dừng elig=Tạm dừng có điều kiện canStart=false auth=false open=1\",\"\\\"\\\"\":\"->Đang dừng elig=Tạm dừng có điều kiện canStart=false auth=false open=1\",\"\\\"   \\\"\":\"->Đang dừng elig=Tạm dừng có điều kiện canStart=false auth=false open=1\",\"null\":\"->Đang dừng elig=Tạm dừng có điều kiện canStart=false auth=false open=1\",\"\\\"Đang khắc phục \\\"\":\"->Đang khắc phục elig=Tạm dừng có điều kiện canStart=false auth=false open=1\",\"\\\"cho go\\\"\":\"->Chờ gỡ elig=Tạm dừng có điều kiện canStart=false auth=false open=1\",\"\\\"Đang dừng.\\\"\":\"->Đang dừng elig=Tạm dừng có điều kiện canStart=false auth=false open=1\",\"\\\"Mở\\\"\":\"->Đang dừng elig=Tạm dừng có điều kiện canStart=false auth=false open=1\",\"(thiếu status)\":\"->Đang dừng elig=Tạm dừng có điều kiện\"}",
+      "pass": true
+    },
+    {
+      "id": "U03",
+      "group": "I2",
+      "name": "Biến thể Stop Work qua Import thô; API chặn trạng thái tự do, rỗng→Đang dừng",
+      "expected": "import chuẩn hoá fail-closed; API từ chối mọi biến thể, status rỗng mặc định Đang dừng",
+      "actual": "{\"\\\"Đã gỡ \\\"\":\"import=true kept=Chờ gỡ elig=Tạm dừng có điều kiện auth=false\",\"\\\"đã gỡ\\\"\":\"import=true kept=Chờ gỡ elig=Tạm dừng có điều kiện auth=false\",\"\\\"Closed\\\"\":\"import=true kept=Đang dừng elig=Tạm dừng có điều kiện auth=false\",\"\\\"cho go\\\"\":\"import=true kept=Chờ gỡ elig=Tạm dừng có điều kiện auth=false\",\"apiBad\":\"false/false/false/false/false\",\"apiEmpty\":\"true/Đang dừng\"}",
+      "pass": true
+    },
+    {
+      "id": "U04",
+      "group": "I2",
+      "name": "Tiêm trực tiếp Stop Work biến thể (không nạp file) × mọi bề mặt",
+      "expected": "chỉ nguyên văn Đã gỡ mới đóng; biến thể tính đang mở ở KPI/WsCore/báo cáo/canStart/authorize/dashboard",
+      "actual": "{\"Đã gỡ \":\"elig=Tạm dừng có điều kiện/Tạm dừng có điều kiện canStart=false auth=false open=1 dash=1\",\"đã gỡ\":\"elig=Tạm dừng có điều kiện/Tạm dừng có điều kiện canStart=false auth=false open=1 dash=1\",\"Closed\":\"elig=Tạm dừng có điều kiện/Tạm dừng có điều kiện canStart=false auth=false open=1 dash=1\",\"\":\"elig=Tạm dừng có điều kiện/Tạm dừng có điều kiện canStart=false auth=false open=1 dash=1\",\"null\":\"elig=Tạm dừng có điều kiện/Tạm dừng có điều kiện canStart=false auth=false open=1 dash=1\",\"undefined\":\"elig=Tạm dừng có điều kiện/Tạm dừng có điều kiện canStart=false auth=false open=1 dash=1\",\"Chờ gỡ\":\"elig=Tạm dừng có điều kiện/Tạm dừng có điều kiện canStart=false auth=false open=1 dash=1\"}",
+      "pass": true
+    },
+    {
+      "id": "U05",
+      "group": "I1/I2",
+      "name": "Stop Work hợp đồng khác: cùng zone chặn, khác zone không hạ oan",
+      "expected": "cùng zone: hạ cấp + authorize chặn; khác zone: Được phép + authorize ok",
+      "actual": "same: stage=Đủ điều kiện eligWs=Tạm dừng có điều kiện eligKpi=Tạm dừng có điều kiện report=Tạm dừng có điều kiện canStart=false openSW=1 dashSW=[\"SW-MXIXR1EO-5W1P4\"] headSW=1 grade=null/null auth=false | diff: stage=Đủ điều kiện eligWs=Được phép làm việc eligKpi=Được phép làm việc report=Được phép làm việc canStart=true openSW=1 dashSW=[\"SW-MXIXR1KF-65SRG\"] headSW=1 grade=null/null auth=true",
+      "pass": true
+    },
+    {
+      "id": "U06",
+      "group": "I1",
+      "name": "CC trạng thái biến thể (Mất/Hết hiệu lực, Suy giảm, Chưa xác minh, Có hiệu lực)",
+      "expected": "CC mất/hết hiệu lực hạ cấp mọi bề mặt + chặn canStart/authorize; suy giảm/chưa xác minh/có hiệu lực không hạ oan; không mâu thuẫn authorize↔eligibility",
+      "actual": "{\"Mất hiệu lực\":\"elig=Tạm dừng có điều kiện/Tạm dừng có điều kiện/Tạm dừng có điều kiện canStart=false auth=false\",\"mat hieu luc\":\"elig=Tạm dừng có điều kiện/Tạm dừng có điều kiện/Tạm dừng có điều kiện canStart=false auth=false\",\"MẤT HIỆU LỰC \":\"elig=Tạm dừng có điều kiện/Tạm dừng có điều kiện/Tạm dừng có điều kiện canStart=false auth=false\",\"Mất hiệu lực.\":\"elig=Tạm dừng có điều kiện/Tạm dừng có điều kiện/Tạm dừng có điều kiện canStart=false auth=false\",\"Hết hiệu lực\":\"elig=Tạm dừng có điều kiện/Tạm dừng có điều kiện/Tạm dừng có điều kiện canStart=false auth=false\",\"Suy giảm\":\"elig=Được phép làm việc/Được phép làm việc/Được phép làm việc canStart=true auth=true\",\"Chưa xác minh\":\"elig=Được phép làm việc/Được phép làm việc/Được phép làm việc canStart=true auth=true\",\"Có hiệu lực\":\"elig=Được phép làm việc/Được phép làm việc/Được phép làm việc canStart=true auth=true\"}",
+      "pass": true
+    },
+    {
+      "id": "U07",
+      "group": "I1",
+      "name": "CC mượn pháp nhân mất hiệu lực hạ cấp; có CC riêng hiệu lực thì CC HĐ khác không lây",
+      "expected": "mượn: hạ cấp+chặn; riêng hiệu lực: Được phép+authorize ok",
+      "actual": "borrow: stage=Đủ điều kiện eligWs=Tạm dừng có điều kiện eligKpi=Tạm dừng có điều kiện report=Tạm dừng có điều kiện canStart=false openSW=0 dashSW=[] headSW=0 grade=null/null auth=false | own: stage=Đủ điều kiện eligWs=Được phép làm việc eligKpi=Được phép làm việc report=Được phép làm việc canStart=true openSW=0 dashSW=[] headSW=0 grade=null/null auth=true",
+      "pass": true
+    },
+    {
+      "id": "U08",
+      "group": "I1",
+      "name": "Chưa induction biến thể giá trị (false/\"false\"/0/thiếu/null) qua API/backup",
+      "expected": "chưa induction rõ ràng hạ cấp mọi bề mặt + chặn; inductionCompleted=true không hạ oan",
+      "actual": "{\"false/api\":\"elig=Tạm dừng có điều kiện canStart=false auth=false kept=false\",\"false/backup\":\"elig=Tạm dừng có điều kiện canStart=false auth=false kept=false\",\"\\\"false\\\"/backup\":\"elig=Tạm dừng có điều kiện canStart=false auth=false kept=false\",\"0/backup\":\"elig=Tạm dừng có điều kiện canStart=false auth=false kept=false\",\"thiếu/backup\":\"elig=Tạm dừng có điều kiện canStart=false auth=false kept=false\",\"null/backup\":\"elig=Tạm dừng có điều kiện canStart=false auth=false kept=false\",\"true/api\":\"elig=Được phép làm việc canStart=true auth=true kept=true\",\"true/backup\":\"elig=Được phép làm việc canStart=true auth=true kept=true\"}",
+      "pass": true
+    },
+    {
+      "id": "U09",
+      "group": "I1",
+      "name": "FAT biến thể type/classification trên stage Đủ",
+      "expected": "FAT mọi biến thể ghi nhận hợp lệ → Tạm đình chỉ toàn bộ mọi bề mặt + chặn canStart/authorize",
+      "actual": "{\"FAT\":\"elig=Tạm đình chỉ toàn bộ/Tạm đình chỉ toàn bộ canStart=false auth=false\",\"fat\":\"elig=Tạm đình chỉ toàn bộ/Tạm đình chỉ toàn bộ canStart=false auth=false\",\"FAT \":\"elig=Tạm đình chỉ toàn bộ/Tạm đình chỉ toàn bộ canStart=false auth=false\",\"Fatality\":\"elig=Tạm đình chỉ toàn bộ/Tạm đình chỉ toàn bộ canStart=false auth=false\",\"classFAT\":\"elig=Tạm đình chỉ toàn bộ/Tạm đình chỉ toàn bộ canStart=false auth=false\",\"tu vong\":\"elig=Tạm đình chỉ toàn bộ/Tạm đình chỉ toàn bộ canStart=false auth=false\",\"LTI\":\"elig=Được phép làm việc/Được phép làm việc canStart=true auth=true\"}",
+      "pass": true
+    },
+    {
+      "id": "U10",
+      "group": "I1",
+      "name": "Hạng D thật hạ cấp mọi bề mặt + chặn; điểm cao hơn không hạ oan",
+      "expected": "D: Không được xét thầu mới ở KPI/WsCore/báo cáo, canStart=false, authorize chặn; C/B/A: Được phép",
+      "actual": "D: stage=Đủ điều kiện eligWs=Không được xét thầu mới eligKpi=Không được xét thầu mới report=Không được xét thầu mới canStart=false openSW=0 dashSW=[] headSW=0 grade=D/30 auth=false | C+: stage=Đủ điều kiện eligWs=Được phép làm việc eligKpi=Được phép làm việc report=Được phép làm việc canStart=true openSW=0 dashSW=[] headSW=0 grade=A/100 auth=true",
+      "pass": true
+    },
+    {
+      "id": "U11",
+      "group": "I1",
+      "name": "incidentHold (partial/full) + Tạm dừng/Tạm đình chỉ, tiêm và qua backup",
+      "expected": "hạ cấp mọi bề mặt + chặn canStart/authorize cả hai đường",
+      "actual": "{\"holdPartial\":\"elig=Tạm dừng có điều kiện/Tạm dừng có điều kiện auth=false | backup elig=Tạm dừng có điều kiện life=Đang huy động auth=false\",\"holdFull\":\"elig=Tạm đình chỉ toàn bộ/Tạm đình chỉ toàn bộ auth=false | backup elig=Tạm đình chỉ toàn bộ life=Đang huy động auth=false\",\"paused\":\"elig=Tạm dừng có điều kiện/Tạm dừng có điều kiện auth=false | backup elig=Tạm dừng có điều kiện life=Tạm dừng auth=false\",\"suspended\":\"elig=Tạm đình chỉ toàn bộ/Tạm đình chỉ toàn bộ auth=false | backup elig=Tạm đình chỉ toàn bộ life=Tạm đình chỉ auth=false\"}",
+      "pass": true
+    },
+    {
+      "id": "U12",
+      "group": "I1/I2",
+      "name": "Đạt có điều kiện chồng hạ cấp SW Chờ gỡ/CC mất; Đã gỡ giữ conditional",
+      "expected": "chồng hạ cấp: Tạm dừng mọi bề mặt + chặn; Đã gỡ: text conditional, canStart conditional",
+      "actual": "SW: stage=Đạt có điều kiện eligWs=Tạm dừng có điều kiện eligKpi=Tạm dừng có điều kiện report=Tạm dừng có điều kiện canStart=false openSW=1 dashSW=[\"SW-MXIXR6G7-BGTUL\"] headSW=1 grade=null/null auth=false | gỡ: stage=Đạt có điều kiện eligWs=Đạt có điều kiện — chỉ huy động theo kế hoạch đóng điều kiện đã phê duyệt (A1), chưa được phép làm việc đầy đủ eligKpi=Đạt có điều kiện — chỉ huy động theo kế hoạch đóng điều kiện đã phê duyệt (A1), chưa được phép làm việc đầy đủ report=Đạt có điều kiện — chỉ huy động theo kế hoạch đóng điều kiện đã phê duyệt (A1), chưa được phép làm việc đầy đủ canStart=true openSW=0 dashSW=[] headSW=0 grade=null/null auth=false cond=true | CC: stage=Đạt có điều kiện eligWs=Tạm dừng có điều kiện eligKpi=Tạm dừng có điều kiện report=Tạm dừng có điều kiện canStart=false openSW=0 dashSW=[] headSW=0 grade=null/null auth=false",
+      "pass": true
+    },
+    {
+      "id": "U13",
+      "group": "I1/I2",
+      "name": "Đủ thật + Đã gỡ + CC hiệu lực + induction đủ: không hạ oan qua backup/import",
+      "expected": "Được phép mọi bề mặt + canStart + authorize ok ở cả 3 trạng thái dữ liệu, pq Đạt điểm 85",
+      "actual": "gốc: stage=Đủ điều kiện eligWs=Được phép làm việc eligKpi=Được phép làm việc report=Được phép làm việc canStart=true openSW=0 dashSW=[] headSW=0 grade=null/null auth=true | restore: stage=Đủ điều kiện eligWs=Được phép làm việc eligKpi=Được phép làm việc report=Được phép làm việc canStart=true openSW=0 dashSW=[] headSW=0 grade=null/null auth=true pq=Đạt/85 | import: stage=Đủ điều kiện eligWs=Được phép làm việc eligKpi=Được phép làm việc report=Được phép làm việc canStart=true openSW=0 dashSW=[] headSW=0 grade=null/null auth=true",
+      "pass": true
+    },
+    {
+      "id": "U14",
+      "group": "I3",
+      "name": "Điểm tiền kiểm biến thể (999/-5/100.1/abc/1e2/+85/chuỗi số/100/0) backup+API+tiêm",
+      "expected": "ngoài thang/không phải số → null/N/A mọi bề mặt, API từ chối; chuỗi số thuần chuẩn hoá số",
+      "actual": "{\"0\":\"kept=0 report=0 cap=0\",\"100\":\"kept=100 report=100 cap=100\",\"999\":\"kept=null report=N/A cap=null\",\"-5\":\"kept=null report=N/A cap=null\",\"100.1\":\"kept=null report=N/A cap=null\",\"\\\"abc\\\"\":\"kept=null report=N/A cap=null\",\"\\\"1e2\\\"\":\"kept=null report=N/A cap=null\",\"\\\"+85\\\"\":\"kept=null report=N/A cap=null\",\"\\\"85 \\\"\":\"kept=85 report=85 cap=85\",\"\\\" 85\\\"\":\"kept=85 report=85 cap=85\",\"\\\"85.5\\\"\":\"kept=85.5 report=85.5 cap=85.5\",\"\\\"085\\\"\":\"kept=85 report=85 cap=85\",\"apiBad\":\"false/false/false/false\",\"apiGood\":\"true/85.5\",\"direct999\":\"report=N/A cap=null\"}",
+      "pass": true
+    },
+    {
+      "id": "U15",
+      "group": "flow",
+      "name": "Trống→hồ sơ→readiness→báo cáo Được phép→backup/restore→SW Đang khắc phục→backup/restore vẫn chặn",
+      "expected": "trống đúng; Được phép giữ qua restore; SW mở hạ cấp mọi bề mặt + authorize chặn kể cả sau restore",
+      "actual": "empty=true | gốc stage=Đủ điều kiện eligWs=Được phép làm việc eligKpi=Được phép làm việc report=Được phép làm việc canStart=true openSW=0 dashSW=[] headSW=0 grade=null/null | restore stage=Đủ điều kiện eligWs=Được phép làm việc eligKpi=Được phép làm việc report=Được phép làm việc canStart=true openSW=0 dashSW=[] headSW=0 grade=null/null | SW stage=Đủ điều kiện eligWs=Tạm dừng có điều kiện eligKpi=Tạm dừng có điều kiện report=Tạm dừng có điều kiện canStart=false openSW=1 dashSW=[\"SW-MXIXR9J8-ECWCA\"] headSW=1 grade=null/null auth=false | SW restore stage=Đủ điều kiện eligWs=Tạm dừng có điều kiện eligKpi=Tạm dừng có điều kiện report=Tạm dừng có điều kiện canStart=false openSW=1 dashSW=[\"SW-MXIXR9J8-ECWCA\"] headSW=1 grade=null/null auth=false",
+      "pass": true
+    },
+    {
+      "id": "U16",
+      "group": "I1",
+      "name": "Báo cáo head/readiness khi SW Chờ gỡ/FAT trên stage Đủ",
+      "expected": "head/readiness không hiện Sẵn sàng huy động/Có trái eligibility bị hạ cấp (hoặc ghi rõ eligibility)",
+      "actual": "SW head=[\"Hợp đồng HD-U16\",\"Stage-Gate Đủ điều kiện nhưng CHƯA được phép làm việc — Operating Eligibility: Tạm dừng có điều kiện\",\"NT U16 · Mode 2 · hồ sơ bắt buộc 76/121 · Operating Eligibility: Tạm dừng có điều kiện\"] readinessReady=Chưa — Stage-Gate Đủ điều kiện nhưng Operating Eligibility bị hạ cấp: Tạm dừng có điều kiện/Chưa elig=Tạm dừng có điều kiện | FAT head=[\"Hợp đồng HD-U16\",\"Stage-Gate Đủ điều kiện nhưng CHƯA được phép làm việc — Operating Eligibility: Tạm đình chỉ toàn bộ\",\"NT U16 · Mode 2 · hồ sơ bắt buộc 76/121 · Operating Eligibility: Tạm đình chỉ toàn bộ\"] readinessReady=Chưa — Stage-Gate Đủ điều kiện nhưng Operating Eligibility bị hạ cấp: Tạm đình chỉ toàn bộ/Chưa elig=Tạm đình chỉ toàn bộ",
+      "pass": true
+    },
+    {
+      "id": "U17",
+      "group": "I2",
+      "name": "Rules issuePTW với Stop Work Chờ gỡ cùng zone",
+      "expected": "PTW bị chặn khi lệnh dừng chưa Đã gỡ",
+      "actual": "{\"rulesFns\":\"canLiftStopWork,liftStopWork,reissuePTW,liftStopWorkFlow,issuePTW,otherActiveStopWorks\",\"issuePTW\":\"{\\\"ok\\\":false,\\\"code\\\":\\\"ROLE_NOT_AUTHORIZED\\\",\\\"reason\\\":\\\"Mode 2: PTW do PTW Coordinator của EPC cấp; A4 kiểm chứng/điều phối SIMOPS, A1 quyết ngoại lệ — chủ đầu tư không ký giấy phép thường quy thay EPC. (k\",\"canLift\":\"{\\\"ok\\\":false,\\\"code\\\":\\\"NOT_FOUND\\\",\\\"reason\\\":\\\"Không tìm thấy lệnh Stop Work [object Object].\\\"}\"}",
+      "pass": true
+    },
+    {
+      "id": "U18",
+      "group": "I1/I2",
+      "name": "A Đủ+SW Đang khắc phục, B Đủ sạch khác zone cùng pháp nhân",
+      "expected": "A hạ cấp mọi bề mặt; B Được phép + canStart + authorize ok (không lây chéo)",
+      "actual": "A: stage=Đủ điều kiện eligWs=Tạm dừng có điều kiện eligKpi=Tạm dừng có điều kiện report=Tạm dừng có điều kiện canStart=false openSW=1 dashSW=[\"SW-MXIXRA2V-F6P6M\"] headSW=1 grade=null/null | B: stage=Đủ điều kiện eligWs=Được phép làm việc eligKpi=Được phép làm việc report=Được phép làm việc canStart=true openSW=1 dashSW=[\"SW-MXIXRA2V-F6P6M\"] headSW=1 grade=null/null authB=true",
+      "pass": true
+    },
+    {
+      "id": "U19",
+      "group": "I1",
+      "name": "Chồng hạ cấp Đã gỡ+CC mất; SW mở+FAT ưu tiên đình chỉ toàn bộ",
+      "expected": "cả hai hạ cấp nhất quán mọi bề mặt + chặn; FAT thắng SW",
+      "actual": "gỡ+CC: stage=Đủ điều kiện eligWs=Tạm dừng có điều kiện eligKpi=Tạm dừng có điều kiện report=Tạm dừng có điều kiện canStart=false openSW=0 dashSW=[] headSW=0 grade=null/null auth=false | SW+FAT: stage=Đủ điều kiện eligWs=Tạm đình chỉ toàn bộ eligKpi=Tạm đình chỉ toàn bộ report=Tạm đình chỉ toàn bộ canStart=false openSW=1 dashSW=[\"SW-MXIXRALP-FIPZL\"] headSW=1 grade=null/null auth=false",
+      "pass": true
+    },
+    {
+      "id": "U20",
+      "group": "I2",
+      "name": "Dashboard đếm eligibility/alert/zone với SW Chờ gỡ",
+      "expected": "eligibilityCounts không có Được phép, alert Stop Work mở, zoneOpenItems chứa SW",
+      "actual": "counts={\"Tạm dừng có điều kiện\":1} alert=1 lệnh Stop Work đang mở: SW-MXIXRAP2-FOPFR. zone={\"Z1\":{\"ids\":[\"SW-MXIXRAP2-FOPFR\"],\"byKind\":{\"stopwork\":1}}}",
+      "pass": true
+    },
+    {
+      "id": "U21",
+      "group": "I1",
+      "name": "Đường UI thật: worker chưa induction / sự cố tử vong / CC Hết hiệu lực (select UI)",
+      "expected": "cả ba hạ cấp mọi bề mặt + chặn canStart/authorize như API canonical",
+      "actual": "worker ok=true inductionCompleted=false elig=Tạm dừng có điều kiện canStart=false auth=false | FAT ok=true type=\"FAT\" elig=Tạm đình chỉ toàn bộ canStart=false auth=false | CC elig=Tạm dừng có điều kiện canStart=false auth=false",
+      "pass": true
+    }
+  ]
+}

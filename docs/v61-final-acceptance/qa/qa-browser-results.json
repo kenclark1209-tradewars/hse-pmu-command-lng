@@ -1,0 +1,181 @@
+{
+  "rid": "QBJA6X6",
+  "results": [
+    {
+      "id": "B01",
+      "group": "browser",
+      "name": "CCC mở trống + KPI N/A + cảnh báo thiết bị",
+      "expected": "0 nhà thầu, N/A, cảnh báo",
+      "actual": "empty=true N/A=true",
+      "pass": true
+    },
+    {
+      "id": "B02",
+      "group": "redteam",
+      "name": "XSS qua tên nhà thầu (UI)",
+      "expected": "không thực thi, không img chèn",
+      "actual": "{\"n\":1,\"xss\":false,\"imgs\":0}",
+      "pass": true
+    },
+    {
+      "id": "B03",
+      "group": "browser",
+      "name": "Hợp đồng UI sinh 127 yêu cầu",
+      "expected": "127",
+      "actual": "127",
+      "pass": true
+    },
+    {
+      "id": "B04",
+      "group": "browser",
+      "name": "Bấm readiness khi thiếu hồ sơ bị chặn + lý do",
+      "expected": "stage Chưa đủ, hiện khóa cứng",
+      "actual": "Chưa đủ điều kiện txtKhóaCứng=true",
+      "pass": true
+    },
+    {
+      "id": "B05",
+      "group": "browser",
+      "name": "Đính kèm IndexedDB→backup base64→xóa→restore",
+      "expected": "SEVMTE8=, xóa=0, restore=1",
+      "actual": "{\"inBk\":\"SEVMTE8=\",\"afterDel\":0,\"rsOk\":true,\"afterRs\":1,\"got\":true}",
+      "pass": true
+    },
+    {
+      "id": "B06",
+      "group": "browser",
+      "name": "Tải lại trang không mất dữ liệu",
+      "expected": "1 nhà thầu/1 hợp đồng sau reload",
+      "actual": "persisted=true",
+      "pass": true
+    },
+    {
+      "id": "B07",
+      "group": "browser",
+      "name": "Present Mode không trộn dữ liệu mẫu vào workspace",
+      "expected": "Present>1 fixture, thoát về đúng 1 nhà thầu QA",
+      "actual": "{\"present\":{\"isP\":true,\"n\":45},\"back\":{\"isP\":false,\"n\":1,\"id\":\"NT-QBJA6X6\"}}",
+      "pass": true
+    },
+    {
+      "id": "B08",
+      "group": "browser",
+      "name": "Legacy ccc-demo-v1: banner, không tự xóa, workspace nguyên",
+      "expected": "raw còn, workspace=1, banner hiện",
+      "actual": "{\"raw\":true,\"n\":1} banner=true",
+      "pass": true
+    },
+    {
+      "id": "B09",
+      "group": "browser",
+      "name": "Reset workspace về trống, không nạp demo, legacy giữ",
+      "expected": "0/0, legacy còn",
+      "actual": "{\"c\":0,\"hd\":0,\"legacy\":true}",
+      "pass": true
+    },
+    {
+      "id": "B10",
+      "group": "browser",
+      "name": "Reset xóa đính kèm IndexedDB",
+      "expected": "0 đính kèm",
+      "actual": "atts=0",
+      "pass": true
+    },
+    {
+      "id": "B11",
+      "group": "regression",
+      "name": "14 route CCC mở có nội dung",
+      "expected": "14/14",
+      "actual": "14/14 bad=",
+      "pass": true
+    },
+    {
+      "id": "B12",
+      "group": "regression",
+      "name": "CCC register không tràn ngang desktop 1440",
+      "expected": "scrollWidth<=innerWidth+1",
+      "actual": "{\"sw\":1425,\"iw\":1440}",
+      "pass": true
+    },
+    {
+      "id": "B13",
+      "group": "regression",
+      "name": "CCC register không tràn ngang iPad ngang 1024",
+      "expected": "scrollWidth<=innerWidth+1",
+      "actual": "{\"sw\":1024,\"iw\":1024}",
+      "pass": true
+    },
+    {
+      "id": "B14",
+      "group": "regression",
+      "name": "CCC register không tràn ngang iPad dọc 768",
+      "expected": "scrollWidth<=innerWidth+1",
+      "actual": "{\"sw\":768,\"iw\":768}",
+      "pass": true
+    },
+    {
+      "id": "B15",
+      "group": "regression",
+      "name": "CCC register không tràn ngang mobile 390",
+      "expected": "scrollWidth<=innerWidth+1",
+      "actual": "{\"sw\":390,\"iw\":390}",
+      "pass": true
+    },
+    {
+      "id": "B16",
+      "group": "regression",
+      "name": "Trang chủ hero→Phạm vi 9 thẻ→Việc hôm nay + logo",
+      "expected": "hero<scope<mywork, logo có",
+      "actual": "{\"hero\":379,\"scope\":752,\"mywork\":966,\"logo\":true,\"len\":2179}",
+      "pass": true
+    },
+    {
+      "id": "B17",
+      "group": "regression",
+      "name": "16 màn hình app chính mở được",
+      "expected": "16/16",
+      "actual": "16/16 bad=",
+      "pass": true
+    },
+    {
+      "id": "B18",
+      "group": "regression",
+      "name": "Link hỏng/nút chết trang chủ (href rỗng/#)",
+      "expected": "bad=0",
+      "actual": "{\"total\":1,\"bad\":0,\"btns\":96}",
+      "pass": true
+    },
+    {
+      "id": "B19",
+      "group": "regression",
+      "name": "App chính không tràn ngang iPad ngang 1024",
+      "expected": "scrollWidth<=innerWidth+1",
+      "actual": "{\"sw\":1009,\"iw\":1024}",
+      "pass": true
+    },
+    {
+      "id": "B20",
+      "group": "regression",
+      "name": "App chính không tràn ngang iPad dọc 768",
+      "expected": "scrollWidth<=innerWidth+1",
+      "actual": "{\"sw\":768,\"iw\":768}",
+      "pass": true
+    },
+    {
+      "id": "B21",
+      "group": "regression",
+      "name": "App chính không tràn ngang mobile 390",
+      "expected": "scrollWidth<=innerWidth+1",
+      "actual": "{\"sw\":390,\"iw\":390}",
+      "pass": true
+    },
+    {
+      "id": "B22",
+      "group": "regression",
+      "name": "Không lỗi JS console trong phiên QA",
+      "expected": "0 lỗi",
+      "actual": "6 lỗi: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "pass": false
+    }
+  ]
+}

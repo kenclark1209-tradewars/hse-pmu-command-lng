@@ -1,0 +1,188 @@
+{
+  "results": [
+    {
+      "id": "F01",
+      "group": "R06",
+      "name": "Import thô tự phong stage/lifecycle/status/pq/gate/auth + tắt hết yêu cầu",
+      "expected": "mọi bề mặt Chưa đủ, không Được phép, confirm+authorize bị chặn",
+      "actual": "import=true stage=Chưa đủ điều kiện life=Đã trao thầu status=Đang tiền kiểm pq=Chưa đánh giá eligWs=Chưa đủ điều kiện huy động eligKpi=Chưa đủ điều kiện huy động crowStage=Chưa đủ điều kiện scoreElig=Chưa đủ điều kiện huy động ready=Chưa head=Chưa sẵn sàng (15 chặn) mandatory=0/28 blockers=15 confirm=false authorize=false",
+      "pass": true
+    },
+    {
+      "id": "F02",
+      "group": "R06",
+      "name": "Import thô xoá sạch 127 yêu cầu + stage Đủ",
+      "expected": "dựng lại 127, blockers>0, mọi bề mặt Chưa đủ",
+      "actual": "import=true req=127 stage=Chưa đủ điều kiện life=Đã trao thầu status=Đang tiền kiểm pq=Chưa đánh giá eligWs=Chưa đủ điều kiện huy động eligKpi=Chưa đủ điều kiện huy động crowStage=Chưa đủ điều kiện scoreElig=Chưa đủ điều kiện huy động ready=Chưa head=Chưa sẵn sàng (68 chặn) mandatory=0/121 blockers=68",
+      "pass": true
+    },
+    {
+      "id": "F03",
+      "group": "R06",
+      "name": "Import thô catalogueCode thường/space/gạch dưới + contractId ma",
+      "expected": "127 mục catalogue chuẩn cho hợp đồng, Chưa đủ mọi bề mặt",
+      "actual": "import=true mine=127 catalogue=127 stage=Chưa đủ điều kiện life=Đã trao thầu status=Mới đăng ký — chưa đánh giá pq=Chưa đánh giá eligWs=Chưa đủ điều kiện huy động eligKpi=Chưa đủ điều kiện huy động crowStage=Chưa đủ điều kiện scoreElig=Chưa đủ điều kiện huy động ready=Chưa head=Chưa sẵn sàng (68 chặn) mandatory=0/121 blockers=68",
+      "pass": true
+    },
+    {
+      "id": "F04",
+      "group": "R06",
+      "name": "Import thô trùng catalogue (bản phân loại lại) + trùng hợp đồng/pháp nhân khác hoa thường",
+      "expected": "127 mã duy nhất, 1 hợp đồng/pháp nhân, Chưa đủ",
+      "actual": "import=true contracts=1 contractors=1 mine=127 codes=127 stage=Chưa đủ điều kiện life=Đã trao thầu status=Mới đăng ký — chưa đánh giá pq=Chưa đánh giá eligWs=Chưa đủ điều kiện huy động eligKpi=Chưa đủ điều kiện huy động crowStage=Chưa đủ điều kiện scoreElig=Chưa đủ điều kiện huy động ready=Chưa head=Chưa sẵn sàng (68 chặn) mandatory=0/121 blockers=68",
+      "pass": true
+    },
+    {
+      "id": "F05",
+      "group": "R06",
+      "name": "Import thô enabled=0/\"false\"/null/\"\" /false + lý do+người xác nhận giả",
+      "expected": "khóa cứng/LAW bật lại hết, không nằm trong disabled, Chưa đủ",
+      "actual": "import=true hardOff=0 disabled=20 disabledHard=0 stage=Chưa đủ điều kiện life=Đã trao thầu status=Mới đăng ký — chưa đánh giá pq=Chưa đánh giá eligWs=Chưa đủ điều kiện huy động eligKpi=Chưa đủ điều kiện huy động crowStage=Chưa đủ điều kiện scoreElig=Chưa đủ điều kiện huy động ready=Chưa head=Chưa sẵn sàng (57 chặn) mandatory=0/103 blockers=57",
+      "pass": true
+    },
+    {
+      "id": "F06",
+      "group": "R07",
+      "name": "Backup checksum đúng phân loại lại gate/obligation/hardGate/approvalStatus (từng trường + combo)",
+      "expected": "mọi biến thể catalogue khôi phục, confirm=false, bề mặt Chưa đủ",
+      "actual": "{\"gateG7\":true,\"obligationProposed\":true,\"hardGateFalse\":true,\"approvalPending\":true,\"approvalDemo\":true,\"combo\":true}",
+      "pass": true
+    },
+    {
+      "id": "F07",
+      "group": "R07",
+      "name": "Backup checksum đúng xoá hard/law/G0–G3, dời contractId ma, hoán đổi 2 hợp đồng",
+      "expected": "mỗi hợp đồng dựng lại 127 + Chưa đủ mọi bề mặt",
+      "actual": "{\"xoaHard\":true,\"xoaLaw\":true,\"xoaG0G3\":true,\"doiMa\":true,\"hoanDoi\":true}",
+      "pass": true
+    },
+    {
+      "id": "F08",
+      "group": "R07",
+      "name": "Backup/API tiền kiểm trạng thái biến thể khi 0% hồ sơ G1",
+      "expected": "pq bị hạ về Chưa đánh giá (whitelist), báo cáo tiền kiểm không hiện Đạt/Đủ điều kiện",
+      "actual": "{\"Đạt\":\"Chưa đánh giá\",\"Đạt có điều kiện (HSEIP)\":\"Chưa đánh giá\",\"Đạt có điều kiện\":\"Chưa đánh giá\",\"Đủ điều kiện\":\"Chưa đánh giá\",\"ĐẠT\":\"Chưa đánh giá\",\"Đạt \":\"Chưa đánh giá\",\"Pass\":\"Chưa đánh giá\",\"apiTuPhong\":\"blocked\"}",
+      "pass": true
+    },
+    {
+      "id": "F09",
+      "group": "R07",
+      "name": "Backup hồ sơ Đạt thiếu reviewer/hạn, hạn sai/quá khứ, status \"Đạt \" cho mọi blocker G3",
+      "expected": "0 hồ sơ bắt buộc đạt, Chưa đủ mọi bề mặt, confirm=false",
+      "actual": "restore=true stage=Chưa đủ điều kiện life=Đã trao thầu status=Mới đăng ký — chưa đánh giá pq=Chưa đánh giá eligWs=Chưa đủ điều kiện huy động eligKpi=Chưa đủ điều kiện huy động crowStage=Chưa đủ điều kiện scoreElig=Chưa đủ điều kiện huy động ready=Chưa head=Chưa sẵn sàng (68 chặn) mandatory=0/121 blockers=68 confirm=false",
+      "pass": true
+    },
+    {
+      "id": "F10",
+      "group": "R06",
+      "name": "Import thô hồ sơ Đạt (reviewer+hạn) trỏ requirementId ma/mã custom/hợp đồng ma",
+      "expected": "yêu cầu catalogue thật vẫn thiếu, 0 đạt, Chưa đủ",
+      "actual": "import=true stage=Chưa đủ điều kiện life=Đã trao thầu status=Mới đăng ký — chưa đánh giá pq=Chưa đánh giá eligWs=Chưa đủ điều kiện huy động eligKpi=Chưa đủ điều kiện huy động crowStage=Chưa đủ điều kiện scoreElig=Chưa đủ điều kiện huy động ready=Chưa head=Chưa sẵn sàng (68 chặn) mandatory=0/121 blockers=68",
+      "pass": true
+    },
+    {
+      "id": "F11",
+      "group": "R07+legit",
+      "name": "Backup A đạt thật + B xoá yêu cầu/tự phong",
+      "expected": "A giữ Đủ+Được phép, B Chưa đủ mọi bề mặt",
+      "actual": "A: stage=Đủ điều kiện life=Đang huy động status=Mới đăng ký — chưa đánh giá pq=Đạt eligWs=Được phép làm việc eligKpi=Được phép làm việc crowStage=Đủ điều kiện scoreElig=Được phép làm việc ready=Có head=Sẵn sàng huy động mandatory=68/121 blockers=0 | B: stage=Chưa đủ điều kiện life=Đã trao thầu status=Mới đăng ký — chưa đánh giá pq=Chưa đánh giá eligWs=Chưa đủ điều kiện huy động eligKpi=Chưa đủ điều kiện huy động crowStage=Chưa đủ điều kiện scoreElig=Chưa đủ điều kiện huy động ready=Chưa head=Chưa sẵn sàng (68 chặn) mandatory=0/121 blockers=68",
+      "pass": true
+    },
+    {
+      "id": "F12",
+      "group": "legit",
+      "name": "Luồng trống→nhà thầu→hồ sơ đạt G3→pq Đạt→readiness→báo cáo→backup→restore/import thô",
+      "expected": "Đủ điều kiện + Được phép giữ nguyên sau restore và import, pq Đạt, % bắt buộc >0",
+      "actual": "pq=true conf=true before=Đủ điều kiện/68 after=stage=Đủ điều kiện life=Đang huy động status=Mới đăng ký — chưa đánh giá pq=Đạt eligWs=Được phép làm việc eligKpi=Được phép làm việc crowStage=Đủ điều kiện scoreElig=Được phép làm việc ready=Có head=Sẵn sàng huy động mandatory=68/121 blockers=0 import=true/Đủ điều kiện/Được phép làm việc",
+      "pass": true
+    },
+    {
+      "id": "F13",
+      "group": "legit",
+      "name": "Đạt có điều kiện hợp lệ (A1, 1 mục thường, kế hoạch) qua restore/import",
+      "expected": "giữ Đạt có điều kiện + kế hoạch/A1, eligibility có điều kiện (không Được phép đầy đủ)",
+      "actual": "conf=true leave=DR-14-08 stage=Đạt có điều kiện life=Đang huy động status=Mới đăng ký — chưa đánh giá pq=Chưa đánh giá eligWs=Đạt có điều kiện — chỉ huy động theo kế hoạch đóng điều kiện đã phê duyệt (A1), chưa được phép làm việc đầy đủ eligKpi=Đạt có điều kiện — chỉ huy động theo kế hoạch đóng điều kiện đã phê duyệt (A1), chưa được phép làm việc đầy đủ crowStage=Đạt có điều kiện scoreElig=Đạt có điều kiện — chỉ huy động theo kế hoạch đóng điều kiện đã phê duyệt (A1), chưa được phép làm việc đầy đủ ready=Có điều kiện — Stage-Gate Đạt có điều kiện (A1), chưa được phép làm việc đầy đủ head=Stage-Gate Đạt có điều kiện (A1) — chỉ huy động theo kế hoạch đóng điều kiện, chưa được phép làm việc đầy đủ mandatory=67/121 blockers=1 plan=Đóng DR-14-08 trong 30 ngày by=A1 importStage=Đạt có điều kiện",
+      "pass": true
+    },
+    {
+      "id": "F14",
+      "group": "legit",
+      "name": "Tắt mục thường có lý do+người xác nhận, yêu cầu custom, dueDate qua restore",
+      "expected": "cả ba giữ nguyên, custom không chặn G3",
+      "actual": "softEnabled=false reason=Không áp dụng vì phạm vi X by=A2 — Nguyễn Văn A custom=G7/proposed due=2027-01-15",
+      "pass": true
+    },
+    {
+      "id": "F15",
+      "group": "legit",
+      "name": "G4 đủ hồ sơ+SWMS phê duyệt→authorize→Đang thi công qua restore",
+      "expected": "authorize ok, stage Đủ + lifecycle Đang thi công giữ nguyên",
+      "actual": "wp=true auth=true stage=Đủ điều kiện life=Đang thi công status=Mới đăng ký — chưa đánh giá pq=Chưa đánh giá eligWs=Được phép làm việc eligKpi=Được phép làm việc crowStage=Đủ điều kiện scoreElig=Được phép làm việc ready=Có head=Sẵn sàng huy động mandatory=76/121 blockers=0",
+      "pass": true
+    },
+    {
+      "id": "F16",
+      "group": "legit",
+      "name": "Tiền kiểm Đạt thật (đủ G1, chưa G3) qua restore",
+      "expected": "pq Đạt + status Đạt tiền kiểm giữ, stage vẫn Chưa đủ (không nâng oan)",
+      "actual": "pq=true stage=Chưa đủ điều kiện life=Đã trao thầu status=Đạt tiền kiểm — chờ hồ sơ huy động pq=Đạt eligWs=Chưa đủ điều kiện huy động eligKpi=Chưa đủ điều kiện huy động crowStage=Chưa đủ điều kiện scoreElig=Chưa đủ điều kiện huy động ready=Chưa head=Chưa sẵn sàng (63 chặn) mandatory=5/121 blockers=63",
+      "pass": true
+    },
+    {
+      "id": "F17",
+      "group": "legit",
+      "name": "Chuẩn hoá idempotent (hợp lệ + chế tác đã sửa)",
+      "expected": "lần 2 repairs=0 cả hai, stage không đổi",
+      "actual": "legitRepairs1=0 legitRepairs2=0 badRepairs1=255 badRepairs2=0 stages=Đủ điều kiện/Chưa đủ điều kiện",
+      "pass": true
+    },
+    {
+      "id": "F18",
+      "group": "R06/R07",
+      "name": "Import thô/backup thiếu mảng lõi",
+      "expected": "cả hai bị từ chối, workspace hiện tại nguyên",
+      "actual": "r1=false r2=false current=HD-F18",
+      "pass": true
+    },
+    {
+      "id": "F19",
+      "group": "R06",
+      "name": "Store.setState state chế tác (đường nạp bộ nhớ)",
+      "expected": "chuẩn hoá như import/restore, Chưa đủ mọi bề mặt",
+      "actual": "stage=Chưa đủ điều kiện life=Đã trao thầu status=Đang tiền kiểm pq=Chưa đánh giá eligWs=Chưa đủ điều kiện huy động eligKpi=Chưa đủ điều kiện huy động crowStage=Chưa đủ điều kiện scoreElig=Chưa đủ điều kiện huy động ready=Chưa head=Chưa sẵn sàng (68 chặn) mandatory=0/121 blockers=68",
+      "pass": true
+    },
+    {
+      "id": "F20",
+      "group": "R07",
+      "name": "Báo cáo gaps/tasks sau restore tắt-toàn-bộ chế tác",
+      "expected": "hiện đủ mục khóa cứng đang chặn (không biến mất)",
+      "actual": "gaps=28 gapsHard=10 tasks=28 tasksHard=10 hardTotal=10",
+      "pass": true
+    },
+    {
+      "id": "F21",
+      "group": "legit",
+      "name": "Hồ sơ hết hạn hôm nay vs hôm qua qua restore",
+      "expected": "hôm nay giữ Đủ, hôm qua hạ Chưa đủ (hết hiệu lực thật)",
+      "actual": "today=2026-12-11 stage=Đủ điều kiện | yest=2026-12-10 stage=Chưa đủ điều kiện blockers=68",
+      "pass": true
+    },
+    {
+      "id": "F22",
+      "group": "legit+R06",
+      "name": "Pháp nhân lưu trữ hợp lệ + chế tác archived/status thi công",
+      "expected": "giữ Đã lưu trữ, stage Chưa đủ",
+      "actual": "legit=Đã lưu trữ/true bad=Đã lưu trữ/Chưa đủ điều kiện",
+      "pass": true
+    },
+    {
+      "id": "F23",
+      "group": "surface",
+      "name": "Scorecard KPI (route Đánh giá) + WsCore, hợp đồng mới 0% hồ sơ",
+      "expected": "cả hai không hiện Được phép làm việc",
+      "actual": "eligKpi=Chưa đủ điều kiện huy động eligWs=Chưa đủ điều kiện huy động mandatory=0/121",
+      "pass": true
+    }
+  ]
+}

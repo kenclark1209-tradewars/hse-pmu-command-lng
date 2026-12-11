@@ -1,0 +1,162 @@
+[
+ {
+  "id": "W01",
+  "group": "K1",
+  "name": "UI-data: ghi trống ngày → Sửa bổ sung ngày quá khứ → Được phép; xoá ngày lại → hạ cấp lại",
+  "expected": "edit có history+audit ops-updated; eligibility/auth đổi đúng 2 chiều",
+  "actual": "before=Tạm dừng có điều kiện editOk=true after=Được phép làm việc/auth=true histChanges={\"from\":false,\"to\":true} audit=true cleared=Tạm dừng có điều kiện/auth=false",
+  "pass": true
+ },
+ {
+  "id": "W02",
+  "group": "K1/K2",
+  "name": "API update: true không patch ngày khi ngày cũ tương lai vẫn false; hôm nay đủ; ngày hỏng/đổi mã/ma/status tự do bị chặn không đổi state",
+  "expected": "fail-closed + guard đầy đủ",
+  "actual": "{\"trueNoDatePatch\":\"false/Tạm dừng có điều kiện\",\"today\":\"true/Được phép làm việc\",\"badDate\":\"ok=false kept=2026-12-11/true\",\"guards\":\"codeChange=false ghost=false freeStatus=false keptStatus=Đang huy động\"}",
+  "pass": true
+ },
+ {
+  "id": "W03",
+  "group": "K1/K2",
+  "name": "Ghi lại cùng mã khác hoa/thường = cập nhật; import cùng mã ngày tương lai hạ cấp lại, ngày quá khứ khôi phục",
+  "expected": "1 bản ghi duy nhất; plan.updateCount=1 cm.updated=1; eligibility đổi đúng chiều",
+  "actual": "reUpdated=true n=1 s1=Được phép làm việc impFuture upd=1/1 kept=true s2=Tạm dừng có điều kiện impPast upd=1 s3=Được phép làm việc/auth=true",
+  "pass": true
+ },
+ {
+  "id": "W04",
+  "group": "K1",
+  "name": "Xoá lao động: thiếu confirm/lý do bị chặn giữ nguyên; đủ confirm+lý do xoá + audit giữ tóm tắt",
+  "expected": "guard 3 ca chặn; xoá hợp lệ gỡ hạ cấp, audit ops-deleted có mã+lý do",
+  "actual": "d=false/false/false/true mid=Tạm dừng có điều kiện after=Được phép làm việc audit=true/true",
+  "pass": true
+ },
+ {
+  "id": "W05",
+  "group": "K1",
+  "name": "CC thay thế Có hiệu lực cùng hợp đồng+khu vực gỡ chặn Hết/Mất, giữ trạng thái cũ+history+audit",
+  "expected": "Được phép+authorize; bản cũ không bị xoá/đổi trạng thái",
+  "actual": "{\"Hết hiệu lực\":\"Tạm dừng có điều kiện->Được phép làm việc superseded=[\\\"CC-W05-OLD\\\"] oldStatus=Hết hiệu lực marker=CC-W05-NEW hist=1 audit=true\",\"Mất hiệu lực\":\"Tạm dừng có điều kiện->Được phép làm việc superseded=[\\\"CC-W05-OLD\\\"] oldStatus=Mất hiệu lực marker=CC-W05-NEW hist=1 audit=true\"}",
+  "pass": true
+ },
+ {
+  "id": "W06",
+  "group": "K1",
+  "name": "CC thay thế khác khu vực/khu vực trống/Suy giảm/Chưa xác minh/khác hợp đồng KHÔNG gỡ chặn; thay thế đúng sau đó gỡ",
+  "expected": "sai phạm vi vẫn Tạm dừng+chặn; đúng phạm vi Được phép",
+  "actual": "{\"diffZone\":\"Tạm dừng có điều kiện/auth=false marker=\",\"emptyZone\":\"Tạm dừng có điều kiện/auth=false marker=\",\"suyGiam\":\"Tạm dừng có điều kiện/auth=false marker=\",\"chuaXacMinh\":\"Tạm dừng có điều kiện/auth=false marker=\",\"diffContract\":\"Tạm dừng có điều kiện\",\"thenCorrect\":\"Được phép làm việc\"}",
+  "pass": true
+ },
+ {
+  "id": "W07",
+  "group": "K1",
+  "name": "Marker superseded chế tác (ma/tự trỏ/thay thế Hết/khác khu vực/khác hợp đồng) tiêm+backup+import đều không gỡ; marker thật giữ qua backup",
+  "expected": "chế tác vẫn Tạm dừng mọi đường, marker bị gỡ khi nạp; marker thật Được phép",
+  "actual": "{\"nonexistent\":\"inj=Tạm dừng có điều kiện bk=Tạm dừng có điều kiện markerBk=(gỡ) imp=Tạm dừng có điều kiện\",\"self\":\"inj=Tạm dừng có điều kiện bk=Tạm dừng có điều kiện markerBk=(gỡ) imp=Tạm dừng có điều kiện\",\"replHet\":\"inj=Tạm dừng có điều kiện bk=Tạm dừng có điều kiện markerBk=(gỡ) imp=Tạm dừng có điều kiện\",\"replDiffZone\":\"inj=Tạm dừng có điều kiện bk=Tạm dừng có điều kiện markerBk=(gỡ) imp=Tạm dừng có điều kiện\",\"replDiffContract\":\"inj=Tạm dừng có điều kiện bk=Tạm dừng có điều kiện markerBk=(gỡ) imp=Tạm dừng có điều kiện\",\"validMarkerBk\":\"Được phép làm việc marker=CC-W07-NEW\"}",
+  "pass": true
+ },
+ {
+  "id": "W08",
+  "group": "K1",
+  "name": "Bản thay thế Mất hiệu lực/bị xoá/dời khu vực/gỡ marker → CC cũ chặn lại; khôi phục bản thay thế gỡ lại; marker ma qua API bị từ chối",
+  "expected": "fail-closed 2 chiều, không kẹt oan",
+  "actual": "{\"replMat\":\"Tạm dừng có điều kiện\",\"replRestored\":\"Được phép làm việc\",\"replDeleted\":\"Tạm dừng có điều kiện\",\"replMovedZone\":\"Tạm dừng có điều kiện\",\"markerCleared\":\"ok=true/Tạm dừng có điều kiện\",\"markerForgedApi\":\"ok=false\"}",
+  "pass": true
+ },
+ {
+  "id": "W09",
+  "group": "K1",
+  "name": "CC Hết: update/ghi lại về Có bị từ chối giữ nguyên; xoá thiếu confirm chặn, đủ guard xoá+audit; CC Mất update về Có được",
+  "expected": "Hết là trạng thái cuối; đường xoá/thay thế vẫn khôi phục được",
+  "actual": "uHet=false/false kept=Hết hiệu lực s1=Tạm dừng có điều kiện del=false/true s2=Được phép làm việc audit=true uMat=true s3=Được phép làm việc",
+  "pass": true
+ },
+ {
+  "id": "W10",
+  "group": "K1",
+  "name": "Sửa/xoá sự cố/Stop Work (và collection khác) qua update/deleteOperational đều bị chặn, bản ghi nguyên vẹn",
+  "expected": "không xoá dấu vết; Stop Work đang mở vẫn hạ cấp+chặn",
+  "actual": "incidents:upd=false/del=false stopWorks:upd=false/del=false documents:upd=false/del=false ptw:upd=false/del=false ncrs:upd=false/del=false inc=1 sw=Đang dừng elig=Tạm dừng có điều kiện",
+  "pass": true
+ },
+ {
+  "id": "W11",
+  "group": "K1",
+  "name": "Rút quân/ngừng việc (kể cả biến thể ghi, backup) không tính induction; Tạm vắng vẫn chặn; rút quân→quay lại làm việc chặn lại",
+  "expected": "chỉ lao động đang làm việc mới hạ cấp",
+  "actual": "{\"Đã rút quân\":\"Đã rút quân/Được phép làm việc\",\"da rut quan\":\"Đã rút quân/Được phép làm việc\",\"ĐÃ RÚT QUÂN.\":\"Đã rút quân/Được phép làm việc\",\"Ngừng việc\":\"Ngừng việc/Được phép làm việc\",\"Đã nghỉ việc\":\"Ngừng việc/Được phép làm việc\",\"Tạm vắng\":\"Tạm vắng/Tạm dừng có điều kiện\",\"twoWay\":\"Tạm dừng có điều kiện->Được phép làm việc->Tạm dừng có điều kiện\",\"backupVariant\":\"Đã rút quân/Được phép làm việc\"}",
+  "pass": true
+ },
+ {
+  "id": "W12",
+  "group": "K2",
+  "name": "Ngày induction tương lai (ngày mai/2099) UI/API/import/backup/import thô/tiêm trực tiếp đều chưa induction + cảnh báo",
+  "expected": "fail-closed mọi đường, không authorize trước ngày induction",
+  "actual": "{\"ui\":\"false/Tạm dừng có điều kiện/warn=true\",\"apiTomorrow\":\"2026-12-12/false/Tạm dừng có điều kiện\",\"import\":\"added=1 kept=false/Tạm dừng có điều kiện planWarn=[\\\"Dòng 2: ngày induction 2099-01-01 ở tương lai — chưa tính đã induction, eligibility vẫn hạ cấp cho tới ngày đó.\\\"]\",\"bkTrueFut\":\"bk=false/Tạm dừng có điều kiện imp=Tạm dừng có điều kiện inj=Tạm dừng có điều kiện\",\"bkMissingFut\":\"bk=false/Tạm dừng có điều kiện imp=Tạm dừng có điều kiện inj=Tạm dừng có điều kiện\",\"bkTrueDateFieldFut\":\"bk=false/Tạm dừng có điều kiện imp=Tạm dừng có điều kiện inj=Tạm dừng có điều kiện\"}",
+  "pass": true
+ },
+ {
+  "id": "W13",
+  "group": "K2",
+  "name": "Induction hôm nay qua UI/import đủ điều kiện; ngày hỏng/rác/sai định dạng kèm true hạ false ở backup/tiêm, API từ chối",
+  "expected": "không hạ oan hôm nay; hỏng/rác fail-closed",
+  "actual": "{\"uiToday\":\"true/Được phép làm việc\",\"importToday\":\"1/true/Được phép làm việc\",\"broken\":\"bk=false/Tạm dừng có điều kiện inj=Tạm dừng có điều kiện apiOk=false\",\"garbage\":\"bk=false/Tạm dừng có điều kiện inj=Tạm dừng có điều kiện apiOk=false\",\"slash\":\"bk=false/Tạm dừng có điều kiện inj=Tạm dừng có điều kiện apiOk=false\"}",
+  "pass": true
+ },
+ {
+  "id": "W14",
+  "group": "K1/K2",
+  "name": "Luồng hợp lệ: trống→Đủ G4→chặn bởi induction/CC→khôi phục cả hai→8 báo cáo→backup/restore×2/import thô giữ Được phép+marker+history+audit",
+  "expected": "không hạ oan, idempotent",
+  "actual": "empty=true blocked=Tạm dừng có điều kiện recovered=Được phép làm việc/auth=true reps=true bk=Được phép làm việc bk2=Được phép làm việc imp=Được phép làm việc marker=true histAudit=true",
+  "pass": true
+ },
+ {
+  "id": "W15",
+  "group": "K1",
+  "name": "Đạt có điều kiện + rút quân + CC đã thay thế giữ conditional; B chưa induction không lây A, CC B mượn pháp nhân chặn A khi A chưa có CC riêng và CC riêng A khôi phục",
+  "expected": "conditional nguyên văn; phạm vi mượn CC nhất quán V10, có đường khôi phục",
+  "actual": "{\"conditional\":\"conf=true elig=Đạt có điều kiện — chỉ huy động theo kế hoạch đóng điều kiện đã phê duyệt (A1), chưa được phép làm việc đầy đủ canStart=true\",\"isolation\":\"A(no own CC,borrow B CC)=Tạm dừng có điều kiện\",\"isolationRecovered\":\"A(own CC)=Được phép làm việc/auth=true\"}",
+  "pass": true
+ },
+ {
+  "id": "W16",
+  "group": "K1",
+  "name": "History ghi from/to+người sửa+lý do; patch history/createdAt chế tác bị bỏ; audit giữ qua backup",
+  "expected": "audit trail thật, không ghi đè lịch sử",
+  "actual": "hist={\"at\":\"2026-12-11T12:06:45.639Z\",\"action\":\"updated\",\"by\":\"A2 — Trần Thị B\",\"changes\":{\"inductionCompleted\":{\"from\":false,\"to\":true},\"inductionDate\":{\"from\":\"\",\"to\":\"2026-12-10\"}},\"reason\":\"Bổ sung induction đợt 2\"} createdKept=true auditBk=true",
+  "pass": true
+ },
+ {
+  "id": "W17",
+  "group": "K1",
+  "name": "CC Hết cấp pháp nhân (mượn) chặn; đăng ký CC Có hiệu lực cấp hợp đồng khôi phục Được phép",
+  "expected": "có đường khôi phục cho CC mượn",
+  "actual": "{\"borrowThenOwn\":\"Tạm dừng có điều kiện->Được phép làm việc/auth=true\"}",
+  "pass": true
+ },
+ {
+  "id": "W18",
+  "group": "K1",
+  "name": "Update dời CC Mất hiệu lực sang hợp đồng B cùng pháp nhân: B chặn, A vẫn bị mượn CC chặn (không thoát bằng dời hợp đồng), history ghi contractId from/to",
+  "expected": "không biến mất/thoát chặn bằng dời hợp đồng; audit đầy đủ",
+  "actual": "ok=true A=Tạm dừng có điều kiện B=Tạm dừng có điều kiện hist={\"from\":\"HD-W18\",\"to\":\"HD-W18B\"}",
+  "pass": true
+ },
+ {
+  "id": "W19",
+  "group": "K1",
+  "name": "Render ws-ops (workers): nút Sửa/Xoá, nhãn induction chưa xác nhận, hướng dẫn bổ sung/rút quân",
+  "expected": "UI khôi phục hiện thật trên màn Vận hành",
+  "actual": "err= edit=true del=true label=true guide=true",
+  "pass": true
+ },
+ {
+  "id": "W20",
+  "group": "K1",
+  "name": "Import 2 dòng cùng mã trong 1 file: không nhân bản bản ghi, eligibility nhất quán trạng thái cuối",
+  "expected": "1 bản ghi; không full oan",
+  "actual": "{\"sameFileDup\":\"valid=1 upd=0 added=1 updated=0 skipped=1 n=1 kept=false elig=Tạm dừng có điều kiện\"}",
+  "pass": true
+ }
+]

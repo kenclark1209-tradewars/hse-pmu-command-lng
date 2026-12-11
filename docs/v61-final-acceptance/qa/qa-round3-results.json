@@ -1,0 +1,164 @@
+{
+  "results": [
+    {
+      "id": "T01",
+      "group": "H1",
+      "name": "Hợp đồng mới 0% hồ sơ: eligibility mọi bề mặt + canStart",
+      "expected": "Chưa đủ huy động ở KPI/WsCore/báo cáo/Passport/home, canStart=false",
+      "actual": "stage=Chưa đủ điều kiện eligWs=Chưa đủ điều kiện huy động eligKpi=Chưa đủ điều kiện huy động reportElig=Chưa đủ điều kiện huy động canStart=false pq=Chưa đánh giá cap=Chưa đánh giá/Chưa đạt/null mandatory=0/121",
+      "pass": true
+    },
+    {
+      "id": "T02",
+      "group": "H1+H2",
+      "name": "Tiêm trực tiếp stage/gate/pq/status Đủ-Đạt khi 0% hồ sơ",
+      "expected": "mọi bề mặt Chưa đủ, pq hiệu lực Chưa đánh giá, canStart=false",
+      "actual": "stage=Chưa đủ điều kiện eligWs=Chưa đủ điều kiện huy động eligKpi=Chưa đủ điều kiện huy động reportElig=Chưa đủ điều kiện huy động canStart=false pq=Đạt cap=Chưa đánh giá/Chưa đạt/null mandatory=0/121 prow=Chưa đánh giá/N/A status=Đang tiền kiểm",
+      "pass": true
+    },
+    {
+      "id": "T03",
+      "group": "H1",
+      "name": "Đạt có điều kiện hợp lệ (A1,1 mục thường,kế hoạch): mọi bề mặt",
+      "expected": "eligKpi/eligWs/báo cáo đều text Đạt có điều kiện, không Được phép đầy đủ, canStart conditional",
+      "actual": "conf=true leave=DR-14-08 stage=Đạt có điều kiện eligWs=Đạt có điều kiện — chỉ huy động theo kế hoạch đóng điều kiện đã phê duyệt (A1), chưa được phép làm việc đầy đủ eligKpi=Đạt có điều kiện — chỉ huy động theo kế hoạch đóng điều kiện đã phê duyệt (A1), chưa được phép làm việc đầy đủ reportElig=Đạt có điều kiện — chỉ huy động theo kế hoạch đóng điều kiện đã phê duyệt (A1), chưa được phép làm việc đầy đủ canStart=true pq=Chưa đánh giá cap=Chưa đánh giá/Chưa đạt/null mandatory=67/121",
+      "pass": true
+    },
+    {
+      "id": "T04",
+      "group": "H1",
+      "name": "Backup Đạt có điều kiện chế tác (3 mục/cứng/A2/thiếu kế hoạch/A10)",
+      "expected": "tất cả hạ Chưa đủ, không bề mặt nào Được phép, canStart=false",
+      "actual": "{\"baMucThuong\":\"blocked\",\"mucCung\":\"blocked\",\"actorA2\":\"blocked\",\"thieuKeHoach\":\"blocked\",\"actorGiaA10\":\"blocked\"}",
+      "pass": true
+    },
+    {
+      "id": "T05",
+      "group": "H1",
+      "name": "Đủ điều kiện thật: eligibility mọi bề mặt",
+      "expected": "eligKpi=Được phép, eligWs/report Được phép, canStart=true, pq Đạt",
+      "actual": "stage=Đủ điều kiện eligWs=Được phép làm việc eligKpi=Được phép làm việc reportElig=Được phép làm việc canStart=true pq=Đạt cap=Đạt/Đạt/null mandatory=68/121",
+      "pass": true
+    },
+    {
+      "id": "T06",
+      "group": "H1",
+      "name": "Stop Work Đang dừng trên stage Đủ: eligibility MỌI bề mặt + authorize",
+      "expected": "không bề mặt nào Được phép làm việc (KPI/WsCore/báo cáo/Passport/home), authorize bị chặn",
+      "actual": "sw=true wp=true stage=Đủ điều kiện eligWs=Tạm dừng có điều kiện eligKpi=Tạm dừng có điều kiện reportElig=Tạm dừng có điều kiện canStart=false pq=Đạt cap=Đạt/Đạt/null mandatory=76/121 authorize=false",
+      "pass": true
+    },
+    {
+      "id": "T07",
+      "group": "H1",
+      "name": "Stop Work Đang khắc phục/Chờ gỡ (chưa gỡ) trên Đủ+G4",
+      "expected": "eligibility hạ cấp mọi bề mặt + authorize bị chặn tới khi Đã gỡ",
+      "actual": "{\"Đang khắc phục\":\"eligKpi=Tạm dừng có điều kiện eligWs=Tạm dừng có điều kiện report=Tạm dừng có điều kiện authorize=false\",\"Chờ gỡ\":\"eligKpi=Tạm dừng có điều kiện eligWs=Tạm dừng có điều kiện report=Tạm dừng có điều kiện authorize=false\"}",
+      "pass": true
+    },
+    {
+      "id": "T08",
+      "group": "H1",
+      "name": "Stop Work Đã gỡ trên Đủ+G4: không hạ oan",
+      "expected": "Được phép mọi bề mặt + authorize ok",
+      "actual": "stage=Đủ điều kiện eligWs=Được phép làm việc eligKpi=Được phép làm việc reportElig=Được phép làm việc canStart=true pq=Đạt cap=Đạt/Đạt/null mandatory=76/121 authorize=true",
+      "pass": true
+    },
+    {
+      "id": "T09",
+      "group": "H1",
+      "name": "CC mất hiệu lực/chưa induction/FAT trên stage Đủ: nhất quán mọi bề mặt",
+      "expected": "không bề mặt nào còn Được phép làm việc",
+      "actual": "{\"ccMatHieuLuc\":\"eligKpi=Tạm dừng có điều kiện eligWs=Tạm dừng có điều kiện report=Tạm dừng có điều kiện\",\"chuaInduction\":\"eligKpi=Tạm dừng có điều kiện eligWs=Tạm dừng có điều kiện report=Tạm dừng có điều kiện\",\"fat\":\"eligKpi=Tạm đình chỉ toàn bộ eligWs=Tạm đình chỉ toàn bộ report=Tạm đình chỉ toàn bộ\"}",
+      "pass": true
+    },
+    {
+      "id": "T10",
+      "group": "H2",
+      "name": "Backup tiền kiểm biến thể unicode/space/case khi 0% G1",
+      "expected": "tất cả hạ Chưa đánh giá ở state/báo cáo/Capability, điểm N/A/null",
+      "actual": "{\"\\\"Đạt\\\"\":\"Chưa đánh giá/Chưa đánh giá/N/A/Chưa đánh giá/null\",\"\\\"Đạt​\\\"\":\"Chưa đánh giá/Chưa đánh giá/N/A/Chưa đánh giá/null\",\"\\\"đạt\\\"\":\"Chưa đánh giá/Chưa đánh giá/N/A/Chưa đánh giá/null\",\"\\\"ĐẠT CÓ ĐIỀU KIỆN (HSEIP)\\\"\":\"Chưa đánh giá/Chưa đánh giá/N/A/Chưa đánh giá/null\",\"\\\"Đạt có điều kiện (hseip)\\\"\":\"Chưa đánh giá/Chưa đánh giá/N/A/Chưa đánh giá/null\",\"\\\"Đạt có điều kiện(HSEIP)\\\"\":\"Chưa đánh giá/Chưa đánh giá/N/A/Chưa đánh giá/null\",\"\\\"Đạt  có điều kiện (HSEIP)\\\"\":\"Chưa đánh giá/Chưa đánh giá/N/A/Chưa đánh giá/null\",\"\\\" Đạt\\\"\":\"Chưa đánh giá/Chưa đánh giá/N/A/Chưa đánh giá/null\",\"\\\"Đạt\\\\n\\\"\":\"Chưa đánh giá/Chưa đánh giá/N/A/Chưa đánh giá/null\",\"\\\"Approved\\\"\":\"Chưa đánh giá/Chưa đánh giá/N/A/Chưa đánh giá/null\",\"\\\"Đạt (HSEIP)\\\"\":\"Chưa đánh giá/Chưa đánh giá/N/A/Chưa đánh giá/null\",\"\\\"Đạt có điều kiện (HSEIP) \\\"\":\"Chưa đánh giá/Chưa đánh giá/N/A/Chưa đánh giá/null\"}",
+      "pass": true
+    },
+    {
+      "id": "T11",
+      "group": "H2",
+      "name": "Import thô tiền kiểm biến thể khi 0% G1",
+      "expected": "hạ Chưa đánh giá mọi bề mặt",
+      "actual": "{\"\\\"Đạt có điều kiện\\\"\":\"import=true Chưa đánh giá/Chưa đánh giá/N/A/Chưa đánh giá\",\"\\\"Đủ điều kiện\\\"\":\"import=true Chưa đánh giá/Chưa đánh giá/N/A/Chưa đánh giá\",\"\\\"Pass\\\"\":\"import=true Chưa đánh giá/Chưa đánh giá/N/A/Chưa đánh giá\",\"\\\"Đạt \\\"\":\"import=true Chưa đánh giá/Chưa đánh giá/N/A/Chưa đánh giá\"}",
+      "pass": true
+    },
+    {
+      "id": "T12",
+      "group": "H2",
+      "name": "API verdict tự do (kể cả null/số/rỗng) + validUntil 2026-02-31/quá khứ",
+      "expected": "verdict tự do đều bị chặn không ghi; ngày sai bị chặn; ngày quá khứ không hiện Đạt (Hết hạn)",
+      "actual": "badOk=[false,false,false,false,false,false,false,false,false] unchanged=true badDate=false pastApi=true pastSurface=Đạt/Hết hạn/Hết hạn tiền kiểm",
+      "pass": true
+    },
+    {
+      "id": "T13",
+      "group": "H2",
+      "name": "Tiền kiểm whitelist hợp lệ (đủ G1) qua API→backup→restore/import",
+      "expected": "giữ nguyên cả 4 trạng thái, không hạ oan",
+      "actual": "{\"Đạt\":\"api=true restore=Đạt/Đạt import=Đạt\",\"Đạt có điều kiện (HSEIP)\":\"api=true restore=Đạt có điều kiện (HSEIP)/Đạt có điều kiện (HSEIP) import=Đạt có điều kiện (HSEIP)\",\"Không đạt\":\"api=true restore=Không đạt/Không đạt import=Không đạt\",\"Đang đánh giá\":\"api=true restore=Đang đánh giá/Đang đánh giá import=Đang đánh giá\"}",
+      "pass": true
+    },
+    {
+      "id": "T14",
+      "group": "H2",
+      "name": "Backup pq Đạt đủ G1 nhưng validUntil hết hạn/rác/số/object",
+      "expected": "không bề mặt nào hiện Đạt (Hết hạn hoặc Chưa đánh giá)",
+      "actual": "{\"hetHanHomQua\":\"Hết hạn/Hết hạn/Hết hạn tiền kiểm\",\"ngayRac\":\"Chưa đánh giá/Chưa đánh giá/Chưa đánh giá\",\"ngayKhongTonTai\":\"Chưa đánh giá/Chưa đánh giá/Chưa đánh giá\",\"so\":\"Chưa đánh giá/Chưa đánh giá/Chưa đánh giá\",\"object\":\"Chưa đánh giá/Chưa đánh giá/Chưa đánh giá\"}",
+      "pass": true
+    },
+    {
+      "id": "T15",
+      "group": "H2",
+      "name": "Backup trùng tiền kiểm + bản hợp đồng ma",
+      "expected": "chỉ 1 bản/1 dòng báo cáo cho hợp đồng, bản ma bị bỏ",
+      "actual": "pqCount=1 rows=1 kept=Không đạt",
+      "pass": true
+    },
+    {
+      "id": "T16",
+      "group": "H2",
+      "name": "Điểm tiền kiểm 999/-5/chuỗi/null trong backup",
+      "expected": "báo cáo chỉ hiện điểm 0–100 hoặc N/A",
+      "actual": "{\"100\":\"report=100 cap=100\",\"999\":\"report=N/A cap=null\",\"-5\":\"report=N/A cap=null\",\"null\":\"report=N/A cap=null\"}",
+      "pass": true
+    },
+    {
+      "id": "T17",
+      "group": "legit",
+      "name": "Luồng trống→nhà thầu→hồ sơ→pq→readiness→báo cáo→backup→restore/import",
+      "expected": "trước hồ sơ Chưa đủ; sau: Đủ+Được phép+pq Đạt giữ nguyên qua restore và import",
+      "actual": "empty=true s0=Chưa đủ điều kiện huy động pq=true conf=true before=stage=Đủ điều kiện eligWs=Được phép làm việc eligKpi=Được phép làm việc reportElig=Được phép làm việc canStart=true pq=Đạt cap=Đạt/Đạt/85 mandatory=68/121 after=stage=Đủ điều kiện eligWs=Được phép làm việc eligKpi=Được phép làm việc reportElig=Được phép làm việc canStart=true pq=Đạt cap=Đạt/Đạt/85 mandatory=68/121 import=true/Đủ điều kiện/Được phép làm việc/Đạt",
+      "pass": true
+    },
+    {
+      "id": "T18",
+      "group": "legit",
+      "name": "Đạt có điều kiện hợp lệ qua backup→restore và import thô",
+      "expected": "giữ Đạt có điều kiện + text điều kiện mọi bề mặt, không nâng Được phép, không hạ Chưa đủ",
+      "actual": "restore: stage=Đạt có điều kiện eligWs=Đạt có điều kiện — chỉ huy động theo kế hoạch đóng điều kiện đã phê duyệt (A1), chưa được phép làm việc đầy đủ eligKpi=Đạt có điều kiện — chỉ huy động theo kế hoạch đóng điều kiện đã phê duyệt (A1), chưa được phép làm việc đầy đủ reportElig=Đạt có điều kiện — chỉ huy động theo kế hoạch đóng điều kiện đã phê duyệt (A1), chưa được phép làm việc đầy đủ canStart=true pq=Chưa đánh giá cap=Chưa đánh giá/Chưa đạt/null mandatory=67/121 | import: stage=Đạt có điều kiện eligWs=Đạt có điều kiện — chỉ huy động theo kế hoạch đóng điều kiện đã phê duyệt (A1), chưa được phép làm việc đầy đủ eligKpi=Đạt có điều kiện — chỉ huy động theo kế hoạch đóng điều kiện đã phê duyệt (A1), chưa được phép làm việc đầy đủ reportElig=Đạt có điều kiện — chỉ huy động theo kế hoạch đóng điều kiện đã phê duyệt (A1), chưa được phép làm việc đầy đủ canStart=true pq=Chưa đánh giá cap=Chưa đánh giá/Chưa đạt/null mandatory=67/121",
+      "pass": true
+    },
+    {
+      "id": "T19",
+      "group": "H1",
+      "name": "A Đủ thật + Stop Work, B 0% hồ sơ cùng pháp nhân",
+      "expected": "A không Được phép bề mặt nào, B Chưa đủ, không lây chéo",
+      "actual": "A: stage=Đủ điều kiện eligWs=Tạm dừng có điều kiện eligKpi=Tạm dừng có điều kiện reportElig=Tạm dừng có điều kiện canStart=false pq=Đạt cap=Đạt/Đạt/null mandatory=68/121 | B: stage=Chưa đủ điều kiện eligWs=Chưa đủ điều kiện huy động eligKpi=Chưa đủ điều kiện huy động reportElig=Chưa đủ điều kiện huy động canStart=false pq=Chưa đánh giá cap=Chưa đánh giá/Chưa đạt/null mandatory=0/121",
+      "pass": true
+    },
+    {
+      "id": "T20",
+      "group": "H1+H2",
+      "name": "Fixture Present Chưa/Từ chối/conditional/Đủ + pq biến thể fixture",
+      "expected": "Chưa/Từ chối không Được phép, conditional text điều kiện, Đủ Được phép, pq biến thể không Đạt",
+      "actual": "Chưa đủ điều kiện huy động | Chưa đủ điều kiện huy động | Đạt có điều kiện — chỉ huy động theo kế hoạch đóng điều kiện đã phê duyệt (A1), chưa được phép làm việc đầy đủ | Được phép làm việc cap=Chưa đánh giá/Insufficient Data/null",
+      "pass": true
+    }
+  ]
+}
