@@ -7,6 +7,11 @@ import shutil
 
 ROOT = Path(__file__).resolve().parent.parent
 content = json.loads((ROOT / "source" / "content.json").read_text(encoding="utf-8"))
+# Embed training docs so file:// offline opening works (fetch is blocked on
+# file:// in browsers); the lazy fetch remains for the hosted site.
+_td_embed = ROOT / "source" / "training-docs.json"
+if _td_embed.is_file():
+    content["trainingDocs"] = json.loads(_td_embed.read_text(encoding="utf-8"))
 template = (ROOT / "source" / "template.html").read_text(encoding="utf-8")
 if template.count("__DATA__") != 1:
     raise ValueError("Expected exactly one __DATA__ placeholder in template.html")
