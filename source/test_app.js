@@ -158,6 +158,11 @@ console.log("PASS V5.1: 11 workspace headers, governance, timeline, gate map, RA
 assert(html.includes('<div class="brand-credit">Created by: <strong>NGUYỄN THẮNG</strong></div>'));
 assert(html.includes('<span class="brand-credit compact-credit">Created by: <strong>NGUYỄN THẮNG</strong></span>'));
 console.log("PASS author attribution: desktop and compact branding");
+// Logo cá nhân Nguyễn Thắng (17:04 11/12/2026): một bản WebP base64 dùng chung sidebar + hero mobile, favicon PNG.
+assert(html.includes('class="thang-logo brand-logo"')&&html.includes('class="thang-logo hero-logo"'),'logo in sidebar and mobile hero');
+assert((html.match(/data:image\/webp;base64,/g)||[]).length===1,'single shared logo data URI');
+assert(html.includes('<link rel="icon" type="image/png" sizes="96x96" href="data:image/png;base64,'),'logo favicon');
+console.log("PASS personal logo: sidebar + mobile hero + favicon, single data URI");
 
 // V5.2 visual diagrams and links; read-only navigation does not alter local records.
 const vizSaved=store.hse_owner_pmu_playbook_v1;
@@ -1261,7 +1266,7 @@ assert(elements['#app'].innerHTML.includes('★ Đã yêu thích trang này'),'V
 click({action:'v6-fav',fav:'dashboard'});
 assert(elements['#app'].innerHTML.includes('☆ Yêu thích trang này'),'V6 fix: favourite button toggles back');
 click({view:'ccc'});
-assert.strictEqual((elements['#app'].innerHTML.match(/class="ccc-badge"/g)||[]).length,1,'V6 fix: CCC outer bar has exactly one DEMO badge');
+assert.strictEqual((elements['#app'].innerHTML.match(/class="ccc-badge"/g)||[]).length,1,'V6 fix: CCC outer bar has exactly one WORKSPACE badge');
 assert(elements['#app'].innerHTML.includes('Thoát module')&&elements['#app'].innerHTML.includes('không dùng dữ liệu dự án thật'),'V6 fix: CCC exit + note preserved in compact bar');
 for(const v of ['training','orgchart','nsrplibrary']){click({view:v});assert(!elements['#app'].innerHTML.includes('TRONG MỤC NÀY'),'V6 fix: no duplicate jump chips on tabbed view '+v)}
 click({view:'playbooks'});assert(elements['#app'].innerHTML.includes('TRONG MỤC NÀY'),'V6 fix: long non-tabbed views keep in-page anchors');
@@ -1281,13 +1286,13 @@ const emptyRel=data.nsrpLibrary.items.find(x=>!(x.relatedTasks||[]).length&&!dat
 if(emptyRel){click({nsrpdetail:emptyRel.id});click({action:'v6-tab',tab:'related'});
  const linksSeg=elements['#app'].innerHTML.slice(elements['#app'].innerHTML.indexOf('id="mod-nsrp-links"'));
  assert(linksSeg.includes('Chưa có')&&!linksSeg.includes('<p class="caption">—</p>'),'V6 fix: related tab explains empty groups instead of dashes');}
-console.log('PASS V6 fix round: deep-link routing hooks, CCC one DEMO badge, Learning filters 59<->1<->empty, no duplicate chips, home recent/fav, related empty states');
+console.log('PASS V6 fix round: deep-link routing hooks, CCC one WORKSPACE badge, Learning filters 59<->1<->empty, no duplicate chips, home recent/fav, related empty states');
 // V6 fix2 (UX recheck): CCC exitbar iPad, pill AI bấm được, CREATED BY 1 chỗ/viewport
 assert(html.includes('.ccc-exitbar>*{flex:none}')&&html.includes('@media(max-width:1180px){.ccc-exitbar .ccc-exit-long'),'V6 fix2: exitbar children flex:none + shortened labels <=1180');
 assert(html.includes('@media(min-width:761px) and (max-width:900px)')&&html.includes('@media(max-width:860px){.ccc-exitbar .ccc-about{display:none}}'),'V6 fix2: exitbar 761-900 compact, about hidden <=860');
 assert(html.includes('<button type="button" class="chatbot-fab-label" data-action="chatbot-toggle"'),'V6 fix2: Trợ lý AI pill is a toggle button');
 assert(html.includes('@media(min-width:961px){.topbar .compact-credit{display:none}}'),'V6 fix2: desktop CREATED BY only in sidebar (footer kept)');
-assert(html.includes('HSE PMU Command • V6.0 · 11/12/2026 • Created by:'),'V6 fix2: footer version + credit kept');
+assert(html.includes('HSE PMU Command • V6.1 · 11/12/2026 • Created by:'),'V6 fix2: footer version + credit kept');
 {const css=fs.readFileSync(__dirname+'/../apps/contractor-command-center/css/app.css','utf8');
  assert(css.includes('.table-wrap .q7-table{min-width:0;width:100%}'),'V6 fix2: q7 table min-width specificity fix (mobile overflow root cause)');}
 console.log('PASS V6 fix2: CCC exitbar responsive rules, AI pill button, single CREATED BY, q7 mobile overflow CSS');

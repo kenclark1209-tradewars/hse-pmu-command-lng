@@ -660,6 +660,8 @@
   }
 
   function start(el) {
+    // Present dùng fixture giả định cô lập; workspace thật giữ nguyên, thoát là quay về.
+    try { if (CCC.Store && CCC.Store.enterPresent) CCC.Store.enterPresent(); } catch (e) {}
     if (overlay) { render(); return; }
     overlay = document.createElement('div');
     overlay.className = 'present-overlay';
@@ -695,13 +697,17 @@
     if (!overlay) return;
     P.paused = true;
     teardown();
-    if (!silent && location.hash === '#/present') location.hash = '#/my-work';
+    try { if (CCC.Store && CCC.Store.exitPresent) CCC.Store.exitPresent(); } catch (e) {}
+    if (!silent && location.hash === '#/present') location.hash = '#/ws-home';
+    if (CCC.App && CCC.App.render) CCC.App.render();
   }
   function end(silent) {
     if (!overlay) return;
     teardown();
     P.step = 0; P.sub = 0; P.log = []; P.paused = false; P.qaVisible = false;
-    if (!silent && location.hash === '#/present') location.hash = '#/my-work';
+    try { if (CCC.Store && CCC.Store.exitPresent) CCC.Store.exitPresent(); } catch (e) {}
+    if (!silent && location.hash === '#/present') location.hash = '#/ws-home';
+    if (CCC.App && CCC.App.render) CCC.App.render();
   }
 
   window.CCC = window.CCC || {};

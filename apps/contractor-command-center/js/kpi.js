@@ -102,10 +102,16 @@
     });
     return sum;
   }
+  /* U09: loại sự cố chuẩn hoá qua WsCore (biến thể FAT/Fatality/Tử vong). */
+  function incidentType(i) {
+    var core = wsCore();
+    if (core && core.canonicalIncidentType) return core.canonicalIncidentType(i);
+    return String((i && i.type) || '').trim().toUpperCase();
+  }
   function recordableIncidents(state, contractId) {
     var types = ['FAT', 'LTI', 'MTC', 'RWDC'];
     return (state.incidents || []).filter(function (i) {
-      return i && i.contractId === contractId && types.indexOf(String(i.type).toUpperCase()) >= 0;
+      return i && i.contractId === contractId && types.indexOf(incidentType(i)) >= 0;
     });
   }
 
@@ -192,8 +198,65 @@
     };
   }
 
+  /* H1 (nghiệm thu cuối vòng sửa 2): Operating Eligibility phải kết hợp Stage-Gate/G3
+     thật — một nguồn sự thật với WsCore. Workspace thật (ccc-workspace-v61 / hợp đồng có
+     danh mục hồ sơ catalogue): stage hiệu lực tính từ hồ sơ/gate G3 qua WsCore, không tin
+     trường stageGateState trong state/file. Fixture Present (dữ liệu giả lập, không có
+     catalogue 127 mục/hợp đồng): stage khai báo đối chiếu bản ghi cổng G3 của chính
+     fixture — stage Chưa đủ/Từ chối hoặc G3 chưa đạt thì không "Được phép làm việc",
+     Đạt có điều kiện hiện text có điều kiện, không nâng thành Được phép đầy đủ. */
+  function wsCore() {
+    return (typeof window !== 'undefined' && window.CCC && window.CCC.WsCore) || null;
+  }
+  /* I2: Stop Work đang mở = mọi trạng thái chưa "Đã gỡ" (whitelist chuẩn ở
+     WsCore.isStopWorkOpen — một định nghĩa dùng chung mọi bề mặt). */
+  function isStopWorkOpen(sw) {
+    var core = wsCore();
+    if (core && core.isStopWorkOpen) return core.isStopWorkOpen(sw);
+    return !!sw && sw.status !== 'Đã gỡ';
+  }
+  function isWorkspaceState(state, contract) {
+    if (!state) return false;
+    if (state.version === 'ccc-workspace-v61') return true;
+    return !!(contract && (state.requirements || []).some(function (r) {
+      return r && r.contractId === contract.id && /^DR-\d\d-\d\d$/.test(String(r.catalogueCode || ''));
+    }));
+  }
+  function stageGateOf(state, contract, now) {
+    var core = wsCore();
+    if (core && core.effectiveStageGateState && isWorkspaceState(state, contract)) {
+      var ev = null;
+      try { ev = core.gateEvaluation(state, contract.id, 'G3', now); } catch (e) {}
+      var stage = core.effectiveStageGateState(state, contract, now);
+      return { stage: stage, g3Status: stage, source: 'ws-gate',
+        blockers: ev ? ev.blockers.length : null };
+    }
+    var g3 = (state.gates || []).find(function (g) {
+      return g.contractId === contract.id && g.gateCode === 'G3';
+    }) || null;
+    var g3Status = g3 ? (g3.status || 'Chưa có dữ liệu') : 'Chưa có dữ liệu';
+    var g3n = norm(g3Status);
+    var g3Pass = g3n === 'dat' || g3n === 'du dieu kien';
+    var g3Cond = g3n === 'dat co dieu kien';
+    var g3Expired = !!(g3 && g3.validUntil && parseTime(g3.validUntil)
+      && parseTime(g3.validUntil).getTime() < now.getTime());
+    var declared = contract.stageGateState || contract.gateState || '';
+    var stage2 = 'Chưa đủ điều kiện';
+    if (!g3Expired) {
+      if (declared === 'Đủ điều kiện' && (!g3 || g3Pass)) stage2 = 'Đủ điều kiện';
+      else if ((declared === 'Đủ điều kiện' || declared === 'Đạt có điều kiện')
+          && (!g3 || g3Cond || g3Pass)) stage2 = 'Đạt có điều kiện';
+    }
+    return { stage: stage2, g3Status: g3Status, source: 'declared+g3', blockers: null };
+  }
+
   // Đầu ra 5 — Capability Assessment (HSE-008, Q2): từ tiền kiểm, độc lập với
   // Performance Rating. Tiêu chí chi tiết: PENDING PROJECT APPROVAL.
+  // H2: chỉ whitelist trạng thái tiền kiểm chuẩn mới được tính/hiển thị là đạt —
+  // biến thể tự phong ("Đủ điều kiện", "Đạt có điều kiện" thiếu (HSEIP), "Pass"…)
+  // hạ về Chưa đánh giá/Insufficient Data, điểm không hiện.
+  var PREQUAL_STATUSES = ['Chưa đánh giá', 'Đang đánh giá', 'Đạt',
+    'Đạt có điều kiện (HSEIP)', 'Không đạt', 'Hết hạn'];
   function capabilityAssessment(state, contract, contractor, now) {
     var pq = (state.prequalifications || []).find(function (p) { return p.contractId === contract.id; })
       || (state.prequalifications || []).find(function (p) { return p.contractorId === contract.contractorId; }) || null;
@@ -202,16 +265,35 @@
         decisionState: 'DESIGN ACCEPTED', criteriaState: 'PENDING PROJECT APPROVAL',
         note: 'Chưa có hồ sơ tiền kiểm/năng lực cho hợp đồng này — không tự cho đạt.' };
     }
-    var expired = norm(pq.status) === 'het han' || (pq.validUntil && parseTime(pq.validUntil) && parseTime(pq.validUntil).getTime() < now.getTime());
-    var conditional = /dieu kien/.test(norm(pq.status));
-    var passed = !expired && (/^dat/.test(norm(pq.status)) || conditional);
+    var known = PREQUAL_STATUSES.indexOf(pq.status) >= 0;
+    var core = wsCore();
+    var eff;
+    if (core && core.effectivePrequalStatus && isWorkspaceState(state, contract)) {
+      eff = core.effectivePrequalStatus(state, pq, now);
+    } else if (!known) {
+      eff = 'Chưa đánh giá';
+    } else if ((pq.status === 'Đạt' || pq.status === 'Đạt có điều kiện (HSEIP)')
+        && pq.validUntil && parseTime(pq.validUntil)
+        && parseTime(pq.validUntil).getTime() < now.getTime()) {
+      eff = 'Hết hạn';
+    } else {
+      eff = pq.status;
+    }
+    var expired = eff === 'Hết hạn';
+    var conditional = eff === 'Đạt có điều kiện (HSEIP)';
+    var passed = eff === 'Đạt';
     return {
-      status: expired ? 'Hết hạn tiền kiểm' : pq.status,
-      classification: expired ? 'Không đủ điều kiện mời thầu mới' : (conditional ? 'Đạt có điều kiện (HSEIP)' : (passed ? 'Đạt' : 'Chưa đạt')),
-      score: (pq.score !== undefined ? pq.score : null),
+      status: expired ? 'Hết hạn tiền kiểm' : eff,
+      classification: !known ? 'Insufficient Data'
+        : (expired ? 'Không đủ điều kiện mời thầu mới'
+        : (conditional ? 'Đạt có điều kiện (HSEIP)' : (passed ? 'Đạt' : 'Chưa đạt'))),
+      /* I3: điểm chỉ hiện khi là số 0–100 hợp lệ (999/-5/chuỗi lạ → null). */
+      score: (eff !== pq.status || !core || !core.validPrequalScore)
+        ? null : core.validPrequalScore(pq.score),
       validUntil: pq.validUntil || null,
       decisionState: 'DESIGN ACCEPTED', criteriaState: 'PENDING PROJECT APPROVAL',
       note: 'Đánh giá năng lực từ tiền kiểm (đầu ra độc lập thứ 5). Khung đánh giá DESIGN ACCEPTED; tiêu chí chi tiết PENDING PROJECT APPROVAL — không trình bày như yêu cầu chính thức đã phê duyệt.'
+        + (known ? '' : ' Trạng thái tiền kiểm trong dữ liệu không thuộc danh mục chuẩn nên không được tính là đạt.')
     };
   }
 
@@ -230,13 +312,22 @@
       ccs = (state.criticalControls || []).filter(function (c) { return c.contractorId === contract.contractorId; });
       ccBorrowedFlag = ccs.length > 0;
     }
-    var activeCC = ccs.filter(function (c) { return norm(c.status) !== 'het hieu luc'; });
-    var eff = activeCC.filter(function (c) { return norm(c.status) === 'co hieu luc'; });
-    var deg = activeCC.filter(function (c) { return norm(c.status) === 'suy giam'; });
-    var ineff = activeCC.filter(function (c) { return norm(c.status) === 'mat hieu luc'; });
-    var unv = activeCC.filter(function (c) { return norm(c.status) === 'chua xac minh'; });
-    var pend = activeCC.filter(function (c) { return norm(c.status) === 'cho xac minh lai'; });
-    var exp = ccs.filter(function (c) { return norm(c.status) === 'het hieu luc'; });
+    /* K1: phân loại CC theo canonical WsCore (đồng nghĩa/phủ định) + CC cũ đã
+       thay thế hợp lệ không tính vào CC đang hoạt động/chặn việc hiện tại. */
+    var ccCore = wsCore();
+    function ccCanon(c) {
+      return ccCore && ccCore.canonicalCcStatus ? ccCore.canonicalCcStatus(c.status) : c.status;
+    }
+    function ccSuperseded(c) {
+      return !!(ccCore && ccCore.isCcSuperseded && ccCore.isCcSuperseded(state, c));
+    }
+    var activeCC = ccs.filter(function (c) { return ccCanon(c) !== 'Hết hiệu lực' && !ccSuperseded(c); });
+    var eff = activeCC.filter(function (c) { return ccCanon(c) === 'Có hiệu lực'; });
+    var deg = activeCC.filter(function (c) { return ccCanon(c) === 'Suy giảm'; });
+    var ineff = activeCC.filter(function (c) { return ccCanon(c) === 'Mất hiệu lực'; });
+    var unv = activeCC.filter(function (c) { return ccCanon(c) === 'Chưa xác minh'; });
+    var pend = activeCC.filter(function (c) { return ccCanon(c) === 'Chờ xác minh lại'; });
+    var exp = ccs.filter(function (c) { return ccCanon(c) === 'Hết hiệu lực' && !ccSuperseded(c); });
     var ccBorrowed = ccBorrowedFlag;
     // (QA-012) pct = hiệu lực/hoạt động THẬT; band bị trần bởi trạng thái xấu nhất:
     // Mất hiệu lực → 0đ; Suy giảm/Chưa xác minh/Chờ xác minh lại → tối đa 50đ.
@@ -354,47 +445,22 @@
       })
     };
 
-    // Đầu ra 3 — Operating Eligibility (file 09 §3.3). Ưu tiên: FAT / đình chỉ →
-    // Tạm đình chỉ toàn bộ; CC mất hiệu lực → Tạm dừng có điều kiện (phạm vi CC);
-    // hạng D → Không được xét thầu mới; có lao động chưa induction → Tạm dừng có
-    // điều kiện (nhóm lao động liên quan); còn lại → Được phép làm việc.
+    // Đầu ra 3 — Operating Eligibility (file 09 §3.3): I1 một nguồn sự thật
+    // WsCore.operatingEligibility dùng chung Scorecard KPI/WsCore/báo cáo
+    // scorecard/Passport/trang chủ/canStart/authorizeExecution. KPI chỉ truyền
+    // stage hiệu lực (stageGateOf) + hạng Performance Rating của chính KPI;
+    // thứ tự hạ cấp FAT/đình chỉ/incidentHold/Stop Work đang mở (I2: chưa
+    // "Đã gỡ")/CC mất hiệu lực/hạng D/chưa induction/Stage-Gate nằm ở WsCore.
+    var stageInfo = stageGateOf(state, contract, now);
     var recs = recordableIncidents(state, contractId);
-    var hasFAT = recs.some(function (i) { return String(i.type).toUpperCase() === 'FAT'; });
-    var suspended = norm(contract.lifecycleState) === 'tam dinh chi';
-    var incidentHold = !!contract.incidentHold;
-    var noInduction = (state.workers || []).filter(function (w) {
-      return w.contractId === contractId && w.inductionCompleted === false;
-    });
-    var openStopWorks = (state.stopWorks || []).filter(function (sw) {
-      return norm(sw.status) === 'dang dung' && (sw.contractId === contractId || (contract.zone && sw.zone === contract.zone));
-    });
-    var eligibility = 'Được phép làm việc', eligibilityScope = null, eligibilityReason = 'Không có lệnh dừng đang mở, không có CC mất hiệu lực, không đình chỉ, không FAT, 100% induction.';
-    var holdFull = incidentHold && contract.incidentHold.scope === 'full-suspension';
-    if (hasFAT || suspended || holdFull) {
-      eligibility = 'Tạm đình chỉ toàn bộ';
-      eligibilityReason = hasFAT ? 'Có sự cố tử vong (FAT) trong kỳ — chờ điều tra + quyết định A1.'
-        : (holdFull ? 'A1 đã quyết đình chỉ toàn bộ sau sự cố nghiêm trọng.'
-        : 'Hợp đồng đang ở trạng thái Tạm đình chỉ.');
-    } else if (incidentHold) {
-      eligibility = 'Tạm dừng có điều kiện';
-      eligibilityScope = 'Phạm vi liên quan sự cố ' + (contract.incidentHold.incidentId || '');
-      eligibilityReason = 'Giữ phạm vi liên quan chờ đánh giá ban đầu + quyết định A1 — chưa đình chỉ toàn bộ hợp đồng.';
-    } else if (openStopWorks.length) {
-      eligibility = 'Tạm dừng có điều kiện';
-      eligibilityScope = openStopWorks.map(function (sw) { return sw.id + ' (' + (sw.zone || '') + (sw.contractId === contractId ? '' : ', hợp đồng ' + (sw.contractId || 'khác')) + ')'; }).join(', ');
-      eligibilityReason = 'Còn lệnh Stop Work đang mở trong phạm vi/khu vực — khôi phục CC không tự gỡ lệnh dừng; chỉ được làm lại sau khi lệnh được gỡ đúng thẩm quyền.';
-    } else if (ineff.length) {
-      eligibility = 'Tạm dừng có điều kiện';
-      eligibilityScope = (ineff[0].affectedScope || ('Khu vực ' + (ineff[0].zone || ''))).trim();
-      eligibilityReason = 'Có ' + ineff.length + ' CC mất hiệu lực (' + ineff.map(function (c) { return c.id; }).join(', ') + ').';
-    } else if (grade === 'D') {
-      eligibility = 'Không được xét thầu mới';
-      eligibilityReason = 'Performance Rating hạng D trong kỳ.';
-    } else if (noInduction.length) {
-      eligibility = 'Tạm dừng có điều kiện';
-      eligibilityScope = 'Nhóm ' + noInduction.length + ' lao động chưa induction (' + noInduction.map(function (w) { return w.id; }).join(', ') + ')';
-      eligibilityReason = 'Có lao động vào công trường chưa induction (KPI-D8 < 100%).';
-    }
+    var hasFAT = recs.some(function (i) { return incidentType(i) === 'FAT'; });
+    var coreElig = wsCore();
+    var eligObj = coreElig.operatingEligibility(state, contract, now, {
+      stage: stageInfo.stage, stageSource: stageInfo.source,
+      gateBlockers: stageInfo.blockers, grade: grade,
+      declaredStage: contract.stageGateState || contract.gateState || '',
+      g3Status: stageInfo.g3Status });
+    var eligibility = eligObj.status;
 
     // Đầu ra 4 — Contractual Status (file 09 §3.3–§3.4). Scorecard KHÔNG tự đình
     // chỉ hợp đồng và KHÔNG tự quyết Do Not Use: tối đa là "Đề xuất Do Not Use";
@@ -427,7 +493,7 @@
 
     // TRIR/LTIR hiển thị RIÊNG kèm giờ công — không chấm vào hạng (§3.6).
     var ltiCases = recs.filter(function (i) {
-      var t = String(i.type).toUpperCase(); return t === 'FAT' || t === 'LTI';
+      var t = incidentType(i); return t === 'FAT' || t === 'LTI';
     }).length;
     var dataQuality = {
       hours: hours,
@@ -457,7 +523,7 @@
           : 'Điểm KỲ đánh giá (chốt, giữ lịch sử CC mất hiệu lực trong kỳ) = Σ(điểm band × trọng số) / Σ(trọng số có dữ liệu). Trạng thái hiện tại tính lại riêng — khôi phục CC chỉ đổi trạng thái hiện tại, không xóa dấu vết kỳ. Trọng số 30/25/15/15/15 là DEMO PARAMETER.'
       },
       criticalControlStatus: ccStatus,
-      operatingEligibility: { status: eligibility, scope: eligibilityScope, reason: eligibilityReason },
+      operatingEligibility: eligObj,
       contractualStatus: contractual,
       capabilityAssessment: capabilityAssessment(state, contract, contractor, now),
       trir: trirVal, ltir: hours > 0 ? round(ltiCases * 200000 / hours, 4) : null,
@@ -534,29 +600,47 @@
     if (!contract) return { canStart: false, code: 'NOT_FOUND', reason: 'Không tìm thấy hợp đồng ' + contractId + '.' };
     var g3 = (state.gates || []).find(function (g) { return g.contractId === contractId && g.gateCode === 'G3'; }) || null;
     var g7 = (state.gates || []).find(function (g) { return g.contractId === contractId && g.gateCode === 'G7'; }) || null;
-    var g3Status = g3 ? g3.status : 'Chưa có dữ liệu';
+    /* H1: một nguồn sự thật Stage-Gate/G3 với scorecard eligibility + WsCore —
+       workspace tính từ hồ sơ/gate thật (bản ghi G3 workspace mang trạng thái
+       Stage-Gate "Đủ điều kiện", không phải "Đạt" của fixture). */
+    var stageInfo = stageGateOf(state, contract, now);
+    var g3Status = stageInfo.source === 'ws-gate' ? stageInfo.stage
+      : (g3 ? g3.status : 'Chưa có dữ liệu');
     var g7Status = g7 ? g7.status : 'Chưa có dữ liệu';
     var reasons = [];
     var ok = true;
-    if (norm(g3Status) !== 'dat' && norm(g3Status) !== 'dat co dieu kien') {
-      ok = false; reasons.push('G3 (sẵn sàng huy động) đang "' + g3Status + '" — chưa đạt.');
+    if (stageInfo.stage !== 'Đủ điều kiện' && stageInfo.stage !== 'Đạt có điều kiện') {
+      ok = false; reasons.push('G3 (sẵn sàng huy động) đang "' + g3Status + '" — chưa đạt'
+        + (stageInfo.blockers != null ? ' (còn ' + stageInfo.blockers + ' hồ sơ bắt buộc chưa đạt)' : '') + '.');
     }
-    if (g3 && g3.validUntil && parseTime(g3.validUntil) && parseTime(g3.validUntil).getTime() < now.getTime()) {
+    if (stageInfo.source !== 'ws-gate' && g3 && g3.validUntil && parseTime(g3.validUntil) && parseTime(g3.validUntil).getTime() < now.getTime()) {
       ok = false; reasons.push('G3 đã hết hiệu lực (' + g3.validUntil + ') — cần đánh giá lại.');
     }
-    var lc = norm(contract.lifecycleState || '');
+    var core = wsCore();
+    var lifecycle = (core && core.effectiveLifecycleState && isWorkspaceState(state, contract))
+      ? core.effectiveLifecycleState(state, contract, now) : (contract.lifecycleState || '');
+    var lc = norm(lifecycle);
     if (['dang thi cong', 'dang huy dong', 'da trao thau'].indexOf(lc) < 0) {
-      ok = false; reasons.push('Vòng đời "' + (contract.lifecycleState || '—') + '" không được bắt đầu việc mới.');
+      ok = false; reasons.push('Vòng đời "' + (lifecycle || '—') + '" không được bắt đầu việc mới.');
     }
     if (contract.incidentHold) { ok = false; reasons.push('Đang bị giữ do sự cố nghiêm trọng — chờ quyết định A1.'); }
+    /* I1: canStart dùng cùng Operating Eligibility một nguồn — stage Đủ/Đạt có
+       điều kiện nhưng còn Stop Work đang mở (chưa "Đã gỡ")/CC mất hiệu lực/chưa
+       induction/FAT/đình chỉ/hạng D thì không bắt đầu việc mới. */
+    var elig = scorecard(state, contractId, now).operatingEligibility;
+    if (elig.downgrade && elig.downgrade !== 'stage') {
+      ok = false; reasons.push('Operating Eligibility: ' + elig.status + ' — ' + elig.reason);
+    }
     var contractor = findContractor(state, contract.contractorId);
     if (contractor && contractor.doNotUse === true) { ok = false; reasons.push('Nhà thầu đang Do Not Use chính thức.'); }
-    var conditional = norm(g3Status) === 'dat co dieu kien';
+    var conditional = stageInfo.stage === 'Đạt có điều kiện';
     return { canStart: ok, code: ok ? 'OK' : 'NOT_STARTABLE', g3Status: g3Status, g7Status: g7Status,
-      conditional: conditional, lifecycleState: contract.lifecycleState || null,
+      stageGateState: stageInfo.stage, gateBlockers: stageInfo.blockers,
+      conditional: conditional, lifecycleState: lifecycle || null,
+      operatingEligibility: elig,
       asOf: now.toISOString(),
       reason: ok
-        ? ('G3 ' + g3Status + (conditional ? ' (chỉ A1 quyết cho phép làm việc có điều kiện)' : '') + ' + vòng đời "' + contract.lifecycleState + '" + không bị giữ. Bắt đầu từng công việc vẫn cần đủ điều kiện G4 của công việc đó và ExecutionAuthorization. G7 (' + g7Status + ') là gate đóng hợp đồng, không quyết việc bắt đầu.')
+        ? ('G3 ' + g3Status + (conditional ? ' (chỉ A1 quyết cho phép làm việc có điều kiện)' : '') + ' + Operating Eligibility "' + elig.status + '" + vòng đời "' + lifecycle + '" + không bị giữ. Bắt đầu từng công việc vẫn cần đủ điều kiện G4 của công việc đó và ExecutionAuthorization. G7 (' + g7Status + ') là gate đóng hợp đồng, không quyết việc bắt đầu.')
         : reasons.join(' ') + ' G7 (' + g7Status + ') là gate đóng hợp đồng, không phải điều kiện bắt đầu.' };
   }
 
@@ -576,7 +660,7 @@
     var isOpen = function (r) { return !/^(da dong|dong|da go|closed|released|hoan thanh|da cap xong)\b/.test(norm(r.status || r.state || '')); };
     add((state.ptw || []).filter(isOpen), 'ptw');
     add((state.ncrs || []).filter(isOpen), 'ncr');
-    add((state.stopWorks || []).filter(isOpen), 'stopwork');
+    add((state.stopWorks || []).filter(isStopWorkOpen), 'stopwork');
     add((state.incidents || []).filter(isOpen), 'incident');
     var total = Object.keys(seen).length;
     var unzoned = byZone[null] ? byZone[null].ids.slice() : [];
@@ -775,17 +859,17 @@
     var ad = adoption(state);
     var hoursTotal = (state.contractHoursYTD || []).reduce(function (s, c) { return s + (c.hoursWorkedYTD || 0); }, 0);
     var recs = (state.incidents || []).filter(function (i) {
-      return ['FAT', 'LTI', 'MTC', 'RWDC'].indexOf(String(i.type).toUpperCase()) >= 0;
+      return ['FAT', 'LTI', 'MTC', 'RWDC'].indexOf(incidentType(i)) >= 0;
     });
     var lti = recs.filter(function (i) {
-      var t = String(i.type).toUpperCase(); return t === 'FAT' || t === 'LTI';
+      var t = incidentType(i); return t === 'FAT' || t === 'LTI';
     }).length;
     var ccByStatus = {};
     (state.criticalControls || []).forEach(function (c) {
       var k = c.status || '(không rõ)';
       ccByStatus[k] = (ccByStatus[k] || 0) + 1;
     });
-    var stopOpen = (state.stopWorks || []).filter(function (s) { return norm(s.status) === 'dang dung'; });
+    var stopOpen = (state.stopWorks || []).filter(isStopWorkOpen);
     var gradeCounts = { A: 0, B: 0, C: 0, D: 0 };
     var graded = 0, notGraded = 0;
     var eligibilityCounts = {};
@@ -802,7 +886,11 @@
     if (ptw.aboveThreshold) alerts.push({ code: 'R-PTW-OVERDUE', level: 'red', message: 'PTW quá hạn ' + ptw.count + '/' + ptw.open + ' (' + fmtVi(ptw.rate * 100, 1) + '%) vượt ngưỡng 5% (DEMO PARAMETER).' });
     if (ncr.byReason.remediationOverdue.length) alerts.push({ code: 'R-NCR-MAJOR', level: 'red', message: 'NCR Major quá hạn khắc phục: ' + ncr.byReason.remediationOverdue.join(', ') + ' — leo thang A1 ngay.' });
     if (ncr.byReason.ownerVerificationOverdue.length) alerts.push({ code: 'R-NCR-VERIFY', level: 'amber', message: 'NCR chờ Owner xác minh quá hạn: ' + ncr.byReason.ownerVerificationOverdue.join(', ') + '.' });
-    if ((ccByStatus['Mất hiệu lực'] || 0) > 0) alerts.push({ code: 'R-CC-INEFFECTIVE', level: 'red', message: ccByStatus['Mất hiệu lực'] + ' kiểm soát trọng yếu Mất hiệu lực — dừng việc theo phạm vi.' });
+    var dashCore = wsCore();
+    var ccBlockingCount = dashCore && dashCore.blockingCriticalControls
+      ? dashCore.blockingCriticalControls(state, state.criticalControls || []).length
+      : (ccByStatus['Mất hiệu lực'] || 0) + (ccByStatus['Hết hiệu lực'] || 0);
+    if (ccBlockingCount > 0) alerts.push({ code: 'R-CC-INEFFECTIVE', level: 'red', message: ccBlockingCount + ' kiểm soát trọng yếu mất/hết hiệu lực — dừng việc theo phạm vi.' });
     if (stopOpen.length) alerts.push({ code: 'R-STOPWORK-OPEN', level: 'red', message: stopOpen.length + ' lệnh Stop Work đang mở: ' + stopOpen.map(function (s) { return s.id; }).join(', ') + '.' });
     if (ad.p != null && ad.p < 0.9) alerts.push({ code: 'R-ADOPTION', level: 'amber', message: 'Tỉ lệ giao dịch qua portal p = ' + fmtVi(ad.p) + ' dưới mục tiêu mô phỏng 0,90.' });
     return {
@@ -860,6 +948,7 @@
     workTypeClass: workTypeClass,
     typesIncompatible: typesIncompatible,
     capabilityAssessment: capabilityAssessment,
+    stageGateOf: stageGateOf, PREQUAL_STATUSES: PREQUAL_STATUSES, isStopWorkOpen: isStopWorkOpen,
     _norm: norm,
     _parseTime: parseTime
   };

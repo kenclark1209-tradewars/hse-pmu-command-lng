@@ -1,7 +1,7 @@
 /* CCC app — hash router, init, role/lang switch, Reset/Import/Export, Present. */
 (function () {
-  var ROUTES = ['my-work', 'contractors', 'readiness', 'field', 'remediation', 'evaluation', 'present'];
-  var current = { route: 'my-work', params: {} };
+  var ROUTES = ['ws-home','ws-contractors','ws-register','ws-import','ws-ops','ws-reports','ws-data','my-work','contractors','readiness','field','remediation','evaluation','present'];
+  var current = { route: 'ws-home', params: {} };
 
   function norm(s) {
     return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -19,10 +19,10 @@
   function t(k) { return (window.CCC && CCC.I18N) ? CCC.I18N.t(k) : k; }
 
   function parseHash() {
-    var raw = (location.hash || '#/my-work').replace(/^#\/?/, '');
+    var raw = (location.hash || '#/ws-home').replace(/^#\/?/, '');
     var parts = raw.split('?');
-    var route = parts[0] || 'my-work';
-    if (ROUTES.indexOf(route) === -1) route = 'my-work';
+    var route = parts[0] || 'ws-home';
+    if (ROUTES.indexOf(route) === -1) route = 'ws-home';
     var params = {};
     if (parts[1]) {
       parts[1].split('&').forEach(function (kv) {
@@ -62,14 +62,29 @@
         });
       }
     } catch (e) { /* fallback below */ }
-    var decisions = sws.filter(isOpen).length
-      + ccs.filter(function (c) { return /mat hieu luc/.test(norm(c.status || '')); }).length
+    /* I2: Stop Work đang mở = chưa "Đã gỡ". */
+    var isStopWorkOpen = function (x) { return !!x && x.status !== 'Đã gỡ'; };
+    var ccBlocking = function (c) {
+      var core = window.CCC && CCC.WsCore;
+      if (core && core.blockingCriticalControls)
+        return core.blockingCriticalControls(st, [c]).length > 0;
+      return /mat hieu luc|het hieu luc/.test(norm(c.status || ''));
+    };
+    var decisions = sws.filter(isStopWorkOpen).length
+      + ccs.filter(ccBlocking).length
       + ncrs.filter(function (n) { return /major/i.test(String(n.level || n.severity || '')) && isOpen(n); }).length;
-    var openSw = sws.filter(isOpen).length;
-    var badCc = ccs.filter(function (c) { return /mat hieu luc/.test(norm(c.status || '')); }).length;
-    set('count-my-work', decisions, openSw + badCc > 0, decisions + ' việc cần quyết định (Stop Work mở + CC mất hiệu lực + NCR Major mở)');
-    set('count-contractors', arr('contractors').length, false, arr('contractors').length + ' nhà thầu (GIẢ ĐỊNH)');
-    var notReady = arr('contracts').filter(function (c) { return !/du dieu kien/.test(norm(c.stageGateState || c.gateState || '')); }).length;
+    var openSw = sws.filter(isStopWorkOpen).length;
+    var badCc = ccs.filter(ccBlocking).length;
+    set('count-my-work', decisions, openSw + badCc > 0, decisions + ' việc cần quyết định (Stop Work mở + CC mất/hết hiệu lực + NCR Major mở)');
+    set('count-contractors', arr('contractors').length, false, arr('contractors').length + ' nhà thầu');
+    /* H1: badge đếm theo Stage-Gate hiệu lực (KPI.stageGateOf — một nguồn sự thật
+       với scorecard eligibility/WsCore), không tin trường stage thô. */
+    var notReady = arr('contracts').filter(function (c) {
+      if (window.CCC && CCC.KPI && CCC.KPI.stageGateOf) {
+        try { return CCC.KPI.stageGateOf(st, c, (CCC.Clock) ? CCC.Clock.now(st) : new Date()).stage === 'Chưa đủ điều kiện'; } catch (e) {}
+      }
+      return /chua du|tu choi/.test(norm(c.stageGateState || c.gateState || ''));
+    }).length;
     set('count-readiness', notReady, false, notReady + ' hợp đồng chưa đủ điều kiện Stage-Gate');
     var openPtw = ptws.filter(isOpen).length;
     set('count-field', openPtw, badCc > 0, openPtw + ' PTW đang mở' + (badCc ? ' · ' + badCc + ' kiểm soát trọng yếu mất hiệu lực' : ''));
@@ -84,10 +99,36 @@
     } catch (e) {}
     set('count-evaluation', graded, false, graded + ' hợp đồng đã có hạng scorecard (còn lại chưa đủ dữ liệu)');
     var foot = document.getElementById('footState');
+    var present = !!(store() && store().isPresent && store().isPresent());
     if (foot && st) {
-      foot.textContent = 'Dữ liệu mô phỏng · ' + arr('contractors').length
-        + ' nhà thầu · ' + arr('contracts').length + ' hợp đồng · nhật ký thao tác '
-        + (arr('auditLog').length) + ' mục';
+      foot.textContent = (present ? 'Present Mode — dữ liệu giả định · ' : 'Workspace — dữ liệu trên thiết bị · ')
+        + arr('contractors').length + ' nhà thầu · ' + arr('contracts').length
+        + ' hợp đồng · nhật ký ' + (arr('auditLog').length) + ' mục';
+    }
+    var badge = document.getElementById('modeBadge');
+    var brTop = document.getElementById('btnReset');
+    /* Reset workspace chỉ ở màn Dữ liệu & Backup (khu vực nguy hiểm, xác nhận 2 bước);
+       nút Reset trên header chỉ hiện trong Present để về fixture demo. */
+    if (brTop) { brTop.hidden = !present; brTop.textContent = 'Reset Demo (Present)'; }
+    var smallScreen = window.innerWidth && window.innerWidth <= 1600;
+    if (badge) badge.textContent = present
+      ? (smallScreen ? 'DEMO — DỮ LIỆU GIẢ ĐỊNH' : 'DEMO — DỮ LIỆU GIẢ ĐỊNH (PRESENT)')
+      : (smallScreen ? 'WORKSPACE — DỮ LIỆU TRÊN THIẾT BỊ' : 'KHÔNG GIAN LÀM VIỆC CÁ NHÂN — DỮ LIỆU TRÊN THIẾT BỊ');
+    var curLabel = document.getElementById('cccCurrentRoute');
+    if (curLabel) {
+      var activeNav = document.querySelector('.nav-item[data-route="' + current.route + '"] .nav-txt b');
+      curLabel.textContent = activeNav ? activeNav.textContent : current.route;
+    }
+    var fm = document.getElementById('footerMode');
+    if (fm) fm.textContent = present
+      ? 'PRESENT MODE — Dữ liệu giả định để trình diễn, không trộn vào workspace thật. Thoát Present quay về dữ liệu thật nguyên vẹn.'
+      : 'Không gian làm việc cá nhân — dữ liệu trên thiết bị (IndexedDB). Không nhập hồ sơ mật/dữ liệu thật lên bản công khai chưa phê duyệt bảo mật.';
+    var wr = document.getElementById('count-ws-register');
+    if (wr && window.CCC && CCC.WsCore && !present) {
+      var k = CCC.WsCore.kpiSummary(st);
+      var n = k.overdueDocs + k.expiredDocs;
+      wr.textContent = n > 0 ? String(n) : ''; wr.classList.toggle('alert', n > 0);
+      wr.title = n + ' hồ sơ quá hạn/hết hiệu lực';
     }
   }
 
@@ -100,6 +141,10 @@
     if (!el) return;
     try {
       if (current.route === 'present') { renderPresent(el); }
+      else if (current.route.indexOf('ws-') === 0 && window.CCC && CCC.WsViews) {
+        if (store() && store().isPresent()) store().exitPresent();
+        CCC.WsViews.render(current.route, el, current.params);
+      }
       else if (window.CCC && CCC.Views && CCC.Views.render) {
         CCC.Views.render(current.route, el, current.params);
       } else {
@@ -112,7 +157,12 @@
     if (window.CCC && CCC.I18N && CCC.I18N.translateDom) CCC.I18N.translateDom(el);
     navCounts();
     // Chỉ cuộn về đầu khi đổi route; thao tác trong trang giữ vị trí cuộn.
-    if (render._lastRoute !== current.route) window.scrollTo(0, 0);
+    if (render._lastRoute !== current.route) {
+      window.scrollTo(0, 0);
+      document.body.classList.remove('ccc-nav-open');
+      var mb = document.getElementById('cccMenuBtn');
+      if (mb) mb.setAttribute('aria-expanded', 'false');
+    }
     render._lastRoute = current.route;
   }
 
@@ -186,18 +236,20 @@
     var be = document.getElementById('btnExport');
     if (be) be.addEventListener('click', function () {
       var s = store();
-      var text = '';
-      try { text = (s && s.exportJSON) ? s.exportJSON() : JSON.stringify(state() || {}, null, 2); }
-      catch (e) { alert('Export lỗi: ' + e.message); return; }
-      var blob = new Blob([text], { type: 'application/json' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      var st = state();
-      var day = (window.CCC && CCC.Clock && st) ? CCC.Clock.dayStr(st) : '2026-12-11';
-      a.download = 'ccc-demo-export-' + day + '.json';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
-      if (s && s.log) { try { s.log('export', {}); } catch (e) {} }
+      var dl = function (text, name) {
+        var blob = new Blob([text], { type: 'application/json' });
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+      };
+      if (s && !s.isPresent() && s.makeBackup) {
+        s.makeBackup().then(function (bk) {
+          dl(JSON.stringify(bk, null, 2), 'ccc-workspace-backup-' + bk.exportedAt.slice(0, 10) + '.json');
+        }).catch(function (e) { alert('Backup lỗi: ' + e.message); });
+        return;
+      }
+      try { dl(s.exportJSON(), 'ccc-present-fixture-export.json'); }
+      catch (e) { alert('Export lỗi: ' + e.message); }
     });
     var bi = document.getElementById('btnImport');
     var fi = document.getElementById('importFile');
@@ -211,12 +263,16 @@
           var s = store();
           try {
             var res = (s && s.importJSON) ? s.importJSON(String(r.result)) : null;
-            // Store thật trả {ok:false, error} thay vì throw.
-            if (res && res.ok === false) { alert(res.error || 'File không hợp lệ. Dữ liệu hiện tại còn nguyên.'); return; }
-            if (!res) throw new Error('chưa nạp được');
-            render();
-            alert('Đã nạp dữ liệu từ file (' + res.contracts + ' hợp đồng, ' + res.workers + ' lao động).');
-          } catch (e) { alert('Không nạp được file. Hãy chọn file JSON đã Export từ demo này. Dữ liệu hiện tại còn nguyên.'); }
+            Promise.resolve(res).then(function (res2) {
+              if (res2 && res2.ok === false) { alert(res2.error || 'File không hợp lệ. Dữ liệu hiện tại còn nguyên.'); return; }
+              if (!res2) { alert('Không nạp được file. Dữ liệu hiện tại còn nguyên.'); return; }
+              if (res2.present) location.hash = '#/present'; else if (res2.workspace) location.hash = '#/ws-home';
+              render();
+              alert('Đã nạp dữ liệu từ file (' + res2.contracts + ' hợp đồng, ' + res2.workers + ' lao động).'
+                + (res2.repairs && res2.repairs.length ? ' Chuẩn hoá khi nạp đã sửa ' + res2.repairs.length
+                  + ' mục không khớp catalogue/gate (chi tiết trong nhật ký kiểm toán).' : ''));
+            });
+          } catch (e) { alert('Không nạp được file. Hãy chọn Backup workspace hoặc file demo cũ. Dữ liệu hiện tại còn nguyên.'); }
         };
         r.readAsText(f);
         fi.value = '';
@@ -224,24 +280,45 @@
     }
     var br = document.getElementById('btnReset');
     if (br) br.addEventListener('click', function () {
-      if (!confirm('Reset Demo về dữ liệu giả lập gốc? Mọi thay đổi trong phiên này sẽ mất.')) return;
       var s = store();
-      try { if (s && s.reset) s.reset(); } catch (e) { alert('Reset lỗi: ' + e.message); return; }
-      render();
+      if (s && s.isPresent()) {
+        if (!confirm('Reset Present về dữ liệu giả lập gốc? Workspace thật không bị ảnh hưởng.')) return;
+        try { s.reset(); } catch (e) { alert('Reset lỗi: ' + e.message); return; }
+        render(); return;
+      }
+      location.hash = '#/ws-data';
+      alert('Reset workspace cần xác nhận 2 bước ở mục Dữ liệu & Backup (về trống, không nạp demo).');
+    });
+    var menuBtn = document.getElementById('cccMenuBtn');
+    if (menuBtn) menuBtn.addEventListener('click', function () {
+      var open = document.body.classList.toggle('ccc-nav-open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    var navClose = document.getElementById('cccNavClose');
+    if (navClose) navClose.addEventListener('click', function () {
+      document.body.classList.remove('ccc-nav-open');
+      if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    });
+    document.querySelectorAll('.nav-item').forEach(function (a) {
+      a.addEventListener('click', function () {
+        document.body.classList.remove('ccc-nav-open');
+        if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+      });
     });
     window.addEventListener('hashchange', render);
   }
 
   function init() {
     var s = store();
-    try { if (s && s.load) s.load(); } catch (e) { /* Store tự seed fallback */ }
+    try { if (s && s.load) s.load(); } catch (e) {}
+    if (s && s.ready) s.ready().then(function () { render(); }).catch(function () {});
     var st = state();
     // Ngôn ngữ mặc định VI trong CCC.I18N — không đọc/ghi state.lang.
     if (window.CCC && CCC.I18N) CCC.I18N.setLang('vi');
     var rs = document.getElementById('roleSelect');
     if (rs && st) rs.value = roleOf(st);
     bindChrome();
-    if (!location.hash) location.hash = '#/my-work';
+    if (!location.hash) { var st0 = state(); var last = st0 && st0.uiPrefs && st0.uiPrefs.lastRoute; location.hash = '#/' + (ROUTES.indexOf(last) >= 0 && last !== 'present' ? last : 'ws-home'); }
     render();
   }
 

@@ -1,6 +1,6 @@
 # HSE PMU COMMAND · LNG — Khung quản trị HSE chủ đầu tư
 
-Ứng dụng tham chiếu và quản trị HSE phía Ban Quản lý dự án LNG, xây dựng theo vòng đời dự án và dữ liệu công khai về LNG Nghi Sơn. **Phiên bản giao diện V6.0 · 11/12/2026**.
+Ứng dụng tham chiếu và quản trị HSE phía Ban Quản lý dự án LNG, xây dựng theo vòng đời dự án và dữ liệu công khai về LNG Nghi Sơn. **Phiên bản giao diện V6.1 · 11/12/2026**.
 
 Đây là khung quản trị đề xuất độc lập, chưa phải hệ thống, quy trình hoặc hồ sơ đã được Trung Nam hay chủ đầu tư phê duyệt. Cần đối chiếu hồ sơ dự án, luật hiện hành, thiết kế, hợp đồng và phân quyền trước khi áp dụng. Không nhập dữ liệu mật vào bản công khai.
 
@@ -9,6 +9,15 @@
 - Trang chủ theo 4 persona + 4 nhóm việc, yêu thích/gần đây/tiếp tục công việc; deep-link `#/view`.
 - Tab cho chi tiết quy trình (Tổng quan/Lưu đồ/Toàn văn/Biểu mẫu/Đào tạo/Liên quan), sơ đồ tổ chức, Learning Center và thư viện; nút Trợ lý AI nằm trên topbar, không che nội dung; mobile có thanh điều hướng 5 nhóm.
 - Định biên chính nhất quán Phương án 1 — 12 người; Phương án 2 (23 người) giữ làm phương án thay thế.
+
+## V6.1 — Personal Workspace nhập liệu thật (11/12/2026)
+- Contractor Command Center chuyển từ dữ liệu giả lập sang không gian làm việc cá nhân: khởi tạo trống (0 nhà thầu/hợp đồng/lao động/hồ sơ), KPI thiếu dữ liệu hiện N/A, người dùng tự thiết lập dự án/khu vực/giai đoạn/định biên; dữ liệu giả lập chỉ còn trong fixture kiểm thử và Interview Presentation Mode riêng, không trộn vào hồ sơ làm việc.
+- Đăng ký pháp nhân/gói thầu/hợp đồng + phụ lục/Mode/nghĩa vụ HSSE/đại diện/cây nhà thầu phụ; một pháp nhân nhiều hợp đồng độc lập.
+- Contractor Document Register 127 yêu cầu/14 nhóm (LAW 18 · CONTRACT 103 · PROPOSED 6) liên kết Stage-Gate G0–G7; workflow hồ sơ Chưa nộp → Đã nộp → Đang xem xét → Bổ sung → Nộp lại → Đạt/Không đạt → Hết hiệu lực, giữ phiên bản; nhập Excel/CSV có xem trước/ánh xạ/lỗi từng dòng, đính kèm IndexedDB.
+- Một nguồn dữ liệu Contractor → Contract → Requirement → Document → Review → Gate → Work Package → Execution Authorization → Field Assurance → Scorecard; readiness/G4/authorize bị chặn khi thiếu điều kiện bắt buộc; eligibility một nguồn sự thật mọi bề mặt.
+- 8 báo cáo CSV/Excel + bản in; backup/restore có checksum gồm dữ liệu + lịch sử + đính kèm. Dữ liệu lưu trên thiết bị — không nhập hồ sơ mật/dữ liệu dự án thật lên bản công khai chưa phê duyệt bảo mật.
+- UX: sidebar 5 không gian theo ngữ cảnh, trang chủ hero → Phạm vi hệ thống → Việc của bạn hôm nay, logo nhận diện tác giả, tìm kiếm toàn cục lọc loại, Focus Reading, yêu thích/gần đây/tiếp tục đúng vị trí.
+- Nghiệm thu độc lập từ hệ thống trống: QA 190 PASS/1 MINOR (tài nguyên ngoài app chính), UX đạt PC/iPad; PERSONAL WORKSPACE READY (single-user, không phải production/multi-user).
 
 ## Biểu mẫu riêng, lưu đồ theo quy trình & mindmap tổ chức V5.8
 

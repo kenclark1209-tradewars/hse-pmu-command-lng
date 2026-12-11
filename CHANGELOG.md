@@ -1,3 +1,10 @@
+## V6.1 — 2026-12-11 (Personal Workspace nhập liệu thật + hoàn thiện UX)
+- CCC khởi tạo trống, không nạp dữ liệu giả lập; KPI thiếu mẫu số = N/A; thiết lập dự án người dùng nhập; Presentation Mode cô lập fixture.
+- Đăng ký nhà thầu/gói thầu/hợp đồng đầy đủ; Document Register 127 yêu cầu/14 nhóm; workflow hồ sơ + nhập Excel/CSV + đính kèm IndexedDB; liên kết Gate/Scorecard một nguồn dữ liệu; 8 báo cáo + backup/restore checksum.
+- Chặn vượt rào: khóa cứng/LAW không tắt qua gate, chuẩn hoá mọi đường nạp file + dựng lại catalogue, eligibility một nguồn, Stop Work chưa gỡ chặn authorize, induction fail-closed, đường khôi phục workers/CC có audit.
+- UX app chính: sidebar theo ngữ cảnh, trang chủ hero → Phạm vi hệ thống 9 thẻ → Việc của bạn hôm nay, logo nhận diện, tìm kiếm toàn cục, Focus Reading.
+- Nghiệm thu QA độc lập từ hệ thống trống 190 PASS/1 MINOR; UX đạt PC/iPad; manifest bảo toàn mất 0 nội dung. PERSONAL WORKSPACE READY, không production ready.
+
 ## V6.0 — 2026-12-11 (UX refactoring, không mất nội dung)
 - 5 không gian làm việc, persona trang chủ, tab quy trình/tổ chức/Learning Center/thư viện, deep-link hash, AI trên topbar, mobile bottom-nav 5 nhóm, CCC toàn chiều cao một ngữ cảnh cuộn + nút thoát rõ.
 - Sửa thẻ Dashboard định biên 23→12 (Phương án 1 chính); giữ Phương án 2.
