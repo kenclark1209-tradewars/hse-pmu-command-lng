@@ -4,10 +4,10 @@
 | | |
 |---|---|
 | **Trạng thái** | **THIẾT KẾ — DRAFT, chờ anh duyệt.** Chỉ là tài liệu thiết kế. Không phải quy trình ban hành, không thay thế 59 quy trình NSRP, không phải code app. |
-| **Ngày** | 11/12/2026 |
+| **Ngày** | 11/12/2026 — **V1.1 wave 2 (Worker G, hợp nhất theo OWNER DECISION V1.1): viết lại §0.4 + §2 (G0–G7) + §3.2 (G3/G4) + §3.3 (NCR_CLOSER) + §3.6.2 (Do Not Use) + §3.7 (SWMS_APPROVER) + §1.3/§4.4; xem ghi chú cuối file.** |
 | **Nhóm** | Quy trình & Phân quyền |
 | **Nguồn chân lý** | `quan-ly-nha-thau-nghien-cuu.md` (11/12/2026) · `dau-viec-hse-thi-cong.md` (10/12/2026) · `v4-review.md` · `org-12-proposal.md` |
-| **Mô hình** | IOGP 423 Mode 2 mặc định (chủ đầu tư assurance, EPC execution). Mode từng gói thầu quyết bằng văn bản (Q1 còn mở — xem §1.4). |
+| **Mô hình** | IOGP 423 Mode 2 mặc định (chủ đầu tư assurance, EPC execution). Mode từng hợp đồng quyết bằng văn bản — **Q1 ĐÃ CHỐT (OWNER DECISION V1.1): Mode 2 mặc định cho EPC thi công; Mode 1 khi dưới HSE-MS của CĐT/vận hành; Mode 3 chỉ khi đủ điều kiện Mode 3; nhiều Mode theo địa điểm/phạm vi trong cùng một hợp đồng (ContractMode — file 05 RC-24).** Xem §1.3, §2 G0. |
 | **Quy mô** | **GIẢ ĐỊNH:** 45 nhà thầu, 3.000 lao động, 5 khu vực (Z1–Z5), 12 nhân sự Ban HSSE. Mọi nơi xuất hiện con số này đều ghi rõ GIẢ ĐỊNH. |
 
 ---
@@ -31,6 +31,7 @@
 4. **Mọi chuyển trạng thái đều ghi AuditTrailEntry** (ai, lúc nào, từ → sang, lý do, bằng chứng đính kèm). Không có chuyển trạng thái "miệng", không có trạng thái ngoài hệ thống.
 5. **Khóa cứng (hard gate) chỉ mở bằng bằng chứng, không mở bằng lời hứa.** Nơi nào file này ghi "khóa cứng" thì app phải chặn thao tác tiếp theo cho tới khi bằng chứng bắt buộc được đính kèm và người có quyền xác nhận.
 6. **Một đầu việc — một A duy nhất.** RACI chi tiết xem file `07-raci-role-permission-matrix.md`. File này chỉ ghi actor chính của từng chuyển đổi; khi có mâu thuẫn, file 07 là chuẩn về quyền.
+7. **Quy tắc phê duyệt kiểm soát ở backend, không chỉ ở UI.** Mọi quyết định thẩm quyền trong file này (`GATE_APPROVER`, `NCR_CLOSER`, `SWMS_APPROVER`, Do Not Use) được Rules Engine kiểm tra ở tầng server theo bảng thẩm quyền chuẩn file 07 §0.4 + tham số hiện hành **trước khi** cho chuyển trạng thái; API từ chối khi actor không khớp tham số (file 07 §0.4.2, file 04 §1 khối B). Giao diện chỉ hiển thị người quyết hiện tại + trạng thái tham số — không phải lớp kiểm soát duy nhất. Quyết định phê duyệt tạo offline không được phép (file 07 §7 mục 7).
 
 ### 0.3. Actor — viết tắt dùng trong toàn bộ file
 
@@ -61,11 +62,11 @@
 
 | Đối tượng | Trạng thái (đúng từ này, đúng thứ tự này) |
 |---|---|
-| Vòng đời nhà thầu | `Tiền kiểm` → `Đã phê duyệt tiền kiểm` → `Đang huy động` → `Đang thi công` → `Đang rút quân` → `Đã đóng hợp đồng` (+ cờ `Do Not Use` / `Tạm đình chỉ`) |
+| Vòng đời hợp đồng (`Contract.lifecycle_state`) | `Đã trao thầu` → `Đang huy động` → `Đang thi công` → `Đang rút quân` → `Đã đóng hợp đồng` (+ `Tạm đình chỉ` — ghi `lifecycle_state_before_suspension` để quay lại trạng thái cũ khi gỡ đình chỉ). **Không có vòng đời cấp pháp nhân (M9 — V1.1):** một pháp nhân có thể có nhiều hợp đồng ở các giai đoạn khác nhau cùng lúc; đình chỉ là trạng thái của HỢP ĐỒNG, không phải cờ của pháp nhân. |
 | Tiền kiểm (Prequalification) | `Đạt` / `Đạt có điều kiện (HSEIP)` / `Không đạt` / `Hết hạn` |
-| Stage-gate huy động | `Chưa đủ điều kiện` / `Đủ điều kiện` / `Đạt có điều kiện` / `Từ chối` |
+| Stage-gate huy động (G3 — `GateAssessment`/`GateItem` theo từng hợp đồng) | `Chưa đủ điều kiện` / `Đủ điều kiện` / `Đạt có điều kiện` / `Từ chối` — mỗi mục R1–R14 là một `GateItem` có trạng thái + bằng chứng + người xác minh riêng; cổng chỉ "đạt" khi mọi mục bắt buộc đạt (xem §3.2). |
 | PTW (phía chủ đầu tư — trạng thái kiểm chứng) | `Dự thảo` / `Đã cấp` / `Đang thực hiện` / `Quá hạn` / `Đóng` / `Vi phạm` |
-| Kiểm soát trọng yếu (CriticalControl) | `Hiệu lực` / `Mất hiệu lực` / `Suy giảm` |
+| Kiểm soát trọng yếu (CriticalControl) — **6 trạng thái (Q-KT5 đã chốt, file 09 §3.5)** | `Chưa xác minh` / `Có hiệu lực` / `Suy giảm` / `Mất hiệu lực` / `Chờ xác minh lại` / `Hết hiệu lực` — chuyển đổi T-01..T-15 theo file 09 §3.5; `Suy giảm` KHÔNG phải ngoại lệ cho điều kiện an toàn bắt buộc. Từ vựng 3 trạng thái cũ (`Hiệu lực` / `Mất hiệu lực` / `Suy giảm`) đã thay thế ở V1.1. |
 | NCR (hệ thống) | `Mở` / `Đang khắc phục` / `Chờ xác minh` / `Đóng` / `Quá hạn` (mức: Major / Minor / Observation — PROPOSED) |
 | CAPA | `Mở` / `Đang thực hiện` / `Chờ xác minh hiệu quả` / `Đóng` / `Quá hạn` |
 | Stop Work | `Đang dừng` / `Đã gỡ` |
@@ -73,10 +74,10 @@
 | Sự cố (Incident) | `Đã báo cáo` / `Đang điều tra` / `Chờ hành động khắc phục` / `Đã đóng` / `Quá hạn` (xem §3.9) |
 | SWMS | `Dự thảo` / `Đang rà soát` / `Đã phê duyệt` / `Từ chối` / `Hết hạn` (xem §3.8) |
 | HSE Plan | `Dự thảo` / `Đang rà soát` / `Đã phê duyệt` / `Từ chối` / `Cần cập nhật (MoC)` |
-| Scorecard / xếp hạng | `Xuất sắc` / `Đạt` / `Cần cải thiện` / `Không đạt` — thang điểm chi tiết là tham số chờ Q2 (xem §3.6) |
+| Scorecard — **4 đầu ra riêng biệt (Q2 đã chốt, file 09 §3.3)** | (1) **Performance Rating** — hạng A/B/C/D từ điểm tổng 0–100 (5 nhóm band điểm, trọng số 30/25/15/15/15 là DEMO PARAMETER); (2) **Critical Control Status** — số CC theo từng trạng thái (6 trạng thái); (3) **Operating Eligibility** — `Được phép làm việc` / `Tạm dừng có điều kiện` / `Tạm đình chỉ toàn bộ` / `Không được xét thầu mới`; (4) **Contractual Status** — `Bình thường` / `Yêu cầu HSEIP` / `Đề xuất Do Not Use` / `Do Not Use`. **Không còn một hạng duy nhất quyết mọi việc; không còn cơ chế khóa hạng G-1/G-2/G-3 (đã xóa ở V1.1).** Thang `Xuất sắc` / `Đạt` / `Cần cải thiện` / `Không đạt` cũ đã thay thế. |
 | Kỷ luật hành vi (0230 — luồng riêng, chỉ tham chiếu) | Cảnh cáo miệng → Cảnh cáo văn bản → Cảnh cáo văn bản cuối cùng → Sa thải/loại khỏi dự án; 23 lỗi nghiêm trọng = sa thải ngay; quy tắc 3 lần |
 
-> **Bổ sung đợt đối chiếu chéo 11/12:** trạng thái Kiểm soát trọng yếu `Hiệu lực` / `Mất hiệu lực` / `Suy giảm` (trước đây chỉ dùng trong dữ liệu giả lập, chưa có trong bảng này); trạng thái Sự cố trong dữ liệu giả lập đã chuẩn hóa về `Chờ hành động khắc phục` / `Đang điều tra` (bỏ dạng ghép mô tả).
+> **Bổ sung đợt đối chiếu chéo 11/12 (đã cập nhật V1.1):** trạng thái Kiểm soát trọng yếu nay là 6 trạng thái theo file 09 §3.5 (Q-KT5 đã chốt); trạng thái Sự cố trong dữ liệu giả lập đã chuẩn hóa về `Chờ hành động khắc phục` / `Đang điều tra` (bỏ dạng ghép mô tả).
 
 > **Lưu ý về trạng thái PTW:** đây là trạng thái **kiểm chứng** phía chủ đầu tư đối với giấy phép do EPC cấp (theo hệ thống PTW đã được chủ đầu tư phê duyệt). Trạng thái `Đã cấp` nghĩa là EPC đã cấp theo hệ thống đó và chủ đầu tư đã ghi nhận; không nghĩa là A4 đã ký cấp. Quy trình PTW chi tiết S-000-1654-0200V **không có trong 59 tài liệu** (khoảng trống, nghiên cứu §5.1) — thiết kế này không bịa nội dung 0200V; mọi trường PTW dưới đây chỉ là trường kiểm chứng tối thiểu.
 
@@ -113,10 +114,16 @@ Mỗi tham số có: mã, giá trị mặc định đề xuất, trạng thái p
 | `RATIO_HSE_EPC` | Tỉ lệ nhân sự HSE tầng thi hành EPC | 1:50/ca | **VERIFIED** (tầng thi hành) | 0250 §5.6 |
 | `RATIO_FIRSTAID` | Tỉ lệ sơ cứu viên | 1:50 | **VERIFIED** | 0250 §5.6 |
 | `RATIO_SUPERVISOR` | Tỉ lệ giám sát chuyên ngành / tổ trưởng | 1:200 / 1:10 | **VERIFIED** | 0250 §5.6 |
+| `GATE_APPROVER` | Ai bấm "cho phép làm việc" (readiness approval, stage-gate G3) | `A2_thuong_A1_codieu_kien` (P-A sửa đổi) | **DESIGN ACCEPTED** | Q3 — OWNER DECISION V1.1; file 07 §0.4.1 |
+| `NCR_CLOSER` | Ai đóng NCR hệ thống | `A6_thuong_A1_Major` | **DESIGN ACCEPTED** | Q3 — OWNER DECISION V1.1; file 07 §0.4.1 |
+| `SWMS_APPROVER` | Đầu mối phê duyệt SWMS | `EPC_Mode2` | **DESIGN ACCEPTED** | Q11 — OWNER DECISION V1.1; file 07 §0.4.1 |
+| `DNU_EXCEPTION_GDDA` | (tham số cũ, boolean) | — | **ĐÃ THAY THẾ** | Q3 — Do Not Use/ngoại lệ do cấp có thẩm quyền hợp đồng / GĐDA quyết; xem file 07 §0.4.1 |
+| `TIMEOUT_PREQUAL_ASSESS` | Hạn đánh giá tiền kiểm | 30 ngày | **PROPOSED** | §3.1 — chưa có quy định; đặt làm tham số |
 
 **Mâu thuẫn đã biết, lấy chuẩn nào (ghi rõ để không ai "chọn" lại):**
 - Mốc sự cố: 0250 §10 nói "mẫu báo cáo điều tra trong vòng 24h" + tài liệu nền nhóm 6 nói "sơ bộ 24h, điều tra 7–14 ngày" — **không khớp 0120 §6 (4h/5d/20d/60d)**. Thiết kế này **lấy 0120 làm chuẩn** (quy trình chuyên đề). Mốc 24h ghi là **TO BE CONFIRMED** (chưa xác định được là mẫu nào) và không dùng làm timeout hệ thống.
-- Đầu mối phê duyệt SWMS: 0250 §8.3 nói nộp cho Area Construction Manager; 0004 §7 nói IPMT phê duyệt — xem §3.8, thiết kế chạy được với cả hai phương án.
+- Đầu mối phê duyệt SWMS: 0250 §8.3 nói nộp cho Area Construction Manager; 0004 §7 nói IPMT phê duyệt — **mâu thuẫn này đã giải quyết bằng Q11 (OWNER DECISION V1.1): `SWMS_APPROVER` = `EPC_Mode2` (xem §3.7).**
+- Mốc sự cố: mốc 4h/5d/20d/60d theo 0120 §6 vẫn là chuẩn chuyên đề; **Q12 đã chốt (OWNER DECISION V1.1): thông báo ngay; 4h thông báo ban đầu bằng văn bản cho sự cố lớn/tiềm năng cao (DEMO PARAMETER); 24h báo cáo sơ bộ nếu quy trình dự án yêu cầu; 5d/20d/60d theo NSRP-0120 (TO BE CONFIRMED trước vận hành)** — xem §3.8.
 
 ### 1.2. Quy tắc escalation chung (áp dụng cho mọi workflow)
 
@@ -127,35 +134,70 @@ Mỗi tham số có: mã, giá trị mặc định đề xuất, trạng thái p
 | E3 — Leo thang quản lý | Quá hạn > 7 ngày, hoặc NCR Major quá hạn > 0, hoặc Stop Work mở > `TIMEOUT_STOPWORK_REVIEW` × 3 | Đưa vào chương trình họp HSSE tuần; A1 quyết: gia hạn có lý do / đình chỉ phạm vi liên quan / leo thang chế tài | A1 |
 | E4 — Dừng / đình chỉ | Sự cố cấp 3, hoặc vi phạm 23 lỗi nghiêm trọng, hoặc NCR Major lặp lại chưa đóng | Kích hoạt Stop Work / Tạm đình chỉ (xem §3.4, §3.6); thông báo GĐDA | A1 (+ GĐDA khi vượt thẩm quyền) |
 
-### 1.3. (tham chiếu) Quyết định cần anh chốt liên quan trực tiếp file này
+### 1.3. Quyết định owner liên quan trực tiếp file này — ĐÃ CHỐT ở V1.1
 
-| # | Quyết định | Ảnh hưởng tới file này | Đề xuất trong file (không phải quyết định thay anh) |
+Mọi quyết định dưới đây đã có giá trị thật theo OWNER DECISION V1.1 (11/12/2026); chi tiết đầy đủ xem `owner-decision-v1.1-source.md` + `decision-register.md`. Trạng thái theo 4 trạng thái owner: DESIGN ACCEPTED / DEMO PARAMETER / PENDING PROJECT APPROVAL / VERIFIED REQUIREMENT.
+
+| # | Quyết định | Giá trị V1.1 đã chốt | Ảnh hưởng tới file này |
 |---|---|---|---|
-| Q1 | Mode từng gói thầu | Mode quyết định ai verification / ai monitoring trong mọi workflow | Mặc định Mode 2; Mode 1 cho gói bảo trì/sửa đổi nhỏ trong khu vực vận hành; Mode 3 chỉ mua hàng/hàng hoá |
-| Q2 | Bộ tiêu chí tiền kiểm + thang điểm + ngưỡng Đạt / Đạt có điều kiện / Không đạt | §3.1, §3.6 (scorecard, Do Not Use) | Mẫu 423-01 (10 yếu tố IOGP 510, thang A–D 10/6/3/0, trọng số Cao nhân đôi — CHƯA đối chiếu bản chính thức); điểm 0 ở bất kỳ mục nào = Không đạt |
-| Q3 | Ai quyết cái gì (RACI vận hành) | Toàn bộ file, đặc biệt §3.2 (ai bấm "cho phép làm việc"), §3.3 (ai đóng NCR Major), §3.7 (ai quyết ngoại lệ Do Not Use), §3.8 (đầu mối SWMS) | A1: ngoại lệ Do Not Use + cho phép làm việc khi có điều kiện; A2: cho phép làm việc thông thường + điều tra sự cố; A4: vận hành PTW/SIMOPS + đóng NCR (xem §3.3 — ĐỀ XUẤT chờ chốt); A6: tiền kiểm + audit + thẻ điểm |
-| Q5 | Có xây mới quy trình thiếu không, thứ tự nào | §3.10 (0200V), §3.11 (0002V), §3.3 (NCR/CAPA), §3.5 (bridging/MoC), §3.6 (đánh giá cuối) | (1) 0200V PTW + (2) 0002V Audit & Inspection; (3) NCR/CAPA; (4) bridging; (5) đánh giá cuối + rút quân |
-| Q6 | Ngưỡng KPI + tần suất audit + phân cấp NCR | §3.3, §3.10 | Phân cấp Major/Minor/Observation (PROPOSED); audit EPC hằng tháng (kiểm tra theo mẫu) + audit độc lập hằng năm (ASSUMPTION, tài liệu nền) |
+| Q1 | Mode từng hợp đồng | **Mode 2 mặc định cho EPC thi công; Mode 1 khi dưới HSE-MS của CĐT/vận hành; Mode 3 chỉ khi đủ điều kiện Mode 3; quyết định Mode riêng từng hợp đồng; nhiều Mode theo địa điểm/phạm vi trong cùng một hợp đồng** (ContractMode — file 05 RC-24) | §2 G0, §3.2 (G3/G4) — Mode quyết định ai phê duyệt SWMS, ai verification/monitoring trong mọi workflow |
+| Q2 | Bộ tiêu chí tiền kiểm + thang điểm + scorecard | **5 thành phần** (Capability Assessment / Performance Rating / Critical Control Status / Operating Eligibility / Contractual Status); **không loại trừ tự động, không khóa hạng**; trọng số **30/25/15/15/15 là DEMO PARAMETER**; band điểm minh bạch | §3.1, §3.6, file 09 §3.2–§3.3 |
+| Q3 | Ai quyết cái gì (RACI vận hành) | **P-A sửa đổi:** `GATE_APPROVER` = A2 thường / A1 có điều kiện (chỉ mục không trọng yếu, khắc phục được sau); `NCR_CLOSER` = `A6_thuong_A1_Major`; Do Not Use/ngoại lệ do **cấp có thẩm quyền hợp đồng / GĐDA** quyết (A6 đánh giá, A1 cho ý kiến HSE); mọi người đều được dừng việc không an toàn; lệnh dừng của CĐT chỉ gỡ bởi người có thẩm quyền sau khi xác minh đầy đủ; EPC không bao giờ tự gỡ lệnh dừng của CĐT | Toàn bộ file, đặc biệt §3.2 (G3), §3.3 (NCR), §3.6.2 (Do Not Use), §3.4 (Stop Work); nguồn duy nhất file 07 §0.4.1 |
+| Q5 | Thứ tự xây mới quy trình thiếu | **P0 (10 quy trình) trước khi nghiệp vụ tương ứng đi vào vận hành; P1 (7 quy trình) trước giai đoạn liên quan** | §3.10 (0200V PTW), §3.9 (0002V audit), §3.3 (NCR/CAPA), §3.5 (bridging/MoC), §3.6 (đánh giá cuối + rút quân) |
+| Q6 | Ngưỡng KPI + tần suất audit + phân cấp NCR | **Rà soát theo rủi ro; TRIR 0,18 chỉ là tham số tham chiếu lịch sử, không phải chuẩn ngành hay điều kiện loại trừ; KPI hành chính mục tiêu demo 90–95%; kiểm soát trọng yếu phải 100%** | §3.3, §3.9 |
+| Q11 | Đầu mối phê duyệt SWMS | **`SWMS_APPROVER` = `EPC_Mode2`:** ở Mode 2 EPC phê duyệt SWMS của mình; CĐT kiểm tra tuân thủ hợp đồng + tính đầy đủ của kiểm soát trọng yếu; công việc đặc biệt có thể yêu cầu Owner hold point / HSE concurrence | §3.7 |
+| Q12 | Mốc báo cáo sự cố | **Thông báo ngay; 4h thông báo ban đầu bằng văn bản cho sự cố lớn/tiềm năng cao (DEMO PARAMETER); 24h báo cáo sơ bộ nếu quy trình dự án yêu cầu; 5d/20d/60d theo NSRP-0120 (TO BE CONFIRMED trước vận hành)** | §3.8 |
+
+Các quyết định khác liên quan gián tiếp (Q4 tách demo/vận hành, Q7 Life-Saving Rules, Q8 i18n VI/EN, Q9 V4A 12 người, Q10 SEC ngoài biên chế, Q13 chế tài hợp đồng, Q14 cảnh báo năng lực 85–90%, Q-KT1..Q-KT7, X1..X6) xem `decision-register.md`; nơi nào file này chạm tới thì ghi giá trị đã chốt, không ghi "còn mở".
 
 ---
 
-## 2. Sơ đồ vòng đời tổng (Master Lifecycle) — 8 giai đoạn IOGP 423
+## 2. Vòng đời hợp đồng — Stage-Gate G0–G7 (V1.1, thay 8 giai đoạn IOGP cũ)
+
+**Nguyên tắc nền (M9 — V1.1): vòng đời theo từng HỢP ĐỒNG, không theo pháp nhân.** Trạng thái vòng đời là `Contract.lifecycle_state`. Một pháp nhân có thể có nhiều hợp đồng ở các giai đoạn khác nhau cùng lúc; không còn khái niệm "vòng đời nhà thầu" hay "đình chỉ cấp pháp nhân" trong file này. Mọi tham chiếu "vòng đời nhà thầu" trong bản trước đã chuyển thành vòng đời hợp đồng.
 
 ```
-GĐ1 Lập kế hoạch ──► GĐ2 Tiền kiểm ──► GĐ3 Đấu thầu & trao thầu ──► GĐ4 Chuẩn bị huy động
-      (Mode từng gói,        (Prequalification,        (HSE Plan thành phần          (HSSE Plan 30 ngày,
-       HSE Specification)     §3.1)                     hợp đồng; khai báo NTP)       SWMS ≥7 ngày, §3.8)
-            │
-            ▼
-GĐ5 Huy động ──► GĐ6 Thi công ──► GĐ7 Rút quân ──► GĐ8 Đánh giá cuối & đóng hợp đồng
- (Stage-gate §3.2,     (PTW §3.11, NCR §3.3,        (MoC §3.5,            (§3.6: scorecard,
-  khóa cứng)            Stop Work §3.4, sự cố §3.9,  Demobilization §3.6)  nâng/hạ hạng, Do Not Use)
-                        kiểm tra/audit §3.10)
+G0 Lập kế hoạch &      G1 Tiền kiểm      G2 Đấu thầu &      G3 Huy động —
+  quyết định Mode        (§3.1)           trao thầu           readiness gate
+  (HSE Specification,                      (HSE Plan thành     (§3.2, R1–R14,
+   quyết định Mode       (Prequalification, phần hợp đồng;      GateAssessment/
+   riêng từng hợp        §3.1)            khai báo NTP)       GateItem)
+   đồng — Q1)
+        │                    │                  │                    │
+        ▼                    ▼                  ▼                    ▼
+G4 Bắt đầu từng     ──► G5 Thi công & kiểm soát ──► G6 Rút quân ──► G7 Đánh giá cuối
+  công việc                                     (MoC §3.5,          & đóng hợp đồng
+  (§3.2.1 — SWMS +                              Demobilization      (§3.6: scorecard
+  JSA + START + PTW                              §3.6.1)             4 đầu ra, nâng/hạ
+  + CC hiệu lực                                                      hạng, Do Not Use)
+  + induction/chứng
+  chỉ + thiết bị)
 ```
 
-- Trạng thái vòng đời nhà thầu đi theo 8 giai đoạn (xem §0.4). Một nhà thầu chỉ có **một** trạng thái vòng đời tại một thời điểm; cờ `Do Not Use` / `Tạm đình chỉ` là cờ độc lập, có thể gắn ở bất kỳ trạng thái nào từ `Đã phê duyệt tiền kiểm` trở đi.
-- **Chuyển giai đoạn chỉ đi tiến, không đi lùi**, trừ hai trường hợp: (i) `Đang thi công` → `Đang huy động` khi MoC thay đổi phạm vi đòi hỏi huy động lại (xem §3.5); (ii) bất kỳ trạng thái nào → `Tạm đình chỉ` (cờ) rồi quay lại trạng thái cũ khi gỡ đình chỉ.
-- Mọi giai đoạn đều có thể sinh NCR, Stop Work, MoC, sự cố — các workflow §3.3–§3.5, §3.9 chạy **song song** với vòng đời, không thay thế vòng đời.
+**Ánh xạ sang 8 giai đoạn IOGP 423 (để đối chiếu tài liệu cũ):** G0 ≈ GĐ1 (Lập kế hoạch) · G1 ≈ GĐ2 (Tiền kiểm) · G2 ≈ GĐ3 (Đấu thầu & trao thầu) · G3 ≈ GĐ4 + GĐ5 (Chuẩn bị huy động + Huy động) · G4 ≈ đầu GĐ6 (bắt đầu thi công từng công việc) · G5 ≈ GĐ6 (Thi công) · G6 ≈ GĐ7 (Rút quân) · G7 ≈ GĐ8 (Đánh giá cuối & đóng hợp đồng). File 07 §1 vẫn đánh số RACI theo GĐ1–GĐ8 của IOGP; khi đối chiếu, dùng bảng ánh xạ này.
+
+**Trạng thái hợp đồng** (`Contract.lifecycle_state`, xem §0.4): `Đã trao thầu` → `Đang huy động` → `Đang thi công` → `Đang rút quân` → `Đã đóng hợp đồng` (+ `Tạm đình chỉ` — ghi `lifecycle_state_before_suspension` để quay lại trạng thái cũ khi gỡ đình chỉ).
+
+**Quy tắc chuyển cổng:**
+- **Chỉ đi tiến, không đi lùi**, trừ hai trường hợp: (i) G5 → G3 khi MoC thay đổi phạm vi đòi hỏi huy động lại (xem §3.5); (ii) bất kỳ trạng thái nào → `Tạm đình chỉ` rồi quay lại trạng thái cũ khi gỡ đình chỉ.
+- **Mỗi cổng có một `GateAssessment` + các `GateItem`** (file 05): mỗi mục có trạng thái riêng, bằng chứng đính kèm, người xác minh; cổng chỉ "đạt" khi mọi mục bắt buộc đạt. Không tick miệng, không "đạt" bằng lời hứa.
+- **Hết hiệu lực / tái đánh giá:** tiền kiểm `Hết hạn` chặn thầu mới và huy động mới, **KHÔNG tự đình chỉ thi công đang chạy** (Q-KT7 — xem §3.1); SWMS / HSE Plan / chứng chỉ hết hiệu lực → phải xác minh lại / nộp lại trước khi làm việc tiếp (G4 chặn ở §3.2.1).
+- **Hạn chế phạm vi:** cổng G3 có thể "Đạt có điều kiện" với phạm vi làm việc bị hạn chế ghi rõ (xem §3.2, chuyển 2.3); G4 chặn từng công việc ngoài phạm vi đã đạt.
+- **Đình chỉ:** `Tạm đình chỉ` là trạng thái của HỢP ĐỒNG (`Contract.lifecycle_state`), do A1 quyết dừng phạm vi (an toàn) hoặc cấp có thẩm quyền hợp đồng quyết đình chỉ hợp đồng (chế tài — Q13); **không bao giờ là cờ trên pháp nhân**.
+- Mọi giai đoạn đều có thể sinh NCR, Stop Work, MoC, sự cố — các workflow §3.3–§3.5, §3.8 chạy **song song** với vòng đời, không thay thế vòng đời.
+
+**Nội dung từng cổng:**
+
+| Cổng | Tên | Đầu ra bắt buộc trước khi qua cổng |
+|---|---|---|
+| G0 | Lập kế hoạch & quyết định Mode | HSE Specification; **quyết định Mode riêng từng hợp đồng** bằng văn bản (Q1: Mode 2 mặc định EPC thi công; Mode 1 khi dưới HSE-MS của CĐT/vận hành; Mode 3 chỉ khi đủ điều kiện; nhiều Mode theo địa điểm/phạm vi ghi ở `ContractMode`) |
+| G1 | Tiền kiểm | Verdict tiền kiểm `Đạt` / `Đạt có điều kiện (HSEIP)` (§3.1); `Không đạt` thì không được trao hợp đồng |
+| G2 | Đấu thầu & trao thầu | HSE Plan thành phần hợp đồng; khai báo NTP; hợp đồng đã ký → `Contract.lifecycle_state` = `Đã trao thầu` |
+| G3 | Huy động — readiness gate | Stage-gate R1–R14 đủ qua `GateAssessment`/`GateItem`; người bấm "cho phép làm việc" theo `GATE_APPROVER` (P-A sửa đổi — Q3) (§3.2) |
+| G4 | Bắt đầu từng công việc | Điều kiện bắt đầu từng công việc (§3.2.1): SWMS đã phê duyệt + JSA + START + PTW + CC hiệu lực cho phạm vi + induction/chứng chỉ của lao động được phân công + thiết bị — kiểm tra **theo từng Task/WorkPackage**, không chỉ một lần ở G3 |
+| G5 | Thi công & kiểm soát | PTW §3.10, NCR §3.3, Stop Work §3.4, sự cố §3.8, kiểm tra/audit 3 lớp §3.9 |
+| G6 | Rút quân | Checklist rút quân + MoC §3.5 (§3.6.1) |
+| G7 | Đánh giá cuối & đóng hợp đồng | Họp đánh giá chung; scorecard 4 đầu ra (file 09 §3.3); xếp hạng nâng/hạ; Do Not Use theo §3.6.2; hồ sơ bàn giao (§3.6.1) |
 
 ---
 
@@ -180,7 +222,7 @@ GĐ5 Huy động ──► GĐ6 Thi công ──► GĐ7 Rút quân ──► G�
 | 1.5 | `Không đạt` → (phản hồi) | A6 (R) | Verdict `Không đạt` đã phê duyệt | Văn bản phản hồi gửi nhà thầu: lý do + cần khắc phục gì (IOGP 423 GĐ2 bắt buộc phản hồi) | Phản hồi là bước bắt buộc của workflow, không phải việc "lịch sự". Không gửi phản hồi = workflow chưa đóng. Nhà thầu được nộp lại sau khi khắc phục — tạo bản tiền kiểm mới, không sửa verdict cũ. |
 | 1.6 | `Đạt có điều kiện (HSEIP)` → `Đạt` | A6 (R — xác minh), A1 (A) | Mọi điều kiện HSEIP đã đóng + đã xác minh bằng chứng | Bằng chứng đóng từng điều kiện (tài liệu / ảnh / biên bản xác minh) | Chuyển đổi này mở khóa huy động (§3.2). |
 | 1.7 | `Đạt có điều kiện (HSEIP)` → `Không đạt` | A6 (R), A1 (A) | Quá `TIMEOUT_HSEIP_CONDITIONAL` mà điều kiện chưa đóng, hoặc xác minh cho thấy không đạt | Biên bản xác minh + thông báo quá hạn | Nhà thầu rớt khỏi danh sách mời thầu cho gói đó; được phản hồi theo 1.5. |
-| 1.8 | `Đạt` / `Đạt có điều kiện` → `Hết hạn` | Hệ thống (tự động theo `TIMEOUT_PREQUAL_VALIDITY`) | Quá hiệu lực | — (hệ thống ghi log) | Nhà thầu phải đánh giá lại trước khi được mời thầu tiếp. |
+| 1.8 | `Đạt` / `Đạt có điều kiện` → `Hết hạn` | Hệ thống (tự động theo `TIMEOUT_PREQUAL_VALIDITY`) | Quá hiệu lực | — (hệ thống ghi log) | **Q-KT7 đã chốt (OWNER DECISION V1.1):** tiền kiểm hết hạn **chặn thầu mới và huy động mới, yêu cầu đánh giá lại — KHÔNG tự đình chỉ thi công đang chạy.** `Prequalification.status`, `Contract.lifecycle_state` và Operating Eligibility là 3 trường tách biệt: hết hạn tiền kiểm không đổi `lifecycle_state` của hợp đồng đang thi công. |
 | 1.9 | Bất kỳ verdict nào → audit năng lực | A6 (R), TVĐL (R — khi thuê ngoài) | Theo rủi ro: Major Accident Hazards, bối cảnh/phức tạp, hiệu quả HSE quá khứ, HSE-MS chưa phê duyệt trước đây, thay đổi tổ chức (IOGP 423 GĐ2) | Biên bản audit năng lực (có thể do chuyên gia độc lập có đào tạo phù hợp thực hiện) | Audit năng lực có thể đổi verdict: `Đạt` → `Đạt có điều kiện` / `Không đạt` nếu phát hiện khoảng trống. Audit không phải bước bắt buộc cho mọi nhà thầu — chỉ theo rủi ro, và phải ghi rõ lý do chọn/không chọn audit. |
 
 **Escalation & timeout:**
@@ -192,11 +234,11 @@ GĐ5 Huy động ──► GĐ6 Thi công ──► GĐ7 Rút quân ──► G�
 - Đánh giá do **chuyên gia có trình độ/kinh nghiệm phù hợp** thực hiện, theo tiêu chí đã thiết lập **trước**, dùng phương pháp chấm điểm để giảm phán đoán chủ quan (IOGP 423 GĐ2).
 - Nhà thầu phụ: EPC phải dùng quy trình sàng lọc tương tự cho nhà thầu phụ của mình (IOGP 423 GĐ2); CĐT giữ quyền từ chối nhà thầu phụ vì lý do HSE (học TotalEnergies CR-GR-HSE-501 — toàn văn CHƯA mở được; ghi rõ nguồn thứ cấp). Xem thêm §3.2 về khai báo NTP.
 
-### 3.2. (b) Huy động Stage-Gate — Readiness Gate (khóa cứng)
+### 3.2. (b) Huy động Stage-Gate — Readiness Gate G3 (khóa cứng)
 
 **Mục đích:** không nhà thầu / không lao động nào được làm việc khi chưa đủ điều kiện huy động. **Khóa cứng:** không đủ checklist → không cho làm việc (nghiên cứu §6.2 M3; 0250 §5.5: không làm việc trước khi readiness-for-start review; §8.3: không làm việc trước khi phê duyệt SWMS; §8.7: không làm việc trước khi phê duyệt HSSE Plan).
 
-**Thực thể:** `Contract` (mỗi hợp đồng/gói thầu có một stage-gate); checklist gắn với từng `Contractor` + `Contract`.
+**Thực thể:** `GateAssessment` (một bản đánh giá cho mỗi lần qua cổng G3 của một hợp đồng) + `GateItem` (từng mục R1–R14 — mỗi mục có trạng thái, bằng chứng, người xác minh riêng). Stage-gate gắn với `Contract`, không gắn với pháp nhân: hai hợp đồng của cùng một pháp nhân có stage-gate độc lập. **Quy tắc phê duyệt kiểm soát ở backend:** Rules Engine kiểm tra actor bấm "cho phép làm việc" có khớp `GATE_APPROVER` hiện hành không, rồi mới cho chuyển trạng thái (file 07 §0.4.2); UI chỉ hiển thị, không phải lớp kiểm soát duy nhất (§0.2 nguyên tắc 7).
 
 **Trạng thái stage-gate:** `Chưa đủ điều kiện` / `Đủ điều kiện` / `Đạt có điều kiện` / `Từ chối`.
 
@@ -206,7 +248,7 @@ GĐ5 Huy động ──► GĐ6 Thi công ──► GĐ7 Rút quân ──► G�
 |---|---|---|---|
 | R1 | HSSE Plan + Policy đã phê duyệt | 0250 §8.7 — nộp trong 30 ngày sau trao thầu (`TIMEOUT_HSSE_PLAN_SUBMIT`) | A6 (nội dung) + A10 (hồ sơ) |
 | R2 | Sơ đồ tổ chức HSSE đã phê duyệt + niêm yết công khai | 0250 §8.1 | A2 |
-| R3 | SWMS đã phê duyệt (≥7 ngày trước làm việc) | 0250 §8.3 (`TIMEOUT_SWMS_SUBMIT`) — xem §3.8 về đầu mối | Theo §3.8 |
+| R3 | SWMS đã phê duyệt (≥7 ngày trước làm việc) | 0250 §8.3 (`TIMEOUT_SWMS_SUBMIT`) — đầu mối theo Q11: EPC phê duyệt ở Mode 2, xem §3.7 | EPC (phê duyệt, Q11) + A6 (kiểm tra tuân thủ hợp đồng + kiểm soát trọng yếu) |
 | R4 | JSA đã rà soát (luồng 8 bước 0100 §7 — xem §3.8) | 0100 §7 (VERIFIED) | B-khu vực liên quan |
 | R5 | Bảo hiểm: bồi thường lao động, y tế gồm sơ tán khẩn cấp, xe/cơ giới/bên thứ ba | 0250 §5.8 — trước khi làm việc | A10 (hồ sơ) + A1 (xác nhận) |
 | R6 | Nhân sự HSE chủ chốt đã xác minh đúng cam kết thầu — tỉ lệ 1:50/ca | 0250 §5.6 (VERIFIED, tầng thi hành); dau-viec 2.3 | A2 + A9 (chứng chỉ) |
@@ -221,27 +263,48 @@ GĐ5 Huy động ──► GĐ6 Thi công ──► GĐ7 Rút quân ──► G�
 
 | # | Từ → Sang | Actor | Điều kiện vào | Bằng chứng bắt buộc | Điều kiện ra / ghi chú |
 |---|---|---|---|---|---|
-| 2.1 | (mới) → `Chưa đủ điều kiện` | Hệ thống (tự động khi hợp đồng được tạo) | Hợp đồng đã ký + HSE Plan đã thành phần hợp đồng | — | Trạng thái mặc định. Vòng đời nhà thầu = `Đang huy động`. |
-| 2.2 | `Chưa đủ điều kiện` → `Đủ điều kiện` | **Người bấm "cho phép làm việc" — THAM SỐ CHỜ Q3** (xem dưới) | R1–R14 đủ, bằng chứng đính kèm đầy đủ | Biên bản readiness review có chữ ký; checklist đủ 14/14 mục | Mở khóa: nhà thầu được làm việc; vòng đời → `Đang thi công`. |
-| 2.3 | `Chưa đủ điều kiện` → `Đạt có điều kiện` | Người bấm "cho phép làm việc" (tham số Q3) | Còn tối đa 2 mục chưa đủ, tất cả đều là mục **không chặn an toàn trực tiếp** (danh mục mục nào được "có điều kiện" phải phê duyệt trước — tham số `CONDITIONAL_GATE_ITEMS`, PROPOSED, chờ Q3) + có kế hoạch đóng với deadline + biện pháp bù đắp | Kế hoạch đóng từng mục thiếu (người, deadline ≤ 14 ngày — PROPOSED); biện pháp bù đắp bằng văn bản | **Không bao giờ "có điều kiện" cho:** R1 (HSSE Plan), R3 (SWMS), R6 (nhân sự HSE 1:50), R7 (induction/thẻ ID), R12 (HSEIP). 5 mục này là khóa cứng tuyệt đối. Nhà thầu được làm việc trong phạm vi đã thỏa thuận; quá deadline mà chưa đóng → tự động về `Chưa đủ điều kiện` + Stop Work phạm vi liên quan (§3.4). |
-| 2.4 | `Đạt có điều kiện` → `Đủ điều kiện` | Người bấm "cho phép làm việc" (tham số Q3) | Mọi mục thiếu đã đóng + đã xác minh | Bằng chứng đóng từng mục | — |
+| 2.1 | (mới) → `Chưa đủ điều kiện` | Hệ thống (tự động khi hợp đồng được tạo) | Hợp đồng đã ký + HSE Plan đã thành phần hợp đồng | — | Trạng thái mặc định. `Contract.lifecycle_state` = `Đang huy động`. |
+| 2.2 | `Chưa đủ điều kiện` → `Đủ điều kiện` | **`GATE_APPROVER` — P-A sửa đổi, Q3 đã chốt** (A2 cho phép thông thường; xem bảng dưới) | R1–R14 đủ, bằng chứng đính kèm đầy đủ | Biên bản readiness review có chữ ký; checklist đủ 14/14 mục (`GateItem` nào cũng có bằng chứng) | Mở khóa: nhà thầu được làm việc; `Contract.lifecycle_state` → `Đang thi công`. Backend kiểm tra actor khớp `GATE_APPROVER` trước khi cho chuyển (§0.2 nguyên tắc 7). |
+| 2.3 | `Chưa đủ điều kiện` → `Đạt có điều kiện` | **`GATE_APPROVER` — A1** (chỉ A1 cho phép khi có điều kiện — P-A sửa đổi, Q3 đã chốt) | Còn tối đa 2 mục chưa đủ, tất cả đều là mục **không chặn an toàn trực tiếp** và là mục **không trọng yếu, khắc phục được sau** (danh mục mục nào được "có điều kiện" phải phê duyệt trước — tham số `CONDITIONAL_GATE_ITEMS`, PROPOSED) + có kế hoạch đóng với deadline + biện pháp bù đắp; **phạm vi làm việc được phép ghi rõ (hạn chế phạm vi)** | Kế hoạch đóng từng mục thiếu (người, deadline ≤ 14 ngày — PROPOSED); biện pháp bù đắp bằng văn bản; phạm vi được phép làm việc ghi rõ trong quyết định | **Không bao giờ "có điều kiện" cho:** R1 (HSSE Plan), R3 (SWMS), R6 (nhân sự HSE 1:50), R7 (induction/thẻ ID), R12 (HSEIP). 5 mục này là khóa cứng tuyệt đối. Nhà thầu chỉ được làm việc **trong phạm vi đã ghi**; quá deadline mà chưa đóng → tự động về `Chưa đủ điều kiện` + Stop Work phạm vi liên quan (§3.4). |
+| 2.4 | `Đạt có điều kiện` → `Đủ điều kiện` | **`GATE_APPROVER`** (A2 cho phép thông thường khi mọi mục đã đủ — P-A sửa đổi, Q3 đã chốt) | Mọi mục thiếu đã đóng + đã xác minh (từng `GateItem` chuyển sang đạt có bằng chứng) | Bằng chứng đóng từng mục | Phạm vi hạn chế (nếu có ở 2.3) được gỡ cùng lúc; ghi rõ trong quyết định. |
 | 2.5 | `Chưa đủ điều kiện` / `Đạt có điều kiện` → `Từ chối` | A1 (A) | Pre-mobilisation audit phát hiện vấn đề nghiêm trọng không khắc phục được; hoặc quá hạn huy động mà checklist vẫn thiếu nghiêm trọng | Biên bản pre-mobilisation audit / readiness review ghi rõ lý do từ chối | Hậu quả: **từ chối cho phép tiếp tục, hoặc cuối cùng chấm dứt hợp đồng** (IOGP 423 GĐ5). CĐT có quyền giữ lại giấy phép bắt đầu thi công và giữ lại thanh toán cho tới khi audit trước thi công đạt yêu cầu (IOGP 423 v2.0 §6.4 — quyền này **chưa thấy ghi trong 59 tài liệu**; PROPOSED bổ sung vào hợp đồng). |
 | 2.6 | `Từ chối` → `Chưa đủ điều kiện` | A1 (A) | Nhà thầu khắc phục xong vấn đề bị từ chối + nộp lại bằng chứng | Bằng chứng khắc phục + biên bản rà soát lại | Tạo vòng stage-gate mới, không sửa verdict từ chối cũ. |
 
-**Ai bấm "cho phép làm việc" — THAM SỐ CHỜ Q3 (ghi rõ các phương án, không tự chọn):**
+**Ai bấm "cho phép làm việc" — ĐÃ CHỐT: `GATE_APPROVER` = P-A sửa đổi (Q3, OWNER DECISION V1.1; nguồn duy nhất file 07 §0.4.1):**
 
-| Phương án | Người bấm | Hệ quả |
+| Trường hợp | Người bấm | Ghi chú |
 |---|---|---|
-| **P-A (đề xuất của nghiên cứu §6.5 Q3)** | A2 — cho phép làm việc thông thường; A1 — cho phép khi có điều kiện (`Đạt có điều kiện`) | A2 quyết nhanh cho trường hợp đủ; A1 giữ trường hợp rủi ro. Đòi hỏi A2 có đủ thời gian (A2 đã 89% tải ở cao điểm — v4-review §2.2). |
-| **P-B** | A1 — mọi trường hợp | Chặt nhất, nhưng A1 thành nút thắt; chậm khi A1 vắng (backup: A2 thay A1 theo backup matrix — file 07 §4, nhưng chỉ khi được ủy quyền bằng văn bản cho từng đợt). |
-| **P-C** | A4 — cho phép làm việc (vì A4 vận hành CoW hằng ngày) | Sai nguyên tắc: A4 là điều phối/kiểm chứng, không phải người chịu trách nhiệm cuối cùng về readiness; A4 đã 92% tải (v4-review §2.3). **Không khuyến nghị.** |
+| Cho phép làm việc thông thường (`Chưa đủ điều kiện` → `Đủ điều kiện`) | **A2** | A2 quyết nhanh cho trường hợp đủ 14/14 mục. Đòi hỏi A2 có đủ thời gian (A2 đã 89% tải ở cao điểm — v4-review §2.2); khi A2 vắng, B1 là Phó ban thay thế được chỉ định bằng văn bản (v4-review §3.3). |
+| Cho phép khi có điều kiện (`Chưa đủ điều kiện` → `Đạt có điều kiện`) | **A1** | Chỉ A1 cho phép khi có điều kiện, và chỉ cho các mục **không trọng yếu, khắc phục được sau**; 5 mục R1/R3/R6/R7/R12 không bao giờ "có điều kiện" (chuyển 2.3). |
 
-> **Thiết kế này mặc định trình bày theo P-A (đề xuất Q3), nhưng ghi rõ P-A chưa được anh chốt.** App phải lưu người bấm là tham số `GATE_APPROVER` (giá trị: `A2_thuong_A1_codieu_kien` / `A1_moi` / khác) — đổi tham số không đổi code workflow.
+Các phương án cũ P-B (A1 quyết mọi trường hợp) và P-C (A4 cho phép làm việc) đã thay thế — P-C sai nguyên tắc (A4 là điều phối/kiểm chứng, không phải người chịu trách nhiệm cuối cùng về readiness). App lưu người bấm là tham số `GATE_APPROVER` (`A2_thuong_A1_codieu_kien`); đổi tham số không đổi code workflow. Mọi lần "cho phép làm việc" đều ghi AuditTrailEntry (ai bấm, lúc nào, checklist đính kèm, giá trị tham số đang áp dụng).
+
+**Hết hiệu lực, tái đánh giá, hạn chế phạm vi, đình chỉ (V1.1):**
+- **Hết hiệu lực:** `GateItem` hết hiệu lực (SWMS/HSE Plan/chứng chỉ quá hạn, bảo hiểm hết hạn) → cổng G3 của hợp đồng về trạng thái cần xác minh lại; nhà thầu không được làm việc trong phạm vi của mục đó cho tới khi xác minh lại xong (G4 chặn ở §3.2.1). Tiền kiểm hết hạn thì theo Q-KT7 (§3.1, chuyển 1.8): chặn thầu mới/huy động mới, không đình chỉ thi công đang chạy.
+- **Tái đánh giá:** khi có MoC thay đổi phạm vi/nhân sự/thiết bị (§3.5) hoặc khi `GateItem` bị phát hiện không đạt trong monitoring/audit (§3.9), A6 mở một `GateAssessment` bổ sung chỉ cho các mục liên quan; cổng chỉ đạt lại khi các mục đó đạt.
+- **Hạn chế phạm vi:** "Đạt có điều kiện" (chuyển 2.3) luôn ghi rõ phạm vi được phép làm việc; G4 (§3.2.1) chặn mọi công việc ngoài phạm vi đó.
+- **Đình chỉ:** `Tạm đình chỉ` là trạng thái của HỢP ĐỒNG (`Contract.lifecycle_state` + `lifecycle_state_before_suspension`), không phải cờ pháp nhân (M9); gỡ đình chỉ quay lại trạng thái cũ. Xem §2, §3.6.2.
 
 **Escalation & timeout:**
 - Checklist quá `TIMEOUT_HSSE_PLAN_SUBMIT` (30 ngày) mà R1 chưa đủ → E2, báo A1 + GĐDA; hợp đồng bị cờ "chậm huy động".
 - `Đạt có điều kiện` quá deadline đóng mục thiếu → tự động về `Chưa đủ điều kiện` + Stop Work phạm vi liên quan (§3.4, chuyển 4.1).
 - Mọi lần "cho phép làm việc" đều ghi AuditTrailEntry (ai bấm, lúc nào, checklist đính kèm, phương án Q3 đang áp dụng).
+
+#### 3.2.1. Điều kiện bắt đầu từng công việc — G4 (V1.1, tách khỏi huy động G3)
+
+**Vấn đề G3 không giải quyết được:** G3 chứng nhận *hợp đồng* đã sẵn sàng huy động — nhưng một công việc cụ thể vẫn có thể chưa đủ điều kiện bắt đầu (SWMS của việc đó chưa phê duyệt, lao động được phân công chưa induction, thiết bị chưa kiểm tra, CC của phạm vi đó đang mất hiệu lực). V1.1 tách rõ: **G3 = sẵn sàng cấp hợp đồng; G4 = đủ điều kiện bắt đầu từng công việc** (`Task`/`WorkPackage` — file 05). G4 kiểm tra **mỗi lần bắt đầu một công việc**, không chỉ một lần ở G3.
+
+| # | Điều kiện bắt đầu (tất cả phải đủ — khóa cứng) | Kiểm tra ở đâu | Ai xác minh |
+|---|---|---|---|
+| G4-1 | SWMS của công việc đã phê duyệt (theo §3.7; EPC phê duyệt ở Mode 2 — Q11) + còn hiệu lực, đúng phạm vi/khu vực | `SWMS.status` = `Đã phê duyệt` | EPC (phê duyệt) + A6 (kiểm tra) |
+| G4-2 | JSA đã rà soát theo luồng 8 bước (§3.7.1) + START đã họp trong ca | `Task` + biên bản START | Tổ đội EPC + B-khu vực |
+| G4-3 | PTW đã cấp cho công việc (nếu thuộc danh mục cần PTW — §3.10) + còn hiệu lực | `PTW.status` | PTW Coordinator EPC + A4 (kiểm chứng) |
+| G4-4 | Kiểm soát trọng yếu của phạm vi đang `Có hiệu lực` (6 trạng thái, file 09 §3.5) — CC `Mất hiệu lực`/`Suy giảm` không có biện pháp bù đắp đã xác minh thì chặn công việc trong phạm vi đó | `CriticalControl.status` theo `contract_id` + `zone` | B-khu vực + A6 |
+| G4-5 | Lao động được phân công đã induction + chứng chỉ còn hiệu lực + thẻ ID (kiểm tra theo từng `WorkerAssignment`) | `WorkerAssignment` + `TrainingRecord` | A9 + SEC (thẻ ID) |
+| G4-6 | Thiết bị dùng cho công việc đã đăng ký + kiểm tra/bảo trì còn hiệu lực | `Equipment` | B-khu vực |
+| G4-7 | Công việc nằm trong phạm vi hợp đồng đã đạt G3 (kể cả phạm vi hạn chế ở chuyển 2.3) + Mode áp dụng cho phạm vi đó (`ContractMode` — file 05 RC-24) | `Contract` + `ContractMode` + `WorkPackage.contract_mode_id` | A6 |
+
+**Quy tắc:** thiếu bất kỳ điều kiện G4 nào → **không bắt đầu công việc đó** (khóa cứng ở backend: API tạo `Task`/bắt đầu ca kiểm tra 7 điều kiện, từ chối khi thiếu — §0.2 nguyên tắc 7). G4 không mở lại G3: một công việc bị chặn ở G4 không làm mất trạng thái G3 của hợp đồng; khắc phục điều kiện thiếu rồi bắt đầu lại công việc đó. Ngược lại, G3 bị thu hồi (ví dụ: `GateItem` hết hiệu lực) thì mọi công việc chưa bắt đầu đều bị chặn ở G4 cho tới khi G3 đạt lại.
 
 ### 3.3. (c) NCR / CAPA hệ thống — tách hẳn khỏi kỷ luật hành vi
 
@@ -251,7 +314,7 @@ GĐ5 Huy động ──► GĐ6 Thi công ──► GĐ7 Rút quân ──► G�
 
 | Loại | Luồng | Ví dụ | Ai đóng |
 |---|---|---|---|
-| NCR hệ thống | Workflow này (§3.3) | SWMS không được tuân thủ; verification plan của EPC không thực hiện; thiết bị kiểm tra quá hạn hiệu chuẩn; bridging document lỗi thời | Theo bảng dưới (A4 đóng — ĐỀ XUẤT chờ Q3; xem ghi chú) |
+| NCR hệ thống | Workflow này (§3.3) | SWMS không được tuân thủ; verification plan của EPC không thực hiện; thiết bị kiểm tra quá hạn hiệu chuẩn; bridging document lỗi thời | Theo bảng dưới (`NCR_CLOSER` — Q3 đã chốt; xem ghi chú) |
 | Vi phạm hành vi cá nhân | 0230 (thang 4 bậc, quy tắc 3 lần, 23 lỗi nghiêm trọng) — luồng riêng, file này chỉ tham chiếu | Không đeo PPE; tháo thẻ lockout; vào không gian hạn chế không giấy phép | Giám đốc HSSE công trường EPC + Phòng Hành chính EPC (cơ sở dữ liệu kỷ luật); CĐT giám sát áp dụng công bằng |
 | Sự cố / suýt xảy ra | §3.9 (0120) | LTI, cháy, rò rỉ, suýt tai nạn tiềm năng cao | A2 chủ trì điều tra; A1 chỉ huy cấp 3 |
 | Chế tài cấp nhà thầu | §3.6 (scorecard / Do Not Use) | NCR Major lặp lại, không đóng đúng hạn | A1 (+ GĐDA khi vượt thẩm quyền) |
@@ -270,8 +333,8 @@ Một sự kiện có thể sinh **cả** NCR hệ thống **và** kỷ luật h
 | 3.1 | (mới) → `Mở` (NCR) | Bất kỳ ai phát hiện (B1/B2/B3, A4, A6, TVĐL, EPC tự báo) — người ghi nhận là R | Phát hiện không phù hợp hệ thống (kiểm tra, monitoring, audit, sự cố, quan sát) | Mô tả + bằng chứng (ảnh/biên bản) + phân cấp đề xuất (Major/Minor/Observation) + nhà thầu + khu vực + quy trình liên quan | NCR được số hiệu duy nhất; A6 phân cấp chính thức trong 2 ngày làm việc (PROPOSED — tham số `TIMEOUT_NCR_TRIAGE` = 2 ngày). |
 | 3.2 | `Mở` → `Đang khắc phục` | EPC (R — khắc phục) | A6 đã phân cấp + giao NCR cho EPC + hạn đóng theo mức (Major `TIMEOUT_NCR_MAJOR` 30 ngày; Minor `TIMEOUT_NCR_MINOR` 14 ngày; Observation `TIMEOUT_NCR_OBSERVATION` 30 ngày — tất cả PROPOSED) | Kế hoạch khắc phục (hành động, người, hạn) | NCR Major: A6 thông báo A1 ngay; NCR Major lặp lại (cùng nội dung ≥2 lần) → leo thang E4 (§1.2) + xem xét Tạm đình chỉ (§3.6). |
 | 3.3 | `Đang khắc phục` → `Chờ xác minh` | EPC (R) | Hành động khắc phục đã thực hiện xong | Bằng chứng thực hiện (tài liệu/ảnh/biên bản) | — |
-| 3.4 | `Chờ xác minh` → `Đóng` | **A4 — ĐỀ XUẤT chờ Q3 (xem ghi chú dưới)** | Xác minh tại hiện trường/tài liệu cho thấy khắc phục có hiệu quả | Biên bản xác minh (người xác minh, ngày, kết quả) | **Không được đóng NCR bằng lời cam kết của EPC.** Người xác minh không được là người thực hiện khắc phục. |
-| 3.5 | `Chờ xác minh` → `Đang khắc phục` | A4 | Xác minh không đạt | Lý do không đạt + hành động bổ sung | Hạn đóng giữ nguyên (không gia hạn tự động); gia hạn phải do A1 phê duyệt có lý do. |
+| 3.4 | `Chờ xác minh` → `Đóng` | **`NCR_CLOSER` — Q3 đã chốt:** A6 đóng NCR thông thường sau xác minh độc lập; NCR Major: A6 rà soát + chuyên gia/trưởng khu vực xác minh, **A1 hoặc người được ủy quyền phê duyệt đóng** (xem ghi chú dưới) | Xác minh tại hiện trường/tài liệu cho thấy khắc phục có hiệu quả | Biên bản xác minh (người xác minh, ngày, kết quả) | **Không được đóng NCR bằng lời cam kết của EPC.** Người xác minh không được là người thực hiện khắc phục. Backend kiểm tra actor khớp `NCR_CLOSER` trước khi cho đóng (§0.2 nguyên tắc 7). |
+| 3.5 | `Chờ xác minh` → `Đang khắc phục` | **`NCR_CLOSER`** (người có quyền đóng theo 3.4) | Xác minh không đạt | Lý do không đạt + hành động bổ sung | Hạn đóng giữ nguyên (không gia hạn tự động); gia hạn phải do A1 phê duyệt có lý do. |
 | 3.6 | Bất kỳ trạng thái mở nào → `Quá hạn` | Hệ thống (tự động) | Quá hạn đóng theo mức | — | Kích hoạt E2/E3 (§1.2). NCR Major quá hạn > 0 → A1 họp khẩn + xem xét đình chỉ phạm vi. |
 | 3.7 | `Quá hạn` → `Đang khắc phục` / `Chờ xác minh` | EPC (R) + A1 (A — phê duyệt gia hạn nếu có) | Đã có kế hoạch khắc phục cập nhật; gia hạn (nếu cần) do A1 phê duyệt | Kế hoạch cập nhật + quyết định gia hạn của A1 (nếu có) | Quá hạn vẫn hiển thị cờ đỏ trong lịch sử; không xóa dấu quá hạn bằng cách gia hạn. |
 | 3.8 | (mới) → `Mở` (CAPA) | A6 (R) | Từ NCR Major, từ điều tra sự cố (§3.9), hoặc từ audit finding | Liên kết tới NCR / Incident / Audit gốc; phân tích nguyên nhân (sơ bộ) | CAPA luôn gắn nguyên nhân gốc (root cause), không chỉ triệu chứng. |
@@ -280,9 +343,12 @@ Một sự kiện có thể sinh **cả** NCR hệ thống **và** kỷ luật h
 | 3.11 | `Chờ xác minh hiệu quả` → `Đóng` (CAPA) | A6 (R — xác minh hiệu quả) | Xác minh hiệu quả trong `TIMEOUT_CAPA_VERIFY` (14 ngày — PROPOSED): bằng chứng cho thấy nguyên nhân gốc đã xử lý, không tái diễn | Biên bản xác minh hiệu quả | A6 xác minh CAPA (phân tích hệ thống) — khác A4 xác minh NCR (khắc phục tại hiện trường). Hai vai không đổi cho nhau. |
 | 3.12 | `Chờ xác minh hiệu quả` → `Đang thực hiện` | A6 | Xác minh hiệu quả không đạt | Lý do + hành động bổ sung | — |
 
-**Ai đóng NCR — ĐỀ XUẤT chờ Q3 (ghi rõ, không trình bày như đã quyết):**
-- Nghiên cứu §6.5 Q3 gợi ý: **A4 vận hành PTW/SIMOPS + đóng NCR**. File này theo gợi ý đó cho chuyển 3.4 (A4 đóng NCR sau xác minh), với hai ràng buộc: (i) NCR **Major** phải có A6 rà soát phân cấp + A1 được thông báo trước khi đóng; (ii) A4 không được đóng NCR do chính A4 phát hiện ra mà không có người thứ hai xác minh (tránh tự xác minh). **Nếu anh chốt khác (ví dụ A6 đóng NCR), chỉ đổi actor ở chuyển 3.4/3.5 — không đổi trạng thái hay bằng chứng.**
-- A6 không tự audit quy trình do chính mình xây: NCR phát sinh từ cross-audit/audit độc lập do TVĐL hoặc A3 thực hiện thì người đóng vẫn là A4, nhưng bằng chứng xác minh phải do bên audit xác nhận lại (v4-review §2.4).
+**Ai đóng NCR — ĐÃ CHỐT: `NCR_CLOSER` = `A6_thuong_A1_Major` (Q3, OWNER DECISION V1.1; nguồn duy nhất file 07 §0.4.1):**
+- NCR **thông thường** (Minor/Observation): A6 đóng sau khi xác minh độc lập (B-khu vực xác minh hiện trường).
+- NCR **Major**: A6 rà soát + chuyên gia/trưởng khu vực xác minh, **A1 hoặc người được ủy quyền phê duyệt đóng**; A1 được thông báo trước khi đóng.
+- Hai ràng buộc bất biến, không phụ thuộc phương án: (i) người thực hiện khắc phục không được phê duyệt đóng NCR của chính mình; (ii) người phát hiện NCR không được đóng NCR đó một mình — cần người thứ hai xác minh.
+- A6 không tự audit quy trình do chính mình xây: NCR phát sinh từ cross-audit/audit độc lập do TVĐL hoặc A3 thực hiện thì người đóng vẫn theo `NCR_CLOSER`, nhưng bằng chứng xác minh phải do bên audit xác nhận lại (v4-review §2.4).
+- **Nếu tham số đổi, chỉ đổi actor ở chuyển 3.4/3.5 — không đổi trạng thái hay bằng chứng.**
 
 **Escalation & timeout:** theo §1.2 + bảng timeout §1.1. NCR Major quá hạn → E3 ngay (không chờ 7 ngày).
 
@@ -323,7 +389,7 @@ Một sự kiện có thể sinh **cả** NCR hệ thống **và** kỷ luật h
 | 5.3 | `Đang đánh giá` → `Đã phê duyệt` | A1 (A — phê duyệt); A3 (C — kỹ thuật); GĐDA (A — khi thay đổi phạm vi/chi phí vượt thẩm quyền A1, tham số `MOC_GDDA_THRESHOLD`, PROPOSED) | Đánh giá rủi ro thay đổi đã hoàn thành trong `TIMEOUT_MOC_ASSESS` (14 ngày — PROPOSED); rủi ro còn lại ở mức ALARP; biện pháp kiểm soát bổ sung đã xác định | Đánh giá rủi ro thay đổi (mối nguy mới, kiểm soát, người chịu trách nhiệm) + quyết định phê duyệt | Phê duyệt có thể kèm điều kiện (ví dụ: chỉ thực hiện sau khi đào tạo bổ sung xong). Điều kiện ghi rõ trong quyết định, không để miệng. |
 | 5.4 | `Đang đánh giá` → `Từ chối` | A1 (A) | Đánh giá rủi ro cho thấy rủi ro không chấp nhận được, hoặc không có biện pháp kiểm soát đủ | Lý do từ chối bằng văn bản | Nhà thầu được đề xuất lại với phương án khác — tạo MoC mới, không sửa MoC bị từ chối. |
 | 5.5 | `Đã phê duyệt` → `Đã thực hiện` | EPC (R — thực hiện); A6/B-khu vực (R — xác minh) | Thay đổi đã thực hiện đúng như phê duyệt | Bằng chứng thực hiện + biên bản xác minh | **Bước cập nhật bắt buộc (không được bỏ):** HSE Plan và/hoặc bridging document phải được cập nhật (trạng thái `Cần cập nhật (MoC)` → `Đã phê duyệt` phiên bản mới) **trước khi** MoC được ghi `Đã thực hiện`. MoC thực hiện xong mà HSE Plan chưa cập nhật = MoC chưa đóng. |
-| 5.6 | `Đã phê duyệt` → (quay lại huy động) | A2 (R) | Thay đổi đòi hỏi huy động lại (nhân sự/thiết bị mới, phạm vi mới) | Checklist stage-gate bổ sung (§3.2, chỉ các mục liên quan) | Vòng đời nhà thầu tạm về `Đang huy động` cho phạm vi thay đổi; chỉ quay lại `Đang thi công` khi stage-gate bổ sung đạt. |
+| 5.6 | `Đã phê duyệt` → (quay lại huy động) | A2 (R) | Thay đổi đòi hỏi huy động lại (nhân sự/thiết bị mới, phạm vi mới) | Checklist stage-gate bổ sung (§3.2, chỉ các mục liên quan) | `Contract.lifecycle_state` tạm về `Đang huy động` cho phạm vi thay đổi; chỉ quay lại `Đang thi công` khi stage-gate bổ sung đạt. |
 
 **Quy tắc đặc biệt:**
 - **Giải thể cán bộ HSE:** tham vấn nhà thầu chính trước khi giải thể (demobilise) bất kỳ cán bộ HSE nào (0250 §5.6 — VERIFIED). Mọi thay đổi nhân sự HSE chủ chốt đều là MoC loại (ii), không được "thông báo sau".
@@ -338,39 +404,39 @@ Hai workflow này viết chung một mục vì ngoại lệ Do Not Use là quy�
 
 #### 3.6.1. Đánh giá cuối hợp đồng & đóng hợp đồng
 
-**Thực thể:** `Scorecard` (theo dõi liên tục, rà soát hằng quý) + `Contract` (đóng hợp đồng) + `Demobilization` (xem §3.6.3).
+**Thực thể:** `Scorecard` (theo dõi liên tục, rà soát hằng quý — **4 đầu ra riêng biệt theo file 09 §3.3, Q2 đã chốt**) + `Contract` (đóng hợp đồng) + `Demobilization` (xem §3.6.3).
 
-**Trạng thái vòng đời:** `Đang rút quân` → `Đã đóng hợp đồng` (xem §0.4). **Trạng thái scorecard:** `Xuất sắc` / `Đạt` / `Cần cải thiện` / `Không đạt` — thang điểm chi tiết là tham số chờ Q2 (điểm số, trọng số, ngưỡng — PROPOSED, chưa chốt).
+**Trạng thái vòng đời hợp đồng:** `Contract.lifecycle_state` `Đang rút quân` → `Đã đóng hợp đồng` (xem §0.4). **Scorecard — 4 đầu ra riêng biệt (file 09 §3.3):** Performance Rating (hạng A/B/C/D, trọng số 30/25/15/15/15 là DEMO PARAMETER) / Critical Control Status / Operating Eligibility / Contractual Status. **Không còn thang `Xuất sắc`/`Đạt`/`Cần cải thiện`/`Không đạt` duy nhất; không còn khóa hạng G-1/G-2/G-3 (đã xóa ở V1.1).**
 
 | # | Từ → Sang | Actor | Điều kiện vào | Bằng chứng bắt buộc | Điều kiện ra / ghi chú |
 |---|---|---|---|---|---|
-| 6.1 | (liên tục) → Thẻ điểm cập nhật | A6 (R — thẻ điểm) | Hằng quý (`TIMEOUT_SCORECARD_REVIEW` — PROPOSED) | Dữ liệu: KPI (TRIR/LTIR, giờ công), NCR (số lượng, mức, quá hạn), audit finding, sự cố, tuân thủ huy động (checklist §3.2), đào tạo (induction, ma trận) | Thẻ điểm là hồ sơ sống, không phải làm một lần cuối hợp đồng. Nhà thầu được xem thẻ điểm của mình hằng quý (minh bạch). |
+| 6.1 | (liên tục) → Thẻ điểm cập nhật | A6 (R — thẻ điểm) | Hằng quý (`TIMEOUT_SCORECARD_REVIEW` — PROPOSED) | Dữ liệu: 5 nhóm band điểm (file 09 §3.2) → Performance Rating; CC theo 6 trạng thái → Critical Control Status; Operating Eligibility + Contractual Status theo file 09 §3.3; TRIR/LTIR hiển thị riêng cùng mẫu số giờ, không chấm vào hạng | Thẻ điểm là hồ sơ sống, không phải làm một lần cuối hợp đồng. **Chấm theo HỢP ĐỒNG trước, rồi tổng hợp cấp pháp nhân** (file 09 §3.8). Nhà thầu được xem thẻ điểm của mình hằng quý (minh bạch). |
 | 6.2 | `Đang thi công` → `Đang rút quân` | A2 (R) + A1 (A) | Công việc chính hoàn thành; checklist rút quân đã lập (xem danh sách cuối §3.6.1) | Kế hoạch rút quân (mối nguy rút quân đã đánh giá lại, kiểm soát, lịch rút) | HSE Plan tiếp tục là tài liệu tham chiếu trong rút quân; duy trì cảnh giác HSE tới tận cuối hợp đồng; tổ chức và thiết bị/nguồn lực ứng phó khẩn cấp còn nguyên vẹn cho tới khi công việc liên quan hoàn thành (IOGP 423 GĐ7). **Không suy giảm mức quản lý rủi ro trong rút quân** (IOGP 423 / TotalEnergies). |
 | 6.3 | `Đang rút quân` → (họp đánh giá chung) | A1 (chủ trì) + A6 (R — chuẩn bị) + EPC (R — tham gia) | Checklist rút quân hoàn thành; NCR/CAPA đã đóng hoặc có kế hoạch đóng có hạn | Báo cáo hiệu quả HSE bao quát mọi giai đoạn hợp đồng; phân tích chất lượng HSE plan và mức độ phù hợp với hiệu quả tổng thể; bài học kinh nghiệm | Họp đánh giá chung (joint evaluation) hiệu quả HSE của **cả chủ đầu tư và nhà thầu** theo HSE plan và KPI (IOGP 423 GĐ8). Không phải họp "chấm" một chiều. |
-| 6.4 | (họp) → Xếp hạng nâng/hạ | A6 (R — đề xuất) + A1 (A — quyết) | Có báo cáo đánh giá cuối (6.3) | Báo cáo đánh giá cuối + thẻ điểm cả quá trình | **Xếp hạng đánh giá năng lực có thể được nâng hoặc hạ** theo hiệu quả thực tế (IOGP 423 GĐ8). Xếp hạng mới ghi vào hồ sơ nhà thầu, dùng cho lần thầu sau. |
+| 6.4 | (họp) → Xếp hạng nâng/hạ | A6 (R — đề xuất) + A1 (A — quyết) | Có báo cáo đánh giá cuối (6.3) | Báo cáo đánh giá cuối + thẻ điểm cả quá trình (4 đầu ra — file 09 §3.3) | **Performance Rating có thể được nâng hoặc hạ** theo hiệu quả thực tế (IOGP 423 GĐ8). Xếp hạng mới ghi vào hồ sơ nhà thầu, dùng cho lần thầu sau. **Hạng điểm không quyết cho làm việc/dừng việc hay Do Not Use** — các quyết định đó đọc Operating Eligibility / Contractual Status. |
 | 6.5 | `Đang rút quân` → `Đã đóng hợp đồng` | A1 (A) | Họp đánh giá chung đã xong; xếp hạng đã quyết; **hành động khắc phục phải được giải quyết trước khi được phép đấu thầu công việc tương lai** (IOGP 423 GĐ8); hồ sơ HSE đã bàn giao (as-built, hồ sơ đào tạo, HAZOP close-out — dau-viec 12.4) | Báo cáo đánh giá cuối + biên bản bàn giao hồ sơ + xác nhận NCR/CAPA đã đóng hoặc có kế hoạch đóng có hạn | **Dữ liệu đóng hợp đồng (gồm audit của CĐT, sự cố) phải được ghi lại và cho phép truy cập để tham chiếu sau này; lưu hồ sơ hiệu quả HSE có tài liệu cho từng nhà thầu** (IOGP 423 GĐ8). Nhà thầu được thông báo rằng hiệu quả tổng thể và hồ sơ HSE của họ sẽ được tính tới khi xét cho công việc tương lai. |
 | 6.6 | `Đã đóng hợp đồng` → (lưu trữ) | A10 (R — lưu trữ) | Đã đóng hợp đồng | Hồ sơ đầy đủ, có thể truy cập cho lần thầu sau | Hồ sơ không được xóa; trạng thái tiền kiểm của nhà thầu cho lần thầu sau lấy từ hồ sơ này (nối về §3.1). |
 
 **Checklist rút quân (Demobilization — PROPOSED, khoảng trống G7: chỉ có 2 điểm rời rạc trong 0250 §5.6–§5.7):** (i) đánh giá lại mối nguy/rủi ro rút quân; (ii) nhà tạm đã tháo dỡ bằng chi phí nhà thầu (0250 §5.7 — VERIFIED) + yêu cầu bàn giao/thoát khỏi công trường; (iii) tham vấn nhà thầu chính trước khi giải thể bất kỳ cán bộ HSE nào (0250 §5.6 — VERIFIED); (iv) thiết bị đã rút + hồ sơ kiểm tra đã bàn giao; (v) thẻ ID đã thu hồi (SEC xác nhận); (vi) NCR/CAPA/sự cố đã đóng hoặc có kế hoạch đóng; (vii) hồ sơ HSE đã bàn giao cho CĐT (A10 xác nhận).
 
-#### 3.6.2. Phê duyệt ngoại lệ Do Not Use
+#### 3.6.2. Phê duyệt Do Not Use & ngoại lệ (V1.1 — Q3 đã chốt)
 
-**Thực thể:** cờ `Do Not Use` trên `Contractor` (độc lập với trạng thái vòng đời) + hồ sơ ngoại lệ.
+**Thực thể:** `Contractual Status` (đầu ra thứ tư của scorecard, file 09 §3.3) ghi theo từng **hợp đồng**; tổng hợp cấp pháp nhân để loại khỏi danh sách mời thầu mới. **Tạm đình chỉ là trạng thái của HỢP ĐỒNG** (`Contract.lifecycle_state`), không phải cờ cấp pháp nhân (M9). Tham số boolean `DNU_EXCEPTION_GDDA` đã thay thế (file 07 §0.4.1).
 
 | # | Từ → Sang | Actor | Điều kiện vào | Bằng chứng bắt buộc | Điều kiện ra / ghi chú |
 |---|---|---|---|---|---|
-| 6.7 | (chưa có cờ) → `Do Not Use` (đề xuất) | A6 (R — đề xuất, dựa trên thẻ điểm + NCR + sự cố) | Một trong: xếp hạng `Không đạt` (6.4); NCR Major lặp lại không đóng; sự cố nghiêm trọng do lỗi hệ thống; vi phạm pháp luật/quy định HSE hoặc nghĩa vụ hợp đồng HSE (học TotalEnergies) | Hồ sơ đề xuất: thẻ điểm, danh sách NCR/sự cố, lý do từng mục | Đề xuất không tự có hiệu lực — phải qua phê duyệt 6.8. |
-| 6.8 | (đề xuất) → `Do Not Use` (chính thức) | **A1 quyết — MẶC ĐỊNH ĐỀ XUẤT, tham số chờ Q3** (`DNU_APPROVER` = `A1`, PROPOSED) | Có hồ sơ đề xuất 6.7 | Quyết định bằng văn bản của A1 (lý do, phạm vi: toàn bộ dự án hay từng gói, thời hạn) | Học BP Pipelines (nguồn thứ cấp 2019, chỉ cấp địa phương — CHƯA KIỂM CHỨNG toàn cầu): hạng C/D tự động vào "Do Not Use" trừ khi có lý do chính đáng mạnh và được uỷ ban quyết từng trường hợp. Thiết kế này **không** copy cơ chế uỷ ban CMON — chỉ ghi A1 quyết, chờ Q3 chốt có cần thêm GĐDA đồng phê duyệt cho trường hợp EPC tổng thầu hay không. |
-| 6.9 | `Do Not Use` → (ngoại lệ — cho phép dùng lại) | A1 (A — quyết ngoại lệ); GĐDA (A — đồng phê duyệt khi tham số `DNU_EXCEPTION_GDDA` = true, PROPOSED) | Có lý do chính đáng mạnh bằng văn bản (ví dụ: nhà thầu duy nhất có năng lực, đã khắc phục triệt để, có biện pháp bảo đảm tăng cường) + kế hoạch khắc phục + cơ chế bảo đảm | Văn bản ngoại lệ: lý do, phạm vi, thời hạn, biện pháp bảo đảm tăng cường (giám sát tăng, HSEIP mới) | Ngoại lệ là **từng trường hợp, có thời hạn**, không phải gỡ cờ vĩnh viễn. Hết thời hạn ngoại lệ mà chưa đạt → cờ `Do Not Use` tự có hiệu lực lại. |
-| 6.10 | `Do Not Use` → (gỡ cờ) | A1 (A) | Nhà thầu đã khắc phục triệt để + đã qua tiền kiểm lại (§3.1) đạt + hành động khắc phục từ lần trước đã đóng | Bằng chứng khắc phục + verdict tiền kiểm mới `Đạt` | Gỡ cờ chỉ sau khi tiền kiểm lại đạt — không gỡ cờ bằng lời hứa. |
+| 6.7 | (chưa có) → `Đề xuất Do Not Use` | A6 (R — đề xuất, dựa trên thẻ điểm + NCR + sự cố) | Một trong: Contractual Status `Đề xuất Do Not Use` (Performance Rating hạng D kéo dài, NCR Major lặp lại không đóng, sự cố nghiêm trọng do lỗi hệ thống, vi phạm pháp luật/quy định HSE hoặc nghĩa vụ hợp đồng HSE — học TotalEnergies) | Hồ sơ đề xuất: thẻ điểm 4 đầu ra, danh sách NCR/sự cố, lý do từng mục | Đề xuất không tự có hiệu lực — phải qua phê duyệt 6.8. |
+| 6.8 | (đề xuất) → `Do Not Use` (chính thức) | **Cấp có thẩm quyền hợp đồng / GĐDA quyết (Q3 đã chốt)** — sau khi tham vấn hợp đồng + pháp lý; A6 đánh giá, A1 cho ý kiến HSE | Có hồ sơ đề xuất 6.7 | Quyết định bằng văn bản (lý do, phạm vi: toàn bộ dự án hay từng gói, thời hạn) | Học BP Pipelines (nguồn thứ cấp 2019, chỉ cấp địa phương — CHƯA KIỂM CHỨNG toàn cầu): hạng C/D tự động vào "Do Not Use" trừ khi có lý do chính đáng mạnh và được uỷ ban quyết từng trường hợp. Thiết kế này **không** copy cơ chế uỷ ban CMON và **không** khóa hạng tự động (G-1/G-2/G-3 đã xóa ở V1.1) — Do Not Use là quyết định của cấp có thẩm quyền hợp đồng / GĐDA theo từng trường hợp. |
+| 6.9 | `Do Not Use` → (ngoại lệ — cho phép dùng lại) | **Cấp có thẩm quyền hợp đồng / GĐDA quyết (Q3 đã chốt)**; A6 đánh giá, A1 cho ý kiến HSE | Có lý do chính đáng mạnh bằng văn bản (ví dụ: nhà thầu duy nhất có năng lực, đã khắc phục triệt để, có biện pháp bảo đảm tăng cường) + kế hoạch khắc phục + cơ chế bảo đảm | Văn bản ngoại lệ: lý do, phạm vi, thời hạn, biện pháp bảo đảm tăng cường (giám sát tăng, HSEIP mới) | Ngoại lệ là **từng trường hợp, có thời hạn**, không phải gỡ cờ vĩnh viễn. Hết thời hạn ngoại lệ mà chưa đạt → `Do Not Use` tự có hiệu lực lại. |
+| 6.10 | `Do Not Use` → (gỡ) | **Cấp có thẩm quyền hợp đồng / GĐDA** (Q3 đã chốt) | Nhà thầu đã khắc phục triệt để + đã qua tiền kiểm lại (§3.1) đạt + hành động khắc phục từ lần trước đã đóng | Bằng chứng khắc phục + verdict tiền kiểm mới `Đạt` | Gỡ chỉ sau khi tiền kiểm lại đạt — không gỡ bằng lời hứa. |
 
-**Tạm đình chỉ (cờ riêng, khác Do Not Use):** `Tạm đình chỉ` là cờ tạm thời trong khi điều tra / chờ khắc phục (ví dụ: NCR Major quá hạn, sự cố cấp 3 đang điều tra). A1 quyết gắn/gỡ cờ; gắn cờ → nhà thầu dừng làm việc ở phạm vi bị đình chỉ (nối Stop Work §3.4); gỡ cờ → quay lại trạng thái vòng đời cũ. `Do Not Use` là cấm thầu tương lai; `Tạm đình chỉ` là dừng việc hiện tại. Không dùng lẫn hai cờ.
+**Tạm đình chỉ (trạng thái hợp đồng, khác Do Not Use):** `Tạm đình chỉ` là giá trị của `Contract.lifecycle_state` (ghi `lifecycle_state_before_suspension`), trong khi điều tra / chờ khắc phục (ví dụ: NCR Major quá hạn, sự cố cấp 3 đang điều tra). A1 quyết dừng phạm vi vì lý do an toàn; đình chỉ hợp đồng vì chế tài do cấp có thẩm quyền hợp đồng quyết (Q13). Gắn đình chỉ → hợp đồng dừng làm việc ở phạm vi bị đình chỉ (nối Stop Work §3.4); gỡ đình chỉ → quay lại trạng thái vòng đời cũ. `Do Not Use` là cấm thầu tương lai; `Tạm đình chỉ` là dừng việc hiện tại. Không dùng lẫn hai khái niệm, và không ghi đình chỉ ở cấp pháp nhân.
 
 ### 3.7. (h) Luồng phê duyệt SWMS — chạy được với cả hai phương án đầu mối
 
 **Mục đích:** SWMS phải được phê duyệt **trước khi** làm việc (0250 §8.3 — VERIFIED: nộp ≥7 ngày trước khi làm việc; không làm việc trước khi phê duyệt). JSA/SWMS theo luồng 8 bước 0100 §7 (VERIFIED — xem §3.7.1).
 
-**⚠️ ĐIỂM TO BE CONFIRMED — GHI RÕ, KHÔNG TỰ CHỌN:** đầu mối phê duyệt SWMS mâu thuẫn giữa hai quy trình: **0250 §8.3 nói nộp cho Area Construction Manager; 0004 §7 nói Chủ đầu tư (IPMT) phê duyệt.** Thiết kế dưới đây chạy được với **cả hai phương án** bằng tham số `SWMS_APPROVER` (giá trị: `Area_Construction_Manager` / `IPMT` / `Ca_hai_tuan_tu`). Cho tới khi anh chốt, app phải hiển thị cờ "đầu mối phê duyệt SWMS — TO BE CONFIRMED" trên mọi màn hình SWMS, và không được trình bày một phương án nào như đã quyết.
+**ĐẦU MỐI ĐÃ CHỐT — `SWMS_APPROVER` = `EPC_Mode2` (Q11, OWNER DECISION V1.1; nguồn duy nhất file 07 §0.4.1):** ở Mode 2 EPC phê duyệt SWMS của mình; CĐT kiểm tra tuân thủ hợp đồng + tính đầy đủ của kiểm soát trọng yếu; công việc đặc biệt có thể yêu cầu Owner hold point / HSE concurrence. Mâu thuẫn cũ giữa 0250 §8.3 (Area Construction Manager) và 0004 §7 (IPMT phê duyệt) đã giải quyết bằng phương án mới này — các phương án P-1/P-2/P-3 cũ đã thay thế.
 
 **Thực thể:** `SWMS` (gắn với `Contract` + công việc + khu vực). Trạng thái: `Dự thảo` / `Đang rà soát` / `Đã phê duyệt` / `Từ chối` / `Hết hạn`.
 
@@ -394,27 +460,28 @@ Hai workflow này viết chung một mục vì ngoại lệ Do Not Use là quy�
 | # | Từ → Sang | Actor | Điều kiện vào | Bằng chứng bắt buộc | Điều kiện ra / ghi chú |
 |---|---|---|---|---|---|
 | 7.1 | (mới) → `Dự thảo` | EPC (R — nộp) | SWMS nộp ≥7 ngày trước khi làm việc (`TIMEOUT_SWMS_SUBMIT` — VERIFIED) | SWMS + JSA (B6) + Method Statement chung (0100 §6.1 — sửa đổi theo Hazid lúc huy động + Hazcon) | Nộp muộn (<7 ngày) → hệ thống cờ đỏ; vẫn được rà soát nhưng phải có lý do + A1 chấp nhận bằng văn bản (không tự động cho qua). |
-| 7.2 | `Dự thảo` → `Đang rà soát` | Đầu mối rà soát theo `SWMS_APPROVER` (xem dưới) | Hồ sơ đầy đủ | — | Hạn rà soát `TIMEOUT_SWMS_REVIEW` (5 ngày làm việc — PROPOSED). Quá hạn → nhắc + leo thang A1 (tránh "ngâm" hồ sơ). |
-| 7.3 | `Đang rà soát` → `Đã phê duyệt` | Đầu mối phê duyệt theo `SWMS_APPROVER` | SWMS đáp ứng yêu cầu; JSA đã rà soát (B5); biện pháp kiểm soát đủ | Quyết định phê duyệt + phiên bản SWMS đã phê duyệt (có số phiên bản, ngày) | SWMS đã phê duyệt là điều kiện R3 của stage-gate (§3.2). Không có SWMS đã phê duyệt → không làm việc (khóa cứng). |
-| 7.4 | `Đang rà soát` → `Từ chối` | Đầu mối phê duyệt theo `SWMS_APPROVER` | SWMS chưa đủ (thiếu biện pháp kiểm soát, JSA chưa đạt, mâu thuẫn với HSE Plan) | Lý do từ chối từng mục | EPC sửa lại → tạo phiên bản mới (không sửa phiên bản bị từ chối). |
+| 7.2 | `Dự thảo` → `Đang rà soát` | EPC (rà soát kỹ thuật + HSE nội bộ) + A6/B-khu vực (kiểm tra tuân thủ hợp đồng + kiểm soát trọng yếu) | Hồ sơ đầy đủ | — | Hạn rà soát `TIMEOUT_SWMS_REVIEW` (5 ngày làm việc — PROPOSED). Quá hạn → nhắc + leo thang A1 (tránh "ngâm" hồ sơ). |
+| 7.3 | `Đang rà soát` → `Đã phê duyệt` | **EPC phê duyệt (Mode 2 — Q11)**; CĐT kiểm tra tuân thủ hợp đồng + tính đầy đủ của kiểm soát trọng yếu; **công việc đặc biệt: Owner hold point / HSE concurrence** (A1 hoặc người được ủy quyền) trước khi phê duyệt có hiệu lực | SWMS đáp ứng yêu cầu; JSA đã rà soát (B5); biện pháp kiểm soát đủ | Quyết định phê duyệt của EPC + xác nhận kiểm tra của CĐT + phiên bản SWMS đã phê duyệt (có số phiên bản, ngày) | SWMS đã phê duyệt là điều kiện R3 của stage-gate (§3.2) và G4-1 (§3.2.1). Không có SWMS đã phê duyệt → không làm việc (khóa cứng). Backend kiểm tra actor phê duyệt khớp `SWMS_APPROVER` (§0.2 nguyên tắc 7). |
+| 7.4 | `Đang rà soát` → `Từ chối` | EPC (từ chối phê duyệt) hoặc CĐT (yêu cầu sửa vì không tuân thủ hợp đồng / kiểm soát trọng yếu không đủ) | SWMS chưa đủ (thiếu biện pháp kiểm soát, JSA chưa đạt, mâu thuẫn với HSE Plan) | Lý do từ chối từng mục | EPC sửa lại → tạo phiên bản mới (không sửa phiên bản bị từ chối). |
 | 7.5 | `Đã phê duyệt` → `Hết hạn` | Hệ thống (tự động) | Hết phạm vi/thời gian áp dụng, hoặc HSE Plan/bridging document thay đổi (MoC §3.5) | — | SWMS hết hạn phải nộp lại trước khi làm việc tiếp. |
 | 7.6 | `Đã phê duyệt` → `Cần cập nhật (MoC)` | Hệ thống (khi MoC §3.5 được phê duyệt) | Có MoC ảnh hưởng tới SWMS | Liên kết MoC | Quay lại 7.1 với phiên bản mới. |
 
-**Tham số `SWMS_APPROVER` — hai phương án, thiết kế chạy được cả hai:**
+**Quy tắc vận hành theo `SWMS_APPROVER` = `EPC_Mode2` (Q11):**
 
-| Phương án | Đầu mối rà soát | Đầu mối phê duyệt | Hệ quả vận hành |
-|---|---|---|---|
-| **P-1 (0250 §8.3)** | Area Construction Manager (BQLDA) rà soát kỹ thuật thi công | Area Construction Manager phê duyệt | Nhanh về mặt thi công; IPMT chỉ nhận bản sao (I). Rủi ro: IPMT (đầu mối HSE của CĐT) không giữ quyền phê duyệt cuối. |
-| **P-2 (0004 §7)** | A6 + B-khu vực rà soát HSE | **IPMT phê duyệt** (đại diện CĐT) | CĐT giữ quyền phê duyệt cuối; chậm hơn nếu IPMT quá tải. |
-| **P-3 (đề xuất hòa giải — PROPOSED)** | Area Construction Manager rà soát kỹ thuật + A6/B-khu vực rà soát HSE (song song) | IPMT phê duyệt cuối (sau khi cả hai rà soát xong) | Chặt nhất, chậm nhất. Chỉ dùng nếu anh chốt P-3. |
+| Ai làm gì | Actor | Ghi chú |
+|---|---|---|
+| Rà soát kỹ thuật + HSE nội bộ SWMS | EPC | Theo luồng JSA/SWMS 8 bước (§3.7.1, B1–B6) |
+| Phê duyệt SWMS | **EPC (Mode 2)** | Phê duyệt có số phiên bản + ngày; là điều kiện R3/G4-1 |
+| Kiểm tra tuân thủ hợp đồng + tính đầy đủ của kiểm soát trọng yếu | CĐT — A6 + B-khu vực (R), A1 (A) | CĐT không phê duyệt thay EPC; CĐT yêu cầu sửa khi SWMS không tuân thủ hợp đồng hoặc kiểm soát trọng yếu không đủ |
+| Công việc đặc biệt (rủi ro cao / lần đầu / thay đổi lớn) | **Owner hold point / HSE concurrence** — A1 hoặc người được ủy quyền | SWMS chỉ có hiệu lực sau khi CĐT xác nhận hold point; danh mục "công việc đặc biệt" do A1 phê duyệt trước (PROPOSED — ghi vào HSE Plan) |
 
-> Thiết kế này **không chọn** P-1/P-2/P-3. App lưu `SWMS_APPROVER` là tham số; màn hình SWMS luôn hiển thị phương án đang áp dụng + cờ TO BE CONFIRMED cho tới khi anh chốt. Mọi quyết định phê duyệt SWMS đã thực hiện trước khi chốt đều phải ghi rõ phương án đã dùng (để truy vết).
+> Mọi quyết định phê duyệt SWMS đã thực hiện phải ghi rõ phương án đã dùng (để truy vết). Các phương án P-1 (Area Construction Manager phê duyệt), P-2 (IPMT phê duyệt), P-3 (cả hai tuần tự) đã thay thế ở V1.1.
 
 ### 3.8. (i) Luồng báo cáo & điều tra sự cố — 4h / 5d / 20d / 60d
 
 **Mục đích:** mọi sự cố, kể cả suýt xảy ra, đều được báo cáo đúng hạn, điều tra tới nguyên nhân gốc, và hành động khắc phục được theo dõi tới khi đóng.
 
-**Cơ sở VERIFIED (0120 §6 — lấy làm chuẩn):** thông báo ban đầu 4 giờ (sự cố lớn / tiềm năng cao); báo cáo tạm thời 5 ngày; báo cáo điều tra cuối cùng 20 ngày; hành động khắc phục bắt đầu + báo cáo tiến độ 60 ngày. **Mâu thuẫn đã biết:** 0250 §10 nói "mẫu báo cáo điều tra trong vòng 24h" — TO BE CONFIRMED là mẫu nào; tài liệu nền nhóm 6 nói "sơ bộ 24h, điều tra 7–14 ngày" — không khớp 0120, không dùng.
+**Cơ sở VERIFIED (0120 §6 — lấy làm chuẩn):** thông báo ban đầu 4 giờ (sự cố lớn / tiềm năng cao); báo cáo tạm thời 5 ngày; báo cáo điều tra cuối cùng 20 ngày; hành động khắc phục bắt đầu + báo cáo tiến độ 60 ngày. **Q12 đã chốt (OWNER DECISION V1.1): thông báo ngay; 4h thông báo ban đầu bằng văn bản cho sự cố lớn/tiềm năng cao (DEMO PARAMETER); 24h báo cáo sơ bộ nếu quy trình dự án yêu cầu; 5d/20d/60d theo NSRP-0120 (TO BE CONFIRMED trước vận hành).** **Mâu thuẫn đã biết:** 0250 §10 nói "mẫu báo cáo điều tra trong vòng 24h" — TO BE CONFIRMED là mẫu nào; tài liệu nền nhóm 6 nói "sơ bộ 24h, điều tra 7–14 ngày" — không khớp 0120, không dùng.
 
 **Thực thể:** `Incident` (gắn với `Contractor` + khu vực + PTW/NCR liên quan). Trạng thái: `Đã báo cáo` / `Đang điều tra` / `Chờ hành động khắc phục` / `Đã đóng` / `Quá hạn`.
 
@@ -520,23 +587,25 @@ Hai workflow này viết chung một mục vì ngoại lệ Do Not Use là quy�
 
 | Sự kiện | Sinh hồ sơ ở workflow | Đóng riêng |
 |---|---|---|
-| Phát hiện không phù hợp hệ thống | NCR (§3.3) | A4 đóng NCR (đề xuất Q3) |
+| Phát hiện không phù hợp hệ thống | NCR (§3.3) | A6 đóng NCR thông thường; A1 phê duyệt đóng NCR Major (`NCR_CLOSER` — Q3) |
 | Vi phạm hành vi cá nhân | Kỷ luật 0230 (luồng riêng) | EPC + Phòng Hành chính EPC |
 | Sự cố / suýt xảy ra | Incident (§3.8) | A2/A1 đóng sự cố khi CAPA đóng |
 | Thay đổi phạm vi/nhân sự/thiết bị | MoC (§3.5) | A1 phê duyệt; EPC thực hiện |
-| NCR Major lặp lại / không đóng | Tạm đình chỉ / Do Not Use (§3.6) | A1 quyết |
+| NCR Major lặp lại / không đóng | Tạm đình chỉ hợp đồng / Do Not Use (§3.6) | A1 quyết dừng phạm vi (an toàn); cấp có thẩm quyền hợp đồng / GĐDA quyết đình chỉ hợp đồng / Do Not Use (Q3, Q13) |
 | Vi phạm PTW | `Vi phạm` (§3.10) + NCR + kỷ luật | Đóng riêng từng hồ sơ |
 
 > **Chú thích đánh số:** nhiệm vụ giao đánh số workflow (a)–(k) theo thứ tự: (a) §3.1 Tiền kiểm · (b) §3.2 Stage-Gate · (c) §3.3 NCR/CAPA · (d) §3.4 Stop Work · (e) §3.5 MoC · (f)+(g) §3.6 Đánh giá cuối & Do Not Use · (h) §3.7 SWMS · (i) §3.8 Sự cố · (j) §3.9 Kiểm tra/audit 3 lớp · (k) §3.10 PTW. Mọi tham chiếu trong file này dùng số mục 3.x để tránh nhầm.
 
-### 4.4. Những gì file này KHÔNG quyết (để anh chốt — xem §1.3)
+### 4.4. Những gì file này CHƯA quyết (điểm mở thật — cập nhật V1.1)
 
-1. Q1 — Mode từng gói thầu (mặc định Mode 2).
-2. Q2 — Bộ tiêu chí tiền kiểm + thang điểm + ngưỡng (423-01 CHƯA đối chiếu bản chính thức).
-3. Q3 — Ai bấm "cho phép làm việc" (P-A/P-B/P-C — §3.2); ai đóng NCR (A4 — đề xuất); ai quyết ngoại lệ Do Not Use (A1 — mặc định đề xuất); đầu mối SWMS (P-1/P-2/P-3 — §3.7).
-4. Q5 — Thứ tự xây mới quy trình thiếu (0200V, 0002V, NCR/CAPA, bridging, đánh giá cuối, rút quân).
-5. Q6 — Ngưỡng KPI + tần suất audit + phân cấp NCR (Major/Minor/Observation — PROPOSED).
-6. Mọi tham số PROPOSED trong §1.1 (timeout NCR/CAPA, hiệu lực tiền kiểm, hạn HSEIP, v.v.) — giá trị mặc định chỉ là đề xuất, chưa phê duyệt.
+Q1/Q2/Q3/Q5/Q6/Q11/Q12 đã chốt ở V1.1 (xem §1.3) và không còn trong danh sách này. Chỉ còn các điểm owner chưa quyết hoặc chưa có trong 32 quyết định V1.1:
+
+1. `MOC_GDDA_THRESHOLD` — ngưỡng MoC vượt thẩm quyền A1 thì GĐDA đồng phê duyệt (PROPOSED, file 06 §3.5; **không nằm trong 32 quyết định OWNER DECISION V1.1**).
+2. Band milestones K-3 + các ngưỡng K-1..K-9 trong file 09 §8 (scorecard) — chờ quyết.
+3. Mọi tham số PROPOSED trong §1.1 (timeout NCR/CAPA, hiệu lực tiền kiểm, hạn HSEIP, v.v.) — giá trị mặc định chỉ là đề xuất, chưa phê duyệt.
+4. SLA vận hành thật (Q-KT1 — PENDING PROJECT APPROVAL; mục tiêu demo RPO ≤24h / RTO ≤4h / 99% đã chốt); mốc sự cố 5d/20d/60d theo NSRP-0120 (Q12 — TO BE CONFIRMED trước vận hành).
+5. Ngưỡng sẵn sàng ERW (Emergency Readiness Workspace — file 08 màn hình 15): không có quyết định owner nào đặt ngưỡng này — vẫn mở.
+6. Mẫu 423-01 (10 yếu tố IOGP 510) CHƯA đối chiếu bản chính thức — bộ tiêu chí tiền kiểm chi tiết vẫn cần đối chiếu trước khi dùng làm căn cứ chấm.
 
 ### 4.5. Nguồn trích dẫn chính (để đối chiếu)
 
@@ -555,3 +624,11 @@ Hai workflow này viết chung một mục vì ngoại lệ Do Not Use là quy�
 ---
 
 *Hết file 06. File đi kèm: `07-raci-role-permission-matrix.md` (RACI + Role Permission Matrix + Backup Matrix).*
+
+## Ghi chú phiên bản V1.1 — wave 2 (Worker G, 11/12/2026, hợp nhất theo OWNER DECISION V1.1)
+
+- **§0.4:** vòng đời chuyển sang cấp hợp đồng (`Contract.lifecycle_state`); CC 6 trạng thái (file 09 §3.5); scorecard 4 đầu ra (file 09 §3.3); không còn từ vựng 3 trạng thái CC hay thang hạng duy nhất.
+- **§1.3:** bảng quyết định viết lại theo giá trị V1.1 đã chốt (Q1/Q2/Q3/Q5/Q6/Q11/Q12); **§2:** Stage-Gate G0–G7 theo vòng đời hợp đồng (kèm ánh xạ IOGP GĐ1–GĐ8); **§3.2:** G3 qua `GateAssessment`/`GateItem` (R1–R14), `GATE_APPROVER` = P-A sửa đổi, thêm hết hiệu lực/tái đánh giá/hạn chế phạm vi/đình chỉ; **§3.2.1 (mới):** điều kiện bắt đầu từng công việc G4 (7 điều kiện khóa cứng).
+- **§3.1:** Q-KT7 (tiền kiểm hết hạn chặn thầu mới/huy động mới, không đình chỉ thi công); **§3.3:** `NCR_CLOSER` = `A6_thuong_A1_Major`; **§3.6.2:** Do Not Use/ngoại lệ do cấp có thẩm quyền hợp đồng / GĐDA quyết, đình chỉ là trạng thái hợp đồng; **§3.7:** `SWMS_APPROVER` = `EPC_Mode2` (P-1/P-2/P-3 đã thay thế); **§3.8:** mốc sự cố theo Q12; **§4.4:** chỉ còn điểm mở thật.
+- **M9 đã xử lý:** ngôn ngữ vòng đời/đình chỉ cấp pháp nhân đã xóa khỏi file này. **Backend:** quy tắc phê duyệt kiểm soát ở backend (§0.2 nguyên tắc 7), không chỉ UI.
+- Mọi giá trị trên lấy từ `owner-decision-v1.1-source.md` + `decision-register.md`; không bịa giá trị; không tuyên bố APPROVED/PRODUCTION READY.

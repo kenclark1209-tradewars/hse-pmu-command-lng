@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """Generate 08-wireframes.html for Contractor Command Center from 10-mock-data.json.
 All numbers are read from the JSON — nothing invented. Run: python3 gen_wireframes.py
+
+V1.1 wave 2 (11/12/2026): generator reads the NEW mock structure (contracts[] /
+contractRelationships[] / scorecardCompany[] — contractors[] is now legal entities only);
+a contractor VIEW is derived from contracts[] (see shared data). S11 rewritten to the
+4-output scorecard; G-1/G-2/G-3 deleted; CC-07 + CC-10 ineffective, CC-03 degraded;
+NTP-31 Do Not Use rests on prequal Không đạt (58) + Contractual Status.
 """
-import json, html, collections
+import json, html, collections, re
 
 D = json.load(open('10-mock-data.json'))
 C = D['contractors']
@@ -15,7 +21,7 @@ def badge(txt, kind=''):
 
 def lc_badge(s):
     m = {'Đang thi công':'ok','Tiền kiểm':'mut','Đang huy động':'warn','Đang rút quân':'warn',
-         'Tạm đình chỉ':'bad','Đã đóng hợp đồng':'mut'}
+         'Tạm đình chỉ':'bad','Đã đóng hợp đồng':'mut','Đã trao thầu':'mut'}
     return badge(s, m.get(s,''))
 def pq_badge(s):
     m = {'Đạt':'ok','Đạt có điều kiện (HSEIP)':'warn','Không đạt':'bad','Hết hạn':'bad'}
@@ -54,6 +60,7 @@ a{color:#60A5FA}
 .topbar h1{font-size:20px;color:#f4b63a}
 .topbar p{color:#a9c3d1;font-size:13px}
 .assump{background:#7a1f1f;color:#fff;padding:8px 20px;font-weight:bold;font-size:14px;text-align:center}
+.demo-wm{position:fixed;top:70px;right:16px;z-index:200;background:#7f1d1d;color:#fff;border:2px solid #ff6b6b;border-radius:6px;padding:6px 12px;font-weight:bold;font-size:14px;letter-spacing:1px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
 .layout{display:flex;align-items:flex-start}
 nav.side{width:250px;flex:0 0 250px;background:#0a1a2b;min-height:100vh;padding:14px 10px;position:sticky;top:0}
 nav.side h2{font-size:12px;color:#a9c3d1;text-transform:uppercase;letter-spacing:1px;margin:6px 8px 10px}
@@ -126,19 +133,99 @@ footer{color:#a9c3d1;font-size:13px;padding:20px;text-align:center}
  table{font-size:13px}
  th,td{padding:6px 7px}
 }
+.spaces{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#0a1a2b;border-bottom:1px solid #1d3a52;padding:8px 20px;font-size:13px}
+.spaces .sp{background:#102b40;border:1px solid #1d3a52;border-radius:20px;padding:5px 12px;color:#f3f1ea}
+.spaces .sp.on{background:#f4b63a;color:#081622;font-weight:bold;border-color:#f4b63a}
+.spaces .sp-title{color:#a9c3d1;font-weight:bold}
+.spaces .sp-note{color:#a9c3d1}
+.ver{background:#12351f;border-bottom:1px solid #4ade80;color:#d9f7e3;padding:8px 20px;font-size:13px}
+.verdetails{background:#0d1f31;border-bottom:1px solid #1d3a52;padding:10px 20px;font-size:13px;color:#f3f1ea}
+.verdetails summary{cursor:pointer;font-weight:bold;color:#4ade80}
+.verdetails ul{margin:8px 0 0 20px}
+.verdetails li{margin-bottom:4px}
+.tiers{background:#102b40;border:1px solid #60A5FA;border-radius:8px;padding:8px 12px;margin-bottom:14px;font-size:13px;color:#a9c3d1}
+.tiers b{color:#60A5FA}
+.lang{position:absolute;top:12px;right:16px;display:flex;border:1px solid #f4b63a;border-radius:6px;overflow:hidden}
+.lang button{background:none;border:none;color:#f4b63a;padding:6px 12px;cursor:pointer;font-weight:bold;font-size:13px}
+.lang button.on{background:#f4b63a;color:#081622}
+.grp{margin-bottom:4px}
+.grp button.grphdr{display:block;width:100%;text-align:left;background:#0d1f31;border:1px solid #1d3a52;color:#f3f1ea;padding:9px 10px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:bold}
+.grp button.grphdr:hover{background:#102335}
+.grp button.grphdr .cnt{float:right;color:#60A5FA;font-size:12px;font-weight:normal}
+.grp .grpitems{display:none;padding:4px 0 4px 10px}
+.grp.open .grpitems{display:block}
+.grp .grpitems button{font-size:13px;padding:7px 9px}
+.homebtn{margin-bottom:8px}
+.hpdetail{background:#0d1f31;border:1px solid #f4b63a;border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.hpdetail h3{color:#f4b63a;font-size:15px;margin-bottom:6px}
+.wgcard{background:#102b40;border:1px solid #1d3a52;border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.wgcard h4{color:#f3f1ea;font-size:14px;margin-bottom:4px}
+.wgcard p{font-size:13px;color:#a9c3d1;margin-bottom:8px}
+@media(max-width:900px){ .lang{position:static;margin-top:8px} .spaces{padding:8px 12px} }
 """
 
-# ---------- shared data ----------
+# ---------- shared data (V1.1 wave 2) ----------
+# contractors[] trong mock V1.1 chỉ còn là pháp nhân thuần — mọi trường vận hành
+# (zone/headcountPeak/lifecycle/stageGate/scorecard/suspended/doNotUse/prequalification)
+# đã chuyển sang contracts[] / prequalifications[] / scorecardCompany[].
+# VIEW dưới đây dẫn xuất từ contracts[] để wireframe hiển thị đúng mà không bịa số.
 K = D['kpis']; LAG = K['lagging']; LEAD = K['leading']
+CONTRACTS = D['contracts']
+RELS = D['contractRelationships']
+PQ_BY = {p['contractorId']: p for p in D['prequalifications']}
+SC_BY = {x['contractorId']: x['scorecard'] for x in D['scorecardCompany']}
+KIDS_BY = {}
+for _r in RELS:
+    if _r['status'] == 'Đã phê duyệt':
+        KIDS_BY.setdefault(_r['parentContractorId'], []).append(_r['subcontractorId'])
+
+def _main_contract(cid):
+    xs = [c for c in CONTRACTS if c['contractorId'] == cid]
+    xs.sort(key=lambda c: (c.get('awardedDate') or '', c['id']))
+    return xs[0] if xs else None
+
+VIEW = []
+for _c in C:
+    _cs = [x for x in CONTRACTS if x['contractorId'] == _c['id']]
+    _main = _main_contract(_c['id'])
+    _sc = SC_BY.get(_c['id'])
+    _pq = PQ_BY.get(_c['id'], {'status': '—', 'score': '—'})
+    VIEW.append({
+        'id': _c['id'], 'type': _c.get('type', ''), 'name': _c['name'],
+        'contactName': _c.get('contactName', ''), 'contactEmail': _c.get('contactEmail', ''),
+        'package': _main['package'] if _main else '—',
+        'zones': sorted({_x['zone'] for _x in _cs}),
+        'modes': sorted({_x['mode'] for _x in _cs}),
+        'lifecycle': _main['lifecycleState'] if _main else '—',
+        'stageGate': _main['stageGateState'] if _main else '—',
+        'suspended': any(_x['lifecycleState'] == 'Tạm đình chỉ' for _x in _cs),
+        'prequalification': _pq,
+        'headcountPeak': sum(_x['headcountPeak'] for _x in _cs),
+        'ptwOpen': sum(_x['ptwOpen'] for _x in _cs),
+        'ptwOverdue': sum(_x['ptwOverdue'] for _x in _cs),
+        'ncrOpen': sum(_x['ncrOpen'] for _x in _cs),
+        'ncrMajorOpen': sum(_x['ncrMajorOpen'] for _x in _cs),
+        'recordableIncidentsYTD': sum(_x['recordableIncidentsYTD'] for _x in _cs),
+        'scorecard': _sc,
+        'doNotUse': bool(_sc and _sc.get('contractualStatus') == 'Do Not Use'),
+        'contracts': [_x['id'] for _x in _cs],
+        'kids': KIDS_BY.get(_c['id'], []),
+    })
+VIEW_BY = {v['id']: v for v in VIEW}
 ZONE_NAMES = {'Z1':'Cảng & công trình biển','Z2':'Kho chứa & tái hóa khí LNG','Z3':'Khối nhà máy điện',
               'Z4':'Hạ tầng / bãi tập kết / văn phòng','Z5':'Khu lưu trú & cộng đồng'}
 ZONE_ROWS = []
 for z in ['Z1','Z2','Z3','Z4','Z5']:
-    xs = [x for x in C if x['zone'] == z]
-    ZONE_ROWS.append((z, ZONE_NAMES[z], len(xs), sum(x['headcountPeak'] for x in xs),
+    xs = [x for x in CONTRACTS if x['zone'] == z]
+    ZONE_ROWS.append((z, ZONE_NAMES[z], len({x['contractorId'] for x in xs}), sum(x['headcountPeak'] for x in xs),
                       sum(x['ptwOpen'] for x in xs), sum(x['ptwOverdue'] for x in xs),
                       sum(x['ncrOpen'] for x in xs)))
-LC = collections.Counter(x['lifecycle'] for x in C)
+LC = collections.Counter(x['lifecycleState'] for x in CONTRACTS)
+LC_ORDER = ['Đang thi công','Đang huy động','Đã trao thầu','Đang rút quân','Tạm đình chỉ','Đã đóng hợp đồng']
+LC_LINE = 'Hợp đồng: ' + ' · '.join(f"{k} {LC.get(k, 0)}" for k in LC_ORDER)
+CC_OK = [c for c in D['criticalControls'] if c['status'] == 'Hieu luc']
+CC_BAD = [c for c in D['criticalControls'] if c['status'] == 'Mat hieu luc']
+CC_DEG = [c for c in D['criticalControls'] if c['status'] == 'Suy giam']
 
 def note(fr, actor):
     return (f'<div class="note"><b>Ghi chú thiết kế:</b> {fr} · Actor chính: {actor}. '
@@ -146,20 +233,62 @@ def note(fr, actor):
             '(snapshot tháng T18, Giai đoạn 2 cao điểm) — chưa phải dữ liệu thật.</div>')
 
 def contractor_rows(sort_key=None):
-    rows = sorted(C, key=lambda x: x['id'])
+    rows = sorted(VIEW, key=lambda x: x['id'])
     out = []
     for x in rows:
+        pr = (x['scorecard'] or {}).get('performanceRating') or {}
+        grade = pr.get('grade', '—')
+        score = pr.get('score')
         hl = ' class="hl"' if x['id'] == 'EPC-02' else (' class="hl2"' if x['suspended'] or x['doNotUse'] else '')
-        out.append(f"<tr{hl}><td><b>{x['id']}</b></td><td>{esc(x['name'])}</td><td>{x['zone']}</td>"
-                   f"<td>{x['mode']}</td><td>{lc_badge(x['lifecycle'])}</td>"
+        out.append(f"<tr{hl}><td><b>{x['id']}</b></td><td>{esc(x['name'])}</td><td>{', '.join(x['zones'])}</td>"
+                   f"<td>{', '.join(x['modes'])}</td><td>{lc_badge(x['lifecycle'])}</td>"
                    f"<td>{pq_badge(x['prequalification']['status'])} {x['prequalification']['score']}</td>"
                    f"<td>{gate_badge(x['stageGate'])}</td><td>{x['headcountPeak']}</td>"
                    f"<td>{x['ptwOpen']} ({x['ptwOverdue']} quá hạn)</td><td>{x['ncrOpen']} ({x['ncrMajorOpen']} Major)</td>"
-                   f"<td>{grade_badge(x['scorecard']['grade'])} {fmt_num(x['scorecard']['score']) if x['scorecard']['score'] else '—'}"
-                   f"{' <span class=bd bad>KHÓA CỨNG G-1</span>' if x['scorecard']['hardGateLocked'] else ''}"
+                   f"<td>{grade_badge(grade)} {fmt_num(score) if score else 'CHỜ TÍNH LẠI'}"
                    f"{' <span class=bd bad>Do Not Use</span>' if x['doNotUse'] else ''}"
                    f"{' <span class=bd bad>Tạm đình chỉ</span>' if x['suspended'] else ''}</td></tr>")
     return '\n'.join(out)
+
+# ---------- Home V1.1: 4 persona (theo prototype V6.0) ----------
+HOME_WG = {
+ "shift": ("🌅","Bắt đầu ca làm việc","START, JSA, họp SIMOPS 07:00 — kiểm tra trước khi vào việc.","s5","Mở SIMOPS / PTW →"),
+ "find": ("🔍","Tìm quy trình & tra cứu","Tra cứu tài liệu HSE, yêu cầu & ngưỡng (Requirement Register).","s10","Mở Tài liệu & Tuân thủ →"),
+ "org": ("🧑‍🤝‍🧑","Sơ đồ tổ chức & nhân sự","Ban HSSE 12 người (V4-A), 5 khu vực Z1–Z5, tải công việc từng vai trò. Sơ đồ tổ chức xem trong app V6.0 (chờ quyết Q1: cây ngang vs 5 thẻ).","s13","Xem nhân sự & tải công việc →"),
+ "train": ("🎓","Đào tạo & năng lực","Ma trận đào tạo 2.987 lao động, chứng chỉ, lao động mới <6 tháng.","s9","Mở Đào tạo →"),
+}
+HOME_PERSONAS = [
+ ("leader","👔","Trưởng ban / Quản lý","Quyết định, ngoại lệ, toàn cảnh",["org","find","shift","train"],
+  ["Quyết ngoại lệ Do Not Use — NTP-31 (tiền kiểm Không đạt 58 + Contractual Status Do Not Use) — cấp có thẩm quyền hợp đồng/GĐDA (A6 đánh giá, A1 cho ý kiến HSE — Q3), bằng văn bản.",
+   "Rà soát Stop Work SW-014 (mở từ 10/12 10:30) — quá 24h/lần: gia hạn / đình chỉ phạm vi / leo thang (E3).",
+   "Duyệt báo cáo tháng + KPI (TRIR 0,25 vượt mục tiêu 0,18 PROPOSED) — chỉ đọc bản tổng hợp, không đối chiếu tay."]),
+ ("field","🦺","Kỹ sư HSE hiện trường","Bắt đầu ca, kiểm tra, tra cứu nhanh",["shift","find","train","org"],
+  ["Xác minh lại CC-07 sau khắc phục (LOTO điện tạm Z2) — cùng A6 xác nhận để CC-07 trở lại Hiệu lực và xét lại Operating Eligibility (hết Tạm dừng có điều kiện điện tạm Z2).",
+   "Theo dõi SW-014 (đang dừng, Z2) — rà soát 24h/lần; chỉ A1/A2 được gỡ.",
+   "Chứng kiến việc rủi ro cao Z2: thử áp (PTW-1048 quá hạn) + cẩu lớn 250T (CC-04)."]),
+ ("learner","🎓","Người học / Tra cứu","Học theo module, tìm quy trình",["train","find","org","shift"],
+  ["Xử lý W-0005 (NTP-07): chứng chỉ làm việc trên cao HẾT HẠN 05/12 — giữ ở cổng + đào tạo lại.",
+   "Xử lý W-0008 (EPC-04): chưa induction — không cấp thẻ ID.",
+   "Rà soát kế hoạch hỗ trợ HSE cho 412 lao động mới <6 tháng (G10)."]),
+ ("guest","👁️","Lãnh đạo / Khách tham quan","Tổng quan, tổ chức, ngân sách",["org","find","train","shift"],[]),
+]
+HOME_TABS = '\n'.join(
+    f"<button class=\"{'active' if i==0 else ''}\" onclick=\"roleTab('p-{pid}',this)\">{icon} {name}</button>"
+    for i,(pid,icon,name,_,_,_) in enumerate(HOME_PERSONAS))
+_Q1_BANNER = """<div class="alert blue"><b>⚠ Sơ đồ tổ chức — CHỜ QUYẾT Q1 (không tự chọn phe):</b> bản local hiện tại của Sơ đồ B đã là <b>5 thẻ theo khu vực (Z1–Z5)</b>, trong khi hướng V6.0 yêu cầu “giữ cây ngang theo yêu cầu đã duyệt”. Prototype V6.0 vẽ <b>cây ngang</b> theo brief và gắn banner cảnh báo mâu thuẫn; 5 khu vực Z1–Z5 vẫn hiển thị đầy đủ. Wireframe này <b>không vẽ lại</b> sơ đồ tổ chức — xem sơ đồ trong app V6.0; bảng tải công việc V4-A ở nhóm Trưởng ban/Quản lý giữ nguyên.</div>"""
+def _home_pane(pid, icon, name, desc, order, tasks):
+    cards = '\n'.join(
+        f"<div class=\"wgcard\"><h4>{HOME_WG[k][0]} {HOME_WG[k][1]}</h4><p>{HOME_WG[k][2]}</p>"
+        f"<button class=\"btn\" onclick=\"goScreen('{HOME_WG[k][3]}')\">{HOME_WG[k][4]}</button></div>"
+        for k in order)
+    if tasks:
+        t = '\n'.join(f"<li>{x}</li>" for x in tasks)
+        body = f"<h4>Việc cần làm hôm nay — top 3 (chi tiết đầy đủ ở màn hình 13)</h4><ul class=\"tight\">{t}</ul><button class=\"btn\" onclick=\"goScreen('s13')\">Mở My Work Dashboard →</button>"
+    else:
+        body = ("<p><b>Vai trò chỉ xem</b> — không có việc cần làm trực tiếp trong hệ thống. Xem toàn cảnh ở nhóm Trưởng ban/Quản lý; xem ngân sách/tổ chức trong app V6.0.</p>" + _Q1_BANNER)
+    return (f"<div class=\"rolepane\" id=\"p-{pid}\"><div class=\"card\"><h3>{icon} {name}</h3><p>{desc} — thứ tự các nhóm công việc dưới đây đổi theo vai trò (theo prototype V6.0); không giấu nội dung nào.</p>"
+            f"<div class=\"grid2\">{cards}</div>{body}</div></div>")
+HOME_OTHER_PANES = '\n'.join(_home_pane(*p) for p in HOME_PERSONAS[1:])
 
 # ---------- S1 Executive ----------
 zone_tbl = '\n'.join(
@@ -167,19 +296,27 @@ zone_tbl = '\n'.join(
     for z, n, cnt, hc, p, o, nc in ZONE_ROWS)
 S1 = f"""
 <section class="screen active" id="s1">
-<h2>1 · Executive Contractor Command Center</h2>
-<p class="sub">Dashboard điều hành ngày cho A1 / A2 — toàn cảnh 45 nhà thầu · Snapshot tháng T18 (Giai đoạn 2, cao điểm) · GIẢ ĐỊNH</p>
-<div class="alert red"><b>🔴 CẢNH BÁO ĐỎ — KHÔNG ĐƯỢC CHE BẰNG KPI XANH:</b> 01 kiểm soát trọng yếu <b>CC-07 (LOTO điện tạm Z2, EPC-02) MẤT HIỆU LỰC</b> từ 10/12 — 2/5 khóa LOTO không có thẻ, 01 mạch chưa cô lập nhưng đã cấp PTW điện.
-Stop Work <b>SW-014</b> đang dừng (B1, 10/12 10:30). TRIR <b>0,25</b> vượt mục tiêu đề xuất 0,18 (PROPOSED, chờ phê duyệt). NCR Major quá hạn: <b>4</b> (ngưỡng leo thang PROPOSED: 0).</div>
+<h2>1 · Trang chủ — Trung tâm điều hành theo vai trò</h2>
+<p class="sub">Trang chủ Contractor Command Center — chọn vai trò để xem đúng việc của mình (chỉ đổi thứ tự ưu tiên hiển thị, không giấu nội dung nào — theo prototype V6.0) · Persona mặc định: Trưởng ban / Quản lý — mặc định thiết kế theo prototype V6.0 (không phải giá trị owner decision; câu hỏi Q6 V6.0 không thuộc 32 quyết định OWNER DECISION V1.1) · Snapshot tháng T18 (GĐ2 cao điểm) · GIẢ ĐỊNH</p>
+<div class="roletabs">
+{HOME_TABS}
+</div>
+<div class="hpdetail" id="homePanel"><h3>📌 Panel chi tiết — Quyết định đang chờ (A1 / A2)</h3>
+<p class="small">Bấm “Chi tiết …” trong cảnh báo đỏ ở nhóm Trưởng ban/Quản lý để xem chi tiết từng mục tại đây (master-detail) — không cần rời trang chủ.</p>
+<ul class="tight"><li><b>A1:</b> Ngoại lệ Do Not Use — NTP-31 (tiền kiểm Không đạt 58 + Contractual Status Do Not Use).</li><li><b>A1:</b> Rà soát Stop Work SW-014 quá 24h/lần.</li><li><b>A2:</b> Điều tra INC-038 (RWDC, 02/12) và INC-040 (MTC, 06/12) — báo cáo cuối hạn 20 ngày.</li></ul></div>
+<div class="rolepane active" id="p-leader">
+<p class="small">Nhóm <b>Trưởng ban / Quản lý</b> — toàn cảnh điều hành ngày cho A1 / A2 (nội dung dashboard điều hành đầy đủ bên dưới; các nhóm vai trò khác xem tab tương ứng).</p>
+<div class="alert red"><b>🔴 CẢNH BÁO ĐỎ — KHÔNG ĐƯỢC CHE BẰNG KPI XANH:</b> 02 kiểm soát trọng yếu <b>MẤT HIỆU LỰC</b> — <b>CC-07 (LOTO điện tạm Z2, EPC-02)</b> từ 10/12 — 2/5 khóa LOTO không có thẻ, 01 mạch chưa cô lập nhưng đã cấp PTW điện · <b>CC-10 (giám sát khí dễ cháy Z3, EPC-03)</b> từ 09/12 — 01 máy đo khí hết hạn hiệu chuẩn 02/12, dừng hàn cắt Z3.
+Stop Work <b>SW-014</b> đang dừng (B1, 10/12 10:30). TRIR <b>0,25</b> vượt mục tiêu đề xuất 0,18 (PROPOSED, chờ phê duyệt). NCR Major quá hạn: <b>4</b> (ngưỡng leo thang PROPOSED: 0).<br><button class="btn" onclick="homeDetail('cc07')">Chi tiết CC-07</button> <button class="btn" onclick="homeDetail('sw014')">Chi tiết SW-014</button> <button class="btn" onclick="homeDetail('trir')">Chi tiết TRIR</button> <button class="btn" onclick="homeDetail('ncr')">Chi tiết NCR quá hạn</button></div>
 <div class="kpis">
-<div class="kpi"><div class="v">45</div><div class="l">Nhà thầu (5 EPC + 40 NTP)</div><div class="s">Đang thi công 34 · Đang huy động 3 · Tiền kiểm 3 · Đang rút quân 2 · Tạm đình chỉ 2 · Đã đóng 1</div></div>
+<div class="kpi"><div class="v">45</div><div class="l">Nhà thầu (5 EPC + 40 NTP)</div><div class="s">{LC_LINE}</div></div>
 <div class="kpi"><div class="v">3.000</div><div class="l">Lao động cao điểm (GIẢ ĐỊNH)</div><div class="s">Hiện diện 2.987 · Đã induction 2.961 (99,1%)</div></div>
 <div class="kpi"><div class="v red">0,25</div><div class="l">TRIR YTD (FAT 0 · LTI 2 · MTC 3 · RWDC 1)</div><div class="s">Mục tiêu 0,18 — PROPOSED, chờ phê duyệt · 4.800.000 giờ YTD</div></div>
 <div class="kpi"><div class="v">0,0833</div><div class="l">LTIR YTD</div><div class="s">Mục tiêu LTIR 0,10 — PROPOSED, chờ phê duyệt</div></div>
 <div class="kpi"><div class="v amber">85 / 7</div><div class="l">PTW đang mở / quá hạn</div><div class="s">Vi phạm PTW YTD: 9 · PTW-1050 bị chặn: SWMS chưa phê duyệt</div></div>
 <div class="kpi"><div class="v amber">23 / 5 / 4</div><div class="l">NCR mở / Major mở / quá hạn</div><div class="s">Minor 12 · Observation 6 · % NCR đóng đúng hạn 76%</div></div>
 <div class="kpi"><div class="v red">1</div><div class="l">Stop Work đang dừng (SW-014)</div><div class="s">EPC-02 · Z2 · LOTO điện tạm · Chỉ A1/A2 được gỡ</div></div>
-<div class="kpi"><div class="v red">1</div><div class="l">Critical Control mất hiệu lực (CC-07)</div><div class="s">CC-10 suy giảm (cần theo dõi) · 10/12 hiệu lực</div></div>
+<div class="kpi"><div class="v red">{len(CC_BAD)}</div><div class="l">Critical Control mất hiệu lực (CC-07 + CC-10)</div><div class="s">CC-03 suy giảm · {len(CC_OK)}/12 hiệu lực</div></div>
 </div>
 <div class="grid2">
 <div class="card"><h3>Bản đồ 5 khu vực — trạng thái theo khu (GIẢ ĐỊNH)</h3>
@@ -202,11 +339,11 @@ Stop Work <b>SW-014</b> đang dừng (B1, 10/12 10:30). TRIR <b>0,25</b> vượt
 <div class="grid2">
 <div class="card"><h3>Quyết định đang chờ (A1 / A2) — có hạn xử lý</h3>
 <ul class="tight">
-<li><b>A1:</b> Ngoại lệ Do Not Use — NTP-31 (hạng D, điểm 52) · quyết cuối A1 + Giám đốc Dự án, bằng văn bản.</li>
+<li><b>A1:</b> Ngoại lệ Do Not Use — NTP-31 (tiền kiểm Không đạt 58 + Contractual Status Do Not Use) · cấp có thẩm quyền hợp đồng/GĐDA quyết (A6 đánh giá, A1 cho ý kiến HSE — Q3), bằng văn bản.</li>
 <li><b>A1:</b> Rà soát Stop Work SW-014 quá 24h/lần (mở từ 10/12 10:30) — gia hạn / đình chỉ phạm vi / leo thang.</li>
 <li><b>A2:</b> Điều tra INC-038 (RWDC, 02/12) và INC-040 (MTC, 06/12) — báo cáo cuối hạn 20 ngày (0120 §6).</li>
 <li><b>A2:</b> Quyết cho phép làm việc — NTP-33 / NTP-34 (Đang huy động, Stage-Gate “Chưa đủ điều kiện”).</li>
-<li><b>A1:</b> Phê duyệt ngoại lệ Stage-Gate “Đạt có điều kiện” (nếu có) — chỉ A1, theo P-A (chờ Q3 chốt).</li>
+<li><b>A1:</b> Phê duyệt ngoại lệ Stage-Gate “Đạt có điều kiện” (nếu có) — chỉ A1, theo P-A sửa đổi (Q3 đã chốt: A1 chỉ cho phép có điều kiện với mục không trọng yếu, khắc phục được sau).</li>
 </ul>
 <button class="btn">Mở My Work Dashboard →</button></div>
 <div class="card"><h3>Workload Ban HSSE V4-A — sau công cụ (file 12, ASSUMPTION)</h3>
@@ -221,7 +358,9 @@ Stop Work <b>SW-014</b> đang dừng (B1, 10/12 10:30). TRIR <b>0,25</b> vượt
 </table>
 <p class="small">Stress test S2 (thiếu người hiện trường: 148,8% → 141,0%) KHÔNG được công cụ giải quyết — xem file 12 §5.2.</p></div>
 </div>
-{note('FR-1.1 → FR-1.7 (dashboard điều hành, quyết định chờ, cảnh báo đỏ, workload, xem tổng hợp cho GĐDA).', 'A1, A2; A10 vận hành dữ liệu')}
+</div>
+{HOME_OTHER_PANES}
+{note('FR-1.1 → FR-1.7 (dashboard điều hành, quyết định chờ, cảnh báo đỏ, workload, xem tổng hợp cho GĐDA). Trang chủ V1.1: 4 persona theo prototype V6.0 + drill-down/tab/master-detail/panel — nội dung dashboard gốc giữ nguyên trong nhóm Trưởng ban/Quản lý.', 'A1, A2; A10 vận hành dữ liệu')}
 </section>
 """
 
@@ -245,7 +384,7 @@ S2 = f"""
 <li>27/11/2026 — DA-022: sa thải ngay 01 thợ điện (23 lỗi nghiêm trọng — tháo thẻ lockout không phép, 0230 Phụ lục 1).</li>
 <li>08/12/2026 — MOC-009 đề xuất: thay HSSE Manager EPC-02 — <b>Đang đánh giá</b> (chưa phê duyệt thì nhân sự chủ chốt không được đổi).</li>
 <li>10/12/2026 — CC-07 mất hiệu lực · NCR-118 (Major) mở · SW-014 dừng việc (B1, 10:30) · INC-042 suýt xảy ra (rò rỉ khí gas nhỏ) đang điều tra.</li>
-<li>Tháng T18 — Scorecard: điểm 84,95, hạng theo điểm B → <b>hiển thị C (khóa cứng G-1)</b> + cờ đỏ CRITICAL CONTROL INEFFECTIVE.</li>
+<li>Tháng T18 — Scorecard 4 đầu ra (file 09 §3.3): Performance Rating <b>C 62,5</b> (nhóm 0/100/75/75/100, trọng số 30/25/15/15/15) · Critical Control Status: hiệu lực 4, mất hiệu lực [CC-07] · Operating Eligibility: <b>Tạm dừng có điều kiện</b> (điện tạm Z2 — SW-014) · Contractual Status: Bình thường + yêu cầu HSEIP (hạng C 1 kỳ) · TRIR 0,34 / LTIR 0,17 / 1.176.471 giờ.</li>
 </ul></div>
 {note('FR-2.1 → FR-2.7 (hồ sơ 360°, cây thầu phụ, lịch sử, cảnh báo hết hạn, xuất báo cáo).', 'A6 (sở hữu hồ sơ), A2, A10; EPC cập nhật hồ sơ của mình qua Portal')}
 </section>
@@ -270,13 +409,13 @@ pq_rows = '\n'.join(
     f"<td>{x['prequalification']['score']}</td><td>{pq_badge(x['prequalification']['status'])}</td>"
     f"<td>{'HSEIP — phải đóng đủ điều kiện trước khi xét thầu tiếp (hạn tối đa 90 ngày — PROPOSED)' if 'có điều kiện' in x['prequalification']['status'] else ('—' if x['prequalification']['status']=='Đạt' else ('Phải tái thẩm định trước khi tiếp tục (tiền kiểm hết hạn)' if x['prequalification']['status']=='Hết hạn' else 'Không được mời thầu mới; phản hồi lý do cho nhà thầu (IOGP 423 GĐ2)'))}</td>"
     f"<td>{'A6 chấm · A1 quyết' if x['prequalification']['status']!='Đạt' else 'A6'}</td></tr>"
-    for x in sorted(C, key=lambda x: x['id']))
+    for x in sorted(VIEW, key=lambda x: x['id']))  # VIEW: prequalification dẫn xuất từ prequalifications[] (V1.1 wave 2)
 S3 = f"""
 <section class="screen" id="s3">
 <h2>3 · Prequalification, Tender Assessment &amp; Contractual Obligations</h2>
-<p class="sub">HSE là điều kiện loại (gate) trong đấu thầu — không phải “điểm cộng” · Bộ tiêu chí Q2 CHƯA CHỐT · GIẢ ĐỊNH</p>
+<p class="sub">HSE là điều kiện loại (gate) trong đấu thầu — không phải “điểm cộng” · Bộ tiêu chí Q2 đã chốt khung 5 thành phần (tiêu chí bắt buộc/điều kiện loại trừ PENDING PROJECT APPROVAL) · GIẢ ĐỊNH</p>
 <div class="alert amber"><b>⚠ BỘ TIÊU CHÍ CHƯA ĐƯỢC PHÊ DUYỆT (Q2):</b> Mẫu 423-01 dưới đây là dự thảo (10 yếu tố IOGP 510, thang A–D 10/6/3/0, trọng số Cao nhân đôi — nguồn thứ cấp, CHƯA đối chiếu bản chính thức).
-Cho tới khi Q2 chốt, hệ thống <b>chỉ cho phép nhập tiêu chí ở trạng thái PROPOSED và không dùng để chặn hay loại nhà thầu</b> (FR-3.1). Điểm tiền kiểm trong bảng kết quả là GIẢ ĐỊNH từ file mẫu.</div>
+Q2 đã chốt khung 5 thành phần; tiêu chí bắt buộc/điều kiện loại trừ vẫn PENDING PROJECT APPROVAL — cho tới khi chốt, hệ thống <b>chỉ cho phép nhập tiêu chí ở trạng thái PROPOSED và không dùng để chặn hay loại nhà thầu</b> (FR-3.1). Điểm tiền kiểm trong bảng kết quả là GIẢ ĐỊNH từ file mẫu.</div>
 <div class="card"><h3>Bảng chấm điểm 423-01 — dự thảo (PROPOSED, chờ Q2)</h3>
 <div class="tblwrap"><table><tr><th>#</th><th>Yếu tố năng lực HSE (IOGP 510)</th><th>Trọng số</th><th>Thang điểm</th></tr>
 {crit_rows}</table></div>
@@ -300,7 +439,7 @@ Cho tới khi Q2 chốt, hệ thống <b>chỉ cho phép nhập tiêu chí ở t
 R_ITEMS = [
  ("R1","HSSE Plan + Policy đã phê duyệt (nộp trong 30 ngày sau trao thầu — 0250 §8.7)","A6 nội dung + A10 hồ sơ", True),
  ("R2","Sơ đồ tổ chức HSSE đã phê duyệt + niêm yết công khai (0250 §8.1)","A2", True),
- ("R3","SWMS đã phê duyệt (≥7 ngày trước làm việc — 0250 §8.3)","Theo §3.8 (đầu mối TO BE CONFIRMED)", True),
+ ("R3","SWMS đã phê duyệt (≥7 ngày trước làm việc — 0250 §8.3)","EPC phê duyệt (SWMS_APPROVER = EPC_Mode2 — Q11 đã chốt)", True),
  ("R4","JSA đã rà soát (luồng 8 bước 0100 §7)","B-khu vực", True),
  ("R5","Bảo hiểm: bồi thường lao động, y tế gồm sơ tán khẩn cấp, xe/cơ giới/bên thứ ba (0250 §5.8)","A10 hồ sơ + A1 xác nhận", True),
  ("R6","Nhân sự HSE chủ chốt đã xác minh đúng cam kết thầu — tỉ lệ 1:50/ca (0250 §5.6)","A2 + A9", True),
@@ -329,8 +468,8 @@ S4 = f"""
 <section class="screen" id="s4">
 <h2>4 · Mobilization &amp; Readiness Stage-Gate</h2>
 <p class="sub">Cổng kiểm soát duy nhất trước khi làm việc — khóa cứng, không đủ thì không vào công trường · GIẢ ĐỊNH</p>
-<div class="alert amber"><b>⚠ AI BẤM “CHO PHÉP LÀM VIỆC” — THAM SỐ CHỜ Q3 (CHƯA CHỐT):</b> Phương án mặc định trình bày là <b>P-A (đề xuất)</b>: A2 quyết trường hợp thông thường (“Đủ điều kiện”); A1 quyết trường hợp “Đạt có điều kiện”.
-P-B (A1 mọi trường hợp) và P-C (A4 — không khuyến nghị) xem file 06 §3.2. App lưu người bấm là tham số <code>GATE_APPROVER</code> — đổi tham số không đổi code workflow.
+<div class="alert amber"><b>⚠ AI BẤM “CHO PHÉP LÀM VIỆC” — P-A SỬA ĐỔI (Q3 ĐÃ CHỐT):</b> A2 quyết trường hợp thông thường (“Đủ điều kiện”); A1 chỉ cho phép có điều kiện với mục không trọng yếu, khắc phục được sau.
+App lưu người bấm là tham số <code>GATE_APPROVER</code> — đổi tham số không đổi code workflow.
 <b>5 mục KHÔNG BAO GIỜ được “có điều kiện”:</b> R1 (HSSE Plan), R3 (SWMS), R6 (nhân sự HSE 1:50), R7 (induction/thẻ ID), R12 (HSEIP).</div>
 <div class="roletabs">
 <button class="active" onclick="gateTab('g-epc02',this)">EPC-02 — Đạt có điều kiện</button>
@@ -368,7 +507,7 @@ S5 = f"""
 <section class="screen" id="s5">
 <h2>5 · Control of Work, PTW, SIMOPS &amp; Interface Management</h2>
 <p class="sub">Chủ đầu tư KIỂM CHỨNG hệ thống cấp phép — KHÔNG cấp PTW thường quy thay EPC (BRS X1) · GIẢ ĐỊNH</p>
-<div class="alert red"><b>🔴 7 PTW QUÁ HẠN</b> (trên 85 đang mở — 8,2%, vượt ngưỡng cảnh báo PROPOSED 5%): PTW-1043, PTW-1044, PTW-1045, PTW-1046, PTW-1047, PTW-1048, PTW-1049.
+<div class="alert red"><b>🔴 7 PTW QUÁ HẠN</b> (trên 85 đang mở — 8,2%, vượt ngưỡng cảnh báo PROPOSED 5%): PTW-1043, PTW-1044, PTW-1045, PTW-1046, PTW-1047, PTW-1048, PTW-TX-017.
 <b>PTW-1050 (EPC-02, hàn cắt) bị chặn:</b> SWMS-EPC02-141 chưa phê duyệt — hệ thống PHẢI chặn cấp PTW (quy tắc khóa cứng). Vi phạm PTW YTD: 9.</div>
 <div class="kpis">
 <div class="kpi"><div class="v">85</div><div class="l">PTW đang mở</div><div class="s">Tổng từ bảng nhà thầu: khớp 85</div></div>
@@ -415,13 +554,13 @@ S6 = f"""
 <p class="sub">Hiệu lực của TỪNG biện pháp kiểm soát trọng yếu — một biện pháp mất hiệu lực thì báo ngay, dù KPI tổng thể vẫn đẹp (P7/P8) · GIẢ ĐỊNH</p>
 <div class="alert red"><b>🔴 CC-07 MẤT HIỆU LỰC — Cô lập năng lượng (LOTO), hệ thống điện tạm Z2 (EPC-02)</b><br>
 Bằng chứng (kiểm tra lấy mẫu 10/12, B1): 2/5 khóa LOTO không có thẻ, 01 mạch chưa cô lập nhưng đã cấp PTW điện — vi phạm kiểm soát trọng yếu.<br>
-Hệ quả: Scorecard EPC-02 bị <b>khóa cứng tối đa hạng C (G-1)</b> + cờ đỏ CRITICAL CONTROL INEFFECTIVE · NCR-118 (Major) mở · Stop Work SW-014 đang dừng.
-Khóa chỉ gỡ khi CC-07 chuyển sang “Hiệu lực” sau khi được xác minh lại bởi B1/B2/B3 + A6 xác nhận.</div>
+Hệ quả (4 đầu ra, file 09 §3.3): Performance Rating C 62,5 · Critical Control Status: mất hiệu lực [CC-07] · Operating Eligibility: Tạm dừng có điều kiện (điện tạm Z2 — SW-014) · NCR-118 (Major) mở · Stop Work SW-014 đang dừng.
+Trạng thái trở lại bình thường chỉ khi CC-07 được xác minh lại “Hiệu lực” (B1/B2/B3 + A6 xác nhận) và Operating Eligibility được xét lại.</div>
 <div class="kpis">
-<div class="kpi"><div class="v">12</div><div class="l">Critical Control theo dõi</div><div class="s">10 hiệu lực · 1 mất hiệu lực · 1 suy giảm</div></div>
-<div class="kpi"><div class="v red">1</div><div class="l">Mất hiệu lực (CC-07)</div><div class="s">EPC-02 · Z2 · từ 10/12/2026</div></div>
-<div class="kpi"><div class="v amber">1</div><div class="l">Suy giảm, cần theo dõi (CC-10)</div><div class="s">01 máy đo khí hết hạn hiệu chuẩn 02/12 — khắc phục trong 7 ngày</div></div>
-<div class="kpi"><div class="v green">10</div><div class="l">Hiệu lực</div><div class="s">Kiểm chứng lần cuối 04–10/12/2026</div></div>
+<div class="kpi"><div class="v">12</div><div class="l">Critical Control theo dõi</div><div class="s">{len(CC_OK)} hiệu lực · {len(CC_BAD)} mất hiệu lực · {len(CC_DEG)} suy giảm</div></div>
+<div class="kpi"><div class="v red">{len(CC_BAD)}</div><div class="l">Mất hiệu lực (CC-07 + CC-10)</div><div class="s">EPC-02 · Z2 · từ 10/12/2026 · EPC-03 · Z3 · từ 09/12/2026 — dừng hàn cắt Z3</div></div>
+<div class="kpi"><div class="v amber">{len(CC_DEG)}</div><div class="l">Suy giảm, cần theo dõi (CC-03)</div><div class="s">Hệ thống chống rơi Z3: dây cứu sinh dự phòng mòn — biện pháp bù trừ đang hiệu lực, tối đa 7 ngày</div></div>
+<div class="kpi"><div class="v green">{len(CC_OK)}</div><div class="l">Hiệu lực</div><div class="s">Kiểm chứng lần cuối 04–10/12/2026</div></div>
 </div>
 <div class="card"><h3>Danh sách Critical Control theo trạng thái hiệu lực</h3>
 <div class="tblwrap"><table><tr><th>Mã</th><th>Biện pháp kiểm soát trọng yếu</th><th>Nhà thầu</th><th>Khu</th><th>Trạng thái</th><th>Kiểm chứng lần cuối</th><th>Bằng chứng / ghi chú</th></tr>
@@ -493,7 +632,7 @@ S8 = f"""
 <p class="sub">BỐN luồng tách bạch — không trộn: (i) NCR hệ thống/CAPA · (ii) vi phạm hành vi/kỷ luật · (iii) sự cố/điều tra · (iv) chế tài cấp nhà thầu · GIẢ ĐỊNH</p>
 <div class="card"><h3>Mốc thời gian sự cố — NSRP-0120 §6 (VERIFIED, lấy 0120 làm chuẩn)</h3>
 <div class="steps"><span class="st on">Thông báo ban đầu — 4 giờ</span><span class="arr">→</span><span class="st">Báo cáo tạm thời — 5 ngày</span><span class="arr">→</span><span class="st">Báo cáo cuối cùng — 20 ngày</span><span class="arr">→</span><span class="st">Bắt đầu khắc phục + báo cáo tiến độ — 60 ngày</span></div>
-<p class="small">Mốc 24h trong 0250 §10 mâu thuẫn với 0120 — ghi TO BE CONFIRMED, không dùng làm timeout hệ thống. Báo cáo cho bên cho vay: tạm thời 5 ngày / tiến độ 60 ngày (0120 §6).</p></div>
+<p class="small">Mốc 24h trong 0250 §10 đã chốt theo Q12: báo cáo sơ bộ 24h nếu quy trình dự án yêu cầu; 5d/20d/60d theo NSRP-0120 — TO BE CONFIRMED trước khi vận hành. Báo cáo cho bên cho vay: tạm thời 5 ngày / tiến độ 60 ngày (0120 §6).</p></div>
 <div class="kpis">
 <div class="kpi"><div class="v">6</div><div class="l">Sự cố ghi nhận YTD (FAT 0 · LTI 2 · MTC 3 · RWDC 1)</div><div class="s">+ 2 suýt xảy ra đang điều tra (INC-041, INC-042) · Sơ cứu YTD 58 · Suýt xảy ra YTD 47</div></div>
 <div class="kpi"><div class="v amber">23</div><div class="l">NCR mở (Major 5 · Minor 12 · Observation 6)</div><div class="s">Quá hạn 4 · % NCR đóng đúng hạn 76% (ngưỡng 90% PROPOSED)</div></div>
@@ -608,45 +747,66 @@ DOC-007 (HSSE Plan NTP-14) tạm đình chỉ — không được dùng để hu
 def fmt_num(v):
     return str(v).replace('.', ',') if isinstance(v, float) else str(v)
 
-# ---------- S11 Scorecard ----------
+# ---------- S11 Scorecard (V1.1 wave 2: 4 đầu ra — G-1/G-2/G-3 đã xóa) ----------
+def _cc_txt(sc):
+    cc = (sc or {}).get('criticalControlStatus') or {}
+    eff, deg = cc.get('effective', 0), cc.get('degraded', 0)
+    ineff = cc.get('ineffective') or []
+    if not eff and not deg and not ineff and not cc.get('unverified') and not cc.get('pendingReverification') and not cc.get('expired'):
+        return '—'
+    t = f"Hiệu lực {eff} · Suy giảm {deg}"
+    if ineff:
+        t += f" · Mất hiệu lực [{', '.join(ineff)}]"
+    return t
+
+def _pr_cell(sc):
+    pr = (sc or {}).get('performanceRating') or {}
+    g = pr.get('grade', '—')
+    score = pr.get('score')
+    if g == 'CHỜ TÍNH LẠI' or score is None:
+        return 'CHỜ TÍNH LẠI'
+    return f"{grade_badge(g)} {fmt_num(score)}"
+
+_N_COMPUTED = sum(1 for v in VIEW if ((v['scorecard'] or {}).get('performanceRating') or {}).get('grade') not in (None, 'CHỜ TÍNH LẠI'))
+_SC_SORTED = sorted(VIEW, key=lambda v: (0 if ((v['scorecard'] or {}).get('performanceRating') or {}).get('grade') not in (None, 'CHỜ TÍNH LẠI') else 1, v['id']))
 sc_rows = '\n'.join(
-    f"<tr{' class=\"hl\"' if x['id']=='EPC-02' else (' class=\"hl2\"' if x['scorecard']['grade']=='D' else '')}>"
-    f"<td><b>{x['id']}</b></td><td>{esc(x['name'])}</td><td>{fmt_num(x['scorecard']['score']) if x['scorecard']['score'] else '—'}</td>"
-    f"<td>{'B (theo điểm)' if x['id']=='EPC-02' else grade_badge(x['scorecard']['grade'])}</td>"
-    f"<td>{'C — khóa cứng G-1' if x['scorecard']['hardGateLocked'] else grade_badge(x['scorecard']['grade'])}</td>"
-    f"<td>{'<span class=bd bad>🔴 CRITICAL CONTROL INEFFECTIVE (CC-07)</span>' if x['scorecard']['hardGateLocked'] else ('<span class=bd bad>Do Not Use</span>' if x['doNotUse'] else ('<span class=bd bad>Tạm đình chỉ (G-3)</span>' if x['suspended'] else '—'))}</td></tr>"
-    for x in sorted(C, key=lambda x: x['scorecard']['score'], reverse=True))
+    f"<tr{' class=\"hl\"' if x['id']=='EPC-02' else (' class=\"hl2\"' if x['doNotUse'] else '')}>"
+    f"<td><b>{x['id']}</b></td><td>{esc(x['name'])}</td><td>{_pr_cell(x['scorecard'])}</td>"
+    f"<td>{_cc_txt(x['scorecard'])}</td>"
+    f"<td>{(x['scorecard'] or {}).get('operatingEligibility', '—')}"
+    f"{('<br><span class=small>' + esc((x['scorecard'] or {}).get('operatingEligibilityScope') or '') + '</span>') if (x['scorecard'] or {}).get('operatingEligibilityScope') else ''}</td>"
+    f"<td>{('<span class=bd bad>Do Not Use</span>') if x['doNotUse'] else esc((x['scorecard'] or {}).get('contractualStatus', '—'))}"
+    f"{('<br><span class=small>' + esc((x['scorecard'] or {}).get('contractualNote') or '') + '</span>') if (x['scorecard'] or {}).get('contractualNote') else ''}</td></tr>"
+    for x in _SC_SORTED)
 S11 = f"""
 <section class="screen" id="s11">
 <h2>11 · Contractor Performance Scorecard</h2>
-<p class="sub">Thẻ điểm theo nhà thầu, theo tháng — lưu lịch sử để dùng cho lần thầu sau (IOGP 423 GĐ8) · GIẢ ĐỊNH</p>
-<div class="alert red"><b>🔴 VÍ DỤ CHẶN CỨNG — EPC-02 (tháng T18, GIẢ ĐỊNH):</b><br>
-Điểm tổng <b>84,95</b> (file 10-mock-data.json) → hạng theo điểm <b>B (Tốt)</b>. Nhưng CC-07 “Cô lập năng lượng (LOTO) — hệ thống điện tạm Z2” có trạng thái <b>Mất hiệu lực</b> tại thời điểm chốt.<br>
-Áp dụng <b>G-1</b>: hạng tối đa = C → hạng sau chặn = <b>MIN(B, C) = C (Cần cải thiện)</b> + cờ đỏ <b>CRITICAL CONTROL INEFFECTIVE</b>.
-Điểm 84,95 vẫn được ghi (để thấy nhà thầu làm tốt ở các mặt khác), nhưng <b>hạng hiển thị là C và mọi quyết định dùng hạng (thầu sau, thưởng/phạt, Do Not Use) đều dùng hạng C, không dùng điểm 84,95</b>.
-Cờ đỏ đi kèm mọi bản in/xuất scorecard bị chặn — không được xuất scorecard bị chặn mà giấu cờ.<br>
-<span class="small">Đối chiếu file 09 §3.3: điểm thành phần (Lagging 72 · Leading 85 · Assurance 92 · Compliance 88 · Training 94 → tổng 84,95) — khớp điểm tổng 84,95 trong file JSON (đã đối chiếu chéo 11/12).</span></div>
-<div class="grid3">
-<div class="card"><h3>G-1 · Kiểm soát trọng yếu (chặn cứng)</h3><p>Có ≥01 CriticalControl “Mất hiệu lực” → khóa hạng tối đa <b>C</b>, bất kể điểm. Gỡ khóa chỉ khi CC được xác minh lại “Hiệu lực” (B1/B2/B3 + A6 xác nhận).</p></div>
-<div class="card"><h3>G-2 · Tử vong (chặn cứng)</h3><p>Có Incident FAT trong kỳ → khóa hạng tối đa <b>D (Không đạt)</b>, bất kể điểm + xem xét Do Not Use. Hiện tại: FAT = 0 nên G-2 chưa kích hoạt với nhà thầu nào.</p></div>
-<div class="card"><h3>G-3 · Đình chỉ (chặn cứng)</h3><p>Cờ “Tạm đình chỉ” đang hiệu lực → khóa hạng tối đa <b>C</b> tới khi gỡ bằng văn bản. Hiện tại: <b>NTP-14</b> (điểm 64, hạng C) + <b>NTP-27</b> (điểm 65, hạng C) — cả 2 đều Tạm đình chỉ.</p></div>
+<p class="sub">Thẻ điểm theo nhà thầu, theo tháng — 4 đầu ra riêng biệt (file 09 §3.3), lưu lịch sử để dùng cho lần thầu sau (IOGP 423 GĐ8) · GIẢ ĐỊNH</p>
+<div class="alert red"><b>🔴 VÍ DỤ 4 ĐẦU RA — EPC-02 (tháng T18, GIẢ ĐỊNH, đã tính lại theo band V1.1):</b><br>
+<b>Performance Rating: C 62,5</b> (nhóm điểm: kiểm soát trọng yếu 0 · bảo đảm 100 · kiểm soát công việc/SIMOPS 75 · NCR/CAPA 75 · năng lực/hợp đồng 100; trọng số 30/25/15/15/15) · <b>Critical Control Status:</b> hiệu lực 4, mất hiệu lực [CC-07] · <b>Operating Eligibility: Tạm dừng có điều kiện</b> (điện tạm Z2 — SW-014) · <b>Contractual Status: Bình thường</b> + yêu cầu HSEIP (hạng C 1 kỳ).<br>
+Lagging hiển thị riêng cùng mẫu số giờ (không chấm vào hạng): TRIR <b>0,34</b> / LTIR <b>0,17</b> / 1.176.471 giờ (1 LTI + 1 MTC, GIẢ ĐỊNH).<br>
+<span class="small">G-1/G-2/G-3 đã xóa ở V1.1 — không còn khóa hạng. Điểm cũ 84,95 (nội suy tuyến tính V1.0) đã hết hiệu lực; chỉ EPC-02 đã tính lại, 44 nhà thầu còn lại CHỜ TÍNH LẠI theo band điểm V1.1 (file 09 §3.2).</span></div>
+<div class="grid2">
+<div class="card"><h3>1 · Performance Rating</h3><p>Band điểm minh bạch theo 5 nhóm (b); trọng số demo 30/25/15/15/15; không 100 điểm khi thiếu dữ liệu (N/A). Hạng (PROPOSED): A ≥ 90 · B ≥ 75 · C ≥ 60 · D &lt; 60; band mốc K-3 vẫn mở (file 09 §8).</p></div>
+<div class="card"><h3>2 · Critical Control Status</h3><p>6 trạng thái CC (file 09 §3.5): Chưa xác minh / Có hiệu lực / Suy giảm / Mất hiệu lực / Chờ xác minh lại / Hết hiệu lực. <b>Suy giảm KHÔNG phải ngoại lệ cho điều kiện an toàn bắt buộc.</b> Mất hiệu lực → xét lại Operating Eligibility.</p></div>
+<div class="card"><h3>3 · Operating Eligibility</h3><p>Được phép làm việc / Tạm dừng có điều kiện (ghi rõ phạm vi) / Tạm đình chỉ toàn bộ / Không được xét thầu mới. Hiện tại: 41 được phép · 2 tạm dừng có điều kiện (EPC-02 điện tạm Z2, EPC-03 hàn cắt Z3) · 1 tạm đình chỉ toàn bộ (NTP-14) · 1 không được xét thầu mới (NTP-31).</p></div>
+<div class="card"><h3>4 · Contractual Status</h3><p>Bình thường / HSEIP / Do Not Use. Do Not Use do cấp có thẩm quyền hợp đồng/GĐDA quyết (A6 đánh giá, A1 cho ý kiến HSE — Q3), không quyết bằng hạng tự động. Hiện tại: 44 Bình thường · 1 Do Not Use (NTP-31).</p></div>
 </div>
-<div class="card"><h3>Thành phần &amp; trọng số (tham số — PROPOSED, chờ phê duyệt)</h3>
-<table><tr><th>Thành phần</th><th>Đo bằng KPI</th><th>Trọng số</th><th>Trần khi vi phạm</th></tr>
-<tr><td>Lagging (kết quả)</td><td>TRIR, LTIR, sơ cứu, TNGT</td><td>25</td><td>TRIR vượt mục tiêu → tối đa 40/100</td></tr>
-<tr><td>Leading (quá trình)</td><td>Near miss, % START, điểm JSA</td><td>25</td><td>0 near miss trong 4 tuần + việc rủi ro cao → tối đa 50/100</td></tr>
-<tr><td>Assurance (bảo đảm)</td><td>% Verification, % Monitoring, % Audit đúng hạn</td><td>20</td><td>—</td></tr>
-<tr><td>Compliance (tuân thủ)</td><td>% NCR đóng đúng hạn, NCR Major quá hạn, vi phạm PTW</td><td>15</td><td>NCR Major quá hạn &gt; 0 → tối đa 30/100</td></tr>
-<tr><td>Training (năng lực)</td><td>% Induction, % Chứng chỉ</td><td>15</td><td>% Induction &lt; 100% → tối đa 50/100</td></tr>
+<div class="card"><h3>Thành phần &amp; trọng số (DEMO PARAMETER — (b), trọng số 30/25/15/15/15)</h3>
+<table><tr><th>Nhóm điểm (b)</th><th>Trường Scorecard</th><th>Trọng số</th><th>Ghi chú</th></tr>
+<tr><td>Critical Control Performance</td><td><code>score_cc_performance</code></td><td>30%</td><td>CC-07 mất hiệu lực → nhóm 0 (EPC-02)</td></tr>
+<tr><td>Verification, Monitoring &amp; Assurance</td><td><code>score_assurance</code></td><td>25%</td><td>—</td></tr>
+<tr><td>Control of Work &amp; SIMOPS</td><td><code>score_cow</code></td><td>15%</td><td>—</td></tr>
+<tr><td>NCR/CAPA &amp; Corrective Action Effectiveness</td><td><code>score_corrective_action</code></td><td>15%</td><td>—</td></tr>
+<tr><td>Competency, Training &amp; Contractual Compliance</td><td><code>score_competency</code></td><td>15%</td><td>—</td></tr>
 </table>
-<p class="small">Điểm tổng = Σ(điểm thành phần × trọng số)/100 · Tổng trọng số phải = 100. Hạng theo điểm (PROPOSED): A ≥ 90 · B ≥ 75 · C ≥ 60 · D &lt; 60.
-Quy tắc 2 kỳ liên tiếp: C 2 kỳ → hạ 1 hạng trong hồ sơ năng lực + HSEIP mới · A 2 kỳ → nâng hạng năng lực · D 1 kỳ → đình chỉ xét thầu mới ngay.
-Do Not Use: hạng D 2 kỳ liên tiếp HOẶC FAT trong kỳ HOẶC TRIR lăn 12 tháng &gt; 0,50 (PROPOSED) + NCR Major quá hạn &gt; 0 — quyết cuối A1 + Giám đốc Dự án, bằng văn bản.</p></div>
-<div class="card"><h3>Thẻ điểm tháng T18 — 45 nhà thầu (sắp theo điểm giảm dần)</h3>
-<p class="small">Hạng A: 4 · B: 26 · C: 11 · D: 1 (NTP-31) · Chưa chấm: 3 (NTP-38/39/40 — đang Tiền kiểm)</p>
-<div class="tblwrap"><table><tr><th>Mã</th><th>Nhà thầu</th><th>Điểm tổng</th><th>Hạng theo điểm</th><th>Hạng sau chặn</th><th>Cờ / khóa</th></tr>
+<p class="small">Điểm tổng = Σ(điểm nhóm × trọng số). Band điểm minh bạch theo file 09 §3.2; không 100 điểm khi thiếu dữ liệu (N/A).
+Quy tắc 2 kỳ liên tiếp: C 2 kỳ → HSEIP mới · A 2 kỳ → nâng hạng năng lực. Do Not Use: A6 đánh giá, A1 cho ý kiến HSE, cấp có thẩm quyền hợp đồng/GĐDA quyết (Q3) — không quyết bằng hạng tự động.</p></div>
+<div class="card"><h3>Thẻ điểm tháng T18 — 45 nhà thầu (đã tính lại trước, rồi theo mã)</h3>
+<p class="small">Đã tính lại theo band V1.1: {_N_COMPUTED} (EPC-02 — C 62,5) · CHỜ TÍNH LẠI: {len(VIEW) - _N_COMPUTED} (điểm cũ nội suy tuyến tính V1.0 đã hết hiệu lực)</p>
+<div class="tblwrap"><table><tr><th>Mã</th><th>Nhà thầu</th><th>Performance Rating</th><th>Critical Control Status</th><th>Operating Eligibility</th><th>Contractual Status</th></tr>
 {sc_rows}</table></div></div>
-{note('FR-11.x (scorecard theo tháng, trọng số, quy tắc chặn cứng G-1/G-2/G-3, nâng/hạ hạng, Do Not Use, lưu lịch sử cho lần thầu sau).', 'A6 (thẻ điểm); A1 (quyết Do Not Use / ngoại lệ); A10 (dữ liệu)')}
+{note('FR-11.x (scorecard 4 đầu ra theo tháng — file 09 §3.3; trọng số demo 30/25/15/15/15; Do Not Use theo Q3; lưu lịch sử cho lần thầu sau).', 'A6 (thẻ điểm); cấp có thẩm quyền hợp đồng/GĐDA (quyết Do Not Use / ngoại lệ); A10 (dữ liệu)')}
 </section>
 """
 
@@ -677,22 +837,22 @@ MOC-009 (thay HSSE Manager EPC-02) đang đánh giá — nhân sự chủ chốt
 </table>
 <p class="small">Trạng thái từng mục D1–D6 là cấu trúc wireframe — dữ liệu mẫu chỉ cho biết NTP-36/NTP-37 đang ở trạng thái “Đang rút quân”, 0 NCR/PTW mở.</p></div>
 <div class="card"><h3>Close-out &amp; Do Not Use — NTP-31 (đã đóng hợp đồng)</h3>
-<p><b>NTP-31 — Vận chuyển biển &amp; Sà lan:</b> tiền kiểm <b>Không đạt (58 điểm)</b> · Scorecard hạng <b>D (52 điểm)</b> · vòng đời <b>Đã đóng hợp đồng</b>.</p>
-<p><span class="bd bad">⛔ DO NOT USE</span> — bị khóa khỏi danh sách mời thầu cho tới khi có quyết định gỡ bằng văn bản của cùng cấp đã quyết (A1 + Giám đốc Dự án).</p>
+<p><b>NTP-31 — Vận chuyển biển &amp; Sà lan:</b> tiền kiểm <b>Không đạt (58 điểm)</b> · Contractual Status: <b>Do Not Use</b> · Operating Eligibility: Không được xét thầu mới · Performance Rating: CHỜ TÍNH LẠI (điểm cũ D/52 theo nội suy V1.0 đã hết hiệu lực — quyết Do Not Use dựa trên tiền kiểm Không đạt + quyết định theo thẩm quyền hợp đồng, không dựa trên hạng cũ) · vòng đời <b>Đã đóng hợp đồng</b>.</p>
+<p><span class="bd bad">⛔ DO NOT USE</span> — bị khóa khỏi danh sách mời thầu cho tới khi có quyết định gỡ bằng văn bản của cùng cấp đã quyết (cấp có thẩm quyền hợp đồng/GĐDA — Q3).</p>
 <p><b>Đánh giá cuối hợp đồng:</b> hồ sơ hiệu quả + xếp hạng được lưu — nhà thầu tệ không thể quay lại bằng hồ sơ trắng (F4).</p>
-<p><b>Ngoại lệ Do Not Use:</b> chỉ A1 + Giám đốc Dự án được quyết, từng trường hợp, có lý do bằng văn bản + điều kiện khắc phục + thời hạn; người không có quyền bấm ngoại lệ phải bị hệ thống chặn.</p>
-<button class="btn danger">Đề xuất Do Not Use — chỉ A1 + GĐDA</button> <button class="btn ghost">Xem hồ sơ đóng hợp đồng NTP-31</button></div>
+<p><b>Ngoại lệ Do Not Use:</b> chỉ cấp có thẩm quyền hợp đồng/GĐDA được quyết (A6 đánh giá, A1 cho ý kiến HSE — Q3), từng trường hợp, có lý do bằng văn bản + điều kiện khắc phục + thời hạn; người không có quyền bấm ngoại lệ phải bị hệ thống chặn.</p>
+<button class="btn danger">Đề xuất Do Not Use — chỉ cấp có thẩm quyền hợp đồng/GĐDA (Q3)</button> <button class="btn ghost">Xem hồ sơ đóng hợp đồng NTP-31</button></div>
 </div>
-{note('FR-12.x (MoC nhà thầu, checklist rút quân, đánh giá cuối hợp đồng, xếp hạng lại, Do Not Use + ngoại lệ).', 'A3 (MoC kỹ thuật); A6 (đánh giá cuối, Do Not Use); A1 + Giám đốc Dự án (quyết Do Not Use / ngoại lệ)')}
+{note('FR-12.x (MoC nhà thầu, checklist rút quân, đánh giá cuối hợp đồng, xếp hạng lại, Do Not Use + ngoại lệ).', 'A3 (MoC kỹ thuật); A6 (đánh giá cuối, Do Not Use); cấp có thẩm quyền hợp đồng/GĐDA (quyết Do Not Use / ngoại lệ — Q3)')}
 </section>
 """
 
 # ---------- S13 My Work ----------
 ROLES = [
  ("A1","Trưởng ban HSE — Nguyễn Bá Thắng","48% → 45%","Quyết định + ngoại lệ (không thấy dữ liệu thô)",
-  ["Quyết ngoại lệ Do Not Use — NTP-31 (hạng D, 52 điểm) — cùng Giám đốc Dự án, bằng văn bản.",
+  ["Quyết ngoại lệ Do Not Use — NTP-31 (tiền kiểm Không đạt 58 + Contractual Status Do Not Use) — cấp có thẩm quyền hợp đồng/GĐDA (A6 đánh giá, A1 cho ý kiến HSE — Q3), bằng văn bản.",
    "Rà soát Stop Work SW-014 (mở từ 10/12 10:30) — quá 24h/lần: gia hạn / đình chỉ phạm vi / leo thang (E3).",
-   "Quyết ngoại lệ Stage-Gate “Đạt có điều kiện” nếu A2 trình lên (P-A, chờ Q3 chốt).",
+   "Quyết ngoại lệ Stage-Gate “Đạt có điều kiện” nếu A2 trình lên (P-A sửa đổi, Q3 đã chốt: A1 chỉ cho phép có điều kiện với mục không trọng yếu, khắc phục được sau).",
    "Duyệt báo cáo tháng + KPI (TRIR 0,25 vượt mục tiêu 0,18 PROPOSED) — chỉ đọc bản tổng hợp, không đối chiếu tay.",
    "Giao diện lãnh đạo EPC-02 về CC-07 mất hiệu lực + SW-014."]),
  ("A2","Phó Trưởng ban — Lê Văn Hùng (GIẢ ĐỊNH)","89% → 82%","Điều hành ngày — nút thắt vận hành; B1 là Phó ban thay thế",
@@ -709,8 +869,8 @@ ROLES = [
    "Cập nhật Interface Register: IF-02 xung đột Z2 (CC-07 / SW-014)."]),
  ("A6","System & Assurance Lead — Hoàng Thị Lan (GIẢ ĐỊNH)","84% → 69%","Tiền kiểm, audit, NCR/CAPA hệ thống, thẻ điểm",
   ["Theo dõi NCR-118 (Major, CC-07) + NCR-112 (Major, quá hạn 7 ngày) — leo thang E3, báo A1.",
-   "Xác nhận gỡ khóa G-1 cho EPC-02 chỉ sau khi CC-07 được B1 xác minh lại “Hiệu lực”.",
-   "Chốt scorecard tháng T18 (45 nhà thầu) — kiểm tra cờ G-1/G-2/G-3 trước khi xếp hạng.",
+   "Xác nhận CC-07 trở lại “Hiệu lực” sau khi B1 xác minh lại — khi đó Operating Eligibility EPC-02 được xét lại (hết Tạm dừng có điều kiện điện tạm Z2).",
+   "Chốt scorecard tháng T18 (45 nhà thầu) — 1 hợp đồng đã tính lại (EPC-02, C 62,5), 44 CHỜ TÍNH LẠI theo band V1.1.",
    "Rà soát DUP-001 (giờ làm việc trùng EPC-03/NTP-01, tuần 49/2026) cùng A10.",
    "Chuẩn bị audit EPC-03 (12/12) — không tự audit quy trình do chính mình xây."]),
  ("A9","Đào tạo & Năng lực — Vũ Thanh Sơn (GIẢ ĐỊNH)","88% → 66%","Ma trận đào tạo 2.987 lao động — tự cập nhật từ dữ liệu huy động",
@@ -726,7 +886,7 @@ ROLES = [
    "Quản trị NCR/CAPA dữ liệu: 23 NCR mở (4 quá hạn) — nhắc quá hạn tự động.",
    "60 giao dịch/tuần — ngưỡng >100 giao dịch/tuần trong 2 tuần liên tiếp → DCC BQLDA hỗ trợ (v4-review §10.2)."]),
  ("B1","Trưởng khu LNG — Bùi Văn Nam (GIẢ ĐỊNH) · Z2 + Z4 Bắc","~99% → ~94% (nhóm B1/B2/B3)","Hiện trường — Phó ban thay thế được chỉ định",
-  ["Xác minh lại CC-07 sau khắc phục (LOTO điện tạm Z2) — cùng A6 xác nhận để gỡ khóa G-1.",
+  ["Xác minh lại CC-07 sau khắc phục (LOTO điện tạm Z2) — cùng A6 xác nhận để CC-07 trở lại Hiệu lực và xét lại Operating Eligibility (hết Tạm dừng có điều kiện điện tạm Z2).",
    "Theo dõi SW-014 (đang dừng, Z2) — rà soát 24h/lần; chỉ A1/A2 được gỡ.",
    "Chứng kiến việc rủi ro cao Z2: thử áp (PTW-1048 quá hạn) + cẩu lớn 250T (CC-04).",
    "Xác minh khắc phục NCR-118 (LOTO) + NCR-112 (SWMS cẩu lớn) tại hiện trường.",
@@ -766,7 +926,7 @@ Bạn <b>KHÔNG</b> thấy: đánh giá nội bộ của chủ đầu tư về m
 <div class="kpis">
 <div class="kpi"><div class="v">22 / 3</div><div class="l">PTW của EPC-02 đang mở / quá hạn</div><div class="s">PTW-1050 bị chặn: SWMS chưa phê duyệt</div></div>
 <div class="kpi"><div class="v">6</div><div class="l">NCR mở của EPC-02 (Major 2)</div><div class="s">NCR-118 (Major, CC-07) · NCR-112 (Major, quá hạn 7 ngày)</div></div>
-<div class="kpi"><div class="v red">C</div><div class="l">Hạng scorecard tháng T18 (khóa G-1)</div><div class="s">Điểm 84,95 → hạng theo điểm B → hiển thị C vì CC-07</div></div>
+<div class="kpi"><div class="v red">C 62,5</div><div class="l">Performance Rating tháng T18 (4 đầu ra)</div><div class="s">Critical Control Status: mất hiệu lực [CC-07] · Eligibility: Tạm dừng có điều kiện (điện tạm Z2)</div></div>
 <div class="kpi"><div class="v red">1</div><div class="l">Stop Work đang dừng (SW-014)</div><div class="s">LOTO điện tạm Z2 — khắc phục rồi chờ B1 xác minh lại</div></div>
 </div>
 <div class="grid2">
@@ -797,20 +957,115 @@ Bạn <b>KHÔNG</b> thấy: đánh giá nội bộ của chủ đầu tư về m
 </section>
 """
 
-# ---------- JS + assembly ----------
-NAV = [
- ("s1","1 · Executive Command Center"),("s2","2 · Passport 360°"),("s3","3 · Prequalification & Tender"),
- ("s4","4 · Mobilization Stage-Gate"),("s5","5 · Control of Work / PTW / SIMOPS"),("s6","6 · Critical Control Verification"),
- ("s7","7 · Verification / Monitoring / Audit"),("s8","8 · Incident / NCR / CAPA / Stop Work"),
- ("s9","9 · Training / Manpower / Equipment"),("s10","10 · Document Control & Legal"),
- ("s11","11 · Performance Scorecard"),("s12","12 · MoC / Demob / Close-out"),
- ("s13","13 · My Work Dashboard"),("s14","14 · Contractor Portal (EPC)"),
-]
-nav_html = '\n'.join(f"<button class=\"{'active' if i==0 else ''}\" onclick=\"showScreen('{sid}',this)\"><span class=\"n\">{i+1:02d}</span>{label.split('·',1)[1].strip() if '·' in label else label}</button>" for i,(sid,label) in enumerate(NAV))
-SCREENS = {'s1':S1,'s2':S2,'s3':S3,'s4':S4,'s5':S5,'s6':S6,'s7':S7,'s8':S8,'s9':S9,'s10':S10,'s11':S11,'s12':S12,'s13':S13,'s14':S14}
-screens_html = '\n'.join(SCREENS[sid] for sid,_ in NAV)
+# ---------- S15 Emergency Readiness Workspace (V1.1, mới) ----------
+ERW_OPEN_INC = [i for i in D['incidents'] if i['status'] == 'Dang dieu tra']
+ERW_CC = [c for c in D['criticalControls'] if c['id'] in ('CC-03','CC-06','CC-07','CC-10','CC-11')]
+erw_inc_rows = '\n'.join(
+    f"<tr><td><b>{i['id']}</b></td><td>{i['contractor']}</td><td>{i['zone']}</td><td>{esc(i['type'])}</td>"
+    f"<td>{esc(i['description'])}</td><td>{i['date']}</td><td>{st_badge(i['status'])}</td>"
+    f"<td><button class=\"btn\" onclick=\"erwDetail('{i['id']}')\">Chi tiết</button></td></tr>"
+    for i in ERW_OPEN_INC)
+erw_cc_rows = '\n'.join(
+    f"<tr{' class=\"hl\"' if cc['id']=='CC-07' else (' class=\"hl2\"' if cc['status'].startswith('Suy') else '')}>"
+    f"<td><b>{cc['id']}</b></td><td>{esc(cc['name'])}</td><td>{cc['contractor']}</td><td>{cc['zone']}</td>"
+    f"<td>{st_badge(cc['status'])}</td><td>{cc['lastVerified']} · {cc['verifiedBy']}</td>"
+    f"<td>{esc(cc.get('evidence','—'))}</td></tr>"
+    for cc in ERW_CC)
+ERW_JSON = json.dumps(ERW_OPEN_INC, ensure_ascii=False)
+S15 = f"""
+<section class="screen" id="s15">
+<h2>15 · Emergency Readiness Workspace — Sẵn sàng ứng cứu khẩn cấp</h2>
+<p class="sub">Không gian làm việc sẵn sàng ứng cứu cho A8 (Trần Đức Anh — GIẢ ĐỊNH) · MÀN HÌNH MỚI V1.1 — gom dữ liệu DÙNG CHUNG từ màn hình 6/8/9, không tạo dữ liệu mới · GIẢ ĐỊNH</p>
+<div class="alert red"><b>🔴 ẢNH HƯỞNG TRỰC TIẾP TỚI ỨNG CỨU:</b> CC-07 (LOTO điện tạm Z2) <b>MẤT HIỆU LỰC</b> — ứng cứu sự cố điện tại Z2 phải thực hiện khi mạch chưa được cô lập đầy đủ: mọi can thiệp điện Z2 chờ B1 xác minh lại cô lập. Stop Work <b>SW-014</b> đang dừng (Z2). CC-10 (giám sát khí dễ cháy Z3) <b>MẤT HIỆU LỰC</b> — 01 máy đo khí hết hạn hiệu chuẩn 02/12; dừng hàn cắt Z3. CC-03 (hệ thống chống rơi Z3) <b>suy giảm</b> — dây cứu sinh dự phòng mòn, biện pháp bù trừ đang hiệu lực.</div>
+<div class="kpis">
+<div class="kpi"><div class="v">4</div><div class="l">Sự cố / suýt xảy ra đang điều tra</div><div class="s">INC-038 (RWDC) · INC-040 (MTC) · INC-041 + INC-042 (suýt xảy ra) — dùng chung từ màn hình 8</div></div>
+<div class="kpi"><div class="v red">2 / 1</div><div class="l">CC liên quan ứng cứu: mất hiệu lực / suy giảm</div><div class="s">CC-07 + CC-10 mất hiệu lực · CC-03 suy giảm — dùng chung từ màn hình 6</div></div>
+<div class="kpi"><div class="v green">2</div><div class="l">CC ứng cứu trực tiếp còn hiệu lực</div><div class="s">CC-06 (PCCC cố định, khu bồn chứa) · CC-11 (ứng phó tràn đổ, cảng Z1)</div></div>
+<div class="kpi"><div class="v">61</div><div class="l">Sơ cứu viên / 2.987 lao động (1:49)</div><div class="s">Yêu cầu 1:50 (0250 §5.6 — VERIFIED) · Nhân sự HSE tầng thi hành EPC: 60 — dùng chung từ màn hình 9</div></div>
+</div>
+<div class="card"><h3>Sự cố đang mở cần theo dõi ứng cứu — master-detail (bấm “Chi tiết”)</h3>
+<div class="tblwrap"><table><tr><th>Mã</th><th>Nhà thầu</th><th>Khu</th><th>Loại</th><th>Mô tả</th><th>Ngày</th><th>Trạng thái</th><th></th></tr>
+{erw_inc_rows}</table></div></div>
+<div class="hpdetail" id="erwDetail"><h3>Chi tiết sự cố</h3><p class="small">Chọn một sự cố trong bảng trên để xem chi tiết (mốc báo cáo 4h/5d/20d theo 0120 §6).</p></div>
+<div class="card"><h3>Kiểm soát trọng yếu liên quan ứng cứu — dùng chung từ màn hình 6</h3>
+<div class="tblwrap"><table><tr><th>Mã</th><th>Biện pháp kiểm soát trọng yếu</th><th>Nhà thầu</th><th>Khu</th><th>Trạng thái</th><th>Kiểm chứng lần cuối</th><th>Bằng chứng / ghi chú</th></tr>
+{erw_cc_rows}</table></div>
+<button class="btn" onclick="goScreen('s6')">Mở màn hình 6 — toàn bộ 12 Critical Control →</button> <button class="btn ghost" onclick="goScreen('s8')">Mở màn hình 8 — điều tra / NCR / CAPA →</button></div>
+<div class="grid2">
+<div class="card"><h3>Năng lực ứng cứu hiện có (dùng chung từ màn hình 9)</h3>
+<ul class="tight">
+<li><b>Sơ cứu viên:</b> 61 người (tỉ lệ 1:49 trên 2.987 lao động hiện diện) — yêu cầu 1:50 (0250 §5.6, VERIFIED).</li>
+<li><b>Nhân sự HSE tầng thi hành EPC:</b> 60 người (tỉ lệ 1:50/ca).</li>
+<li><b>Lao động mới &lt;6 tháng:</b> 412 người — cần kế hoạch hỗ trợ HSE, kèm cặp khi ứng cứu (G10).</li>
+<li><b>Induction:</b> 2.961/2.987 (99,1%) — 26 người chưa induction không có thẻ ID, không vào công trường.</li>
+<li><b>Chủ sở hữu:</b> A8 (SKNN &amp; Ứng cứu) sở hữu kế hoạch ứng phó + diễn tập; A1/A2 phối hợp cơ quan chức năng khi có sự cố (file 03 nhóm 7).</li>
+</ul></div>
+<div class="card"><h3>⚠ CẦN BỔ SUNG Ở TẦNG DỮ LIỆU — chưa có trong mock, không bịa số</h3>
+<ul class="tight">
+<li><b>Bản ghi diễn tập ứng phó</b> (diễn tập theo quý — file 03 nhóm 7.2): chưa có bản ghi diễn tập nào trong <code>10-mock-data.json</code> — chưa biết lần diễn tập gần nhất, kịch bản, tỉ lệ tham gia.</li>
+<li><b>Kế hoạch ứng phó khẩn cấp NSRP-0130:</b> phiên bản / ngày hiệu lực không có trong Master Document Register mẫu (màn hình 10) — chưa đối chiếu được.</li>
+<li><b>Điểm tập kết (muster points)</b> theo khu Z1–Z5: chưa có dữ liệu vị trí/sức chứa.</li>
+<li><b>Đội ứng cứu + đội PCCC cơ sở:</b> chưa có danh sách thành viên, ca trực, trang bị (file 03 nhóm 7.3).</li>
+<li><b>Liên hệ cơ quan chức năng + cơ sở y tế:</b> PCCC địa phương, y tế, cảng vụ, bệnh viện gần nhất — chưa có trong mock.</li>
+<li><b>Ngưỡng tuyên bố “sẵn sàng ứng cứu”</b> (mức sẵn sàng tối thiểu để workspace báo XANH): <b>chưa có quyết định owner — vẫn mở</b> (không thuộc 32 quyết định OWNER DECISION V1.1).</li>
+</ul></div>
+</div>
+{note('Màn hình mới V1.1 (verdict review mục IV) — gom nội dung ứng cứu từ PH8 (7.4 phối hợp cơ quan chức năng) · PH9 (7.2 diễn tập, 7.3 đội PCCC) · PH10 (7.1 kế hoạch ứng phó) — file 03 nhóm 7. Chỉ dùng dữ liệu đã có trong 10-mock-data.json; trường thiếu ghi rõ cần bổ sung, không bịa số.', 'A8 (sở hữu workspace); A1/A2 (phối hợp cơ quan chức năng); B1/B2/B3 (ứng cứu hiện trường)')}
+</section>
+"""
 
-JS_DATA = json.dumps(C, ensure_ascii=False)
+# ---------- Nav V1.1: Trang chủ + 6 nhóm (sidebar mặc định chỉ hiện 6 nhóm + Trang chủ) ----------
+GROUP_DEFS = [
+ ("g-mywork","Việc của tôi","My Work"),
+ ("g-contractor","Nhà thầu","Contractors"),
+ ("g-ready","Sẵn sàng","Readiness"),
+ ("g-field","Hiện trường","Field"),
+ ("g-fix","Khắc phục","Remediation"),
+ ("g-eval","Đánh giá","Evaluation"),
+]
+NAV = [
+ ("s1","1 · Trang chủ — theo vai trò","g-mywork"),
+ ("s2","2 · Passport 360°","g-contractor"),
+ ("s3","3 · Prequalification & Tender","g-contractor"),
+ ("s4","4 · Mobilization Stage-Gate","g-ready"),
+ ("s5","5 · Control of Work / PTW / SIMOPS","g-field"),
+ ("s6","6 · Critical Control Verification","g-field"),
+ ("s7","7 · Verification / Monitoring / Audit","g-field"),
+ ("s8","8 · Incident / NCR / CAPA / Stop Work","g-fix"),
+ ("s9","9 · Training / Manpower / Equipment","g-ready"),
+ ("s10","10 · Document Control & Legal","g-eval"),
+ ("s11","11 · Performance Scorecard","g-eval"),
+ ("s12","12 · MoC / Demob / Close-out","g-fix"),
+ ("s13","13 · My Work Dashboard","g-mywork"),
+ ("s14","14 · Contractor Portal (EPC)","g-contractor"),
+ ("s15","15 · Emergency Readiness Workspace","g-ready"),
+]
+NAV_EN = {"s1":"Home — Role-Based","s2":"Passport 360°","s3":"Prequalification & Tender","s4":"Mobilization Stage-Gate","s5":"Control of Work / PTW / SIMOPS","s6":"Critical Control Verification","s7":"Verification / Monitoring / Audit","s8":"Incident / NCR / CAPA / Stop Work","s9":"Training / Manpower / Equipment","s10":"Document Control & Legal","s11":"Performance Scorecard","s12":"MoC / Demob / Close-out","s13":"My Work Dashboard","s14":"Contractor Portal (EPC)","s15":"Emergency Readiness Workspace"}
+SCREEN_EN = {"s1":"1 · Home — Role-Based Command Center","s2":"2 · Contractor Digital Passport 360°","s3":"3 · Prequalification, Tender Assessment & Contractual Obligations","s4":"4 · Mobilization & Readiness Stage-Gate","s5":"5 · Control of Work, PTW, SIMOPS & Interface Management","s6":"6 · Critical Risk & Critical Control Verification","s7":"7 · Verification, Monitoring, Inspection & Audit","s8":"8 · Incident, NCR, CAPA & Stop Work Management","s9":"9 · Training, Competency, Manpower & Equipment","s10":"10 · Document Control, Legal & Compliance","s11":"11 · Contractor Performance Scorecard","s12":"12 · Contractor MoC, Demobilization & Close-out","s13":"13 · My Work Dashboard — by Role","s14":"14 · Contractor Portal — EPC View","s15":"15 · Emergency Readiness Workspace"}
+I18N_JS = json.dumps({"screens": SCREEN_EN, "nav": NAV_EN, "groups": {gid: gen for gid, _, gen in GROUP_DEFS}, "home": "Home", "topbar": "CONTRACTOR COMMAND CENTER — LNG Nghi Son (Client side)"}, ensure_ascii=False)
+def _nav_items(gid):
+    return '\n'.join(
+      f"<button data-nav=\"{sid}\" onclick=\"showScreen('{sid}',this)\"><span class=\"n\">{int(sid[1:]):02d}</span><span class=\"lbl\" id=\"nl-{sid}\">{label.split('·',1)[1].strip()}</span></button>"
+      for sid, label, g in NAV if g == gid)
+nav_html = ("<button class=\"homebtn active\" data-nav=\"s1\" onclick=\"showScreen('s1',this)\">🏠 <span class=\"lbl\" id=\"nl-home\">Trang chủ</span></button>\n"
+  + '\n'.join(
+  f"<div class=\"grp\" id=\"{gid}\"><button class=\"grphdr\" onclick=\"toggleGroup('{gid}')\"><span class=\"lbl\" id=\"gl-{gid}\">{gvi}</span><span class=\"cnt\">{sum(1 for _,_,g in NAV if g==gid)} màn hình ▾</span></button><div class=\"grpitems\">{_nav_items(gid)}</div></div>"
+  for gid, gvi, gen in GROUP_DEFS))
+SCREENS = {'s1':S1,'s2':S2,'s3':S3,'s4':S4,'s5':S5,'s6':S6,'s7':S7,'s8':S8,'s9':S9,'s10':S10,'s11':S11,'s12':S12,'s13':S13,'s14':S14,'s15':S15}
+screens_html = '\n'.join(SCREENS[sid] for sid, _, _ in NAV)
+# Progressive disclosure 3 tầng (đồng bộ V6.0): ghi rõ trên từng màn hình, sau dòng sub.
+TIERS_BAR = ('<div class="tiers"><b>Tầng 1 · Tổng quan</b> — KPI &amp; cảnh báo trên trang này · '
+ '<b>Tầng 2 · Công việc</b> — bảng / tab / master-detail bên dưới · '
+ '<b>Tầng 3 · Toàn văn &amp; căn cứ</b> — mở “Ghi chú thiết kế” cuối trang + tra cứu 59 quy trình trong app V6.0 (không gian Thư viện). '
+ 'Đồng bộ UX V6.0.</div>')
+# Watermark DEMO (S-05, FRS PF-11.3 — vòng chốt V1.1, 11/12/2026): một dòng ghi chú DEMO
+# sau dòng sub của MỖI màn hình (dùng lại class .assump sẵn có); badge cố định
+# "DEMO — DỮ LIỆU GIẢ ĐỊNH" ở góc phải trên xem phần HTML template (.demo-wm).
+DEMO_NOTE = ('<div class="assump">DEMO — DỮ LIỆU GIẢ ĐỊNH · Màn hình demo chỉ dùng dữ liệu giả định '
+ '(PF-11.3) — không dùng làm báo cáo thật; mọi báo cáo xuất ra từ bản demo đều mang watermark DEMO.</div>')
+screens_html = re.sub(r'<p class="sub">.*?</p>', lambda m: m.group(0) + '\n' + TIERS_BAR + '\n' + DEMO_NOTE, screens_html, flags=re.S)
+
+JS_DATA = json.dumps(VIEW, ensure_ascii=False)  # VIEW dẫn xuất từ contracts[] (V1.1 wave 2) — xem phần shared data
 JS = """
 <script>
 var CONTRACTORS = __DATA__;
@@ -819,7 +1074,50 @@ function showScreen(id, btn){
   document.getElementById(id).classList.add('active');
   document.querySelectorAll('nav.side button').forEach(function(b){ b.classList.remove('active'); });
   if(btn) btn.classList.add('active');
+  var grp = btn ? btn.closest('.grp') : null;
+  if(grp) grp.classList.add('open');
   window.scrollTo(0,0);
+}
+function goScreen(id){ var b = document.querySelector('[data-nav="'+id+'"]'); showScreen(id, b); }
+function toggleGroup(gid){
+  var g = document.getElementById(gid);
+  if(g) g.classList.toggle('open');
+}
+var I18N = __I18N__;
+function setLang(l){
+  document.documentElement.lang = l;
+  var vi = document.getElementById('langVI'), en = document.getElementById('langEN');
+  if(vi) vi.classList.toggle('on', l==='vi');
+  if(en) en.classList.toggle('on', l==='en');
+  function swap(el, txt){
+    if(!el) return;
+    if(el.dataset.vi === undefined) el.dataset.vi = el.textContent;
+    el.textContent = (l==='en') ? txt : el.dataset.vi;
+  }
+  for(var id in I18N.screens){ swap(document.querySelector('#'+id+' > h2'), I18N.screens[id]); }
+  for(var sid in I18N.nav){ swap(document.getElementById('nl-'+sid), I18N.nav[sid]); }
+  for(var gid in I18N.groups){ swap(document.getElementById('gl-'+gid), I18N.groups[gid]); }
+  swap(document.getElementById('nl-home'), I18N.home);
+  swap(document.getElementById('topTitle'), I18N.topbar);
+}
+var HOME_DETAILS = {
+ cc07: '<h3>🔴 CC-07 — Cô lập năng lượng (LOTO), hệ thống điện tạm Z2 (EPC-02)</h3><p>Trạng thái: <b>Mất hiệu lực</b> từ 10/12/2026 — kiểm tra lấy mẫu (B1): 2/5 khóa LOTO không có thẻ, 01 mạch chưa cô lập nhưng đã cấp PTW điện.</p><p>Hệ quả (4 đầu ra): Performance Rating C 62,5 · Critical Control Status mất hiệu lực [CC-07] · Operating Eligibility Tạm dừng có điều kiện (điện tạm Z2 — SW-014) · NCR-118 (Major) mở · Stop Work SW-014 đang dừng. Trở lại bình thường chỉ khi CC-07 được xác minh lại “Hiệu lực” (B1/B2/B3 + A6 xác nhận) và Operating Eligibility được xét lại.</p><button class="btn" onclick="goScreen(\\'s6\\')">Mở màn hình 6 — Critical Control →</button> <button class="btn ghost" onclick="goScreen(\\'s8\\')">Mở màn hình 8 — NCR / Stop Work →</button>',
+ sw014: '<h3>🔴 Stop Work SW-014 — đang dừng (EPC-02 / Z2)</h3><p>Lý do: LOTO điện tạm không đầy đủ (CC-07 / NCR-118). Người dừng: B1 — 10/12 10:30. Chỉ A1/A2 được gỡ. Rà soát 24h/lần (PROPOSED) — tránh lệnh dừng “treo” vô hạn.</p><p>Đường đi thẳng: hiện trường → trưởng khu → A2 → A1, không qua EPC. Người dừng được bảo vệ — NSRP-0250 §5.4.</p><button class="btn" onclick="goScreen(\\'s8\\')">Mở màn hình 8 — Sổ dừng việc →</button>',
+ trir: '<h3>TRIR YTD 0,25 — vượt mục tiêu đề xuất 0,18 (PROPOSED, chờ phê duyệt)</h3><p>Ghi nhận YTD: FAT 0 · LTI 2 · MTC 3 · RWDC 1 = 6 ca · 4.800.000 giờ YTD (GIẢ ĐỊNH). LTIR 0,0833 (mục tiêu 0,10 PROPOSED).</p><button class="btn" onclick="goScreen(\\'s11\\')">Mở màn hình 11 — Scorecard →</button> <button class="btn ghost" onclick="goScreen(\\'s8\\')">Mở màn hình 8 — Sự cố →</button>',
+ ncr: '<h3>NCR Major quá hạn: 4 (ngưỡng leo thang PROPOSED: 0)</h3><p>NCR mở: 23 (Major 5 · Minor 12 · Observation 6) · % NCR đóng đúng hạn 76% (ngưỡng 90% PROPOSED). NCR Major quá hạn &gt; 0 → leo thang E3, báo A1.</p><button class="btn" onclick="goScreen(\\'s8\\')">Mở màn hình 8 — NCR / CAPA →</button>'
+};
+function homeDetail(k){ var p = document.getElementById('homePanel'); if(p && HOME_DETAILS[k]) p.innerHTML = HOME_DETAILS[k]; }
+var ERW_INCIDENTS = __ERW__;
+function erwDetail(id){
+  var it = null;
+  for(var i=0;i<ERW_INCIDENTS.length;i++){ if(ERW_INCIDENTS[i].id===id){ it=ERW_INCIDENTS[i]; break; } }
+  var p = document.getElementById('erwDetail');
+  if(!it || !p) return;
+  p.innerHTML = '<h3>'+it.id+' — '+it.type+' · '+it.contractor+' · '+it.zone+'</h3>'
+   + '<p>'+it.description+'</p>'
+   + '<p class="small">Ngày: '+it.date+' · Trạng thái: '+it.status
+   + ' · Mốc 0120 §6 — Thông báo ban đầu: '+it.initialNoticeHours+'h (hạn 4h) · Tạm thời: '+(it.interimReportDays||'—')+' ngày (hạn 5d) · Cuối cùng: '+(it.finalReportDays||'—')+' ngày (hạn 20d)</p>'
+   + '<button class="btn" onclick="goScreen(\\'s8\\')">Mở màn hình 8 — Điều tra / NCR / CAPA →</button>';
 }
 function roleTab(id, btn){
   var pane = document.getElementById(id);
@@ -841,30 +1139,47 @@ function badge(t, k){ return '<span class="bd '+k+'">'+t+'</span>'; }
 function showPassport(id){
   var c = null; for(var i=0;i<CONTRACTORS.length;i++){ if(CONTRACTORS[i].id===id){ c=CONTRACTORS[i]; break; } }
   if(!c) return;
-  var kids = CONTRACTORS.filter(function(x){ return x.package===c.id && x.id!==c.id; });
-  var kidHtml = kids.length ? kids.map(function(k){ return '<span class="tag">'+k.id+' — '+k.name+'</span>'; }).join(' ') : '<span class="small">Không có nhà thầu phụ trực thuộc trong dữ liệu mẫu.</span>';
-  var lcK = {'Đang thi công':'ok','Tiền kiểm':'mut','Đang huy động':'warn','Đang rút quân':'warn','Tạm đình chỉ':'bad','Đã đóng hợp đồng':'mut'}[c.lifecycle]||'mut';
+  var kidHtml = '<span class="small">Không có nhà thầu phụ trực thuộc trong dữ liệu mẫu.</span>';
+  if(c.kids && c.kids.length){
+    kidHtml = c.kids.map(function(k){
+      var v = null; for(var j=0;j<CONTRACTORS.length;j++){ if(CONTRACTORS[j].id===k){ v=CONTRACTORS[j]; break; } }
+      return '<span class="tag">'+k+(v?' — '+v.name:'')+'</span>';
+    }).join(' ');
+  }
+  var lcK = {'Đang thi công':'ok','Tiền kiểm':'mut','Đang huy động':'warn','Đang rút quân':'warn','Tạm đình chỉ':'bad','Đã đóng hợp đồng':'mut','Đã trao thầu':'mut'}[c.lifecycle]||'mut';
   var pqK = c.prequalification.status==='Đạt'?'ok':(c.prequalification.status.indexOf('Không')===0||c.prequalification.status==='Hết hạn'?'bad':'warn');
   var gK = c.stageGate==='Đủ điều kiện'?'ok':(c.stageGate==='Từ chối'?'bad':'warn');
-  var g = c.scorecard.grade;
-  var gK2 = g==='A'||g==='B'?'ok':(g==='C'?'warn':(g==='D'?'bad':'mut'));
-  var lock = c.scorecard.hardGateLocked ? ' <span class="bd bad">KHÓA CỨNG G-1 — hiển thị C</span>' : '';
+  var pr = c.scorecard ? c.scorecard.performanceRating : null;
+  var grade = pr ? pr.grade : '—';
+  var gK2 = grade==='A'||grade==='B'?'ok':(grade==='C'?'warn':(grade==='D'?'bad':'mut'));
+  var prTxt = 'CHỜ TÍNH LẠI';
+  if(pr && pr.grade!=='CHỜ TÍNH LẠI' && pr.score!=null){ prTxt = badge(pr.grade, gK2)+' '+pr.score; }
+  var cc = c.scorecard ? c.scorecard.criticalControlStatus : null;
+  var ccTxt = '—';
+  if(cc){ ccTxt = 'Hiệu lực '+cc.effective+' · Suy giảm '+cc.degraded+(cc.ineffective&&cc.ineffective.length?' · Mất hiệu lực ['+cc.ineffective.join(', ')+']':''); }
+  var elig = c.scorecard ? c.scorecard.operatingEligibility : '—';
+  var eligScope = (c.scorecard && c.scorecard.operatingEligibilityScope) ? ' ('+c.scorecard.operatingEligibilityScope+')' : '';
+  var contr = c.scorecard ? c.scorecard.contractualStatus : '—';
   var dnu = c.doNotUse ? ' <span class="bd bad">Do Not Use</span>' : '';
-  var sus = c.suspended ? ' <span class="bd bad">Tạm đình chỉ (G-3)</span>' : '';
+  var sus = c.suspended ? ' <span class="bd bad">Tạm đình chỉ</span>' : '';
   document.getElementById('ppDetail').innerHTML =
    '<div class="card"><h3>'+c.id+' — '+c.name+'</h3>'
    +'<div class="steps"><span class="st">Tiền kiểm</span><span class="arr">→</span><span class="st">Đã phê duyệt tiền kiểm</span><span class="arr">→</span><span class="st">Đang huy động</span><span class="arr">→</span><span class="st">Đang thi công</span><span class="arr">→</span><span class="st">Đang rút quân</span><span class="arr">→</span><span class="st">Đã đóng hợp đồng</span></div>'
-   +'<table><tr><th>Gói thầu</th><th>Khu vực</th><th>Mode</th><th>Vòng đời</th><th>Tiền kiểm</th><th>Stage-Gate</th></tr>'
-   +'<tr><td>'+c.package+'</td><td>'+c.zone+'</td><td>'+c.mode+'</td><td>'+badge(c.lifecycle,lcK)+'</td><td>'+badge(c.prequalification.status,pqK)+' '+c.prequalification.score+'</td><td>'+badge(c.stageGate,gK)+'</td></tr></table>'
-   +'<h4>Nhân sự &amp; hiệu quả (GIẢ ĐỊNH)</h4>'
-   +'<table><tr><th>Lao động cao điểm</th><th>PTW mở (quá hạn)</th><th>NCR mở (Major)</th><th>Sự cố ghi nhận YTD</th><th>Scorecard</th></tr>'
-   +'<tr><td>'+c.headcountPeak+'</td><td>'+c.ptwOpen+' ('+c.ptwOverdue+')</td><td>'+c.ncrOpen+' ('+c.ncrMajorOpen+')</td><td>'+c.recordableIncidentsYTD+'</td><td>Điểm '+c.scorecard.score+' · Hạng '+badge(c.scorecard.grade,gK2)+lock+dnu+sus+'</td></tr></table>'
-   +'<h4>Cây thầu phụ (khai báo theo gói thầu — dữ liệu mẫu)</h4><p>'+kidHtml+'</p>'
+   +'<table><tr><th>Gói thầu</th><th>Khu vực</th><th>Mode</th><th>Vòng đời (hợp đồng chính)</th><th>Tiền kiểm</th><th>Stage-Gate</th></tr>'
+   +'<tr><td>'+c.package+'</td><td>'+c.zones.join(', ')+'</td><td>'+c.modes.join(', ')+'</td><td>'+badge(c.lifecycle,lcK)+'</td><td>'+badge(c.prequalification.status,pqK)+' '+c.prequalification.score+'</td><td>'+badge(c.stageGate,gK)+'</td></tr></table>'
+   +'<h4>Nhân sự &amp; hiệu quả (GIẢ ĐỊNH — tổng hợp từ các hợp đồng của pháp nhân)</h4>'
+   +'<table><tr><th>Lao động cao điểm</th><th>PTW mở (quá hạn)</th><th>NCR mở (Major)</th><th>Sự cố ghi nhận YTD</th><th>Performance Rating</th></tr>'
+   +'<tr><td>'+c.headcountPeak+'</td><td>'+c.ptwOpen+' ('+c.ptwOverdue+')</td><td>'+c.ncrOpen+' ('+c.ncrMajorOpen+')</td><td>'+c.recordableIncidentsYTD+'</td><td>'+prTxt+dnu+sus+'</td></tr></table>'
+   +'<h4>Scorecard 4 đầu ra (file 09 §3.3)</h4>'
+   +'<table><tr><th>Critical Control Status</th><th>Operating Eligibility</th><th>Contractual Status</th></tr>'
+   +'<tr><td>'+ccTxt+'</td><td>'+elig+eligScope+'</td><td>'+contr+'</td></tr></table>'
+   +'<h4>Cây thầu phụ (theo contractRelationships — dữ liệu mẫu)</h4><p>'+kidHtml+'</p>'
    +'<h4>Liên hệ &amp; nhân sự HSE chủ chốt</h4><p class="small">— Chưa có trong 10-mock-data.json — wireframe giữ chỗ: Giám đốc dự án EPC · Giám đốc HSSE công trường · PTW Coordinator · nhân sự HSE theo tỉ lệ 1:50/ca (0250 §5.6). Cần dữ liệu liên hệ thật để điền.</p>'
    +'<button class="btn">Xuất hồ sơ 360° (PDF)</button> <button class="btn ghost">Mở thẻ điểm (màn hình 11)</button></div>';
 }
-if('scrollRestoration' in history){ history.scrollRestoration='manual'; }
+if('scrollRestoration'  in history){ history.scrollRestoration='manual'; }
 document.addEventListener('DOMContentLoaded', function(){ showPassport('EPC-02');
+  if(document.getElementById('erwDetail')) erwDetail('INC-042');
   var h = location.hash.replace('#','');
   if(h && document.getElementById(h)){
     var btns = document.querySelectorAll('nav.side button');
@@ -874,29 +1189,45 @@ document.addEventListener('DOMContentLoaded', function(){ showPassport('EPC-02')
   }
 });
 </script>
-""".replace('__DATA__', JS_DATA)
+""".replace('__DATA__', JS_DATA).replace('__ERW__', ERW_JSON).replace('__I18N__', I18N_JS)
 
-HTML = f"""<!DOCTYPE html>
+HTML = f"""<!-- Wireframe V1.1 — 11/12/2026 — Independent Design Review, mục IV — 15 màn hình (14 gốc + Emergency Readiness Workspace) — Dữ liệu GIẢ ĐỊNH từ 10-mock-data.json -->
+<!DOCTYPE html>
 <html lang="vi">
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contractor Command Center — Wireframes (GIẢ ĐỊNH) — LNG Nghi Sơn</title>
+<title>Contractor Command Center — Wireframes V1.1 (GIẢ ĐỊNH) — LNG Nghi Sơn</title>
 <style>{CSS}</style></head>
 <body>
-<div class="topbar"><h1>🏗️ CONTRACTOR COMMAND CENTER — LNG Nghi Sơn (phía chủ đầu tư)</h1>
-<p>Wireframe giao diện (mô hình — không phải code app thật) · Ban HSSE V4-A 12 người + SEC ngoài biên chế · 5 khu vực Z1–Z5 · Quy mô GIẢ ĐỊNH: 45 nhà thầu / 3.000 lao động · Snapshot tháng T18 (GĐ2 cao điểm) · Nguồn số liệu duy nhất: <code>10-mock-data.json</code></p></div>
+<div class="topbar"><h1 id="topTitle">🏗️ CONTRACTOR COMMAND CENTER — LNG Nghi Sơn (phía chủ đầu tư)</h1>
+<p>Wireframe giao diện (mô hình — không phải code app thật) · Ban HSSE V4-A 12 người + SEC ngoài biên chế · 5 khu vực Z1–Z5 · Quy mô GIẢ ĐỊNH: 45 nhà thầu / 3.000 lao động · Snapshot tháng T18 (GĐ2 cao điểm) · Nguồn số liệu duy nhất: <code>10-mock-data.json</code></p>
+<div class="lang"><button id="langVI" class="on" onclick="setLang('vi')">VI</button><button id="langEN" onclick="setLang('en')">EN</button></div></div>
 <div class="assump">⚠ DỮ LIỆU GIẢ ĐỊNH — CHƯA PHẢI DỮ LIỆU THẬT · Mọi ngưỡng hiển thị dạng tham số (VD: mục tiêu TRIR 0,18 — PROPOSED, chờ phê duyệt) · Không trình bày dữ liệu giả định như dữ liệu thật</div>
+<div class="demo-wm">DEMO — DỮ LIỆU GIẢ ĐỊNH</div>
+<div class="spaces"><span class="sp-title">Không gian làm việc (V6.0):</span><span class="sp">🏠 Tổng quan</span><span class="sp on">⚙️ Điều hành dự án — Contractor Command Center ở đây</span><span class="sp">🗂️ Hệ thống quản trị</span><span class="sp">📚 Thư viện</span><span class="sp">🎓 Đào tạo</span><span class="sp-note">Các không gian khác xem trong app V6.0 — wireframe này chỉ mô hình phân hệ nhà thầu.</span></div>
+<div class="ver">✅ Phiên bản V1.1 — 11/12/2026 · Theo verdict Independent Design Review (mục IV) · 15 màn hình: 14 màn hình gốc (giữ đầy đủ nội dung) + 01 màn hình mới Emergency Readiness Workspace · Sidebar mặc định: Trang chủ + 6 nhóm</div>
+<details class="verdetails"><summary>Thay đổi V1.1 — bấm để xem</summary>
+<ul>
+<li><b>Nhóm hoá sidebar:</b> 14 màn hình gốc gom thành 6 nhóm — Việc của tôi (1, 13) · Nhà thầu (2, 3, 14) · Sẵn sàng (4, 9, 15) · Hiện trường (5, 6, 7) · Khắc phục (8, 12) · Đánh giá (10, 11). Sidebar mặc định chỉ hiện Trang chủ + 6 nhóm; màn hình mở ra khi bấm vào nhóm.</li>
+<li><b>Trang chủ theo vai trò (màn hình 1):</b> 4 persona như prototype V6.0 — Trưởng ban/Quản lý · Kỹ sư HSE hiện trường · Người học/Tra cứu · Lãnh đạo/Khách tham quan. Persona chỉ đổi thứ tự ưu tiên hiển thị, không giấu nội dung. Toàn bộ nội dung dashboard điều hành gốc giữ nguyên trong nhóm Trưởng ban/Quản lý. Thêm drill-down (nút mở màn hình), tab persona, master-detail (panel chi tiết CC-07/SW-014/TRIR) và panel quyết định chờ. Persona mặc định: Trưởng ban/Quản lý — mặc định thiết kế theo prototype V6.0 (không phải giá trị owner decision; câu hỏi Q6 V6.0 không thuộc 32 quyết định OWNER DECISION V1.1).</li>
+<li><b>Màn hình 15 mới — Emergency Readiness Workspace (A8):</b> dùng chung dữ liệu đã có trong mock (sự cố đang điều tra, Stop Work, kiểm soát trọng yếu liên quan ứng cứu, sơ cứu viên) — không bịa dữ liệu mới; các trường còn thiếu liệt kê rõ ở mục “Cần bổ sung ở tầng dữ liệu”.</li>
+<li><b>Toggle VI/EN:</b> nút VI/EN trên thanh tiêu đề — khi chuyển EN, nhãn điều hướng và tiêu đề chính chuyển sang tiếng Anh; nội dung giữ tiếng Việt, không song ngữ dài dòng. Ngôn ngữ mặc định: tiếng Việt (Q8 đã chốt — i18n từ MVP, tiếng Việt mặc định, toggle VI/EN cho toàn bộ giao diện vận hành chính).</li>
+<li><b>Đồng bộ UX V6.0:</b> dải 5 không gian làm việc trên đầu trang (CCC nằm trong “Điều hành dự án”); progressive disclosure 3 tầng ghi rõ trên từng màn hình (Tầng 1 tổng quan → Tầng 2 công việc → Tầng 3 toàn văn/căn cứ). Sơ đồ tổ chức KHÔNG vẽ lại trong wireframe — xem trong app V6.0, đang chờ quyết Q1 (cây ngang vs 5 thẻ Sơ đồ B); không tự chọn phe.</li>
+<li><b>Không đổi khác:</b> không xóa màn hình, không bớt nội dung, không bịa giá trị OWNER DECISION V1.1; không thêm màn hình thứ 16.</li>
+<li><b>Wave 2 — hợp nhất V1.1 (11/12/2026):</b> generator đọc cấu trúc mock mới (contracts[] / contractRelationships[] / scorecardCompany[] — contractors[] chỉ còn là pháp nhân); S11 viết lại theo scorecard 4 đầu ra; G-1/G-2/G-3 đã xóa; S1/S6/S15 dùng đúng trạng thái CC (CC-07 + CC-10 mất hiệu lực, CC-03 suy giảm); NTP-31 Do Not Use theo tiền kiểm Không đạt + Contractual Status; persona mặc định và ngôn ngữ mặc định ghi đúng trạng thái quyết định (Q8 đã chốt tiếng Việt; persona mặc định là mặc định thiết kế).</li>
+<li><b>Watermark DEMO (S-05, FRS PF-11.3 — vòng chốt V1.1, 11/12/2026):</b> badge cố định “DEMO — DỮ LIỆU GIẢ ĐỊNH” góc phải trên (class <code>.demo-wm</code>) + dòng ghi chú DEMO sau dòng sub của từng màn hình (dùng lại class <code>.assump</code>); tái sinh 2 lần giống hệt (md5).</li>
+</ul></details>
 <div class="layout">
-<nav class="side"><h2>Điều hướng — 14 màn hình</h2>
+<nav class="side"><h2>Điều hướng — Trang chủ + 6 nhóm</h2>
 {nav_html}
-<p class="small" style="padding:10px 8px">Tông giao diện theo app hiện tại: nền navy #081622 · panel #102335/#102b40 · chữ #f3f1ea · chữ phụ #a9c3d1 · accent amber #f4b63a · link #60A5FA.</p>
+<p class="small" style="padding:10px 8px">Bấm tên nhóm để mở danh sách màn hình trong nhóm. Tông giao diện theo app hiện tại: nền navy #081622 · panel #102335/#102b40 · chữ #f3f1ea · chữ phụ #a9c3d1 · accent amber #f4b63a · link #60A5FA.</p>
 <p class="small" style="padding:0 8px">Từ vựng trạng thái chuẩn theo file 06 §0.4. Phân quyền theo file 07: EPC chỉ thấy dữ liệu của mình · A10 không phê duyệt chuyên môn · AuditTrail chỉ đọc (không ai sửa/xóa, kể cả A1).</p>
 </nav>
 <main>
 {screens_html}
 </main>
 </div>
-<footer>Wireframe 08 — Contractor Command Center · DRAFT, chờ anh duyệt · Chỉ viết file wireframe — không sửa site, không đẩy git · Số liệu GIẢ ĐỊNH từ 10-mock-data.json (snapshot T18).</footer>
+<footer>Wireframe 08 — Contractor Command Center · V1.1 (11/12/2026) · DRAFT, chờ anh duyệt · Chỉ viết file wireframe — không sửa site, không đẩy git · Số liệu GIẢ ĐỊNH từ 10-mock-data.json (snapshot T18).</footer>
 {JS}
 </body>
 </html>

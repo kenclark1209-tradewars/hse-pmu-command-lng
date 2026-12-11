@@ -1,10 +1,21 @@
 # 09 — QUY TẮC TÍNH KPI, SCORECARD VÀ CẢNH BÁO
 ## Contractor Command Center — LNG Nghi Sơn (phía chủ đầu tư)
 
+> **Ghi chú phiên bản V1.1 — 11/12/2026.** Bản sửa theo verdict Independent Design Review (REVISE BEFORE IMPLEMENTATION, commit e29e4167): P0-04 (tách scorecard thành 4 đầu ra riêng biệt, xóa cơ chế khóa hạng G-1/G-2/G-3) và P0-05 (state machine kiểm soát trọng yếu 6 trạng thái). Xem mục **"Thay đổi V1.1"** ngay dưới đây.
+
+## Thay đổi V1.1 (11/12/2026)
+
+| # | Nội dung sửa (theo verdict) | Vị trí |
+|---|---|---|
+| P0-04 | **Tách scorecard thành 4 đầu ra RIÊNG BIỆT** — Performance Rating, Critical Control Status, Operating Eligibility, Contractual Status — mỗi đầu ra có công thức, ngưỡng và quyết định riêng; không còn một hạng duy nhất quyết mọi việc. **XÓA cơ chế khóa hạng C/D bắt buộc G-1/G-2/G-3** (xem bảng đối chiếu cũ → mới ở §3.3; OWNER DECISION V1.1 Q2: "không tự động khóa hạng C/D chỉ vì một trạng thái Stop Work hoặc mất hiệu lực kiểm soát"). **Trọng số mới theo OWNER DECISION V1.1 (b) — trạng thái DEMO PARAMETER**: Critical Control Performance 30 / Verification, Monitoring & Assurance 25 / Control of Work & SIMOPS 15 / NCR/CAPA & Corrective Action Effectiveness 15 / Competency, Training & Contractual Compliance 15. **Band điểm minh bạch cho MVP** thay nội suy tuyến tính (quyết định (b) phương án (2)); mốc band PROPOSED, chờ chốt ở K-3. TRIR/LTIR hiển thị riêng cùng mẫu số (giờ làm) và chất lượng dữ liệu, không chấm vào hạng (§3.6). | §3 (viết lại toàn bộ), §0 bảng tham số, §5, §8 |
+| P0-05 | **State machine ĐỘC LẬP cho từng kiểm soát trọng yếu với 6 trạng thái** (tên theo OWNER DECISION V1.1 Q-KT5): Chưa xác minh / Có hiệu lực / Suy giảm / Mất hiệu lực / Chờ xác minh lại / Hết hiệu lực — kèm tiêu chí hiệu lực tối thiểu, bằng chứng, người xác minh, thời hạn kiểm chứng và lịch sử từng lần kiểm chứng cho từng chuyển đổi (§3.5). **Quy tắc cứng: trạng thái Suy giảm KHÔNG được làm ngoại lệ cho điều kiện an toàn bắt buộc.** **Ví dụ CC-10 sửa lại**: máy đo khí hết hạn hiệu chuẩn là **Mất hiệu lực** (không phải Suy giảm như bản cũ) vì không chứng minh được chức năng; công việc hàn cắt Z3 dừng ngay thay vì "khắc phục trong 7 ngày". | §3.5, §7 |
+| — | Cập nhật mọi tham chiếu G-1/G-2/G-3 trong file này (nguyên tắc nền, §3, §5, §8). Các file khác (10, 11, README, decision-register, RTM) vẫn viện dẫn G-1/G-2/G-3 — **không thuộc phạm vi file này, cần điều phối viên cập nhật** (ghi rõ trong báo cáo bàn giao). **Wave 2 (11/12/2026): file `00-phieu-quyet-dinh.md` đã cập nhật lên giá trị V1.1 thật (chỉ còn chú thích lịch sử "đã xóa ở V1.1").** | Toàn file 09 |
+| — | **Wave 2 Worker G (11/12/2026):** §6.1 — khóa trùng D-1 chạy trên `Worker.national_id_hmac` (HMAC có khóa bí mật ở backend, Q-KT6), không dùng số giấy tờ gốc; khớp RC-15 (file 05 §6). Trong file này vốn không còn từ "hash" — chỉ làm rõ cơ chế HMAC thay cho mô tả số gốc. | §6.1 |
+
 | | |
 |---|---|
 | **Trạng thái** | **THIẾT KẾ — CHƯA PHÊ DUYỆT.** Tài liệu thiết kế, không phải quy trình ban hành. |
-| **Ngày** | 11/12/2026 |
+| **Ngày** | 11/12/2026 (V1.1) |
 | **Nhóm** | Quy tắc – Dữ liệu – Kiểm thử |
 | **Phạm vi** | 12 phân hệ Contractor Command Center; mô hình IOGP 423 Mode 2 (chủ đầu tư assurance, EPC execution). |
 | **Căn cứ** | `quan-ly-nha-thau-nghien-cuu.md` (§4 KPI từng giai đoạn, §5 khoảng trống, §6.3 dữ liệu từ 59 quy trình); `dau-viec-hse-thi-cong.md` (nhóm 12 dữ liệu/KPI/audit); `v4-review.md` (§2 workload, §7.2–7.3 stress test). |
@@ -20,7 +31,7 @@
 
 ## Nguyên tắc nền (không thỏa hiệp)
 
-1. **Không bù trừ (non-compensatory):** KPI cao **không được** bù trừ kiểm soát trọng yếu (CriticalControl) mất hiệu lực. Xem §3 — quy tắc chặn cứng.
+1. **Không bù trừ (non-compensatory):** KPI cao **không được** bù trừ kiểm soát trọng yếu (CriticalControl) mất hiệu lực. V1.1 thực hiện nguyên tắc này bằng **cấu trúc tách đầu ra (§3.3)** thay vì bằng khóa hạng: trạng thái kiểm soát trọng yếu là một đầu ra riêng (Critical Control Status) và trực tiếp quyết định tư cách vận hành (Operating Eligibility) + dừng việc theo phạm vi — không đi qua hạng Performance Rating, và hạng Performance Rating cũng không dùng để kết luận về an toàn vận hành. Xem §3.3 và §3.5.
 2. **Tách 4 loại hồ sơ:** NCR hệ thống / vi phạm cá nhân (kỷ luật) / sự cố / quyết định chế tài là 4 thực thể khác nhau (`NCR`, `DisciplinaryAction`, `Incident`, quyết định chế tài trong `Scorecard`), không gộp chung một số đếm.
 3. **Mọi ngưỡng là tham số:** không hard-code tỉ lệ/KPI/thời hạn chưa phê duyệt. Mọi ngưỡng trong file này có dạng `TÊN_THAM_SỐ [giá trị mặc định đề xuất — PROPOSED, chờ phê duyệt]`. Khi anh phê duyệt, chỉ đổi giá trị + trạng thái, không đổi công thức.
 4. **Quy mô GIẢ ĐỊNH** dùng thống nhất trong toàn bộ dữ liệu mẫu: 45 nhà thầu, 3.000 lao động ở cao điểm, 5 khu vực, 12 nhân sự Ban HSSE (V4-A).
@@ -47,9 +58,13 @@ Mọi KPI dưới đây tham chiếu bảng này. Thay đổi ngưỡng = thay �
 | `LEO_THANG_NCR_NGAY` | Số ngày quá hạn NCR thì leo thang một cấp | 7 ngày | PROPOSED, chờ phê duyệt |
 | `LEO_THANG_PTW_GIO` | Số giờ PTW quá hạn thì leo thang | 24 giờ | PROPOSED, chờ phê duyệt |
 | `DUNG_SAI_TRUNG_LAP_GIO` | Dung sai khi đối chiếu giờ làm việc EPC vs NTP (chênh lệch tuyệt đối) | 8 giờ/người/tuần | PROPOSED, chờ phê duyệt |
-| `W_LAGGING` / `W_LEADING` / `W_ASSURANCE` / `W_COMPLIANCE` / `W_TRAINING` | Trọng số scorecard (xem §3.2) | 25 / 25 / 20 / 15 / 15 (tổng 100) | PROPOSED, chờ phê duyệt |
-| `NGUONG_HANG_A` / `NGUONG_HANG_B` / `NGUONG_HANG_C` | Ngưỡng điểm hạng scorecard | A ≥ 90; B ≥ 75; C ≥ 60; D < 60 | PROPOSED, chờ phê duyệt |
-| `NGUONG_DNU_TRIR` | TRIR lăn 12 tháng vượt ngưỡng này + có NCR Major quá hạn → xem xét Do Not Use | 0,50 | PROPOSED, chờ phê duyệt |
+| `W_CC` / `W_ASSURANCE` / `W_COW` / `W_KHAC_PHUC` / `W_NANG_LUC` | Trọng số Performance Rating V1.1 (xem §3.2) — tên nhóm + trọng số theo OWNER DECISION V1.1 (b) | 30 / 25 / 15 / 15 / 15 (tổng 100) | **Trạng thái DEMO PARAMETER** (tham số giả lập/kiểm thử). Bộ trọng số cũ `W_LAGGING` / `W_LEADING` / `W_ASSURANCE` / `W_COMPLIANCE` / `W_TRAINING` (25/25/20/15/15) **hết hiệu lực từ V1.1** |
+| `NGUONG_HANG_A` / `NGUONG_HANG_B` / `NGUONG_HANG_C` | Ngưỡng điểm hạng Performance Rating (chỉ áp cho đầu ra Performance Rating, không áp cho 3 đầu ra còn lại) | A ≥ 90; B ≥ 75; C ≥ 60; D < 60 | PROPOSED, chờ phê duyệt |
+| (đã bỏ) `CAP_CC_THANH_PHAN_*` | Giới hạn điểm thành phần CC bản V1.0 | — | **Đã bỏ từ V1.1 — thay bằng band điểm nhóm Critical Control Performance (§3.2) theo quyết định (b): có CC mất hiệu lực → 0đ; chỉ suy giảm → tối đa 50đ** |
+| `CC_XAC_MINH_LAI_SLA_NGAY` | Thời hạn xác minh lại một CC sau khi nhà thầu báo đã khắc phục xong (quá hạn → leo thang A2/A6) | 7 ngày | PROPOSED, chờ phê duyệt (xem §3.5) |
+| `CC_SUY_GIAM_TOI_DA_NGAY` | Thời gian tối đa một CC được ở trạng thái `Suy giảm` trước khi phải khôi phục hiệu lực đầy đủ hoặc chuyển trạng thái (quá hạn → `Chờ xác minh lại` + leo thang A2) | 7 ngày | PROPOSED, chờ phê duyệt (xem §3.5) |
+| `CC_KIEM_CHUNG_DINH_KY_NGAY` | Chu kỳ xác minh lại định kỳ tối đa cho một CC đang `Có hiệu lực` (quá hạn → `Chờ xác minh lại`) | 30 ngày | PROPOSED, chờ phê duyệt (xem §3.5) |
+| `NGUONG_DNU_TRIR` | TRIR lăn 12 tháng vượt ngưỡng này + có NCR Major quá hạn → xem xét Do Not Use (đầu ra Contractual Status, §3.4) | 0,50 | PROPOSED, chờ phê duyệt |
 
 ---
 
@@ -65,8 +80,8 @@ Nguồn chính: NSRP-0001 §12.2 (VERIFIED). Tất cả KPI tụt hậu tính **
 | **Công thức** | `TRIR = (FAT + LTI + MTC + RWDC) × 200.000 / Tổng giờ làm việc` — đơn vị: ca / 200.000 giờ. |
 | **Nguồn dữ liệu** | `Incident.type` ∈ {FAT, LTI, MTC, RWDC} (đếm ca, đã khử trùng lặp §6); `Contract.hoursWorked` (tổng giờ làm việc, đã khử trùng lặp). |
 | **Tần suất tính** | Tháng (lăn 12 tháng) + lũy kế từ đầu dự án (YTD). Không tính TRIR theo tuần (mẫu quá nhỏ, biến động vô nghĩa). |
-| **Ngưỡng** | `NGUONG_TRIR_MUC_TIEU` [0,18 — PROPOSED]. TRIR > ngưỡng → cờ đỏ cấp dự án + xem xét hạng scorecard (§3.4). |
-| **Ghi chú** | Công thức VERIFIED (NSRP-0001 §12.2). Mốc 0,18 là mục tiêu dự án tự đặt trong quy trình, **không phải chuẩn ngành** — không trình bày như benchmark ngành. |
+| **Ngưỡng** | `NGUONG_TRIR_MUC_TIEU` [0,18 — PROPOSED]. TRIR > ngưỡng → cờ đỏ cấp dự án + xem xét đầu ra Contractual Status (§3.4). |
+| **Ghi chú** | Công thức VERIFIED (NSRP-0001 §12.2). Mốc 0,18 là mục tiêu dự án tự đặt trong quy trình, **không phải chuẩn ngành** — không trình bày như benchmark ngành — **và không phải điều kiện loại nhà thầu** (OWNER DECISION V1.1 Q6: TRIR 0,18 chỉ giữ làm tham số tham chiếu lịch sử). **V1.1: TRIR không còn chấm vào hạng Performance Rating** — TRIR/LTIR hiển thị riêng cùng mẫu số (giờ làm) và chất lượng dữ liệu (§3.6); TRIR chỉ tác động tới Contractual Status qua quy tắc Do Not Use (§3.4) và tới phân tích xu hướng. |
 
 ### KPI-L2 — LTIR (Lost Time Incident Rate)
 
@@ -77,7 +92,7 @@ Nguồn chính: NSRP-0001 §12.2 (VERIFIED). Tất cả KPI tụt hậu tính **
 | **Nguồn dữ liệu** | `Incident.type` ∈ {FAT, LTI}; `Contract.hoursWorked`. |
 | **Tần suất tính** | Tháng (lăn 12 tháng) + YTD. |
 | **Ngưỡng** | `NGUONG_LTIR_MUC_TIEU` [0,10 — PROPOSED]. |
-| **Ghi chú** | Công thức VERIFIED (NSRP-0001 §12.2). |
+| **Ghi chú** | Công thức VERIFIED (NSRP-0001 §12.2). **V1.1: LTIR hiển thị cùng TRIR, cùng mẫu số (tổng giờ làm việc) và cùng nhãn chất lượng dữ liệu (§3.6); không chấm vào hạng Performance Rating.** |
 
 ### KPI-L3 — Tổng giờ làm việc (Total Hours Worked)
 
@@ -255,87 +270,198 @@ Căn cứ: IOGP 423 §6.2 (VERIFIED — yêu cầu đo % verification hoàn thà
 
 ---
 
-## 3. SCORECARD NHÀ THẦU
+## 3. SCORECARD NHÀ THẦU — BỐN ĐẦU RA RIÊNG BIỆT (V1.1)
 
 ### 3.1. Nguyên tắc
 
 - Scorecard chấm **theo nhà thầu, theo tháng**, lưu lịch sử để dùng cho lần thầu sau (IOGP 423 Giai đoạn 8, VERIFIED về yêu cầu lưu hồ sơ hiệu quả).
-- Điểm thành phần tính trên thang 0–100, rồi cộng có trọng số thành điểm tổng 0–100.
-- **Quy tắc chặn cứng (§3.3) đứng trên mọi phép cộng điểm** — không có ngoại lệ bằng điểm số.
+- **Một nhà thầu, một kỳ, bốn đầu ra riêng biệt (§3.3).** Không còn một hạng duy nhất quyết mọi việc. Mỗi đầu ra có công thức/nguồn dữ liệu/ngưỡng/quyết định riêng; không đầu ra nào khóa hay ghi đè đầu ra khác.
+- Điểm thành phần Performance Rating tính trên thang 0–100, rồi cộng có trọng số thành điểm tổng 0–100.
+- **Không bù trừ bằng cấu trúc:** trạng thái kiểm soát trọng yếu không đi qua điểm số để tác động tới an toàn vận hành — nó là đầu ra riêng (Critical Control Status) và trực tiếp quyết định Operating Eligibility + dừng việc theo phạm vi (§3.3, §3.5). Ngược lại, hạng Performance Rating **không được dùng** để kết luận nhà thầu có được làm việc hay không.
 
-### 3.2. Thành phần và trọng số (tham số)
+### 3.2. Performance Rating — thành phần, trọng số và band điểm (OWNER DECISION V1.1 (b))
 
-| Thành phần | Đo cái gì (KPI nguồn) | Trọng số mặc định | Ghi chú |
-|---|---|---|---|
-| Lagging (kết quả) | TRIR, LTIR, sơ cứu, TNGT (KPI-L1/L2/L4/L5) | `W_LAGGING` [25 — PROPOSED] | TRIR vượt `NGUONG_TRIR_MUC_TIEU` → thành phần này tối đa 40/100, không phải 0 (để không xóa sạch tín hiệu từ các KPI khác trong cùng thành phần). |
-| Leading (quá trình) | Near miss, % START, điểm JSA (KPI-D3/D4/D5) | `W_LEADING` [25 — PROPOSED] | 0 near miss trong 4 tuần + việc rủi ro cao → thành phần này tối đa 50/100. |
-| Assurance (bảo đảm) | % Verification, % Monitoring, % Audit đúng hạn (KPI-D1/D2/D7) | `W_ASSURANCE` [20 — PROPOSED] | Đây là thành phần đo **hệ thống của nhà thầu có vận hành không** — IOGP 423 §6.2. |
-| Compliance (tuân thủ) | % NCR đóng đúng hạn, NCR Major quá hạn, vi phạm PTW (KPI-D6) | `W_COMPLIANCE` [15 — PROPOSED] | NCR Major quá hạn > 0 → thành phần này tối đa 30/100. |
-| Training (năng lực) | % Induction, % Chứng chỉ, quá hạn đào tạo (KPI-D8/D9/L7) | `W_TRAINING` [15 — PROPOSED] | % Induction < 100% → thành phần này tối đa 50/100. |
+**Nguồn quyết định:** OWNER DECISION V1.1 (b) — "Công thức scorecard", chọn phương án (2), **sử dụng band điểm minh bạch cho MVP**. Trọng số dưới đây là **DEMO PARAMETER** (tham số phục vụ giả lập và kiểm thử — theo phân loại trạng thái ở OWNER DECISION V1.1 §0; không đồng nhất phê duyệt thiết kế với phê duyệt vận hành chính thức). Tên nhóm và trọng số lấy nguyên văn từ quyết định (b); định nghĩa, tử số/mẫu số, nguồn dữ liệu, quy tắc loại trừ và bằng chứng cho từng nhóm là thiết kế của file này (PROPOSED) theo yêu cầu "các nhóm phải có định nghĩa, tử số, mẫu số, nguồn dữ liệu, quy tắc loại trừ và bằng chứng" trong quyết định (b).
+
+| # | Nhóm (tên theo quyết định (b)) | Trọng số | Định nghĩa | KPI chính — tử số / mẫu số | Nguồn dữ liệu | KPI hỗ trợ (hiển thị, không chấm điểm trực tiếp) | Quy tắc loại trừ |
+|---|---|---|---|---|---|---|---|
+| 1 | Critical Control Performance | `W_CC` [30] | Mức độ các kiểm soát trọng yếu của nhà thầu đang hiệu lực và được kiểm chứng đúng hạn | % CC `Có hiệu lực` tại thời điểm chốt = số CC `Có hiệu lực` / tổng số CC đang hoạt động | `CriticalControl` (state machine §3.5), `VerificationCheck` | % CC kiểm chứng đúng hạn; thời gian khôi phục CC suy giảm/mất hiệu lực | CC `Hết hiệu lực` không tính vào mẫu số |
+| 2 | Verification, Monitoring & Assurance | `W_ASSURANCE` [25] | Hệ thống bảo đảm của nhà thầu có vận hành theo kế hoạch không — IOGP 423 §6.2 | % Verification hoàn thành theo kế hoạch (KPI-D1) = số VerificationCheck đã hoàn thành / số theo kế hoạch | `VerificationCheck`, `Audit` | % Monitoring (KPI-D2); % audit thực hiện theo kế hoạch | Monitoring của chủ đầu tư không tính gộp vào verification của nhà thầu |
+| 3 | Control of Work & SIMOPS | `W_COW` [15] | Kỷ luật cấp phép, chất lượng JSA/SWMS và điều phối SIMOPS tại hiện trường | % PTW tuân thủ = số PTW không vi phạm và không quá hạn / tổng số PTW trong kỳ | `PTW`, `SWMS`, interface register | % START đúng hạn (KPI-D3); điểm chất lượng JSA (KPI-D4); xung đột SIMOPS xử lý đúng hạn (PROPOSED — interface register) | PTW do EPC cấp sai hệ thống đã phê duyệt thì không tính là "tuân thủ" |
+| 4 | NCR/CAPA & Corrective Action Effectiveness | `W_KHAC_PHUC` [15] | Khắc phục có đóng đúng hạn và có hiệu quả thật hay chỉ đóng cho xong | % NCR đóng đúng hạn (KPI-D6) = số NCR đóng trong hạn / số NCR đến hạn (Major/Minor riêng) | `NCR`, `CAPA`, `Audit` | % CAPA đóng đúng hạn; % audit finding đóng đúng hạn (KPI-D7); % NCR Major tái phát (cùng nguyên nhân gốc trong 6 tháng) | NCR Observation không tính vào tỉ lệ Major/Minor |
+| 5 | Competency, Training & Contractual Compliance | `W_NANG_LUC` [15] | Năng lực lao động và tuân thủ hợp đồng về hồ sơ | % chứng chỉ còn hiệu lực (KPI-D9) = số chứng chỉ còn hiệu lực / tổng số chứng chỉ yêu cầu | `TrainingRecord`, `Worker`, `Document` | % Induction (KPI-D8 — cờ cứng nếu < 100%); số người quá hạn đào tạo nhắc lại (KPI-L7); HSE Plan/bảo hiểm còn hiệu lực (R-01) | Chứng chỉ không thuộc phạm vi công việc của lao động đó thì không tính vào mẫu số |
+
+**Tổng trọng số phải = 100** — hệ thống từ chối lưu bộ trọng số có tổng ≠ 100 (quy tắc kiểm tra dữ liệu, không phải ngưỡng nghiệp vụ). Bộ trọng số cũ (Lagging 25 / Leading 25 / Assurance 20 / Compliance 15 / Training 15) **hết hiệu lực từ V1.1**.
+
+**Band điểm minh bạch cho MVP (PROPOSED — band điểm theo quyết định (b) phương án (2); mốc band chờ chốt ở K-3):** mỗi thành phần chấm theo band của KPI chính, không nội suy liên tục (bản V1.0 dùng nội suy tuyến tính — đã thay bằng band theo quyết định (b)).
+
+| Band | Điểm thành phần | Điều kiện (KPI chính dạng tỉ lệ %) |
+|---|---|---|
+| A | 100 | KPI ≥ 90% (mức đạt) |
+| B | 75 | 80% ≤ KPI < 90% |
+| C | 50 | 60% ≤ KPI < 80% |
+| D | 0 | KPI < 60% |
+
+**Ngoại lệ band cho nhóm 1 (Critical Control Performance) — theo Q6 "kiểm soát trọng yếu bắt buộc phải đáp ứng đầy đủ, không áp dụng ngưỡng trung bình 90%":** 100% CC `Có hiệu lực` → 100đ; có CC `Suy giảm` nhưng không có CC `Mất hiệu lực` → tối đa 50đ (band C); có ≥ 01 CC `Mất hiệu lực` → 0đ (band D). Không có band B cho nhóm này — một CC suy giảm không thể cho 75đ vì kiểm soát trọng yếu không được "đạt 3/4".
+
+**Quy tắc cho KPI hỗ trợ "tái phát" (nhóm 4, PROPOSED):** nếu % NCR Major tái phát > 0% trong kỳ thì hạ 1 band so với band của KPI chính (ví dụ band A → B). Quy tắc này đo "khắc phục có hiệu quả thật không" — đóng đúng hạn mà cùng lỗi lặp lại thì chưa hiệu quả.
+
+**Quy tắc N/A — "không tự cho 100 điểm khi không có dữ liệu" (quyết định (b)):** thành phần nào không có dữ liệu hoặc không có hoạt động được kiểm chứng trong kỳ (ví dụ: nhà thầu chưa phát sinh PTW nào trong tháng → nhóm 3 không có mẫu số) thì hiển thị **"N/A — không đủ dữ liệu"**, loại khỏi điểm tổng và chuẩn hóa lại trọng số các thành phần còn lại về 100, kèm cờ "chưa đầy đủ dữ liệu" trên scorecard. Không bao giờ tự cho 100đ cho thành phần không có dữ liệu. Nếu ≥ 2 thành phần N/A thì không công bố hạng Performance Rating trong kỳ đó (chỉ công bố 3 đầu ra còn lại + TRIR/LTIR).
 
 **Công thức điểm tổng:**
-`Điểm tổng = (Điểm_Lagging × W_LAGGING + Điểm_Leading × W_LEADING + Điểm_Assurance × W_ASSURANCE + Điểm_Compliance × W_COMPLIANCE + Điểm_Training × W_TRAINING) / 100`
+`Điểm tổng = Σ(Điểm_band_thành_phần × W_thành_phần) / Σ(W_thành_phần có dữ liệu)` — mẫu số là tổng trọng số các thành phần có dữ liệu (bằng 100 khi đủ dữ liệu; nhỏ hơn 100 khi có thành phần N/A, theo quy tắc chuẩn hóa trên).
 
-Tổng trọng số phải = 100 — hệ thống từ chối lưu bộ trọng số có tổng ≠ 100 (quy tắc kiểm tra dữ liệu, không phải ngưỡng nghiệp vụ).
+**Phiên bản công thức và kiểm thử biên (quyết định (b)):** công thức + ngưỡng hạng mang phiên bản **"Scorecard v1.1 — band scoring MVP (OWNER DECISION V1.1 (b))"**; mọi thay đổi phiên bản phải ghi ngày hiệu lực + người phê duyệt. Trước khi dùng thật phải kiểm thử biên tại các mốc band (90/80/60) và tại các trường hợp N/A (xem K-3; test worker bổ sung ca biên vào file 11). **Điểm 0 ở một thành phần không tự động loại nhà thầu** — loại trừ chỉ áp dụng với tiêu chí bắt buộc đã được phê duyệt, theo quy tắc Contractual Status (§3.4) (OWNER DECISION V1.1 Q2).
 
-**Cách chấm điểm từng thành phần (0–100):** mỗi thành phần chấm bằng nội suy tuyến tính từ KPI của nó về ngưỡng của nó. Ví dụ thành phần Lagging: TRIR = 0 → 100đ; TRIR = `NGUONG_TRIR_MUC_TIEU` → 70đ; TRIR = 2 × ngưỡng → 40đ (trần theo ghi chú trên); TRIR ≥ 3 × ngưỡng → 0đ. Công thức nội suy chi tiết từng thành phần là **TO BE CONFIRMED** — cần anh chốt cùng bộ trọng số (quyết định Q2 trong nghiên cứu §6.5), vì nó quyết định hạng của mọi nhà thầu. File này chỉ chốt khung (thành phần + trọng số + quy tắc chặn), không tự chốt công thức nội suy chi tiết.
+**TRIR/LTIR và near miss không chấm vào Performance Rating:** TRIR/LTIR hiển thị riêng cùng mẫu số và chất lượng dữ liệu (§3.6) — chúng tác động tới Contractual Status qua quy tắc Do Not Use (§3.4) và phân tích xu hướng, không tác động tới điểm hạng. Near miss (KPI-D5) hiển thị riêng làm chỉ số văn hóa báo cáo, không chấm điểm (vì "càng báo nhiều càng tốt" không có thang 0–100 hợp lý; 0 near miss trong 4 tuần + việc rủi ro cao vẫn là cờ vàng "nghi ngờ báo cáo bị nén" cho A6 kiểm tra).
 
-### 3.3. QUY TẮC CHẶN CỨNG (NON-COMPENSATORY GATE) — quy tắc hình thức
+### 3.3. BỐN ĐẦU RA RIÊNG BIỆT — định nghĩa, nguồn, quyết định
 
-> **QUY TẮC G-1 (chặn cứng kiểm soát trọng yếu):**
-> `IF (tồn tại ít nhất 01 CriticalControl thuộc nhà thầu X có status = 'Mất hiệu lực' tại thời điểm chốt scorecard tháng) THEN (Scorecard của X bị khóa ở hạng tối đa C (Cần cải thiện), kèm cờ đỏ 'CRITICAL CONTROL INEFFECTIVE', BẤT KỂ điểm tổng tính theo §3.2 là bao nhiêu) AND (hạng A/B không được phép) AND (khóa chỉ được gỡ khi CriticalControl đó chuyển sang 'Hiệu lực' sau khi được xác minh lại bởi B1/B2/B3 + A6 xác nhận).`
+| # | Đầu ra | Định nghĩa / giá trị | Nguồn dữ liệu | Quyết định dùng đầu ra này (và chỉ đầu ra này) |
+|---|---|---|---|---|
+| 1 | **Performance Rating** (Hạng hiệu quả) | Hạng A/B/C/D từ điểm tổng §3.2 (ngưỡng §3.4). | 5 thành phần §3.2. | Hồ sơ năng lực tiền kiểm (nâng/hạ hạng sau 2 kỳ liên tiếp); ưu tiên mời thầu; tần suất monitoring (hạng A được xét giảm monitoring, không giảm verification của nhà thầu). **KHÔNG dùng để quyết định cho làm việc/dừng việc hay Do Not Use.** |
+| 2 | **Critical Control Status** (Trạng thái kiểm soát trọng yếu) | Số lượng CC theo từng trạng thái (§3.5) + danh sách CC không hiệu lực kèm phạm vi ảnh hưởng. Ví dụ: "01 CC mất hiệu lực (CC-07 — điện tạm Z2) / 04 hiệu lực / 00 suy giảm". | `CriticalControl` (state machine §3.5), `VerificationCheck`. | Dừng việc theo phạm vi khi có CC `Mất hiệu lực` (Stop Work, file 06 §3.4); tăng tần suất kiểm chứng khi có CC `Suy giảm`; khôi phục hiệu lực (xác minh lại) để gỡ dừng việc. Người quyết dừng: bất kỳ ai phát hiện (quyền dừng việc NSRP-0250 §5.4); người quyết gỡ dừng: A2/A1 sau khi CC xác minh lại hiệu lực. |
+| 3 | **Operating Eligibility** (Tư cách vận hành) | `Được phép làm việc` / `Tạm dừng có điều kiện` (ghi rõ phạm vi) / `Tạm đình chỉ toàn bộ` / `Không được xét thầu mới`. Quy tắc suy ra: (a) có ≥ 01 CC `Mất hiệu lực` → `Tạm dừng có điều kiện` (phạm vi của CC đó) cho tới khi CC xác minh lại hiệu lực; (b) có cờ `Tạm đình chỉ` đang hiệu lực → `Tạm đình chỉ toàn bộ`; (c) có Incident FAT trong kỳ → `Tạm đình chỉ toàn bộ` chờ điều tra + quyết định A1; (d) % Induction < 100% (có người vào công trường chưa induction) → `Tạm dừng có điều kiện` với nhóm lao động liên quan (khóa mềm theo vai trò, KPI-D8); (e) Performance Rating hạng D trong 1 kỳ → `Không được xét thầu mới` (công việc đang dở chỉ tiếp tục nếu A1 quyết bằng văn bản). | `CriticalControl`, cờ đình chỉ, `Incident`, `Worker.inductionCompleted`, Performance Rating. | Mọi quyết định cho làm việc / dừng việc / xét thầu mới đều đọc đầu ra này. Người quyết: A1 (`Tạm đình chỉ toàn bộ`), A2 (`Tạm dừng có điều kiện` theo phạm vi). |
+| 4 | **Contractual Status** (Trạng thái hợp đồng) | `Bình thường` / `Yêu cầu HSEIP` / `Đề xuất Do Not Use` / `Do Not Use`. Quy tắc suy ra: hạng C trong 1 kỳ → `Yêu cầu HSEIP` (kế hoạch cải tiến có deadline trước khi xét thầu tiếp); đủ một điều kiện Do Not Use (§3.4) → `Đề xuất Do Not Use`; cấp có thẩm quyền hợp đồng/Giám đốc Dự án quyết bằng văn bản (sau khi A6 đánh giá + A1 đưa ra ý kiến HSE — OWNER DECISION V1.1 Q3) → `Do Not Use` (khóa khỏi danh sách mời thầu cho tới khi có quyết định gỡ bằng văn bản của cùng cấp). | Performance Rating, TRIR lăn 12 tháng + NCR Major quá hạn, `Incident` (FAT), 23 lỗi nghiêm trọng cấp tổ chức (NSRP-0230 Phụ lục 1). | Mời thầu lần sau, danh sách đủ điều kiện, hợp đồng. Người quyết Do Not Use / ngoại lệ: cấp có thẩm quyền hợp đồng/Giám đốc Dự án (A6 đánh giá, A1 ý kiến HSE) — xem §3.4. |
+
+> **Thay đổi V1.1 — cơ chế G-1/G-2/G-3 đã bị thay thế bằng thiết kế 4 đầu ra riêng biệt nêu trên.**
 >
-> **QUY TẮC G-2 (chặn cứng tử vong):**
-> `IF (nhà thầu X có Incident.type = 'FAT' trong kỳ) THEN (Scorecard của X bị khóa ở hạng tối đa D (Không đạt) trong kỳ đó, BẤT KỂ điểm tổng là bao nhiêu) AND (xem xét Do Not Use theo §3.4).`
+> **Cơ chế cũ (V1.0 — ĐÃ XÓA, không còn hiệu lực):** G-1 khóa hạng tối đa C khi có CC mất hiệu lực; G-2 khóa hạng tối đa D khi có tử vong (FAT); G-3 khóa hạng tối đa C khi có cờ tạm đình chỉ. Cả ba đều là "khóa hạng": lấy một sự kiện an toàn/hợp đồng và ép nó thành một hạng điểm, rồi mọi quyết định (thầu sau, thưởng/phạt, Do Not Use, cho làm việc) đều đọc từ hạng đó.
 >
-> **QUY TẮC G-3 (chặn cứng đình chỉ):**
-> `IF (nhà thầu X có cờ 'Tạm đình chỉ' đang hiệu lực) THEN (Scorecard của X bị khóa ở hạng tối đa C, BẤT KỂ điểm tổng là bao nhiêu) cho tới khi đình chỉ được gỡ bằng văn bản.`
+> **Cơ chế mới (V1.1 — thay thế):** không còn khóa hạng. Mỗi sự kiện cũ đi đúng đầu ra của nó:
+>
+> | Sự kiện | Cơ chế cũ (đã xóa) | Cơ chế mới V1.1 |
+> |---|---|---|
+> | CC mất hiệu lực (G-1 cũ) | Khóa hạng tối đa C | Critical Control Status ghi "01 CC mất hiệu lực" + Operating Eligibility "Tạm dừng có điều kiện (phạm vi CC đó)" + Stop Work theo phạm vi; Performance Rating chỉ giảm qua điểm band nhóm Critical Control Performance (có CC mất hiệu lực → 0đ, §3.2) — hạng cuối vẫn là kết quả số học, không bị khóa |
+> | Tử vong FAT (G-2 cũ) | Khóa hạng tối đa D | Operating Eligibility "Tạm đình chỉ toàn bộ" chờ điều tra + quyết định A1; Contractual Status "Đề xuất Do Not Use"; TRIR/LTIR hiển thị riêng (§3.6). Performance Rating vẫn tính từ 5 thành phần quy trình (không đặt hạng bằng mệnh lệnh) |
+> | Cờ tạm đình chỉ (G-3 cũ) | Khóa hạng tối đa C | Chính cờ đó LÀ Operating Eligibility "Tạm đình chỉ toàn bộ" — trạng thái vận hành, không phải hạng điểm; Performance Rating vẫn tính để lưu hồ sơ nhưng ghi rõ "không dùng để xét thầu trong thời gian đình chỉ" |
+>
+> **Vì sao thay:** (1) một hạng duy nhất không phân biệt được "làm tốt nhưng đang dừng việc vì CC hỏng" với "làm tệ toàn diện" — hai trường hợp cần hai quyết định khác nhau; (2) khóa hạng tự động biến một phán xét cần con người (tử vong → Do Not Use) thành một con số, trong khi quyết định đó phải do A1 + Giám đốc Dự án bằng văn bản; (3) tách đầu ra giữ được nguyên tắc không bù trừ mà không cần khóa: an toàn vận hành được bảo vệ bởi Eligibility + Stop Work (tác động ngay, theo phạm vi), còn hạng hiệu quả giữ vai trò đo hiệu quả so sánh được giữa các nhà thầu.
 
-**Quy tắc áp dụng:** G-1/G-2/G-3 được đánh giá **trước** khi xếp hạng theo điểm (§3.4). Hạng sau chặn = `MIN(hạng theo điểm, hạng tối đa do chặn cho phép)`. Cờ đỏ đi kèm mọi bản in/xuất scorecard bị chặn — không được xuất scorecard bị chặn mà giấu cờ.
+### 3.4. Performance Rating — xếp hạng, nâng/hạ hạng, Do Not Use
 
-**Ví dụ số minh họa — GIẢ ĐỊNH (lấy từ dữ liệu mẫu `10-mock-data.json`):**
-
-Nhà thầu EPC-02 (Bồn chứa LNG & tái hóa khí, Z2), tháng T18 (GIẢ ĐỊNH):
-
-| Thành phần | Điểm thành phần (0–100) | Trọng số | Đóng góp |
-|---|---|---|---|
-| Lagging | 72 (TRIR riêng 0,34 — GIẢ ĐỊNH; LTIR 0,11) | 25 | 18,0 |
-| Leading | 85 | 25 | 21,25 |
-| Assurance | 92 | 20 | 18,4 |
-| Compliance | 88 | 15 | 13,2 |
-| Training | 94 | 15 | 14,1 |
-| **Điểm tổng** | | | **84,95 → hạng B (Tốt) theo điểm** |
-
-Nhưng: `CriticalControl` CC-07 "Cô lập năng lượng (LOTO) — hệ thống điện tạm Z2" có `status = 'Mất hiệu lực'` tại thời điểm chốt (kiểm tra lấy mẫu 10/12: 2/5 khóa LOTO không có thẻ, 1 mạch chưa cô lập nhưng đã cấp PTW điện — GIẢ ĐỊNH).
-
-Áp dụng G-1: `IF (CC-07 = 'Mất hiệu lực') THEN (hạng tối đa = C)`. Hạng theo điểm là B → hạng sau chặn = **MIN(B, C) = C (Cần cải thiện) + cờ đỏ CRITICAL CONTROL INEFFECTIVE**. Điểm tổng 84,95 vẫn được ghi (để thấy nhà thầu làm tốt ở các mặt khác), nhưng **hạng hiển thị là C và mọi quyết định dùng hạng (thầu sau, thưởng/phạt, Do Not Use) đều dùng hạng C, không dùng điểm 84,95**.
-
-### 3.4. Quy tắc nâng/hạ hạng và Do Not Use
-
-**Xếp hạng theo điểm (khi không bị chặn):**
+**Xếp hạng theo điểm (chỉ áp cho đầu ra Performance Rating):**
 
 | Hạng | Điểm tổng | Ý nghĩa |
 |---|---|---|
 | A (Xuất sắc) | ≥ `NGUONG_HANG_A` [90 — PROPOSED] | Ưu tiên mời thầu lần sau; được xét giảm tần suất monitoring (không giảm verification của nhà thầu). |
 | B (Tốt) | ≥ `NGUONG_HANG_B` [75 — PROPOSED] và < 90 | Đủ điều kiện thầu tiếp bình thường. |
-| C (Cần cải thiện) | ≥ `NGUONG_HANG_C` [60 — PROPOSED] và < 75 | Phải có kế hoạch cải tiến (HSEIP) có deadline trước khi được xét thầu tiếp; tăng tần suất monitoring. |
-| D (Không đạt) | < 60 | Không được xét thầu tiếp cho tới khi khắc phục xong + tái đánh giá đạt tối thiểu C. |
+| C (Cần cải thiện) | ≥ `NGUONG_HANG_C` [60 — PROPOSED] và < 75 | Phải có kế hoạch cải tiến (HSEIP) có deadline trước khi được xét thầu tiếp (Contractual Status → `Yêu cầu HSEIP`); tăng tần suất monitoring. |
+| D (Không đạt) | < 60 | Không được xét thầu tiếp cho tới khi khắc phục xong + tái đánh giá đạt tối thiểu C (Operating Eligibility → `Không được xét thầu mới`); xem xét Do Not Use (§3.4 dưới đây). |
 
-**Nâng/hạ hạng giữa các kỳ (quy tắc 2 kỳ liên tiếp):**
+**Nâng/hạ hạng giữa các kỳ (quy tắc 2 kỳ liên tiếp — chỉ tác động hồ sơ năng lực tiền kiểm, không tác động tư cách vận hành):**
 
 - `IF (nhà thầu ở hạng C trong 2 kỳ liên tiếp) THEN (hạ một hạng trong hồ sơ năng lực — ghi vào Prequalification — và yêu cầu HSEIP mới trước kỳ sau).`
 - `IF (nhà thầu ở hạng A trong 2 kỳ liên tiếp) THEN (nâng hạng năng lực trong hồ sơ tiền kiểm; được xét ưu tiên mời thầu).`
 - `IF (nhà thầu ở hạng D trong 1 kỳ) THEN (đình chỉ xét thầu mới ngay; chỉ được làm tiếp công việc đang dở nếu A1 quyết bằng văn bản).`
 
-**Do Not Use (quy tắc hình thức):**
+**Do Not Use (quy tắc hình thức — thuộc đầu ra Contractual Status, §3.3):**
 
-> `IF (hạng D trong 2 kỳ liên tiếp) OR (FAT trong kỳ) OR (TRIR lăn 12 tháng > NGUONG_DNU_TRIR [0,50 — PROPOSED] AND có NCR Major quá hạn > 0) OR (23 lỗi nghiêm trọng — NSRP-0230 Phụ lục 1 — ở cấp tổ chức, không phải cá nhân, lặp lại sau khi đã bị cảnh cáo) THEN (đề xuất Do Not Use; quyết định cuối cùng thuộc về A1 + Giám đốc Dự án, bằng văn bản) AND (nhà thầu bị khóa khỏi danh sách mời thầu cho tới khi có quyết định gỡ bằng văn bản của cùng cấp đã quyết).`
+> `IF (hạng D trong 2 kỳ liên tiếp) OR (FAT trong kỳ) OR (TRIR lăn 12 tháng > NGUONG_DNU_TRIR [0,50 — PROPOSED] AND có NCR Major quá hạn > 0) OR (23 lỗi nghiêm trọng — NSRP-0230 Phụ lục 1 — ở cấp tổ chức, không phải cá nhân, lặp lại sau khi đã bị cảnh cáo) THEN (đề xuất Do Not Use; quyết định cuối cùng thuộc về cấp có thẩm quyền hợp đồng/Giám đốc Dự án, bằng văn bản, sau khi A6 đánh giá + A1 đưa ra ý kiến HSE — OWNER DECISION V1.1 Q3) AND (nhà thầu bị khóa khỏi danh sách mời thầu cho tới khi có quyết định gỡ bằng văn bản của cùng cấp đã quyết).`
 >
-> Ngoại lệ Do Not Use (học BP CMON — nghiên cứu §3.4): chỉ A1 + Giám đốc Dự án được quyết ngoại lệ, từng trường hợp, có lý do bằng văn bản + điều kiện khắc phục + thời hạn; người không có quyền bấm ngoại lệ phải bị hệ thống chặn (xem test TC-7.x trong `11-test-nghiep-vu-e2e.md`).
+> Ngoại lệ Do Not Use (học BP CMON — nghiên cứu §3.4): chỉ cấp có thẩm quyền hợp đồng/Giám đốc Dự án được quyết ngoại lệ (A6 đánh giá, A1 ý kiến HSE), từng trường hợp, có lý do bằng văn bản + điều kiện khắc phục + thời hạn; người không có quyền bấm ngoại lệ phải bị hệ thống chặn (xem test TC-7.x trong `11-test-nghiep-vu-e2e.md`).
 
 **Lưu ý:** thang kỷ luật 4 bậc + quy tắc 3 lần + 23 lỗi nghiêm trọng = sa thải ngay (NSRP-0230, VERIFIED) áp cho **vi phạm cá nhân** (`DisciplinaryAction`). Do Not Use áp cho **nhà thầu như tổ chức** — hai cơ chế khác nhau, không dùng số lần vi phạm cá nhân để tự động kết luận Do Not Use cho cả nhà thầu nếu chưa qua đánh giá tổ chức.
 
----
+### 3.5. STATE MACHINE KIỂM SOÁT TRỌNG YẾU (V1.1 — P0-05)
+
+State machine **độc lập cho từng kiểm soát trọng yếu**: mỗi `CriticalControl` có trạng thái riêng; trạng thái của CC này không kéo theo CC khác. Một CC chỉ ở một trạng thái tại một thời điểm; mọi chuyển đổi ghi vào `AuditTrailEntry` (trạng thái cũ → mới, người chuyển, thời gian, bằng chứng, lý do).
+
+**Tên trạng thái theo OWNER DECISION V1.1 Q-KT5** (mở rộng state machine): Chưa xác minh / Có hiệu lực / Suy giảm / Mất hiệu lực / **Chờ xác minh lại** / Hết hiệu lực. Yêu cầu sửa P0-05 gọi trạng thái thứ năm là "chờ kiểm chứng lại" — hai tên đồng nghĩa, dùng tên theo Q-KT5 làm chuẩn trong toàn bộ hồ sơ V1.1.
+
+**Lịch sử kiểm chứng từng CC (Q-KT5):** mỗi lần kiểm chứng (lần đầu, định kỳ, lấy mẫu, xác minh lại) ghi một bản ghi lịch sử: ngày, người xác minh, kết quả từng tiêu chí trong checklist, bằng chứng, trạng thái trước → sau. Lịch sử này là bằng chứng cho điểm nhóm Critical Control Performance (§3.2) và cho audit; không xóa bản ghi lịch sử.
+
+**Sáu trạng thái:**
+
+| Trạng thái | Định nghĩa |
+|---|---|
+| `Chưa xác minh` | CC mới đăng ký (hoặc sau thay đổi thiết kế/phạm vi qua MoC) và chưa từng được kiểm chứng. Chưa biết hiệu lực — không được giả định là hiệu lực. |
+| `Có hiệu lực` | Tất cả tiêu chí hiệu lực tối thiểu bắt buộc trong checklist của CC đều đạt tại lần kiểm chứng gần nhất, và lần kiểm chứng đó còn trong chu kỳ (`CC_KIEM_CHUNG_DINH_KY_NGAY` [30 ngày — PROPOSED]). |
+| `Suy giảm` | Chức năng chính của CC **vẫn chứng minh được** (đạt tiêu chí bắt buộc), nhưng một yếu tố dự phòng/dự trữ suy giảm, **và** đã có biện pháp bù trừ được xác minh đang hiệu lực. Trạng thái có thời hạn tối đa `CC_SUY_GIAM_TOI_DA_NGAY` [7 ngày — PROPOSED]. |
+| `Mất hiệu lực` | ≥ 01 tiêu chí hiệu lực tối thiểu bắt buộc không đạt, hoặc có bằng chứng (sự cố/NCR Major) chứng minh CC đã không hoạt động. |
+| `Chờ xác minh lại` | Nhà thầu báo đã khắc phục xong và đang chờ xác minh lại; hoặc CC đã quá chu kỳ kiểm chứng định kỳ mà chưa xác minh lại. Trạng thái chờ — không phải trạng thái hiệu lực. |
+| `Hết hiệu lực` | CC không còn áp dụng: phạm vi công việc kết thúc, CC bị thay thế bằng CC mới qua MoC, hoặc CC tạm thời được tháo dỡ khi rút quân. Trạng thái cuối — không kích hoạt lại được. |
+
+**Tiêu chí hiệu lực tối thiểu (áp dụng chung; checklist chi tiết từng CC do A6 phê duyệt — PROPOSED):** (1) yếu tố vật lý của CC có mặt và hoạt động được; (2) hiệu chuẩn/chứng nhận còn hạn, nếu CC phụ thuộc thiết bị đo/kiểm định; (3) quy trình/SWMS liên quan còn hiện hành và đang được tuân thủ; (4) người có năng lực được phân công vận hành/giám sát CC; (5) lần kiểm chứng gần nhất còn trong chu kỳ 30 ngày. Một CC là `Có hiệu lực` khi và chỉ khi tất cả tiêu chí bắt buộc đều đạt. Checklist của từng CC ghi rõ tiêu chí nào là bắt buộc (không đạt → `Mất hiệu lực`) và tiêu chí nào là dự phòng (không đạt nhưng chức năng chính vẫn đạt + có biện pháp bù trừ → `Suy giảm`).
+
+**Bảng chuyển đổi (đầy đủ):**
+
+| # | Từ → Đến | Điều kiện kích hoạt | Bằng chứng bắt buộc | Người xác minh / quyết | Phạm vi ảnh hưởng |
+|---|---|---|---|---|---|
+| T-01 | (mới) → `Chưa xác minh` | Đăng ký CC mới; MoC tạo CC mới; CC sau thay đổi thiết kế/phạm vi | Đăng ký CC + checklist kiểm chứng đã phê duyệt | A6 (phê duyệt đăng ký) | Công việc thuộc phạm vi CC **không được cấp phép** cho tới khi xác minh xong |
+| T-02 | `Chưa xác minh` → `Có hiệu lực` | Kiểm chứng lần đầu: tất cả tiêu chí bắt buộc đạt | Biên bản kiểm chứng (ngày, người, checklist từng mục, ảnh nếu có) | B1/B2/B3 hiện trường; A3/A8/SEC với CC chuyên ngành | Công việc thuộc phạm vi được phép |
+| T-03 | `Chưa xác minh` → `Suy giảm` | Kiểm chứng lần đầu: chức năng chính đạt, yếu tố dự phòng suy giảm, biện pháp bù trừ đã xác minh | Biên bản kiểm chứng + mô tả yếu tố suy giảm + biện pháp bù trừ | B1/B2/B3 + **A6 xác nhận (bắt buộc với mọi chuyển vào `Suy giảm`)** | Làm việc tiếp chỉ trong phạm vi còn được bao phủ + biện pháp bù trừ đang hiệu lực + tăng tần suất kiểm chứng; tối đa 7 ngày |
+| T-04 | `Chưa xác minh` → `Mất hiệu lực` | Kiểm chứng lần đầu: ≥ 01 tiêu chí bắt buộc không đạt | Biên bản kiểm chứng ghi rõ mục không đạt | B1/B2/B3 | Không cấp phép công việc thuộc phạm vi; Stop Work nếu công việc đã chạy |
+| T-05 | `Có hiệu lực` → `Suy giảm` | Kiểm chứng định kỳ/lấy mẫu phát hiện suy giảm (chức năng chính vẫn đạt + biện pháp bù trừ) | Biên bản kiểm chứng + mô tả yếu tố suy giảm + biện pháp bù trừ | B1/B2/B3 + **A6 xác nhận** | Như T-03; đồng hồ 7 ngày bắt đầu chạy |
+| T-06 | `Có hiệu lực` → `Mất hiệu lực` | Kiểm chứng phát hiện ≥ 01 tiêu chí bắt buộc không đạt; hoặc sự cố/NCR Major chứng minh CC không hoạt động | Biên bản kiểm chứng / báo cáo sự cố / NCR | B1/B2/B3 (phát hiện); A6 xác nhận trạng thái | **DỪNG VIỆC NGAY** trong phạm vi (Stop Work); Operating Eligibility → `Tạm dừng có điều kiện`; nhóm Critical Control Performance 0đ (band D) |
+| T-07 | `Có hiệu lực` → `Chờ xác minh lại` | Quá chu kỳ kiểm chứng định kỳ 30 ngày mà chưa xác minh lại | Hệ thống tự chuyển theo ngày (ghi log tự động) | Hệ thống | Công việc thuộc phạm vi **TẠM DỪNG** cho tới khi xác minh lại xong (không chứng minh được hiệu lực = không được giả định hiệu lực) |
+| T-08 | `Suy giảm` → `Chờ xác minh lại` | Nhà thầu báo đã khôi phục xong; hoặc hết 7 ngày tối đa mà chưa khôi phục (tự động + leo thang A2) | Báo cáo khắc phục / log hệ thống | Nhà thầu báo + hệ thống | Công việc thuộc phạm vi tạm dừng cho tới khi xác minh lại (nếu do hết hạn 7 ngày: dừng cả phần việc đang chạy bằng biện pháp bù trừ) |
+| T-09 | `Suy giảm` → `Mất hiệu lực` | Xác minh lại phát hiện chức năng chính không còn đạt; hoặc biện pháp bù trừ mất hiệu lực | Biên bản kiểm chứng | B1/B2/B3 + A6 xác nhận | Dừng việc ngay trong phạm vi |
+| T-10 | `Mất hiệu lực` → `Chờ xác minh lại` | Nhà thầu báo đã khắc phục xong, kèm bằng chứng khắc phục | Báo cáo khắc phục + bằng chứng (ảnh, chứng chỉ hiệu chuẩn mới, biên bản thử lại) | Nhà thầu báo; A10 ghi nhận | Công việc vẫn dừng cho tới khi xác minh lại đạt |
+| T-11 | `Chờ xác minh lại` → `Có hiệu lực` | Xác minh lại đạt tất cả tiêu chí bắt buộc | Biên bản xác minh lại | B1/B2/B3 + **A6 xác nhận (bắt buộc với mọi lần gỡ trạng thái `Mất hiệu lực`)** | Gỡ dừng việc trong phạm vi (A2/A1 quyết gỡ Stop Work theo RACI §5); Operating Eligibility khôi phục |
+| T-12 | `Chờ xác minh lại` → `Suy giảm` | Xác minh lại: chức năng chính đạt nhưng còn yếu tố suy giảm + biện pháp bù trừ | Biên bản xác minh lại + mô tả yếu tố suy giảm + biện pháp bù trừ | B1/B2/B3 + A6 xác nhận | Như T-03 |
+| T-13 | `Chờ xác minh lại` → `Mất hiệu lực` | Xác minh lại không đạt tiêu chí bắt buộc | Biên bản xác minh lại ghi rõ mục không đạt | B1/B2/B3 + A6 xác nhận | Công việc vẫn dừng; quay lại T-10 |
+| T-14 | `Chưa xác minh` / `Có hiệu lực` / `Suy giảm` / `Chờ xác minh lại` → `Hết hiệu lực` | Phạm vi công việc kết thúc; CC bị thay thế bằng CC mới qua MoC; CC tạm thời tháo dỡ khi rút quân | Biên bản đóng phạm vi / MoC đã phê duyệt | A6 xác nhận | Rút khỏi kế hoạch kiểm chứng; lưu lịch sử để audit |
+| T-15 | `Mất hiệu lực` → `Hết hiệu lực` | Chỉ khi phạm vi công việc kết thúc (không làm nữa) | Biên bản đóng phạm vi + lý do | A6 xác nhận | Như T-14. **Không dùng `Hết hiệu lực` để "xóa" một CC mất hiệu lực đang còn phạm vi làm việc** |
+
+**Chuyển đổi bị cấm (hệ thống chặn):** `Suy giảm` → `Có hiệu lực` trực tiếp (phải qua `Chờ xác minh lại`); `Mất hiệu lực` → `Có hiệu lực` trực tiếp (phải qua `Chờ xác minh lại`); `Hết hiệu lực` → bất kỳ trạng thái nào (trạng thái cuối; muốn dùng lại phải đăng ký CC mới). Quá hạn xác minh lại (`CC_XAC_MINH_LAI_SLA_NGAY` [7 ngày — PROPOSED]) mà nhà thầu chưa báo khắc phục xong thì **leo thang A2/A6, không tự đổi trạng thái** — quá hạn là lỗi quy trình, không phải bằng chứng kỹ thuật; trạng thái chỉ đổi khi có bằng chứng kiểm chứng.
+
+> **QUY TẮC CỨNG — Suy giảm KHÔNG phải ngoại lệ cho điều kiện an toàn bắt buộc.** Trạng thái `Suy giảm` chỉ ghi nhận tình trạng của CC; nó **không bao giờ** cho phép làm việc mà điều kiện an toàn bắt buộc yêu cầu kiểm soát đầy đủ. Cụ thể: (a) nếu công việc có điều kiện bắt buộc phải có CC đầy đủ hiệu lực (ví dụ: hàn cắt bắt buộc phải có giám sát khí; làm việc trên cao bắt buộc phải có hệ thống chống rơi đầy đủ) thì CC `Suy giảm` **không đủ điều kiện** cho công việc đó — công việc dừng cho tới khi CC khôi phục `Có hiệu lực`, bất kể đã có biện pháp bù trừ; (b) biện pháp bù trừ chỉ được chấp nhận khi nó bao phủ đúng điều kiện bắt buộc đó **và** đã được xác minh **và** A6 đã xác nhận bằng văn bản trong hệ thống — biện pháp bù trừ không được xác minh hoặc không bao phủ đúng điều kiện bắt buộc thì CC đó là `Mất hiệu lực`, không phải `Suy giảm`; (c) không ai — kể cả A1 — được phê duyệt ngoại lệ "cứ làm đi dù CC suy giảm" cho một điều kiện an toàn bắt buộc; hệ thống chặn việc cấp phép trong trường hợp này. Quy tắc này đứng trên mọi quy tắc khác trong file này.
+
+**Ví dụ CC-10 đã sửa (V1.1 — P0-05):**
+
+- **Bản cũ (V1.0 — SAI):** CC-10 "Giám sát khí dễ cháy — khu vực hàn cắt Z3" (EPC-03) ghi trạng thái `Suy giảm (cần theo dõi)` với bằng chứng "1 máy đo khí hết hạn hiệu chuẩn 02/12 — chưa mất hiệu lực nhưng phải khắc phục trong 7 ngày".
+- **Vì sao sai (3 lý do):** (1) hiệu chuẩn còn hạn là **tiêu chí bắt buộc** của kiểm soát "giám sát khí" — số đo của máy hết hạn hiệu chuẩn không chứng minh được gì, nên chức năng chính **không đạt** → phải là `Mất hiệu lực`, không phải `Suy giảm` (vì `Suy giảm` đòi hỏi chức năng chính vẫn chứng minh được); (2) "khắc phục trong 7 ngày" ngầm cho phép hàn cắt tiếp tục 7 ngày với máy đo không đáng tin — vi phạm quy tắc cứng trên (giám sát khí là điều kiện bắt buộc của hàn cắt trong Z3); (3) ví dụ cũ không nêu người xác minh lại và phạm vi ảnh hưởng.
+- **Bản sửa (V1.1):** CC-10 → **`Mất hiệu lực`** (chuyển T-06: kiểm chứng 09/12 bởi B2 phát hiện tiêu chí bắt buộc "hiệu chuẩn còn hạn" không đạt — máy đo khí hết hạn hiệu chuẩn 02/12). Hệ quả: **DỪNG NGAY** công việc hàn cắt trong khu vực Z3 cho tới khi có máy đo khí đã hiệu chuẩn còn hạn (dùng máy dự phòng đã hiệu chuẩn hoặc hiệu chuẩn lại máy hiện tại) và CC-10 xác minh lại đạt (T-10 → T-11: B2 xác minh lại + A6 xác nhận). EPC-03: Critical Control Status ghi "01 CC mất hiệu lực"; Operating Eligibility → `Tạm dừng có điều kiện` (hàn cắt Z3); nhóm Critical Control Performance của EPC-03 là 0đ (band D — có CC mất hiệu lực). (Đặc tả patch dữ liệu cho CC-10 xem báo cáo bàn giao V1.1 — file `10-mock-data.json` do worker khác áp dụng.)
+- **Ví dụ `Suy giảm` đúng chuẩn (mới V1.1):** CC-03 "Hệ thống chống rơi — làm việc trên cao Z3" (EPC-03): 1/6 điểm neo không đạt kiểm tra, 5 điểm còn lại đã xác minh đạt; chức năng chính (chống rơi cho người làm việc trên cao trong vùng) vẫn đạt trong vùng được bao phủ bởi 5 điểm neo đạt; biện pháp bù trừ: chỉ làm việc trong vùng 5 điểm neo đạt + B2 kiểm tra đầu ca; trạng thái `Suy giảm`, A6 xác nhận; khôi phục trong 7 ngày hoặc chuyển `Chờ xác minh lại` + leo thang A2. (Đặc tả patch dữ liệu cho CC-03 — mục tùy chọn — xem báo cáo bàn giao V1.1.)
+
+**Đối chiếu file liên quan (cập nhật wave 2, 11/12/2026):** file `06-workflow-state-machine.md` §0.4 đã viết lại theo state machine CC 6 trạng thái của §3.5 này. File `10-kich-ban-du-lieu-gia-lap.md` và `11-test-nghiep-vu-e2e.md` viện dẫn quy tắc chặn G-1/G-2/G-3 và ví dụ CC-10 cũ — vẫn cần cập nhật theo V1.1 (ngoài phạm vi wave 2, xem báo cáo bàn giao).
+
+### 3.6. Hiển thị riêng TRIR/LTIR (V1.1)
+
+TRIR và LTIR hiển thị **cạnh nhau, riêng khỏi hạng Performance Rating**, trên cùng màn hình scorecard:
+
+- **Cùng mẫu số:** tổng giờ làm việc (đã khử trùng lặp theo §6) — cùng kỳ (lăn 12 tháng + YTD), cùng đơn vị (ca / 200.000 giờ).
+- **Cùng nhãn chất lượng dữ liệu:** nguồn giờ (báo cáo EPC/NTP); trạng thái khử trùng lặp (còn/không còn mục `Nghi ngờ trùng` chưa xử lý); độ đầy đủ (số tuần có đủ báo cáo giờ / tổng số tuần trong kỳ); người chốt số liệu + ngày chốt. Nếu còn mục nghi ngờ trùng chưa xử lý → TRIR/LTIR hiển thị cờ "chưa chốt — số tạm tính" và không dùng làm căn cứ Do Not Use cho tới khi xử lý xong.
+- **Tác động:** TRIR/LTIR không chấm vào Performance Rating; chúng tác động tới Contractual Status qua quy tắc Do Not Use (§3.4) và phân tích xu hướng; TRIR vượt `NGUONG_TRIR_MUC_TIEU` → cờ đỏ cấp dự án.
+
+### 3.7. Ví dụ số minh họa — GIẢ ĐỊNH (EPC-02, tháng T18, thiết kế V1.1)
+
+Nhà thầu EPC-02 (Bồn chứa LNG & tái hóa khí, Z2), tháng T18 (GIẢ ĐỊNH). Điểm thành phần theo band §3.2 (GIẢ ĐỊNH — KPI chính từng nhóm):
+
+| Thành phần | KPI chính (GIẢ ĐỊNH) | Band → Điểm (0–100) | Trọng số | Đóng góp |
+|---|---|---|---|---|
+| Critical Control Performance | 4/5 CC hiệu lực; 1 CC mất hiệu lực (CC-07) → band D | 0 | 30 | 0 |
+| Verification, Monitoring & Assurance | % Verification 92% → band A (≥ 90%) | 100 | 25 | 25,0 |
+| Control of Work & SIMOPS | % PTW tuân thủ 88% → band B (80–<90%) | 75 | 15 | 11,25 |
+| NCR/CAPA & Corrective Action Effectiveness | % NCR đóng đúng hạn 85% → band B; không tái phát NCR Major | 75 | 15 | 11,25 |
+| Competency, Training & Contractual Compliance | % chứng chỉ còn hiệu lực 94% → band A | 100 | 15 | 15,0 |
+| **Điểm tổng Performance Rating** | | | | **62,5 → hạng C (Cần cải thiện) theo điểm** |
+
+**Bốn đầu ra của EPC-02, tháng T18:**
+
+| # | Đầu ra | Giá trị |
+|---|---|---|
+| 1 | Performance Rating | **C (62,5 điểm).** Hạng C đến từ phép cộng band điểm (§3.2), **không phải từ khóa hạng**. So sánh V1.0: V1.0 cho hạng B theo điểm (84,95 — nội suy tuyến tính) rồi khóa xuống C bằng G-1; V1.1 cho hạng C trực tiếp từ band điểm — cùng chữ C, khác cơ chế và khác ý nghĩa (điểm 62,5 phản ánh đúng hiệu quả theo band minh bạch, không bị khóa; thành phần CC 0đ vì có CC mất hiệu lực — theo Q6 kiểm soát trọng yếu phải đáp ứng đầy đủ). |
+| 2 | Critical Control Status | **01 CC mất hiệu lực** (CC-07 "Cô lập năng lượng (LOTO) — hệ thống điện tạm Z2": kiểm tra lấy mẫu 10/12 — 2/5 khóa LOTO không có thẻ, 1 mạch chưa cô lập nhưng đã cấp PTW điện) / 04 CC hiệu lực / 00 suy giảm — cờ đỏ CRITICAL CONTROL INEFFECTIVE, phạm vi ảnh hưởng: hệ thống điện tạm Z2. |
+| 3 | Operating Eligibility | **Tạm dừng có điều kiện** — dừng công việc điện tạm Z2 cho tới khi CC-07 xác minh lại hiệu lực (Stop Work SW-014 đang hiệu lực); các phạm vi khác của EPC-02 tiếp tục làm việc. |
+| 4 | Contractual Status | **Bình thường** — chưa đủ điều kiện đề xuất Do Not Use; hạng C 1 kỳ → **Yêu cầu HSEIP** có deadline trước khi xét thầu tiếp. |
+
+**TRIR/LTIR hiển thị riêng (GIẢ ĐỊNH):** TRIR **0,34** / LTIR **0,17** trên 200.000 giờ (lăn 12 tháng); mẫu số: tổng giờ làm việc EPC-02 lăn 12 tháng ≈ **1.176.471 giờ** (GIẢ ĐỊNH — suy ra từ 2 ca ghi nhận × 200.000 / 0,34; không phải số đo); thành phần ca: 1 LTI + 1 MTC (GIẢ ĐỊNH). Chất lượng dữ liệu: giờ đã qua kiểm soát trùng lặp §6, không còn mục nghi ngờ trùng chưa xử lý tại thời điểm chốt; người chốt + ngày chốt ghi kèm khi xuất bản. **Đính chính V1.1:** bản V1.0 ghi LTIR 0,11 — không tương thích với mẫu số giờ khi TRIR 0,34 và 2 ca ghi nhận (LTIR 0,11 ứng với 0,65 ca LTI — không phải số nguyên); V1.1 sửa thành **0,17** (1 ca LTI × 200.000 / 1.176.471). Việc hiển thị riêng cùng mẫu số chính là để bắt được mâu thuẫn số học kiểu này.
+
+### 3.8. Quy tắc tổng hợp từ hợp đồng lên pháp nhân (V1.1 — PROPOSED)
+
+Scorecard chấm **theo hợp đồng trước** (`contracts[].scorecard`), rồi tổng hợp lên cấp pháp nhân (`scorecardCompany[]`) — theo ghi chú trong `10-mock-data.json` (meta.changelogV11: "quy tắc tổng hợp do file 09 quy định"). Một pháp nhân có thể có nhiều hợp đồng (ví dụ NTP-02 làm cho cả EPC-02 và EPC-03). Quy tắc tổng hợp:
+
+| Đầu ra | Quy tắc tổng hợp lên pháp nhân |
+|---|---|
+| Performance Rating | Điểm từng nhóm = **trung bình có trọng số theo giờ làm việc** của điểm band nhóm đó qua các hợp đồng của pháp nhân; điểm tổng tính lại từ 5 điểm nhóm đã tổng hợp theo công thức §3.2; hạng theo ngưỡng §3.4. (Ví dụ: pháp nhân có 1 hợp đồng thì điểm pháp nhân = điểm hợp đồng đó.) |
+| Critical Control Status | **Cộng gộp**: số lượng CC theo từng trạng thái cộng dồn qua các hợp đồng; danh sách CC không hiệu lực gộp lại kèm hợp đồng/phạm vi. |
+| Operating Eligibility | **Lấy mức hạn chế nhất** trong các hợp đồng: `Tạm đình chỉ toàn bộ` > `Tạm dừng có điều kiện` > `Không được xét thầu mới` > `Được phép làm việc`. Phạm vi ghi rõ theo từng hợp đồng bị hạn chế. |
+| Contractual Status | **Lấy mức nặng nhất** trong các hợp đồng: `Do Not Use` > `Đề xuất Do Not Use` > `Yêu cầu HSEIP` > `Bình thường`. |
+| TRIR/LTIR | Tính lại từ **tổng số ca và tổng số giờ** cộng dồn qua các hợp đồng của pháp nhân (cùng mẫu số giờ, cùng kỳ) — không lấy trung bình các TRIR hợp đồng. |
+
+Trường `hardGateLocked` trong `contracts[].scorecard` và `scorecardCompany[]` **bị xóa từ V1.1** (cơ chế khóa hạng G-1/G-2/G-3 đã xóa — xem §3.3); thay bằng cấu trúc 4 đầu ra ở §3.3 (đặc tả patch dữ liệu xem báo cáo bàn giao V1.1).
 
 ## 4. CẢNH BÁO VÀ LEO THANG (ALERT & ESCALATION)
 
@@ -388,7 +514,7 @@ Nguyên tắc: cảnh báo **tự động** theo quy tắc dưới đây; không
 | **Điều kiện kích hoạt** | Dựa trên `v4-review.md` §2 + §7.2–7.3 (VERIFIED trong nội bộ hồ sơ V4): (a) giao dịch hồ sơ A10 > 100/tuần trong 2 tuần liên tiếp → A10 quá tải (128%); (b) nhóm hiện trường B1/B2/B3 chỉ còn 2 người (1 nghỉ phép) → tải 148,8%; (c) 1 người nghỉ + 1 xử lý sự cố → 297,7%. |
 | **Đối tượng nhận** | A1 (quyết) + A2 + người liên quan. |
 | **Kênh** | Dashboard + báo cáo tuần. |
-| **Thời gian leo thang / hành động** | Kích hoạt ngay khi chạm ngưỡng 2 tuần liên tiếp: huy động tư vấn giám sát dự phòng (khung đã ký sẵn) / DCC BQLDA hỗ trợ A10 / dời việc trọng yếu qua điều phối SIMOPS. Không được "làm mù" — việc trọng yếu không có người chứng kiến thì dời lịch (v4-review §7.2). |
+| **Thời gian leo thang / hành động** | Kích hoạt ngay khi chạm ngưỡng 2 tuần liên tiếp: huy động tư vấn giám sát dự phòng (khung đã ký sẵn — cơ chế chi tiết: file `12-phan-tich-workload.md` §6.3 V1.1, điều kiện kích hoạt T1–T5) / DCC BQLDA hỗ trợ A10 / dời việc trọng yếu qua điều phối SIMOPS. Không được "làm mù" — việc trọng yếu không có người chứng kiến thì dời lịch (v4-review §7.2). |
 | **Ghi chú** | Đây là cảnh báo vận hành nội bộ Ban HSSE, không phải cảnh báo nhà thầu. Ngưỡng 100 giao dịch/tuần và 148,8%/297,7% lấy từ v4-review (ASSUMPTION — mô hình GPT, phải đo lại sau 3 tháng vận hành). |
 
 ### Bảng tổng hợp cảnh báo
@@ -411,11 +537,13 @@ Căn cứ v4-review §6 (Mode 2: chủ đầu tư giữ A ở assurance; EPC gi�
 |---|---|---|---|---|---|---|---|---|---|
 | Nhập giờ làm việc / sự cố / near miss | I | I | I | C | — | R (nhập) | C | R (báo cáo) | EPC báo cáo, A10 nhập/kiểm tra trùng lặp |
 | Tính TRIR/LTIR + dashboard | A | C | — | C | — | R | I | I | A1 chịu trách nhiệm cuối cùng |
-| Chấm scorecard tháng | A | C | C | R | C | R (dữ liệu) | C | I | A6 chủ trì chấm; A1 phê duyệt |
-| Quyết Do Not Use / ngoại lệ | A | C | — | R (đề xuất) | — | I | C | I | Quyết cuối: A1 + Giám đốc Dự án |
-| Gỡ chặn cứng G-1 (CriticalControl hiệu lực lại) | I | A | C | R (xác nhận) | — | I | R (xác minh) | R (khắc phục) | B1/B2/B3 xác minh hiện trường + A6 xác nhận |
+| Chấm scorecard tháng (4 đầu ra §3.3) | A | C | C | R | C | R (dữ liệu) | C | I | A6 chủ trì chấm; A1 phê duyệt |
+| Quyết Do Not Use / ngoại lệ (Contractual Status §3.3–§3.4) | C (ý kiến HSE) | C | — | R (đánh giá) | — | I | C | I | Quyết cuối: cấp có thẩm quyền hợp đồng/Giám đốc Dự án (OWNER DECISION V1.1 Q3: A6 đánh giá, A1 ý kiến HSE, cấp hợp đồng/GĐDA quyết) |
+| Xác minh lại CC sau khắc phục (T-10 → T-11: `Mất hiệu lực` → `Chờ xác minh lại` → `Có hiệu lực`) | I | A | C | R (xác nhận) | — | I | R (xác minh) | R (khắc phục) | B1/B2/B3 xác minh hiện trường + A6 xác nhận; A2/A1 quyết gỡ Stop Work |
+| Chuyển CC sang `Suy giảm` (T-03/T-05/T-12) | I | A | C | R (xác nhận — bắt buộc) | — | I | R (xác minh) | R (khắc phục/biện pháp bù trừ) | Không có xác nhận A6 thì hệ thống không cho chuyển sang `Suy giảm` |
+| Quyết Operating Eligibility (tạm dừng có điều kiện / tạm đình chỉ toàn bộ / khôi phục) | A | R | C | C | — | I | C | I | A1 quyết `Tạm đình chỉ toàn bộ`; A2 quyết `Tạm dừng có điều kiện` theo phạm vi |
 | Gỡ Stop Work | A | R | C | I | — | I | R (đề xuất) | I | Chỉ người có quyền mới gỡ (xem test TC-5.x) |
-| Đóng NCR Major | A | C | — | R | — | R (ghi) | R (xác minh) | R (khắc phục) | A6 quyết đóng sau khi B1/B2/B3 xác minh |
+| Đóng NCR Major | A (phê duyệt đóng) | C | — | R (rà soát hồ sơ) | — | R (ghi) | R (xác minh — chuyên gia/trưởng khu có năng lực) | R (khắc phục) | OWNER DECISION V1.1 Q3: A6 rà soát hồ sơ, chuyên gia hoặc trưởng khu có năng lực xác minh, A1 hoặc người được ủy quyền hợp lệ phê duyệt đóng |
 | Phê duyệt MoC | A | C | C | R | — | I | C | R (đề xuất) | A1 phê duyệt MoC thay đổi điều kiện đã phê duyệt |
 | Sửa/xóa AuditTrailEntry | — | — | — | — | — | — | — | — | **KHÔNG AI được sửa/xóa** (xem §7) |
 | Đổi ngưỡng tham số (bảng §0) | A | C | — | R (đề xuất) | — | R (cập nhật) | — | — | Đổi ngưỡng phải ghi lý do + ngày hiệu lực + người phê duyệt |
@@ -429,7 +557,7 @@ Vấn đề: EPC báo cáo gộp cả lao động/giờ/sự cố của NTP; NTP
 ### 6.1. Quy tắc phát hiện trùng lặp
 
 **Khóa trùng lặp (duplicate key):**
-- Lao động: `Worker.quốc tịch + số CMND/hộ chiếu + ngày sinh` — một người chỉ có một mã `Worker` duy nhất toàn dự án, dù đổi nhà thầu.
+- Lao động: `Worker.national_id_hmac` (HMAC có khóa bí mật ở backend, Q-KT6 — xem RC-15, file 05 §6) + ngày sinh — một người chỉ có một mã `Worker` duy nhất toàn dự án, dù đổi nhà thầu. **Không lưu, không đối chiếu bằng số CMND/hộ chiếu gốc dạng text thường; HMAC không được coi là dữ liệu ẩn danh.**
 - Giờ làm việc: `Worker.id + tuần` — một người trong một tuần chỉ có một dòng giờ, thuộc về **một** nhà thầu duy nhất (nhà thầu trực tiếp quản lý người đó trong tuần đó).
 - Sự cố: `ngày + khu vực + mô tả + người liên quan` — một sự kiện chỉ có một `Incident.id` duy nhất; EPC và NTP cùng báo thì hệ thống ghép thành một.
 
@@ -463,7 +591,7 @@ Vấn đề: EPC báo cáo gộp cả lao động/giờ/sự cố của NTP; NTP
 1. **AuditTrailEntry là bất biến:** không ai (kể cả A1, kể cả quản trị hệ thống) được sửa hoặc xóa `AuditTrailEntry`. Mọi thay đổi số liệu (KPI, scorecard, NCR, PTW) đều sinh một `AuditTrailEntry` mới ghi giá trị cũ → giá trị mới + người thay đổi + thời gian + lý do.
 2. **KPI tính lại được (reproducible):** mỗi giá trị KPI lưu kèm: công thức đã dùng, dữ liệu đầu vào (snapshot), thời gian tính, người tính/duyệt. Tính lại từ snapshot phải ra đúng số đã công bố.
 3. **Tách số liệu theo nhà thầu:** dashboard toàn dự án luôn cho phép bấm xuống từng nhà thầu; không có số gộp nào mà không truy được về nhà thầu gốc.
-4. **Kiểm tra trước khi chốt tháng (checklist chốt KPI tháng):** (a) không còn bản ghi `Nghi ngờ trùng` chưa xử lý; (b) không còn CriticalControl nào chưa xác minh trạng thái trong tháng; (c) mọi Incident trong tháng đã có trạng thái điều tra; (d) mọi NCR đến hạn đã có trạng thái đóng/quá hạn rõ ràng. Thiếu một mục → không chốt tháng, dashboard hiển thị "chưa chốt".
+4. **Kiểm tra trước khi chốt tháng (checklist chốt KPI tháng):** (a) không còn bản ghi `Nghi ngờ trùng` chưa xử lý; (b) không còn CriticalControl nào ở trạng thái `Chưa xác minh` hoặc `Chờ xác minh lại` quá hạn SLA trong tháng (mọi CC phải có trạng thái xác định theo state machine §3.5; CC quá chu kỳ kiểm chứng định kỳ phải được xác minh lại hoặc ghi rõ lý do + người quyết); (c) mọi Incident trong tháng đã có trạng thái điều tra; (d) mọi NCR đến hạn đã có trạng thái đóng/quá hạn rõ ràng. Thiếu một mục → không chốt tháng, dashboard hiển thị "chưa chốt".
 5. **Ngoại lệ duy nhất:** số liệu GIẢ ĐỊNH trong `10-mock-data.json` không cần qua checklist này (ghi rõ GIẢ ĐỊNH).
 
 ---
@@ -473,9 +601,11 @@ Vấn đề: EPC báo cáo gộp cả lao động/giờ/sự cố của NTP; NTP
 | # | Quyết định | Gợi ý (để anh duyệt/sửa) |
 |---|---|---|
 | K-1 | Bộ ngưỡng tham số (§0) — đặc biệt `NGUONG_TRIR_MUC_TIEU` 0,18 và các ngưỡng KPI dẫn đầu 90%/95% | Giữ mặc định đề xuất trong bảng §0, hoặc sửa từng giá trị |
-| K-2 | Bộ trọng số scorecard (25/25/20/15/15) + ngưỡng hạng A/B/C (90/75/60) | Giữ mặc định, hoặc sửa |
-| K-3 | Công thức nội suy chi tiết chấm điểm từng thành phần scorecard (0–100) | Cần anh chốt cùng K-2 (hiện là TO BE CONFIRMED) |
-| K-4 | Quy tắc chặn cứng G-1/G-2/G-3 (khóa hạng tối đa C/D) | Chốt áp dụng nguyên văn, hoặc sửa mức khóa |
+| K-2 | Bộ trọng số Performance Rating V1.1 theo OWNER DECISION V1.1 (b) — trạng thái DEMO PARAMETER (CC Performance 30 / Verification, Monitoring & Assurance 25 / Control of Work & SIMOPS 15 / NCR/CAPA & Corrective Action Effectiveness 15 / Competency, Training & Contractual Compliance 15) + ngưỡng hạng A/B/C (90/75/60) | Giữ bộ trọng số V1.1 cho MVP/demo; ngưỡng hạng chờ phê duyệt |
+| K-3 | Mốc band điểm từng nhóm Performance Rating (90/80/60 — §3.2, PROPOSED) + kiểm thử biên tại các mốc + quy tắc N/A | Cần anh chốt cùng K-2 (hiện là TO BE CONFIRMED); công thức + ngưỡng mang phiên bản "Scorecard v1.1 — band scoring MVP" và phải kiểm thử biên trước khi dùng thật (quyết định (b)) |
+| K-4 | Thiết kế 4 đầu ra riêng biệt thay thế G-1/G-2/G-3 (§3.3) — gồm quy tắc suy ra Operating Eligibility và Contractual Status | Chốt áp dụng thiết kế §3.3, hoặc sửa quy tắc suy ra từng đầu ra |
+| K-8 | State machine kiểm soát trọng yếu 6 trạng thái (§3.5) + tham số `CC_XAC_MINH_LAI_SLA_NGAY` 7 ngày / `CC_SUY_GIAM_TOI_DA_NGAY` 7 ngày / `CC_KIEM_CHUNG_DINH_KY_NGAY` 30 ngày + quy tắc cứng "Suy giảm không phải ngoại lệ" | Giữ mặc định đề xuất, hoặc sửa từng tham số |
+| K-9 | Hiển thị riêng TRIR/LTIR cùng mẫu số (giờ làm) + nhãn chất lượng dữ liệu (§3.6) | Giữ thiết kế §3.6 |
 | K-5 | Ngưỡng Do Not Use `NGUONG_DNU_TRIR` 0,50 + ai quyết ngoại lệ | A1 + Giám đốc Dự án quyết; ngoại lệ từng trường hợp bằng văn bản |
 | K-6 | Kênh cảnh báo (email/tin nhắn/dashboard) + người nhận từng cấp | Nhóm kiến trúc đề xuất kênh sau khi anh chốt danh sách người nhận |
 | K-7 | Dung sai trùng lặp `DUNG_SAI_TRUNG_LAP_GIO` 8 giờ/người/tuần + thời hạn xử lý 7 ngày | Giữ mặc định, hoặc sửa |

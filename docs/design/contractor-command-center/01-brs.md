@@ -6,10 +6,10 @@
 | **Dự án** | LNG Nghi Sơn — Hệ thống điều hành nhà thầu phía chủ đầu tư (Công ty Cổ phần Năng lượng Điện khí LNG Nghi Sơn) |
 | **Tài liệu** | 01-BRS — Business Requirement Specification |
 | **Trạng thái** | **DRAFT — CHỜ ANH DUYỆT.** Tài liệu thiết kế, không phải quy trình vận hành chính thức, không phải cam kết hệ thống đã xây. |
-| **Ngày** | 11/12/2026 |
+| **Ngày** | 11/12/2026 — **V1.1 wave 2 (Worker G, hợp nhất theo OWNER DECISION V1.1): §10 viết lại theo giá trị đã chốt cho đủ 32 quyết định; §7.1/§7.3/§7.4/§7.5/§7.6, §6 (PH2/PH3/PH6/PH9/PH11), §9.3 cập nhật theo; xem ghi chú cuối file.** |
 | **Người nhận** | Anh Nguyễn Bá Thắng — ứng viên Trưởng ban HSE phía chủ đầu tư |
 | **Phạm vi thiết kế** | 12 phân hệ Contractor Command Center (xem §6). Chỉ viết tài liệu thiết kế — **không viết code app, không sửa site, không đẩy git**. |
-| **Mô hình vận hành** | IOGP 423 Mode 2 mặc định (chủ đầu tư assurance, EPC execution); Mode từng gói thầu quyết bằng văn bản (Q1 còn mở) |
+| **Mô hình vận hành** | IOGP 423 Mode 2 mặc định (chủ đầu tư assurance, EPC execution); Mode quyết riêng từng hợp đồng bằng văn bản — **Q1 ĐÃ CHỐT (OWNER DECISION V1.1): Mode 2 mặc định EPC thi công; Mode 1 khi dưới HSE-MS của CĐT/vận hành; Mode 3 chỉ khi đủ điều kiện; nhiều Mode theo địa điểm/phạm vi trong cùng một hợp đồng (ContractMode — file 05 RC-24)** |
 | **Ban HSSE** | Phương án V4-A: 12 người (A1, A2, A3, A4, A6, A7, A8, A9, A10, B1, B2, B3) + SEC Security Coordinator ngoài biên chế, BQLDA bố trí, báo cáo A1 |
 | **Quy mô dùng để mock test** | **GIẢ ĐỊNH: 45 nhà thầu, 3.000 lao động, 5 khu vực, 12 nhân sự Ban HSSE.** Mọi số liệu quy mô trong tài liệu này đều là GIẢ ĐỊNH, chưa có kế hoạch huy động EPC xác nhận. |
 
@@ -55,7 +55,7 @@ Workload GĐ2 cao điểm theo v4-review (ASSUMPTION — tần suất × thời 
 | Vị trí | Tải GĐ2 | Ý nghĩa với thiết kế công cụ |
 |---|---|---|
 | B1/B2/B3 (hiện trường, nhóm) | **~99–102%** | Không còn dư — mọi phát sinh phải lấy từ nguồn khác (tư vấn dự phòng, SIMOPS dời việc). Công cụ **không được tạo thêm việc nhập liệu hiện trường**; ghi nhận hiện trường phải nhanh hơn giấy hiện tại, nếu không nó sẽ bị bỏ. |
-| A10 (Hồ sơ & Dữ liệu) | **97%** (60 giao dịch/tuần); **128% nếu lên 100 giao dịch/tuần** | Nút thắt thứ hai. Công cụ phải **tự động định tuyến/phê duyệt** và giảm giao dịch thủ công — nếu không, A10 gãy đầu tiên. |
+| A10 (Hồ sơ & Dữ liệu) | **97%** (60 giao dịch/tuần); **128% nếu lên 100 giao dịch/tuần** | Nút thắt thứ hai. Công cụ phải **tự động định tuyến/phê duyệt** và giảm giao dịch thủ công — nếu không, A10 gãy đầu tiên. **Q14 đã chốt:** cảnh báo khi dự báo vượt 85–90% năng lực; DCC BQLDA hỗ trợ ưu tiên; 3 tháng là mốc đánh giá lại. |
 | A4 (Control of Work & Interface) | **92%** | Đủ việc cho 1 vị trí chuyên trách — nhưng chỉ khi A4 kiểm chứng **hệ thống**, không ký từng giấy phép thường quy thay EPC (nếu ký từng giấy phép, tải vượt 60 giờ/tuần). |
 | A2 (Phó ban) | **89%** (V4A) | Nút thắt vận hành — công cụ phải cho A2 **một màn hình duy nhất** để điều hành ngày, thay vì phải gom thông tin từ nhiều nguồn. |
 | A9 (Đào tạo & Năng lực) | **88%** | Đào tạo luân chuyển ~3.000 lao động (GIẢ ĐỊNH) là dòng việc liên tục — ma trận đào tạo và hồ sơ năng lực phải tự cập nhật từ dữ liệu huy động, không nhập tay từng người. |
@@ -78,7 +78,7 @@ Workload GĐ2 cao điểm theo v4-review (ASSUMPTION — tần suất × thời 
 | **23 lỗi nghiêm trọng = sa thải ngay**; thang kỷ luật 4 bậc; quy tắc 3 lần | NSRP-0230 §6–§7, Phụ lục 1 — VERIFIED | |
 | Luồng JSA/SWMS **8 bước** (B1–B8) | NSRP-0100 §7 — VERIFIED | |
 | Công thức TRIR/LTIR (OSHA, /200.000 giờ) | NSRP-0001 §12.2 — VERIFIED | |
-| Mục tiêu **0 tử vong, TRIR <0,18** | NSRP-0001 §1.2 — VERIFIED là mục tiêu trong quy trình; **PROPOSED làm chuẩn ngành, chưa có chuẩn đối chiếu** | Viết dạng tham số `NGƯỠNG_TRIR_MỤC_TIÊU` [mặc định đề xuất 0,18 — PROPOSED, chờ phê duyệt] |
+| Mục tiêu **0 tử vong, TRIR <0,18** | NSRP-0001 §1.2 — VERIFIED là mục tiêu trong quy trình; **Q6 đã chốt: TRIR 0,18 chỉ là tham số tham chiếu lịch sử, không phải chuẩn ngành hay điều kiện loại trừ** | Viết dạng tham số `NGƯỠNG_TRIR_MỤC_TIÊU` [0,18 — tham số tham chiếu lịch sử theo Q6] |
 | Tỉ lệ assurance chủ đầu tư **1:250** | Điểm neo BP Khazzan ~52/13.000 (Oil & Gas Review 19/09/2017) — VERIFIED điểm neo; **PROPOSED khi áp dụng** | Không phải chuẩn ngành; không dùng để suy ra biên chế tự động |
 | Đào tạo NĐ 44/2016: Nhóm 2 ≥48 giờ, chứng chỉ 2 năm; Nhóm 5 tổng ≥56 giờ | NĐ 44/2016 — VERIFIED (qua v4-review/org-12) | Viện dẫn TT 37/2005 trong NSRP-0210 §4.1 đã lỗi thời — TO BE CONFIRMED (xem §9.3 M3) |
 
@@ -123,12 +123,12 @@ Mục tiêu tổng: **xây một hệ thống điều hành nhà thầu giúp Ba
 
 ### 3.1. Bao gồm (In scope)
 
-1. Toàn bộ vòng đời nhà thầu 8 giai đoạn IOGP 423 (Planning → Prequalification → Tender & award → Pre-mobilization → Mobilization → Execution → De-mobilization → Final evaluation & close-out), phía chủ đầu tư, Mode 2 mặc định.
+1. Toàn bộ vòng đời **hợp đồng G0–G7** (file 06 §2 — Lập kế hoạch & quyết định Mode → Tiền kiểm → Đấu thầu & trao thầu → Huy động readiness gate → Bắt đầu từng công việc → Thi công & kiểm soát → Rút quân → Đánh giá cuối & đóng hợp đồng; ánh xạ IOGP 423 GĐ1–GĐ8), phía chủ đầu tư, Mode 2 mặc định. **Không còn "vòng đời nhà thầu" cấp pháp nhân (M9 — V1.1):** vòng đời theo từng hợp đồng; đình chỉ là trạng thái hợp đồng.
 2. 12 phân hệ ở §6, cho **GIẢ ĐỊNH 45 nhà thầu / 3.000 lao động / 5 khu vực (Z1–Z5)**.
 3. Nhà thầu nhiều tầng: EPC → nhà thầu phụ → nhà thầu phụ cấp dưới, theo hợp đồng và phạm vi từng gói; cây thầu phụ, khai báo thầu phụ, quyền từ chối thầu phụ vì lý do HSE (học TotalEnergies CR-GR-HSE-501 — nguồn thứ cấp, cần đối chiếu trước khi viết thành điều khoản hợp đồng).
 4. Dữ liệu động ngay từ MVP (danh sách nhà thầu, trạng thái, KPI theo thời gian) — **không** dùng dữ liệu tĩnh trong `content.json` làm nơi lưu vận hành (xem §10, Q4-mới: quyết định kiến trúc dữ liệu — GĐ0 §6.5 Q4 đề xuất bắt đầu bằng dữ liệu tĩnh rồi chuyển động; tài liệu này **đề xuất ngược lại: database động ngay từ MVP**, lý do ở §10).
 5. Tích hợp chỉ-đọc/liên kết với app hiện có: 59 quy trình, sơ đồ tổ chức V4-A, 65 tài liệu đào tạo, chatbot AI Gemini (xem FRS §5).
-6. Song ngữ Việt–Anh cho các trường dữ liệu chính (Q8 — xem §10).
+6. Song ngữ Việt–Anh cho các trường dữ liệu chính — **Q8 ĐÃ CHỐT: i18n ngay từ MVP; tiếng Việt mặc định; chuyển VI/EN toàn giao diện vận hành chính; không hiển thị song ngữ mọi nút/bảng** (xem §10).
 
 ### 3.2. LOẠI TRỪ rõ ràng (Out of scope — không được làm, dù có yêu cầu phát sinh)
 
@@ -142,7 +142,7 @@ Mục tiêu tổng: **xây một hệ thống điều hành nhà thầu giúp Ba
 | X6 | **Không thay thế phòng khám / y tế / PCCC của EPC.** EPC cung cấp bác sĩ, y tá, xe cứu thương, đội PCCC cơ sở (tối thiểu 25 thành viên kiêm nhiệm khi ≥100 người — NĐ 105/2025 Điều 20, TO BE CONFIRMED diện đội chuyên ngành). Công cụ chỉ giám sát/kiểm chứng. | org-12-proposal §2.2. |
 | X7 | **Không thay thế HR dự án** về lao động địa phương, bồi thường, khiếu nại cộng đồng, kỷ luật lao động (NSRP-0990, 0960, 0972, 0973, 0980). Ban HSE chỉ giám sát/C (consulted) ở các mảng này theo RACI v4-review §6; HR giữ A. | v4-review §6. |
 | X8 | **Không lưu trữ hồ sơ pháp lý gốc thay cho hệ thống quản lý tài liệu của dự án.** Công cụ lưu bằng chứng vận hành (ảnh, biên bản, trạng thái phê duyệt) và liên kết tới tài liệu gốc; bản gốc pháp lý (giấy phép môi trường, ĐTM, bảo hiểm) vẫn do chủ sở hữu tài liệu quản lý theo Master Document Register. | Tránh trùng lặp kho lưu trữ. |
-| X9 | **Không ra quyết định tự động thay người** ở các quyết định có thẩm quyền: dừng việc, sa thải, ngoại lệ Do Not Use, cho phép làm việc có điều kiện, phê duyệt SWMS cuối cùng. Hệ thống chỉ đề xuất/chặn theo quy tắc đã phê duyệt; quyết định thuộc về người có thẩm quyền theo RACI (xem §7.9, §10 Q3). | Quyền dừng việc và trách nhiệm pháp lý thuộc về con người, không thuộc về phần mềm. |
+| X9 | **Không ra quyết định tự động thay người** ở các quyết định có thẩm quyền: dừng việc, sa thải, ngoại lệ Do Not Use, cho phép làm việc có điều kiện, phê duyệt SWMS. Hệ thống chỉ đề xuất/chặn theo quy tắc đã phê duyệt — **quy tắc phê duyệt kiểm soát ở backend (Rules Engine, file 07 §0.4.2), không chỉ ở UI**; quyết định thuộc về người có thẩm quyền theo bảng thẩm quyền chuẩn file 07 §0.4.1 (`GATE_APPROVER` / `NCR_CLOSER` / `SWMS_APPROVER` — Q3/Q11 đã chốt; xem §10). | Quyền dừng việc và trách nhiệm pháp lý thuộc về con người, không thuộc về phần mềm. |
 
 ---
 
@@ -160,6 +160,7 @@ Mục tiêu tổng: **xây một hệ thống điều hành nhà thầu giúp Ba
 | P8 | **KPI cao không bù kiểm soát trọng yếu mất hiệu lực.** | Xem §7.5 — cấm cộng gộp che lỗi. |
 | P9 | **Mọi thay đổi điều kiện đã phê duyệt đều phải qua MoC.** Thay đổi phạm vi, nhân sự chủ chốt, thiết bị, tiêu chí đã thống nhất — không tự ý đổi rồi báo sau. | Xem §7.6, phân hệ 12. |
 | P10 | **Bằng chứng trước, tuyên bố sau.** Không tuyên bố công cụ đạt yêu cầu vận hành khi chưa kiểm thử (mock test với dữ liệu GIẢ ĐỊNH + kiểm thử chấp nhận §8). | Mọi tuyên bố "đạt" trong tài liệu này đều là tuyên bố thiết kế, không phải tuyên bố vận hành. |
+| P11 | **Quy tắc phê duyệt kiểm soát ở backend, không chỉ ở UI (V1.1).** Mọi quyết định thẩm quyền (`GATE_APPROVER`, `NCR_CLOSER`, `SWMS_APPROVER`, Do Not Use) được Rules Engine kiểm tra ở tầng server theo bảng thẩm quyền chuẩn file 07 §0.4 + tham số hiện hành trước khi cho chuyển trạng thái; API từ chối khi actor không khớp. | Giao diện chỉ hiển thị người quyết hiện tại + trạng thái tham số — không phải lớp kiểm soát duy nhất (file 06 §0.2 nguyên tắc 7; file 07 §0.4.2). |
 
 ---
 
@@ -211,9 +212,9 @@ Mỗi phân hệ: mục đích, người dùng chính, đầu vào / đầu ra, 
 
 | | |
 |---|---|
-| **Mục đích** | Một hồ sơ duy nhất cho mỗi nhà thầu (EPC, nhà thầu phụ, nhà cung cấp dịch vụ HSE): danh tính, gói thầu, phạm vi, Mode, cây thầu phụ nhiều tầng, người liên hệ, nhân sự HSE chủ chốt, trạng thái vòng đời (đang tiền kiểm / đã phê duyệt / đang thi công / đã rút quân / Do Not Use), toàn bộ lịch sử (tiền kiểm, huy động, NCR, sự cố, audit, thẻ điểm) nối vào một nơi. |
+| **Mục đích** | Một hồ sơ duy nhất cho mỗi nhà thầu (EPC, nhà thầu phụ, nhà cung cấp dịch vụ HSE): danh tính, gói thầu, phạm vi, **Mode theo từng hợp đồng (Q1 đã chốt — nhiều Mode theo địa điểm/phạm vi trong cùng một hợp đồng, `ContractMode` — file 05 RC-24)**, cây thầu phụ nhiều tầng, người liên hệ, nhân sự HSE chủ chốt, trạng thái vòng đời **theo từng hợp đồng** (`Contract.lifecycle_state` — G0–G7, file 06 §2; không còn vòng đời cấp pháp nhân), toàn bộ lịch sử (tiền kiểm, huy động, NCR, sự cố, audit, thẻ điểm 4 đầu ra) nối vào một nơi. |
 | **Người dùng chính** | A6 (sở hữu hồ sơ năng lực), A2 (quản lý nhà thầu), A10 (dữ liệu); EPC (cập nhật hồ sơ của mình qua Portal) |
-| **Đầu vào** | Thông tin đăng ký nhà thầu; quyết định Mode từng gói (Q1); cây thầu phụ do EPC khai báo; kết quả tiền kiểm (phân hệ 3); hồ sơ huy động (phân hệ 4); NCR/sự cố/audit/thẻ điểm từ các phân hệ khác |
+| **Đầu vào** | Thông tin đăng ký nhà thầu; quyết định Mode riêng từng hợp đồng (Q1 đã chốt); cây thầu phụ do EPC khai báo; kết quả tiền kiểm (phân hệ 3); hồ sơ huy động (phân hệ 4); NCR/sự cố/audit/thẻ điểm từ các phân hệ khác |
 | **Đầu ra** | Hồ sơ 360° của từng nhà thầu; cây thầu phụ trực quan; lịch sử đầy đủ theo thời gian; cảnh báo khi thông tin hồ sơ hết hạn (bảo hiểm, chứng chỉ, giấy phép) |
 | **Giá trị mang lại** | Chấm dứt tình trạng "mỗi lần cần biết về nhà thầu X lại phải hỏi 3 người, lục 4 file"; hồ sơ trắng không còn khả thi (F4 — nhà thầu tệ không quay lại được bằng cách đổi tên hồ sơ); cây thầu phụ nhìn thấy được thay vì chỉ EPC biết (G9) |
 
@@ -224,7 +225,7 @@ Mỗi phân hệ: mục đích, người dùng chính, đầu vào / đầu ra, 
 |---|---|
 | **Mục đích** | Biến HSE từ "điểm cộng" thành **điều kiện loại (gate)** trong đấu thầu: tiêu chí tiền kiểm + chấm điểm HSE, đánh giá hồ sơ dự thầu, và điều khoản HSE hợp đồng — trước khi nhà thầu được vào danh sách mời thầu hay được trao thầu. |
 | **Người dùng chính** | A6 (chủ trì đánh giá), A1 (quyết định loại/đạt có điều kiện), A2; phối hợp Chuỗi cung ứng/Hợp đồng + người quản lý hợp đồng tương lai (IOGP 423 Giai đoạn 3) |
-| **Đầu vào** | Bộ tiêu chí tiền kiểm + thang điểm + ngưỡng (Q2 — chưa có, phải xây; dự thảo đề xuất: mẫu 423-01, 10 yếu tố IOGP 510, thang A–D 10/6/3/0, trọng số Cao nhân đôi — nguồn thứ cấp, CHƯA đối chiếu bản chính thức, xem §10 Q2); hồ sơ dự thầu HSE plan của nhà thầu; đánh giá rủi ro ban đầu của gói thầu (Giai đoạn 1) |
+| **Đầu vào** | Bộ tiêu chí tiền kiểm + thang điểm + ngưỡng — **Q2 ĐÃ CHỐT: 5 thành phần (Capability Assessment / Performance Rating / Critical Control Status / Operating Eligibility / Contractual Status); không loại trừ tự động, không khóa hạng; trọng số 30/25/15/15/15 là DEMO PARAMETER; band điểm minh bạch** (dự thảo thang điểm theo mẫu 423-01, 10 yếu tố IOGP 510 — nguồn thứ cấp, CHƯA đối chiếu bản chính thức, xem §10 Q2; tiêu chí bắt buộc/điều kiện loại trừ vẫn PENDING PROJECT APPROVAL); hồ sơ dự thầu HSE plan của nhà thầu; đánh giá rủi ro ban đầu của gói thầu (G0) |
 | **Đầu ra** | Điểm năng lực HSE từng nhà thầu; trạng thái Đạt / Đạt có điều kiện (kèm HSE Improvement Plan + deadline) / Không đạt; lý do chọn/loại được ghi lại; phản hồi cho nhà thầu không đạt (IOGP 423 Giai đoạn 2); danh sách "capable / potentially capable" (học TotalEnergies); HSE plan đã thống nhất trở thành một phần của hợp đồng; Requirement Register của hợp đồng (xem §7.9) |
 | **Giá trị mang lại** | Lấp khoảng trống lớn nhất của hệ thống (F1): nhà thầu không đạt HSE tối thiểu thì không được trao thầu — kèm cơ chế khắc phục có nguồn lực + bảo đảm, thay vì "đã chọn rồi mới đánh giá HSE" (IOGP 423 Giai đoạn 2–3; ISO 45001 §8.1.4.2 "shall") |
 
@@ -234,7 +235,7 @@ Mỗi phân hệ: mục đích, người dùng chính, đầu vào / đầu ra, 
 | | |
 |---|---|
 | **Mục đích** | Cổng kiểm soát duy nhất trước khi nhà thầu được làm việc: checklist huy động tự động đối chiếu mọi điều kiện và **khóa cứng** khi thiếu — không đủ thì không vào công trường. |
-| **Người dùng chính** | A2 (quyết cho phép làm việc thông thường), A1 (quyết ngoại lệ/đạt có điều kiện), A4 (kiểm chứng CoW), A9 (đào tạo/năng lực), A10 (hồ sơ); EPC nộp hồ sơ |
+| **Người dùng chính** | A2 (quyết cho phép làm việc thông thường), A1 (quyết ngoại lệ/đạt có điều kiện — **`GATE_APPROVER` = P-A sửa đổi, Q3 đã chốt**), A4 (kiểm chứng CoW), A9 (đào tạo/năng lực), A10 (hồ sơ); EPC nộp hồ sơ |
 | **Đầu vào** | HSSE Plan + Policy (30 ngày sau trao thầu — NSRP-0250 §8.7, VERIFIED); sơ đồ tổ chức HSSE (§8.1); SWMS (≥7 ngày — §8.3); JSA đã rà soát (NSRP-0100 §7); bảo hiểm (§5.8); nhân sự HSE chủ chốt đã xác minh (1:50/ca — §5.6); induction + thẻ ID (§8.2, NSRP-0210 §2); thiết bị đã đăng ký (§13); lịch nhân lực ≥2 tháng (§6); bridging document (G3); pre-mobilisation audit + readiness review (IOGP 423 §4.2, §4.6) |
 | **Đầu ra** | Trạng thái Stage-Gate từng nhà thầu (đủ / thiếu mục nào / đạt có điều kiện); quyết định cho phép làm việc (người quyết, thời gian, điều kiện kèm theo); biên bản pre-mobilisation audit và readiness review; danh sách nhân sự mới <6 tháng cần kế hoạch hỗ trợ (G10) |
 | **Giá trị mang lại** | Quyết định chặn do hệ thống thực hiện, không do một người phải từ chối bằng miệng (G-T2); "không làm việc trước khi phê duyệt SWMS / HSSE Plan / readiness review" (NSRP-0250 §5.5, §8.3, §8.7) trở thành khóa kỹ thuật, không còn là khẩu hiệu |
@@ -255,10 +256,10 @@ Mỗi phân hệ: mục đích, người dùng chính, đầu vào / đầu ra, 
 
 | | |
 |---|---|
-| **Mục đích** | Theo dõi **hiệu lực của từng biện pháp kiểm soát trọng yếu** (critical control) theo từng rủi ro trọng yếu (LNG: BOG, rollover, RPT, lạnh sâu; thi công: làm việc trên cao, nâng hạ, không gian hạn chế, điện, đào sâu, công việc nóng) — từng biện pháp có trạng thái hiệu lực riêng, có người chịu trách nhiệm riêng, có bằng chứng kiểm chứng riêng. |
+| **Mục đích** | Theo dõi **hiệu lực của từng biện pháp kiểm soát trọng yếu** (critical control) theo từng rủi ro trọng yếu (LNG: BOG, rollover, RPT, lạnh sâu; thi công: làm việc trên cao, nâng hạ, không gian hạn chế, điện, đào sâu, công việc nóng) — từng biện pháp có trạng thái hiệu lực riêng theo **6 trạng thái (Q-KT5 đã chốt, file 09 §3.5: Chưa xác minh / Có hiệu lực / Suy giảm / Mất hiệu lực / Chờ xác minh lại / Hết hiệu lực)**, có người chịu trách nhiệm riêng, có bằng chứng kiểm chứng riêng. |
 | **Người dùng chính** | A3 (an toàn quy trình, HAZOP/QRA/SIL close-out, PSSR, MoC); B1/B2/B3 (kiểm chứng hiện trường); A6 (theo dõi hệ thống) |
 | **Đầu vào** | Khuyến nghị HAZOP/QRA/SIL và trạng thái close-out; danh mục kiểm soát trọng yếu theo từng rủi ro; kết quả kiểm tra/chứng kiến hiện trường; PSSR từng gói (GĐ3); bộ quy tắc sinh mạng tối thiểu nếu Q7 duyệt (PROPOSED — 10–12 quy tắc, dựa trên 23 lỗi nghiêm trọng NSRP-0230 Phụ lục 1 + 12 Life-Saving Rules Shell/IOGP) |
-| **Đầu ra** | Bảng hiệu lực kiểm soát trọng yếu (từng biện pháp: hiệu lực / mất hiệu lực / chưa kiểm chứng); cảnh báo ngay khi một biện pháp mất hiệu lực; trạng thái close-out HAZOP; kết quả PSSR từng gói |
+| **Đầu ra** | Bảng hiệu lực kiểm soát trọng yếu (từng biện pháp theo 6 trạng thái — file 09 §3.5); cảnh báo ngay khi một biện pháp mất hiệu lực; trạng thái close-out HAZOP; kết quả PSSR từng gói |
 | **Giá trị mang lại** | Thực thi P7/P8: một biện pháp mất hiệu lực thì báo ngay, dù KPI tổng thể vẫn đẹp; ngăn kiểu "TRIR = 0 nên mọi thứ đều tốt" trong khi rào chắn sinh mạng đã bị tháo (NSRP-0230 Phụ lục 1: tháo rào chắn sinh mạng = sa thải ngay — VERIFIED) |
 
 ### Phân hệ 7 — Verification, Monitoring, Inspection & Audit
@@ -280,7 +281,7 @@ Mỗi phân hệ: mục đích, người dùng chính, đầu vào / đầu ra, 
 | **Mục đích** | Một luồng duy nhất cho mọi thứ "sai": sự cố/suýt xảy ra (điều tra + RCA + hành động khắc phục), NCR hệ thống (không phù hợp của hệ thống/quy trình), vi phạm hành vi cá nhân (kỷ luật), và dừng việc — **tách bạch bốn loại này** (xem §7.6), mỗi loại có quy trình, người quyết, thời hạn và bằng chứng đóng riêng. |
 | **Người dùng chính** | A2 (chủ trì điều tra, quyết định dừng việc); A6 (phân tích nguyên nhân gốc hệ thống, quản NCR/CAPA); A1 (chỉ huy sự cố cấp 3); B1/B2/B3 (xác minh khắc phục tại hiện trường); A10 (quản trị dữ liệu NCR/CAPA); EPC (báo cáo, khắc phục) |
 | **Đầu vào** | Báo cáo sự cố/suýt xảy ra (mốc 4h/5 ngày/20 ngày/60 ngày — NSRP-0120 §6, VERIFIED); phát hiện kiểm tra/audit (phân hệ 7); vi phạm hành vi (NSRP-0230: thang 4 bậc, quy tắc 3 lần, 23 lỗi nghiêm trọng — VERIFIED); lệnh dừng việc (đường đi thẳng: hiện trường → trưởng khu → A2 → A1, không qua EPC — v4-review §3.3) |
-| **Đầu ra** | Hồ sơ sự cố đầy đủ (thông báo ban đầu → tạm thời → cuối cùng → hành động khắc phục → đóng); sổ đăng ký NCR hệ thống (phân cấp major/minor/observation — PROPOSED, chờ Q6); cơ sở dữ liệu kỷ luật (theo NSRP-0230; Phòng Hành chính nhà thầu duy trì — VERIFIED); sổ dừng việc (ai dừng, lý do, khi nào cho làm lại, ai quyết cho làm lại); báo cáo cho bên cho vay (5 ngày / 60 ngày — VERIFIED) |
+| **Đầu ra** | Hồ sơ sự cố đầy đủ (thông báo ban đầu → tạm thời → cuối cùng → hành động khắc phục → đóng; mốc theo Q12 đã chốt — xem §7.6); sổ đăng ký NCR hệ thống (phân cấp Major/Minor/Observation — thiết kế theo Q6, rà soát theo rủi ro); cơ sở dữ liệu kỷ luật (theo NSRP-0230; Phòng Hành chính nhà thầu duy trì — VERIFIED); sổ dừng việc (ai dừng, lý do, khi nào cho làm lại, ai quyết cho làm lại); báo cáo cho bên cho vay (5 ngày / 60 ngày — VERIFIED, Q12: 5d/20d/60d TO BE CONFIRMED trước vận hành) |
 | **Giá trị mang lại** | Ngăn lỗi trộn lẫn phổ biến nhất: xử lý NCR hệ thống bằng kỷ luật cá nhân (hoặc ngược lại — phạt người trong khi lỗi là hệ thống); mốc thời gian 0120 trở thành nhắc/leo thang tự động thay vì phải nhớ (G-T3); mọi lần dừng việc đều có hồ sơ (bảo vệ người dừng việc — NSRP-0250 §5.4: không phát sinh chi phí thêm cho nhà thầu chính từ việc dừng việc) |
 
 ### Phân hệ 9 — Training, Competency, Manpower & Equipment
@@ -292,7 +293,7 @@ Mỗi phân hệ: mục đích, người dùng chính, đầu vào / đầu ra, 
 | **Người dùng chính** | A9 (ma trận đào tạo, kiểm chứng năng lực/chứng chỉ, audit chất lượng giảng dạy); A8 (sơ cứu/y tế); EPC (giảng dạy, nộp hồ sơ); A10 (hồ sơ) |
 | **Đầu vào** | Ma trận đào tạo 59 quy trình (NSRP-0210 §6.1); hồ sơ induction (NSRP-0210 §2: không induction = không thẻ ID); chứng chỉ năng lực (NSRP-0250 Phụ lục 2: HSSE Manager 10 năm, Supervisor/Officer/Trainer/PTW Coordinator 5 năm, signaller/rigger/fire watcher 2 năm + chứng chỉ bên thứ ba — VERIFIED); 11 vai trò cần thẻ ủy quyền (NSRP-0250 §8.8); lịch huy động nhân lực ≥2 tháng (NSRP-0250 §6); danh sách thiết bị đã đăng ký + thẻ kiểm tra (NSRP-0250 §13); huấn luyện NĐ 44/2016 (Nhóm 2 ≥48 giờ, chứng chỉ 2 năm — VERIFIED) |
 | **Đầu ra** | Ma trận đào tạo tự cập nhật theo huy động; cảnh báo chứng chỉ sắp hết hạn / nhân sự quá hạn đào tạo nhắc lại; danh sách nhân sự mới <6 tháng + kế hoạch hỗ trợ HSE (G10); trạng thái thẻ ủy quyền từng người; sổ đăng ký thiết bị |
-| **Giá trị mang lại** | A9 (88% tải) không thể theo dõi 3.000 lao động luân chuyển bằng tay; ma trận đào tạo phải tự cập nhật từ dữ liệu huy động (G-T4/G-T8). Ngưỡng kích hoạt đã nêu ở v4-review §10.2: ma trận đào tạo hoàn thành <95% tại mốc huy động → **giữ quân số ở cổng** |
+| **Giá trị mang lại** | A9 (88% tải) không thể theo dõi 3.000 lao động luân chuyển bằng tay; ma trận đào tạo phải tự cập nhật từ dữ liệu huy động (G-T4/G-T8). Ngưỡng kích hoạt đã nêu ở v4-review §10.2: ma trận đào tạo hoàn thành <95% tại mốc huy động → **giữ quân số ở cổng**. **Không gian ERW (Emergency Readiness Workspace — quyết định (a) đã chốt, phương án (2)):** không gian riêng cho A8 (SKNN & Ứng cứu) xem tổng hợp sẵn sàng ứng cứu — view chỉ-đọc dùng chung dữ liệu, không nhân bản dữ liệu; 6 trường còn thiếu ở tầng dữ liệu (hồ sơ diễn tập, phiên bản ERP NSRP-0130, điểm tập kết, danh sách đội ứng cứu/chữa cháy, liên hệ cơ quan/y tế, ngưỡng sẵn sàng) phải bổ sung vào tầng dữ liệu — riêng **ngưỡng sẵn sàng chưa có quyết định owner** (điểm mở, xem §10). |
 
 ### Phân hệ 10 — Document Control, Legal & Compliance
 **Giai đoạn:** Xuyên suốt (1–8). **Lấp khoảng trống:** M3–M6 (viện dẫn pháp luật lỗi thời trong 0210/0990/0980/0120 — theo dõi cập nhật); 0003V (Kế hoạch Quản lý Môi trường — thiếu, xem §9.2).
@@ -313,8 +314,8 @@ Mỗi phân hệ: mục đích, người dùng chính, đầu vào / đầu ra, 
 | **Mục đích** | Thẻ điểm sống của từng nhà thầu theo thời gian — tổng hợp KPI (tụt hậu + dẫn đầu), NCR, audit, sự cố, tuân thủ huy động, chất lượng JSA — để **xếp hạng năng lực được nâng hoặc hạ theo hiệu quả thực tế** (IOGP 423 Giai đoạn 8) và để quyết định lần thầu sau. |
 | **Người dùng chính** | A6 (sở hữu thẻ điểm), A1 (quyết nâng/hạ hạng, ngoại lệ Do Not Use), A2; Giám đốc Dự án / BQLDA (quyết ngoại lệ cấp dự án) |
 | **Đầu vào** | KPI từ phân hệ 7 (TRIR/LTIR theo NSRP-0001 §12.2 + KPI dẫn đầu PROPOSED); NCR/CAPA (phân hệ 8); kết quả audit (phân hệ 7); sự cố (phân hệ 8); tuân thủ huy động (phân hệ 4); chất lượng JSA (NSRP-0250 §8.5 — có chương trình đánh giá, chưa có thang điểm cụ thể) |
-| **Đầu ra** | Thẻ điểm từng nhà thầu (theo thời gian, so sánh được giữa các nhà thầu); xếp hạng năng lực (nâng/hạ); trạng thái Do Not Use + quy trình ngoại lệ có kiểm soát (học BP CMON — nguồn thứ cấp, chỉ cấp địa phương BP Pipelines Mỹ 2019, không phải chính sách toàn cầu; cần anh quyết cơ chế ngoại lệ — Q3); hồ sơ hiệu quả lưu trữ cho lần thầu sau |
-| **Giá trị mang lại** | Lấp F4: vòng lặp cải tiến liên tục không còn đứt ở cuối hợp đồng. **Quy tắc bắt buộc:** thang điểm + trọng số + ngưỡng Do Not Use là tham số chờ phê duyệt (Q2-mở rộng, xem §10) — không hard-code; nhà thầu được thông báo rằng hiệu quả tổng thể và hồ sơ HSE của họ sẽ được tính tới khi xét cho công việc tương lai (IOGP 423 Giai đoạn 8) |
+| **Đầu ra** | Thẻ điểm từng nhà thầu — **4 đầu ra riêng biệt (Q2 đã chốt, file 09 §3.3: Performance Rating / Critical Control Status / Operating Eligibility / Contractual Status; trọng số 30/25/15/15/15 là DEMO PARAMETER)**; xếp hạng năng lực (nâng/hạ — chỉ Performance Rating); trạng thái Do Not Use + quy trình ngoại lệ có kiểm soát (**Q3 đã chốt: cấp có thẩm quyền hợp đồng / GĐDA quyết, A6 đánh giá, A1 cho ý kiến HSE**; học BP CMON — nguồn thứ cấp, chỉ cấp địa phương BP Pipelines Mỹ 2019, không phải chính sách toàn cầu); hồ sơ hiệu quả lưu trữ cho lần thầu sau |
+| **Giá trị mang lại** | Lấp F4: vòng lặp cải tiến liên tục không còn đứt ở cuối hợp đồng. **Quy tắc bắt buộc:** 5 thành phần scorecard + trọng số demo 30/25/15/15/15 (Q2 đã chốt) — không hard-code; **không loại trừ tự động, không khóa hạng G-1/G-2/G-3 (đã xóa ở V1.1)**; chấm theo **hợp đồng trước, rồi tổng hợp cấp pháp nhân** (file 09 §3.8); nhà thầu được thông báo rằng hiệu quả tổng thể và hồ sơ HSE của họ sẽ được tính tới khi xét cho công việc tương lai (IOGP 423 Giai đoạn 8) |
 
 ### Phân hệ 12 — Contractor MoC, Demobilization & Close-out
 **Giai đoạn:** 6 (MoC) → 7 (rút quân) → 8 (đóng hợp đồng). **Lấp khoảng trống:** G6 (MoC nhà thầu — hoàn toàn); G7 (rút quân — hoàn toàn); G4 (đánh giá cuối hợp đồng — cùng phân hệ 11).
@@ -341,6 +342,8 @@ Mỗi phân hệ: mục đích, người dùng chính, đầu vào / đầu ra, 
 
 **Quy tắc bắt buộc (BR-01):** ba loại đánh giá này **không được cộng gộp thành một điểm duy nhất**. Một nhà thầu có năng lực tốt vẫn có thể chưa sẵn sàng (thiếu SWMS) và vẫn có thể đang làm tệ (NCR quá hạn). Hệ thống phải hiển thị ba trạng thái riêng biệt; quyết định cho làm việc chỉ dựa vào **readiness**, quyết định trao thầu chỉ dựa vào **capability**, quyết định thầu sau chỉ dựa vào **performance**.
 
+**Tách 5 thành phần scorecard (Q2 đã chốt — không lẫn với 3 loại đánh giá trên):** phần "performance" (hiệu quả thực tế) không còn là một điểm duy nhất mà là **4 đầu ra riêng biệt** trong scorecard (file 09 §3.3: Performance Rating / Critical Control Status / Operating Eligibility / Contractual Status), cộng với **Capability Assessment** thành 5 thành phần; trọng số 30/25/15/15/15 là DEMO PARAMETER; band điểm minh bạch; không loại trừ tự động, không khóa hạng. Ba loại đánh giá BR-01 vẫn giữ nguyên — 5 thành phần chỉ làm rõ nội dung bên trong phần performance/capability.
+
 ### 7.2. Nhà thầu nhiều tầng theo hợp đồng / phạm vi (BR-02)
 
 - Cây thầu phụ nhiều tầng: EPC → nhà thầu phụ → nhà thầu phụ cấp dưới. Mỗi tầng có hợp đồng/phạm vi riêng; yêu cầu HSE áp theo hợp đồng và phạm vi của tầng đó, không áp đồng loạt một mẫu cho mọi tầng.
@@ -348,22 +351,23 @@ Mỗi phân hệ: mục đích, người dùng chính, đầu vào / đầu ra, 
 - Yêu cầu HSE của chủ đầu tư phải được EPC truyền đạt xuống từng tầng (NSRP-0250 §5.2: nhà thầu phụ cấp dưới phải chấp nhận HSSE plan/hướng dẫn/quy trình khi ký hợp đồng — VERIFIED).
 - **Quy tắc:** nhà thầu phụ không có hồ sơ 360° riêng thì không được tính là "đã quản lý" — chỉ vì EPC nói "tôi quản họ" là chưa đủ bằng chứng assurance.
 
-### 7.3. Stage-Gate xuyên suốt (BR-03)
+### 7.3. Stage-Gate xuyên suốt G0–G7 (BR-03 — V1.1)
 
-| Cổng | Điều kiện chuyển giai đoạn (tóm tắt — chi tiết ở FRS) | Người quyết |
+| Cổng | Điều kiện chuyển (tóm tắt — chi tiết ở file 06 §2–§3) | Người quyết |
 |---|---|---|
-| G0 → G1 (vào danh sách mời thầu) | Qua tiền kiểm HSE (phân hệ 3); Mode từng gói đã quyết bằng văn bản (Q1) | A1 |
-| G1 → G2 (trao thầu) | Đạt tiêu chí HSE tối thiểu hoặc đạt có điều kiện kèm HSEIP có deadline; HSE plan đã thống nhất thành một phần của hợp đồng | A1 (+ Giám đốc Dự án theo thẩm quyền hợp đồng — TO BE CONFIRMED ranh giới) |
-| G2 → G3 (cho phép làm việc) | Checklist huy động đủ (phân hệ 4); pre-mobilisation audit + readiness review đạt | A2 (thông thường); A1 (ngoại lệ/đạt có điều kiện) |
-| G3 → G4 (tiếp tục thi công sau mỗi đợt kiểm tra) | Không có NCR major quá hạn; không có kiểm soát trọng yếu mất hiệu lực chưa khắc phục; không có lệnh dừng việc chưa được dỡ | A2 |
-| G4 → G5 (rút quân) | Checklist rút quân đủ; hồ sơ HSE đã bàn giao; ứng cứu còn nguyên vẹn tới khi công việc liên quan hoàn thành | A2 → A1 phê duyệt |
-| G5 → G6 (đóng hợp đồng) | Đánh giá cuối hợp đồng hoàn thành; xếp hạng đã ghi; hành động khắc phục phải đóng trước khi được đấu thầu tiếp (IOGP 423 Giai đoạn 8) | A1 |
+| G0 → G1 (vào danh sách mời thầu) | Qua tiền kiểm HSE (phân hệ 3); Mode riêng từng hợp đồng đã quyết bằng văn bản (Q1 đã chốt) | A1 |
+| G1 → G2 (trao thầu) | Đạt tiêu chí HSE tối thiểu hoặc đạt có điều kiện kèm HSEIP có deadline; HSE plan đã thống nhất thành một phần của hợp đồng | A1 (+ Giám đốc Dự án theo thẩm quyền hợp đồng) |
+| G2 → G3 (cho phép làm việc — huy động) | Checklist huy động R1–R14 đủ qua `GateAssessment`/`GateItem` (phân hệ 4); pre-mobilisation audit + readiness review đạt | `GATE_APPROVER` = P-A sửa đổi (Q3 đã chốt): A2 thông thường; A1 khi có điều kiện |
+| G3 → G4 (bắt đầu từng công việc) | Đủ 7 điều kiện G4 (§3.2.1 file 06): SWMS đã phê duyệt + JSA + START + PTW + CC hiệu lực cho phạm vi + induction/chứng chỉ của lao động được phân công + thiết bị | Kiểm tra theo từng Task/WorkPackage (khóa cứng ở backend); người xác minh theo từng điều kiện |
+| G4 → G5 (tiếp tục thi công) | Không có NCR Major quá hạn; không có kiểm soát trọng yếu mất hiệu lực chưa khắc phục; không có lệnh dừng việc chưa được gỡ | A2 |
+| G5 → G6 (rút quân) | Checklist rút quân đủ; hồ sơ HSE đã bàn giao; ứng cứu còn nguyên vẹn tới khi công việc liên quan hoàn thành | A2 → A1 phê duyệt |
+| G6 → G7 (đóng hợp đồng) | Đánh giá cuối hợp đồng hoàn thành; xếp hạng đã ghi; hành động khắc phục phải đóng trước khi được đấu thầu tiếp (IOGP 423 Giai đoạn 8); scorecard 4 đầu ra đã chốt | A1 |
 
 **Quy tắc ngoại lệ (BR-04):** mọi ngoại lệ Stage-Gate (cho qua khi thiếu điều kiện) đều phải là **quyết định bằng văn bản, có người quyết, có lý do, có thời hạn khắc phục, có người theo dõi** — và được ghi vào hồ sơ 360° của nhà thầu. Không có ngoại lệ miệng, không có ngoại lệ "tạm cho qua rồi bổ sung sau" không có hạn.
 
 ### 7.4. Hiệu lực từng biện pháp kiểm soát trọng yếu (BR-05)
 
-- Mỗi rủi ro trọng yếu có danh mục kiểm soát trọng yếu riêng; mỗi biện pháp có trạng thái hiệu lực riêng (hiệu lực / mất hiệu lực / chưa kiểm chứng / hết hạn kiểm chứng), người chịu trách nhiệm riêng, bằng chứng kiểm chứng riêng, ngày kiểm chứng gần nhất và ngày kiểm chứng tiếp theo.
+- Mỗi rủi ro trọng yếu có danh mục kiểm soát trọng yếu riêng; mỗi biện pháp có trạng thái hiệu lực riêng theo **6 trạng thái (Q-KT5 đã chốt, file 09 §3.5: Chưa xác minh / Có hiệu lực / Suy giảm / Mất hiệu lực / Chờ xác minh lại / Hết hiệu lực)**, người chịu trách nhiệm riêng, bằng chứng kiểm chứng riêng, ngày kiểm chứng gần nhất và ngày kiểm chứng tiếp theo.
 - Mất hiệu lực một biện pháp → cảnh báo ngay cho A3 + trưởng khu liên quan + A2; biện pháp liên quan tới công việc đang chạy → xem xét dừng việc theo thẩm quyền (X9).
 - Kiểm chứng hiệu lực bằng bằng chứng hiện trường (kiểm tra/chứng kiến), không bằng tự khai của nhà thầu.
 
@@ -371,16 +375,16 @@ Mỗi phân hệ: mục đích, người dùng chính, đầu vào / đầu ra, 
 
 - **Cấm cộng gộp che lỗi:** thẻ điểm và dashboard không được tính một điểm tổng duy nhất mà trong đó KPI tai nạn tốt có thể bù cho kiểm soát trọng yếu mất hiệu lực hoặc NCR major quá hạn.
 - Quy tắc hiển thị bắt buộc: bất kỳ màn hình tổng hợp nào cũng phải hiển thị riêng ba nhóm: (a) KPI tụt hậu (TRIR/LTIR — NSRP-0001 §12.2); (b) KPI dẫn đầu / quá trình bảo đảm (% verification hoàn thành, % monitoring mẫu, % START đúng hạn, số suýt xảy ra được báo cáo — PROPOSED); (c) trạng thái kiểm soát trọng yếu + NCR major quá hạn. Nếu (c) có mục đỏ thì màn hình tổng hợp phải hiển thị đỏ, dù (a) và (b) đều xanh.
-- `NGƯỠNG_TRIR_MỤC_TIÊU` [mặc định đề xuất 0,18 — PROPOSED, chờ phê duyệt] là mục tiêu dự án, không phải chuẩn ngành (xem §1.3).
+- `NGƯỠNG_TRIR_MỤC_TIÊU` [0,18 — tham số tham chiếu lịch sử theo Q6 đã chốt] là mục tiêu dự án, không phải chuẩn ngành hay điều kiện loại trừ (xem §1.3).
 
 ### 7.6. Tách NCR hệ thống / vi phạm cá nhân / sự cố / chế tài (BR-07)
 
 | Loại | Định nghĩa | Xử lý theo | Người quyết đóng |
 |---|---|---|---|
-| **NCR hệ thống** | Không phù hợp của hệ thống/quy trình/thiết bị (không phải hành vi một người) | Quy trình NCR/CAPA — **chưa có, phải xây (G5, Q5)**; phân cấp major/minor/observation (PROPOSED, chờ Q6) | A6 (major); A2/A4 (minor/observation — PROPOSED, chờ Q3) |
+| **NCR hệ thống** | Không phù hợp của hệ thống/quy trình/thiết bị (không phải hành vi một người) | Quy trình NCR/CAPA — **chưa có, phải xây (G5; Q5 đã chốt thứ tự P0/P1)**; phân cấp Major/Minor/Observation (thiết kế theo Q6, rà soát theo rủi ro) | **`NCR_CLOSER` = `A6_thuong_A1_Major` (Q3 đã chốt):** A6 đóng NCR thông thường sau xác minh độc lập; NCR Major: A6 rà soát + chuyên gia/trưởng khu vực xác minh, A1 hoặc người được ủy quyền phê duyệt đóng |
 | **Vi phạm hành vi cá nhân** | Hành vi không tuân thủ của một người | NSRP-0230 (thang 4 bậc, quy tắc 3 lần, 23 lỗi nghiêm trọng = sa thải ngay — VERIFIED); kỷ luật lao động NSRP-0990-4 | Theo 0230 §6 (lưu ý M10: vai trò chủ đầu tư khi vi phạm liên quan nhà thầu phụ của EPC — TO BE CONFIRMED) |
-| **Sự cố / suýt xảy ra** | Tai nạn, sự cố, suýt xảy ra, tràn đổ | NSRP-0120 §6 (4h/5 ngày/20 ngày/60 ngày — VERIFIED); RCA bắt buộc cho sự cố lớn | A2 (điều tra); A1 (cấp 3) |
-| **Chế tài hợp đồng** | Cảnh báo/phạt/đình chỉ/chấm dứt hợp đồng nhà thầu | Điều khoản hợp đồng HSE (phân hệ 3); quyền đình chỉ công việc nếu nhà thầu không tuân thủ yêu cầu HSE (IOGP 423 Giai đoạn 3) | A1 (+ Giám đốc Dự án theo thẩm quyền — TO BE CONFIRMED) |
+| **Sự cố / suýt xảy ra** | Tai nạn, sự cố, suýt xảy ra, tràn đổ | NSRP-0120 §6 (4h/5 ngày/20 ngày/60 ngày — VERIFIED); **Q12 đã chốt: thông báo ngay; 4h thông báo ban đầu bằng văn bản cho sự cố lớn/tiềm năng cao (DEMO PARAMETER); 24h báo cáo sơ bộ nếu quy trình dự án yêu cầu; 5d/20d/60d theo NSRP-0120 (TO BE CONFIRMED trước vận hành)**; RCA bắt buộc cho sự cố lớn | A2 (điều tra); A1 (cấp 3) |
+| **Chế tài hợp đồng** | Cảnh báo/phạt/đình chỉ/chấm dứt hợp đồng nhà thầu | Điều khoản hợp đồng HSE (phân hệ 3); quyền đình chỉ công việc nếu nhà thầu không tuân thủ yêu cầu HSE (IOGP 423 Giai đoạn 3); **Q13 đã chốt: CĐT kiểm chứng/yêu cầu khắc phục/dừng việc không an toàn/chế tài theo hợp đồng; EPC quản lý thầu phụ; kỷ luật lao động thuộc người sử dụng lao động** | **Cấp có thẩm quyền hợp đồng / GĐDA (Q3 đã chốt)** — A6 đánh giá, A1 cho ý kiến HSE |
 
 **Quy tắc:** một sự kiện có thể sinh ra nhiều loại hồ sơ (ví dụ: một vụ ngã giàn giáo vừa là sự cố, vừa là NCR hệ thống về kiểm tra giàn giáo, vừa là vi phạm cá nhân nếu có người tháo rào chắn) — hệ thống phải **liên kết** các hồ sơ đó với nhau, không để mỗi loại nằm rời rạc ở một nơi. Nhưng **không được dùng một loại để thay thế loại khác** (không xử lý NCR hệ thống bằng cách sa thải một người; không xử lý vi phạm cá nhân bằng cách viết CAPA hệ thống).
 
@@ -409,8 +413,8 @@ Mỗi phân hệ: mục đích, người dùng chính, đầu vào / đầu ra, 
 
 - **BR-12 — Nhân sự mới (<6 tháng):** nhà thầu phải thông báo về nhân sự mới và có kế hoạch hỗ trợ HSE (học TotalEnergies; G10). Hệ thống theo dõi riêng nhóm này (induction, kèm cặp, giám sát) trong giai đoạn huy động ồ ạt — giai đoạn rủi ro cao nhất.
 - **BR-13 — An ninh & cộng đồng theo RACI:** an ninh do SEC quản trị (báo cáo A1), bảo vệ thuê ngoài thi hành; cộng đồng/lao động do HR giữ A, Ban HSE chỉ C/giám sát (v4-review §6). Công cụ phản ánh đúng RACI này, không giao việc HR cho Ban HSE và ngược lại. An ninh cảng / giao diện ISPS: TO BE CONFIRMED cảng LNG có thuộc phạm vi ISPS không.
-- **BR-14 — Ngôn ngữ:** song ngữ Việt–Anh cho các trường dữ liệu chính (Q8); nội dung quy trình giữ tiếng Việt như 59 tài liệu hiện tại.
-- **BR-15 — Dữ liệu demo vs vận hành tách biệt:** môi trường demo công khai (nếu có) dùng dữ liệu GIẢ ĐỊNH và ghi rõ là demo; môi trường vận hành nội bộ dùng dữ liệu thật, có đăng nhập và phân quyền. Không trộn hai môi trường (xem FRS §3.11).
+- **BR-14 — Ngôn ngữ:** song ngữ Việt–Anh cho các trường dữ liệu chính — **Q8 ĐÃ CHỐT: i18n ngay từ MVP; tiếng Việt mặc định; chuyển VI/EN toàn giao diện vận hành chính; không hiển thị song ngữ mọi nút/bảng**; nội dung quy trình giữ tiếng Việt như 59 tài liệu hiện tại.
+- **BR-15 — Dữ liệu demo vs vận hành tách biệt:** **Q4 ĐÃ CHỐT: demo và vận hành tách biệt hoàn toàn** — môi trường demo công khai (nếu có) dùng dữ liệu GIẢ ĐỊNH và ghi rõ là demo; môi trường vận hành nội bộ dùng dữ liệu thật, có đăng nhập và phân quyền; database động ngay từ MVP (Vercel + PostgreSQL, ưu tiên Supabase). Không trộn hai môi trường (xem FRS §3.11).
 
 ---
 
@@ -443,9 +447,9 @@ Mọi tiêu chí dưới đây đo được bằng số hoặc bằng kiểm th�
 |---|---|---|
 | A-01 | Quy mô GIẢ ĐỊNH: 45 nhà thầu, 3.000 lao động đỉnh, 5 khu vực, 36 tháng GĐ1–GĐ3 | Mọi tính toán workload, tần suất kiểm tra, dung lượng dữ liệu đều phụ thuộc giả định này. Nếu quân số thật khác xa, phải tính lại workload (v4-review §10: đo lại sau khi có kế hoạch huy động EPC). |
 | A-02 | Nhiều gói thầu/EPC độc lập (cảng, bồn chứa, nhà máy điện) — tiền đề chọn V4A (A4 chuyên trách) | Nếu sau này xác nhận chỉ có một tổng thầu chính duy nhất đủ năng lực quản lý thống nhất toàn công trường thì V4B trở nên hợp lý (v4-review §5.4) — và nhu cầu A4 chuyên trách giảm. |
-| A-03 | Tần suất kiểm tra/audit trong tài liệu nền: audit EPC hàng tháng/quý, audit độc lập hằng năm | Đây là ASSUMPTION, không phải yêu cầu IOGP 423 (IOGP 423 không quy định tần suất audit bằng số — VERIFIED). Tần suất thật chờ Q6. |
+| A-03 | Tần suất kiểm tra/audit trong tài liệu nền: audit EPC hàng tháng/quý, audit độc lập hằng năm | Đây là ASSUMPTION, không phải yêu cầu IOGP 423 (IOGP 423 không quy định tần suất audit bằng số — VERIFIED). **Q6 đã chốt: rà soát theo rủi ro, không quy định cứng tần suất audit.** |
 | A-04 | Workload 32 giờ kế hoạch/tuần/người; 45 lượt kiểm chứng/tuần × 1,25 giờ; 60 giao dịch MDR/tuần × 15 phút | ASSUMPTION từ mô hình GPT/v4-review; phải đo lại sau 3 tháng vận hành (v4-review §9). |
-| A-05 | Đơn giá lương, BHXH 20,5%, phụ cấp 6,5 tr/người/tháng (ngân sách V4A 39,5 tỷ/36 tháng) | Dùng lại y nguyên thiết kế cũ để so sánh đồng nhất; cần HR xác nhận trước khi chốt ngân sách chính thức. |
+| A-05 | Đơn giá lương, BHXH 20,5%, phụ cấp 6,5 tr/người/tháng (ngân sách V4A 39,5 tỷ/36 tháng) | Dùng lại y nguyên thiết kế cũ để so sánh đồng nhất; cần HR xác nhận trước khi chốt ngân sách chính thức. **Q10 đã chốt dạng giả định ngân sách: SEC ngoài 12 người, 55 tr/tháng là giả định; BQLDA CHƯA cam kết bố trí SEC (PENDING PROJECT APPROVAL).** |
 | A-06 | App hiện tại là site tĩnh (HTML build từ `content.json`), không có backend/database động/đăng nhập | Đây là ràng buộc kiến trúc hiện tại, không phải giả định về nhu cầu. Xem §9.4 và §10 (Q4-mới). |
 
 ### 9.2. Phụ thuộc — 7 tài liệu thiếu (đặc biệt 0200V / 0002V)
@@ -468,16 +472,16 @@ Mọi tiêu chí dưới đây đo được bằng số hoặc bằng kiểm th�
 
 | # | Vấn đề | Chi tiết | Cách xử lý trong thiết kế này |
 |---|---|---|---|
-| M1 | Mốc 24h (NSRP-0250 §10) vs 4h/5 ngày/20 ngày (NSRP-0120 §6) | 0250 §10 nói "mẫu báo cáo điều tra trong vòng 24h"; 0120 §6 nói thông báo ban đầu 4h (lớn/tiềm năng cao), tạm thời 5 ngày, cuối cùng 20 ngày. Tài liệu nền nhóm 6 ghi "báo cáo sơ bộ 24h, điều tra chính thức 7–14 ngày" — **không khớp 0120**. | **Lấy 0120 làm chuẩn** (quy trình chuyên đề về báo cáo/điều tra sự cố). Mốc 24h ghi TO BE CONFIRMED: xác định 24h của 0250 là mẫu nào (thông báo ban đầu hay báo cáo điều tra) trước khi đưa vào nhắc/leo thang tự động. |
-| M2 | Đầu mối phê duyệt SWMS | NSRP-0250 §8.3: nộp cho Area Construction Manager. NSRP-0004 §7: SWMS do **Chủ đầu tư (IPMT) phê duyệt**. | TO BE CONFIRMED — thống nhất một đầu mối phê duyệt duy nhất trước khi xây luồng phê duyệt SWMS trong phân hệ 4. Tới lúc đó, luồng phê duyệt SWMS trong FRS ghi cả hai phương án và đánh dấu chờ quyết. |
+| M1 | Mốc 24h (NSRP-0250 §10) vs 4h/5 ngày/20 ngày (NSRP-0120 §6) | 0250 §10 nói "mẫu báo cáo điều tra trong vòng 24h"; 0120 §6 nói thông báo ban đầu 4h (lớn/tiềm năng cao), tạm thời 5 ngày, cuối cùng 20 ngày. Tài liệu nền nhóm 6 ghi "báo cáo sơ bộ 24h, điều tra chính thức 7–14 ngày" — **không khớp 0120**. | **Q12 ĐÃ CHỐT (DESIGN ACCEPTED + DEMO PARAMETER (4h) + VERIFIED REQUIREMENT (0120) + PENDING PROJECT APPROVAL (xác nhận 0120)):** thông báo ngay; 4h thông báo ban đầu bằng văn bản cho sự cố lớn/tiềm năng cao (DEMO PARAMETER); 24h báo cáo sơ bộ nếu quy trình dự án yêu cầu; 5d/20d/60d theo NSRP-0120 (TO BE CONFIRMED trước vận hành). |
+| M2 | Đầu mối phê duyệt SWMS | NSRP-0250 §8.3: nộp cho Area Construction Manager. NSRP-0004 §7: SWMS do **Chủ đầu tư (IPMT) phê duyệt**. | **Q11 ĐÃ CHỐT (DESIGN ACCEPTED): `SWMS_APPROVER` = `EPC_Mode2`** — ở Mode 2 EPC phê duyệt SWMS của mình; CĐT kiểm tra tuân thủ hợp đồng + tính đầy đủ của kiểm soát trọng yếu; công việc đặc biệt có thể yêu cầu Owner hold point / HSE concurrence. Phương án P-1/P-2/P-3 cũ đã thay thế. |
 | M3 | Viện dẫn pháp luật lỗi thời trong NSRP-0210 §4.1 | Viện dẫn Thông tư 37/2005/TT-BLĐTBXH (đã thay thế; hiện hành NĐ 44/2016, sửa đổi bởi NĐ 140/2018; thẻ an toàn lao động hiệu lực **2 năm**, không phải 5 năm). | TO BE CONFIRMED — rà soát và cập nhật viện dẫn pháp luật trước khi dùng làm căn cứ chính thức. Phân hệ 10 theo dõi mục này. |
 | M4 | Viện dẫn Bộ luật Lao động 2012 trong NSRP-0990 | Hiện hành là Bộ luật Lao động 2019; đặc biệt 0990-4 về bồi thường (100% giá trị tài sản; 03 tháng lương). | TO BE CONFIRMED — đối chiếu Bộ luật Lao động 2019. |
 | M5 | Viện dẫn IFC PS 2006 trong NSRP-0980 | Bản hiện hành là IFC PS 2012. | TO BE CONFIRMED — đối chiếu IFC PS 2012 và pháp luật Việt Nam hiện hành. |
 | M6 | Viện dẫn TTLT 12/2012 trong NSRP-0120 §6 | Thông tư liên tịch 12/2012/TTLT-BLĐTBXH-BYT về khai báo/điều tra/thống kê/báo cáo tai nạn lao động. | TO BE CONFIRMED — kiểm tra hiệu lực hiện hành. |
-| M7 | Yêu cầu tiếng Anh với HSE nhà thầu phụ (NSRP-0250 §5.6) | Giám sát viên/cán bộ HSE nhà thầu phụ phải thông thạo tiếng Anh nói và viết. | TO BE CONFIRMED — mức áp dụng thực tế với nhà thầu phụ Việt Nam. |
-| M8 | Vai trò chủ đầu tư khi vi phạm liên quan nhà thầu phụ của EPC | NSRP-0230 §6: khi bất đồng về sa thải, Giám đốc dự án của **nhà thầu** quyết định cuối cùng. | TO BE CONFIRMED — ranh giới can thiệp của chủ đầu tư (xem §7.6). |
-| M9 | Cảng LNG có thuộc phạm vi ISPS không | v4-review nhóm 11.2 ghi "CẦN XÁC NHẬN". | TO BE CONFIRMED — quyết định phạm vi quản trị an ninh cảng của SEC. |
-| M10 | Một tổng thầu chính duy nhất hay nhiều gói thầu | Tiền đề chọn V4A vs V4B (v4-review §13.1). | TO BE CONFIRMED — xem §10 Q1. |
+| M7 | Yêu cầu tiếng Anh với HSE nhà thầu phụ (NSRP-0250 §5.6) | Giám sát viên/cán bộ HSE nhà thầu phụ phải thông thạo tiếng Anh nói và viết. | **ĐÃ CHỐT theo (e)/M7 (DESIGN ACCEPTED): yêu cầu tiếng Anh theo vị trí/nhiệm vụ/giao diện/rủi ro, không áp mặc định cho mọi cán bộ HSE nhà thầu phụ.** |
+| M8 | Vai trò chủ đầu tư khi vi phạm liên quan nhà thầu phụ của EPC | NSRP-0230 §6: khi bất đồng về sa thải, Giám đốc dự án của **nhà thầu** quyết định cuối cùng. | **Q13 ĐÃ CHỐT (DESIGN ACCEPTED): CĐT kiểm chứng/yêu cầu khắc phục/dừng việc không an toàn/chế tài theo hợp đồng; EPC quản lý thầu phụ; kỷ luật lao động thuộc người sử dụng lao động** (xem §7.6). |
+| M9 | Cảng LNG có thuộc phạm vi ISPS không | v4-review nhóm 11.2 ghi "CẦN XÁC NHẬN". | **X4 (3) — PENDING PROJECT APPROVAL (xác nhận ISPS) + DESIGN ACCEPTED (giữ sẵn cấu trúc): giữ sẵn cấu trúc an ninh cảng + tích hợp ISPS; xác nhận phạm vi với cảng vụ trước khi phê duyệt yêu cầu vận hành.** |
+| M10 | Một tổng thầu chính duy nhất hay nhiều gói thầu | Tiền đề chọn V4A vs V4B (v4-review §13.1). | **Q1 ĐÃ CHỐT (DESIGN ACCEPTED):** Mode quyết riêng từng hợp đồng; nhiều Mode theo địa điểm/phạm vi trong cùng một hợp đồng. Tiền đề "nhiều gói thầu/EPC độc lập" vẫn là ASSUMPTION cho tới khi có kế hoạch huy động EPC xác nhận (xem §9.1 A-02). |
 
 ### 9.4. Ràng buộc
 
@@ -491,26 +495,44 @@ Mọi tiêu chí dưới đây đo được bằng số hoặc bằng kiểm th�
 
 ---
 
-## 10. QUYẾT ĐỊNH CÒN CẦN ANH CHỐT
+## 10. QUYẾT ĐỊNH — ĐÃ CHỐT Ở V1.1 (OWNER DECISION V1.1, 11/12/2026)
 
-Kế thừa Q1–Q8 từ GĐ0 §6.5 (giữ nguyên số hiệu để đối chiếu) + điểm mới phát sinh trong tài liệu này (Q9–Q14). Mỗi quyết định kèm gợi ý + hệ quả nếu chưa chốt. **Không quyết định nào trong số này được tự ý chốt thay anh.**
+Kế thừa Q1–Q8 từ GĐ0 §6.5 (giữ nguyên số hiệu để đối chiếu) + điểm mới phát sinh trong tài liệu này (Q9–Q14) + Q-KT1–Q-KT7, X1–X6, (a)–(e). **Mọi quyết định dưới đây đã có giá trị thật** — bảng ghi lựa chọn cũ → lựa chọn V1.1 → trạng thái theo 4 trạng thái owner (DESIGN ACCEPTED / DEMO PARAMETER / PENDING PROJECT APPROVAL / VERIFIED REQUIREMENT). Chi tiết đầy đủ xem `owner-decision-v1.1-source.md` + `decision-register.md`. **Không còn dòng nào "CHỜ ANH CHỐT" mà giá trị đã có.**
 
-| # | Quyết định | Gợi ý của đệ (để anh duyệt/sửa, không phải quyết định thay anh) | Hệ quả nếu chưa chốt |
-|---|---|---|---|
-| **Q1** | **Mode (1/2/3) cho từng gói thầu** — hay mặc định Mode 2 cho tất cả? | Mặc định Mode 2 cho EPC thi công trên công trường chủ đầu tư; xem xét Mode 1 cho gói bảo trì/sửa đổi nhỏ trong khu vực vận hành; Mode 3 chỉ cho mua hàng/hàng hoá (không áp cho thi công) — theo IOGP 423 §2.3 | Không thiết kế được phân quyền và Stage-Gate theo Mode (phân hệ 2, 3, 4 thiết kế khác nhau theo Mode); mọi yêu cầu phân quyền trong FRS phải ghi hai phương án |
-| **Q2** | **Bộ tiêu chí tiền kiểm + thang điểm + ngưỡng đạt/không đạt/đạt có điều kiện** (bao gồm thang điểm thẻ điểm + ngưỡng Do Not Use cho phân hệ 11) | Dùng mẫu 423-01 (10 yếu tố IOGP 510, thang A–D 10/6/3/0, trọng số Cao nhân đôi) làm dự thảo — sau khi đối chiếu bản chính thức; ngưỡng: điểm 0 ở bất kỳ mục nào = không đạt; "đạt có điều kiện" kèm HSEIP có deadline (học Shell/TotalEnergies) | Phân hệ 3 và 11 không xây được (không có nội dung chấm điểm); tiền kiểm vẫn phải làm tay ngoài hệ thống |
-| **Q3** | **Ai quyết cái gì (RACI vận hành công cụ)** — ai bấm "cho phép làm việc", ai quyết ngoại lệ Do Not Use, ai đóng NCR major, ai phê duyệt SWMS cuối cùng (IPMT hay Area Construction Manager — M2) | A1 quyết ngoại lệ Do Not Use + cho phép làm việc khi có điều kiện; A2 quyết cho phép làm việc thông thường; A4 vận hành PTW/SIMOPS + đóng NCR (minor/observation); A6 quản tiền kiểm + audit + thẻ điểm; NCR major do A6 đề xuất, A1 quyết đóng | Không phân quyền được trong hệ thống; mọi phê duyệt đều phải hỏi lại bằng miệng — đúng cái công cụ sinh ra để bỏ |
-| **Q4** | **Nơi lưu dữ liệu động của công cụ** | **Đề xuất mới của tài liệu này (thay đề xuất GĐ0): database động ngay từ MVP**, không bắt đầu bằng dữ liệu tĩnh trong `content.json`. Lý do: (1) Stage-Gate khóa cứng, cảnh báo hết hạn, leo thang tự động đều cần dữ liệu động theo thời gian thực — dữ liệu tĩnh cập nhật theo đợt không làm được; (2) nhập một lần dùng nhiều nơi (P2) không làm được trên file tĩnh; (3) dữ liệu tĩnh chỉ phù hợp cho nội dung tham chiếu (59 quy trình), không phù hợp cho trạng thái vận hành. Chi phí/hạ tầng cần anh chốt riêng sau khi có phương án kỹ thuật (không thuộc tài liệu BRS này — BRS chỉ nêu yêu cầu nghiệp vụ). | Nếu giữ dữ liệu tĩnh: phân hệ 4 (Stage-Gate khóa cứng), phân hệ 1 (dashboard thời gian thực), cảnh báo/leo thang tự động đều **không làm được** — công cụ còn lại chỉ là danh sách tra cứu; mục tiêu O2/O3 (§2.1) không đạt |
-| **Q5** | **Có xây mới các quy trình đang thiếu không, và theo thứ tự nào?** (0200V PTW, 0002V Audit & Inspection, NCR/CAPA, bridging document, đánh giá cuối hợp đồng, rút quân) | Thứ tự đề xuất: (1) 0200V PTW + (2) 0002V Audit & Inspection — vì phân hệ 5/7 cần ngay khi thi công bắt đầu; (3) NCR/CAPA; (4) bridging document; (5) đánh giá cuối hợp đồng + rút quân (cần muộn hơn, khi gần hết hợp đồng) | Phân hệ 5/7/8/12 chỉ làm được ở mức theo dõi chỉ số, chưa kiểm chứng chi tiết (xem §9.2); FRS phải ghi rõ mức hoàn thiện tối đa khi chưa có quy trình |
-| **Q6** | **Ngưỡng KPI + tần suất audit + phân cấp NCR** | Tần suất audit EPC: kiểm tra theo mẫu hằng tháng + audit độc lập hằng quý — **đề xuất, cần anh chốt** (lưu ý: IOGP 423 không quy định tần suất bằng số; tần suất này là quyết định dự án, không phải yêu cầu IOGP); phân cấp NCR: major/minor/observation theo mức rủi ro; ngưỡng KPI: `NGƯỠNG_TRIR_MỤC_TIÊU` [0,18 — PROPOSED] giữ nguyên làm mục tiêu; KPI dẫn đầu đặt ngưỡng 90% hoàn thành đúng hạn (đề xuất) | Không có số để hiển thị cảnh báo; dashboard chỉ hiển thị số thô, không biết đỏ hay xanh; thẻ điểm không chấm được |
-| **Q7** | **Bộ quy tắc sinh mạng tối thiểu (Life-Saving Rules) — có làm không, gồm những quy tắc nào?** | Đề xuất: xây bộ 10–12 quy tắc ngắn, dễ nhớ, dựa trên 23 lỗi nghiêm trọng của NSRP-0230 Phụ lục 1 + 12 Life-Saving Rules của Shell/IOGP (làm việc trên cao, nâng hạ, không gian hạn chế, công việc nóng, điện, cô lập năng lượng, đào sâu, lái xe…) — dịch ra tiếng Việt, huấn luyện mọi nhà thầu, hậu quả vi phạm rõ ràng (loại khỏi công trường) | Phân hệ 6 thiếu bộ quy tắc ngắn để huấn luyện và kiểm chứng nhanh; chỉ còn HSE plan dài và danh mục kỷ luật dài (0230) — khó nhớ, khó thực thi tại hiện trường |
-| **Q8** | **Ngôn ngữ của công cụ** (tiếng Việt, tiếng Anh, hay song ngữ) | Song ngữ Việt–Anh cho các trường dữ liệu chính (tên nhà thầu, trạng thái, KPI); nội dung quy trình giữ tiếng Việt như 59 tài liệu hiện tại | EPC quốc tế và nhà thầu phụ Việt Nam dùng hai ngôn ngữ khác nhau; nhập liệu lệch nhau, đối chiếu khó |
-| **Q9 (mới)** | **Chọn V4A hay V4B?** (kế thừa v4-review §13.1) | Khuyến nghị V4A (lý do v4-review §5.4: A4 chuyên trách + SEC từ T1 + A2 ở 89% thay vì 102%) | Vai trò A4/SEC trong phân quyền (FRS §3.2) chưa chốt; nếu chọn V4B thì A4 không còn, A2 kiêm Control of Work + tư vấn 3 ngày/tuần — toàn bộ FRS phân hệ 5 phải viết lại |
-| **Q10 (mới)** | **BQLDA có cam kết bố trí Security Coordinator trước T1 không (nếu chọn V4A)? Ngân sách SEC hạch toán vào ngân sách HSE hay ngân sách BQLDA chung?** (kế thừa v4-review §13.2–13.3) | Ghi vào quyết định phê duyệt định biên, không để miệng; con số 55 tr/tháng × 36 tháng = 1.980 triệu đã đưa vào tổng V4A để không che giấu | Nếu BQLDA chậm, an ninh không có người quản trị — phân hệ 10 (mảng an ninh) không có người vận hành |
-| **Q11 (mới)** | **Đầu mối phê duyệt SWMS duy nhất** (M2 — §9.3) | Đề xuất: thống nhất một đầu mối (Area Construction Manager hay IPMT) bằng văn bản trước khi xây luồng phê duyệt SWMS | Luồng phê duyệt SWMS trong phân hệ 4 phải ghi hai phương án; nguy cơ hồ sơ bị kẹt giữa hai đầu mối |
-| **Q12 (mới)** | **Mốc thời gian sự cố 24h của NSRP-0250 §10 là mẫu nào?** (M1 — §9.3) | Đề xuất: xác định 24h là mẫu nào rồi thống nhất vào một mốc duy nhất trong hệ thống nhắc/leo thang; lấy 0120 (4h/5 ngày/20 ngày/60 ngày) làm chuẩn | Hệ thống nhắc sai mốc → hoặc nhắc thừa (gây ồn) hoặc nhắc thiếu (quá hạn mới biết) |
-| **Q13 (mới)** | **Ranh giới can thiệp của chủ đầu tư khi vi phạm liên quan nhà thầu phụ của EPC** (M8/M10 — §9.3) | Đề xuất: ghi rõ bằng văn bản trong hợp đồng EPC + quy trình NCR/CAPA (khi xây): chủ đầu tư can thiệp tới mức nào, khi nào chuyển cho Giám đốc dự án của nhà thầu quyết cuối cùng (NSRP-0230 §6) | Xử lý vi phạm nhà thầu phụ bị kẹt giữa hai bên; hoặc chủ đầu tư can thiệp quá sâu (trái Mode 2), hoặc buông (mất kiểm soát) |
-| **Q14 (mới)** | **Phương án dự phòng khi A10 quá tải kéo dài** (v4-review §2.6) | Đề xuất: nếu A10 >100% liên tục sau 3 tháng vận hành → DCC BQLDA hỗ trợ + A9 hỗ trợ; nếu kéo dài >1 tháng → thuê dịch vụ dữ liệu ngoài (vượt trần 12 — cần anh quyết riêng) | A10 gãy (128% ở 100 giao dịch/tuần) mà không có phương án dự phòng đã chuẩn bị trước → hồ sơ tồn đọng, dashboard sai, báo cáo trễ |
+| # | Quyết định | Lựa chọn cũ | Lựa chọn V1.1 đã chốt | Trạng thái |
+|---|---|---|---|---|
+| **Q1** | Mode (1/2/3) cho từng gói thầu | (2) Mode 2 EPC + Mode 1 bảo trì nhỏ + Mode 3 mua hàng | (2) có điều chỉnh — Mode 2 mặc định EPC thi công; Mode 1 khi dưới HSE-MS CĐT/vận hành; Mode 3 chỉ khi đủ điều kiện; quyết Mode riêng từng hợp đồng; đa Mode trong một hợp đồng (ContractMode) | DESIGN ACCEPTED |
+| **Q2** | Bộ tiêu chí tiền kiểm + thang điểm + ngưỡng (gồm thang điểm thẻ điểm + ngưỡng Do Not Use) | (3) Mẫu 423-01 làm dự thảo, đối chiếu bản chính thức | (3) có điều chỉnh — tách 5 thành phần (Capability Assessment / Performance Rating / Critical Control Status / Operating Eligibility / Contractual Status); không loại/khóa hạng tự động; trọng số 30/25/15/15/15 là DEMO PARAMETER; band điểm minh bạch | DESIGN ACCEPTED + PENDING PROJECT APPROVAL (tiêu chí bắt buộc/đối chiếu 423-01) |
+| **Q3** | Ai quyết cái gì (RACI vận hành công cụ) | (1) P-A: A2 thường, A1 có điều kiện + Do Not Use, A4 đóng NCR | **P-A SỬA ĐỔI** — A2 cho phép làm việc thông thường; A1 cho phép khi có điều kiện (chỉ mục không trọng yếu, khắc phục được sau); A6 đóng NCR thường; NCR Major: A6 rà soát + chuyên gia/trưởng khu vực xác minh, A1 hoặc người được ủy quyền phê duyệt đóng; Do Not Use/ngoại lệ: cấp có thẩm quyền hợp đồng/GĐDA quyết (A6 đánh giá, A1 cho ý kiến HSE); mọi người đều được dừng việc không an toàn; lệnh dừng của CĐT chỉ gỡ bởi người có thẩm quyền sau khi xác minh đầy đủ; EPC không bao giờ tự gỡ lệnh dừng của CĐT; EPC cấp PTW (Mode 2); Authority Matrix chung (file 07 §0.4) | DESIGN ACCEPTED |
+| **Q4** | Nơi lưu dữ liệu động của công cụ | (1) Database động ngay từ MVP, phương án A | (1) — DB động ngay từ MVP; **Vercel + PostgreSQL, ưu tiên Supabase; Demo/Ops tách riêng hoàn toàn** | DESIGN ACCEPTED |
+| **Q5** | Có xây mới các quy trình đang thiếu không, và theo thứ tự nào? | (1) 0200V + 0002V trước, rồi NCR/CAPA, bridging, đánh giá cuối + rút quân | Mở rộng + đổi thứ tự — **P0 (10 quy trình) trước khi nghiệp vụ tương ứng đi vào vận hành; P1 (7 quy trình) trước giai đoạn liên quan** | DESIGN ACCEPTED + PENDING PROJECT APPROVAL (từng quy trình trước khi dùng) |
+| **Q6** | Ngưỡng KPI + tần suất audit + phân cấp NCR | (1) Kiểm tra hằng tháng + audit hằng quý; NCR Major/Minor/Observation; TRIR 0,18; KPI dẫn đầu 90% | Sửa đổi theo rủi ro — không quy định cứng tần suất audit; **TRIR 0,18 chỉ là tham số tham chiếu lịch sử**; KPI hành chính mục tiêu demo 90–95%; kiểm soát trọng yếu phải đủ 100% | DESIGN ACCEPTED + DEMO PARAMETER (90–95%; TRIR tham chiếu) |
+| **Q7** | Bộ quy tắc sinh mạng tối thiểu (Life-Saving Rules) | (1) Xây bộ 10–12 Life-Saving Rules | (1) — bộ quy tắc cấp dự án; ưu tiên 10 nhóm rủi ro; phân biệt với Critical Control/kỷ luật; không sa thải tự động | DESIGN ACCEPTED |
+| **Q8** | Ngôn ngữ của công cụ | (1) Song ngữ Việt–Anh (trường dữ liệu chính) | (1) mở rộng — **i18n ngay từ MVP; VI mặc định; chuyển VI/EN toàn giao diện vận hành chính; không hiển thị song ngữ mọi nút/bảng** | DESIGN ACCEPTED |
+| **Q9** | Chọn V4A hay V4B? | (1) V4A | V4A làm baseline thiết kế; SEC ngoài biên chế, cần BQLDA xác nhận | DESIGN ACCEPTED + PENDING PROJECT APPROVAL (SEC) |
+| **Q10** | BQLDA có cam kết bố trí SEC trước T1 không? Ngân sách SEC hạch toán đâu? | (1) BQLDA cam kết bằng văn bản, ngân sách SEC trong ngân sách HSE | (1) làm giả định ngân sách — **SEC ngoài 12, 55 tr/tháng là giả định; BQLDA CHƯA cam kết bố trí SEC** | DEMO PARAMETER (giả định ngân sách) + PENDING PROJECT APPROVAL (cam kết bố trí SEC) |
+| **Q11** | Đầu mối phê duyệt SWMS duy nhất | CHƯA CÓ ĐỀ XUẤT (chọn P-1 / P-2 / P-3) | Phương án MỚI (thay P-1/P-2/P-3) — **EPC phê duyệt SWMS trong Mode 2; CĐT kiểm tra tuân thủ + kiểm soát trọng yếu; Owner hold point/HSE concurrence cho việc đặc biệt** | DESIGN ACCEPTED |
+| **Q12** | Mốc thời gian sự cố | (3) Lấy NSRP-0120 (4h/5d/20d/60d) làm chuẩn duy nhất | (3) + phân tầng — **thông báo ngay; 4h thông báo ban đầu bằng văn bản (sự cố lớn/tiềm năng cao, tham số demo); 24h báo cáo sơ bộ nếu quy trình dự án yêu cầu; 5d/20d/60d tham chiếu NSRP-0120** | DESIGN ACCEPTED + DEMO PARAMETER (4h) + VERIFIED REQUIREMENT (0120) + PENDING PROJECT APPROVAL (xác nhận 0120) |
+| **Q13** | Ranh giới can thiệp của chủ đầu tư khi vi phạm liên quan nhà thầu phụ của EPC | (1) Ghi rõ bằng văn bản trong hợp đồng EPC + NCR/CAPA | (1) — **CĐT kiểm chứng/yêu cầu khắc phục/dừng việc không an toàn/chế tài theo hợp đồng; EPC quản lý thầu phụ; kỷ luật lao động thuộc người sử dụng lao động** | DESIGN ACCEPTED |
+| **Q14** | Phương án dự phòng khi A10 quá tải kéo dài | (1) A10 >100% sau 3 tháng → DCC BQLDA + A9; kéo dài >1 tháng → thuê ngoài | (1) kích hoạt sớm hơn — **cảnh báo khi dự báo vượt 85–90%; DCC BQLDA ưu tiên; 3 tháng là mốc đánh giá lại** | DESIGN ACCEPTED |
+| **Q-KT1** | Sao lưu/khôi phục (RPO/RTO/khả dụng) | (1) RPO ≤24h / RTO ≤4h / khả dụng 99% | Phân tầng — **demo: RPO ≤24h / RTO ≤4h / 99%; vận hành thật đánh giá chặt hơn** cho dữ liệu quyết định/Stop Work/bằng chứng | DEMO PARAMETER (baseline demo) + PENDING PROJECT APPROVAL (SLA thật) |
+| **Q-KT2** | Kênh thông báo | (1) Trong app + email; gộp ngày việc thường, báo ngay việc khẩn | (1) mở rộng — trong app + email; gộp ngày việc thường; khẩn gửi ngay + xác nhận tiếp nhận + leo thang; kênh hiện trường độc lập theo ERP; retry/chống trùng | DESIGN ACCEPTED |
+| **Q-KT3** | Đồng bộ offline + thực thể PROPOSED | (1) Duyệt toàn bộ gói (quy tắc xung đột offline + cả 5 thực thể PROPOSED) | (1) sửa quy tắc xung đột — duyệt 5 thực thể (Complaint, Delegation, Notification, DuplicateCase, KpiSnapshot); mã giao dịch duy nhất + phiên bản dữ liệu; giữ đủ phiên bản xung đột, không ghi đè tự động phê duyệt/trạng thái an toàn; dừng việc tại hiện trường hiệu lực ngay | DESIGN ACCEPTED |
+| **Q-KT4** | Có nghiên cứu SaaS thêm không | (1) Không nghiên cứu SaaS thêm | (1) — tự phát triển tiếp, không vòng SaaS mới | DESIGN ACCEPTED |
+| **Q-KT5** | Trạng thái kiểm soát trọng yếu | (1) Giữ "Suy giảm" riêng + giữ các trạng thái PROPOSED | (1) mở rộng — **6 trạng thái: Chưa xác minh / Có hiệu lực / Suy giảm / Mất hiệu lực / Chờ xác minh lại / Hết hiệu lực** | DESIGN ACCEPTED |
+| **Q-KT6** | Bảo mật số giấy tờ tùy thân | (1) Chỉ lưu hash + log truy cập | Phương án MỚI — **không lưu số gốc mặc định; Worker ID nội bộ; HMAC có khóa bí mật ở backend nếu cần chống trùng** (file 05 RC-15; HMAC không phải dữ liệu ẩn danh) | DESIGN ACCEPTED + PENDING PROJECT APPROVAL (chính sách dữ liệu) |
+| **Q-KT7** | Tiền kiểm hết hạn thì sao | (1) Chặn huy động mới + chặn mời thầu tiếp, không dừng thi công | (1) — tách Prequalification Status / Contract Lifecycle / Operating Eligibility; tiền kiểm hết hạn chặn thầu mới/huy động mới, yêu cầu đánh giá lại, **KHÔNG tự đình chỉ thi công đang chạy** | DESIGN ACCEPTED |
+| **(a)** | Không gian ứng cứu (ERW) | (1) Giữ nguyên ứng cứu rải vào PH8/PH9/PH10 | (2) — **Emergency Readiness Workspace riêng cho A8, dùng chung dữ liệu, không nhân bản** | DESIGN ACCEPTED |
+| **(b)** | Cách tính điểm scorecard | (1) Nội suy tuyến tính theo mốc ví dụ file 09 §3.3 — CHỈ LÀ KHUNG DỰ THẢO | (2) **band điểm minh bạch — trọng số mới 30/25/15/15/15; không cho 100 điểm khi không có dữ liệu (N/A)** | DESIGN ACCEPTED + DEMO PARAMETER (trọng số demo) + PENDING PROJECT APPROVAL (xác nhận trước khi dùng thật) |
+| **(c)** | Khung hỗ trợ khi thiếu người (workload) | (1) Khung tư vấn giám sát dự phòng ký sẵn | (4) có giới hạn — khung dự phòng + đào tạo chéo + điều phối theo rủi ro + giảm kiểm tra trùng lặp; kích hoạt khi dự báo thiếu người; **300 triệu CHƯA phê duyệt** | DESIGN ACCEPTED + PENDING PROJECT APPROVAL (ngân sách 300 triệu) |
+| **(d)** | Kênh Contractor Portal | (1) Portal bắt buộc + leo thang khi lỗi >30%/2 tuần | (1) có cơ chế dự phòng — **portal là kênh chính thức đề xuất đưa vào hợp đồng EPC; mục tiêu demo 90% giao dịch qua portal / 90% đúng lần đầu**; bỏ mô hình hòa vốn 21% | DESIGN ACCEPTED + DEMO PARAMETER (90%/90%) + PENDING PROJECT APPROVAL (điều khoản hợp đồng EPC) |
+| **(e)** | Rà soát viện dẫn pháp luật (M1–M10) | (1) Cập nhật toàn bộ viện dẫn theo văn bản hiện hành (trừ M7: CHƯA CÓ ĐỀ XUẤT) | (1) — rà soát M1–M10 + mâu thuẫn mới; **M7: yêu cầu tiếng Anh theo vị trí/nhiệm vụ/giao diện/rủi ro** | DESIGN ACCEPTED + VERIFIED REQUIREMENT (kiểm chứng văn bản) + PENDING PROJECT APPROVAL (không chế tài trên viện dẫn chưa kiểm chứng) |
+| **X1** | Tài khoản nhà thầu phụ riêng | CHƯA CÓ ĐỀ XUẤT | (2) — **tài khoản riêng theo nhu cầu/phạm vi hợp đồng** | DESIGN ACCEPTED |
+| **X2** | Chặn cứng PSSR | CHƯA CÓ ĐỀ XUẤT | (1) — **chặn cứng PSSR; không nút override cho tồn tại trọng yếu** | DESIGN ACCEPTED |
+| **X3** | Chặn cứng thiết bị | CHƯA CÓ ĐỀ XUẤT | (1) — **chặn cứng thiết bị; không cho giám sát tự override kiểm định bắt buộc** | DESIGN ACCEPTED |
+| **X4** | An ninh cảng / ISPS | CHƯA CÓ ĐỀ XUẤT | (3) — **giữ sẵn cấu trúc an ninh cảng + tích hợp ISPS; xác nhận phạm vi với cảng vụ trước khi phê duyệt yêu cầu vận hành** | PENDING PROJECT APPROVAL (xác nhận ISPS) + DESIGN ACCEPTED (giữ sẵn cấu trúc) |
+| **X5** | Diện đội chữa cháy | CHƯA CÓ ĐỀ XUẤT | (3) — **xác định diện đội theo pháp luật/loại công trình/giai đoạn/phương án PCCC/ý kiến cơ quan; hệ thống hỗ trợ cả hai diện + EPC + thuê ngoài** | PENDING PROJECT APPROVAL (xác định diện đội) + DESIGN ACCEPTED (hỗ trợ đa diện) |
+| **X6** | Baseline giờ làm việc A6 (24h vs 27h) | (1) Giữ 27 giờ làm baseline A6 | Đối chiếu minh bạch — **báo cáo cả hai kịch bản 24 và 27 giờ; 24h = tổng đầu việc liệt kê; 3h chưa giải trình thể hiện riêng; 27h = baseline bảo thủ cho stress test** | DESIGN ACCEPTED |
 
 ---
 
@@ -518,33 +540,42 @@ Kế thừa Q1–Q8 từ GĐ0 §6.5 (giữ nguyên số hiệu để đối chi�
 
 | Khoảng trống (GĐ0 §5.2) | Phân hệ lấp | Mức độ lấp trong thiết kế này |
 |---|---|---|
-| G1 — Không có quy trình tiền kiểm HSE cho EPC | 3 | Hoàn toàn về thiết kế (tiêu chí + chấm điểm + trạng thái); nội dung tiêu chí chờ Q2 |
-| G2 — Không có tiêu chí đánh giá thầu HSE / thang điểm | 3, 11 | Hoàn toàn về thiết kế; thang điểm chờ Q2 + đối chiếu 423-01 bản chính thức |
+| G1 — Không có quy trình tiền kiểm HSE cho EPC | 3 | Hoàn toàn về thiết kế (tiêu chí + chấm điểm + trạng thái); **Q2 đã chốt 5 thành phần**; tiêu chí bắt buộc/điều kiện loại trừ vẫn PENDING PROJECT APPROVAL |
+| G2 — Không có tiêu chí đánh giá thầu HSE / thang điểm | 3, 11 | Hoàn toàn về thiết kế; **Q2 đã chốt: trọng số demo 30/25/15/15/15, band điểm minh bạch**; đối chiếu 423-01 bản chính thức vẫn chờ |
 | G3 — Không có quy trình bridging document | 3, 4 | Một phần: bridging document là nghĩa vụ hợp đồng (phân hệ 3) + mục trong checklist huy động (phân hệ 4); nội dung quy trình bridging chờ Q5 |
-| G4 — Không có đánh giá cuối kỳ / thẻ điểm / nâng-hạ hạng / Do Not Use | 11, 12 | Hoàn toàn về thiết kế; thang điểm + ngưỡng chờ Q2 |
-| G5 — Không có NCR/CAPA cấp hệ thống | 8 | Hoàn toàn về thiết kế; quy trình NCR/CAPA chờ Q5; phân cấp chờ Q6 |
+| G4 — Không có đánh giá cuối kỳ / thẻ điểm / nâng-hạ hạng / Do Not Use | 11, 12 | Hoàn toàn về thiết kế; **Q2 đã chốt 4 đầu ra scorecard; Q3 đã chốt cơ chế Do Not Use** (cấp có thẩm quyền hợp đồng / GĐDA quyết) |
+| G5 — Không có NCR/CAPA cấp hệ thống | 8 | Hoàn toàn về thiết kế; **Q5 đã chốt thứ tự P0/P1; Q6 đã chốt rà soát theo rủi ro** |
 | G6 — Không có MoC cho nhà thầu | 12 | Hoàn toàn về thiết kế |
 | G7 — Không có quy trình rút quân/giải thể | 12 | Hoàn toàn về thiết kế (checklist rút quân PROPOSED) |
 | G8 — Không có interface register | 5 | Hoàn toàn về thiết kế |
 | G9 — Không có khai báo/phê duyệt nhà thầu phụ | 2, 3 | Hoàn toàn về thiết kế (cây thầu phụ + quyền từ chối); điều khoản hợp đồng chờ đối chiếu CR-GR-HSE-501 |
 | G10 — Không có quy định riêng về nhân sự mới (<6 tháng) | 9, 4 | Hoàn toàn về thiết kế |
-| G11 — Không có quy tắc sinh mạng tối thiểu | 6 | Thiết kế khung; nội dung bộ quy tắc chờ Q7 |
+| G11 — Không có quy tắc sinh mạng tối thiểu | 6 | Thiết kế khung; **Q7 đã chốt: bộ quy tắc cấp dự án, ưu tiên 10 nhóm rủi ro** |
 | G12 — Không có KPI đo quá trình bảo đảm | 1, 7, 11 | Hoàn toàn về thiết kế; ngưỡng KPI chờ Q6 |
 
 ## PHỤ LỤC B — DANH MỤC THAM SỐ CHƯA PHÊ DUYỆT (mọi ngưỡng trong tài liệu này)
 
 | Tham số | Mặc định đề xuất | Trạng thái | Quyết định liên quan |
 |---|---|---|---|
-| `NGƯỠNG_TRIR_MỤC_TIÊU` | 0,18 / 200.000 giờ | PROPOSED — mục tiêu trong NSRP-0001 §1.2, chưa có chuẩn ngành đối chiếu | Q6 |
-| `NGƯỠNG_KPI_DẪN_ĐẦU_HOÀN_THÀNH` | 90% hoàn thành đúng hạn | PROPOSED | Q6 |
+| `NGƯỠNG_TRIR_MỤC_TIÊU` | 0,18 / 200.000 giờ | **Tham số tham chiếu lịch sử (Q6 đã chốt)** — mục tiêu trong NSRP-0001 §1.2, không phải chuẩn ngành hay điều kiện loại trừ | Q6 |
+| `NGƯỠNG_KPI_DẪN_ĐẦU_HOÀN_THÀNH` | 90–95% hoàn thành đúng hạn | **DEMO PARAMETER (Q6 đã chốt)** | Q6 |
 | `NGƯỠNG_THỜI_GIAN_TRẢ_LỜI_CÂU_HỎI` | ≤2 phút/câu, ≤1 màn hình | PROPOSED | — (AC-01) |
 | `NGƯỠNG_GIAO_DỊCH_MDR_TUẦN` | ≤60 giao dịch/tuần ổn định; kích hoạt dự phòng khi >100/tuần trong 2 tuần liên tiếp | PROPOSED | Q14 |
 | `NGƯỠNG_THỜI_GIAN_GHI_HIỆN_TRƯỜNG` | ≤5 phút/lần ghi, 0 lần nhập lại | PROPOSED | — (AC-09) |
-| Tần suất audit EPC | Kiểm tra theo mẫu hằng tháng + audit độc lập hằng quý | PROPOSED (ASSUMPTION trong tài liệu nền) | Q6 |
-| Phân cấp NCR | major / minor / observation | PROPOSED | Q6 |
-| Thang điểm tiền kiểm / thẻ điểm | 423-01: A–D 10/6/3/0, trọng số Cao nhân đôi | CHƯA KIỂM CHỨNG bản chính thức | Q2 |
+| Tần suất audit EPC | Kiểm tra theo mẫu + audit theo rủi ro (không quy định cứng tần suất) | **Q6 đã chốt: rà soát theo rủi ro** | Q6 |
+| Phân cấp NCR | Major / Minor / Observation | Thiết kế theo Q6 (rà soát theo rủi ro) | Q6 |
+| Thang điểm tiền kiểm / thẻ điểm | 5 thành phần; trọng số 30/25/15/15/15 (DEMO PARAMETER); band điểm minh bạch | **Q2 + (b) đã chốt**; thang 423-01 vẫn CHƯA KIỂM CHỨNG bản chính thức | Q2 |
 | Khoảng nhắc trước hạn (từng loại yêu cầu) | Chưa đặt — cần đặt theo từng loại | TO BE CONFIRMED | Q6 |
 
 ---
 
 *Hết BRS. Tài liệu tiếp theo: `02-frs.md` (Functional Requirement Specification).*
+
+## Ghi chú phiên bản V1.1 — wave 2 (Worker G, 11/12/2026, hợp nhất theo OWNER DECISION V1.1)
+
+- **§10 viết lại hoàn toàn:** đủ 32 quyết định với lựa chọn cũ → lựa chọn V1.1 → trạng thái (theo `decision-register.md`); không còn dòng nào "CHỜ ANH CHỐT" mà giá trị đã có.
+- **Mô hình hợp đồng (Q1):** Mode quyết riêng từng hợp đồng; nhiều Mode trong cùng một hợp đồng (ContractMode); vòng đời G0–G7 theo hợp đồng, không còn vòng đời cấp pháp nhân (M9).
+- **Scorecard (Q2 + (b)):** 5 thành phần, 4 đầu ra riêng biệt, trọng số demo 30/25/15/15/15, không loại trừ/khóa hạng tự động; **CC 6 trạng thái (Q-KT5)**; **Q-KT7** (tiền kiểm hết hạn không đình chỉ thi công); **Q-KT6** (HMAC, file 05 RC-15).
+- **Thẩm quyền (Q3/Q11/Q13):** `GATE_APPROVER` = P-A sửa đổi; `NCR_CLOSER` = `A6_thuong_A1_Major`; Do Not Use do cấp có thẩm quyền hợp đồng / GĐDA quyết; `SWMS_APPROVER` = `EPC_Mode2`; quy tắc phê duyệt kiểm soát ở backend (P11 mới).
+- **Vận hành (Q4/Q5/Q6/Q7/Q8/Q9/Q10/Q12/Q14, Q-KT1–Q-KT3, X1–X6, (a)/(c)/(d)/(e)):** DB động ngay từ MVP (Vercel + PostgreSQL, ưu tiên Supabase); demo/vận hành tách riêng; P0/P1; rà soát theo rủi ro; TRIR 0,18 chỉ là tham chiếu lịch sử; i18n VI mặc định từ MVP; V4A baseline; mốc sự cố theo Q12; ERW riêng cho A8; PSSR/thiết bị chặn cứng, không override.
+- Mọi giá trị trên lấy từ `owner-decision-v1.1-source.md` + `decision-register.md`; không bịa giá trị; không tuyên bố APPROVED/PRODUCTION READY.

@@ -10,12 +10,31 @@
 | **Mô hình vận hành** | IOGP 423 Mode 2 mặc định; Mode từng gói thầu quyết bằng văn bản (BRS Q1 còn mở) |
 | **Ban HSSE** | Phương án V4-A: 12 người (A1, A2, A3, A4, A6, A7, A8, A9, A10, B1, B2, B3) + SEC ngoài biên chế, BQLDA bố trí, báo cáo A1 |
 | **Quy mô dùng để mock test** | **GIẢ ĐỊNH: 45 nhà thầu, 3.000 lao động, 5 khu vực, 12 nhân sự Ban HSSE.** |
+| **Phiên bản** | **V1.1 — 11/12/2026 (P0-01/P0-02).** Xem “Thay đổi V1.1” ngay dưới đây. |
+
+## Thay đổi V1.1 — 11/12/2026 (P0-01/P0-02 — verdict Independent Design Review)
+
+**Mô hình hợp đồng mới (file 05):** pháp nhân (`Contractor`) tách khỏi hợp đồng (`Contract`) và quan hệ thầu phụ theo từng hợp đồng (`ContractRelationship`); vòng đời + Stage-Gate + quân số theo từng hợp đồng, không còn một lifecycle chung cấp nhà thầu; scorecard chấm theo hợp đồng trước rồi tổng hợp cấp pháp nhân. Các đầu việc dưới đây bị ảnh hưởng:
+
+| Đầu việc | Thay đổi V1.1 |
+|---|---|
+| 2.1 | Tiền kiểm theo từng cặp (nhà thầu, hợp đồng) — `Prequalification` (không đổi bản chất, ghi rõ theo từng hợp đồng). |
+| 2.2 | Stage-Gate theo từng hợp đồng, có lịch sử đánh giá + bằng chứng từng mục R1–R14 (`GateAssessment` + `GateItem`). |
+| 2.4 | Đình chỉ theo hợp đồng (`Contract.lifecycle_state = Tạm đình chỉ`), không đình chỉ cả pháp nhân. |
+| 5.3 | Kiểm chứng kiểm soát trọng yếu có lịch sử đầy đủ (`ControlVerificationRecord`). |
+| 12.1 | TRIR/LTIR: tổng giờ lấy từ `WorkHoursRecord` theo tuần/hợp đồng; tính được TRIR theo hợp đồng rồi mới toàn dự án. |
+| N-05 | **Viết lại:** khai báo & phê duyệt thầu phụ theo từng hợp đồng (`ContractRelationship`); cùng một thầu phụ làm được cho nhiều EPC; trạng thái phê duyệt theo từng hợp đồng. |
+| N-10 | Rút quân theo từng hợp đồng (`Demobilization` đã gắn `contract_id`). |
+| N-11 | **Viết lại:** đánh giá cuối hợp đồng + xếp hạng lại theo hợp đồng trước, rồi tổng hợp cấp pháp nhân (`Scorecard` 2 cấp). |
+| N-15…N-18 | **MỚI (xem §13):** ca kíp + phân công lao động (N-15); giờ làm việc theo tuần/hợp đồng (N-16); sổ phê duyệt thống nhất (N-17); lịch sử phiên bản ngưỡng (N-18). |
+
+**Tổng số đầu việc: 70 → 74** (56 gốc + v4, 18 đầu việc mới N-01…N-18). OWNER DECISION V1.1 đã có trong tay (file `owner-decision-v1.1-source.md`, 11/12/2026 — 32 quyết định); các giá trị thuộc phạm vi file này (Q12 mốc báo cáo sự cố, (b) trọng số scorecard, Q6 ngưỡng KPI) đã áp dụng — xem §16 Q6, N-11, §15 N-12. Các quyết định thuộc file khác xem Decision Register, không bịa thêm.
 
 ## Quy ước
 
 - **Nguồn đầu việc gốc:** `dau-viec-hse-thi-cong.md` (10/12/2026) — 12 nhóm, ~50 đầu việc (đếm chính xác: **51 đầu việc**). Mã giữ nguyên số hiệu gốc (1.1–12.4) để đối chiếu.
 - **Đầu việc bổ sung từ v4-review:** đánh dấu **[v4-MỚI]** — 6 đầu việc (1.6, 3.6, 3.7, 4.7, 11.1, 11.2). Lưu ý: đầu việc 11.1 cũ trong dau-viec ("kiểm soát ra vào, an ninh khu lưu trú") đã được **hấp thụ vào 11.1 mới** (quản trị an ninh) — tổng sau bổ sung v4 là **56 đầu việc** (khớp v4-review §1).
-- **Đầu việc MỚI do công cụ tạo ra:** mã **N-01…N-14**, mỗi đầu việc ghi rõ căn cứ (IOGP 423 hoặc khoảng trống G1–G12 của GĐ0 §5) + nhãn **PROPOSED** (trừ N-13 có căn cứ VERIFIED trong NSRP-0120 §6 — vẫn là đầu việc mới so với danh sách dau-viec). **Không bịa đầu việc không có căn cứ.**
+- **Đầu việc MỚI do công cụ tạo ra:** mã **N-01…N-18**, mỗi đầu việc ghi rõ căn cứ (IOGP 423 hoặc khoảng trống G1–G12 của GĐ0 §5) + nhãn **PROPOSED** (trừ N-13 có căn cứ VERIFIED trong NSRP-0120 §6 — vẫn là đầu việc mới so với danh sách dau-viec). **Không bịa đầu việc không có căn cứ.**
 - **Giai đoạn vòng đời:** 1 Planning · 2 Prequalification · 3 Tender & award · 4 Pre-mobilization · 5 Mobilization · 6 Execution · 7 De-mobilization · 8 Final evaluation & close-out (IOGP 423 v3.00).
 - **Phân hệ:** 1–12 theo BRS §6.
 - **Vai trò chính:** theo V4-A. Khi dau-viec ghi vai trò theo bản tiền-V4 (ví dụ: A9 gộp đào tạo+dữ liệu; B3 kiêm 3 khu; B4/B5), tài liệu này **ghi theo V4-A** và chú thích chỗ khác.
@@ -45,9 +64,9 @@
 | Mã | Đầu việc | Giai đoạn | Phân hệ | Vai trò chính | Tần suất | Bên chính |
 |---|---|---|---|---|---|---|
 | 2.1 | Xây **tiêu chí tiền kiểm + chấm điểm HSE** cho EPC và nhà thầu phụ | 2 | 3 | A6 | GĐ0 | CĐT |
-| 2.2 | **Phê duyệt trước khi huy động:** sơ đồ tổ chức HSSE, biện pháp thi công, JSA của EPC (NSRP-0100, NSRP-0250) — không đủ năng lực thì không được vào công trường | 4 | 4 | A2 (quyết); EPC nộp | Mỗi nhà thầu, trước huy động | CĐT phê duyệt; EPC nộp |
+| 2.2 | **Phê duyệt trước khi huy động:** sơ đồ tổ chức HSSE, biện pháp thi công, JSA của EPC (NSRP-0100, NSRP-0250) — không đủ năng lực thì không được vào công trường. **V1.1:** Stage-Gate theo từng hợp đồng — mỗi hợp đồng có lịch sử đánh giá + bằng chứng từng mục R1–R14 (`GateAssessment` + `GateItem`, file 05 §9) | 4 | 4 | A2 (quyết); EPC nộp | Mỗi nhà thầu, trước huy động | CĐT phê duyệt; EPC nộp |
 | 2.3 | Xác minh **nhân sự HSE chủ chốt của EPC** đúng cam kết thầu (tỉ lệ 1:50/ca — NSRP-0250 §5.6, VERIFIED, tầng thi hành nhà thầu) | 4–5 | 4 | A2 + A6 | Trước huy động + kiểm tra lại hằng quý | CĐT |
-| 2.4 | Xử lý **không tuân thủ** (cảnh báo, phạt, đình chỉ nhà thầu) — NSRP-0230 | 6 | 8 | A2 (đề xuất); A1 (quyết đình chỉ) | Khi phát sinh | CĐT |
+| 2.4 | Xử lý **không tuân thủ** (cảnh báo, phạt, đình chỉ nhà thầu) — NSRP-0230. **V1.1:** đình chỉ theo hợp đồng (`Contract.lifecycle_state = Tạm đình chỉ` + ghi trạng thái trước khi đình chỉ), không đình chỉ cả pháp nhân | 6 | 8 | A2 (đề xuất); A1 (quyết đình chỉ) | Khi phát sinh | CĐT |
 | 2.5 | **Họp HSSE tuần** (CĐT + EPC + nhà thầu phụ); **họp quản lý HSSE tháng**; họp tiến độ tuần (HSSE là nội dung đầu tiên — NSRP-0004 §6) | 6 | 1 | A1 (chủ trì họp tuần); A2 (chuẩn bị) | Tuần / tháng | CĐT chủ trì |
 
 ## 3. NHÓM 3: GIẤY PHÉP LÀM VIỆC (PTW) & ĐIỀU PHỐI SIMOPS
@@ -80,7 +99,7 @@
 |---|---|---|---|---|---|---|
 | 5.1 | **HAZOP / QRA / SIL** — thẩm định thiết kế an toàn, theo dõi close-out khuyến nghị HAZOP | 1–6 (GĐ1–GĐ2) | 6 | A3 | GĐ1–GĐ2 | CĐT (chuyên gia) + EPC/tư vấn |
 | 5.2 | **PSSR** (kiểm tra an toàn trước khởi động) từng gói + **MOC** (quản lý thay đổi) | 6–8 (PSSR GĐ3; MOC liên tục) | 6, 12 | A3 | GĐ3 (PSSR); liên tục (MOC) | CĐT |
-| 5.3 | Quản lý rủi ro đặc thù LNG: **BOG, rollover, RPT**, lạnh sâu | 6 | 6 | A3 | Liên tục | CĐT |
+| 5.3 | Quản lý rủi ro đặc thù LNG: **BOG, rollover, RPT**, lạnh sâu. **V1.1:** mỗi lần kiểm chứng kiểm soát trọng yếu lưu một dòng lịch sử (`ControlVerificationRecord` — file 05 §9) | 6 | 6 | A3 | Liên tục | CĐT |
 | 5.4 | Giám sát **thử thủy lực** (LNG-0911), **nạo vét** (LNG-0916), **quản lý biển** (LNG-0918) | 6 | 6, 7 | A3 + B3 (biển) | Theo tiến độ thi công | EPC thi công; CĐT chứng kiến |
 
 ## 6. NHÓM 6: QUẢN LÝ SỰ CỐ & ĐIỀU TRA
@@ -140,7 +159,7 @@
 
 | Mã | Đầu việc | Giai đoạn | Phân hệ | Vai trò chính | Tần suất | Bên chính |
 |---|---|---|---|---|---|---|
-| 12.1 | Tính & theo dõi **TRIR / LTIR** (công thức NSRP-0001 §12.2 — VERIFIED), dashboard ngày/tuần/tháng; cơ sở dữ liệu sự cố & suýt tai nạn | 6 | 1, 11 | A10 | Hằng ngày / tuần / tháng | CĐT |
+| 12.1 | Tính & theo dõi **TRIR / LTIR** (công thức NSRP-0001 §12.2 — VERIFIED), dashboard ngày/tuần/tháng; cơ sở dữ liệu sự cố & suýt tai nạn. **V1.1:** tổng giờ lấy từ `WorkHoursRecord` theo tuần/hợp đồng (nguồn duy nhất, đã khử trùng D-1/D-2); tính được TRIR/LTIR theo hợp đồng rồi mới toàn dự án | 6 | 1, 11 | A10 | Hằng ngày / tuần / tháng | CĐT |
 | 12.2 | **Báo cáo HSSE tháng** cho Giám đốc Dự án + Ban An toàn tổng | 6 | 1 | A10 (soạn) → A1 (phê duyệt) | Hằng tháng | CĐT |
 | 12.3 | **Audit EPC** hàng tháng/quý theo monitoring plan (IOGP 423 §6.2 — lưu ý: IOGP 423 **không** quy định tần suất audit bằng số; "hàng tháng/quý" là ASSUMPTION trong tài liệu nền, chờ BRS Q6) + **audit độc lập hằng năm** (thuê ngoài) | 6 | 7 | A6 | Tháng/quý/năm | CĐT (+ tư vấn audit) |
 | 12.4 | **Bài học kinh nghiệm** (lessons learned) + bàn giao hồ sơ HSE as-built (HAZOP close-out, hồ sơ đào tạo) cho đội vận hành | 8 | 12 | A10 + A1 | GĐ3 | CĐT |
@@ -149,7 +168,7 @@
 
 ---
 
-## 13. ĐẦU VIỆC MỚI DO CÔNG CỤ TẠO RA (N-01…N-14) — CHỈ THÊM ĐẦU VIỆC CÓ CĂN CỨ
+## 13. ĐẦU VIỆC MỚI DO CÔNG CỤ TẠO RA (N-01…N-18) — CHỈ THÊM ĐẦU VIỆC CÓ CĂN CỨ
 
 Mỗi đầu việc mới dưới đây đều có căn cứ rõ ràng từ IOGP 423 hoặc khoảng trống G1–G12 của GĐ0 §5, kèm nhãn **PROPOSED** (trừ N-13). Không thêm đầu việc nào không có căn cứ. Các đầu việc này **chưa có trong danh sách dau-viec** — chúng là việc mà công cụ (và Ban HSSE khi vận hành công cụ) phải làm thêm để lấp khoảng trống; nếu anh không duyệt đầu việc nào thì phân hệ tương ứng mất một phần chức năng (ghi rõ ở cột "nếu không làm").
 
@@ -159,18 +178,22 @@ Mỗi đầu việc mới dưới đây đều có căn cứ rõ ràng từ IOGP
 | N-02 | **Phản hồi cho nhà thầu không đạt tiền kiểm** (lý do không đạt + cần khắc phục gì) và ghi lại toàn bộ quá trình đánh giá + lý do chọn/loại — **PROPOSED** | IOGP 423 Giai đoạn 2 (VERIFIED) | 2 | 3 | A6 | Mỗi lần đánh giá tiền kiểm | CĐT | Quyết định loại nhà thầu không có hồ sơ giải trình; nhà thầu không biết phải khắc phục gì để lần sau đạt |
 | N-03 | **Đánh giá HSE hồ sơ dự thầu + lập hai danh sách "capable / potentially capable"** kèm biện pháp khắc phục/bù đắp đã xác định và đánh giá; nhà thầu không đáp ứng tiêu chí HSE thì dừng — **PROPOSED** | IOGP 423 Giai đoạn 3 (VERIFIED) + TotalEnergies CR-GR-HSE-501 (nguồn thứ cấp — memo + deck tóm tắt, CHƯA đối chiếu toàn văn) | 3 | 3 | A6 → A1 quyết | Mỗi gói thầu | CĐT | Thầu được xét mà không có đánh giá HSE theo tiêu chí đã thiết lập trước; "đạt một phần" không có biện pháp khắc phục thì thành "cho qua" |
 | N-04 | **Họp làm rõ trước trao thầu** (pre-award clarifications) để soát HSE plan trong hồ sơ dự thầu + **họp sau trao thầu** ngay sau trao thầu, trước khi làm việc (xác nhận KPI HSE, vai trò/trách nhiệm, kế hoạch đào tạo/induction, thủ tục báo cáo/điều tra sự cố, quy trình xử lý không tuân thủ) — **PROPOSED** | IOGP 423 Giai đoạn 3–4 (VERIFIED) | 3–4 | 3, 4 | A1/A2 + A6 | Mỗi gói thầu (2 cuộc họp) | CĐT + EPC | HSE plan nộp cho có, không ai soát trước khi ký; nhà thầu vào việc mà chưa thống nhất KPI, vai trò, thủ tục sự cố |
-| N-05 | **Khai báo & phê duyệt nhà thầu phụ**: EPC khai báo mọi nhà thầu phụ dự định dùng + bản chất/phạm vi dịch vụ thầu phụ; chủ đầu tư có quyền từ chối nhà thầu phụ vì lý do HSE; hợp đồng nêu rõ phần dịch vụ nào **không được thầu phụ** — **PROPOSED** | G9 (GĐ0 §5.2 — khoảng trống VERIFIED) + TotalEnergies CR-GR-HSE-501 (nguồn thứ cấp) | 2–4 | 2, 3 | A6 (rà soát); A1 (quyết từ chối) | Mỗi lần EPC đề xuất thầu phụ mới | EPC khai báo; CĐT quyết | Chuỗi thầu phụ nhiều tầng không ai nhìn thấy hết (G9 — kiểm soát quan trọng nhất với LNG Nghi Sơn theo GĐ0) |
+| N-05 | **Khai báo & phê duyệt nhà thầu phụ THEO TỪNG HỢP ĐỒNG [V1.1 — VIẾT LẠI]:** EPC khai báo mọi nhà thầu phụ dự định dùng + bản chất/phạm vi dịch vụ thầu phụ **cho từng hợp đồng** (một dòng `ContractRelationship` cho mỗi bộ ba hợp đồng–thầu phụ–bên giao); chủ đầu tư có quyền từ chối nhà thầu phụ vì lý do HSE (chỉ A1 quyết từ chối, bắt buộc lý do); hợp đồng nêu rõ phần dịch vụ nào **không được thầu phụ** (`Contract.non_subcontractable_scope`); **cùng một nhà thầu phụ làm việc được cho nhiều EPC** (nhiều quan hệ với hợp đồng/bên giao khác nhau — VD mock: NTP-02 làm cho cả EPC-02 và EPC-03); chuỗi nhiều tầng ghi bằng nhiều dòng quan hệ — **PROPOSED** | G9 (GĐ0 §5.2 — khoảng trống VERIFIED) + TotalEnergies CR-GR-HSE-501 (nguồn thứ cấp) | 2–4 | 2, 3 | A6 (rà soát); A1 (quyết từ chối) | Mỗi lần EPC đề xuất thầu phụ mới | EPC khai báo; CĐT quyết | Chuỗi thầu phụ nhiều tầng không ai nhìn thấy hết (G9 — kiểm soát quan trọng nhất với LNG Nghi Sơn theo GĐ0) |
 | N-06 | **Quản lý nhân sự mới (<6 tháng trong nghề hoặc tại công trường)**: EPC thông báo nhân sự mới + kế hoạch hỗ trợ HSE (induction, kèm cặp, giám sát tăng cường); hệ thống theo dõi riêng nhóm này trong giai đoạn huy động ồ ạt — **PROPOSED** | G10 (GĐ0 §5.2) + TotalEnergies CR-GR-HSE-501 (nguồn thứ cấp) | 4–6 | 4, 9 | A9 | Liên tục theo đợt huy động | EPC thông báo; CĐT theo dõi | Giai đoạn huy động ồ ạt (hàng nghìn lao động mới — rủi ro cao nhất) không có quản lý riêng cho người mới |
 | N-07 | **Xây & huấn luyện bộ quy tắc sinh mạng tối thiểu** (Life-Saving Rules — 10–12 quy tắc ngắn, dễ nhớ, hậu quả vi phạm rõ ràng: loại khỏi công trường) dựa trên 23 lỗi nghiêm trọng NSRP-0230 Phụ lục 1 + 12 Life-Saving Rules Shell/IOGP — **PROPOSED** | G11 (GĐ0 §5.2) + Shell 12 Life-Saving Rules (VERIFIED qua Shell submission Quốc hội Tây Úc 2014); nội dung bộ quy tắc chờ BRS Q7 | 4–6 | 6 | A9 (huấn luyện) + A6 (nội dung) | GĐ1 xây; huấn luyện mọi nhà thầu trước huy động + nhắc lại | CĐT (xây + huấn luyện) | Chỉ còn HSE plan dài + danh mục kỷ luật dài (0230) — khó nhớ, khó thực thi tại hiện trường |
 | N-08 | **Quản lý NCR/CAPA cấp hệ thống**: sổ đăng ký NCR (phân cấp major/minor/observation — PROPOSED, chờ BRS Q6), người chịu trách nhiệm, hạn đóng, trạng thái, bằng chứng đóng; sổ theo dõi hành động khắc phục chung (sự cố + audit + NCR) — **PROPOSED** | G5 (GĐ0 §5.2 — khoảng trống VERIFIED: 0230 chỉ xử lý hành vi, 0120 chỉ theo dõi hành động điều tra sự cố; không có sổ đăng ký NCR, không có phân cấp) | 2–8 (xuyên suốt) | 8 | A6 (quản); A10 (dữ liệu); B1/B2/B3 (xác minh khắc phục) | Liên tục | CĐT | NCR hệ thống không có nơi ghi, không có hạn, không có người chịu trách nhiệm — lỗi hệ thống lặp lại mà không ai theo dõi |
 | N-09 | **Quản lý thay đổi (MoC) cho nhà thầu**: thay đổi phạm vi, nhân sự chủ chốt, thiết bị, tiêu chí đã thống nhất → đánh giá rủi ro → phê duyệt/từ chối → cập nhật HSE plan/bridging document → truyền thông; hệ thống phát hiện lệch tự động khi dữ liệu thực tế khác điều kiện đã phê duyệt — **PROPOSED** | G6 (GĐ0 §5.2 — khoảng trống VERIFIED: chỉ 2 lượt nhắc MOC trong 59 tài liệu, không có quy trình) + IOGP 423 §6.2 (MoC — VERIFIED) | 6 | 12 | A3 (MoC kỹ thuật) + A6 (MoC hệ thống); A1 quyết MoC lớn | Khi có thay đổi | EPC đề xuất; CĐT quyết | Thay đổi âm thầm (đổi người chủ chốt, đổi thiết bị, đổi phạm vi) mà hệ thống không biết |
 | N-10 | **Checklist rút quân / giải thể nhà thầu + bàn giao hồ sơ HSE khi rút quân**: hồ sơ đã bàn giao, nhà tạm đã tháo dỡ, cán bộ HSE đã tham vấn trước khi giải thể, ứng cứu còn nguyên vẹn tới khi công việc liên quan hoàn thành, đánh giá lại mối nguy rút quân — **PROPOSED** | G7 (GĐ0 §5.2 — khoảng trống VERIFIED: chỉ 2 điểm rời rạc trong 0250 §5.6–§5.7) + IOGP 423 Giai đoạn 7 (VERIFIED) | 7 | 12 | A2 (điều phối) → A1 phê duyệt; A10 (hồ sơ) | Mỗi nhà thầu khi rút quân | EPC thực hiện; CĐT kiểm chứng | Rút quân buông lỏng; hồ sơ HSE không bàn giao; nhà thầu rời đi mang theo cả lịch sử của mình |
-| N-11 | **Đánh giá cuối hợp đồng + xếp hạng lại + cơ chế Do Not Use**: họp đánh giá chung, báo cáo hiệu quả HSE bao quát mọi giai đoạn hợp đồng, xếp hạng năng lực nâng/hạ, hành động khắc phục phải đóng trước khi được đấu thầu tiếp, hồ sơ hiệu quả lưu trữ cho lần thầu sau — **PROPOSED** | G4 (GĐ0 §5.2 — khoảng trống VERIFIED) + IOGP 423 Giai đoạn 8 (VERIFIED) + TotalEnergies (đánh giá HSE tổng thể khi đóng hợp đồng rủi ro cao/trung bình — VERIFIED qua totalenergies.com) | 8 | 11, 12 | A6 (tổng hợp); A1 (quyết xếp hạng/Do Not Use) | Mỗi hợp đồng khi đóng | CĐT | Vòng lặp cải tiến liên tục đứt ở cuối (F4): nhà thầu tệ quay lại bằng hồ sơ trắng |
+| N-11 | **Đánh giá cuối hợp đồng + xếp hạng lại + cơ chế Do Not Use [V1.1 — VIẾT LẠI]:** họp đánh giá chung, báo cáo hiệu quả HSE bao quát mọi giai đoạn hợp đồng, xếp hạng năng lực nâng/hạ, hành động khắc phục phải đóng trước khi được đấu thầu tiếp, hồ sơ hiệu quả lưu trữ cho lần thầu sau — **chấm thẻ điểm theo hợp đồng trước (`Scorecard` cấp Hợp đồng), rồi tổng hợp cấp pháp nhân (`Scorecard` cấp Pháp nhân)**; quy tắc tính điểm tổng hợp do file 09 quy định — trọng số demo (b) OWNER DECISION V1.1: 30/25/15/15/15 (Critical Control Performance / Verification, Monitoring & Assurance / Control of Work & SIMOPS / NCR-CAPA / Competency, Training & Contractual Compliance) — **PROPOSED** | G4 (GĐ0 §5.2 — khoảng trống VERIFIED) + IOGP 423 Giai đoạn 8 (VERIFIED) + TotalEnergies (đánh giá HSE tổng thể khi đóng hợp đồng rủi ro cao/trung bình — VERIFIED qua totalenergies.com) | 8 | 11, 12 | A6 (tổng hợp); A1 (quyết xếp hạng/Do Not Use) | Mỗi hợp đồng khi đóng | CĐT | Vòng lặp cải tiến liên tục đứt ở cuối (F4): nhà thầu tệ quay lại bằng hồ sơ trắng |
 | N-12 | **Đo KPI quá trình bảo đảm**: % verification checks hoàn thành theo kế hoạch xác minh; % monitoring mẫu đã thực hiện theo kế hoạch; % audit finding đóng đúng hạn; % START đúng hạn; số suýt xảy ra được báo cáo — **PROPOSED** | G12 (GĐ0 §5.2) + IOGP 423 §6.2 (VERIFIED — ví dụ KPI % verification hoàn thành; IOGP 423 **không** quy định ngưỡng số) | 6 | 7, 11 | A6 (sở hữu KPI); A10 (dữ liệu) | Tuần/tháng | CĐT (tính); EPC (nộp dữ liệu verification) | Chỉ đo tai nạn (F5): hệ thống nhà thầu rệu rã mà không ai biết trước khi tai nạn xảy ra |
 | N-13 | **Chương trình khuyến khích báo cáo cởi mở** về suýt xảy ra sự cố, điều kiện/hành vi không an toàn (không đổ lỗi) + theo dõi số lượng suýt xảy ra được báo cáo như chỉ số dẫn đầu — **MỚI so với danh sách dau-viec; căn cứ VERIFIED** | NSRP-0120 §6 mục 15 (VERIFIED — nhà thầu phải xây dựng chương trình khuyến khích báo cáo cởi mở) + NSRP-0004 §6 (văn hoá không đổ lỗi, BBS/SOC) | 6 | 7, 8 | A6 (chương trình); A2 (văn hoá hiện trường) | Liên tục; báo cáo tháng | EPC thực hiện; CĐT giám sát | Suýt xảy ra không được báo → mất tín hiệu sớm rẻ nhất về tai nạn sắp tới |
 | N-14 | **Đối thoại cấp cao với lãnh đạo nhà thầu (Safety Contract Owner)**: Trưởng ban HSE / lãnh đạo dự án phía chủ đầu tư họp định kỳ riêng về HSE với lãnh đạo cấp cao EPC tương ứng — vì nhiều vấn đề HSE (nguồn lực, tiến độ ép, thay đổi nhân sự chủ chốt) chỉ giải quyết được ở cấp lãnh đạo — **PROPOSED** | TotalEnergies Safety Contract Owner (nguồn thứ cấp — memo CR-GR-HSE-501; là vai trò riêng của TotalEnergies, không có trong IOGP 423) + IOGP 423 Giai đoạn 1/6 (lãnh đạo hai bên — VERIFIED) | 6 | 1, 11 | A1 | Định kỳ (theo hợp đồng quan trọng nhất — số lượng và tần suất là tham số, chờ phê duyệt) | CĐT + EPC (cấp lãnh đạo) | Mọi vấn đề HSE đều dồn xuống cấp giám sát hiện trường trong khi nguyên nhân nằm ở cấp lãnh đạo (nguồn lực, tiến độ) |
+| N-15 | **[V1.1-MỚI] Quản lý ca kíp và phân công lao động theo hợp đồng / gói công việc / công tác** (`Shift` + `WorkerAssignment`): EPC lập ca (ngày/đêm), phân công từng lao động vào hợp đồng–gói–ca–công tác, ghi vai trò tại hiện trường + thời hạn phân công; CĐT kiểm tra mẫu — **PROPOSED** | G10 (GĐ0 §5.2) + NSRP-0250 §6 (lịch nhân lực) | 5–6 | 9 | A9 | Hằng ngày theo ca | EPC phân công; CĐT kiểm tra mẫu | Không biết ai làm việc ở đâu/ca nào — mất dấu khi điều tra sự cố, không đối chiếu được giờ làm việc |
+| N-16 | **[V1.1-MỚI] Ghi nhận và đối chiếu giờ làm việc theo tuần / hợp đồng** (`WorkHoursRecord`): EPC/NTP nhập giờ theo tuần cho từng lao động theo từng hợp đồng (một nguồn duy nhất tính tổng giờ TRIR/LTIR); hệ thống đối chiếu trùng D-1/D-2 (cùng người, cùng tuần, 2 bên cùng báo) — **PROPOSED** | G-T8 (BRS — một nguồn dữ liệu thống nhất + kiểm soát trùng lặp) + file 09 §6 (D-1…D-4) | 6 | 9 | A10 | Hằng tuần | EPC/NTP nhập; A10 đối chiếu | Tổng giờ TRIR/LTIR không có nguồn duy nhất; trùng giờ EPC–NTP không phát hiện được |
+| N-17 | **[V1.1-MỚI] Lưu vết phê duyệt thống nhất cho mọi quyết định phê duyệt** (`ApprovalRecord`): mọi quyết định phê duyệt/từ chối/đạt có điều kiện (tiền kiểm, HSSE Plan, SWMS, MoC, Stage-Gate, NCR, quan hệ thầu phụ) đều lưu một dòng — ai quyết, vai trò gì, theo tham số nào, có ủy quyền không, lý do — **PROPOSED** | FRS PF-07.1 (audit trail) + file 06 §0.2 (mọi chuyển trạng thái ghi log) | 2–8 | 10 | A6 | Mỗi quyết định phê duyệt | CĐT | Quyết định phê duyệt rải rác ở từng thực thể, không truy xuất được ai quyết theo tham số nào khi tham số đổi |
+| N-18 | **[V1.1-MỚI] Duy trì lịch sử phiên bản ngưỡng trong Requirement Register** (`RequirementVersion`): mỗi lần đổi giá trị ngưỡng lưu một phiên bản mới (người đổi, lý do, người phê duyệt, hiệu lực) — tính lại được quyết định cũ theo giá trị đã áp dụng tại thời điểm đó — **PROPOSED** | BRS §7.9 (Requirement Register) + FRS PF-07.4 (lịch sử thay đổi ngưỡng) | 1–8 | 10 | A6 (đề xuất); A1 (phê duyệt) | Mỗi lần đổi ngưỡng | CĐT | Đổi ngưỡng là mất lịch sử, không tính lại được quyết định cũ theo giá trị đã áp dụng |
 
-**Tổng cộng: 56 đầu việc (gốc + v4) + 14 đầu việc mới = 70 đầu việc.**
+**Tổng cộng: 56 đầu việc (gốc + v4) + 18 đầu việc mới = 74 đầu việc.**
 
 ---
 
@@ -178,7 +201,7 @@ Mỗi đầu việc mới dưới đây đều có căn cứ rõ ràng từ IOGP
 
 **Cách đọc:** mỗi dòng là một đầu việc. **Phân hệ chính** = phân hệ sở hữu đầu việc (màn hình chính, dữ liệu chính). **Phân hệ hỗ trợ** = phân hệ khác có dữ liệu hoặc màn hình liên quan. **Vai trò chính** = người chịu trách nhiệm chính (R/A theo RACI v4-review §6 — chủ đầu tư giữ A ở assurance, EPC giữ R ở thi hành). **Vai trò hỗ trợ** = người tham gia (C/I). Ký hiệu trong cột "Ma trận rút gọn" ở §14.2: ● = phân hệ chính, ○ = phân hệ hỗ trợ.
 
-### 14.1. Ma trận đầy đủ (70 đầu việc)
+### 14.1. Ma trận đầy đủ (74 đầu việc)
 
 | Mã | Phân hệ chính | Phân hệ hỗ trợ | Vai trò chính | Vai trò hỗ trợ |
 |---|---|---|---|---|
@@ -252,6 +275,10 @@ Mỗi đầu việc mới dưới đây đều có căn cứ rõ ràng từ IOGP
 | N-12 | 7 | 11 | A6 | A10, EPC |
 | N-13 | 7 | 8 | A6 | A2, EPC |
 | N-14 | 1 | 11 | A1 | Lãnh đạo EPC |
+| N-15 | 9 | 4, 5 | A9 | EPC (phân công), B1/B2/B3 (kiểm tra mẫu) |
+| N-16 | 9 | 11 | A10 | EPC/NTP (nhập giờ), A6 (đối chiếu) |
+| N-17 | 10 | 1 | A6 | A1 (phê duyệt), A10 (dữ liệu) |
+| N-18 | 10 | 3 | A6 | A1 (phê duyệt ngưỡng) |
 
 ### 14.2. Ma trận rút gọn — số đầu việc theo phân hệ (đếm theo phân hệ chính)
 
@@ -260,20 +287,20 @@ Mỗi đầu việc mới dưới đây đều có căn cứ rõ ràng từ IOGP
 | 1 — Executive Command Center | 7 | 1.3, 2.5, 4.7, 6.3, 12.1, 12.2, N-14 |
 | 2 — Digital Passport 360° | 1 (+ hỗ trợ 5) | N-05 (chính); 2.1, 2.2, 2.3, N-01, N-02, N-10 (hỗ trợ) |
 | 3 — Prequalification, Tender & Contract | 7 | 1.1, 1.4, 2.1, N-01, N-02, N-03, N-04 |
-| 4 — Mobilization & Readiness Stage-Gate | 3 | 2.2, 2.3, N-06 (+ 1.4, 8.1, 8.4, N-04, N-09 hỗ trợ) |
+| 4 — Mobilization & Readiness Stage-Gate | 3 | 2.2, 2.3, N-06 (+ 1.4, 8.1, 8.4, N-04, N-09, N-15 hỗ trợ) |
 | 5 — Control of Work, PTW, SIMOPS & Interface | 7 | 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7 |
 | 6 — Critical Risk & Critical Control | 5 | 5.1, 5.2, 5.3, 5.4, N-07 |
 | 7 — Verification, Monitoring, Inspection & Audit | 9 | 1.6, 4.1, 4.2, 4.3, 4.4, 4.5, 12.3, N-12, N-13 |
 | 8 — Incident, NCR, CAPA & Stop Work | 7 | 2.4, 4.6, 6.1, 6.2, 7.4, 11.5, N-08 |
-| 9 — Training, Competency, Manpower & Equipment | 10 | 7.2, 7.3, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4 |
-| 10 — Document Control, Legal & Compliance | 9 | 1.2, 7.1, 10.1, 10.2, 10.3, 11.1, 11.2, 11.3, 11.4 |
+| 9 — Training, Competency, Manpower & Equipment | 12 | 7.2, 7.3, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, N-15, N-16 |
+| 10 — Document Control, Legal & Compliance | 11 | 1.2, 7.1, 10.1, 10.2, 10.3, 11.1, 11.2, 11.3, 11.4, N-17, N-18 |
 | 11 — Performance Scorecard | 1 (+ hỗ trợ 5) | N-11 (chính); 1.3, 12.1, N-03, N-12, N-14 (hỗ trợ) |
 | 12 — MoC, Demobilization & Close-out | 5 | 1.5, 5.2 (cùng PH6), 12.4, N-09, N-10 |
 
 **Đọc bảng trên đúng cách (tránh hiểu lầm):**
 - Phân hệ 2 (Passport) và phân hệ 11 (Scorecard) có ít đầu việc **chính** vì chúng là phân hệ **tổng hợp/hiển thị** — dữ liệu của chúng đến từ các phân hệ khác (Passport tổng hợp lịch sử từ PH3/4/7/8/11/12; Scorecard tổng hợp KPI/NCR/audit/sự cố từ PH7/8/4). Ít đầu việc chính không có nghĩa là ít quan trọng — ngược lại, chúng là nơi ra quyết định (BRS §7.1: performance quyết định thầu sau).
 - Phân hệ 7 (Verification/Monitoring/Audit) và phân hệ 9 (Training) có nhiều đầu việc nhất — đúng bản chất: hiện trường + đào tạo luân chuyển là hai dòng việc liên tục lớn nhất của Ban 12 người.
-- **Đếm kiểm tra:** tổng lượt gán phân hệ chính = 7+1+7+3+7+5+9+7+10+9+1+5 = **71** — chênh 1 so với 70 đầu việc vì **5.2 (PSSR + MOC) được đếm ở cả PH6 và PH12** (PSSR là kiểm soát trọng yếu, MOC là quản lý thay đổi — hai việc trong một mã). Con số chính xác là **70 đầu việc, 71 lượt gán phân hệ chính**. Ghi rõ để không ai nói bảng đếm sai.
+- **Đếm kiểm tra:** tổng lượt gán phân hệ chính = 7+1+7+3+7+5+9+7+12+11+1+5 = **75** — chênh 1 so với 74 đầu việc vì **5.2 (PSSR + MOC) được đếm ở cả PH6 và PH12** (PSSR là kiểm soát trọng yếu, MOC là quản lý thay đổi — hai việc trong một mã). Con số chính xác là **74 đầu việc, 75 lượt gán phân hệ chính**. Ghi rõ để không ai nói bảng đếm sai.
 - Phân hệ 4 (Stage-Gate) chỉ có 4 đầu việc chính nhưng là **cổng khóa cứng** — ít việc, quyền lực lớn (BRS AC-02).
 
 ### 14.3. Ma trận theo vai trò — ai gánh bao nhiêu đầu việc chính
@@ -284,17 +311,17 @@ Mỗi đầu việc mới dưới đây đều có căn cứ rõ ràng từ IOGP
 | A2 | 8 | 2.2, 2.3 (cùng A6), 2.4 (đề xuất), 2.5 (cùng A1), 3.2 (cùng A4), 4.7 (trực), 6.2 (cấp 2), N-10 |
 | A3 | 5 | 5.1, 5.2, 5.3, 5.4, N-09 (cùng A6) |
 | A4 | 5 | 3.1, 3.2, 3.3, 3.6, 3.7 (+ 2.2 hỗ trợ) |
-| A6 | 12 | 1.2, 1.4, 1.5, 1.6, 2.1, 12.3, N-01, N-02, N-03, N-08, N-12, N-13 |
+| A6 | 14 | 1.2, 1.4, 1.5, 1.6, 2.1, 12.3, N-01, N-02, N-03, N-08, N-12, N-13, N-17, N-18 |
 | A7 | 3 | 10.1, 10.2, 10.3 |
 | A8 | 7 | 7.1, 7.2, 7.3, 9.1, 9.2, 9.3, 9.4 |
-| A9 | 5 | 8.1, 8.2, 8.3, N-06, N-07 (cùng A6) |
-| A10 | 3 | 12.1, 12.2, 12.4 (cùng A1) (+ N-08/N-12 hỗ trợ dữ liệu) |
+| A9 | 6 | 8.1, 8.2, 8.3, N-06, N-07 (cùng A6), N-15 |
+| A10 | 4 | 12.1, 12.2, 12.4 (cùng A1), N-16 (+ N-08/N-12 hỗ trợ dữ liệu) |
 | B1/B2/B3 (nhóm) | 7 | 4.1, 4.2, 4.3 (kiểm tra mẫu), 4.4 (kiểm tra), 4.5 (trực), 4.6, 3.4 (kiểm tra mẫu) |
 | SEC | 2 | 11.1, 11.2 |
 | HR (giữ A) | 3 | 11.3, 11.4, 11.5 |
 | EPC (làm chính) | 5 | 3.4, 3.5, 4.3, 4.4, 6.1 (báo cáo) |
 
-**Đọc bảng này cùng workload v4-review (§1.2 BRS):** A6 gánh nhiều đầu việc chính nhất (12) — khớp tải A6 84% sau khi đã tách NCR/CAPA dữ liệu → A10, xác minh khắc phục → B1/B2/B3, điều tra hiện trường → A2, đánh giá năng lực → A9 (v4-review §2.4). Nếu công cụ gán lại các việc đã tách đó cho A6 thì tải A6 vượt trần — **đây là kiểm chứng chéo giữa ma trận này và workload V4: ma trận phải giữ đúng phân công đã tách**. B1/B2/B3 gánh 7 đầu việc chính nhưng là 3 người — khớp tải nhóm ~99% (không còn dư). SEC chỉ 2 đầu việc chính nhưng là vị trí toàn thời gian 91% tải (v4-review §2.10) — vì mỗi đầu việc an ninh là dòng việc liên tục, không phải việc theo đợt.
+**Đọc bảng này cùng workload v4-review (§1.2 BRS):** A6 gánh nhiều đầu việc chính nhất (14) — khớp tải A6 84% sau khi đã tách NCR/CAPA dữ liệu → A10, xác minh khắc phục → B1/B2/B3, điều tra hiện trường → A2, đánh giá năng lực → A9 (v4-review §2.4). Nếu công cụ gán lại các việc đã tách đó cho A6 thì tải A6 vượt trần — **đây là kiểm chứng chéo giữa ma trận này và workload V4: ma trận phải giữ đúng phân công đã tách**. B1/B2/B3 gánh 7 đầu việc chính nhưng là 3 người — khớp tải nhóm ~99% (không còn dư). SEC chỉ 2 đầu việc chính nhưng là vị trí toàn thời gian 91% tải (v4-review §2.10) — vì mỗi đầu việc an ninh là dòng việc liên tục, không phải việc theo đợt. **V1.1:** A6 tăng 12 → 14 (N-17 sổ phê duyệt, N-18 lịch sử ngưỡng); A9 tăng 5 → 6 (N-15 ca kíp/phân công); A10 tăng 3 → 4 (N-16 giờ làm việc) — 3 đầu việc mới này là việc dữ liệu/hồ sơ, không phải việc hiện trường, nên không làm tăng tải nhóm B1/B2/B3.
 
 ---
 
@@ -313,7 +340,10 @@ Mỗi đầu việc mới dưới đây đều có căn cứ rõ ràng từ IOGP
 | N-05 (khai báo thầu phụ) | Không có quy trình khai báo/phê duyệt nhà thầu phụ | **G9** | 2, 3 | Thiết kế đầy đủ; điều khoản hợp đồng chờ đối chiếu CR-GR-HSE-501 |
 | N-06 (nhân sự mới) | Không có quy định riêng về nhân sự mới (<6 tháng) | **G10** | 4, 9 | Thiết kế đầy đủ |
 | N-07 (Life-Saving Rules) | Không có bộ quy tắc sinh mạng tối thiểu (0230 có 23 lỗi nghiêm trọng nhưng là danh mục kỷ luật dài, không phải bộ quy tắc ngắn) | **G11** | 6 | Khung thiết kế; nội dung chờ BRS Q7 |
-| N-12 (KPI bảo đảm) | Không có KPI đo quá trình bảo đảm (0001 §12.2 chỉ có KPI tụt hậu) | **G12** | 7, 11 | Thiết kế đầy đủ; ngưỡng chờ Q6 |
+| N-12 (KPI bảo đảm) | Không có KPI đo quá trình bảo đảm (0001 §12.2 chỉ có KPI tụt hậu) | **G12** | 7, 11 | Thiết kế đầy đủ; ngưỡng theo Q6 (OWNER DECISION V1.1): TRIR 0,18 chỉ là tham số tham chiếu lịch sử, không phải chuẩn ngành/điều kiện loại; KPI hành chính 90–95% (demo); kiểm soát trọng yếu bắt buộc 100%, không áp ngưỡng trung bình 90% |
+| N-15, N-16 (ca kíp/phân công, giờ làm việc) | Không có quản lý ca kíp/phân công theo hợp đồng; không có nguồn giờ làm việc duy nhất theo tuần/hợp đồng (trùng giờ EPC–NTP không đối chiếu được) | **G10** (một phần — quản lý nhân sự huy động ồ ạt) + **G-T8** (BRS — một nguồn dữ liệu thống nhất) | 9 | Thiết kế đầy đủ [V1.1-MỚI] |
+| N-17 (sổ phê duyệt thống nhất) | Quyết định phê duyệt rải rác ở từng thực thể, không có sổ phê duyệt thống nhất để truy vết tham số/ủy quyền | **G-T8** (BRS — một nguồn dữ liệu thống nhất; audit trail PF-07.1) | 10 | Thiết kế đầy đủ [V1.1-MỚI] |
+| N-18 (lịch sử phiên bản ngưỡng) | Requirement Register chỉ giữ giá trị hiện hành, đổi ngưỡng là mất lịch sử | **P4** (BRS §4 — Requirement Register) | 10 | Thiết kế đầy đủ [V1.1-MỚI] |
 | 3.1, 3.3, 3.7 (PTW) | Quy trình PTW chi tiết **0200V thiếu** (viện dẫn nhưng không có trong 59 tài liệu) | 7 tài liệu thiếu — **cao nhất** | 5 | **Một phần:** chỉ theo dõi chỉ số hiệu quả, chưa kiểm chứng chi tiết từng bước cấp phép (BRS §9.2) |
 | 1.6, 4.1, 4.2, 12.3 (kiểm tra/audit) | Quy trình kiểm tra/audit chi tiết **0002V thiếu** | 7 tài liệu thiếu — **cao** | 7 | **Một phần:** kế hoạch audit là tham số chờ Q5/Q6, chưa có mẫu kế hoạch chi tiết đã phê duyệt |
 | 7.1, 10.1 (môi trường) | Kế hoạch Quản lý Môi trường **0003V thiếu** | 7 tài liệu thiếu — trung bình | 10 | **Một phần:** theo dõi ở mức ĐTM/giấy phép + quan trắc |
@@ -328,12 +358,13 @@ Mỗi đầu việc mới dưới đây đều có căn cứ rõ ràng từ IOGP
 
 ## 16. QUYẾT ĐỊNH CÒN CẦN ANH CHỐT LIÊN QUAN FILE NÀY
 
-1. **Danh sách 70 đầu việc trên có thiếu đầu việc nào anh thấy quan trọng không? Có đầu việc nào thừa / không thuộc Ban HSE không?** (Kế thừa câu hỏi của dau-viec — chưa có câu trả lời.)
-2. **14 đầu việc mới N-01…N-14: anh duyệt đầu việc nào, bỏ đầu việc nào?** Mỗi đầu việc bị bỏ thì phân hệ tương ứng mất một phần chức năng (xem cột "nếu không làm" ở §13).
+1. **Danh sách 74 đầu việc trên có thiếu đầu việc nào anh thấy quan trọng không? Có đầu việc nào thừa / không thuộc Ban HSE không?** (Kế thừa câu hỏi của dau-viec — chưa có câu trả lời.)
+2. **18 đầu việc mới N-01…N-18: anh duyệt đầu việc nào, bỏ đầu việc nào?** Mỗi đầu việc bị bỏ thì phân hệ tương ứng mất một phần chức năng (xem cột "nếu không làm" ở §13).
 3. **Ứng phó khẩn cấp không có phân hệ riêng** (xem lưu ý đầu file): giữ nguyên phân bổ hiện tại (7.1→PH10, 7.2→PH9, 7.3→PH9, 7.4→PH8) hay tách thành phân hệ 13 / module con trong PH9?
 4. **Nhóm 11 (an ninh, cộng đồng): giữ SEC ngoài biên chế + HR giữ A như V4-A, hay đưa vào Ban HSE?** (Kế thừa dau-viec + v4-review §13.)
 5. **Đầu việc nào anh muốn chủ đầu tư tự làm mà tài liệu này đang giao cho EPC (hoặc ngược lại)?** Đặc biệt: 3.1/3.3 (PTW — ranh giới A4 kiểm chứng vs EPC cấp), 4.3 (giao thông — EPC làm, CĐT kiểm tra mẫu), 8.1 (đào tạo — EPC giảng dạy, CĐT duyệt + audit).
-6. **Mốc sự cố 24h (0250 §10) vs 4h/5 ngày/20 ngày (0120 §6) và "điều tra 7–14 ngày" (dau-viec nhóm 6) vs 20 ngày (0120):** anh chốt lấy 0120 làm chuẩn như tài liệu này đề xuất (BRS Q12), hay giữ mốc khác?
+6. **Mốc sự cố 24h (0250 §10) vs 4h/5 ngày/20 ngày (0120 §6) và "điều tra 7–14 ngày" (dau-viec nhóm 6) vs 20 ngày (0120): ĐÃ TRẢ LỜI theo OWNER DECISION V1.1 (Q12):** thông báo ngay theo kênh khẩn cấp; 4 giờ cho thông báo ban đầu bằng văn bản với sự cố lớn/tiềm năng cao (tham số demo); 24 giờ cho báo cáo sơ bộ nếu quy trình dự án yêu cầu; tạm thời 5 ngày, cuối cùng 20 ngày, tiến độ hành động 60 ngày (tham chiếu NSRP-0120, cần xác nhận trước vận hành). Phần "điều tra 7–14 ngày vs 20 ngày" — 20 ngày là hạn báo cáo cuối cùng, không phải thời hạn điều tra; thời hạn điều tra theo file 06 (worker file 06).
+7. **[V1.1] Mô hình hợp đồng mới (vòng đời theo hợp đồng, thầu phụ theo hợp đồng, scorecard theo hợp đồng) và từ vựng trạng thái mới** (`ContractRelationship`, `GateItem`, `WorkPackage`, `Task`, `Shift`, `WorkerAssignment`, `WorkHoursRecord`, `RequirementVersion`, `ControlVerificationRecord`, `ApprovalRecord` — file 05 §8 Q-KT8): anh chốt các trạng thái PROPOSED như thiết kế không?
 
 ---
 

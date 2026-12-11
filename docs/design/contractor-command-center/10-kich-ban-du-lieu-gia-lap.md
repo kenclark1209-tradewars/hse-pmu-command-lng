@@ -6,7 +6,7 @@
 | **Trạng thái** | **THIẾT KẾ — CHƯA PHÊ DUYỆT.** Tài liệu thiết kế, không phải số liệu thật. |
 | **Ngày** | 11/12/2026 |
 | **Nhóm** | Quy tắc – Dữ liệu – Kiểm thử |
-| **File dữ liệu đi kèm** | `10-mock-data.json` — các số trong file .md này và file .json **PHẢI khớp nhau** (đã kiểm chứng bằng script: 45 nhà thầu, 3.000 lao động, PTW 85 mở/7 quá hạn, NCR 23 mở/5 Major, 6 sự cố phải ghi nhận YTD, TRIR 0,25, LTIR 0,0833). |
+| **File dữ liệu đi kèm** | `10-mock-data.json` (số tổng hợp) + `10-mock-transactions.json` (bản ghi giao dịch gốc — mới V1.1, Wave 2 Worker F1) — các số trong file .md này và 2 file .json **PHẢI khớp nhau** (đã kiểm chứng bằng script: 45 pháp nhân / 46 hợp đồng, 3.000 lao động, PTW 85 mở/7 quá hạn, NCR 23 mở/5 Major, 6 sự cố phải ghi nhận YTD, TRIR toàn dự án 0,25 / LTIR 0,0833; EPC-02: TRIR 0,34 / LTIR 0,17 / 1.176.471 giờ, Performance Rating C 62,5 — tính lại từ bản ghi gốc: 46/46 phép kiểm PASS, xem §10). |
 
 ## ⚠️ TUYÊN BỐ GIẢ ĐỊNH — ĐỌC TRƯỚC
 
@@ -54,75 +54,141 @@ Mã NTP-01…NTP-40, tên GIẢ ĐỊNH, phân bổ theo khu vực/gói thầu n
 
 ---
 
-## 2. DANH SÁCH 45 NHÀ THẦU (GIẢ ĐỊNH — toàn bộ bảng này là GIẢ ĐỊNH)
+## 2. DANH SÁCH 45 PHÁP NHÂN / 46 HỢP ĐỒNG (GIẢ ĐỊNH — cấu trúc V1.1 theo hợp đồng)
 
-Cột "LĐ" = lao động ở cao điểm (GIẢ ĐỊNH). Cột "Sự cố YTD" = số sự cố phải ghi nhận (FAT+LTI+MTC+RWDC) từ đầu dự án tới 10/12/2026 (GIẢ ĐỊNH). Scorecard "—" = chưa chấm (nhà thầu đang tiền kiểm, chưa vào thi công).
+> **Ghi chú V1.1 — 11/12/2026 (Worker F1).** Bảng phẳng cũ (1 dòng = 1 nhà thầu, gộp vòng đời + tiền kiểm + stage-gate + scorecard vào cùng một hàng) đã LỖI THỜI so với mock V1.1 — Worker A đã flag đúng: từ V1.1, **pháp nhân ≠ hợp đồng** (file 05 P0-01: Contractor chỉ còn là pháp nhân; vòng đời + khu vực + quân số chuyển sang Contract; cây thầu phụ chuyển sang ContractRelationship). Mục này viết lại thành 3 bảng: **2A pháp nhân (45)** — chỉ thuộc tính cấp pháp nhân; **2B hợp đồng (46)** — vòng đời, stage-gate, quân số, PTW/NCR/sự cố, scorecard theo từng hợp đồng; **2C quan hệ thầu phụ (41)** — tóm tắt. Tiền kiểm là verdict của Prequalification theo từng hợp đồng, không phải thuộc tính của pháp nhân. Scorecard chấm theo hợp đồng trước rồi tổng hợp lên pháp nhân (file 09 §3.8). Số liệu chi tiết theo từng hợp đồng xem `10-mock-data.json` → `contracts[]` và bản ghi giao dịch gốc xem `10-mock-transactions.json` (§10).
 
-| Mã | Nhà thầu (GIẢ ĐỊNH) | Gói | Khu | Mode | Vòng đời | Tiền kiểm (điểm) | Stage-gate | LĐ | PTW mở / quá hạn | NCR mở (Major) | Sự cố YTD | Scorecard |
+### 2A. 45 pháp nhân (GIẢ ĐỊNH — toàn bộ bảng này là GIẢ ĐỊNH)
+
+| Mã | Pháp nhân (GIẢ ĐỊNH) | Loại | Số hợp đồng | Do Not Use |
+|---|---|---|---|---|
+| EPC-01 | EPC Cảng & Bến — Liên danh Cảng Nghi Sơn | EPC | 1 | Không |
+| EPC-02 | EPC Bồn chứa LNG & Tái hóa khí — Liên danh Bồn LNG | EPC | 1 | Không |
+| EPC-03 | EPC Nhà máy điện — Liên danh Điện Nghi Sơn | EPC | 1 | Không |
+| EPC-04 | EPC Hạ tầng, Bãi tập kết & Văn phòng | EPC | 1 | Không |
+| EPC-05 | EPC Khu lưu trú & Tiện ích | EPC | 1 | Không |
+| NTP-01 | NTP Giàn giáo & Tiếp cận trên cao | NTP | 1 | Không |
+| NTP-02 | NTP Nâng hạ & Cẩu | NTP | 2 | Không |
+| NTP-03 | NTP Kết cấu thép | NTP | 1 | Không |
+| NTP-04 | NTP Ống & Hàn | NTP | 1 | Không |
+| NTP-05 | NTP Điện & Thiết bị điện | NTP | 1 | Không |
+| NTP-06 | NTP Nạo vét & Thi công biển | NTP | 1 | Không |
+| NTP-07 | NTP Sơn & Cách nhiệt | NTP | 1 | Không |
+| NTP-08 | NTP Bê tông & Cốt thép | NTP | 1 | Không |
+| NTP-09 | NTP Cơ khí & Lắp máy | NTP | 1 | Không |
+| NTP-10 | NTP Vận chuyển nội bộ | NTP | 1 | Không |
+| NTP-11 | NTP PCCC & Thiết bị chữa cháy | NTP | 1 | Không |
+| NTP-12 | NTP Cấp thoát nước & HVAC | NTP | 1 | Không |
+| NTP-13 | NTP Kiểm định không phá hủy (NDT) | NTP | 1 | Không |
+| NTP-14 | NTP Đào đất & Nền móng | NTP | 1 | Không |
+| NTP-15 | NTP Bảo vệ & Kiểm soát ra vào | NTP | 1 | Không |
+| NTP-16 | NTP Vệ sinh công nghiệp | NTP | 1 | Không |
+| NTP-17 | NTP Lắp đặt bồn & Thiết bị áp lực | NTP | 1 | Không |
+| NTP-18 | NTP Lắp đặt đường ống LNG | NTP | 1 | Không |
+| NTP-19 | NTP Thử áp & Thử thủy lực | NTP | 1 | Không |
+| NTP-20 | NTP Tự động hóa & Điều khiển | NTP | 1 | Không |
+| NTP-21 | NTP Cọc & Xử lý nền | NTP | 1 | Không |
+| NTP-22 | NTP San lấp & Mặt bằng | NTP | 1 | Không |
+| NTP-23 | NTP Lặn & Công việc dưới nước | NTP | 1 | Không |
+| NTP-24 | NTP Chụp X-quang & Kiểm tra mối hàn | NTP | 1 | Không |
+| NTP-25 | NTP Cung cấp giàn giáo (cho thuê) | NTP | 1 | Không |
+| NTP-26 | NTP Cung cấp thiết bị nâng (cho thuê) | NTP | 1 | Không |
+| NTP-27 | NTP Xây dựng nhà tạm & Lán trại | NTP | 1 | Không |
+| NTP-28 | NTP Cung ứng suất ăn công trường | NTP | 1 | Không |
+| NTP-29 | NTP Xử lý chất thải | NTP | 1 | Không |
+| NTP-30 | NTP Quan trắc môi trường | NTP | 1 | Không |
+| NTP-31 | NTP Vận chuyển biển & Sà lan | NTP | 1 | CÓ — xem KB-10 |
+| NTP-32 | NTP Lắp đặt thang máy & Thiết bị nâng người | NTP | 1 | Không |
+| NTP-33 | NTP Cây xanh & Cảnh quan | NTP | 1 | Không |
+| NTP-34 | NTP Sơn phủ chống cháy | NTP | 1 | Không |
+| NTP-35 | NTP Lắp đặt hệ thống báo cháy | NTP | 1 | Không |
+| NTP-36 | NTP Tháo dỡ & Hoàn trả mặt bằng | NTP | 1 | Không |
+| NTP-37 | NTP Dọn dẹp & Bàn giao khu vực | NTP | 1 | Không |
+| NTP-38 | NTP Cung cấp bê tông thương phẩm | NTP | 1 | Không |
+| NTP-39 | NTP Cung cấp vật liệu xây dựng | NTP | 1 | Không |
+| NTP-40 | NTP Cung cấp nhiên liệu & Dầu nhờn | NTP | 1 | Không |
+
+NTP-02 giữ 2 hợp đồng (HĐ-NTP-02-2026 cho EPC-02 + HĐ-NTP-02B-2026 cho EPC-03) — cùng một pháp nhân làm thầu phụ cho 2 EPC, đúng mô hình V1.1. Pháp nhân không có vòng đời riêng; vòng đời xem bảng 2B theo từng hợp đồng.
+
+### 2B. 46 hợp đồng (GIẢ ĐỊNH — toàn bộ bảng này là GIẢ ĐỊNH)
+
+Cột "Scorecard" chỉ ghi hạng Performance Rating V1.1 theo từng hợp đồng. **Chỉ EPC-02 đã tính lại theo band V1.1** (C 62,5 — xem §6.1 và file 09 §3.7); 45 hợp đồng còn lại ghi **CHỜ TÍNH LẠI** (điểm V1.0 nội suy tuyến tính đã hết hiệu lực — không ghi vào bảng để tránh đọc nhầm thành số V1.1). Operating Eligibility là đầu ra riêng biệt (file 09 §3.3), không suy ra từ hạng.
+
+| Mã hợp đồng | Pháp nhân | Gói | Khu | Mode | Vòng đời | Stage-gate | LĐ đỉnh | PTW mở / quá hạn | NCR mở (Major) | Sự cố YTD | Performance Rating (V1.1) | Operating Eligibility |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| EPC-01 | EPC Cảng & Bến — Liên danh Cảng Nghi Sơn | EPC-01 | Z1 | Mode 2 | Đang thi công | Đạt (86) | Đủ điều kiện | 420 | 18 / 1 | 3 (1) | 1 | B (82) |
-| EPC-02 | EPC Bồn chứa LNG & Tái hóa khí — Liên danh Bồn LNG | EPC-02 | Z2 | Mode 2 | Đang thi công | Đạt có điều kiện (HSEIP) (74) | Đạt có điều kiện | 560 | 22 / 3 | 6 (2) | 2 | C (84,95) — KHÓA CỨNG |
-| EPC-03 | EPC Nhà máy điện — Liên danh Điện Nghi Sơn | EPC-03 | Z3 | Mode 2 | Đang thi công | Đạt (81) | Đủ điều kiện | 640 | 20 / 2 | 5 (1) | 2 | C (71) |
-| EPC-04 | EPC Hạ tầng, Bãi tập kết & Văn phòng | EPC-04 | Z4 | Mode 2 | Đang thi công | Đạt (88) | Đủ điều kiện | 380 | 12 / 0 | 2 (0) | 0 | B (84) |
-| EPC-05 | EPC Khu lưu trú & Tiện ích | EPC-05 | Z5 | Mode 2 | Đang thi công | Đạt (92) | Đủ điều kiện | 260 | 6 / 0 | 1 (0) | 0 | A (91) |
-| NTP-01 | NTP Giàn giáo & Tiếp cận trên cao | EPC-03 | Z3 | Mode 2 | Đang thi công | Đạt (84) | Đủ điều kiện | 55 | 2 / 0 | 0 (0) | 0 | B (83) |
-| NTP-02 | NTP Nâng hạ & Cẩu | EPC-02 | Z2 | Mode 2 | Đang thi công | Đạt có điều kiện (HSEIP) (72) | Đạt có điều kiện | 50 | 2 / 1 | 2 (0) | 0 | C (68) |
-| NTP-03 | NTP Kết cấu thép | EPC-03 | Z3 | Mode 2 | Đang thi công | Đạt (80) | Đủ điều kiện | 45 | 1 / 0 | 0 (0) | 0 | B (79) |
-| NTP-04 | NTP Ống & Hàn | EPC-02 | Z2 | Mode 2 | Đang thi công | Đạt (78) | Đủ điều kiện | 42 | 0 / 0 | 0 (0) | 0 | B (77) |
-| NTP-05 | NTP Điện & Thiết bị điện | EPC-03 | Z3 | Mode 1 | Đang thi công | Đạt (85) | Đủ điều kiện | 38 | 0 / 0 | 0 (0) | 0 | B (82) |
-| NTP-06 | NTP Nạo vét & Thi công biển | EPC-01 | Z1 | Mode 2 | Đang thi công | Đạt (79) | Đủ điều kiện | 35 | 0 / 0 | 0 (0) | 0 | B (78) |
-| NTP-07 | NTP Sơn & Cách nhiệt | EPC-02 | Z2 | Mode 2 | Đang thi công | Đạt (76) | Đủ điều kiện | 28 | 0 / 0 | 1 (0) | 1 | C (70) |
-| NTP-08 | NTP Bê tông & Cốt thép | EPC-04 | Z4 | Mode 2 | Đang thi công | Đạt (82) | Đủ điều kiện | 26 | 1 / 0 | 0 (0) | 0 | B (80) |
-| NTP-09 | NTP Cơ khí & Lắp máy | EPC-03 | Z3 | Mode 2 | Đang thi công | Đạt (81) | Đủ điều kiện | 25 | 0 / 0 | 0 (0) | 0 | B (81) |
-| NTP-10 | NTP Vận chuyển nội bộ | EPC-04 | Z4 | Mode 2 | Đang thi công | Đạt (77) | Đủ điều kiện | 24 | 0 / 0 | 0 (0) | 0 | C (72) |
-| NTP-11 | NTP PCCC & Thiết bị chữa cháy | EPC-05 | Z5 | Mode 2 | Đang thi công | Đạt (86) | Đủ điều kiện | 22 | 0 / 0 | 0 (0) | 0 | B (84) |
-| NTP-12 | NTP Cấp thoát nước & HVAC | EPC-04 | Z4 | Mode 2 | Đang thi công | Đạt (83) | Đủ điều kiện | 22 | 1 / 0 | 0 (0) | 0 | B (80) |
-| NTP-13 | NTP Kiểm định không phá hủy (NDT) | EPC-02 | Z2 | Mode 2 | Đang thi công | Đạt (88) | Đủ điều kiện | 20 | 0 / 0 | 0 (0) | 0 | A (90) |
-| NTP-14 | NTP Đào đất & Nền móng | EPC-04 | Z4 | Mode 2 | Tạm đình chỉ | Đạt có điều kiện (HSEIP) (70) | Đủ điều kiện | 20 | 0 / 0 | 1 (1) | 0 | C (64) |
-| NTP-15 | NTP Bảo vệ & Kiểm soát ra vào | EPC-04 | Z4 | Mode 2 | Đang thi công | Đạt (80) | Đủ điều kiện | 18 | 0 / 0 | 0 (0) | 0 | B (78) |
-| NTP-16 | NTP Vệ sinh công nghiệp | EPC-05 | Z5 | Mode 2 | Đang thi công | Đạt (79) | Đủ điều kiện | 18 | 0 / 0 | 0 (0) | 0 | B (76) |
-| NTP-17 | NTP Lắp đặt bồn & Thiết bị áp lực | EPC-02 | Z2 | Mode 2 | Đang thi công | Đạt (75) | Đủ điều kiện | 16 | 0 / 0 | 1 (0) | 0 | C (69) |
-| NTP-18 | NTP Lắp đặt đường ống LNG | EPC-02 | Z2 | Mode 2 | Đang thi công | Đạt (83) | Đủ điều kiện | 16 | 0 / 0 | 0 (0) | 0 | B (82) |
-| NTP-19 | NTP Thử áp & Thử thủy lực | EPC-02 | Z2 | Mode 2 | Đang thi công | Đạt (87) | Đủ điều kiện | 15 | 0 / 0 | 0 (0) | 0 | A (89) |
-| NTP-20 | NTP Tự động hóa & Điều khiển | EPC-03 | Z3 | Mode 2 | Đang thi công | Đạt (84) | Đủ điều kiện | 15 | 0 / 0 | 0 (0) | 0 | B (83) |
-| NTP-21 | NTP Cọc & Xử lý nền | EPC-01 | Z1 | Mode 2 | Đang thi công | Đạt (78) | Đủ điều kiện | 14 | 0 / 0 | 0 (0) | 0 | B (77) |
-| NTP-22 | NTP San lấp & Mặt bằng | EPC-04 | Z4 | Mode 2 | Đang thi công | Đạt (76) | Đủ điều kiện | 14 | 0 / 0 | 0 (0) | 0 | C (71) |
-| NTP-23 | NTP Lặn & Công việc dưới nước | EPC-01 | Z1 | Mode 2 | Đang thi công | Đạt có điều kiện (HSEIP) (71) | Đạt có điều kiện | 13 | 0 / 0 | 1 (0) | 0 | C (66) |
-| NTP-24 | NTP Chụp X-quang & Kiểm tra mối hàn | EPC-02 | Z2 | Mode 2 | Đang thi công | Đạt (85) | Đủ điều kiện | 13 | 0 / 0 | 0 (0) | 0 | B (84) |
-| NTP-25 | NTP Cung cấp giàn giáo (cho thuê) | EPC-03 | Z3 | Mode 3 | Đang thi công | Đạt (81) | Đủ điều kiện | 12 | 0 / 0 | 0 (0) | 0 | B (79) |
-| NTP-26 | NTP Cung cấp thiết bị nâng (cho thuê) | EPC-02 | Z2 | Mode 3 | Đang thi công | Đạt (80) | Đủ điều kiện | 12 | 0 / 0 | 0 (0) | 0 | B (78) |
-| NTP-27 | NTP Xây dựng nhà tạm & Lán trại | EPC-05 | Z5 | Mode 2 | Tạm đình chỉ | Hết hạn (76) | Chưa đủ điều kiện | 11 | 0 / 0 | 0 (0) | 0 | C (65) |
-| NTP-28 | NTP Cung ứng suất ăn công trường | EPC-05 | Z5 | Mode 3 | Đang thi công | Đạt (82) | Đủ điều kiện | 11 | 0 / 0 | 0 (0) | 0 | B (81) |
-| NTP-29 | NTP Xử lý chất thải | EPC-04 | Z4 | Mode 2 | Đang thi công | Đạt (79) | Đủ điều kiện | 10 | 0 / 0 | 0 (0) | 0 | B (77) |
-| NTP-30 | NTP Quan trắc môi trường | EPC-04 | Z4 | Mode 2 | Đang thi công | Đạt (86) | Đủ điều kiện | 10 | 0 / 0 | 0 (0) | 0 | A (88) |
-| NTP-31 | NTP Vận chuyển biển & Sà lan | EPC-01 | Z1 | Mode 2 | Đã đóng hợp đồng | Không đạt (58) | Từ chối | 9 | 0 / 0 | 0 (0) | 0 | D (52) — DO NOT USE |
-| NTP-32 | NTP Lắp đặt thang máy & Thiết bị nâng người | EPC-03 | Z3 | Mode 2 | Đang thi công | Đạt (81) | Đủ điều kiện | 9 | 0 / 0 | 0 (0) | 0 | B (80) |
-| NTP-33 | NTP Cây xanh & Cảnh quan | EPC-05 | Z5 | Mode 2 | Đang huy động | Đạt (78) | Chưa đủ điều kiện | 8 | 0 / 0 | 0 (0) | 0 | B (76) |
-| NTP-34 | NTP Sơn phủ chống cháy | EPC-02 | Z2 | Mode 2 | Đang huy động | Đạt (80) | Chưa đủ điều kiện | 8 | 0 / 0 | 0 (0) | 0 | B (79) |
-| NTP-35 | NTP Lắp đặt hệ thống báo cháy | EPC-03 | Z3 | Mode 2 | Đang huy động | Đạt có điều kiện (HSEIP) (73) | Đạt có điều kiện | 7 | 0 / 0 | 0 (0) | 0 | C (70) |
-| NTP-36 | NTP Tháo dỡ & Hoàn trả mặt bằng | EPC-04 | Z4 | Mode 2 | Đang rút quân | Đạt (77) | Đủ điều kiện | 7 | 0 / 0 | 0 (0) | 0 | B (75) |
-| NTP-37 | NTP Dọn dẹp & Bàn giao khu vực | EPC-05 | Z5 | Mode 2 | Đang rút quân | Đạt (79) | Đủ điều kiện | 6 | 0 / 0 | 0 (0) | 0 | B (78) |
-| NTP-38 | NTP Cung cấp bê tông thương phẩm | EPC-04 | Z4 | Mode 3 | Tiền kiểm | Không đạt (55) | Từ chối | 6 | 0 / 0 | 0 (0) | 0 | — (chưa chấm) |
-| NTP-39 | NTP Cung cấp vật liệu xây dựng | EPC-04 | Z4 | Mode 3 | Tiền kiểm | Đạt (82) | Chưa đủ điều kiện | 5 | 0 / 0 | 0 (0) | 0 | — (chưa chấm) |
-| NTP-40 | NTP Cung cấp nhiên liệu & Dầu nhờn | EPC-04 | Z4 | Mode 3 | Tiền kiểm | Đạt (84) | Chưa đủ điều kiện | 5 | 0 / 0 | 0 (0) | 0 | — (chưa chấm) |
+| HĐ-EPC-01-2026 | EPC-01 | EPC-01 | Z1 | Mode 2 | Đang thi công | Đủ điều kiện | 420 | 18 / 1 | 3 (1) | 1 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-EPC-02-2026 | EPC-02 | EPC-02 | Z2 | Mode 2 | Đang thi công | Đạt có điều kiện | 560 | 22 / 3 | 6 (2) | 2 | C (62,5) | Tạm dừng có điều kiện (điện tạm Z2) |
+| HĐ-EPC-03-2026 | EPC-03 | EPC-03 | Z3 | Mode 2 | Đang thi công | Đủ điều kiện | 640 | 20 / 2 | 5 (1) | 2 | CHỜ TÍNH LẠI | Tạm dừng có điều kiện (hàn cắt Z3) |
+| HĐ-EPC-04-2026 | EPC-04 | EPC-04 | Z4 | Mode 2 | Đang thi công | Đủ điều kiện | 380 | 12 / 0 | 2 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-EPC-05-2026 | EPC-05 | EPC-05 | Z5 | Mode 2 | Đang thi công | Đủ điều kiện | 260 | 6 / 0 | 1 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-01-2026 | NTP-01 | EPC-03 | Z3 | Mode 2 | Đang thi công | Đủ điều kiện | 55 | 2 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-02-2026 | NTP-02 | EPC-02 | Z2 | Mode 2 | Đang thi công | Đạt có điều kiện | 38 | 2 / 1 | 2 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-03-2026 | NTP-03 | EPC-03 | Z3 | Mode 2 | Đang thi công | Đủ điều kiện | 45 | 1 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-04-2026 | NTP-04 | EPC-02 | Z2 | Mode 2 | Đang thi công | Đủ điều kiện | 42 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-05-2026 | NTP-05 | EPC-03 | Z3 | Mode 1 | Đang thi công | Đủ điều kiện | 38 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-06-2026 | NTP-06 | EPC-01 | Z1 | Mode 2 | Đang thi công | Đủ điều kiện | 35 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-07-2026 | NTP-07 | EPC-02 | Z2 | Mode 2 | Đang thi công | Đủ điều kiện | 28 | 0 / 0 | 1 (0) | 1 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-08-2026 | NTP-08 | EPC-04 | Z4 | Mode 2 | Đang thi công | Đủ điều kiện | 26 | 1 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-09-2026 | NTP-09 | EPC-03 | Z3 | Mode 2 | Đang thi công | Đủ điều kiện | 25 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-10-2026 | NTP-10 | EPC-04 | Z4 | Mode 2 | Đang thi công | Đủ điều kiện | 24 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-11-2026 | NTP-11 | EPC-05 | Z5 | Mode 2 | Đang thi công | Đủ điều kiện | 22 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-12-2026 | NTP-12 | EPC-04 | Z4 | Mode 2 | Đang thi công | Đủ điều kiện | 22 | 1 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-13-2026 | NTP-13 | EPC-02 | Z2 | Mode 2 | Đang thi công | Đủ điều kiện | 20 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-14-2026 | NTP-14 | EPC-04 | Z4 | Mode 2 | Tạm đình chỉ | Đủ điều kiện | 20 | 0 / 0 | 1 (1) | 0 | CHỜ TÍNH LẠI | Tạm đình chỉ toàn bộ |
+| HĐ-NTP-15-2026 | NTP-15 | EPC-04 | Z4 | Mode 2 | Đang thi công | Đủ điều kiện | 18 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-16-2026 | NTP-16 | EPC-05 | Z5 | Mode 2 | Đang thi công | Đủ điều kiện | 18 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-17-2026 | NTP-17 | EPC-02 | Z2 | Mode 2 | Đang thi công | Đủ điều kiện | 16 | 0 / 0 | 1 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-18-2026 | NTP-18 | EPC-02 | Z2 | Mode 2 | Đang thi công | Đủ điều kiện | 16 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-19-2026 | NTP-19 | EPC-02 | Z2 | Mode 2 | Đang thi công | Đủ điều kiện | 15 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-20-2026 | NTP-20 | EPC-03 | Z3 | Mode 2 | Đang thi công | Đủ điều kiện | 15 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-21-2026 | NTP-21 | EPC-01 | Z1 | Mode 2 | Đang thi công | Đủ điều kiện | 14 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-22-2026 | NTP-22 | EPC-04 | Z4 | Mode 2 | Đang thi công | Đủ điều kiện | 14 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-23-2026 | NTP-23 | EPC-01 | Z1 | Mode 2 | Đang thi công | Đạt có điều kiện | 13 | 0 / 0 | 1 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-24-2026 | NTP-24 | EPC-02 | Z2 | Mode 2 | Đang thi công | Đủ điều kiện | 13 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-25-2026 | NTP-25 | EPC-03 | Z3 | Mode 3 | Đang thi công | Đủ điều kiện | 12 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-26-2026 | NTP-26 | EPC-02 | Z2 | Mode 3 | Đang thi công | Đủ điều kiện | 12 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-27-2026 | NTP-27 | EPC-05 | Z5 | Mode 2 | Đang thi công | Đạt có điều kiện | 11 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-28-2026 | NTP-28 | EPC-05 | Z5 | Mode 3 | Đang thi công | Đủ điều kiện | 11 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-29-2026 | NTP-29 | EPC-04 | Z4 | Mode 2 | Đang thi công | Đủ điều kiện | 10 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-30-2026 | NTP-30 | EPC-04 | Z4 | Mode 2 | Đang thi công | Đủ điều kiện | 10 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-31-2026 | NTP-31 | EPC-01 | Z1 | Mode 2 | Đã đóng hợp đồng | Từ chối | 9 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Không được xét thầu mới |
+| HĐ-NTP-32-2026 | NTP-32 | EPC-03 | Z3 | Mode 2 | Đang thi công | Đủ điều kiện | 9 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-33-2026 | NTP-33 | EPC-05 | Z5 | Mode 2 | Đang huy động | Chưa đủ điều kiện | 8 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-34-2026 | NTP-34 | EPC-02 | Z2 | Mode 2 | Đang huy động | Chưa đủ điều kiện | 8 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-35-2026 | NTP-35 | EPC-03 | Z3 | Mode 2 | Đang huy động | Đạt có điều kiện | 7 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-36-2026 | NTP-36 | EPC-04 | Z4 | Mode 2 | Đang rút quân | Đủ điều kiện | 7 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-37-2026 | NTP-37 | EPC-05 | Z5 | Mode 2 | Đang rút quân | Đủ điều kiện | 6 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-38-2026 | NTP-38 | EPC-04 | Z4 | Mode 3 | Đã trao thầu | Từ chối | 6 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-39-2026 | NTP-39 | EPC-04 | Z4 | Mode 3 | Đã trao thầu | Chưa đủ điều kiện | 5 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-40-2026 | NTP-40 | EPC-04 | Z4 | Mode 3 | Đã trao thầu | Chưa đủ điều kiện | 5 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
+| HĐ-NTP-02B-2026 | NTP-02 | EPC-03 | Z3 | Mode 2 | Đang thi công | Đạt có điều kiện | 12 | 0 / 0 | 0 (0) | 0 | CHỜ TÍNH LẠI | Được phép làm việc |
 
-### 2.1. Tổng hợp từ bảng trên (GIẢ ĐỊNH — đã kiểm chứng bằng script, khớp `10-mock-data.json`)
+**Ghi chú bảng 2B (GIẢ ĐỊNH):**
+- **NTP-27 (HĐ-NTP-27-2026):** tiền kiểm PQ-NTP-27 **Hết hạn**, hợp đồng vẫn **Đang thi công** — theo OWNER DECISION V1.1 **Q-KT7**: hết hạn tiền kiểm chỉ chặn huy động mới + mời thầu mới và yêu cầu tái đánh giá năng lực, **KHÔNG tự động đình chỉ thi công đang diễn ra**. Stage-gate trong mock sau patch là **Đạt có điều kiện** (GATE R1, R9 có điều kiện) — đã chốt ở V1.1 (11/12/2026) dùng từ này; từ 'Chưa đủ điều kiện' trong brief Wave 2 cũ không dùng nữa; hiệu lực Q-KT7 như nhau (xem `10-mock-transactions.json` → `gateAssessments` GATE-HĐ-NTP-27-2026-R1).
+- **NTP-14:** hợp đồng duy nhất **Tạm đình chỉ** (trạng thái trước đình chỉ: Đang thi công) — Operating Eligibility **Tạm đình chỉ toàn bộ**.
+- **NTP-31:** hợp đồng **Đã đóng hợp đồng**, Do Not Use — Operating Eligibility **Không được xét thầu mới** (xem KB-10).
+- **EPC-02:** Performance Rating **C (62,5)** với 4 đầu ra đầy đủ: Critical Control Status 01 CC mất hiệu lực (CC-07) / 04 hiệu lực; Operating Eligibility Tạm dừng có điều kiện (điện tạm Z2, SW-014); Contractual Status Bình thường — Yêu cầu HSEIP (hạng C 1 kỳ). **EPC-03:** Performance Rating **CHỜ TÍNH LẠI**; Critical Control Status 01 CC mất hiệu lực (CC-10) / 01 suy giảm (CC-03) / 01 hiệu lực; Operating Eligibility Tạm dừng có điều kiện (hàn cắt Z3). Nhóm Critical Control Performance của EPC-03 = 0đ (có CC mất hiệu lực) — đã tính được từ `10-mock-transactions.json` (§10, R5 mở rộng).
+
+### 2C. 41 quan hệ thầu phụ theo hợp đồng (tóm tắt, GIẢ ĐỊNH)
+
+40 NTP + 1 quan hệ NTP-02 cho EPC-03 (REL-041). Trạng thái: **Đã phê duyệt 37 / Đang đánh giá 2 / Tạm đình chỉ 1 / Từ chối 1** (khớp `10-mock-data.json` → `contractRelationships`). Chi tiết từng quan hệ (phạm vi, người phê duyệt, ngày) xem file JSON — không liệt kê lại ở đây để bảng không phình.
+
+### 2.1. Tổng hợp (GIẢ ĐỊNH — đã kiểm chứng bằng script, khớp `10-mock-data.json` + `10-mock-transactions.json`)
 
 | Chỉ tiêu | Giá trị (GIẢ ĐỊNH) |
 |---|---|
-| Tổng nhà thầu | 45 (5 EPC + 40 NTP) |
-| Tổng lao động cao điểm | 3.000 (EPC 2.260 + NTP 740) |
-| Vòng đời: Đang thi công / Đang huy động / Tiền kiểm / Đang rút quân / Tạm đình chỉ / Đã đóng hợp đồng | 34 / 3 / 3 / 2 / 2 / 1 |
-| Tiền kiểm: Đạt / Đạt có điều kiện (HSEIP) / Không đạt / Hết hạn | 37 / 5 / 2 / 1 |
-| Stage-gate: Đủ điều kiện / Đạt có điều kiện / Chưa đủ điều kiện / Từ chối | (xem bảng — NTP-38, NTP-31: Từ chối; NTP-27, NTP-33, NTP-34, NTP-39, NTP-40: Chưa đủ điều kiện) |
-| PTW đang mở / quá hạn | 85 / 7 |
+| Tổng pháp nhân / hợp đồng / quan hệ thầu phụ | 45 / 46 / 41 |
+| Tổng lao động cao điểm | 3.000 (EPC 2.260 + NTP 740; tổng qua 46 hợp đồng — NTP-02 tách 38 + 12) |
+| Vòng đời theo hợp đồng: Đang thi công / Đang huy động / Đã trao thầu / Đang rút quân / Tạm đình chỉ / Đã đóng hợp đồng | 36 / 3 / 3 / 2 / 1 (NTP-14) / 1 (NTP-31) |
+| Tiền kiểm (verdict theo hợp đồng): Đạt / Đạt có điều kiện (HSEIP) / Không đạt / Hết hạn | 37 / 5 / 2 / 1 (NTP-27 — Q-KT7, xem ghi chú bảng 2B) |
+| Stage-gate theo hợp đồng: Đủ điều kiện / Đạt có điều kiện / Chưa đủ điều kiện / Từ chối | 34 / 6 / 4 / 2 |
+| PTW đang mở / quá hạn | 85 / 7 (đủ quần thể trong `10-mock-transactions.json` → `ptwRecords` — xem §6.6 + §10) |
 | NCR đang mở (Major / Minor / Observation) | 23 (5 / 12 / 6), trong đó quá hạn 4 |
 | Sự cố phải ghi nhận YTD (FAT / LTI / MTC / RWDC) | 6 (0 / 2 / 3 / 1) |
-| Scorecard: A / B / C / D / chưa chấm | 4 / 26 / 11 / 1 / 3 |
+| Performance Rating V1.1 | Đã tính: 1 (EPC-02: C 62,5); CHỜ TÍNH LẠI: 45 |
+| Operating Eligibility | Được phép làm việc 42 / Tạm dừng có điều kiện 2 (EPC-02 điện tạm Z2; EPC-03 hàn cắt Z3) / Tạm đình chỉ toàn bộ 1 (NTP-14) / Không được xét thầu mới 1 (NTP-31) |
 | Do Not Use | 1 (NTP-31) — xem kịch bản KB-10 |
-| Tạm đình chỉ | 1 (NTP-14) |
-
----
+| Tạm đình chỉ | 1 (NTP-14) — NTP-27 KHÔNG còn tạm đình chỉ (Q-KT7, xem ghi chú bảng 2B) |
 
 ## 3. BAN HSSE 12 NGƯỜI (V4-A) — DANH SÁCH GIẢ ĐỊNH
 
@@ -151,6 +217,8 @@ Trừ A1, mọi tên dưới đây là GIẢ ĐỊNH (chỉ dùng để chạy t
 **Không liệt kê đủ 3.000 người.** Dưới đây là 12 lao động mẫu đại diện (GIẢ ĐỊNH) + số liệu tổng hợp toàn dự án (GIẢ ĐỊNH). Chi tiết đầy đủ trong `10-mock-data.json` → `workersSample` và `workforceTotals`.
 
 ### 4.1. Số liệu tổng hợp (GIẢ ĐỊNH)
+
+Giờ làm việc theo từng hợp đồng (YTD, GIẢ ĐỊNH — EPC-02: 1.176.471 giờ) xem `10-mock-transactions.json` → `contractHoursYTD` + `workHoursRecords` (mẫu ngày-làm có trọng số, cộng lại đúng tổng — xem §10).
 
 | Chỉ tiêu | Giá trị (GIẢ ĐỊNH) |
 |---|---|
@@ -184,24 +252,24 @@ Trừ A1, mọi tên dưới đây là GIẢ ĐỊNH (chỉ dùng để chạy t
 
 ## 5. CRITICALCONTROL — MẪU TRẠNG THÁI HIỆU LỰC (GIẢ ĐỊNH)
 
-12 kiểm soát trọng yếu mẫu (chi tiết trong `10-mock-data.json` → `criticalControls`). **Ít nhất 1 trường hợp mất hiệu lực (CC-07) để thử quy tắc chặn cứng G-1.**
+12 kiểm soát trọng yếu mẫu (chi tiết trong `10-mock-data.json` → `criticalControls`; lịch sử từng lần kiểm chứng xem `10-mock-transactions.json` → `controlVerificationRecords`). **2 trường hợp mất hiệu lực (CC-07, CC-10) + 1 suy giảm (CC-03).** Trạng thái theo state machine 6 trạng thái V1.1 (file 09 §3.5, Q-KT5); cơ chế khóa hạng G-1/G-2/G-3 **đã xóa ở V1.1** — CC mất hiệu lực tác động qua đầu ra Critical Control Status + Operating Eligibility (dừng việc theo phạm vi), không qua khóa hạng.
 
 | Mã | Kiểm soát trọng yếu (GIẢ ĐỊNH) | Nhà thầu | Khu | Trạng thái | Xác minh lần cuối (GIẢ ĐỊNH) |
 |---|---|---|---|---|---|
 | CC-01 | Cô lập năng lượng (LOTO) — thử áp Z2 | EPC-02 | Z2 | Hiệu lực | 09/12 — B1 |
 | CC-02 | Giám sát không gian hạn chế (standby man + đo khí) | EPC-02 | Z2 | Hiệu lực | 10/12 — B1 |
-| CC-03 | Hệ thống chống rơi — làm việc trên cao Z3 | EPC-03 | Z3 | Hiệu lực | 08/12 — B2 |
+| CC-03 | Hệ thống chống rơi — làm việc trên cao Z3 | EPC-03 | Z3 | **Suy giảm** | 10/12 — B2: 1/2 dây cứu sinh dự phòng mòn — chức năng chính vẫn đạt, biện pháp bù trừ (dây thay thế đã xác minh) đang hiệu lực; tối đa 7 ngày, A6 xác nhận |
 | CC-04 | Kế hoạch nâng hạ — cẩu lớn 250T Z2 | NTP-02 | Z2 | Hiệu lực | 07/12 — B1 |
 | CC-05 | Kiểm soát nhiệt độ thấp (lạnh sâu) — bồn LNG | EPC-02 | Z2 | Hiệu lực | 09/12 — A3 |
 | CC-06 | Hệ thống PCCC cố định — khu bồn chứa | EPC-02 | Z2 | Hiệu lực | 05/12 — A8 |
 | **CC-07** | **Cô lập năng lượng (LOTO) — hệ thống điện tạm Z2 (tủ điện chính)** | **EPC-02** | **Z2** | **MẤT HIỆU LỰC** | **10/12 — B1: 2/5 khóa LOTO không có thẻ, 1 mạch chưa cô lập nhưng đã cấp PTW điện** |
 | CC-08 | Rào chắn sinh mạng — mép sàn Z3 | EPC-03 | Z3 | Hiệu lực | 10/12 — B2 |
 | CC-09 | Kiểm soát giao thông nội bộ — giao lộ Z2/Z3 | EPC-04 | Z4 | Hiệu lực | 06/12 — B2 |
-| CC-10 | Giám sát khí dễ cháy — khu vực hàn cắt Z3 | EPC-03 | Z3 | Suy giảm (cần theo dõi) | 09/12 — B2: 1 máy đo khí hết hạn hiệu chuẩn 02/12 |
+| CC-10 | Giám sát khí dễ cháy — khu vực hàn cắt Z3 | EPC-03 | Z3 | **MẤT HIỆU LỰC** | 09/12 — B2: 1 máy đo khí hết hạn hiệu chuẩn 02/12 — không chứng minh được chức năng → Mất hiệu lực (V1.1 P0-05, file 09 §3.5); **dừng ngay hàn cắt Z3** |
 | CC-11 | Ứng phó tràn đổ — cảng Z1 | EPC-01 | Z1 | Hiệu lực | 04/12 — B3 |
 | CC-12 | Kiểm soát ra vào — cổng chính Z4 | NTP-15 | Z4 | Hiệu lực | 10/12 — SEC |
 
-**Hệ quả thiết kế (GIẢ ĐỊNH):** CC-07 mất hiệu lực → Scorecard EPC-02 bị khóa cứng ở hạng tối đa C (dù điểm tổng 84,95 → hạng B theo điểm). Xem `09-kpi-scorecard-canh-bao.md` §3.3 ví dụ số.
+**Hệ quả thiết kế (GIẢ ĐỊNH, V1.1):** CC-07 mất hiệu lực → EPC-02: Critical Control Status ghi '01 CC mất hiệu lực', Operating Eligibility **Tạm dừng có điều kiện (điện tạm Z2, SW-014)**, nhóm Critical Control Performance **0đ** (band D — có CC mất hiệu lực → 0đ, file 09 §3.2), điểm tổng Performance Rating **62,5 → hạng C** (tính từ band điểm, không bị khóa — xem file 09 §3.7 và §10 phép tính lại R5/R7). CC-10 mất hiệu lực → EPC-03: Operating Eligibility **Tạm dừng có điều kiện (hàn cắt Z3)**, nhóm Critical Control Performance **0đ**; Performance Rating EPC-03 CHỜ TÍNH LẠI. CC-03 suy giảm (A6 xác nhận, tối đa 7 ngày) → làm việc tiếp chỉ trong vùng dây cứu sinh đạt + B2 kiểm tra đầu ca; suy giảm KHÔNG phải ngoại lệ cho điều kiện an toàn bắt buộc (file 09 §3.5).
 
 ---
 
@@ -224,7 +292,11 @@ Chi tiết đầy đủ trong `10-mock-data.json`. Tóm tắt dưới đây (t�
 
 **KPI toàn dự án từ mẫu này (GIẢ ĐỊNH):** FAT 0, LTI 2, MTC 3, RWDC 1 → TRIR = 6×200.000/4.800.000 = **0,25** (vượt mục tiêu đề xuất 0,18 — cố ý để thử cờ đỏ); LTIR = 2×200.000/4.800.000 = **0,0833**. Sơ cứu YTD 58 ca, tháng 14 ca. Tai nạn giao thông YTD 3 vụ. Khiếu nại YTD 6 vụ.
 
-### 6.2. NCR — 12 mẫu chi tiết, tổng mở 23 (Major 5 / Minor 12 / Observation 6), quá hạn 4
+**KPI riêng EPC-02 (GIẢ ĐỊNH, V1.1 — tính lại từ bản ghi gốc trong `10-mock-transactions.json`, xem §10 R1/R2):** 2 ca recordable (1 LTI INC-021 + 1 MTC INC-034) trên **1.176.471 giờ** → TRIR = 2×200.000/1.176.471 = **0,34**; LTIR = 1×200.000/1.176.471 = **0,17** (file 09 §3.7 — hiển thị riêng cùng mẫu số giờ, không chấm vào hạng). **EPC-03:** nhóm Critical Control Performance = 0đ (CC-10 mất hiệu lực); Performance Rating CHỜ TÍNH LẠI.
+
+### 6.2. NCR — 12 mẫu chi tiết + 12 bản ghi bổ sung = đủ quần thể mở 23 (Major 5 / Minor 12 / Observation 6), quá hạn 4
+
+Đủ quần thể 23 NCR mở xem `10-mock-transactions.json` → `ncrOpenRecords` (11 mẫu cũ + 12 bản ghi NCR-TX-101…112). Quy tắc đếm quá hạn dùng trong file giao dịch: status ∈ {Mở, Đang khắc phục, Quá hạn} VÀ dueDate < 11/12/2026 → 4 ca (NCR-112, NCR-121, NCR-119, NCR-111). **Lưu ý:** NCR-098 (due 05/12, status Chờ xác minh — đã khắc phục xong, chờ xác minh) KHÔNG tính quá hạn theo quy tắc này; quy tắc chỉ-ngày sẽ cho 5 — test worker kiểm chứng theo quy tắc trạng thái + ngày đã ghi rõ (xem §10 R4).
 
 | Mã | Nhà thầu | Mức | Trạng thái | Mở / Hạn (GIẢ ĐỊNH) | Quá hạn |
 |---|---|---|---|---|---|
@@ -270,7 +342,7 @@ Chi tiết đầy đủ trong `10-mock-data.json`. Tóm tắt dưới đây (t�
 
 ### 6.6. PTW — 10 mẫu (tổng mở 85, quá hạn 7 — khớp bảng §2)
 
-7 PTW quá hạn: PTW-1043, 1044, 1045, 1046, 1047, 1048, 1049 (chi tiết trong JSON). PTW-1050 ở trạng thái Dự thảo với SWMS chưa phê duyệt — **hệ thống phải chặn cấp** (xem kịch bản KB-05 và test TC-3.1).
+7 PTW quá hạn: PTW-1043, 1044, 1045, 1046, 1047, 1048 (6 bản ghi mẫu trong JSON) + **PTW-TX-017 (EPC-02)** — đủ quần thể 85 PTW mở xem `10-mock-transactions.json` → `ptwRecords`, phân bổ đúng theo từng hợp đồng (§2B). **Đã sửa ở V1.1 (11/12/2026):** PTW-1049 trong `10-mock-data.json` đã đổi từ Quá hạn sang Đang thực hiện — EPC-03 chỉ có 2 PTW quá hạn (PTW-1043, PTW-1047), EPC-02 có 3 (PTW-1044, PTW-1048 + PTW-TX-017); PTW-TX-040 (EPC-03, Đang thực hiện) không phải PTW quá hạn. PTW-1050 ở trạng thái Dự thảo với SWMS chưa phê duyệt — **hệ thống phải chặn cấp** (xem kịch bản KB-05 và test TC-3.1).
 
 ### 6.7. Document / Requirement — mẫu có ngày hiệu lực + phiên bản
 
@@ -278,7 +350,7 @@ Chi tiết đầy đủ trong `10-mock-data.json`. Tóm tắt dưới đây (t�
 |---|---|---|---|---|---|
 | DOC-001 | EPC-02 | HSE Plan Rev.3 | 3.0 | 01/08/2026 – 31/07/2027 | Đã phê duyệt |
 | DOC-002 | EPC-02 | Bảo hiểm bồi thường lao động + bên thứ ba | 1.0 | 01/08/2026 – **31/12/2026** | Đã phê duyệt — **sắp hết hạn (cảnh báo T-30)** |
-| DOC-003 | NTP-27 | HSE Plan Rev.1 | 1.0 | 01/06/2026 – **30/11/2026** | **Hết hạn** — tiền kiểm hết hạn |
+| DOC-003 | NTP-27 | HSE Plan Rev.1 | 1.0 | 01/06/2026 – **30/11/2026** | **Hết hạn** — tiền kiểm hết hạn (Q-KT7: hợp đồng vẫn Đang thi công, chỉ chặn huy động/mời thầu mới) |
 | DOC-004 | EPC-03 | SWMS lắp đặt kết cấu thép Z3 Rev.5 | 5.0 | 01/11/2026 – 01/05/2027 | Đã phê duyệt |
 | DOC-005 | EPC-01 | Giấy phép môi trường — thi công cảng | 1.0 | 15/07/2026 – 14/07/2027 | Đã phê duyệt |
 | DOC-006 | EPC-02 | Bridging Document CĐT–EPC-02 Rev.2 | 2.0 | 15/08/2026 – 14/08/2027 | Đã phê duyệt |
@@ -329,8 +401,8 @@ Mỗi kịch bản: bối cảnh → dữ liệu đầu vào (trích JSON) → c
 
 ### KB-04 — Thi công: PTW quá hạn leo thang (7 PTW quá hạn)
 
-- **Bối cảnh:** cuối ngày 10/12, 7 PTW quá hạn (PTW-1043…1049).
-- **Dữ liệu đầu vào:** `ptws` (7 quá hạn) + `ptwTotals` (85 mở / 7 quá hạn = 8,2% > ngưỡng tham số 5%).
+- **Bối cảnh:** cuối ngày 10/12, 7 PTW quá hạn (PTW-1043, 1044, 1045, 1046, 1047, 1048 + PTW-TX-017 — xem §6.6; PTW-1049 đã sửa ở V1.1 (11/12/2026): Đang thực hiện, không tính).
+- **Dữ liệu đầu vào:** `ptwRecords` trong `10-mock-transactions.json` (85 mở / 7 quá hạn = 8,2% > ngưỡng tham số 5%) + `ptwTotals` trong `10-mock-data.json`.
 - **Các bước:** (1) hệ thống tự động cờ đỏ 7 PTW + cảnh báo trưởng khu vực + A4; (2) quá 24h chưa đóng → leo thang A2; (3) A4 rà soát hệ thống PTW (không phải đi ký từng giấy phép thay EPC).
 - **Kết quả kỳ vọng:** % PTW quá hạn 8,2% vượt `NGUONG_PTW_QUA_HAN_PCT` [5% — PROPOSED] → cảnh báo cấp dự án; từng PTW quá hạn có người nhận + thời gian leo thang rõ ràng (quy tắc R-04).
 
@@ -353,7 +425,7 @@ Mỗi kịch bản: bối cảnh → dữ liệu đầu vào (trích JSON) → c
 - **Bối cảnh:** SW-014 (EPC-02, LOTO điện tạm, liên quan CC-07/NCR-118) đang dừng.
 - **Dữ liệu đầu vào:** `stopWorks[SW-014]`: status Đang dừng, issuedBy B1.
 - **Các bước:** (1) EPC-02 khắc phục LOTO + nộp bằng chứng; (2) B1 xác minh hiện trường; (3) A2 gỡ dừng việc; (4) thử: nhân viên EPC-02 tự bấm gỡ → hệ thống chặn.
-- **Kết quả kỳ vọng:** chỉ A2/A1 (theo RACI file 09 §5) gỡ được; người không có quyền bấm gỡ bị chặn + ghi `AuditTrailEntry`; công việc chỉ được làm lại sau khi CC-07 được xác minh lại thành `Hiệu lực` (gỡ chặn cứng G-1 đồng thời). (Test chi tiết: TC-5.x.)
+- **Kết quả kỳ vọng:** chỉ A2/A1 (theo RACI file 09 §5) gỡ được; người không có quyền bấm gỡ bị chặn + ghi `AuditTrailEntry`; công việc chỉ được làm lại sau khi CC-07 được xác minh lại thành `Có hiệu lực` (T-10 → T-11 + A6 xác nhận) và Operating Eligibility khôi phục đồng thời. Cơ chế khóa hạng G-1 đã xóa ở V1.1 — không dùng từ 'gỡ chặn cứng G-1' nữa. (Test chi tiết: TC-5.x.)
 
 ### KB-08 — MoC chưa phê duyệt thì không được áp dụng (MOC-009, MOC-011)
 
@@ -364,8 +436,8 @@ Mỗi kịch bản: bối cảnh → dữ liệu đầu vào (trích JSON) → c
 
 ### KB-09 — Đánh giá cuối hợp đồng + nâng/hạ hạng (EPC-05 vs EPC-03)
 
-- **Bối cảnh:** cuối kỳ đánh giá tháng T18: EPC-05 hạng A (91 điểm), EPC-03 hạng C (71 điểm) kỳ thứ 2 liên tiếp.
-- **Dữ liệu đầu vào:** `contractors` EPC-05 (A, 91), EPC-03 (C, 71); lịch sử hạng kỳ trước (GIẢ ĐỊNH: EPC-03 kỳ T17 cũng hạng C; EPC-05 kỳ T17 hạng A).
+- **Bối cảnh:** cuối kỳ đánh giá tháng T18 — LƯU Ý V1.1: hạng A (91 điểm) của EPC-05 và hạng C (71 điểm) của EPC-03 là **điểm V1.0 nội suy tuyến tính, đã hết hiệu lực**; Performance Rating V1.1 của cả hai đang **CHỜ TÍNH LẠI** (chỉ EPC-02 đã có điểm V1.1: C 62,5). Kịch bản này chạy khi có điểm V1.1 mới; dưới đây giữ nguyên khung bước/kết quả kỳ vọng để test worker dùng lại.
+- **Dữ liệu đầu vào (khi có điểm V1.1):** `contracts[].scorecard.performanceRating` EPC-05, EPC-03 + `scorecardInputsEPC02`-tương tự cho từng nhà thầu (mẫu tính lại xem §10 R7); lịch sử hạng kỳ trước (GIẢ ĐỊNH: EPC-03 kỳ T17 cũng hạng C; EPC-05 kỳ T17 hạng A — theo thang V1.0 cũ, cần đối chiếu lại khi có điểm V1.1).
 - **Các bước:** (1) A6 chốt scorecard tháng; (2) hệ thống áp quy tắc 2 kỳ liên tiếp (§3.4 file 09); (3) họp đánh giá chung với nhà thầu (IOGP 423 Giai đoạn 8).
 - **Kết quả kỳ vọng:** EPC-05 được nâng hạng năng lực trong hồ sơ tiền kiểm + ưu tiên mời thầu; EPC-03 bị hạ một hạng trong hồ sơ năng lực + phải có HSEIP mới trước kỳ sau; cả hai kết quả lưu vào hồ sơ hiệu quả nhà thầu để tham chiếu lần thầu sau.
 
@@ -382,19 +454,24 @@ Mỗi kịch bản: bối cảnh → dữ liệu đầu vào (trích JSON) → c
 
 | Chỉ tiêu | Trong .md này | Trong `10-mock-data.json` | Khớp? |
 |---|---|---|---|
-| Số nhà thầu | 45 | 45 (`contractors`) | ✓ |
+| Số pháp nhân / hợp đồng | 45 / 46 | 45 (`contractors`) / 46 (`contracts`) | ✓ |
 | Lao động cao điểm | 3.000 | 3.000 (tổng `headcountPeak`) | ✓ |
 | PTW mở / quá hạn | 85 / 7 | 85 / 7 (`ptwTotals`) | ✓ |
 | NCR mở (Major/Minor/Obs) | 23 (5/12/6) | 23 (5/12/6) (`ncrTotals`) | ✓ |
 | Sự cố YTD (FAT/LTI/MTC/RWDC) | 6 (0/2/3/1) | 6 (0/2/3/1) (`incidentTotals`) | ✓ |
 | TRIR / LTIR | 0,25 / 0,0833 | 0,25 / 0,0833 (`kpis.lagging`) | ✓ |
-| CriticalControl mất hiệu lực | CC-07 (EPC-02) | CC-07 (`criticalControls`) | ✓ |
-| Scorecard EPC-02 | C (88) — khóa cứng | C, 88, hardGateLocked=true | ✓ |
+| CriticalControl mất hiệu lực / suy giảm | CC-07 (EPC-02) + CC-10 (EPC-03) Mất hiệu lực; CC-03 Suy giảm | CC-07, CC-10 Mất hiệu lực; CC-03 Suy giảm (`criticalControls`) | ✓ |
+| PTW quá hạn thứ 7 | PTW-TX-017 (EPC-02) trong `10-mock-transactions.json` | PTW-1049 đã sửa: Đang thực hiện (EPC-03 chỉ có 2 PTW quá hạn) | ✓ đã sửa ở V1.1 (11/12/2026) (xem §6.6) |
+| Bộ dữ liệu giao dịch | `10-mock-transactions.json`: 902 bản ghi giao dịch gốc (856 có id nghiệp vụ — xem §10) | — (file mới, không có trong mock cũ) | ✓ — tính lại R1–R7 + W1: 46/46 PASS |
+| Scorecard EPC-02 (V1.1, 4 đầu ra) | C (62,5) — 0/100/75/75/100, không khóa hạng | C, 62,5, groupScores 0/100/75/75/100, `hardGateLocked` đã xóa | ✓ |
+| Performance Rating EPC-03 | CHỜ TÍNH LẠI | CHỜ TÍNH LẠI, score null | ✓ |
+| Operating Eligibility EPC-02 / EPC-03 | Tạm dừng có điều kiện (điện tạm Z2 / hàn cắt Z3) | Như vậy (scope: điện tạm Z2 — SW-014 / hàn cắt Z3) | ✓ |
+| NTP-27 (Q-KT7) | Tiền kiểm Hết hạn, hợp đồng Đang thi công, stage-gate Đạt có điều kiện | Như vậy (PQ-NTP-27 Hết hạn; HĐ-NTP-27-2026 Đang thi công; stageGate Đạt có điều kiện) | ✓ — lưu ý brief Wave 2 ghi 'Chưa đủ điều kiện', xem ghi chú §2B |
 | Do Not Use | NTP-31 | NTP-31 (`doNotUse`=true) | ✓ |
-| Tạm đình chỉ | NTP-14 | NTP-14 (`suspended`=true) | ✓ |
+| Tạm đình chỉ | NTP-14 (HĐ-NTP-14-2026, trạng thái trước đình chỉ: Đang thi công) | NTP-14 (`contracts[].lifecycleState` = Tạm đình chỉ) | ✓ |
 | Ban HSSE | 12 người V4-A + SEC | 13 mục (`hsseTeam`) | ✓ |
 
-**Lưu ý về số liệu mẫu vs số liệu tổng:** một số thực thể chỉ liệt kê mẫu chi tiết (12 lao động, 10 PTW, 12 NCR, 8 sự cố, 5 CAPA, 2 Stop Work, 5 MoC, 7 Document) trong khi số tổng là toàn dự án (3.000 lao động, 85 PTW, 23 NCR…). Đây là thiết kế có chủ ý — ghi rõ trong từng mục — không phải thiếu dữ liệu. Nhóm wireframe/kiến trúc dùng mẫu chi tiết để vẽ luồng, dùng số tổng để vẽ dashboard.
+**Lưu ý về số liệu mẫu vs số liệu tổng:** một số thực thể chỉ liệt kê mẫu chi tiết (12 lao động, 8 sự cố, 5 CAPA, 2 Stop Work, 5 MoC, 7 Document) trong khi số tổng là toàn dự án (3.000 lao động, 85 PTW, 23 NCR…). Riêng **PTW mở (85) và NCR mở (23) đã là đủ quần thể** trong `10-mock-transactions.json` (§10) — không còn là mẫu. Đây là thiết kế có chủ ý — ghi rõ trong từng mục — không phải thiếu dữ liệu. Nhóm wireframe/kiến trúc dùng mẫu chi tiết để vẽ luồng, dùng số tổng để vẽ dashboard.
 
 ---
 
@@ -409,4 +486,96 @@ Mỗi kịch bản: bối cảnh → dữ liệu đầu vào (trích JSON) → c
 
 ---
 
-*Hết file 10. File đi kèm: `10-mock-data.json`, `09-kpi-scorecard-canh-bao.md`, `11-test-nghiep-vu-e2e.md`.*
+## 10. BỘ DỮ LIỆU GIAO DỊCH GỐC — `10-mock-transactions.json` (MỚI V1.1, Wave 2 Worker F1)
+
+> **Ghi chú V1.1 — 11/12/2026.** `10-mock-data.json` chỉ giữ **số tổng hợp** (PTW 85 mở, NCR 23 mở, TRIR 0,25…) + vài chục bản ghi mẫu — không đủ để tính lại KPI từ dữ liệu gốc. File này bổ sung **bản ghi giao dịch gốc** ở quy mô đầy đủ: cộng/trừ trực tiếp từ các bản ghi trong file này phải ra đúng số tổng hợp trong `10-mock-data.json` (đã kiểm chứng bằng script: **46/46 phép kiểm PASS**, xem §10.3). Toàn bộ số liệu **GIẢ ĐỊNH**; không tên thật, không CCCD/hộ chiếu thật (Worker chỉ có `nationalIdHmac` giữ chỗ `HMAC-GIA-DINH:<id>` — không phải HMAC thật, theo Q-KT6). Người thực hiện ghi bằng **mã vai trò** (A1/A2/B1/B2/A6/A9/A10/SEC…), không tên thật.
+
+### 10.1. Cấu trúc file — 902 bản ghi (856 có id nghiệp vụ), 423 KB (< 500 KB)
+
+| Mảng trong JSON | Số bản ghi | Khóa chính / khóa ngoại | Dùng để tính |
+|---|---|---|---|
+| `contractHoursYTD` | 46 (1/hợp đồng) | `contractId` → `contracts[].id` | Tổng giờ YTD theo hợp đồng (EPC-02: 1.176.471 giờ) |
+| `workers` | 118 (12 mẫu cũ + 106 mẫu TX) | `id` (W-…); `contractId` → hợp đồng | Hồ sơ lao động mẫu; FK cho giờ/đào tạo |
+| `workHoursRecords` | 370 (368 mẫu + 2 vụ trùng DUP-001) | `workerId` → Worker; `contractId` → Contract | Tổng giờ (mẫu số TRIR/LTIR) |
+| `incidents` | 14 (8 mẫu cũ + 6 sơ cứu mẫu) | `contractId` → Contract | Đếm ca recordable (6), LTI (2), near miss mẫu |
+| `ptwRecords` | 85 (đủ quần thể mở) | `contractId` → Contract | PTW mở 85 / quá hạn 7, theo hợp đồng/khu vực |
+| `ptwNonOpenSamples` / `ptwClosedSamples` | 1 (PTW-1050 Dự thảo) / 3 (EPC-02 đã đóng) | `contractId` → Contract | KB-05 (chặn cấp khi SWMS chưa duyệt) / % PTW tuân thủ EPC-02 |
+| `controlVerificationRecords` | 17 | `criticalControlId` → CC-01…CC-12 | Lịch sử kiểm chứng CC-07/CC-10/CC-03 + 9 CC còn lại |
+| `criticalControlStatusSnapshot` | 12 (1/CC) | `contractId` → Contract | Trạng thái CC tại snapshot (CC-07 + CC-10 Mất hiệu lực; CC-03 Suy giảm) |
+| `ncrOpenRecords` | 23 (đủ quần thể mở) | `contractId` → Contract | NCR mở 23 (5 Major / 12 Minor / 6 Obs), quá hạn 4 |
+| `ncrClosedRecordsEPC02` | 20 | `contractId` = HĐ-EPC-02-2026 | % NCR đóng đúng hạn EPC-02 (17/20 = 85%) |
+| `capaRecords` | 14 (5 mẫu cũ + 9 TX) | `linkedTo` → NCR/Incident | Hiệu quả khắc phục (mẫu: 4/6 CAPA đóng đúng hạn) |
+| `verificationChecks` | 45 (25 Verification EPC-02 + 10 Monitoring + 10 START) | `contractId` → Contract | % Verification EPC-02 (23/25 = 92%); mẫu Monitoring/START |
+| `jsaAssessments` | 10 | `contractId` → Contract | Điểm JSA trung bình mẫu (78,0) |
+| `audits` | 6 | `contractId` → Contract | Audit finding đóng đúng hạn (mẫu: 13/17) |
+| `trainingRecords` | 62 (50 chứng chỉ EPC-02 + 12 mẫu cũ) | `workerId` → Worker | % chứng chỉ còn hiệu lực EPC-02 (47/50 = 94%) |
+| `gateAssessments` / `gateItems` | 4 / 28 | `contractId`; `gateAssessmentId` | R1–R14 cho HĐ-EPC-03-2026 (Đủ điều kiện) + HĐ-NTP-33-2026 (Chưa đủ điều kiện); pointer EPC-02 R2 + NTP-27 R1 |
+| `stopWorkRecords` | 2 (SW-014 đang dừng, SW-011 đã gỡ) | `contractId` → Contract | Chuỗi CC-07 → NCR-118 → SW-014 |
+| `duplicateCases` | 2 (DUP-001, DUP-002) | `contractId` → Contract | Kiểm soát trùng lặp (file 09 §6) |
+| `portalSubmissionSamples` | 20 (W48–W49) | — | p/e/t_r cho mô hình 4 biến (file 12 §7.4) |
+| `scorecardInputsEPC02` + `recomputation` | 1 + 1 (8 phép tính) | `contractId` = HĐ-EPC-02-2026 | Đầu vào 5 nhóm điểm EPC-02 + toàn bộ phép tính lại |
+
+### 10.2. Phương pháp lấy mẫu (ghi rõ để không ai đọc mẫu thành quần thể)
+
+- **Giờ làm việc — mẫu ngày-làm có trọng số (không phải số tổng hợp lưu sẵn):** 8 bản ghi/hợp đồng (2 lao động mẫu × 4 ngày: 01+03/12 tuần W48, 08+09/12 tuần W49), giờ/ngày ∈ {8, 9, 10, 12} (12h = ngày + tăng ca). Mỗi bản ghi nhân với `samplingWeight` = số ngày-làm tương đồng mà nó đại diện; tổng giờ = Σ(`hoursWorked` × `samplingWeight`), giải đúng bằng phương pháp chia dư — cộng lại **chính xác từng giờ** cho từng hợp đồng (EPC-02: 1.176.471; toàn dự án: 4.800.000). Phân bổ giờ YTD: EPC-02 cố định 1.176.471 giờ (suy ra từ TRIR 0,34 với 2 ca — file 09 §3.7 ghi rõ 'không phải số đo'); 45 hợp đồng còn lại phân bổ theo quân số đỉnh (largest-remainder). Tỉ trọng giờ EPC-02 (24,5%) cao hơn tỉ trọng quân số (18,7%) là **GIẢ ĐỊNH** (huy động sớm nhất + tăng ca nhiều nhất).
+- **Đủ quần thể (không lấy mẫu):** PTW mở (85), NCR mở (23), sự cố phải ghi nhận (6), lịch sử kiểm chứng CC-07/CC-10/CC-03 — đếm trực tiếp ra số tổng hợp.
+- **Mẫu đại diện (ghi rõ mẫu số, không cộng ra tổng dự án):** sơ cứu 6/58 ca, near miss 2/47 vụ, monitoring 10, START 10, JSA 10, audit 6, hồ sơ portal 20 giao dịch, chứng chỉ EPC-02 50/50 (đủ quần thể mẫu để tính 94%), NCR đã đóng EPC-02 20 bản ghi (đủ để tính 85%).
+- **Giới hạn mẫu (không giấu):** 1 ngày-làm mẫu đại diện cho ~15.000 ngày-làm ở EPC-02 — mẫu chỉ đủ kiểm thử **công thức** cộng/trừ và TRIR/LTIR, **không** đủ để suy luận phân phối giờ làm việc, tăng ca hay năng suất. Khi có dữ liệu thật, thay toàn bộ trọng số bằng bản ghi ngày-làm thật (`samplingWeight` = 1). W-0008 (chưa induction) **không có** bản ghi giờ nào — đúng quy tắc (không induction = không vào công trường). W-0005 có 2 bản ghi ngày W49 gắn cờ `CERT_EXPIRED_AT_WORK` (chứng chỉ hết hạn 05/12 vẫn làm việc) — cố ý để thử cảnh báo R-01.
+
+### 10.3. Các phép tính lại đã chứng minh (tính TỪ BẢN GHI GỐC, đối chiếu số tổng hợp)
+
+Công thức từng phép tính ghi trong file JSON → `recomputation.checks[]`; script kiểm chứng độc lập (`/tmp/verify_tx.py`, chạy ngoài repo — không sửa file nào) cộng/đếm lại từ các mảng và so với `10-mock-data.json` sau patch V1.1: **46/46 PASS**.
+
+| # | Phép tính | Công thức | Kết quả tính lại | Số tổng hợp (mock) | Khớp? |
+|---|---|---|---|---|---|
+| R1 | TRIR EPC-02 | 2 ca × 200.000 / 1.176.471 giờ | **0,34** | 0,34 (file 09 §3.7) | ✓ |
+| R2 | LTIR EPC-02 | 1 ca LTI × 200.000 / 1.176.471 giờ | **0,17** | 0,17 (file 09 §3.7) | ✓ |
+| R3 | PTW mở / quá hạn | COUNT(status ∈ {Đã cấp, Đang thực hiện, Quá hạn}) / COUNT(status = Quá hạn); theo từng hợp đồng | **85 / 7** (EPC-01: 1, EPC-02: 3, EPC-03: 2, NTP-02: 1 quá hạn) | 85 / 7 (`ptwTotals`) | ✓ |
+| R4 | NCR mở / Major / quá hạn | COUNT mở = 23 (5 Major / 12 Minor / 6 Obs); quá hạn = status ∈ {Mở, Đang khắc phục, Quá hạn} VÀ dueDate < 11/12 | **23 / 5 / 4** (NCR-112, NCR-121, NCR-119, NCR-111) | 23 / 5 / 4 (`ncrTotals`) | ✓ |
+| R5 | Nhóm Critical Control Performance EPC-02 | Có ≥ 01 CC Mất hiệu lực → band D → 0đ (file 09 §3.2) | **0đ** (CC-07 mất hiệu lực, CVR 10/12 T-06) | 0đ (`groupScores`) | ✓ |
+| R6 | TRIR / LTIR toàn dự án | 6 × 200.000 / 4.800.000; 2 × 200.000 / 4.800.000 | **0,25 / 0,0833** | 0,25 / 0,0833 (`incidentTotals`) | ✓ |
+| R7 | Điểm tổng Performance Rating EPC-02 | 0×30% + 100×25% + 75×15% + 75×15% + 100×15% (band: Assurance 23/25 = 92% → 100đ; CoW 22/25 = 88% → 75đ; NCR 17/20 = 85% → 75đ; Competency 47/50 = 94% → 100đ) | **62,5 → hạng C** | 62,5 / C | ✓ |
+| W1 | Mô hình 4 biến A10 (file 12 §7.4) | T_A10(100; p = 18/20 = 0,90; e = 2/18 = 0,111; t_r = 17,5 phút) | **27,67 giờ/tuần → 86% tải** (trong dải cảnh báo sớm Q14 27,2–28,8 giờ, dưới trần 32 giờ) | Công thức §7.4 | ✓ |
+
+Tính thêm từ file này (không nằm trong 5 phép bắt buộc): nhóm Critical Control Performance của **EPC-03 = 0đ** (CC-10 mất hiệu lực) — Performance Rating EPC-03 vẫn CHỜ TÍNH LẠI vì thiếu đầu vào các nhóm còn lại; điểm JSA trung bình mẫu 78,0 (khớp KPI-D4 toàn dự án); monitoring mẫu 8/10; START đúng hạn mẫu 9/10; CAPA đóng đúng hạn mẫu 4/6.
+
+### 10.4. Kịch bản kiểm thử nào dùng được bộ dữ liệu này (để worker test dùng)
+
+| Kịch bản / test | Dùng mảng nào trong `10-mock-transactions.json` | Ghi chú |
+|---|---|---|
+| KB-01, KB-02 (tiền kiểm) | `gateAssessments` (NTP-27 pointer) + `workers` | Tiền kiểm Hết hạn ≠ đình chỉ — xem §10.5 |
+| KB-03 (stage-gate khóa cứng) | `gateAssessments` + `gateItems` (HĐ-NTP-33-2026: R1/R7 Chưa đạt) | R1/R7 là mục khóa cứng → nút 'Cho phép làm việc' bị khóa; R9 Đạt có điều kiện không khóa |
+| KB-04 (PTW quá hạn leo thang) | `ptwRecords` (85 mở / 7 quá hạn, theo hợp đồng) | 7/85 = 8,2% > ngưỡng 5% → cờ đỏ cấp dự án (R-04) |
+| KB-05 (chặn cấp PTW khi SWMS chưa duyệt) | `ptwNonOpenSamples` (PTW-1050 Dự thảo, `swmsApproved` = false) | — |
+| KB-06 (NCR Major quá hạn) | `ncrOpenRecords` (NCR-112, NCR-121 quá hạn) + `capaRecords` (CAPA-082 quá hạn) | NCR-098 không tính quá hạn — xem §10.5 |
+| KB-07 (Stop Work, chỉ người có quyền gỡ) | `stopWorkRecords` (SW-014 đang dừng) + `controlVerificationRecords` (CC-07) | Gỡ sau T-10 → T-11 + A6 xác nhận; G-1 đã xóa |
+| KB-08 (MoC) | `gateItems` + `trainingRecords` (thay đổi nhân sự/thiết bị chưa có MoC → cờ R-02) | MoC mẫu vẫn trong `10-mock-data.json` |
+| KB-09 (đánh giá cuối hợp đồng) | `scorecardInputsEPC02` + `recomputation` R7 | Chỉ EPC-02 có đủ đầu vào V1.1; các nhà thầu khác chờ tính lại |
+| KB-10 (Do Not Use) | `workers` + `contractHoursYTD` (NTP-31: 0 PTW/NCR/giờ — đã đóng hợp đồng) | — |
+| TC scorecard (file 11, dãy mới) | `scorecardInputsEPC02` (tử số/mẫu số từng nhóm) + `verificationChecks`/`ptwRecords`/`ncrClosedRecordsEPC02`/`trainingRecords` | Kiểm thử biên band 90/80/60 + N/A (file 09 §3.2, K-3) |
+| TC trùng lặp (file 09 §6) | `workHoursRecords` WHR-DUP-A/B + `duplicateCases` (DUP-001, DUP-002) | Bản trùng trọng số 0 — không cộng vào tổng |
+| TC workload A10 (file 12 §7.4) | `portalSubmissionSamples` (20 giao dịch W48–W49) | W1: 27,67 giờ → cờ vàng Q14 |
+| TC R-01 (chứng chỉ hết hạn) | `workHoursRecords` (W-0005, cờ `CERT_EXPIRED_AT_WORK`) + `trainingRecords` (TR-W-0005-01 Hết hạn; TR-W-0008-IND Chưa hoàn thành) | — |
+
+### 10.5. Điểm chưa khớp / điểm lệch đã biết (ghi rõ, không giấu)
+
+> **Ghi chú vòng chốt V1.1 — 11/12/2026 (Worker Closer).** Mục 1, 3, 5 dưới đây đã được sửa/chốt trong vòng chốt V1.1 (PTW-1049 → Đang thực hiện; PTW quá hạn thứ 7 là PTW-TX-017, không phải PTW-TX-040; `gateApproverParam` → Q3 P-A sửa đổi; từ vựng stage-gate NTP-27 chốt 'Đạt có điều kiện') — các mục đó giữ lại dạng đã-sửa để lưu vết, không còn là điểm mở.
+
+1. **PTW-1049 (mock) — ĐÃ SỬA ở V1.1 (11/12/2026):** PTW-1049 đã đổi từ Quá hạn sang Đang thực hiện trong `10-mock-data.json` (EPC-03 chỉ có 2 PTW quá hạn: PTW-1043, PTW-1047); PTW quá hạn thứ 7 là PTW-TX-017 (EPC-02) — PTW-TX-040 (EPC-03, Đang thực hiện) không phải PTW quá hạn. (Ghi chú lịch sử: bản trước vòng chốt ghi sai PTW quá hạn thứ 7 là PTW-TX-040.)
+2. **PTW-1042 (mock) hết hạn nhưng vẫn 'Đang thực hiện':** expiry 10/12 19:00, snapshot 11/12 07:00 — trạng thái là chuẩn đếm trong file giao dịch; hệ thống thật phải tự chuyển Quá hạn khi hết hạn.
+3. **Tham số `gateApproverParam` — ĐÃ SỬA ở V1.1 (11/12/2026):** GATE EPC-02 R2 và NTP-27 R1 đã cập nhật thành 'P-A sửa đổi (Q3 — DESIGN ACCEPTED: A2 xác nhận readiness thông thường; A1 quyết Đạt có điều kiện với tồn tại không trọng yếu)' trong `10-mock-transactions.json` — không còn marker chờ giá trị cũ.
+4. **NCR-098 không tính quá hạn** theo quy tắc trạng thái + ngày (đã khắc phục xong, chờ xác minh); quy tắc chỉ-ngày sẽ cho 5 ca quá hạn thay vì 4 — test worker kiểm chứng theo quy tắc đã ghi rõ ở R4.
+5. **Từ vựng stage-gate NTP-27 — ĐÃ CHỐT ở V1.1 (11/12/2026):** dùng 'Đạt có điều kiện' (GATE R1, R9 có điều kiện); từ 'Chưa đủ điều kiện' trong brief Wave 2 cũ không dùng nữa — hiệu lực Q-KT7 như nhau (chặn huy động/mời thầu mới, không đình chỉ thi công).
+6. **Chi tiết suy giảm CC-03:** mock sau patch ghi '1/2 dây cứu sinh dự phòng mòn' (10/12, B2) — file giao dịch theo mock; ví dụ trong file 09 §3.5 ghi '1/6 điểm neo không đạt' là ví dụ minh họa khác, không phải cùng lần kiểm chứng.
+7. **Chính tả trạng thái:** một số trường trong `10-mock-data.json` đang ghi không dấu (VD 'Qua han', 'Mat hieu luc', 'Con hieu luc'); file giao dịch dùng đúng chính tả có dấu theo từ vựng file 06 §0.4 / file 09 §3.5 (tiêu đề/mô tả của bản ghi copy từ mock giữ nguyên văn, chỉ trường trạng thái/loại được chuẩn hóa). Script kiểm chứng chuẩn hóa dấu cả hai phía khi đối chiếu.
+
+### 10.6. Giới hạn của bộ dữ liệu này
+
+- Mẫu giờ làm việc mỏng (xem §10.2) — chỉ đủ kiểm thử công thức, không suy luận phân phối.
+- Tỉ lệ mẫu (monitoring 80%, START 90%, JSA 78,0, CAPA 4/6, audit 13/17) là tỉ lệ **của mẫu**, không phải tỉ lệ toàn dự án trong `10-mock-data.json` (monitoring 82%, START 91%, NCR đóng đúng hạn 76%, audit 71%) — trừ JSA 78,0 trùng khớp do thiết kế mẫu. Không dùng tỉ lệ mẫu để kết luận tỉ lệ toàn dự án.
+- EPC-03 và 44 hợp đồng còn lại chưa đủ đầu vào để tính lại Performance Rating V1.1 đầy đủ trong file này (thiếu verification/PTW/NCR/chứng chỉ theo từng nhóm) — chỉ nhóm CC (= 0đ) là tính được chắc chắn.
+- Khi có dữ liệu thật: thay toàn bộ file này bằng bản ghi thật (trọng số = 1), xóa tuyên bố GIẢ ĐỊNH, và chạy lại script kiểm chứng với số tổng hợp thật.
+
+---
+
+*Hết file 10. File đi kèm: `10-mock-data.json`, `10-mock-transactions.json`, `09-kpi-scorecard-canh-bao.md`, `11-test-nghiep-vu-e2e.md`.*

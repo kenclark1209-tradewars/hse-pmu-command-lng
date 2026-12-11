@@ -13,6 +13,26 @@
 
 ---
 
+## Ghi chú phiên bản V1.1 — 11/12/2026
+
+**Thay đổi V1.1 (Worker C — Authority Matrix + Bảo mật, theo verdict Independent Design Review, commit e29e4167):**
+
+- Thêm **§0.4 Bảng thẩm quyền chuẩn — nguồn duy nhất** cho mọi quyết định thẩm quyền (P0-06); mọi nơi tiêu thụ (workflow, API, RACI, UI, test) tham chiếu tới §0.4, không định nghĩa riêng.
+- Xử lý **3 mâu thuẫn RTM §5 (C-01/C-02/C-03)** trong §0.4.3; riêng C-03 giữ dạng tham số `SWMS_APPROVER` với 3 lựa chọn, không tự chọn phe.
+- Thêm **§7 Thiết kế bảo mật vận hành — phía phân quyền** (P0-07).
+- Các điểm chờ giá trị owner (Q3/Q11) giữ dạng tham số (`GATE_APPROVER`, `NCR_CLOSER`, `DNU_EXCEPTION_GDDA`, `SWMS_APPROVER`) — ghi cờ chờ giá trị owner, không tự chọn. **Cập nhật wave 2 (Worker G, 11/12/2026): OWNER DECISION V1.1 đã chốt Q3 (P-A sửa đổi) và Q11 (EPC phê duyệt SWMS ở Mode 2) — các tham số dưới đây ghi giá trị đã chốt; chỉ `MOC_GDDA_THRESHOLD` vẫn PROPOSED, chưa có giá trị owner.**
+- Không đổi nguyên tắc EPC execution / Owner assurance; không mở rộng chức năng ngoài phạm vi review.
+- Các cơ chế bảo mật trong V1.1 là thiết kế cho MVP vận hành thử bằng dữ liệu GIẢ ĐỊNH; áp dụng chính thức cho dữ liệu thật cần quyết định phê duyệt riêng của dự án.
+
+**Thay đổi wave 2 (Worker G — 11/12/2026, hợp nhất V1.1 theo OWNER DECISION V1.1):**
+
+- §0.4.1 ghi giá trị đã chốt: `GATE_APPROVER` = P-A sửa đổi (Q3), `NCR_CLOSER` = `A6_thuong_A1_Major` (Q3), `SWMS_APPROVER` = `EPC_Mode2` (Q11); tham số boolean `DNU_EXCEPTION_GDDA` đã thay thế (Q3: Do Not Use/ngoại lệ do cấp có thẩm quyền hợp đồng / GĐDA quyết; A6 đánh giá, A1 cho ý kiến HSE); chỉ `MOC_GDDA_THRESHOLD` vẫn PROPOSED (không nằm trong 32 quyết định owner).
+- §0.4.3 C-01/C-02/C-03 ghi kết quả chốt + hệ quả cho ca test file 11 (TC-4.2 nay khớp cho NCR thông thường; TC-7.2 phải viết lại).
+- Dòng RACI 4.2 (A SWMS → EPC), 6.19 (A NCR → A6, A1 giữ A cho Major), 8.5 (A ngoại lệ Do Not Use → GĐDA) + ghi chú §2.2 tương ứng đã cập nhật; dòng 1.2/2.1 bỏ "còn mở" (Q1/Q2 đã chốt).
+- §7 mục 10: RPO/RTO/khả dụng ghi theo Q-KT1 (mục tiêu demo đã chốt; SLA vận hành thật PENDING PROJECT APPROVAL).
+
+---
+
 ## 0. Quy ước đọc
 
 ### 0.1. RACI
@@ -57,6 +77,56 @@
 
 **VERIFIED / ASSUMPTION / PROPOSED / TO BE CONFIRMED** — như file 06 §0.1. Mọi quyết định RACI nào là đề xuất chờ Q3 đều ghi rõ **(ĐỀ XUẤT — chờ Q3)** ngay trong dòng, không trình bày như đã quyết.
 
+### 0.4. Bảng thẩm quyền chuẩn — nguồn duy nhất (P0-06, V1.1 — 11/12/2026)
+
+**Quy tắc nguồn duy nhất.** Bảng này là **nơi duy nhất** trong toàn bộ hồ sơ thiết kế định nghĩa *ai được quyết cái gì* đối với các quyết định có thẩm quyền dưới đây. Mọi nơi khác chỉ **tham chiếu** tới bảng này bằng tên tham số — không định nghĩa lại actor, không ghi actor khác, không suy ra actor từ vai trò chung chung. Nếu một file khác ghi actor khác với bảng này cho cùng một quyết định thì **bảng này thắng**, và file kia phải được sửa cho khớp.
+
+#### 0.4.1. Bảng tham số thẩm quyền
+
+| Tham số | Quyết định | Các giá trị cho phép | Giá trị trình bày mặc định trong hồ sơ (chưa phải quyết định) | Chờ |
+|---|---|---|---|---|
+| `GATE_APPROVER` | Ai bấm "cho phép làm việc" (readiness approval, stage-gate G3) | `A2_thuong_A1_codieu_kien` (P-A sửa đổi) | **ĐÃ CHỐT — P-A sửa đổi (Q3):** A2 cho phép làm việc thông thường; A1 cho phép khi "Đạt có điều kiện" và chỉ cho các mục không trọng yếu, khắc phục được sau | **ĐÃ CHỐT — DESIGN ACCEPTED (Q3, OWNER DECISION V1.1)** |
+| `NCR_CLOSER` | Ai đóng NCR hệ thống | `A6_thuong_A1_Major` | **ĐÃ CHỐT — `A6_thuong_A1_Major` (Q3):** A6 đóng NCR thông thường sau khi xác minh độc lập; NCR Major: A6 rà soát + chuyên gia/trưởng khu vực xác minh, A1 hoặc người được ủy quyền phê duyệt đóng | **ĐÃ CHỐT — DESIGN ACCEPTED (Q3, OWNER DECISION V1.1)** |
+| `DNU_EXCEPTION_GDDA` | Ngoại lệ Do Not Use có cần GĐDA đồng phê duyệt không | `true` / `false` | **ĐÃ THAY THẾ (Q3):** tham số boolean này không còn dùng — Do Not Use và ngoại lệ do **cấp có thẩm quyền hợp đồng / GĐDA quyết**; A6 đánh giá, A1 cho ý kiến HSE (xem §0.4.3 C-02). Giữ hàng này chỉ để truy vết lịch sử tham số. | **ĐÃ CHỐT — DESIGN ACCEPTED (Q3, OWNER DECISION V1.1)** |
+| `SWMS_APPROVER` | Đầu mối phê duyệt SWMS cuối cùng | `EPC_Mode2` | **ĐÃ CHỐT — `EPC_Mode2` (Q11):** ở Mode 2 EPC phê duyệt SWMS của mình; CĐT kiểm tra tuân thủ hợp đồng + tính đầy đủ của kiểm soát trọng yếu; công việc đặc biệt có thể yêu cầu Owner hold point / HSE concurrence. Các phương án P-1/P-2/P-3 cũ đã thay thế. | **ĐÃ CHỐT — DESIGN ACCEPTED (Q11, OWNER DECISION V1.1)** |
+| `MOC_GDDA_THRESHOLD` | Ngưỡng MoC vượt thẩm quyền A1 thì GĐDA đồng phê duyệt | Ngưỡng phạm vi/chi phí — xem file 06 §3.5 | PROPOSED, chưa có giá trị — **không nằm trong 32 quyết định OWNER DECISION V1.1** | **CHƯA CHỐT — PROPOSED (điểm mở thật, xem file 06 §4.4)** |
+
+**Quy tắc dùng tham số:**
+
+- Đổi giá trị tham số = đổi một chỗ duy nhất ở bảng này (kèm ghi AuditTrailEntry + cập nhật Requirement Register); workflow / API / RACI / UI / test đọc tham số hiện hành, không sửa code workflow hay sửa từng dòng RACI.
+- Mọi quyết định phê duyệt đã thực hiện khi tham số còn ở trạng thái chờ phải ghi rõ giá trị tham số đã áp dụng tại thời điểm đó (để truy vết).
+- "Giá trị đã chốt" là quyết định owner (DESIGN ACCEPTED) và được dùng làm căn cứ chặn/phạt; chỉ tham số còn ở trạng thái PROPOSED (`MOC_GDDA_THRESHOLD`) mới hiển thị cờ TO BE CONFIRMED / "chờ owner quyết" kèm tên tham số cho tới khi chốt.
+
+#### 0.4.2. Nơi tiêu thụ bảng thẩm quyền — ai phải tham chiếu tới §0.4
+
+| Nơi tiêu thụ | Tham chiếu tới §0.4 bằng cách nào | Cấm |
+|---|---|---|
+| Workflow — file 06 | Mọi chuyển đổi cần phê duyệt ghi actor là tên tham số (chuyển 3.4 ghi theo `NCR_CLOSER`; §3.7 ghi `SWMS_APPROVER`; §3.6.2 ghi `DNU_EXCEPTION_GDDA`; §3.2 ghi `GATE_APPROVER`) | Không ghi actor cố định thay cho tham số khi tham số còn chờ |
+| API / Rules Engine — file 04 §1 khối B, §3 | API kiểm tra quyền phê duyệt ở tầng server theo bảng này + tham số hiện hành trước khi cho chuyển trạng thái; từ chối khi actor không khớp tham số | Không kiểm tra quyền chỉ ở giao diện |
+| RACI — file này §1, §2.2 | Dòng RACI 4.2 / 4.3 / 6.19 / 8.4 / 8.5 và hàng SWMS / NCR / MoC của ma trận quyền §2.2 ghi actor theo giá trị trình bày mặc định + chú thích tham chiếu §0.4 | Không thêm actor thứ hai vào dòng đã có tham số |
+| UI / wireframe — file 08 | Màn hình phê duyệt hiển thị: người quyết hiện tại (theo tham số) + cờ "chờ owner quyết" khi tham số chưa chốt + tên tham số | Không hiển thị actor như đã quyết khi tham số còn chờ |
+| Test — file 11 | Mỗi ca kiểm tra quyết định thẩm quyền (TC-4.2, TC-7.2, TC-2.1 / TC-2.2, TC-3.1) phải ghi rõ giá trị tham số mà ca đó chạy theo; ca nào chạy theo phương án chưa thống nhất thì ghi rõ và không được dùng làm ca nghiệm thu cho tới khi chốt | Không viết ca test ghi actor cố định mà không nêu tham số |
+
+#### 0.4.3. Xử lý 3 mâu thuẫn RTM §5 (C-01 / C-02 / C-03)
+
+- **C-01 — Ai đóng NCR hệ thống?** File 11 TC-4.2 bước 3 ghi "A6 quyết đóng" sau khi B2 xác minh — vênh với file 06 §3.3 chuyển 3.4 + file 07 dòng 6.19 (A4 đóng, ĐỀ XUẤT chờ Q3); file 09 §5 và BRS §7.6 ghi biến thể thứ ba (A6 đóng Major; A2/A4 đóng Minor/Observation). **Cách xử lý V1.1 (wave 2 — ĐÃ CHỐT theo Q3):** `NCR_CLOSER` = `A6_thuong_A1_Major` (A6 đóng NCR thông thường sau xác minh độc lập; NCR Major: A6 rà soát + chuyên gia/trưởng khu vực xác minh, A1 hoặc người được ủy quyền phê duyệt đóng). TC-4.2 (ghi "A6 quyết đóng" sau khi B2 xác minh) nay khớp với giá trị đã chốt cho NCR thông thường và được dùng làm ca nghiệm thu cho trường hợp đó; ca NCR Major phải viết lại theo quy tắc A1 phê duyệt đóng. Khi đổi tham số, chỉ đổi actor ở chuyển 3.4/3.5 và ca test, không đổi trạng thái hay bằng chứng. Quy tắc bất biến, không phụ thuộc phương án đã chọn: (i) người thực hiện khắc phục không được phê duyệt đóng NCR của chính mình; (ii) người phát hiện NCR không được đóng NCR đó một mình — cần người thứ hai xác minh; (iii) NCR Major phải có A6 rà soát phân cấp + A1 được thông báo trước khi đóng.
+- **C-02 — Ngoại lệ Do Not Use có cần GĐDA đồng phê duyệt?** File 11 TC-7.2 ghi ngoại lệ "chỉ A1 + Giám đốc Dự án quyết" — vênh với file 06 §3.6.2 chuyển 6.9 + file 07 dòng 8.5 (GĐDA đồng phê duyệt chỉ khi tham số `DNU_EXCEPTION_GDDA` = true, mặc định chỉ A1 quyết). **Cách xử lý V1.1 (wave 2 — ĐÃ CHỐT theo Q3):** tham số boolean `DNU_EXCEPTION_GDDA` **đã thay thế** — Do Not Use và ngoại lệ do **cấp có thẩm quyền hợp đồng / GĐDA quyết**, sau khi tham vấn hợp đồng + pháp lý; A6 đánh giá, A1 cho ý kiến HSE. TC-7.2 (ghi ngoại lệ "chỉ A1 + Giám đốc Dự án quyết") phải viết lại theo giá trị đã chốt: người quyết là cấp có thẩm quyền hợp đồng / GĐDA, A1 cho ý kiến HSE — A1 không còn là người quyết duy nhất.
+- **C-03 — Đầu mối phê duyệt SWMS (M2).** NSRP-0250 §8.3 nói Area Construction Manager; NSRP-0004 §7 nói IPMT phê duyệt. **Cách xử lý V1.1 (wave 2 — ĐÃ CHỐT theo Q11):** `SWMS_APPROVER` = `EPC_Mode2` — phương án mới thay thế P-1/P-2/P-3: ở Mode 2 EPC phê duyệt SWMS của mình; CĐT kiểm tra tuân thủ hợp đồng + tính đầy đủ của kiểm soát trọng yếu; công việc đặc biệt có thể yêu cầu Owner hold point / HSE concurrence. Dòng 4.2 và hàng SWMS trong §2.2 đã cập nhật theo giá trị đã chốt. Mọi quyết định phê duyệt SWMS đã thực hiện phải ghi rõ phương án đã dùng.
+
+#### 0.4.4. Phân biệt 5 loại thẩm quyền (không trộn lẫn)
+
+| # | Loại thẩm quyền | Là gì | Ai giữ (theo bảng này / RACI) | Không phải là |
+|---|---|---|---|---|
+| 1 | **Readiness approval** — phê duyệt sẵn sàng / cho phép làm việc | Quyết định stage-gate G3: nhà thầu đủ điều kiện bắt đầu làm việc | `GATE_APPROVER` (P-A: A2 thường, A1 khi "Đạt có điều kiện") — dòng 4.3 | Không phải phê duyệt kỹ thuật của SWMS / HSSE Plan; không phải cấp PTW |
+| 2 | **PTW issuing authority** — thẩm quyền cấp giấy phép làm việc | Ký cấp giấy phép làm việc thường quy theo hệ thống PTW đã phê duyệt | **EPC** (execution) — EPC giữ CRU trên PTW của mình; A4 chỉ có quyền phê duyệt kiểm chứng (ghi nhận kiểm chứng, xử lý giấy phép rủi ro cao, ghi `Vi phạm`), **KHÔNG ký cấp thay EPC** — dòng 6.1, §2.2 hàng PTW | Không phải quyền kiểm chứng của CĐT; không phải quyền dừng việc |
+| 3 | **Stop Work** — quyền dừng việc | Dừng công việc khi thấy nguy hiểm trực tiếp / mất kiểm soát | **Bất kỳ ai** cũng được ra lệnh dừng (R ở nhiều cột — dòng 6.13); A1 là A duy nhất quyết việc dừng có duy trì hay không; SEC chỉ dừng vì lý do an ninh (ủy quyền bằng văn bản từ A1) | Không phải chế tài hợp đồng; không phải Do Not Use; dừng việc không cần phê duyệt trước |
+| 4 | **Restart authority** — thẩm quyền gỡ lệnh dừng / cho làm lại | Quyết định gỡ lệnh dừng việc và cho phép làm việc trở lại | Chỉ **A1**, hoặc **A2 được A1 ủy quyền bằng văn bản** cho từng đợt — dòng 6.14; EPC **KHÔNG** tự gỡ lệnh dừng của CĐT | Không phải readiness approval lần đầu; không phải EPC tự cho làm lại |
+| 5 | **Contractual suspension** — đình chỉ / chế tài hợp đồng (Do Not Use) | Quyết định loại nhà thầu khỏi danh sách mời thầu / đình chỉ hợp đồng vì hiệu quả HSE | **Cấp có thẩm quyền hợp đồng / GĐDA** quyết (dòng 8.4, 8.5 — Q3); A6 đánh giá, A1 cho ý kiến HSE; tham số boolean `DNU_EXCEPTION_GDDA` đã thay thế | Không phải dừng việc an toàn (loại 3); không phải kỷ luật cá nhân (dòng 6.22 — quyết sa thải thuộc Giám đốc dự án của nhà thầu) |
+
+**Nguyên tắc giữ nguyên:** EPC execution — EPC thi hành, cấp phép thường quy, tự verification; Owner assurance — CĐT giữ A ở phê duyệt hệ thống, kiểm chứng, audit, readiness và chế tài. Không đảo ngược hai vai này vì bất kỳ tham số nào ở §0.4.1: tham số chỉ chọn *người* trong nội bộ phía CĐT/BQLDA giữ một quyết định assurance, không chuyển quyết định assurance sang EPC.
+
+---
+
 ---
 
 ## 1. RACI theo vòng đời nhà thầu (8 giai đoạn IOGP 423)
@@ -66,7 +136,7 @@
 | # | Đầu việc | A1 | A2 | A3 | A4 | A6 | A7 | A8 | A9 | A10 | B1 | B2 | B3 | SEC | GĐDA | IPMT | EPC | NTP |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1.1 | HSE Specification cho gói thầu EPC | **A** | – | C | C | R | C | – | – | – | – | – | – | C | C | C | C | – |
-| 1.2 | Quyết định Mode (1/2/3) từng gói thầu bằng văn bản — **Q1 còn mở; mặc định Mode 2** | **A** | C | C | C | R | – | – | – | – | – | – | – | C | C | C | I | – |
+| 1.2 | Quyết định Mode (1/2/3) từng gói thầu bằng văn bản — **ĐÃ CHỐT (Q1): Mode 2 mặc định cho EPC thi công; Mode 1 khi dưới HSE-MS của CĐT/vận hành; Mode 3 chỉ khi đủ điều kiện Mode 3; quyết định Mode riêng từng hợp đồng; nhiều Mode theo địa điểm/phạm vi trong cùng một hợp đồng** | **A** | C | C | C | R | – | – | – | – | – | – | – | C | C | C | I | – |
 | 1.3 | Xây & duy trì HSE-MS của CĐT + 59 quy trình | **A** | C | C | C | R | C | C | C | R | I | I | I | C | I | C | I | – |
 | 1.4 | Bridging document nối HSE-MS EPC với HSE-MS CĐT (mỗi EPC 1 bản) | **A** | – | C | C | R | – | – | – | – | – | – | – | – | I | C | R | I |
 | 1.5 | Rà soát hệ thống sau sự cố nghiêm trọng / thay đổi lớn (MOC hệ thống) | **A** | C | C | C | R | – | – | – | – | – | – | – | – | I | C | C | – |
@@ -78,7 +148,7 @@
 
 | # | Đầu việc | A1 | A2 | A3 | A4 | A6 | A7 | A8 | A9 | A10 | B1 | B2 | B3 | SEC | GĐDA | IPMT | EPC | NTP |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2.1 | Xây tiêu chí tiền kiểm + thang điểm HSE (bộ tiêu chí, trọng số, ngưỡng — **Q2 còn mở**; dự thảo theo mẫu 423-01, CHƯA đối chiếu bản chính thức) | **A** | C | – | – | R | – | – | C | – | – | – | – | – | C | C | – | – |
+| 2.1 | Xây tiêu chí tiền kiểm + thang điểm HSE (bộ tiêu chí, trọng số, ngưỡng — **ĐÃ CHỐT (Q2): 5 thành phần; trọng số 30/25/15/15/15 là DEMO PARAMETER**; dự thảo theo mẫu 423-01, CHƯA đối chiếu bản chính thức) | **A** | C | – | – | R | – | – | C | – | – | – | – | – | C | C | – | – |
 | 2.2 | Chấm điểm tiền kiểm từng nhà thầu (bảng câu hỏi 423-01, 10 yếu tố IOGP 510) | **A** | – | – | – | R | – | – | C | R | – | – | – | – | – | C | I | – |
 | 2.3 | Phê duyệt verdict tiền kiểm: Đạt / Đạt có điều kiện (HSEIP) / Không đạt | **A** | C | – | – | R | – | – | – | – | – | – | – | – | I | C | I | – |
 | 2.4 | Phản hồi cho nhà thầu không đạt (lý do + cần khắc phục gì — bắt buộc, IOGP 423 GĐ2) | **A** | – | – | – | R | – | – | – | R | – | – | – | – | – | C | I | – |
@@ -99,7 +169,7 @@
 | # | Đầu việc | A1 | A2 | A3 | A4 | A6 | A7 | A8 | A9 | A10 | B1 | B2 | B3 | SEC | GĐDA | IPMT | EPC | NTP |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 4.1 | Phê duyệt HSSE Plan + Policy (nộp trong 30 ngày sau trao thầu — 0250 §8.7, VERIFIED) | **A** | C | C | C | R | C | C | C | R | – | – | – | C | I | C | R | I |
-| 4.2 | Phê duyệt SWMS — **đầu mối TO BE CONFIRMED** (0250 §8.3: Area Construction Manager vs 0004 §7: IPMT). Dòng này ghi theo phương án P-2 (IPMT phê duyệt); nếu anh chốt P-1 thì A chuyển sang Area Construction Manager (BQLDA, ngoài ma trận này) và IPMT thành C — xem file 06 §3.7 | C | C | – | C | R | – | – | – | R | R | R | R | – | I | **A** | R | I |
+| 4.2 | Phê duyệt SWMS — **ĐÃ CHỐT (Q11): `SWMS_APPROVER` = `EPC_Mode2`** — ở Mode 2 EPC phê duyệt SWMS của mình; CĐT (IPMT/A6) kiểm tra tuân thủ hợp đồng + tính đầy đủ của kiểm soát trọng yếu; công việc đặc biệt có thể yêu cầu Owner hold point / HSE concurrence (xem file 06 §3.7) | C | C | – | C | R | – | – | – | R | R | R | R | – | I | C | **A** | I |
 | 4.3 | Stage-gate: bấm "cho phép làm việc" — **tham số chờ Q3** (dòng này ghi theo phương án P-A đề xuất: A2 cho phép thông thường, A1 cho phép khi có điều kiện; nếu anh chốt P-B thì A = A1 — xem file 06 §3.2) | C | **A** | – | C | R | – | – | C | R | C | C | C | C | I | C | I | I |
 | 4.4 | Xác minh nhân sự HSE chủ chốt EPC đúng cam kết thầu (tỉ lệ 1:50/ca — 0250 §5.6, VERIFIED tầng thi hành) | C | **A** | – | – | C | – | – | R | R | C | C | C | – | I | – | R | R |
 | 4.5 | Induction + thẻ ID (100% nhân sự đã induction; danh sách + ảnh 7 ngày trước — 0210 §2; 0250 §8.2) | I | C | – | – | – | – | – | **A** | R | – | – | – | R | – | C | R | R |
@@ -155,7 +225,9 @@
 | 6.16 | Điều tra sự cố cấp 1–2 (cấp 1: trưởng khu vực; cấp 2: A2 chủ trì 7 ngày) | C | **A** | C | – | C | – | C | – | R | R | R | R | – | I | C | R | R |
 | 6.17 | Điều tra sự cố cấp 3 — nghiêm trọng (LTI, tử vong, cháy nổ, rò rỉ LNG): A1 trực tiếp chỉ huy; điều tra viên độc lập | **A** | R | C | – | C | – | C | – | R | R | C | C | C | I | C | R | R |
 | 6.18 | NCR hệ thống: mở, phân cấp Major/Minor/Observation (PROPOSED), giao, theo dõi | C | C | – | C | **A** | – | – | – | R | R | R | R | – | I | – | R | R |
-| 6.19 | Đóng NCR hệ thống (xác minh khắc phục tại hiện trường) — **ĐỀ XUẤT chờ Q3: A4 đóng** (xem file 06 §3.3; nếu anh chốt khác thì A chuyển sang A6, không đổi trạng thái/bằng chứng) | C | C | – | **A** | C | – | – | – | R | R | R | R | – | – | – | I | I |
+| 6.19 | Đóng NCR hệ thống (xác minh khắc phục tại hiện trường) — **ĐÃ CHỐT (Q3): `NCR_CLOSER` = `A6_thuong_A1_Major`** — A6 đóng NCR thông thường sau xác minh độc lập (B-khu vực xác minh hiện trường); NCR Major: A6 rà soát + chuyên gia/trưởng khu vực xác minh, A1 hoặc người được ủy quyền phê duyệt đóng (xem file 06 §3.3) | **A*** | C | – | C | **A** | – | – | – | R | R | R | R | – | – | – | I | I |
+
+> \* Ghi chú 6.19: **A** ở cột A6 là A cho NCR thông thường; **A** ở cột A1 là A cho NCR Major (A1 hoặc người được ủy quyền phê duyệt đóng). A4 không còn đóng NCR — A4 giữ vai xác minh kỹ thuật CoW/PTW, không phải đóng NCR hệ thống.
 | 6.20 | CAPA: phân tích nguyên nhân gốc + xác minh hiệu quả | C | C | C | – | **A** | – | – | – | R | C | C | C | – | I | – | R | R |
 | 6.21 | MoC nhà thầu: đánh giá rủi ro thay đổi + phê duyệt + cập nhật HSE Plan/bridging document | **A** | C | C | C | R | C | – | C | R | C | C | C | – | C | C | R | R |
 | 6.22 | Xử lý vi phạm hành vi / kỷ luật (0230: thang 4 bậc, quy tắc 3 lần, 23 lỗi nghiêm trọng) — EPC áp dụng, CĐT giám sát áp dụng công bằng | C | **A** | – | – | C | – | – | – | R | R | R | R | C | I | C | R | R |
@@ -210,7 +282,7 @@
 | 8.2 | Họp đánh giá chung cuối hợp đồng (joint evaluation — hiệu quả HSE của cả CĐT và nhà thầu) | **A** | R | C | C | R | C | C | C | R | C | C | C | – | I | C | R | I |
 | 8.3 | Nâng / hạ hạng năng lực nhà thầu theo hiệu quả thực tế | **A** | C | – | – | R | – | – | – | R | – | – | – | – | I | C | I | – |
 | 8.4 | Quyết định Do Not Use — **mặc định đề xuất: A1 quyết (tham số chờ Q3)** | **A** | C | – | – | R | – | – | – | R | – | – | – | – | I | C | I | – |
-| 8.5 | Phê duyệt ngoại lệ Do Not Use (từng trường hợp, có thời hạn, có biện pháp bảo đảm tăng cường) — **tham số chờ Q3: có cần GĐDA đồng phê duyệt không** | **A** | C | – | – | R | – | – | – | R | – | – | – | – | C | C | I | – |
+| 8.5 | Phê duyệt ngoại lệ Do Not Use (từng trường hợp, có thời hạn, có biện pháp bảo đảm tăng cường) — **ĐÃ CHỐT (Q3): cấp có thẩm quyền hợp đồng / GĐDA quyết**, sau khi tham vấn hợp đồng + pháp lý; A6 đánh giá, A1 cho ý kiến HSE (xem file 06 §3.6.2; tham số `DNU_EXCEPTION_GDDA` đã thay thế) | C | C | – | – | R | – | – | – | R | – | – | – | **A** | C | C | I | – |
 | 8.6 | Bàn giao hồ sơ HSE as-built + lưu hồ sơ hiệu quả nhà thầu cho lần thầu sau | C | C | C | – | C | – | – | C | **A** | – | – | – | – | I | R | R | I |
 | 8.7 | Bài học kinh nghiệm (lessons learned) + chuyển giao cho đội vận hành | **A** | C | C | – | R | C | C | C | R | C | C | C | – | I | C | R | I |
 
@@ -248,6 +320,7 @@
 7. **NTP** chỉ thấy dữ liệu của mình.
 8. **SEC** chỉ thấy phần an ninh.
 9. **`AuditTrailEntry`: không ai được sửa/xóa (kể cả A1)** — không có U/D ở bất kỳ cột nào.
+10. **Mọi quyền A trong ma trận này đối với các quyết định có tham số (§0.4.1) đều tuân bảng thẩm quyền chuẩn §0.4** — khi tham số đổi, actor đổi theo bảng, không sửa từng dòng RACI hay từng hàng ma trận quyền.
 
 ### 2.2. Ma trận quyền (C / R / U / D / A)
 
@@ -284,10 +357,10 @@ Cột: A1 · A2 · A3 · A4 · A6 · A7 · A8 · A9 · A10 · B (B1/B2/B3 chung 
 
 **Chú thích ma trận (đọc cùng bảng — không tách rời):**
 
-- **\* SWMS — IPMT CRA:** ghi theo phương án P-2 (IPMT phê duyệt — 0004 §7). Nếu anh chốt P-1 (Area Construction Manager phê duyệt — 0250 §8.3) thì A trên SWMS chuyển sang Area Construction Manager (BQLDA, ngoài ma trận này) và IPMT còn CRU. **TO BE CONFIRMED — xem file 06 §3.7.**
+- **\* SWMS — EPC CRA (wave 2):** **ĐÃ CHỐT (Q11) — `SWMS_APPROVER` = `EPC_Mode2`:** ở Mode 2 EPC phê duyệt SWMS của mình (EPC giữ CRA trên SWMS của mình); CĐT (IPMT/A6) kiểm tra tuân thủ hợp đồng + tính đầy đủ của kiểm soát trọng yếu (CRU). Các phương án P-1/P-2/P-3 cũ đã thay thế — xem file 06 §3.7.
 - **† Audit — A3 CRU:** A3 có quyền tạo/cập nhật audit **cross-audit** (A3 audit quy trình PTW — v4-review §2.4), không phải audit toàn hệ thống (A6 giữ A).
 - **‡ SEC — Incident / DisciplinaryAction / StopWork / Document (R):** SEC chỉ thấy **phần an ninh** của các thực thể này (sự cố an ninh, kỷ luật liên quan an ninh, dừng việc vì an ninh, tài liệu an ninh). SEC có CRU trên StopWork **chỉ khi dừng việc vì lý do an ninh** (ủy quyền bằng văn bản từ A1).
-- **§ NCR — A4 CRUA:** A4 đóng NCR là **ĐỀ XUẤT chờ Q3** (file 06 §3.3). A6 giữ CRUDA trên NCR (mở, phân cấp, theo dõi) — A6 không đóng NCR (tránh vừa phân cấp vừa đóng). Nếu anh chốt A6 đóng NCR thì A trên NCR chuyển từ A4 sang A6.
+- **§ NCR — A6 CRUA (wave 2):** **ĐÃ CHỐT (Q3) — `NCR_CLOSER` = `A6_thuong_A1_Major`:** A6 đóng NCR thông thường sau xác minh độc lập; NCR Major: A6 rà soát + chuyên gia/trưởng khu vực xác minh, A1 hoặc người được ủy quyền phê duyệt đóng (A1 giữ A đối với NCR Major). A4 không còn đóng NCR. Xem file 06 §3.3 + C-01 tại §0.4.3.
 - **∥ DisciplinaryAction — IPMT CRU:** IPMT ở đây là **HR dự án** (kỷ luật lao động, khiếu nại NLĐ — 0990/0990-4). HR giữ CRU trên hồ sơ kỷ luật lao động; Ban HSE (A2/B) chỉ ghi nhận vi phạm HSE và giám sát áp dụng công bằng.
 - **¶ Worker — SEC R:** SEC chỉ xem danh sách ra vào / thẻ ID (phục vụ kiểm soát ra vào), không xem hồ sơ năng lực/đào tạo chi tiết.
 - **# Document — A10 CRUDA:** A trên Document của A10 chỉ là **phê duyệt quản trị hồ sơ** (phiên bản, lưu trữ, quá hạn MDR) — **không phải phê duyệt nội dung chuyên môn** của tài liệu (nội dung chuyên môn do A1/A6/A3/A4/A7/A8/A9 phê duyệt theo mảng). A10 không có A trên bất kỳ thực thể chuyên môn nào khác.
@@ -389,6 +462,25 @@ Cột: A1 · A2 · A3 · A4 · A6 · A7 · A8 · A9 · A10 · B (B1/B2/B3 chung 
 - dau-viec-hse-thi-cong.md — 12 nhóm đầu việc, ~50 đầu việc; nhịp vận hành; gợi ý nối đầu việc → vai trò.
 - quan-ly-nha-thau-nghien-cuu.md §6.5 Q1–Q8 — quyết định cần anh chốt; §6.6 — thang kỷ luật 0230 (luồng riêng); §4 — vòng đời 8 giai đoạn.
 - NSRP-0250 / 0100 / 0120 / 0230 / 0001 / 0004 / 0210 — như file 06 §4.5.
+
+---
+
+## 7. Thiết kế bảo mật vận hành — phía phân quyền (P0-07, V1.1 — 11/12/2026)
+
+Chi tiết kiến trúc đầy đủ (cơ chế tầng hệ thống) xem **file 04 §7.4**; mục này ghi các quy tắc phân quyền mà API / RLS phải thực thi, để file 04 và file 07 không định nghĩa vênh nhau. Quy tắc dữ liệu cá nhân `Worker.national_id_hash` (RC-15): xem văn bản thay thế đầy đủ tại **file 04 §7.4** — văn bản cũ trong file 05 §6 hàng RC-15 không còn áp dụng.
+
+| # | Mục | Cơ chế | Vị trí áp dụng | Điều kiện kích hoạt |
+|---|---|---|---|---|
+| 1 | **RLS — phân quyền tầng dữ liệu** | Mọi truy vấn qua API đều kèm điều kiện vai trò + hợp đồng + khu vực + giai đoạn vòng đời; EPC/NTP chỉ thấy dữ liệu của mình; SEC chỉ phần an ninh; TVĐL chỉ phạm vi được giao; kiểm tra ở tầng dữ liệu (Postgres RLS), không chỉ ở giao diện | Mọi bảng có `contractor_id` / khu vực / vòng đời; file 04 §7.1 | Mọi request đã đăng nhập; request không có ngữ cảnh hợp đồng/khu vực hợp lệ → từ chối |
+| 2 | **Phân quyền đa hợp đồng** | Quyền tính theo từng hợp đồng (User–Contract), không theo tài khoản chung; một user có thể thuộc nhiều hợp đồng (EPC nhiều gói; B1/B2 thay khu vực); chuyển hợp đồng phải đổi ngữ cảnh rõ ràng, ghi log | Bảng `User` + `ContractWorkerAssignment` (PROPOSED) + RLS | Khi user có >1 hợp đồng, hoặc được giao khu vực tạm thời |
+| 3 | **Quản lý ủy quyền (delegation)** | Ủy quyền bằng văn bản, có thời hạn + phạm vi + việc cụ thể, lưu có cấu trúc trong thực thể `Delegation` ★ (PROPOSED); hết hạn tự thu hồi; ủy quyền miệng không có hiệu lực; quyền A không tự chuyển khi người chính vắng; ủy quyền không được ủy quyền tiếp | File 07 §4.2–§4.3; API kiểm tra `Delegation` còn hiệu lực trước mỗi quyết định A | Khi người giữ quyền A vắng / khi tạo ủy quyền; kiểm tra hiệu lực tại thời điểm quyết định, không phải lúc đăng nhập |
+| 4 | **Chống phê duyệt đồng thời** | Một quyết định thẩm quyền chỉ thực hiện một lần: khóa lạc quan bằng phiên bản bản ghi + kiểm tra trạng thái hiện tại trong cùng một giao dịch; hai người cùng bấm phê duyệt → chỉ người đầu tiên thành công, người sau nhận "đã có quyết định" + xem quyết định đó; không tạo hai AuditTrailEntry phê duyệt cho cùng một chuyển đổi | Mọi chuyển đổi cần A (SWMS, stage-gate, đóng NCR, Do Not Use, MoC) | Khi có 2 yêu cầu phê duyệt cùng bản ghi trong cùng cửa sổ thời gian |
+| 5 | **Quản lý phiên bản file** | HSSE Plan / SWMS / JSA / bridging có số phiên bản + người ban hành + ngày phê duyệt + trạng thái (hiệu lực / hết hiệu lực / thay thế); chỉ phiên bản hiệu lực được dùng làm căn cứ; phiên bản bị từ chối không được sửa — nộp phiên bản mới; file trong Object Storage, DB chỉ lưu metadata + đường dẫn không đoán được | `Document` + `SWMS` + `HSEPlan`; FRS PF-07.2 | Mỗi lần nộp / sửa / phê duyệt / thay thế tài liệu |
+| 6 | **Audit trail** | Append-only: mọi tạo/sửa/phê duyệt/từ chối/xóa đều ghi ai / lúc nào / làm gì / giá trị trước → sau; không UPDATE/DELETE ở tầng DB (revoke quyền + trigger chặn); không ai sửa/xóa, kể cả A1; mọi lần xóa (D) đều sinh AuditTrailEntry kèm lý do; cả lần đọc dữ liệu nhạy cảm cũng ghi log truy cập | `AuditTrailEntry` + mọi thực thể; FRS PF-07.1 | Mọi hành động ghi dữ liệu; mọi lần đọc dữ liệu nhạy cảm (hash, hồ sơ cá nhân) |
+| 7 | **Offline synchronization** | Local-first (file 04 §3.4): bản ghi offline có UUID sinh trên thiết bị + dấu thời gian + người tạo; outbox theo thứ tự thời gian (`pending → syncing → synced / conflict`); xung đột cập nhật cùng bản ghi không ghi đè tự động — giữ cả hai phiên bản, đánh dấu xung đột, A10/A6 phân xử bằng tay, quyết định ghi AuditTrailEntry; lệnh gỡ Stop Work và các quyết định thẩm quyền không được tạo offline | Mobile/iPad hiện trường; FRS PF-08.2 | Khi thiết bị có mạng trở lại; khi hai bản cập nhật cùng bản ghi vênh nhau |
+| 8 | **Idempotency** | Mọi thao tác ghi có khóa idempotency (mã bản ghi + mã yêu cầu duy nhất): gửi lại cùng mã → server chỉ nhận 1 lần, trả kết quả lần đầu; áp dụng cho đồng bộ offline, nộp hồ sơ, bấm phê duyệt (bấm 2 lần không tạo 2 quyết định) | API ghi + outbox; FRS PF-08.2 | Khi request lặp lại (mất mạng gửi lại, người dùng bấm đúp, retry tự động) |
+| 9 | **Notification retry** | Thông báo (nhắc trước hạn, leo thang) lưu lịch sử trong `Notification` ★ (PROPOSED): ai nhận / khi nào / qua kênh nào / đã đọc chưa; gửi thất bại → retry có giới hạn rồi leo thang khi vẫn thất bại (số lần retry + cửa sổ chờ là tham số, chờ Q-KT2); thông báo khẩn chưa được xác nhận đã đọc trong thời hạn do Requirement Register quy định → leo thang lên cấp trên | `Notification` ★; FRS PF-05.5; file 09 §4 | Khi gửi thông báo thất bại; khi thông báo khẩn chưa được xác nhận đã đọc |
+| 10 | **Backup / restore** | Sao lưu tự động phía nhà cung cấp (phương án A); khôi phục theo điểm (point-in-time); kiểm thử khôi phục định kỳ: dữ liệu đầy đủ, không mất bản ghi đã đóng; RPO ≤24h / RTO ≤4h / khả dụng 99% là **mục tiêu demo đã chốt (Q-KT1)**; SLA nghiêm ngặt hơn cho vận hành thật vẫn phải đánh giá riêng — **PENDING PROJECT APPROVAL** (không phải cam kết của nhà cung cấp) | Database vận hành + Object Storage; file 04 §7.3 | Theo lịch sao lưu; khi mất dữ liệu / sự cố hạ tầng |
 
 ---
 

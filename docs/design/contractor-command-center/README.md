@@ -4,11 +4,11 @@
 |---|---|
 | **Dự án** | LNG Nghi Sơn — phía chủ đầu tư (Công ty Cổ phần Năng lượng Điện khí LNG Nghi Sơn) |
 | **Hệ thống** | Contractor Command Center — hệ điều hành nhà thầu toàn diện, tích hợp vào HSE PMU Command LNG |
-| **Trạng thái** | **DESIGN REVIEW PENDING** — đang chờ Independent Design Review và phê duyệt của anh Nguyễn Bá Thắng |
-| **Ngày trình** | 11/12/2026 |
-| **Thiết kế tổng thể** | Đã duyệt 11/12/2026 (12 sản phẩm) — phê duyệt này chỉ cho phép đưa hồ sơ đi review, **CHƯA phê duyệt viết code, CHƯA phê duyệt triển khai production** |
+| **Trạng thái** | **READY FOR DESIGN RE-REVIEW** — nộp lại sau verdict **REVISE BEFORE IMPLEMENTATION** của Independent Design Review (11/12/2026); trừ phần chờ xác nhận trước vận hành (xem `decision-register.md`) |
+| **Ngày trình** | 11/12/2026 · **Cập nhật V1.1:** 11/12/2026 |
+| **Thiết kế tổng thể** | Đã duyệt 11/12/2026 (12 sản phẩm) — phê duyệt này chỉ cho phép đưa hồ sơ đi review, **CHƯA phê duyệt viết code, CHƯA phê duyệt triển khai production**. V1.1 đã đưa đủ 32 giá trị OWNER DECISION V1.1 (anh gửi 11/12/2026) vào Decision Register — **không tuyên bố PRODUCTION READY, không tuyên bố OPERATIONALLY APPROVED** |
 
-> **LƯU Ý — TOÀN BỘ SỐ LIỆU LÀ GIẢ ĐỊNH.** Mọi số liệu quy mô trong hồ sơ (45 nhà thầu, 3.000 lao động, 5 khu vực thi công Z1–Z5, 12 nhân sự Ban HSSE theo Phương án V4-A, snapshot tháng T18) đều là **GIẢ ĐỊNH** phục vụ mock test, chưa có kế hoạch huy động EPC xác nhận. Mọi tỉ lệ, KPI, thời hạn và yêu cầu tham chiếu chưa phê duyệt đều viết dạng tham số có trạng thái PROPOSED / TO BE CONFIRMED — **không được dùng làm căn cứ chặn hay phạt nhà thầu**. Mọi quyết định còn mở đều ở trạng thái **CHỜ CHỐT** (xem `decision-register.md` và `00-phieu-quyet-dinh.md`).
+> **LƯU Ý — TOÀN BỘ SỐ LIỆU LÀ GIẢ ĐỊNH.** Mọi số liệu quy mô trong hồ sơ (45 nhà thầu, 3.000 lao động, 5 khu vực thi công Z1–Z5, 12 nhân sự Ban HSSE theo Phương án V4-A, snapshot tháng T18) đều là **GIẢ ĐỊNH** phục vụ mock test, chưa có kế hoạch huy động EPC xác nhận. Mọi tỉ lệ, KPI, thời hạn và yêu cầu tham chiếu chưa phê duyệt đều viết dạng tham số có trạng thái PROPOSED / TO BE CONFIRMED — **không được dùng làm căn cứ chặn hay phạt nhà thầu**. **32 quyết định OWNER DECISION V1.1 đã có giá trị** do anh Nguyễn Bá Thắng gửi 11/12/2026 (xem `owner-decision-v1.1-source.md` + `decision-register.md`, 4 trạng thái DESIGN ACCEPTED / DEMO PARAMETER / PENDING PROJECT APPROVAL / VERIFIED REQUIREMENT); các phần ghi PENDING PROJECT APPROVAL vẫn chưa được dùng làm căn cứ chặn/phạt/vận hành thật.
 
 ## Phạm vi review
 
@@ -16,7 +16,7 @@ Reviewer độc lập được đề nghị kiểm tra:
 
 1. **Tính đầy đủ và nhất quán nội bộ** của 12 sản phẩm thiết kế (mục lục bên dưới).
 2. **Tính truy vết** yêu cầu BRS → FRS → Workflow → Database → RACI → Wireframe → Test Case — xem `requirements-traceability-matrix.md`, đặc biệt §4 (33 khoảng trống) và §5 (3 mâu thuẫn C-01…C-03 giữa các file).
-3. **Các quyết định còn mở** — xem `decision-register.md` (32 quyết định, tất cả CHỜ CHỐT) và `00-phieu-quyet-dinh.md` (phiếu để ghi lựa chọn). Chú ý 7 quyết định/mục **CHƯA CÓ ĐỀ XUẤT**: Q11, X1, X2, X3, X4, X5, M7.
+3. **Các quyết định OWNER DECISION V1.1** — xem `decision-register.md` (32 quyết định, đủ giá trị do anh gửi 11/12/2026, 4 trạng thái DESIGN ACCEPTED / DEMO PARAMETER / PENDING PROJECT APPROVAL / VERIFIED REQUIREMENT; phân loại MVP giả lập vs phê duyệt chính thức; 21 mặc định cũ bị thay thế; phụ lục 268 vị trí chờ cập nhật) và `owner-decision-v1.1-source.md` (bản gốc giá trị owner). 7 quyết định/mục từng CHƯA CÓ ĐỀ XUẤT ở v1 (Q11, X1, X2, X3, X4, X5, M7) nay đã có lựa chọn. Phiếu `00-phieu-quyet-dinh.md` đã cập nhật theo giá trị V1.1 ở wave 2 (đủ 32 quyết định có giá trị thật).
 4. **Tính khả thi của kiến trúc** (phương án A: Vercel + serverless + Postgres quản lý) và lộ trình GĐ0–GĐ3 trong `04-kien-truc-he-thong.html`.
 5. **Kết luận workload** trong `12-phan-tich-workload.md`: nhóm hiện trường B1/B2/B3 vẫn ~94% tải sau công cụ; A10 chỉ hết quá tải nếu dữ liệu EPC tốt — công cụ **không** phải lời giải cho quá tải hiện trường.
 
@@ -46,7 +46,8 @@ Không thuộc phạm vi review lần này: viết code, triển khai production
 | Tài liệu | File | Nội dung |
 |---|---|---|
 | Requirements Traceability Matrix | [requirements-traceability-matrix.md](requirements-traceability-matrix.md) | Truy vết 22 yêu cầu BRS qua 7 tầng; 8 hàng đầy đủ, 33 khoảng trống ghi rõ |
-| Decision Register | [decision-register.md](decision-register.md) | 32 quyết định (Q1–Q14, Q-KT1–Q-KT7, (a)–(e), X1–X6): đề xuất, thay thế, ưu/nhược điểm, tác động nếu chọn sai, nhóm chặn A/B/C |
+| Decision Register | [decision-register.md](decision-register.md) | 32 quyết định (Q1–Q14, Q-KT1–Q-KT7, (a)–(e), X1–X6) — **V1.1**: lựa chọn cũ / lựa chọn V1.1 / căn cứ thay đổi / trạng thái (4 trạng thái owner) / phạm vi phê duyệt thiết kế / điều kiện cần xác nhận trước vận hành / file bị ảnh hưởng; mục Phân loại A/B (MVP giả lập vs phê duyệt chính thức); mục Mặc định cũ bị thay thế (21 hàng); phụ lục 268 vị trí chờ cập nhật theo giá trị V1.1 |
+| Owner Decision V1.1 (bản gốc) | [owner-decision-v1.1-source.md](owner-decision-v1.1-source.md) | Toàn bộ 32 giá trị OWNER DECISION V1.1 do anh Nguyễn Bá Thắng gửi 11/12/2026, kèm 4 trạng thái phê duyệt và §IV yêu cầu cập nhật hồ sơ |
 
 ## Cách xem wireframe, ERD và kiến trúc
 
@@ -64,7 +65,7 @@ Trên GitHub, file HTML hiển thị dạng mã nguồn; để xem dạng render
 - Một nguồn dữ liệu thống nhất, nhập liệu một lần, sử dụng nhiều nơi; EPC cung cấp dữ liệu gốc.
 - Không làm thay hệ thống PTW hoặc hoạt động giám sát trực tiếp của EPC.
 - Không hard-code tỉ lệ, KPI, thời hạn và yêu cầu tham chiếu chưa được phê duyệt.
-- Điểm KPI cao không được bù trừ kiểm soát trọng yếu mất hiệu lực (chặn cứng G-1/G-2/G-3).
+- Điểm KPI cao không được dùng để hợp thức hóa tiếp tục thi công khi mất kiểm soát trọng yếu — mất kiểm soát thì xử lý an toàn ngay tại phạm vi bị ảnh hưởng, độc lập với điểm hiệu quả; **không tự động khóa hạng C/D** (cơ chế chặn cứng G-1/G-2/G-3 của v1 đã bị thay thế theo OWNER DECISION V1.1 Q2/(b); chi tiết cơ chế mới xem file 09 V1.1).
 - 12 phân hệ: Executive Command Center · Digital Passport 360° · Prequalification/Tender/Contract · Mobilization Stage-Gate · Control of Work/PTW/SIMOPS · Critical Control Verification · Verification/Monitoring/Inspection/Audit · Incident/NCR/CAPA/Stop Work · Training/Competency/Manpower/Equipment · Document Control/Legal/Compliance · Performance Scorecard · MoC/Demobilization/Close-out.
 
 ## File đi kèm
@@ -77,5 +78,5 @@ Trên GitHub, file HTML hiển thị dạng mã nguồn; để xem dạng render
 
 ## Trạng thái và bước tiếp theo
 
-- **Hiện tại:** DESIGN REVIEW PENDING. Nhánh này chỉ chứa hồ sơ thiết kế; không thay đổi bất kỳ nội dung, chức năng, mã nguồn hay dữ liệu nào của app hiện tại trên `main`.
-- **Sau review:** chốt các quyết định trong `decision-register.md` / `00-phieu-quyet-dinh.md`, xử lý các khoảng trống và mâu thuẫn nêu trong RTM, rồi mới triển khai code theo lộ trình GĐ0–GĐ3 trong file 04 (MVP database động + Contractor Portal trước).
+- **Hiện tại:** READY FOR DESIGN RE-REVIEW (V1.1). Nhánh này chỉ chứa hồ sơ thiết kế; không thay đổi bất kỳ nội dung, chức năng, mã nguồn hay dữ liệu nào của app hiện tại trên `main`.
+- **Sau re-review:** cập nhật phiếu quyết định theo giá trị V1.1, xử lý các khoảng trống và mâu thuẫn nêu trong RTM, rồi mới triển khai code theo lộ trình GĐ0–GĐ3 trong file 04 (MVP database động + Contractor Portal trước) — sau khi các điều kiện PENDING PROJECT APPROVAL liên quan được xác nhận trước vận hành.
