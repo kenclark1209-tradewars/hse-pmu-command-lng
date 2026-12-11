@@ -66,6 +66,28 @@
     var snap = nowOf({}, state).toISOString();
     state.auditLog.push({ ts: snap, snapshotTs: snap, machineTs: new Date().toISOString(), actor: actor || state.currentRole || 'A1', action: action, detail: detail || '' });
   }
+  /* I2: Stop Work đang mở = mọi trạng thái chưa "Đã gỡ" (whitelist chuẩn
+     Đang dừng/Đang khắc phục/Chờ gỡ/Đã gỡ ở WsCore) — chỉ nguyên văn "Đã gỡ" mới đóng. */
+  function isStopWorkOpen(sw) { return !!sw && sw.status !== 'Đã gỡ'; }
+  /* J1/J2/U09: một định nghĩa với WsCore — CC chặn việc = Mất/Hết hiệu lực;
+     induction fail-closed (chỉ true); FAT chuẩn hoá biến thể type/classification. */
+  function wsCore() { return (typeof window !== 'undefined' && window.CCC && window.CCC.WsCore) || null; }
+  function isCcBlocking(c) {
+    var core = wsCore();
+    if (core && core.isCcBlocking) return core.isCcBlocking(c);
+    var n = norm(c && c.status); return n === 'mat hieu luc' || n === 'het hieu luc';
+  }
+  /* K1: CC chặn việc trong state — CC cũ đã thay thế hợp lệ không còn chặn. */
+  function blockingCcs(state, list) {
+    var core = wsCore();
+    if (core && core.blockingCriticalControls) return core.blockingCriticalControls(state, list);
+    return (list || []).filter(isCcBlocking);
+  }
+  function incidentType(i) {
+    var core = wsCore();
+    if (core && core.canonicalIncidentType) return core.canonicalIncidentType(i);
+    return String((i && i.type) || '').trim().toUpperCase();
+  }
   function findStopWork(state, id) {
     return (state.stopWorks || []).find(function (s) { return s.id === id; }) || null;
   }
@@ -139,7 +161,7 @@
   function otherActiveStopWorks(state, exceptId, zone, contractId) {
     return (state.stopWorks || []).filter(function (s) {
       if (s.id === exceptId) return false;
-      if (norm(s.status) !== 'dang dung') return false;
+      if (!isStopWorkOpen(s)) return false;
       if (zone && s.zone !== zone) return false;
       // QA-005: phạm vi dừng là KHU VỰC — lệnh dừng của hợp đồng khác cùng khu
       // vực vẫn chặn gỡ/nối lại việc (nhất quán với issuePTW).
@@ -288,18 +310,24 @@
       'cần xác nhận JSA/START của tổ thi công');
     add('G4-3 PTW', opts.ptwConfirmed === true || job.ptwConfirmed === true || !!job.ptwId,
       'cần PTW do EPC cấp (hoặc kế hoạch PTW đã xác nhận khi xin EA)');
-    var ccBad = (state.criticalControls || []).filter(function (c) {
-      return c.zone === job.zone && norm(c.status) === 'mat hieu luc';
-    });
+    var ccBad = blockingCcs(state, (state.criticalControls || []).filter(function (c) {
+      return c.zone === job.zone;
+    }));
     var swZone = (state.stopWorks || []).filter(function (x) {
-      return x.zone === job.zone && norm(x.status) === 'dang dung';
+      return x.zone === job.zone && isStopWorkOpen(x);
     });
     var degB = degradedBlock(state, job.zone, opts);
     add('G4-4 Kiểm soát trọng yếu hiệu lực trong khu vực', !ccBad.length && !degB.blocked && !swZone.length,
       ccBad.length ? ('mất hiệu lực: ' + ccBad.map(function (c) { return c.id; }).join(', '))
         : (swZone.length ? ('còn Stop Work đang mở: ' + swZone.map(function (x) { return x.id; }).join(', '))
         : (degB.blocked ? degB.reason : '')));
-    var noInd = (state.workers || []).filter(function (w) { return w.contractId === job.contractId && w.inductionCompleted === false; });
+    var coreInd = wsCore();
+    var noInd = (state.workers || []).filter(function (w) {
+      if (w.contractId !== job.contractId) return false;
+      if (coreInd && coreInd.isWorkerActive && !coreInd.isWorkerActive(w)) return false;
+      return coreInd && coreInd.workerInducted ? !coreInd.workerInducted(w)
+        : w.inductionCompleted !== true;
+    });
     add('G4-5 Induction/chứng chỉ của người được phân công', opts.crewCertifiedConfirmed === true,
       noInd.length ? ('còn ' + noInd.length + ' lao động của hợp đồng chưa induction — chỉ phân công người đã đủ điều kiện và xác nhận') : 'cần xác nhận tổ thi công đã induction + chứng chỉ còn hiệu lực');
     add('G4-6 Thiết bị đăng ký/kiểm định còn hiệu lực', opts.equipmentConfirmed === true,
@@ -341,7 +369,7 @@
     var checks = [];
     var sw = findStopWork(state, stopWorkId);
     if (!sw) return { ok: false, code: 'NOT_FOUND', reason: 'Không tìm thấy lệnh Stop Work ' + stopWorkId + '.' };
-    if (norm(sw.status) === 'da go') {
+    if (sw.status === 'Đã gỡ') {
       return { ok: false, code: 'ALREADY_LIFTED', reason: 'Lệnh ' + stopWorkId + ' đã được gỡ trước đó' + (sw.releasedBy ? (' bởi ' + sw.releasedBy) : '') + '.' };
     }
     if (!code) return { ok: false, code: 'ROLE_REQUIRED', reason: 'Chưa xác định vai trò người gỡ (mô phỏng).' };
@@ -444,7 +472,7 @@
       return { ok: true, code: 'OK', changed: false, step: 3, ptwId: sw.reissuedPtwId,
         reason: 'PTW cấp lại ' + sw.reissuedPtwId + ' đã tồn tại — không cấp trùng.' };
     }
-    if (norm(sw.status) !== 'da go') {
+    if (sw.status !== 'Đã gỡ') {
       return { ok: false, code: 'STEP_ORDER', reason: 'Chưa gỡ Stop Work (bước 2) — không được cấp lại PTW trước.' };
     }
     var roleChk = canActOnStopWork(state, role, stopWorkId, opts);
@@ -528,7 +556,7 @@
     // còn Stop Work khác cùng phạm vi / gate chặn / SWMS chưa duyệt thì dừng
     // ngay tại đây — không gỡ lệnh rồi mới phát hiện không cấp lại được PTW.
     var swPre = findStopWork(state, stopWorkId);
-    if (swPre && norm(swPre.status) === 'dang dung') {
+    if (swPre && isStopWorkOpen(swPre)) {
       var othersPre = otherActiveStopWorks(state, stopWorkId, swPre.zone, swPre.contractId);
       if (othersPre.length) {
         return { ok: false, code: 'OTHER_STOPWORK_ACTIVE', steps: done,
@@ -572,7 +600,8 @@
     opts = opts || {};
     var c = findControl(state, controlId);
     if (!c) return { ok: false, code: 'NOT_FOUND', reason: 'Không tìm thấy kiểm soát trọng yếu ' + controlId + '.' };
-    if (norm(c.status) === 'het hieu luc') {
+    var coreCc = wsCore();
+    if ((coreCc && coreCc.canonicalCcStatus ? coreCc.canonicalCcStatus(c.status) : c.status) === 'Hết hiệu lực') {
       return { ok: false, code: 'TERMINAL_STATE', reason: controlId + ' đang Hết hiệu lực (trạng thái cuối — T-15: không kích hoạt lại; muốn dùng lại phải đăng ký CC mới).' };
     }
     // AUD-004: chỉ A1/A2/B1/B2/B3 theo RACI; verifiedBy phải trùng vai trò đang
@@ -584,7 +613,7 @@
     if (opts.verifiedBy && state.currentRole && opts.verifiedBy !== state.currentRole) {
       return { ok: false, code: 'VERIFIER_MISMATCH', reason: 'Người xác minh (verifiedBy=' + opts.verifiedBy + ') phải trùng vai trò đang mô phỏng (' + state.currentRole + ') — không xác minh thay cho vai khác trong demo.' };
     }
-    if (norm(c.status) === 'co hieu luc') {
+    if ((coreCc && coreCc.canonicalCcStatus ? coreCc.canonicalCcStatus(c.status) : c.status) === 'Có hiệu lực') {
       return { ok: true, code: 'OK', reason: controlId + ' đã Có hiệu lực từ trước — không ghi thêm (AUD-023).', changed: false, stopWorksUnchanged: true };
     }
     var zoneOfRole = { B1: ['Z2', 'Z4'], B2: ['Z3', 'Z4'], B3: ['Z1', 'Z5'] };
@@ -648,14 +677,14 @@
       expiry = new Date(now.getTime() + 12 * 3600000);
     }
     var swOpen = (state.stopWorks || []).filter(function (x) {
-      return norm(x.status) === 'dang dung' && x.zone === ptw.zone;
+      return isStopWorkOpen(x) && x.zone === ptw.zone;
     });
     if (swOpen.length) {
       return { ok: false, code: 'STOPWORK_ACTIVE', reason: 'Khu vực ' + ptw.zone + ' đang có Stop Work mở (' + swOpen.map(function (x) { return x.id; }).join(', ') + ') — không cấp PTW mới cùng khu vực/phạm vi.', stopWorks: swOpen.map(function (x) { return x.id; }) };
     }
-    var ccBad = (state.criticalControls || []).filter(function (c) {
-      return c.zone === ptw.zone && norm(c.status) === 'mat hieu luc';
-    });
+    var ccBad = blockingCcs(state, (state.criticalControls || []).filter(function (c) {
+      return c.zone === ptw.zone;
+    }));
     if (ccBad.length) {
       return { ok: false, code: 'CC_INEFFECTIVE', reason: 'Khu vực ' + ptw.zone + ' đang có kiểm soát trọng yếu Mất hiệu lực (' + ccBad.map(function (c) { return c.id; }).join(', ') + ') — khôi phục CC trước khi cấp PTW.', controls: ccBad.map(function (c) { return c.id; }) };
     }
@@ -711,9 +740,9 @@
       if (contractIds.indexOf(r.contractId) >= 0) hours += (r.hoursWorkedYTD || 0);
     });
     var recs = (state.incidents || []).filter(function (i) {
-      return contractIds.indexOf(i.contractId) >= 0 && ['FAT', 'LTI', 'MTC', 'RWDC'].indexOf(String(i.type).toUpperCase()) >= 0;
+      return contractIds.indexOf(i.contractId) >= 0 && ['FAT', 'LTI', 'MTC', 'RWDC'].indexOf(incidentType(i)) >= 0;
     });
-    var hasFAT = recs.some(function (i) { return String(i.type).toUpperCase() === 'FAT'; });
+    var hasFAT = recs.some(function (i) { return incidentType(i) === 'FAT'; });
     if (hasFAT) triggers.push('FAT trong kỳ');
     var trir = hours > 0 ? recs.length * 200000 / hours : null;
     var kpi = (typeof window !== 'undefined' && window.CCC && window.CCC.KPI) ? window.CCC.KPI : null;
@@ -833,7 +862,7 @@
     }
     var inc = (state.incidents || []).find(function (i) { return i.id === incidentId; }) || null;
     if (!inc) return { ok: false, code: 'NOT_FOUND', reason: 'Không tìm thấy sự cố ' + incidentId + '.' };
-    var type = String(inc.type || '').toUpperCase();
+    var type = incidentType(inc);
     var serious = type === 'FAT' || norm(inc.severity || '') === 'nghiem trong';
     if (!serious) {
       return { ok: false, code: 'NOT_FATAL_OR_SERIOUS', reason: inc.id + ' (' + inc.type + ') không phải sự cố tử vong/nghiêm trọng — xử lý theo luồng sự cố thông thường, không kích hoạt quy trình này.' };

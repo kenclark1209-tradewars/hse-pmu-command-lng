@@ -19,8 +19,18 @@
       .replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase().trim();
   }
   function ccEffective(c) {
+    var core = window.CCC && CCC.WsCore;
+    if (core && core.canonicalCcStatus) return core.canonicalCcStatus(c.status) === 'Có hiệu lực';
     var s = norm(c.status || '');
     return /hieu luc/.test(s) && !/mat|het|suy|chua|cho/.test(s);
+  }
+  /* K1: CC chặn việc theo một định nghĩa WsCore — đồng nghĩa chặn, phủ định
+     không hạ oan, CC cũ đã thay thế hợp lệ không còn đếm chặn. */
+  function ccBlocking(c) {
+    var core = window.CCC && CCC.WsCore;
+    if (core && core.blockingCriticalControls)
+      return core.blockingCriticalControls(S(), [c]).length > 0;
+    return /mat hieu luc|het hieu luc/.test(norm(c.status));
   }
   function S() {
     // Store thật expose get() (không có .state) — dùng get() trước, .state chỉ là fallback.
@@ -34,6 +44,50 @@
       incidents: [], stopWorks: [], tasks: [], auditLog: [], settings: {} };
   }
   function currentRole() { var st = S(); return st.currentRole || st.role || 'A1'; }
+  function isWs() { return S().mode === 'workspace'; }
+  /* H1/H2: bề mặt 16 màn hình (Đánh giá/Sẵn sàng/Nhà thầu) trên workspace thật phải
+     hiện trạng thái HIỆU LỰC tính từ gate/hồ sơ (WsCore), không tin trường
+     stage/lifecycle/tiền kiểm thô trong state — hồ sơ hết hạn sau khi xác nhận
+     readiness hay trạng thái tự phong đều không hiện Đủ/Được phép. Fixture Present
+     giữ trạng thái giả lập khai báo (đối chiếu G3 ở KPI.scorecard/canStart). */
+  function isWsState() { var st = S(); return st.version === 'ccc-workspace-v61' || st.mode === 'workspace'; }
+  function effStage(c) {
+    var core = window.CCC && CCC.WsCore;
+    if (core && core.effectiveStageGateState && isWsState()) {
+      try { return core.effectiveStageGateState(S(), c, now()); } catch (e) {}
+    }
+    return c.stageGateState || c.gateState || '';
+  }
+  function effLife(c) {
+    var core = window.CCC && CCC.WsCore;
+    if (core && core.effectiveLifecycleState && isWsState()) {
+      try { return core.effectiveLifecycleState(S(), c, now()); } catch (e) {}
+    }
+    return c.lifecycleState || '';
+  }
+  var PREQUAL_STATUSES = ['Chưa đánh giá', 'Đang đánh giá', 'Đạt',
+    'Đạt có điều kiện (HSEIP)', 'Không đạt', 'Hết hạn'];
+  function effPq(pq) {
+    if (!pq) return '';
+    var core = window.CCC && CCC.WsCore;
+    if (core && core.effectivePrequalStatus && isWsState()) {
+      try { return core.effectivePrequalStatus(S(), pq, now()); } catch (e) {}
+    }
+    return PREQUAL_STATUSES.indexOf(pq.status) >= 0 ? pq.status : 'Chưa đánh giá';
+  }
+  function effPqScore(pq) {
+    if (!pq || effPq(pq) !== pq.status) return '—';
+    /* I3: điểm tiền kiểm chỉ hiện khi là số 0–100 hợp lệ. */
+    var core = window.CCC && CCC.WsCore;
+    var v = core && core.validPrequalScore ? core.validPrequalScore(pq.score) : null;
+    return v === null ? '—' : v;
+  }
+  /* I2: Stop Work đang mở = chưa "Đã gỡ" (whitelist chuẩn, một định nghĩa WsCore). */
+  function isStopWorkOpen(x) {
+    var core = window.CCC && CCC.WsCore;
+    if (core && core.isStopWorkOpen) return core.isStopWorkOpen(x);
+    return !!x && x.status !== 'Đã gỡ';
+  }
   // Kiểm chứng: seed thật dùng verificationChecks (plannedDate/completedDate),
   // stub dùng verifications (dueDate). Chuẩn hóa qua 2 helper này.
   function verifList() { return arr('verificationChecks', ['verifications']); }
@@ -111,7 +165,7 @@
   function chip(status) {
     var s = norm(status);
     var cls = 'grey', label = status || '—';
-    if (/mat hieu luc|het hieu luc|het han|qua han|tam dinh chi|tu choi|chua du|chua dat|khong dat|dang dung|nguy hiem|major|nghi[em]m trong/.test(s)) cls = 'red';
+    if (/mat hieu luc|het hieu luc|het han|qua han|tam dinh chi|tam dung|tu choi|chua du|chua dat|khong dat|dang dung|cho go|khong duoc xet|nguy hiem|major|nghi[em]m trong/.test(s)) cls = 'red';
     else if (/dat co dieu kien|suy giam/.test(s)) cls = 'yellow';
     else if (/dat|hieu luc|da dong|^dong$|hoan thanh|du dieu kien|da phe duyet|da cap|da go|tot/.test(s) && !/chua|cho |dang |mo\b|het/.test(s)) cls = 'green';
     else if (/cho |dang khac phuc|dang dieu tra|mo\b|dang danh gia/.test(s)) cls = 'yellow';
@@ -195,8 +249,8 @@
             ncrOpen: raw.ncr ? raw.ncr.open : ncrs.filter(isOpen).length,
             ncrOverdue: overdueItems('ncr') || [],
             incidentsOpen: incs.filter(isOpen).length,
-            stopWorksActive: raw.stopWorksOpen ? raw.stopWorksOpen.length : sws.filter(isOpen).length,
-            ccIneffective: ccs.filter(function (c) { return /mat hieu luc/.test(norm(c.status)); }),
+            stopWorksActive: raw.stopWorksOpen ? raw.stopWorksOpen.length : sws.filter(isStopWorkOpen).length,
+            ccIneffective: ccs.filter(ccBlocking),
             ccDegraded: ccs.filter(function (c) { return /suy giam/.test(norm(c.status)); }),
             ccEffective: ccs.filter(ccEffective),
             trir: raw.trir, ltir: raw.ltir, totalHoursYTD: raw.hours,
@@ -218,8 +272,8 @@
       totalContractors: arr('contractors').length, totalContracts: arr('contracts').length,
       ptwOpen: ptws2.filter(isOpen).length, ptwOverdue: ptwOver,
       ncrOpen: ncrs2.filter(isOpen).length, ncrOverdue: ncrOver,
-      incidentsOpen: incs2.filter(isOpen).length, stopWorksActive: sws2.filter(isOpen).length,
-      ccIneffective: ccs2.filter(function (c) { return /mat hieu luc/.test(norm(c.status)); }),
+      incidentsOpen: incs2.filter(isOpen).length, stopWorksActive: sws2.filter(isStopWorkOpen).length,
+      ccIneffective: ccs2.filter(ccBlocking),
       ccDegraded: ccs2.filter(function (c) { return /suy giam/.test(norm(c.status)); }),
       ccEffective: ccs2.filter(ccEffective),
       verificationPct: lead.verificationCompletedPct, ncrClosedOnTimePct: lead.ncrClosedOnTimePct,
@@ -454,7 +508,7 @@
     /* ---- Quyết định: sắp xếp theo độ nghiêm trọng (AUD-010) ---- */
     var decisions = [];
     function pushDec(sev, rank, title, meta, link) { decisions.push({ sev: sev, rank: rank, title: title, meta: meta, link: link }); }
-    arr('stopWorks').filter(isOpen).forEach(function (s) {
+    arr('stopWorks').filter(isStopWorkOpen).forEach(function (s) {
       pushDec('red', 1, 'Stop Work đang dừng: ' + (s.reason || s.id), (s.contractor || '') + ' · ' + (s.zone || '') + ' · do ' + (s.issuedBy || '') + ' · ' + dstr(s.issuedAt), '#/remediation?sw=' + encodeURIComponent(s.id));
     });
     (d.ccIneffective || []).forEach(function (c) {
@@ -472,8 +526,8 @@
     (d.ccDegraded || []).forEach(function (c) {
       pushDec('yellow', 6, 'Kiểm soát SUY GIẢM (không làm ngoại lệ cho điều kiện an toàn bắt buộc): ' + (c.name || c.id), (c.contractor || '') + ' · ' + (c.zone || ''), '#/field?cc=' + encodeURIComponent(c.id));
     });
-    arr('contracts').filter(function (c) { return /chua du|tu choi/i.test(norm(c.stageGateState || c.gateState || '')); }).forEach(function (c) {
-      pushDec('yellow', 7, 'Hợp đồng chưa đủ điều kiện Stage-Gate: ' + c.id, contractorName(c.contractorId) + ' · ' + (c.stageGateState || ''), '#/readiness?c=' + encodeURIComponent(c.id));
+    arr('contracts').filter(function (c) { return /chua du|tu choi/i.test(norm(effStage(c))); }).forEach(function (c) {
+      pushDec('yellow', 7, 'Hợp đồng chưa đủ điều kiện Stage-Gate: ' + c.id, contractorName(c.contractorId) + ' · ' + effStage(c), '#/readiness?c=' + encodeURIComponent(c.id));
     });
     arr('incidents').filter(isOpen).forEach(function (i) {
       pushDec('yellow', 8, 'Sự cố đang xử lý (' + (i.type || '') + '): ' + (i.description || i.id), (i.contractor || '') + ' · ' + dstr(i.date), '#/remediation?inc=' + encodeURIComponent(i.id));
@@ -521,8 +575,8 @@
       if (sim.a10.loadPct != null && sim.a10.loadPct > 100) overloaded.push('A10 (' + fmtVi(sim.a10.loadPct) + '%)');
     }
     var nextAction = urgent.length ? urgent[0].title : (queued.length ? queued[0].title : 'Không còn việc gấp — rà soát lịch kiểm chứng sắp tới.');
-    var epc02Risk = arr('stopWorks').some(function (x) { return isOpen(x) && x.contractId === 'HĐ-EPC-02-2026'; });
-    var q7 = '<div class="panel q7-panel"><h3>Bảng điều hành 30 giây — 7 câu hỏi của Trưởng ban (thời điểm mô phỏng ' + esc(dstr(nowD)) + ')</h3>'
+    var epc02Risk = arr('stopWorks').some(function (x) { return isStopWorkOpen(x) && x.contractId === 'HĐ-EPC-02-2026'; });
+    var q7 =  '<div class="panel q7-panel"><h3>Bảng điều hành 30 giây — 7 câu hỏi của Trưởng ban (' + (isWs() ? 'dữ liệu workspace · ' : 'thời điểm mô phỏng ') + esc(dstr(nowD)) + ')</h3>'
       + '<div class="table-wrap"><table class="q7-table"><tbody>'
       + '<tr><td><b>1. Trạng thái dự án?</b></td><td>' + (d.alerts && d.alerts.length ? '<span class="chip red">' + d.alerts.length + ' cảnh báo cần xử lý</span> ' : '<span class="chip green">Trong ngưỡng</span> ') + 'TRIR ' + fmtVi(d.trir) + ' · PTW quá hạn ' + (d.ptwOverdue ? d.ptwOverdue.length : 0) + '/' + d.ptwOpen + ' · kiểm soát trọng yếu mất hiệu lực ' + (d.ccIneffective || []).length + ' · Stop Work đang dừng ' + d.stopWorksActive + '</td></tr>'
       + '<tr><td><b>2. Nhà thầu nào vấn đề nghiêm trọng nhất?</b></td><td>'
@@ -530,7 +584,7 @@
         + (epc02Risk ? 'Rủi ro vận hành trọng yếu nhất hiện tại: <a href="#/evaluation?c=' + encodeURIComponent('HĐ-EPC-02-2026') + '">HĐ-EPC-02-2026</a> — CC-07 mất hiệu lực + SW-014 đang dừng ở Z2.' : '')
         : 'Chưa có hợp đồng nào có hạng để so sánh') + '</td></tr>'
       + '<tr><td><b>3. Khu vực nào rủi ro trọng yếu?</b></td><td>' + (zoneRisk ? '<b>' + esc(zoneRisk) + '</b> — ' + zoneRiskN + ' mục mở (nhiều nhất dự án). Bấm sơ đồ khu vực bên dưới để xem chi tiết.' : '—') + '</td></tr>'
-      + '<tr><td><b>4. Công việc nào đang bị dừng?</b></td><td>' + (d.stopWorksActive ? arr('stopWorks').filter(isOpen).map(function (s) { return '<a href="#/remediation?sw=' + encodeURIComponent(s.id) + '">' + esc(s.id) + '</a> (' + esc(s.zone || '') + ' — ' + esc(s.reason || '') + ')'; }).join('<br>') : 'Không có lệnh Stop Work chính thức đang mở. Lưu ý: hàn cắt ở Z3 vẫn phải dừng theo phạm vi CC-10 mất hiệu lực (không phải lệnh Stop Work chính thức).') + '</td></tr>'
+      + '<tr><td><b>4. Công việc nào đang bị dừng?</b></td><td>' + (d.stopWorksActive ? arr('stopWorks').filter(isStopWorkOpen).map(function (s) { return '<a href="#/remediation?sw=' + encodeURIComponent(s.id) + '">' + esc(s.id) + '</a> (' + esc(s.zone || '') + ' — ' + esc(s.reason || '') + ')'; }).join('<br>') : 'Không có lệnh Stop Work chính thức đang mở. Lưu ý: hàn cắt ở Z3 vẫn phải dừng theo phạm vi CC-10 mất hiệu lực (không phải lệnh Stop Work chính thức).') + '</td></tr>'
       + '<tr><td><b>5. Việc gì cần tôi quyết định?</b></td><td><b>' + urgent.length + ' việc gấp</b> + ' + queued.length + ' việc xếp hàng đợi. Ba việc đầu: '
       + urgent.slice(0, 3).map(function (x, i) { return (i + 1) + ') <a href="' + x.link + '">' + esc(x.title) + '</a>'; }).join(' · ')
       + ' — danh sách đầy đủ ở mục "Việc cần quyết định" bên dưới.</td></tr>'
@@ -547,8 +601,8 @@
     var zoneSel = UI.zoneSel || 'Z2';
     function zoneTone(z) {
       var n = zoneItems && zoneItems.byZone[z] ? zoneItems.byZone[z].ids.length : 0;
-      var sw = arr('stopWorks').filter(function (s) { return isOpen(s) && s.zone === z; }).length;
-      var ccBad = arr('criticalControls').filter(function (c) { return c.zone === z && /mat hieu luc/.test(norm(c.status)); }).length;
+      var sw = arr('stopWorks').filter(function (s) { return isStopWorkOpen(s) && s.zone === z; }).length;
+      var ccBad = arr('criticalControls').filter(function (c) { return c.zone === z && ccBlocking(c); }).length;
       var ccDeg = arr('criticalControls').filter(function (c) { return c.zone === z && /suy giam/.test(norm(c.status)); }).length;
       var ptwOver = arr('ptw', ['ptws']).filter(function (x) { return x.zone === z && isOpen(x) && isOverdueDate(x.expiry); }).length;
       var erw = (S().emergencyReadiness || {});
@@ -566,7 +620,17 @@
         + '<div class="sub">' + n + ' mục mở · ' + ptwN + ' PTW mở · phụ trách ' + zoneMeta[z].lead + '</div></button>';
     }).join('');
     var zd = zoneDetail(zoneSel);
-    var zonePanel = '<div class="panel"><h3>Sơ đồ 5 khu vực — Tổng quan rủi ro dự án (GIẢ ĐỊNH)</h3>'
+    var zonePanel = isWs()
+      ? '<div class="panel"><h3>Khu vực dự án — Tổng quan rủi ro</h3><p class="progress-note">'
+        + (((st.project || {}).areas || []).length ? 'Khu vực do bạn thiết lập: ' + esc(st.project.areas.join(', ')) + '. Số mục mở tính từ dữ liệu workspace theo khu vực ghi trên bản ghi.'
+          : 'Chưa thiết lập khu vực dự án — vào <a href="#/ws-home">Workspace</a> nhập khu vực thật; hệ thống không tự giả định 5 khu vực.')
+        + '</p><div class="grid g5">' + (((st.project || {}).areas || []).map(function (a) {
+            var open = arr('ptw', ['ptws']).filter(function (x) { return isOpen(x) && x.zone === a; }).length;
+            var swN = arr('stopWorks').filter(function (x) { return isStopWorkOpen(x) && x.zone === a; }).length;
+            return '<div class="stat ' + (swN ? 'alert' : 'good') + '"><div class="num" style="font-size:18px">' + esc(a) + '</div>'
+              + '<div class="sub">' + open + ' PTW mở · ' + swN + ' Stop Work mở (dữ liệu workspace)</div></div>';
+          }).join('') || '<div class="empty">Chưa có khu vực nào được thiết lập.</div>') + '</div></div>'
+      : '<div class="panel"><h3>Sơ đồ 5 khu vực — Tổng quan rủi ro dự án (GIẢ ĐỊNH)</h3>'
       + '<p class="progress-note">Sơ đồ khu vực Z1–Z5 là giả định để trình diễn, KHÔNG phải mặt bằng thiết kế chính thức của dự án. Màu trạng thái tính từ dữ liệu hiện tại: đỏ = có Stop Work đang dừng hoặc kiểm soát trọng yếu mất hiệu lực; vàng = thiếu nguồn lực ứng cứu, PTW quá hạn, kiểm soát suy giảm hoặc ≥30 mục mở; xanh = không có các yếu tố trên. Bấm từng khu vực để xem chi tiết.</p>'
       + '<div class="grid g5">' + zoneCards + '</div><div id="zoneDetail">' + zd + '</div></div>';
 
@@ -662,7 +726,7 @@
       + '<p class="progress-note">Người nhận phải là thành viên Ban HSSE; hạn trong quá khứ bị chặn; không thay đổi thì không ghi nhật ký trùng. Thay đổi phản ánh ngay ở bảng phân công.</p></div></details>'
       + '<details class="fold-panel"><summary>Phân công &amp; dự phòng (cơ cấu 12 người) + hồ sơ vị trí</summary><div class="fold-body">'
       + '<div class="table-wrap"><table><thead><tr><th>Mã</th><th>Vai trò</th><th>Người phụ trách</th><th>Dự phòng / báo cáo</th></tr></thead><tbody>' + teamRows + '</tbody></table></div>'
-      + '<p class="progress-note">Tên nhân sự (trừ A1 — Nguyễn Bá Thắng) là giả định. Cùng nguồn dữ liệu với trình diễn bước 7.</p>'
+      + (isWs() ? '<p class="progress-note">Cơ cấu V4-A là mẫu thiết kế đề xuất — chưa bố trí thực tế; tên nhân sự để trống cho tới khi bố trí thật.</p>' : '<p class="progress-note">Tên nhân sự (trừ A1 — Nguyễn Bá Thắng) là giả định. Cùng nguồn dữ liệu với trình diễn bước 7.</p>')
       + '<div style="margin-top:10px"><label><b>Hồ sơ vị trí (8 mục):</b> </label> <select id="teamSel">' + team.map(function (m) { return '<option value="' + esc(m.code) + '"' + (teamSel === m.code ? ' selected' : '') + '>' + esc(m.code) + ' — ' + esc(m.role || '') + '</option>'; }).join('') + '</select></div>'
       + '<div id="teamDetail">' + teamDetailHtml + '</div></div></details>';
     el.innerHTML = html;
@@ -697,7 +761,7 @@
     var ptw = arr('ptw', ['ptws']).filter(function (p) { return p.zone === z && isOpen(p); });
     var ptwOver = ptw.filter(function (p) { return isOverdueDate(p.expiry || p.expiryDate); });
     var ccs = arr('criticalControls').filter(function (c) { return c.zone === z; });
-    var sw = arr('stopWorks').filter(function (s) { return s.zone === z && isOpen(s); });
+    var sw = arr('stopWorks').filter(function (s) { return s.zone === z && isStopWorkOpen(s); });
     var ncr = arr('ncrs').filter(function (n) { return n.zone === z && isOpen(n); });
     var erw = st.emergencyReadiness || {};
     var gaps = (erw.gaps || []).filter(function (g) { return g.zone === z && norm(g.status) !== 'da bo sung du' && norm(g.status) !== 'da dong'; });
@@ -761,7 +825,7 @@
     } catch (e) { scHtml = '<p class="muted">Không tính được kịch bản.</p>'; }
     return '<div class="two-col"><div>'
       + '<div style="display:flex;gap:14px;flex-wrap:wrap">'
-      + numInput('simContractors', 'Số nhà thầu', p.contractors != null ? p.contractors : 45, 1, 100)
+      + numInput('simContractors', 'Số nhà thầu', p.contractors != null ? p.contractors : (S().contractors || []).length, 0, 200)
       + numInput('simVerif', 'Nhu cầu kiểm chứng (%)', p.verificationDemandPct != null ? p.verificationDemandPct : 100, 0, 200)
       + numInput('simTx', 'Giao dịch/tuần', p.txPerWeek != null ? p.txPerWeek : 100, 0, 500)
       + numInput('simPortal', 'Tỉ lệ portal (0–1)', p.portalRate != null ? p.portalRate : 0.9, 0, 1, 0.05)
@@ -791,7 +855,7 @@
       function v(id, d) { var el = document.getElementById(id); if (!el) return d; var n = Number(el.value); return isNaN(n) ? d : n; }
       var leaveEl = document.getElementById('simLeaveA10');
       return {
-        contractors: v('simContractors', 45), verificationDemandPct: v('simVerif', 100),
+        contractors: v('simContractors', (S().contractors || []).length), verificationDemandPct: v('simVerif', 100),
         txPerWeek: v('simTx', 100), portalRate: v('simPortal', 0.9), errorRate: v('simErr', 0.1111),
         reworkMins: (st.simParams || {}).reworkMins != null ? st.simParams.reworkMins : 17.5,
         fieldStaff: v('simStaff', 3), absenceField: v('simAbsence', 0), incidentHandling: v('simIncident', 0),
@@ -833,7 +897,7 @@
           'SC-1': {}, 'SC-2': { absenceField: 1 }, 'SC-3': { absenceField: 1, incidentHandling: 1 },
           'SC-4': { txPerWeek: 200 }, 'SC-5': { errorRate: 0.3, portalRate: 0.6 }, 'SC-6': { verificationDemandPct: 150 }
         };
-        var base = { contractors: 45, headcount: 3000, zones: 5, shifts: 2, verificationDemandPct: 100, fieldStaff: 3, absenceField: 0, incidentHandling: 0, a10Staff: 1, leaveA10: false, txPerWeek: 100, portalRate: 0.9, errorRate: 0.1111, reworkMins: 17.5, extraConsultantHrs: 0 };
+        var base = isWs() ? { contractors: (S().contractors || []).length, headcount: (S().workers || []).length, zones: ((S().project || {}).areas || []).length, shifts: 1, verificationDemandPct: 100, fieldStaff: 0, absenceField: 0, incidentHandling: 0, a10Staff: 1, leaveA10: false, txPerWeek: 0, portalRate: 0, errorRate: 0, reworkMins: 0, extraConsultantHrs: 0 } : { contractors: 45, headcount: 3000, zones: 5, shifts: 2, verificationDemandPct: 100, fieldStaff: 3, absenceField: 0, incidentHandling: 0, a10Staff: 1, leaveA10: false, txPerWeek: 100, portalRate: 0.9, errorRate: 0.1111, reworkMins: 17.5, extraConsultantHrs: 0 };
         Object.keys(presets[id] || {}).forEach(function (k) { base[k] = presets[id][k]; });
         st.simParams = base;
         saveOnly(); rerender();
@@ -883,7 +947,7 @@
         + '<td>' + esc(c.name || '') + '</td><td>' + esc(c.type || '') + '</td>'
         + '<td>' + cons.map(function (x) { return esc(x.id); }).join('<br>') + '</td>'
         + '<td>' + rels.length + ' quan hệ thầu phụ</td>'
-        + '<td>' + (pq ? chip(pq.status) + ' ' + esc(pq.score !== undefined ? pq.score : '') : '—') + '</td>'
+        + '<td>' + (pq ? chip(effPq(pq)) + ' ' + esc(effPqScore(pq)) : '—') + '</td>'
         + '<td>' + ncr.filter(isOpen).length + ' mở / ' + ncr.length + '</td>'
         + '<td>' + inc.length + '</td><td>' + esc(grade) + '</td></tr>';
     }).join('');
@@ -898,7 +962,7 @@
     var b = document.getElementById('btnAddContractor');
     if (b) b.addEventListener('click', function () {
       if (guestBlocked('thêm nhà thầu')) return;
-      openForm('Thêm nhà thầu (mô phỏng)', [
+      openForm(isWs() ? 'Thêm nhà thầu (workspace)' : 'Thêm nhà thầu (mô phỏng)', [
         { name: 'id', label: 'Mã nhà thầu (VD: NTP-46)', required: true },
         { name: 'name', label: 'Tên pháp nhân', full: true, required: true },
         { name: 'type', label: 'Loại', type: 'select', options: ['EPC', 'NTP'] },
@@ -921,7 +985,7 @@
       + '<a class="btn btn-sm" href="#/contractors">' + esc(t('common.back')) + '</a></div>'
       + '<dl class="kv"><dt>Loại</dt><dd>' + esc(c.type || '—') + '</dd>'
       + '<dt>Liên hệ</dt><dd>' + esc(c.contactName || '—') + (c.contactEmail ? ' · ' + esc(c.contactEmail) : '') + '</dd>'
-      + '<dt>Tiền kiểm</dt><dd>' + (pq ? chip(pq.status) + ' · điểm ' + esc(pq.score !== undefined ? pq.score : '—') : '—') + '</dd>'
+      + '<dt>Tiền kiểm</dt><dd>' + (pq ? chip(effPq(pq)) + ' · điểm ' + esc(effPqScore(pq)) : '—') + '</dd>'
       + '<dt>Do Not Use</dt><dd>' + (c.doNotUse ? '<span class="chip red">DO NOT USE</span>' : '<span class="chip green">Không</span>') + '</dd></dl>'
       + '<div class="tabs">'
       + '<button class="tab-btn active" data-dtab="contracts">Hợp đồng (' + cons.length + ')</button>'
@@ -932,7 +996,7 @@
       + '</div>'
       + dnuHtml(c)
       + '<div id="dtab-contracts">' + (cons.length ? '<div class="table-wrap"><table><thead><tr><th>Hợp đồng</th><th>Gói / phạm vi</th><th>Khu vực</th><th>Vòng đời</th><th>Stage-Gate</th><th>Lao động cao điểm</th><th></th></tr></thead><tbody>'
-        + cons.map(function (x) { return '<tr><td><b>' + esc(x.id) + '</b></td><td>' + esc(x.scope || x.package || '') + '</td><td>' + esc(x.zone || '') + '</td><td>' + chip(x.lifecycleState || '') + '</td><td>' + chip(x.stageGateState || x.gateState || '') + '</td><td>' + esc(x.headcountPeak !== undefined ? x.headcountPeak : '—') + '</td><td><a href="#/readiness?c=' + encodeURIComponent(x.id) + '">Sẵn sàng →</a> · <a href="#/evaluation?c=' + encodeURIComponent(x.id) + '">Scorecard →</a></td></tr>'; }).join('') + '</tbody></table></div>' : empty()) + '</div>'
+        + cons.map(function (x) { return '<tr><td><b>' + esc(x.id) + '</b></td><td>' + esc(x.scope || x.package || '') + '</td><td>' + esc(x.zone || '') + '</td><td>' + chip(effLife(x)) + '</td><td>' + chip(effStage(x)) + '</td><td>' + esc(x.headcountPeak !== undefined ? x.headcountPeak : '—') + '</td><td><a href="#/readiness?c=' + encodeURIComponent(x.id) + '">Sẵn sàng →</a> · <a href="#/evaluation?c=' + encodeURIComponent(x.id) + '">Scorecard →</a></td></tr>'; }).join('') + '</tbody></table></div>' : empty()) + '</div>'
       + '<div id="dtab-subs" hidden>' + (rels.length ? '<div class="table-wrap"><table><thead><tr><th>Quan hệ</th><th>Hợp đồng</th><th>Nhà thầu phụ</th><th>Phạm vi</th><th>Trạng thái</th></tr></thead><tbody>'
         + rels.map(function (r) { return '<tr><td><b>' + esc(r.id || '') + '</b></td><td>' + esc(r.contractId || '') + '</td><td>' + esc(r.subcontractorId || '') + '</td><td>' + esc(r.scope || '') + '</td><td>' + chip(r.status || r.state || '') + '</td></tr>'; }).join('') + '</tbody></table></div>' : empty('Không có quan hệ thầu phụ ghi nhận.')) + '</div>'
       + '<div id="dtab-history" hidden>'
@@ -1039,10 +1103,10 @@
       var passed = gates.filter(function (g) { return /^dat$/.test(norm(g.status || g.result || '')); }).length;
       var cond = gates.filter(function (g) { return /dat co dieu kien/.test(norm(g.status || g.result || '')); }).length;
       var pq = arr('prequalifications', ['prequals']).find(function (p) { return p.contractId === c.id; });
-      return '<tr data-status="' + esc(c.stageGateState || '') + '"><td class="nowrap"><a href="#/readiness?c=' + encodeURIComponent(c.id) + '"><b>' + esc(c.id) + '</b></a></td>'
+      return '<tr data-status="' + esc(effStage(c)) + '"><td class="nowrap"><a href="#/readiness?c=' + encodeURIComponent(c.id) + '"><b>' + esc(c.id) + '</b></a></td>'
         + '<td>' + esc(contractorName(c.contractorId)) + '</td><td>' + esc(c.zone || '') + '</td>'
-        + '<td>' + chip(c.lifecycleState || '') + '</td><td>' + chip(c.stageGateState || c.gateState || '') + '</td>'
-        + '<td>' + (pq ? chip(pq.status) : '—') + '</td><td>' + passed + '/' + gates.length + ' gate đạt' + (cond ? ' · ' + cond + ' có ĐK' : '') + '</td></tr>';
+        + '<td>' + chip(effLife(c)) + '</td><td>' + chip(effStage(c)) + '</td>'
+        + '<td>' + (pq ? chip(effPq(pq)) : '—') + '</td><td>' + passed + '/' + gates.length + ' gate đạt' + (cond ? ' · ' + cond + ' có ĐK' : '') + '</td></tr>';
     }).join('');
     html += panel('Hợp đồng & trạng thái Stage-Gate (' + contracts.length + ')',
       toolbar('qReady', 'fReadyState', ['Đủ điều kiện', 'Đạt có điều kiện', 'Chưa đủ điều kiện', 'Từ chối'])
@@ -1059,8 +1123,21 @@
         // Chuẩn hóa gate thật: gateCode G0–G7, history {at,by,from,to,note}.
         return gates.map(function (g) {
           var code = g.gateCode || g.code || g.id;
+          /* Workspace: trạng thái cổng hiện theo gate thật — G3 là stage hiệu lực,
+             cổng khác tự phong Đủ/Đạt có điều kiện khi còn blocker bị hạ Chưa đủ. */
+          var gStatus = g.status || g.result || '';
+          var core = window.CCC && CCC.WsCore;
+          if (core && isWsState() && contractId) {
+            var contract = contractOf(contractId);
+            if (code === 'G3' && contract) gStatus = effStage(contract);
+            else if ((gStatus === 'Đủ điều kiện' || gStatus === 'Đạt có điều kiện')
+                && core.gateEvaluation(S(), contractId, code, now()).blockers.length > 0)
+              gStatus = 'Chưa đủ điều kiện';
+            else if (['Chưa đủ điều kiện', 'Đủ điều kiện', 'Đạt có điều kiện'].indexOf(gStatus) < 0)
+              gStatus = 'Chưa đủ điều kiện';
+          }
           return { id: g.id, code: code, name: g.type || GATE_NAMES[code] || g.name || '',
-            status: g.status || g.result || '', assessedBy: g.assessedBy || '',
+            status: gStatus, assessedBy: g.assessedBy || '',
             assessedDate: g.validFrom || g.assessedDate || '',
             validUntil: g.validUntil || g.reassessmentDue || null,
             history: (g.history || []).map(function (h) {
@@ -1118,10 +1195,10 @@
       + '<h3>' + esc(c.id) + ' · ' + esc(contractorName(c.contractorId)) + '</h3>'
       + '<a class="btn btn-sm" href="#/readiness">' + esc(t('common.back')) + '</a></div>'
       + '<dl class="kv"><dt>Phạm vi</dt><dd>' + esc(c.scope || c.package || '—') + ' · ' + esc(c.zone || '') + '</dd>'
-      + '<dt>Vòng đời</dt><dd>' + chip(c.lifecycleState || '') + '</dd>'
-      + '<dt>Stage-Gate</dt><dd>' + chip(c.stageGateState || c.gateState || '') + '</dd>'
-      + '<dt>Tiền kiểm</dt><dd>' + (pq ? chip(pq.status) + ' · điểm ' + esc(pq.score !== undefined ? pq.score : '—') : '—') + '</dd></dl>'
-      + '<div class="callout ' + (canStart ? 'green' : 'red') + '"><p><b>G3 (sẵn sàng huy động): ' + esc(g3Status) + ' — ' + (canStart ? 'ĐỦ ĐIỀU KIỆN HUY ĐỘNG.' : 'CHƯA ĐỦ ĐIỀU KIỆN HUY ĐỘNG.') + '</b> '
+      + '<dt>Vòng đời</dt><dd>' + chip(effLife(c)) + '</dd>'
+      + '<dt>Stage-Gate</dt><dd>' + chip(effStage(c)) + '</dd>'
+      + '<dt>Tiền kiểm</dt><dd>' + (pq ? chip(effPq(pq)) + ' · điểm ' + esc(effPqScore(pq)) : '—') + '</dd></dl>'
+      + '<div class="callout ' + (canStart ? 'green' : 'red') + '"><p><b>G3 (sẵn sàng huy động): ' + esc(g3Status) + ' — ' + (canStart ? 'ĐỦ ĐIỀU KIỆN HUY ĐỘNG.' : (cs && cs.operatingEligibility && cs.operatingEligibility.downgrade && cs.operatingEligibility.downgrade !== 'stage' ? 'CHƯA ĐƯỢC BẮT ĐẦU VIỆC MỚI — Operating Eligibility: ' + esc(cs.operatingEligibility.status) + '.' : 'CHƯA ĐỦ ĐIỀU KIỆN HUY ĐỘNG.')) + '</b> '
       + esc(cs && cs.reason ? cs.reason : '') + '</p></div>'
       + '<p class="progress-note">G7 hiện tại: ' + esc(g7Status) + ' — gate đánh giá cuối và đóng hợp đồng, không quyết việc bắt đầu. Cho phép làm từng gói việc do ExecutionAuthorization quyết sau khi kiểm tra đủ 7 điều kiện G4 của gói việc.</p>'
       + '<h4>Stage-Gate — mỗi gate độc lập</h4>'
@@ -1226,7 +1303,7 @@
       + stat(ptws.filter(isOpen).length, 'PTW đang mở', ptwOver.length + ' quá hạn', ptwOver.length ? 'alert' : '', '#/field')
       + stat(ccs.filter(ccEffective).length, 'Kiểm soát trọng yếu có hiệu lực', ccs.length + ' kiểm soát trọng yếu', '', '#/field')
       + stat(ccs.filter(function (c) { return /suy giam/.test(norm(c.status)); }).length, 'Kiểm soát suy giảm', 'Không làm ngoại lệ cho điều kiện an toàn bắt buộc', ccs.some(function (c) { return /suy giam/.test(norm(c.status)); }) ? 'warn' : '', '#/field')
-      + stat(ccs.filter(function (c) { return /mat hieu luc/.test(norm(c.status)); }).length, 'Kiểm soát mất hiệu lực', 'Phạm vi liên quan dừng ngay', ccs.some(function (c) { return /mat hieu luc/.test(norm(c.status)); }) ? 'alert' : 'good', '#/remediation')
+      + stat(ccs.filter(ccBlocking).length, 'Kiểm soát mất/hết hiệu lực', 'Phạm vi liên quan dừng ngay', ccs.some(ccBlocking) ? 'alert' : 'good', '#/remediation')
       + '</div>';
     html += panel('Giấy phép làm việc — PTW (' + ptws.length + ')',
       toolbar('qPTW', 'fPTWStatus', ['Đang thực hiện', 'Đã cấp', 'Dự thảo', 'Quá hạn'])
@@ -1268,7 +1345,7 @@
       openForm('Ghi nhận PTW do EPC cấp — A4 kiểm chứng SIMOPS (Mode 2)', [
         { name: 'id', label: 'Mã PTW (VD: PTW-1050)', required: true },
         { name: 'contractId', label: 'Hợp đồng', type: 'select', full: true,
-          options: contracts.map(function (c) { return { value: c.id, label: c.id + ' · ' + (c.zone || '') + ' · ' + (c.lifecycleState || '') }; }) },
+          options: contracts.map(function (c) { return { value: c.id, label: c.id + ' · ' + (c.zone || '') + ' · ' + effLife(c) }; }) },
         { name: 'zone', label: 'Khu vực', type: 'select', options: ['Z1', 'Z2', 'Z3', 'Z4', 'Z5'] },
         { name: 'type', label: 'Loại việc', type: 'select', full: true,
           options: ['Hàn cắt', 'Nâng hạ', 'Làm việc trên cao', 'Không gian hạn chế', 'Mặt nước', 'Thử áp', 'Điện', 'Việc thường quy'] },
@@ -1393,8 +1470,8 @@
   function erwHtml() {
     var st = S();
     var erw = st.emergencyReadiness || {};
-    var ccsBad = arr('criticalControls').filter(function (c) { return /mat hieu luc|suy giam/.test(norm(c.status)); });
-    var swActive = arr('stopWorks').filter(isOpen);
+    var ccsBad = arr('criticalControls').filter(function (c) { return ccBlocking(c) || /suy giam/.test(norm(c.status)); });
+    var swActive = arr('stopWorks').filter(isStopWorkOpen);
     var incOpen = arr('incidents').filter(isOpen);
     var gaps = (erw.gaps || []).filter(function (g) { return norm(g.status) !== 'da bo sung du' && norm(g.status) !== 'da dong'; });
     var html = '<div class="grid g3">'
@@ -1541,7 +1618,7 @@
       + stat(incs.filter(isOpen).length, 'Sự cố đang xử lý', incs.length + ' sự cố ghi nhận', '', '#/remediation')
       + stat(ncrs.filter(isOpen).length, 'NCR đang mở', (d.ncrOverdue ? d.ncrOverdue.length : 0) + ' quá hạn', (d.ncrOverdue && d.ncrOverdue.length) ? 'alert' : '', '#/remediation')
       + stat(capas.filter(isOpen).length, 'CAPA đang mở', capas.length + ' CAPA ghi nhận', '', '#/remediation')
-      + stat(sws.filter(isOpen).length, 'Stop Work đang dừng', sws.length + ' lệnh ghi nhận', sws.filter(isOpen).length ? 'alert' : 'good', '#/remediation')
+      + stat(sws.filter(isStopWorkOpen).length, 'Stop Work đang mở (chưa gỡ)', sws.length + ' lệnh ghi nhận', sws.filter(isStopWorkOpen).length ? 'alert' : 'good', '#/remediation')
       + '</div>';
     html += panel('Sự cố (' + incs.length + ') — thông báo ban đầu 4h / tạm thời 5 ngày / cuối cùng theo quy trình',
       toolbar('qInc', 'fIncStatus', ['Đang điều tra', 'Chờ hành động khắc phục', 'Đã đóng'])
@@ -1762,8 +1839,8 @@
     var verifPct = (d.verificationPct !== undefined ? d.verificationPct : (k && k.verificationCompletedPct));
     var ncrPct = (d.ncrClosedOnTimePct !== undefined ? d.ncrClosedOnTimePct : (k && k.ncrClosedOnTimePct));
     html += '<div class="grid g4">'
-      + stat(fmtVi(trir), 'TRIR / 200.000 giờ', 'Kỳ lăn 12 tháng · ' + (d.recordableCases != null ? d.recordableCases + ' ca ghi nhận toàn dự án · ' : '') + 'mẫu số ' + (hours ? fmtVi(hours) + ' giờ' : '—') + ' · mục tiêu 0,18 (tham số mô phỏng)', '', '#/remediation')
-      + stat(fmtVi(ltir, 4), 'LTIR / 200.000 giờ', 'Kỳ lăn 12 tháng · ' + (d.ltiCases != null ? d.ltiCases + ' ca mất ngày công toàn dự án · ' : '') + 'mục tiêu 0,10 (tham số mô phỏng)', '', '#/remediation')
+      + stat(trir == null ? 'N/A' : fmtVi(trir), 'TRIR / 200.000 giờ', 'Kỳ lăn 12 tháng · ' + (d.recordableCases != null ? d.recordableCases + ' ca ghi nhận toàn dự án · ' : '') + 'mẫu số ' + (hours ? fmtVi(hours) + ' giờ' : 'chưa đủ dữ liệu giờ công') + ' · mục tiêu 0,18 (tham số mô phỏng)', '', '#/remediation')
+      + stat(ltir == null ? 'N/A' : fmtVi(ltir, 4), 'LTIR / 200.000 giờ', 'Kỳ lăn 12 tháng · ' + (d.ltiCases != null ? d.ltiCases + ' ca mất ngày công toàn dự án · ' : '') + 'mục tiêu 0,10 (tham số mô phỏng)', '', '#/remediation')
       + stat(verifPct !== undefined && verifPct !== null ? fmtVi(verifPct) + '%' : '—', 'Kiểm chứng hoàn thành', 'Ngưỡng đạt 90% (tham số mô phỏng)', '', '#/field')
       + stat(ncrPct !== undefined && ncrPct !== null ? fmtVi(ncrPct) + '%' : '—', 'NCR đóng đúng hạn', 'Ngưỡng đạt 90% (tham số mô phỏng)', '', '#/remediation')
       + '</div>'
@@ -1828,14 +1905,14 @@
       + panel('Xu hướng (từ dữ liệu hiện tại)', trendHtml)
       + panel('So sánh scorecard — 5 hợp đồng đủ dữ liệu', cmpHtml || empty('Chưa đủ 2 hợp đồng có điểm để so sánh.'))
       + panel('Báo cáo & đề xuất cải thiện',
-          '<ul><li>Xuất toàn bộ dữ liệu demo (JSON) qua nút <b>Export</b> trên thanh trên cùng — kèm nhật ký thao tác.</li>'
+          isWs() ? '<ul><li>Xuất báo cáo CSV/Excel ở <a href="#/ws-reports">Báo cáo</a>; Backup đầy đủ ở nút <b>Export</b> hoặc mục Dữ liệu &amp; Backup.</li>' : '<ul><li>Xuất toàn bộ dữ liệu demo (JSON) qua nút <b>Export</b> trên thanh trên cùng — kèm nhật ký thao tác.</li>'
           + '<li>Đề xuất cải thiện: đóng NCR Major quá hạn trước (leo thang A1), khôi phục CC mất hiệu lực trước khi xét hạng, xác minh lại CC suy giảm trong 7 ngày.</li>'
           + '<li>Đánh giá cuối hợp đồng: xem chi tiết scorecard từng hợp đồng (bấm mã hợp đồng ở bảng xếp hạng) — 5 đầu ra riêng, không gộp một hạng duy nhất.</li></ul>')
       + '</div>';
     // Chuyển quy mô dữ liệu lao động: CHỈ thay workforce, giữ nguyên mọi giao
     // dịch/thay đổi trong phiên (QA-008) — đúng chữ ghi trên panel.
     var scale = st.scale || 'fixture';
-    html += panel('Quy mô dữ liệu lao động — chuyển đổi',
+    if (!isWs()) html += panel('Quy mô dữ liệu lao động — chuyển đổi (Present fixture)',
       '<p>Quy mô hiện tại: <b>' + (scale === 'full' ? 'Đủ quy mô — 3.000 lao động' : 'Dữ liệu rút gọn — 118 lao động mẫu (có trọng số đại diện ~4,8 triệu giờ)') + '</b>. '
       + 'Chuyển đổi <b>chỉ thay dữ liệu lao động</b> (lao động, giờ làm, đào tạo); PTW/NCR/kiểm soát trọng yếu/sự cố/nhật ký thao tác và mọi thay đổi trong phiên <b>giữ nguyên</b>. Chỉ số tính lại ngay sau khi chuyển.</p>'
       + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="btnScaleFixture">' + esc(t('btn.scaleFixture')) + '</button> '

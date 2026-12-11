@@ -19,6 +19,8 @@ function loadJs(rel) {
   eval.call(null, code); // eslint-disable-line no-eval
 }
 loadJs('js/seed.js');
+loadJs('js/register-catalogue.js');
+loadJs('js/ws-core.js');
 loadJs('js/store.js');
 loadJs('js/kpi.js');
 loadJs('js/rules.js');
@@ -434,9 +436,14 @@ const Clock = window.CCC.Clock;
   const bare = fields.filter(x => x && /\b(kiem soat|hieu luc|khong|duoc|nguoi|thiet bi|an toan|lao dong)\b/i.test(x.normalize('NFD').replace(/[\u0300-\u036f]/g, '')) && !/[à-ỹÀ-Ỹ]/.test(x));
   check('T-20', 'Không còn chuỗi nghiệp vụ không dấu ở 4 trường kiểm toán', bare.length === 0, bare.slice(0, 3).join(' | '));
   check('T-20', 'headcountPeak = Σ contracts = 3000 (AUD-021)', KPI.dashboard(s).totals.headcountPeak === 3000, KPI.dashboard(s).totals.headcountPeak);
-  // HSE-002: canStart theo G3 (sẵn sàng huy động), G7 là gate đóng hợp đồng.
-  check('T-20', 'canStart NTP-14 (Tạm đình chỉ) = false; EPC-02 (G3 Đạt có điều kiện, đang thi công) = true',
-    KPI.canStart(s, 'HĐ-NTP-14-2026').canStart === false && KPI.canStart(s, 'HĐ-EPC-02-2026').canStart === true, KPI.canStart(s, 'HĐ-EPC-02-2026').reason);
+  // HSE-002 + I1 (vòng sửa 4): canStart theo G3 VÀ Operating Eligibility một nguồn
+  // (Stop Work đang mở/CC mất hiệu lực/chưa induction/FAT/đình chỉ/hạng D chặn bắt
+  // đầu việc mới), G7 là gate đóng hợp đồng. EPC-02 G3 Đạt có điều kiện nhưng còn
+  // SW-014 đang mở ở Z2 → canStart=false, conditional vẫn true.
+  check('T-20', 'canStart NTP-14 (Tạm đình chỉ) = false; EPC-02 (G3 Đạt có điều kiện nhưng SW-014 đang mở) = false + conditional',
+    KPI.canStart(s, 'HĐ-NTP-14-2026').canStart === false && KPI.canStart(s, 'HĐ-EPC-02-2026').canStart === false
+    && KPI.canStart(s, 'HĐ-EPC-02-2026').conditional === true
+    && KPI.canStart(s, 'HĐ-EPC-02-2026').operatingEligibility.status === 'Tạm dừng có điều kiện', KPI.canStart(s, 'HĐ-EPC-02-2026').reason);
   check('T-20', 'canStart NTP-31 (G7 Đạt nhưng đã đóng) = false', KPI.canStart(s, 'HĐ-NTP-31-2026').canStart === false, KPI.canStart(s, 'HĐ-NTP-31-2026').reason);
   const logBefore = s.auditLog.length;
   const eff = s.criticalControls.find(c => c.status === 'Có hiệu lực');
@@ -469,11 +476,13 @@ const Clock = window.CCC.Clock;
     const ok = Rules.issuePTW(s, 'EPC', ptw);
     check('R', 'HSE-001 EPC cấp PTW được, issuedBy=EPC', ok.ok && ok.ptw.issuedBy.indexOf('EPC') === 0, ok.reason);
   }
-  // HSE-002: canStart theo G3.
+  // HSE-002 + I1: canStart theo G3 + Operating Eligibility — 36 hợp đồng đạt G3/
+  // vòng đời, trừ 12 hợp đồng bị eligibility hạ cấp (Stop Work Z2/CC mất hiệu lực/
+  // chưa induction) còn 24 được bắt đầu việc mới.
   {
     const s = fresh();
     const n = s.contracts.filter(c => KPI.canStart(s, c.id).canStart).length;
-    check('R', 'HSE-002 canStart không còn 0/46 (36 hợp đồng đủ điều kiện huy động)', n === 36, 'n=' + n);
+    check('R', 'HSE-002/I1 canStart = 24/46 (36 đạt G3 trừ 12 bị eligibility hạ cấp)', n === 24, 'n=' + n);
     check('R', 'HSE-002 reason nêu G7 là gate đóng hợp đồng', /G7.*đóng hợp đồng/.test(KPI.canStart(s, 'HĐ-EPC-02-2026').reason), '');
   }
   // HSE-003: eligibility đọc Stop Work.

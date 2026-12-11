@@ -157,6 +157,11 @@ async function main() {
     check('S01', 'App load: #view render nội dung', loaded,
       loaded ? '' : 'view trống sau 10s');
     check('S02', 'Không có "Lỗi render" ở my-work', loaded && !(await viewText()).includes('Lỗi render'));
+    // V6.1: mở lần đầu workspace TRỐNG (không nạp fixture), rồi vào Present cho kiểm tra demo cũ.
+    const wsEmpty = await cdp.eval('CCC.Store.get().contractors.length===0 && CCC.Store.get().contracts.length===0 && !CCC.Store.isPresent()');
+    const wsTxt = await viewText();
+    check('S02b', 'V6.1 workspace trống + nhãn dữ liệu trên thiết bị', wsEmpty && wsTxt.includes('Không gian làm việc cá nhân'), 'empty=' + wsEmpty);
+    await cdp.eval('CCC.Store.enterPresent(); location.hash="#/my-work";'); await sleep(600); await cdp.eval('CCC.App.render()'); await sleep(300);
 
     // S03–S08: 6 route render + số liệu thật.
     const routeChecks = [
@@ -174,7 +179,7 @@ async function main() {
       const noErr = !txt.includes('Lỗi render');
       check(id, 'Route #/' + route + ' render + số liệu thật',
         noErr && missing.length === 0,
-        noErr ? (missing.length ? 'thiếu: ' + missing.join(', ') : 'đủ: ' + needles.join(', '))
+        noErr ? (missing.length ? 'thiếu: ' + missing.join(', ') + ' | đầu trang: ' + txt.slice(0,180).replace(/\n/g,' ') : 'đủ: ' + needles.join(', '))
               : 'có "Lỗi render"');
     }
 
@@ -182,7 +187,7 @@ async function main() {
     await go('my-work');
     await cdp.eval('document.getElementById("btnLangEn").click()');
     await sleep(300);
-    let navEn = await cdp.eval('document.body.innerText.includes("My Work") && document.body.innerText.includes("Contractors") && document.body.innerText.includes("30-second command board")');
+    let navEnParts = await cdp.eval('[document.body.innerText.includes("My Work"),document.body.innerText.includes("Contractors"),document.body.innerText.includes("30-second command board")]'); let navEn = navEnParts.every(Boolean);
     let viewOkEn = !(await viewText()).includes('Lỗi render');
     await go('evaluation');
     await sleep(300);
@@ -191,7 +196,7 @@ async function main() {
     await sleep(300);
     let navVi = await cdp.eval('document.body.innerText.includes("Việc của tôi")');
     check('S09', 'EN toggle: nav + thân trang chính tiếng Anh (UX-006) + re-render không lỗi; VI toggle về được',
-      navEn && viewOkEn && navVi, 'EN=' + navEn + ' viewOK=' + viewOkEn + ' VI=' + navVi);
+      navEn && viewOkEn && navVi, 'EN=' + navEn + ' parts=' + navEnParts.join(',') + ' viewOK=' + viewOkEn + ' VI=' + navVi);
 
     // S10: Export JSON sạch (không có state.lang).
     const exp = await cdp.eval('CCC.Store.exportJSON()');
@@ -266,12 +271,15 @@ async function main() {
     await sleep(400);
     const swReset = await cdp.eval('CCC.Store.get().stopWorks.find(s=>s.id==="SW-014").status');
     const cc07Reset = await cdp.eval('CCC.Store.get().criticalControls.find(c=>c.id==="CC-07").status');
-    const lsHas = await cdp.eval('!!localStorage.getItem("ccc-demo-v1")');
+    const lsHas = await cdp.eval('!!localStorage.getItem("ccc-present-fixture-v61")');
     await cdp.eval('location.reload()');
     await sleep(800);
     await cdp.waitFor('document.getElementById("view") && document.getElementById("view").innerText.length > 50', 8000);
+    // Sau reload: workspace thật (trống) là mặc định; fixture Present còn lưu riêng, vào lại để kiểm tra.
+    await cdp.eval('var b=document.getElementById("btnPresentEnd"); if(b)b.click();'); await sleep(400);
+    await cdp.eval('CCC.Store.enterPresent(); location.hash="#/my-work";'); await sleep(400);
     const lsAfterReload = await cdp.eval('CCC.Store.get().stopWorks.find(s=>s.id==="SW-014").status');
-    check('S17', 'Reset present về seed (SW-014 Đang dừng, CC-07 Mất hiệu lực) + localStorage lưu/tải lại sau reload',
+    check('S17', 'Reset present về seed + fixture lưu riêng/tải lại sau reload (workspace vẫn mặc định)',
       swReset === 'Đang dừng' && cc07Reset === 'Mất hiệu lực' && lsHas && lsAfterReload === 'Đang dừng',
       'SW=' + swReset + ' CC-07=' + cc07Reset + ' ls=' + lsHas + ' sau reload SW=' + lsAfterReload);
 
@@ -288,8 +296,9 @@ async function main() {
     await sleep(400);
     await cdp.eval('document.getElementById("btnPresentEnd").click()');
     await sleep(400);
-    const backOk = await cdp.eval('location.hash === "#/my-work" && !document.querySelector(".present-overlay")');
-    check('S19', 'Kết thúc trình diễn: về #/my-work, overlay đóng', backOk, '');
+    const backOk = await cdp.eval('location.hash === "#/ws-home" && !document.querySelector(".present-overlay") && !CCC.Store.isPresent()');
+    check('S19', 'Kết thúc trình diễn: về workspace thật #/ws-home, overlay đóng', backOk, '');
+    await cdp.eval('CCC.Store.enterPresent();'); await sleep(200);
 
     // ---------- Screenshots ----------
     async function shotRoute(route, file, w, h) {
@@ -334,6 +343,7 @@ async function main() {
         : 'thiếu: ' + expectedShots.filter((f) => haveShots.indexOf(f) === -1).join(', '));
 
     // S22–S27: UI mới FINAL MASTER TASK (simulator, sơ đồ khu vực, Q&A, EN present, quy mô).
+    await cdp.eval('CCC.Store.enterPresent();');
     await setSize(1440, 900);
     await go('my-work'); await sleep(400);
     const dash30 = await viewText();
@@ -436,6 +446,7 @@ async function main() {
     await cdp.eval('document.getElementById("btnPresentEnd").click()'); await sleep(300);
 
     // S30 QA-007: không tràn ngang 6 route × 3 viewport.
+    await cdp.eval('CCC.Store.enterPresent(); CCC.Store.reset();');
     const overflowFails = [];
     for (const [w, h] of [[1440, 900], [1024, 768], [768, 1024]]) {
       await setSize(w, h);
@@ -521,11 +532,12 @@ async function main() {
     await go('present'); await sleep(500);
     const resumedStep = await cdp.eval('CCC.Present._state().step');
     check('S37', 'Esc tạm dừng giữ bước; vào lại đúng bước 3',
-      pausedState.hash === '#/my-work' && !pausedState.overlay && pausedState.step === 2 && resumedStep === 2,
+      pausedState.hash === '#/ws-home' && !pausedState.overlay && pausedState.step === 2 && resumedStep === 2,
       JSON.stringify(pausedState) + ' resumed=' + resumedStep);
     await cdp.eval('document.getElementById("btnPresentEnd").click()'); await sleep(300);
 
-    // S38 HSE-004/005: PTW/EA hợp đồng đình chỉ bị chặn trong trình duyệt.
+    // S38 HSE-004/005: PTW/EA hợp đồng đình chỉ bị chặn trong trình duyệt (fixture Present).
+    await cdp.eval('CCC.Store.enterPresent()'); await sleep(200);
     const blockRes = await cdp.eval(`(function(){
       var st = CCC.Store.get();
       var susp = st.contracts.find(function(c){ return c.lifecycleState === 'Tạm đình chỉ'; });
