@@ -1,0 +1,2244 @@
+{
+  "meta": {
+    "project": "Contractor Command Center — LNG Nghi Son (chu dau tu)",
+    "snapshot": "Thang T18 (Giai doan 2, cao diem) — GIA DINH",
+    "status": "DU LIEU GIA LAP — GIA DINH, chi dung de chay thu thiet ke, khong phai so lieu that cua du an",
+    "assumptions": [
+      "45 nha thau (5 EPC + 40 NTP)",
+      "3000 lao dong o cao diem",
+      "5 khu vuc Z1-Z5",
+      "12 nhan su Ban HSSE (V4-A) + SEC ngoai bien che",
+      "Tong gio lam viec luy ke YTD 4.800.000 gio — GIA DINH"
+    ],
+    "verifiedFormulas": {
+      "TRIR": "(FAT+LTI+MTC+RWDC)x200000/tong gio lam viec (NSRP-0001 §12.2)",
+      "LTIR": "(FAT+LTI)x200000/tong gio lam viec (NSRP-0001 §12.2)"
+    }
+  },
+  "hsseTeam": [
+    {
+      "code": "A1",
+      "role": "Truong ban HSE",
+      "name": "Nguyen Ba Thang",
+      "note": "Ten that cua ung vien Truong ban; cac ten con lai la GIA DINH"
+    },
+    {
+      "code": "A2",
+      "role": "Pho Truong ban",
+      "name": "Le Van Hung (GIA DINH)",
+      "backup": "B1"
+    },
+    {
+      "code": "A3",
+      "role": "An toan quy trinh",
+      "name": "Pham Quoc Bao (GIA DINH)"
+    },
+    {
+      "code": "A4",
+      "role": "Control of Work & Interface Coordinator",
+      "name": "Do Minh Tuan (GIA DINH)"
+    },
+    {
+      "code": "A6",
+      "role": "System & Assurance Lead",
+      "name": "Hoang Thi Lan (GIA DINH)"
+    },
+    {
+      "code": "A7",
+      "role": "Moi truong",
+      "name": "Nguyen Thu Ha (GIA DINH)"
+    },
+    {
+      "code": "A8",
+      "role": "SKNN & Ung cuu",
+      "name": "Tran Duc Anh (GIA DINH)"
+    },
+    {
+      "code": "A9",
+      "role": "Dao tao & Nang luc",
+      "name": "Vu Thanh Son (GIA DINH)"
+    },
+    {
+      "code": "A10",
+      "role": "Ho so & Du lieu",
+      "name": "Dang Ngoc Mai (GIA DINH)"
+    },
+    {
+      "code": "B1",
+      "role": "Truong khu LNG (Z2 + Z4 Bac)",
+      "name": "Bui Van Nam (GIA DINH)",
+      "deputyFor": "A2"
+    },
+    {
+      "code": "B2",
+      "role": "Truong khu Nha may dien (Z3 + Z4 Nam)",
+      "name": "Ngo Van Hai (GIA DINH)"
+    },
+    {
+      "code": "B3",
+      "role": "Truong khu Bien (Z1 chuyen trach)",
+      "name": "Ly Quoc Dung (GIA DINH)"
+    },
+    {
+      "code": "SEC",
+      "role": "Security Coordinator (ngoai bien che, BQLDA bo tri)",
+      "name": "Dinh Van Khoa (GIA DINH)",
+      "reportsTo": "A1"
+    }
+  ],
+  "contractors": [
+    {
+      "id": "EPC-01",
+      "name": "EPC Cảng & Bến — Liên danh Cảng Nghi Sơn",
+      "package": "EPC-01",
+      "zone": "Z1",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 86
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 420,
+      "ptwOpen": 18,
+      "ptwOverdue": 1,
+      "ncrOpen": 3,
+      "ncrMajorOpen": 1,
+      "recordableIncidentsYTD": 1,
+      "scorecard": {
+        "grade": "B",
+        "score": 82,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "EPC-02",
+      "name": "EPC Bồn chứa LNG & Tái hóa khí — Liên danh Bồn LNG",
+      "package": "EPC-02",
+      "zone": "Z2",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt có điều kiện (HSEIP)",
+        "score": 74
+      },
+      "stageGate": "Đạt có điều kiện",
+      "headcountPeak": 560,
+      "ptwOpen": 22,
+      "ptwOverdue": 3,
+      "ncrOpen": 6,
+      "ncrMajorOpen": 2,
+      "recordableIncidentsYTD": 2,
+      "scorecard": {
+        "grade": "C",
+        "score": 84.95,
+        "hardGateLocked": true
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "EPC-03",
+      "name": "EPC Nhà máy điện — Liên danh Điện Nghi Sơn",
+      "package": "EPC-03",
+      "zone": "Z3",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 81
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 640,
+      "ptwOpen": 20,
+      "ptwOverdue": 2,
+      "ncrOpen": 5,
+      "ncrMajorOpen": 1,
+      "recordableIncidentsYTD": 2,
+      "scorecard": {
+        "grade": "C",
+        "score": 71,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "EPC-04",
+      "name": "EPC Hạ tầng, Bãi tập kết & Văn phòng",
+      "package": "EPC-04",
+      "zone": "Z4",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 88
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 380,
+      "ptwOpen": 12,
+      "ptwOverdue": 0,
+      "ncrOpen": 2,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 84,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "EPC-05",
+      "name": "EPC Khu lưu trú & Tiện ích",
+      "package": "EPC-05",
+      "zone": "Z5",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 92
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 260,
+      "ptwOpen": 6,
+      "ptwOverdue": 0,
+      "ncrOpen": 1,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "A",
+        "score": 91,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-01",
+      "name": "NTP Giàn giáo & Tiếp cận trên cao",
+      "package": "EPC-03",
+      "zone": "Z3",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 84
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 55,
+      "ptwOpen": 2,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 83,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-02",
+      "name": "NTP Nâng hạ & Cẩu",
+      "package": "EPC-02",
+      "zone": "Z2",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt có điều kiện (HSEIP)",
+        "score": 72
+      },
+      "stageGate": "Đạt có điều kiện",
+      "headcountPeak": 50,
+      "ptwOpen": 2,
+      "ptwOverdue": 1,
+      "ncrOpen": 2,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "C",
+        "score": 68,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-03",
+      "name": "NTP Kết cấu thép",
+      "package": "EPC-03",
+      "zone": "Z3",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 80
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 45,
+      "ptwOpen": 1,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 79,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-04",
+      "name": "NTP Ống & Hàn",
+      "package": "EPC-02",
+      "zone": "Z2",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 78
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 42,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 77,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-05",
+      "name": "NTP Điện & Thiết bị điện",
+      "package": "EPC-03",
+      "zone": "Z3",
+      "mode": "Mode 1",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 85
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 38,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 82,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-06",
+      "name": "NTP Nạo vét & Thi công biển",
+      "package": "EPC-01",
+      "zone": "Z1",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 79
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 35,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 78,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-07",
+      "name": "NTP Sơn & Cách nhiệt",
+      "package": "EPC-02",
+      "zone": "Z2",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 76
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 28,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 1,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 1,
+      "scorecard": {
+        "grade": "C",
+        "score": 70,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-08",
+      "name": "NTP Bê tông & Cốt thép",
+      "package": "EPC-04",
+      "zone": "Z4",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 82
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 26,
+      "ptwOpen": 1,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 80,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-09",
+      "name": "NTP Cơ khí & Lắp máy",
+      "package": "EPC-03",
+      "zone": "Z3",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 81
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 25,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 81,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-10",
+      "name": "NTP Vận chuyển nội bộ",
+      "package": "EPC-04",
+      "zone": "Z4",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 77
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 24,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "C",
+        "score": 72,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-11",
+      "name": "NTP PCCC & Thiết bị chữa cháy",
+      "package": "EPC-05",
+      "zone": "Z5",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 86
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 22,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 84,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-12",
+      "name": "NTP Cấp thoát nước & HVAC",
+      "package": "EPC-04",
+      "zone": "Z4",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 83
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 22,
+      "ptwOpen": 1,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 80,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-13",
+      "name": "NTP Kiểm định không phá hủy (NDT)",
+      "package": "EPC-02",
+      "zone": "Z2",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 88
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 20,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "A",
+        "score": 90,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-14",
+      "name": "NTP Đào đất & Nền móng",
+      "package": "EPC-04",
+      "zone": "Z4",
+      "mode": "Mode 2",
+      "lifecycle": "Tạm đình chỉ",
+      "prequalification": {
+        "status": "Đạt có điều kiện (HSEIP)",
+        "score": 70
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 20,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 1,
+      "ncrMajorOpen": 1,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "C",
+        "score": 64,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": true
+    },
+    {
+      "id": "NTP-15",
+      "name": "NTP Bảo vệ & Kiểm soát ra vào",
+      "package": "EPC-04",
+      "zone": "Z4",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 80
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 18,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 78,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-16",
+      "name": "NTP Vệ sinh công nghiệp",
+      "package": "EPC-05",
+      "zone": "Z5",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 79
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 18,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 76,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-17",
+      "name": "NTP Lắp đặt bồn & Thiết bị áp lực",
+      "package": "EPC-02",
+      "zone": "Z2",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 75
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 16,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 1,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "C",
+        "score": 69,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-18",
+      "name": "NTP Lắp đặt đường ống LNG",
+      "package": "EPC-02",
+      "zone": "Z2",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 83
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 16,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 82,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-19",
+      "name": "NTP Thử áp & Thử thủy lực",
+      "package": "EPC-02",
+      "zone": "Z2",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 87
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 15,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "A",
+        "score": 89,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-20",
+      "name": "NTP Tự động hóa & Điều khiển",
+      "package": "EPC-03",
+      "zone": "Z3",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 84
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 15,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 83,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-21",
+      "name": "NTP Cọc & Xử lý nền",
+      "package": "EPC-01",
+      "zone": "Z1",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 78
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 14,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 77,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-22",
+      "name": "NTP San lấp & Mặt bằng",
+      "package": "EPC-04",
+      "zone": "Z4",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 76
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 14,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "C",
+        "score": 71,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-23",
+      "name": "NTP Lặn & Công việc dưới nước",
+      "package": "EPC-01",
+      "zone": "Z1",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt có điều kiện (HSEIP)",
+        "score": 71
+      },
+      "stageGate": "Đạt có điều kiện",
+      "headcountPeak": 13,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 1,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "C",
+        "score": 66,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-24",
+      "name": "NTP Chụp X-quang & Kiểm tra mối hàn",
+      "package": "EPC-02",
+      "zone": "Z2",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 85
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 13,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 84,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-25",
+      "name": "NTP Cung cấp giàn giáo (cho thuê)",
+      "package": "EPC-03",
+      "zone": "Z3",
+      "mode": "Mode 3",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 81
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 12,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 79,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-26",
+      "name": "NTP Cung cấp thiết bị nâng (cho thuê)",
+      "package": "EPC-02",
+      "zone": "Z2",
+      "mode": "Mode 3",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 80
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 12,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 78,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-27",
+      "name": "NTP Xây dựng nhà tạm & Lán trại",
+      "package": "EPC-05",
+      "zone": "Z5",
+      "mode": "Mode 2",
+      "lifecycle": "Tạm đình chỉ",
+      "prequalification": {
+        "status": "Hết hạn",
+        "score": 76
+      },
+      "stageGate": "Chưa đủ điều kiện",
+      "headcountPeak": 11,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "C",
+        "score": 65,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": true
+    },
+    {
+      "id": "NTP-28",
+      "name": "NTP Cung ứng suất ăn công trường",
+      "package": "EPC-05",
+      "zone": "Z5",
+      "mode": "Mode 3",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 82
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 11,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 81,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-29",
+      "name": "NTP Xử lý chất thải",
+      "package": "EPC-04",
+      "zone": "Z4",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 79
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 10,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 77,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-30",
+      "name": "NTP Quan trắc môi trường",
+      "package": "EPC-04",
+      "zone": "Z4",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 86
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 10,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "A",
+        "score": 88,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-31",
+      "name": "NTP Vận chuyển biển & Sà lan",
+      "package": "EPC-01",
+      "zone": "Z1",
+      "mode": "Mode 2",
+      "lifecycle": "Đã đóng hợp đồng",
+      "prequalification": {
+        "status": "Không đạt",
+        "score": 58
+      },
+      "stageGate": "Từ chối",
+      "headcountPeak": 9,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "D",
+        "score": 52,
+        "hardGateLocked": false
+      },
+      "doNotUse": true,
+      "suspended": false
+    },
+    {
+      "id": "NTP-32",
+      "name": "NTP Lắp đặt thang máy & Thiết bị nâng người",
+      "package": "EPC-03",
+      "zone": "Z3",
+      "mode": "Mode 2",
+      "lifecycle": "Đang thi công",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 81
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 9,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 80,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-33",
+      "name": "NTP Cây xanh & Cảnh quan",
+      "package": "EPC-05",
+      "zone": "Z5",
+      "mode": "Mode 2",
+      "lifecycle": "Đang huy động",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 78
+      },
+      "stageGate": "Chưa đủ điều kiện",
+      "headcountPeak": 8,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 76,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-34",
+      "name": "NTP Sơn phủ chống cháy",
+      "package": "EPC-02",
+      "zone": "Z2",
+      "mode": "Mode 2",
+      "lifecycle": "Đang huy động",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 80
+      },
+      "stageGate": "Chưa đủ điều kiện",
+      "headcountPeak": 8,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 79,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-35",
+      "name": "NTP Lắp đặt hệ thống báo cháy",
+      "package": "EPC-03",
+      "zone": "Z3",
+      "mode": "Mode 2",
+      "lifecycle": "Đang huy động",
+      "prequalification": {
+        "status": "Đạt có điều kiện (HSEIP)",
+        "score": 73
+      },
+      "stageGate": "Đạt có điều kiện",
+      "headcountPeak": 7,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "C",
+        "score": 70,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-36",
+      "name": "NTP Tháo dỡ & Hoàn trả mặt bằng",
+      "package": "EPC-04",
+      "zone": "Z4",
+      "mode": "Mode 2",
+      "lifecycle": "Đang rút quân",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 77
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 7,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 75,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-37",
+      "name": "NTP Dọn dẹp & Bàn giao khu vực",
+      "package": "EPC-05",
+      "zone": "Z5",
+      "mode": "Mode 2",
+      "lifecycle": "Đang rút quân",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 79
+      },
+      "stageGate": "Đủ điều kiện",
+      "headcountPeak": 6,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "B",
+        "score": 78,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-38",
+      "name": "NTP Cung cấp bê tông thương phẩm",
+      "package": "EPC-04",
+      "zone": "Z4",
+      "mode": "Mode 3",
+      "lifecycle": "Tiền kiểm",
+      "prequalification": {
+        "status": "Không đạt",
+        "score": 55
+      },
+      "stageGate": "Từ chối",
+      "headcountPeak": 6,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "—",
+        "score": 0,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-39",
+      "name": "NTP Cung cấp vật liệu xây dựng",
+      "package": "EPC-04",
+      "zone": "Z4",
+      "mode": "Mode 3",
+      "lifecycle": "Tiền kiểm",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 82
+      },
+      "stageGate": "Chưa đủ điều kiện",
+      "headcountPeak": 5,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "—",
+        "score": 0,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    },
+    {
+      "id": "NTP-40",
+      "name": "NTP Cung cấp nhiên liệu & Dầu nhờn",
+      "package": "EPC-04",
+      "zone": "Z4",
+      "mode": "Mode 3",
+      "lifecycle": "Tiền kiểm",
+      "prequalification": {
+        "status": "Đạt",
+        "score": 84
+      },
+      "stageGate": "Chưa đủ điều kiện",
+      "headcountPeak": 5,
+      "ptwOpen": 0,
+      "ptwOverdue": 0,
+      "ncrOpen": 0,
+      "ncrMajorOpen": 0,
+      "recordableIncidentsYTD": 0,
+      "scorecard": {
+        "grade": "—",
+        "score": 0,
+        "hardGateLocked": false
+      },
+      "doNotUse": false,
+      "suspended": false
+    }
+  ],
+  "workersSample": [
+    {
+      "id": "W-0001",
+      "name": "Nguyen Van A (GIA DINH)",
+      "contractor": "EPC-03",
+      "zone": "Z3",
+      "role": "Tho han",
+      "induction": true,
+      "inductionDate": "2026-11-02",
+      "certificates": [
+        {
+          "type": "Chung chi han",
+          "expiry": "2027-05-01",
+          "status": "Con hieu luc"
+        }
+      ],
+      "newWorkerUnder6Months": false
+    },
+    {
+      "id": "W-0002",
+      "name": "Tran Thi B (GIA DINH)",
+      "contractor": "EPC-02",
+      "zone": "Z2",
+      "role": "Giam sat gian giao",
+      "induction": true,
+      "inductionDate": "2026-10-15",
+      "certificates": [
+        {
+          "type": "Chung chi giam sat gian giao (ben thu ba)",
+          "expiry": "2027-10-15",
+          "status": "Con hieu luc"
+        }
+      ],
+      "newWorkerUnder6Months": false
+    },
+    {
+      "id": "W-0003",
+      "name": "Le Van C (GIA DINH)",
+      "contractor": "NTP-02",
+      "zone": "Z2",
+      "role": "Tho cau",
+      "induction": true,
+      "inductionDate": "2026-12-01",
+      "certificates": [
+        {
+          "type": "Chung chi van hanh can cau",
+          "expiry": "2026-12-20",
+          "status": "Sap het han"
+        }
+      ],
+      "newWorkerUnder6Months": true
+    },
+    {
+      "id": "W-0004",
+      "name": "Pham Van D (GIA DINH)",
+      "contractor": "EPC-01",
+      "zone": "Z1",
+      "role": "Tho lan",
+      "induction": true,
+      "inductionDate": "2026-09-20",
+      "certificates": [
+        {
+          "type": "Chung chi lan",
+          "expiry": "2027-03-10",
+          "status": "Con hieu luc"
+        }
+      ],
+      "newWorkerUnder6Months": false
+    },
+    {
+      "id": "W-0005",
+      "name": "Hoang Van E (GIA DINH)",
+      "contractor": "NTP-07",
+      "zone": "Z2",
+      "role": "Tho son",
+      "induction": true,
+      "inductionDate": "2026-11-25",
+      "certificates": [
+        {
+          "type": "Chung chi lam viec tren cao",
+          "expiry": "2026-12-05",
+          "status": "Het han"
+        }
+      ],
+      "newWorkerUnder6Months": true
+    },
+    {
+      "id": "W-0006",
+      "name": "Vu Thi F (GIA DINH)",
+      "contractor": "EPC-05",
+      "zone": "Z5",
+      "role": "So cuu vien",
+      "induction": true,
+      "inductionDate": "2026-08-10",
+      "certificates": [
+        {
+          "type": "Chung chi so cuu",
+          "expiry": "2027-08-10",
+          "status": "Con hieu luc"
+        }
+      ],
+      "newWorkerUnder6Months": false
+    },
+    {
+      "id": "W-0007",
+      "name": "Dang Van G (GIA DINH)",
+      "contractor": "NTP-14",
+      "zone": "Z4",
+      "role": "Lai xe",
+      "induction": true,
+      "inductionDate": "2026-10-05",
+      "certificates": [
+        {
+          "type": "Bang lai hang C",
+          "expiry": "2028-01-01",
+          "status": "Con hieu luc"
+        }
+      ],
+      "newWorkerUnder6Months": false
+    },
+    {
+      "id": "W-0008",
+      "name": "Bui Thi H (GIA DINH)",
+      "contractor": "EPC-04",
+      "zone": "Z4",
+      "role": "Nhan vien ve sinh cong nghiep",
+      "induction": false,
+      "inductionDate": null,
+      "certificates": [],
+      "newWorkerUnder6Months": true
+    },
+    {
+      "id": "W-0009",
+      "name": "Ngo Van I (GIA DINH)",
+      "contractor": "EPC-02",
+      "zone": "Z2",
+      "role": "Tho dien",
+      "induction": true,
+      "inductionDate": "2026-11-11",
+      "certificates": [
+        {
+          "type": "Chung chi dien",
+          "expiry": "2027-02-01",
+          "status": "Con hieu luc"
+        }
+      ],
+      "newWorkerUnder6Months": false
+    },
+    {
+      "id": "W-0010",
+      "name": "Do Van K (GIA DINH)",
+      "contractor": "NTP-23",
+      "zone": "Z1",
+      "role": "Tho lan chuyen nghiep",
+      "induction": true,
+      "inductionDate": "2026-12-08",
+      "certificates": [
+        {
+          "type": "Chung chi lan thuong mai",
+          "expiry": "2027-06-08",
+          "status": "Con hieu luc"
+        }
+      ],
+      "newWorkerUnder6Months": true
+    },
+    {
+      "id": "W-0011",
+      "name": "Mai Van L (GIA DINH)",
+      "contractor": "EPC-03",
+      "zone": "Z3",
+      "role": "Can lua (fire watcher)",
+      "induction": true,
+      "inductionDate": "2026-11-18",
+      "certificates": [
+        {
+          "type": "Chung chi canh lua",
+          "expiry": "2027-11-18",
+          "status": "Con hieu luc"
+        }
+      ],
+      "newWorkerUnder6Months": false
+    },
+    {
+      "id": "W-0012",
+      "name": "Trinh Van M (GIA DINH)",
+      "contractor": "NTP-01",
+      "zone": "Z3",
+      "role": "Tho gian giao",
+      "induction": true,
+      "inductionDate": "2026-10-28",
+      "certificates": [
+        {
+          "type": "Chung chi gian giao",
+          "expiry": "2026-12-28",
+          "status": "Sap het han"
+        }
+      ],
+      "newWorkerUnder6Months": false
+    }
+  ],
+  "workforceTotals": {
+    "headcountPeak": 3000,
+    "headcountCurrentSnapshot": 2987,
+    "inducted": 2961,
+    "inductionRatePct": 99.1,
+    "newWorkersUnder6Months": 412,
+    "firstAiders": 61,
+    "hseStaffEPC": 60,
+    "ratioHSE": "1:50 (VERIFIED NSRP-0250 §5.6, tang thi hanh EPC)",
+    "note": "So lieu tong hop GIA DINH; chi 12 lao dong mau duoc liet ke chi tiet o workersSample"
+  },
+  "ptws": [
+    {
+      "id": "PTW-1042",
+      "contractor": "EPC-02",
+      "zone": "Z2",
+      "type": "Vao khong gian han che",
+      "status": "Dang thuc hien",
+      "swmsApproved": true,
+      "swmsId": "SWMS-EPC02-118",
+      "issued": "2026-12-10T07:00",
+      "expiry": "2026-12-10T19:00"
+    },
+    {
+      "id": "PTW-1043",
+      "contractor": "EPC-03",
+      "zone": "Z3",
+      "type": "Lam viec tren cao",
+      "status": "Qua han",
+      "swmsApproved": true,
+      "swmsId": "SWMS-EPC03-204",
+      "issued": "2026-12-09T07:00",
+      "expiry": "2026-12-09T19:00"
+    },
+    {
+      "id": "PTW-1044",
+      "contractor": "EPC-02",
+      "zone": "Z2",
+      "type": "Han cat (hot work)",
+      "status": "Qua han",
+      "swmsApproved": true,
+      "swmsId": "SWMS-EPC02-121",
+      "issued": "2026-12-09T08:00",
+      "expiry": "2026-12-09T17:00"
+    },
+    {
+      "id": "PTW-1045",
+      "contractor": "EPC-01",
+      "zone": "Z1",
+      "type": "Lam viec tren mat nuoc",
+      "status": "Qua han",
+      "swmsApproved": true,
+      "swmsId": "SWMS-EPC01-087",
+      "issued": "2026-12-09T07:30",
+      "expiry": "2026-12-09T18:00"
+    },
+    {
+      "id": "PTW-1046",
+      "contractor": "NTP-02",
+      "zone": "Z2",
+      "type": "Nang ha (cau lon)",
+      "status": "Qua han",
+      "swmsApproved": true,
+      "swmsId": "SWMS-NTP02-033",
+      "issued": "2026-12-08T07:00",
+      "expiry": "2026-12-08T17:00"
+    },
+    {
+      "id": "PTW-1047",
+      "contractor": "EPC-03",
+      "zone": "Z3",
+      "type": "Dien (dong cat/thu nghiem)",
+      "status": "Qua han",
+      "swmsApproved": true,
+      "swmsId": "SWMS-EPC03-211",
+      "issued": "2026-12-09T09:00",
+      "expiry": "2026-12-09T16:00"
+    },
+    {
+      "id": "PTW-1048",
+      "contractor": "EPC-02",
+      "zone": "Z2",
+      "type": "Thu ap",
+      "status": "Qua han",
+      "swmsApproved": true,
+      "swmsId": "SWMS-EPC02-130",
+      "issued": "2026-12-08T08:00",
+      "expiry": "2026-12-08T18:00"
+    },
+    {
+      "id": "PTW-1049",
+      "contractor": "EPC-03",
+      "zone": "Z3",
+      "type": "Vao khong gian han che",
+      "status": "Qua han",
+      "swmsApproved": true,
+      "swmsId": "SWMS-EPC03-215",
+      "issued": "2026-12-09T07:00",
+      "expiry": "2026-12-09T19:00"
+    },
+    {
+      "id": "PTW-1050",
+      "contractor": "EPC-02",
+      "zone": "Z2",
+      "type": "Han cat (hot work)",
+      "status": "Du thao",
+      "swmsApproved": false,
+      "swmsId": "SWMS-EPC02-141",
+      "issued": null,
+      "expiry": null,
+      "note": "SWMS chua phe duyet — he thong PHAI chan cap PTW (quy tac khoa cung)"
+    },
+    {
+      "id": "PTW-1051",
+      "contractor": "EPC-01",
+      "zone": "Z1",
+      "type": "Dao sau >1,5m",
+      "status": "Da cap",
+      "swmsApproved": true,
+      "swmsId": "SWMS-EPC01-092",
+      "issued": "2026-12-11T07:00",
+      "expiry": "2026-12-11T18:00"
+    }
+  ],
+  "ptwTotals": {
+    "open": 85,
+    "overdue": 7,
+    "violationsYTD": 9,
+    "note": "Chi 10 PTW mau duoc liet ke chi tiet; tong 85 mo / 7 qua han khop bang nha thau"
+  },
+  "criticalControls": [
+    {
+      "id": "CC-01",
+      "name": "Co lap nang luong (LOTO) — thu ap Z2",
+      "contractor": "EPC-02",
+      "zone": "Z2",
+      "status": "Hieu luc",
+      "lastVerified": "2026-12-09",
+      "verifiedBy": "B1"
+    },
+    {
+      "id": "CC-02",
+      "name": "Giam sat khong gian han che (standby man + do khi)",
+      "contractor": "EPC-02",
+      "zone": "Z2",
+      "status": "Hieu luc",
+      "lastVerified": "2026-12-10",
+      "verifiedBy": "B1"
+    },
+    {
+      "id": "CC-03",
+      "name": "He thong chong roi — lam viec tren cao Z3",
+      "contractor": "EPC-03",
+      "zone": "Z3",
+      "status": "Hieu luc",
+      "lastVerified": "2026-12-08",
+      "verifiedBy": "B2"
+    },
+    {
+      "id": "CC-04",
+      "name": "Ke hoach nang ha — cau lon 250T Z2",
+      "contractor": "NTP-02",
+      "zone": "Z2",
+      "status": "Hieu luc",
+      "lastVerified": "2026-12-07",
+      "verifiedBy": "B1"
+    },
+    {
+      "id": "CC-05",
+      "name": "Kiem soat nhiet do thap (lanh sau) — bon LNG",
+      "contractor": "EPC-02",
+      "zone": "Z2",
+      "status": "Hieu luc",
+      "lastVerified": "2026-12-09",
+      "verifiedBy": "A3"
+    },
+    {
+      "id": "CC-06",
+      "name": "He thong PCCC co dinh — khu bon chua",
+      "contractor": "EPC-02",
+      "zone": "Z2",
+      "status": "Hieu luc",
+      "lastVerified": "2026-12-05",
+      "verifiedBy": "A8"
+    },
+    {
+      "id": "CC-07",
+      "name": "Co lap nang luong (LOTO) — he thong dien tam Z2 (tu dien chinh)",
+      "contractor": "EPC-02",
+      "zone": "Z2",
+      "status": "Mat hieu luc",
+      "lastVerified": "2026-12-10",
+      "verifiedBy": "B1",
+      "evidence": "Kiem tra lay mau 10/12: 2/5 khoa LOTO khong co the, 1 mach chua co lap nhung da cap PTW dien — vi pham kiem soat trong yeu",
+      "consequence": "Scorecard EPC-02 bi khoa cung o muc toi da C (xem 09-kpi-scorecard-canh-bao.md §3)"
+    },
+    {
+      "id": "CC-08",
+      "name": "Rao chan sinh mang — mep san Z3",
+      "contractor": "EPC-03",
+      "zone": "Z3",
+      "status": "Hieu luc",
+      "lastVerified": "2026-12-10",
+      "verifiedBy": "B2"
+    },
+    {
+      "id": "CC-09",
+      "name": "Kiem soat giao thong noi bo — giao lo Z2/Z3",
+      "contractor": "EPC-04",
+      "zone": "Z4",
+      "status": "Hieu luc",
+      "lastVerified": "2026-12-06",
+      "verifiedBy": "B2"
+    },
+    {
+      "id": "CC-10",
+      "name": "Giam sat khi de chay — khu vuc han cat Z3",
+      "contractor": "EPC-03",
+      "zone": "Z3",
+      "status": "Suy giam",
+      "lastVerified": "2026-12-09",
+      "verifiedBy": "B2",
+      "evidence": "1 may do khi het han hieu chuan 02/12 — chua mat hieu luc nhung phai khac phuc trong 7 ngay"
+    },
+    {
+      "id": "CC-11",
+      "name": "Ung pho tran do — cang Z1",
+      "contractor": "EPC-01",
+      "zone": "Z1",
+      "status": "Hieu luc",
+      "lastVerified": "2026-12-04",
+      "verifiedBy": "B3"
+    },
+    {
+      "id": "CC-12",
+      "name": "Kiem soat ra vao — cong chinh Z4",
+      "contractor": "NTP-15",
+      "zone": "Z4",
+      "status": "Hieu luc",
+      "lastVerified": "2026-12-10",
+      "verifiedBy": "SEC"
+    }
+  ],
+  "incidents": [
+    {
+      "id": "INC-021",
+      "contractor": "EPC-02",
+      "zone": "Z2",
+      "type": "LTI",
+      "description": "Cong nhan bi nga tu gian giao 2,4m — gay tay (GIA DINH)",
+      "date": "2026-09-14",
+      "initialNoticeHours": 3,
+      "interimReportDays": 4,
+      "finalReportDays": 18,
+      "status": "Cho hanh dong khac phuc"
+    },
+    {
+      "id": "INC-027",
+      "contractor": "EPC-03",
+      "zone": "Z3",
+      "type": "LTI",
+      "description": "Vat roi tu tren cao trung chan — gay ban chan (GIA DINH)",
+      "date": "2026-10-22",
+      "initialNoticeHours": 2,
+      "interimReportDays": 5,
+      "finalReportDays": 20,
+      "status": "Cho hanh dong khac phuc"
+    },
+    {
+      "id": "INC-031",
+      "contractor": "EPC-01",
+      "zone": "Z1",
+      "type": "MTC",
+      "description": "Dap tay khi thao tac cap thep — dieu tri y te (GIA DINH)",
+      "date": "2026-11-05",
+      "initialNoticeHours": 4,
+      "interimReportDays": 5,
+      "finalReportDays": 17,
+      "status": "Da dong"
+    },
+    {
+      "id": "INC-034",
+      "contractor": "EPC-02",
+      "zone": "Z2",
+      "type": "MTC",
+      "description": "Bong nhe do tia lua han — dieu tri y te (GIA DINH)",
+      "date": "2026-11-19",
+      "initialNoticeHours": 3,
+      "interimReportDays": 4,
+      "finalReportDays": 15,
+      "status": "Da dong"
+    },
+    {
+      "id": "INC-038",
+      "contractor": "EPC-03",
+      "zone": "Z3",
+      "type": "RWDC",
+      "description": "Dau lung — chuyen viec nhe 5 ngay (GIA DINH)",
+      "date": "2026-12-02",
+      "initialNoticeHours": 2,
+      "interimReportDays": null,
+      "finalReportDays": null,
+      "status": "Dang dieu tra"
+    },
+    {
+      "id": "INC-040",
+      "contractor": "NTP-07",
+      "zone": "Z2",
+      "type": "MTC",
+      "description": "Dinh hoa chat tay nhe — dieu tri y te (GIA DINH)",
+      "date": "2026-12-06",
+      "initialNoticeHours": 4,
+      "interimReportDays": null,
+      "finalReportDays": null,
+      "status": "Dang dieu tra"
+    },
+    {
+      "id": "INC-041",
+      "contractor": "EPC-03",
+      "zone": "Z3",
+      "type": "Suyt xay ra (tiem nang cao)",
+      "description": "Cau lon di chuyen qua khu vuc co nguoi — khong thuong tich (GIA DINH)",
+      "date": "2026-12-09",
+      "initialNoticeHours": 1,
+      "status": "Dang dieu tra"
+    },
+    {
+      "id": "INC-042",
+      "contractor": "EPC-02",
+      "zone": "Z2",
+      "type": "Suyt xay ra",
+      "description": "Ro ri khi gas nho tai moi noi — da co lap (GIA DINH)",
+      "date": "2026-12-10",
+      "initialNoticeHours": 1,
+      "status": "Dang dieu tra"
+    }
+  ],
+  "incidentTotals": {
+    "FAT": 0,
+    "LTI": 2,
+    "MTC": 3,
+    "RWDC": 1,
+    "recordableTotal": 6,
+    "firstAidYTD": 58,
+    "nearMissYTD": 47,
+    "totalHoursYTD": 4800000,
+    "TRIR": 0.25,
+    "LTIR": 0.0833,
+    "note": "TRIR 0,25 vuot muc tieu de xuat 0,18 (PROPOSED) — co do trong kich ban thu"
+  },
+  "ncrs": [
+    {
+      "id": "NCR-118",
+      "contractor": "EPC-02",
+      "level": "Major",
+      "title": "LOTO dien tam khong day du — 2/5 khoa thieu the",
+      "status": "Mo",
+      "opened": "2026-12-10",
+      "dueDate": "2026-12-17",
+      "daysOverdue": 0,
+      "linkedCriticalControl": "CC-07"
+    },
+    {
+      "id": "NCR-112",
+      "contractor": "EPC-02",
+      "level": "Major",
+      "title": "SWMS cau lon khong cap nhat sau thay doi thiet bi",
+      "status": "Qua han",
+      "opened": "2026-11-20",
+      "dueDate": "2026-12-04",
+      "daysOverdue": 7,
+      "linkedCriticalControl": "CC-04"
+    },
+    {
+      "id": "NCR-105",
+      "contractor": "EPC-03",
+      "level": "Major",
+      "title": "Rao chan sinh mang bi thao 3 vi tri khong phep",
+      "status": "Dang khac phuc",
+      "opened": "2026-11-28",
+      "dueDate": "2026-12-12",
+      "daysOverdue": 0
+    },
+    {
+      "id": "NCR-098",
+      "contractor": "EPC-01",
+      "level": "Major",
+      "title": "Ho so kiem dinh can cau qua han hieu chuan",
+      "status": "Cho xac minh",
+      "opened": "2026-11-15",
+      "dueDate": "2026-12-05",
+      "daysOverdue": 0
+    },
+    {
+      "id": "NCR-121",
+      "contractor": "NTP-14",
+      "level": "Major",
+      "title": "HSE Plan nha thau phu chua duoc phe duyet nhung da huy dong",
+      "status": "Qua han",
+      "opened": "2026-11-25",
+      "dueDate": "2026-12-02",
+      "daysOverdue": 9
+    },
+    {
+      "id": "NCR-120",
+      "contractor": "EPC-02",
+      "level": "Minor",
+      "title": "Ho so START thieu chu ky to truong 2 ca",
+      "status": "Mo",
+      "opened": "2026-12-09",
+      "dueDate": "2026-12-23",
+      "daysOverdue": 0
+    },
+    {
+      "id": "NCR-119",
+      "contractor": "EPC-03",
+      "level": "Minor",
+      "title": "PPE khong dung chung loai tai khu han",
+      "status": "Qua han",
+      "opened": "2026-11-30",
+      "dueDate": "2026-12-07",
+      "daysOverdue": 4
+    },
+    {
+      "id": "NCR-117",
+      "contractor": "NTP-07",
+      "level": "Minor",
+      "title": "Nhan su moi chua duoc kem cap theo ke hoach",
+      "status": "Dang khac phuc",
+      "opened": "2026-12-06",
+      "dueDate": "2026-12-20",
+      "daysOverdue": 0
+    },
+    {
+      "id": "NCR-115",
+      "contractor": "NTP-02",
+      "level": "Minor",
+      "title": "Nhat ky thiet bi nang ghi thieu 3 ngay",
+      "status": "Cho xac minh",
+      "opened": "2026-12-03",
+      "dueDate": "2026-12-17",
+      "daysOverdue": 0
+    },
+    {
+      "id": "NCR-113",
+      "contractor": "EPC-03",
+      "level": "Observation",
+      "title": "Bien bao khu vuc han mo, kho doc",
+      "status": "Mo",
+      "opened": "2026-12-02",
+      "dueDate": "2026-12-30",
+      "daysOverdue": 0
+    },
+    {
+      "id": "NCR-111",
+      "contractor": "NTP-23",
+      "level": "Minor",
+      "title": "Ke hoach lan chua kem so do dong chay",
+      "status": "Qua han",
+      "opened": "2026-11-22",
+      "dueDate": "2026-12-06",
+      "daysOverdue": 5
+    },
+    {
+      "id": "NCR-109",
+      "contractor": "EPC-04",
+      "level": "Observation",
+      "title": "Ve sinh bai tap ket chua dat sau mua",
+      "status": "Dong",
+      "opened": "2026-11-18",
+      "dueDate": "2026-12-02",
+      "daysOverdue": 0
+    }
+  ],
+  "ncrTotals": {
+    "open": 23,
+    "majorOpen": 5,
+    "minorOpen": 12,
+    "observationOpen": 6,
+    "overdue": 4,
+    "note": "Chi 12 NCR mau duoc liet ke chi tiet; tong 23 mo / 4 qua han khop bang nha thau (Major mo 5, Minor 12, Observation 6)"
+  },
+  "capas": [
+    {
+      "id": "CAPA-087",
+      "linkedTo": "INC-021",
+      "title": "Lap lai lan can khu vuc gian giao Z2 + kiem tra dinh ky tuan",
+      "status": "Dang thuc hien",
+      "dueDate": "2026-12-20",
+      "owner": "EPC-02"
+    },
+    {
+      "id": "CAPA-091",
+      "linkedTo": "INC-027",
+      "title": "Luoi chan vat roi toan bo tang thi cong Z3",
+      "status": "Cho xac minh hieu qua",
+      "dueDate": "2026-12-05",
+      "owner": "EPC-03"
+    },
+    {
+      "id": "CAPA-094",
+      "linkedTo": "NCR-118",
+      "title": "Bo sung the LOTO + dao tao lai 100% tho dien Z2",
+      "status": "Mo",
+      "dueDate": "2026-12-17",
+      "owner": "EPC-02"
+    },
+    {
+      "id": "CAPA-082",
+      "linkedTo": "NCR-112",
+      "title": "Cap nhat SWMS cau lon theo thiet bi moi",
+      "status": "Qua han",
+      "dueDate": "2026-12-04",
+      "owner": "EPC-02"
+    },
+    {
+      "id": "CAPA-079",
+      "linkedTo": "INC-031",
+      "title": "Doi cap thep dat chuan + kiem tra dinh ky",
+      "status": "Dong",
+      "dueDate": "2026-11-30",
+      "owner": "EPC-01"
+    }
+  ],
+  "stopWorks": [
+    {
+      "id": "SW-014",
+      "contractor": "EPC-02",
+      "zone": "Z2",
+      "reason": "LOTO dien tam khong day du (lien quan CC-07/NCR-118)",
+      "issuedBy": "B1",
+      "issuedAt": "2026-12-10T10:30",
+      "status": "Dang dung",
+      "releasedBy": null
+    },
+    {
+      "id": "SW-011",
+      "contractor": "EPC-03",
+      "zone": "Z3",
+      "reason": "Rao chan sinh mang bi thao khong phep",
+      "issuedBy": "B2",
+      "issuedAt": "2026-11-28T14:00",
+      "status": "Da go",
+      "releasedBy": "A2",
+      "releasedAt": "2026-11-29T09:00"
+    }
+  ],
+  "mocs": [
+    {
+      "id": "MOC-009",
+      "contractor": "EPC-02",
+      "title": "Thay doi nhan su chu chot: HSSE Manager EPC-02",
+      "status": "Dang danh gia",
+      "submitted": "2026-12-08"
+    },
+    {
+      "id": "MOC-010",
+      "contractor": "EPC-03",
+      "title": "Thay doi pham vi: them cong tac lap dat ong cao ap Z3",
+      "status": "Da phe duyet",
+      "submitted": "2026-12-01",
+      "approved": "2026-12-05"
+    },
+    {
+      "id": "MOC-011",
+      "contractor": "NTP-02",
+      "title": "Thay doi thiet bi: doi cau 250T sang cau 300T",
+      "status": "De xuat",
+      "submitted": "2026-12-10"
+    },
+    {
+      "id": "MOC-012",
+      "contractor": "EPC-01",
+      "title": "Thay doi phuong phap thi cong bien (neo tau)",
+      "status": "Da thuc hien",
+      "submitted": "2026-11-20",
+      "approved": "2026-11-25"
+    },
+    {
+      "id": "MOC-013",
+      "contractor": "EPC-02",
+      "title": "Thay doi nha thau phu cap 2: them NTP moi cho son chong chay",
+      "status": "Tu choi",
+      "submitted": "2026-11-15",
+      "note": "NTP de xuat chua qua tien kiem HSE"
+    }
+  ],
+  "documents": [
+    {
+      "id": "DOC-001",
+      "contractor": "EPC-02",
+      "type": "HSE Plan",
+      "title": "HSSE Plan EPC-02 Rev.3",
+      "version": "3.0",
+      "status": "Da phe duyet",
+      "effectiveFrom": "2026-08-01",
+      "expiry": "2027-07-31"
+    },
+    {
+      "id": "DOC-002",
+      "contractor": "EPC-02",
+      "type": "Bao hiem",
+      "title": "Bao hiem boi thuong lao dong + ben thu ba",
+      "version": "1.0",
+      "status": "Da phe duyet",
+      "effectiveFrom": "2026-08-01",
+      "expiry": "2026-12-31"
+    },
+    {
+      "id": "DOC-003",
+      "contractor": "NTP-27",
+      "type": "HSE Plan",
+      "title": "HSSE Plan NTP-27 Rev.1",
+      "version": "1.0",
+      "status": "Het han",
+      "effectiveFrom": "2026-06-01",
+      "expiry": "2026-11-30",
+      "note": "Tien kiem het han — phai tai tham dinh truoc khi tiep tuc"
+    },
+    {
+      "id": "DOC-004",
+      "contractor": "EPC-03",
+      "type": "SWMS",
+      "title": "SWMS lap dat ket cau thep Z3 Rev.5",
+      "version": "5.0",
+      "status": "Da phe duyet",
+      "effectiveFrom": "2026-11-01",
+      "expiry": "2027-05-01"
+    },
+    {
+      "id": "DOC-005",
+      "contractor": "EPC-01",
+      "type": "Giay phep moi truong",
+      "title": "Giay phep moi truong — thi cong cang",
+      "version": "1.0",
+      "status": "Da phe duyet",
+      "effectiveFrom": "2026-07-15",
+      "expiry": "2027-07-14"
+    },
+    {
+      "id": "DOC-006",
+      "contractor": "EPC-02",
+      "type": "Bridging document",
+      "title": "Bridging Document CĐT–EPC-02 Rev.2",
+      "version": "2.0",
+      "status": "Da phe duyet",
+      "effectiveFrom": "2026-08-15",
+      "expiry": "2027-08-14"
+    },
+    {
+      "id": "DOC-007",
+      "contractor": "NTP-14",
+      "type": "HSE Plan",
+      "title": "HSSE Plan NTP-14 Rev.1",
+      "version": "1.0",
+      "status": "Tam dinh chi",
+      "effectiveFrom": "2026-09-01",
+      "expiry": "2027-08-31",
+      "note": "Nha thau dang tam dinh chi — HSE Plan khong duoc dung de huy dong them"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "source": "NSRP-0250 §5.6",
+      "title": "Ti le HSE staff 1:50 cong nhan (tang thi hanh)",
+      "appliesTo": "Tat ca EPC/NTP",
+      "status": "Dang ap dung"
+    },
+    {
+      "id": "REQ-002",
+      "source": "NSRP-0250 §8.7",
+      "title": "HSSE Plan nop trong 30 ngay sau trao thau, phe duyet truoc khi lam viec",
+      "appliesTo": "Tat ca EPC/NTP",
+      "status": "Dang ap dung"
+    },
+    {
+      "id": "REQ-003",
+      "source": "NSRP-0250 §8.3",
+      "title": "SWMS nop >=7 ngay truoc khi lam viec; khong lam viec truoc khi phe duyet",
+      "appliesTo": "Tat ca EPC/NTP",
+      "status": "Dang ap dung"
+    },
+    {
+      "id": "REQ-004",
+      "source": "NSRP-0001 §12.2",
+      "title": "TRIR = (FAT+LTI+MTC+RWDC)x200000/tong gio; LTIR = (FAT+LTI)x200000/tong gio",
+      "appliesTo": "Toan du an",
+      "status": "Dang ap dung"
+    },
+    {
+      "id": "REQ-005",
+      "source": "NSRP-0120 §6",
+      "title": "Su co: thong bao ban dau 4h / tam thoi 5 ngay / cuoi cung 20 ngay / hanh dong 60 ngay",
+      "appliesTo": "Tat ca EPC/NTP",
+      "status": "Dang ap dung"
+    },
+    {
+      "id": "REQ-006",
+      "source": "NSRP-0230 Phu luc 1",
+      "title": "23 loi nghiem trong = sa thai ngay",
+      "appliesTo": "Tat ca lao dong",
+      "status": "Dang ap dung"
+    }
+  ],
+  "kpis": {
+    "period": "YTD den 10/12/2026 (GIA DINH)",
+    "totalHoursYTD": 4800000,
+    "totalHoursMonth": 480000,
+    "lagging": {
+      "FAT": 0,
+      "LTI": 2,
+      "MTC": 3,
+      "RWDC": 1,
+      "TRIR": 0.25,
+      "LTIR": 0.0833,
+      "firstAidYTD": 58,
+      "firstAidMonth": 14,
+      "trafficIncidentsYTD": 3,
+      "complaintsYTD": 6
+    },
+    "leading": {
+      "verificationCompletedPct": 87.5,
+      "monitoringSamplePct": 82.0,
+      "startOnTimePct": 91.0,
+      "jsaQualityScore": 78.0,
+      "nearMissReportedYTD": 47,
+      "ncrClosedOnTimePct": 76.0,
+      "auditFindingClosedOnTimePct": 71.0,
+      "inductionPct": 99.1,
+      "certValidPct": 96.4
+    },
+    "note": "Tat ca so KPI la GIA DINH de chay thu; cong thuc TRIR/LTIR la VERIFIED (NSRP-0001 §12.2); cac nguong la tham so PROPOSED — xem 09-kpi-scorecard-canh-bao.md"
+  },
+  "disciplinaryActions": [
+    {
+      "id": "DA-031",
+      "contractor": "EPC-03",
+      "worker": "W-0001",
+      "level": "Canh cao bang van ban",
+      "reason": "Khong deo day an toan tren 1,8m (lan 1)",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "DA-028",
+      "contractor": "NTP-07",
+      "worker": "W-0005",
+      "level": "Canh cao bang mieng + dao tao lai",
+      "reason": "Chung chi lam viec tren cao het han van lam viec",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "DA-022",
+      "contractor": "EPC-02",
+      "worker": "W-0009",
+      "level": "Sa thai ngay",
+      "reason": "1 trong 23 loi nghiem trong — thao the lockout khong phep (0230 Phu luc 1)",
+      "date": "2026-11-27"
+    }
+  ],
+  "duplicateDetectionSample": [
+    {
+      "id": "DUP-001",
+      "type": "Gio lam viec trung lap",
+      "contractorEPC": "EPC-03",
+      "contractorNTP": "NTP-01",
+      "period": "Tuan 49/2026",
+      "hoursEPCReported": 3520,
+      "hoursNTPReported": 3520,
+      "workerOverlap": 55,
+      "status": "Cho xac nhan",
+      "note": "NTP-01 bao cao gio cua 55 lao dong; EPC-03 cung cong 55 nguoi nay vao gio cua minh — he thong danh dau trung, cho A10 + EPC-03 xac nhan so dung"
+    },
+    {
+      "id": "DUP-002",
+      "type": "Su co trung lap",
+      "contractorEPC": "EPC-02",
+      "contractorNTP": "NTP-07",
+      "incidentDate": "2026-12-06",
+      "status": "Da xu ly",
+      "resolution": "Chi tinh 1 lan cho INC-040 thuoc NTP-07; EPC-02 giu ban sao tham chieu, khong tinh vao TRIR cua minh"
+    }
+  ]
+}
