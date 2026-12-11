@@ -238,7 +238,7 @@
                 + esc(w.workType || '') + '</span></td><td>' + esc(w.mobilizationBatch || w.batch || 'Đợt 1') + '</td><td>'
                 + chipState(W().workerInducted(w), 'missing') + '</td><td>' + chipState(comp.insured, 'missing')
                 + '</td><td>' + chipState(comp.eligible, 'missing') + '</td><td>'
-                + comp.missing.map(function (m) { return esc(m.code); }).join(', ') + '</td></tr>';
+                + comp.missing.map(function (m) { return esc(m.title) + ' (' + esc(m.code) + ')'; }).join('; ') + '</td></tr>';
             }).join('') + '</tbody></table></div>'
           : '<div class="empty">Chưa có lao động huy động cho hợp đồng này. Nhập hàng loạt ở màn Nhập dữ liệu (mẫu Lao động) — checklist tự sinh theo chức danh/công việc.</div>';
         var detail = '';
@@ -263,9 +263,10 @@
             + erows.map(function (r) {
                 var e = r.equipment;
                 return '<tr><td><b>' + esc(e.id) + '</b><br>' + esc(e.name || '') + '</td><td>' + esc(e.type || '')
-                  + '</td><td>' + esc(e.serial || '') + '</td><td>' + esc(e.inspectionExpiry || '—') + '</td><td>'
+                  + '</td><td>' + esc(e.serial || '') + '</td><td>' + esc(e.inspectionExpiry || '—')
+                  + (e.inspectionExpiry && e.inspectionExpiry < W().today() ? ' <span class="chip red">Hết hạn</span>' : '') + '</td><td>'
                   + esc(e.operatorId || '') + '</td><td>' + chipState(r.compliance.eligible, 'missing') + '</td><td>'
-                  + r.compliance.missing.map(function (m) { return esc(m.code); }).join(', ') + '</td></tr>';
+                  + r.compliance.missing.map(function (m) { return esc(m.title) + ' (' + esc(m.code) + ')'; }).join('; ') + '</td></tr>';
               }).join('') + '</tbody></table></div>'
             : '<div class="empty">Chưa có thiết bị huy động. Nhập hàng loạt (mẫu Thiết bị) — yêu cầu tự sinh theo loại: kiểm định pháp định/kiểm tra nội bộ/hiệu chuẩn/bảo trì phân biệt rõ.</div>');
       }
@@ -290,13 +291,22 @@
       var cnt = sum.counts;
       return head4
         + '<div class="ws-stats">'
-        + stat(cnt.applicable, 'Hồ sơ áp dụng (4 cấp)', '') + stat(cnt.verified, 'Đã xác minh đạt', '')
-        + stat(cnt.missing, 'Thiếu', '') + stat(cnt.rejected, 'Không đạt/bổ sung', '')
-        + stat(cnt.notYetEffective, 'Chưa tới hiệu lực', '') + stat(cnt.expired, 'Hết hạn', '')
-        + stat(cnt.expiring, 'Sắp hết hạn ≤30 ngày', '')
-        + stat(sum.workers.eligible + '/' + sum.workers.total, 'Lao động đủ điều kiện', '')
-        + stat(sum.equipment.eligible + '/' + sum.equipment.total, 'Thiết bị đủ điều kiện', '')
+        + [[cnt.applicable,'Hồ sơ áp dụng (4 cấp)',''],[cnt.verified,'Đã xác minh đạt','green'],
+           [cnt.missing,'Thiếu','red'],[cnt.rejected,'Không đạt/bổ sung','red'],
+           [cnt.notYetEffective,'Chưa tới hiệu lực','yellow'],[cnt.expired,'Hết hạn','red'],
+           [cnt.expiring,'Sắp hết hạn ≤30 ngày','yellow'],
+           [sum.workers.eligible + '/' + sum.workers.total,'Lao động đủ điều kiện',
+             sum.workers.total && sum.workers.eligible === sum.workers.total ? 'green' : 'red'],
+           [sum.equipment.eligible + '/' + sum.equipment.total,'Thiết bị đủ điều kiện',
+             sum.equipment.total && sum.equipment.eligible === sum.equipment.total ? 'green' : 'red']]
+          .map(function (c) {
+            return '<div class="stat"><div class="num">'
+              + (c[2] ? '<span class="chip ' + c[2] + '">' + esc(c[0]) + '</span>' : esc(c[0]))
+              + '</div><div class="lbl">' + esc(c[1]) + '</div></div>';
+          }).join('')
         + '</div>'
+        + '<p class="muted small">Cột Induction/Bảo hiểm trong ma trận là đối chiếu dữ liệu gốc; '
+        + 'hồ sơ thiếu liệt kê bằng chứng chưa được người kiểm tra kết luận Đạt — hai tiêu chí khác nhau.</p>'
         + '<p>' + esc(sum.scopeNote) + '</p>'
         + '<p>Stage-Gate: ' + stageChip(W().effectiveStageGateState(st, ct))
         + ' · Operating Eligibility: <b>' + esc(sc.operatingEligibility.status) + '</b>'
