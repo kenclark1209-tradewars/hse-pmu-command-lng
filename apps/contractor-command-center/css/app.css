@@ -521,3 +521,4 @@ select,input,textarea{max-width:100%}
     padding:8px 10px;margin:0 0 10px}
   .mob-matrix tbody td{display:block;border:0;padding:3px 0}
 }
+.ws-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
