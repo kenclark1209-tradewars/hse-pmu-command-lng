@@ -1,8 +1,14 @@
 # HSE PMU COMMAND · LNG — Khung quản trị HSE chủ đầu tư
 
-Ứng dụng tham chiếu và quản trị HSE phía Ban Quản lý dự án LNG, xây dựng theo vòng đời dự án và dữ liệu công khai về LNG Nghi Sơn. **Phiên bản giao diện 5.9 · 08/12/2026**.
+Ứng dụng tham chiếu và quản trị HSE phía Ban Quản lý dự án LNG, xây dựng theo vòng đời dự án và dữ liệu công khai về LNG Nghi Sơn. **Phiên bản giao diện V6.0 · 11/12/2026**.
 
 Đây là khung quản trị đề xuất độc lập, chưa phải hệ thống, quy trình hoặc hồ sơ đã được Trung Nam hay chủ đầu tư phê duyệt. Cần đối chiếu hồ sơ dự án, luật hiện hành, thiết kế, hợp đồng và phân quyền trước khi áp dụng. Không nhập dữ liệu mật vào bản công khai.
+
+## UX V6.0 — 5 không gian làm việc (11/12/2026)
+- Điều hướng 5 không gian: Tổng quan · Điều hành dự án (gồm Contractor Command Center) · Hệ thống quản trị · Thư viện · Đào tạo; giữ nguyên 16 màn hình/ID/nội dung.
+- Trang chủ theo 4 persona + 4 nhóm việc, yêu thích/gần đây/tiếp tục công việc; deep-link `#/view`.
+- Tab cho chi tiết quy trình (Tổng quan/Lưu đồ/Toàn văn/Biểu mẫu/Đào tạo/Liên quan), sơ đồ tổ chức, Learning Center và thư viện; nút Trợ lý AI nằm trên topbar, không che nội dung; mobile có thanh điều hướng 5 nhóm.
+- Định biên chính nhất quán Phương án 1 — 12 người; Phương án 2 (23 người) giữ làm phương án thay thế.
 
 ## Biểu mẫu riêng, lưu đồ theo quy trình & mindmap tổ chức V5.8
 

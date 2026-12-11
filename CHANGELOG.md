@@ -1,3 +1,9 @@
+## V6.0 — 2026-12-11 (UX refactoring, không mất nội dung)
+- 5 không gian làm việc, persona trang chủ, tab quy trình/tổ chức/Learning Center/thư viện, deep-link hash, AI trên topbar, mobile bottom-nav 5 nhóm, CCC toàn chiều cao một ngữ cảnh cuộn + nút thoát rõ.
+- Sửa thẻ Dashboard định biên 23→12 (Phương án 1 chính); giữ Phương án 2.
+- Manifest bảo toàn trước/sau: 16/16 view, 59 tài liệu, 65 tài liệu đào tạo — mất 0 nội dung.
+- Vòng sửa QA/UX: deep-link tài liệu đúng cả khi đổi hash/Back/Forward/mở từ danh mục+tìm kiếm; CCC một thanh module, một ngữ cảnh cuộn ở 390/1440, badge DEMO tổng 2; iPad 768 sidebar có nhãn rút gọn, topbar một dòng; Learning Center có tìm/lọc thật (59 tài liệu, ma trận, bài giảng, đào tạo chung); tab sơ đồ đưa nội dung lên đầu, mindmap chỉ ở tab sơ đồ; bỏ chip điều hướng trùng tab và nhãn jargon trang chủ. Manifest đối chiếu lại vẫn mất 0 nội dung.
+
 ## Nền navy đậm phủ toàn app — vòng 4 — 2026-12-10 (anh Thắng: "Anh thích màu nền kiểu của ảnh. Lấy màu đó phủ toàn app cho anh" — đã cho phép bằng lời thường 12:40 sau khi agent trước bị chặn bởi kiểm tra rủi ro thực thi ở lệnh đầu)
 - Yêu cầu: lấy màu nền kiểu của ảnh (navy đậm #081622 của ảnh blueprint thang-blueprint-texture.jpg + ảnh hero lọc dầu thang-hero-industrial-sheq.jpg — cả hai cùng tông navy đậm) phủ toàn app.
 - Sửa (chỉ trình bày, `source/template.html`): token theme tối (khối V5 `:root`) viết lại bằng màu ảnh — nền #081622, panel #102335/#102b40/#16324a, viền #2b4258, chữ giấy #f3f1ea, chữ phụ #a9c3d1, chữ mờ #7e93ac, nhấn duy nhất hổ phách #f4b63a (thống nhất với theme sáng và portfolio chỉ dùng một nhấn hổ phách); --accent2 #60A5FA giữ cho link; đỏ/tím/xanh lá/cyan giữ tông sáng; CTA giữ gradient #FF7A18 → #f4b63a, chữ trên CTA #221303. Khối light giữ nguyên.
