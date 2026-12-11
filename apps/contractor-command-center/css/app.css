@@ -287,3 +287,21 @@ th.sortable[data-dir="desc"]::after{content:" ↓"}
   .present-nav .btn{flex:1 1 40%}
   .present-nav .muted{order:3;flex-basis:100%;text-align:center}
 }
+
+
+/* V6 fix2 (CSS responsive thuần, không chạm logic/data/Present): hết tràn ngang mobile.
+   Nguyên nhân gốc: .table-wrap table{min-width:520px} (specificity 0,1,1) thắng .q7-table{min-width:0} (0,1,0)
+   nên bảng 30 giây ép cột chính rộng 574px ở viewport 390. */
+.table-wrap .q7-table{min-width:0;width:100%}
+@media (max-width:768px){
+  .layout,.content{max-width:100%}
+  .table-wrap{min-width:0;max-width:100%}
+  .q7-table td{overflow-wrap:anywhere}
+}
+@media (max-width:480px){
+  .q7-table td:first-child{width:104px}
+  .content{padding:12px 10px 8px}
+}
+/* V6 fix2 tiếp: select/input trong fold-panel không vượt mép phải mobile (option dài ép bề rộng tự nhiên) */
+select,input,textarea{max-width:100%}
+@media (max-width:768px){.toolbar select{min-width:0}}

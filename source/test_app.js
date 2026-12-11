@@ -125,7 +125,7 @@ click({action:'export-risk'});click({action:'export'});click({action:'risk-reset
 console.log("PASS O&M: 16 new risks, 40 operationally relevant, 5 system filters, KPI, legal references, residual gating, prior progress and exports");
 
  // V5: presentation navigation and global search.
-click({view:'dashboard'});assert(elements['#app'].innerHTML.includes('SYSTEM COVERAGE'));assert(elements['#app'].innerHTML.includes('ASSET LIFECYCLE'));assert(elements['#app'].innerHTML.includes('P5 · O&M'));assert(elements['#app'].innerHTML.includes('Kế hoạch triển khai 90 ngày'));assert(elements['#nav'].innerHTML.includes('QUẢN TRỊ DỰ ÁN'));assert(elements['#nav'].innerHTML.includes('THƯ VIỆN &amp; ASSURANCE'));
+click({view:'dashboard'});assert(elements['#app'].innerHTML.includes('SYSTEM COVERAGE'));assert(elements['#app'].innerHTML.includes('ASSET LIFECYCLE'));assert(elements['#app'].innerHTML.includes('P5 · O&M'));assert(elements['#app'].innerHTML.includes('Kế hoạch triển khai 90 ngày'));/* V6.0: 5 không gian làm việc thay 3 nhóm cũ */for(let g of ['TỔNG QUAN','ĐIỀU HÀNH DỰ ÁN','HỆ THỐNG QUẢN TRỊ','THƯ VIỆN','ĐÀO TẠO'])assert(elements['#nav'].innerHTML.includes(g),'V6 space '+g);assert(elements['#nav'].innerHTML.includes('Contractor Command Center'));
 assert.strictEqual(elements['#modeLabel'].textContent,'Trình chiếu');click({action:'toggle-mode'});assert.strictEqual(elements['#modeLabel'].textContent,'Làm việc');assert.strictEqual(store.hse_view_mode,'work');click({action:'toggle-mode'});assert.strictEqual(store.hse_view_mode,'executive');
 click({action:'global-search'});assert(!elements['#globalSearchPanel'].hidden);handlers.input({target:{id:'globalSearchInput',value:'rollover'}});assert(elements['#globalSearchResults'].innerHTML.includes('CR30'));click({jump:'risk:CR30'});assert(elements['#globalSearchPanel'].hidden);assert(elements['#app'].innerHTML.includes('Phân lớp LNG'));assert(elements['#app'].innerHTML.includes('bowtie-mini'));assert(elements['#app'].innerHTML.includes('risk-controls'));
 click({action:'global-search'});handlers.input({target:{id:'globalSearchInput',value:'pccc'}});assert(elements['#globalSearchResults'].innerHTML.includes('PCCC'));click({jump:'legalgate:2'});assert(elements['#app'].innerHTML.includes('THẨM QUYỀN'));assert(elements['#app'].innerHTML.includes('Điều khoản và nội dung quy định'));
@@ -1247,3 +1247,47 @@ assert(html.includes(':root:not([data-theme="light"]) body::before{content:"";po
 assert(html.includes(':root:not([data-theme="light"]) .mm-leg-budget i{background:#FF8A3D}')&&html.includes(':root:not([data-theme="light"]) .mm-node.budget{--mmc:#FF8A3D;border-color:#FF8A3D}'),'round-4 budget family is orange in the dark theme so it stays distinct from the amber lead family');
 assert(html.includes('content="#081622"'),'round-4 theme-color meta is the dark navy photo colour');
 console.log('PASS navy-dark full app (round 4): dark tokens #081622/#f3f1ea/amber #f4b63a, fixed non-inverted blueprint texture across the whole dark page, dark by default, paper light on toggle, budget family orange to stay distinct');
+
+// V6 fix round (QA/UX): deep-link routing, CCC single bar, Learning filters,
+// no duplicate jump chips on tabbed views, home recent/fav, related empty states.
+assert(html.includes('function v6ApplyHash')&&html.includes("'#/nsrplibrary/'+encodeURIComponent(ui.nsrpDetail)"),'V6 fix: hash routing handles document deep-links');
+assert(html.includes("addEventListener('hashchange',()=>v6ApplyHash(false))"),'V6 fix: hashchange applies view+document (Back/Forward)');
+click({view:'dashboard'});
+assert(elements['#app'].innerHTML.includes('12 người (Phương án 1)'),'V6 fix: dashboard card labels 12 người (Phương án 1)');
+assert(!elements['#app'].innerHTML.includes('V6.0 · 5 KHÔNG GIAN LÀM VIỆC'),'V6 fix: no jargon label on home front');
+assert(!elements['#app'].innerHTML.includes('Tiếp tục công việc:</b><button class="btn small" data-view="dashboard"'),'V6 fix: recent does not offer the current page');
+click({action:'v6-fav',fav:'dashboard'});
+assert(elements['#app'].innerHTML.includes('★ Đã yêu thích trang này'),'V6 fix: favourite button shows active state after click');
+click({action:'v6-fav',fav:'dashboard'});
+assert(elements['#app'].innerHTML.includes('☆ Yêu thích trang này'),'V6 fix: favourite button toggles back');
+click({view:'ccc'});
+assert.strictEqual((elements['#app'].innerHTML.match(/class="ccc-badge"/g)||[]).length,1,'V6 fix: CCC outer bar has exactly one DEMO badge');
+assert(elements['#app'].innerHTML.includes('Thoát module')&&elements['#app'].innerHTML.includes('không dùng dữ liệu dự án thật'),'V6 fix: CCC exit + note preserved in compact bar');
+for(const v of ['training','orgchart','nsrplibrary']){click({view:v});assert(!elements['#app'].innerHTML.includes('TRONG MỤC NÀY'),'V6 fix: no duplicate jump chips on tabbed view '+v)}
+click({view:'playbooks'});assert(elements['#app'].innerHTML.includes('TRONG MỤC NÀY'),'V6 fix: long non-tabbed views keep in-page anchors');
+click({view:'training'});click({action:'v6-tab',tab:'docs'});
+handlers.input({target:{id:'trDocSearch',value:'LNG-0400',selectionStart:8}});
+assert(elements['#app'].innerHTML.includes('1/59 kết quả'),'V6 fix: Learning docs filter narrows to LNG-0400');
+handlers.input({target:{id:'trDocSearch',value:'zzzz-none-123',selectionStart:13}});
+assert(elements['#app'].innerHTML.includes('Không có tài liệu nào khớp'),'V6 fix: Learning docs empty state is friendly');
+click({action:'v6-clear-trdoc'});
+assert(elements['#app'].innerHTML.includes('59/59 kết quả'),'V6 fix: clearing Learning filter restores all 59 docs');
+click({action:'v6-tab',tab:'matrix'});
+handlers.input({target:{id:'trMatrixSearch',value:'LNG-0400',selectionStart:8}});
+assert(elements['#app'].innerHTML.includes('1/59 kết quả'),'V6 fix: matrix filter narrows to one row');
+click({action:'v6-clear-trmatrix'});
+assert(elements['#app'].innerHTML.includes('59/59 kết quả'),'V6 fix: clearing matrix filter restores 59 rows');
+const emptyRel=data.nsrpLibrary.items.find(x=>!(x.relatedTasks||[]).length&&!data.criticalRisks.some(r=>(r.nsrpLinks||[]).includes(x.id))&&!data.scenarios.some(s=>s.nsrpLink===x.id));
+if(emptyRel){click({nsrpdetail:emptyRel.id});click({action:'v6-tab',tab:'related'});
+ const linksSeg=elements['#app'].innerHTML.slice(elements['#app'].innerHTML.indexOf('id="mod-nsrp-links"'));
+ assert(linksSeg.includes('Chưa có')&&!linksSeg.includes('<p class="caption">—</p>'),'V6 fix: related tab explains empty groups instead of dashes');}
+console.log('PASS V6 fix round: deep-link routing hooks, CCC one DEMO badge, Learning filters 59<->1<->empty, no duplicate chips, home recent/fav, related empty states');
+// V6 fix2 (UX recheck): CCC exitbar iPad, pill AI bấm được, CREATED BY 1 chỗ/viewport
+assert(html.includes('.ccc-exitbar>*{flex:none}')&&html.includes('@media(max-width:1180px){.ccc-exitbar .ccc-exit-long'),'V6 fix2: exitbar children flex:none + shortened labels <=1180');
+assert(html.includes('@media(min-width:761px) and (max-width:900px)')&&html.includes('@media(max-width:860px){.ccc-exitbar .ccc-about{display:none}}'),'V6 fix2: exitbar 761-900 compact, about hidden <=860');
+assert(html.includes('<button type="button" class="chatbot-fab-label" data-action="chatbot-toggle"'),'V6 fix2: Trợ lý AI pill is a toggle button');
+assert(html.includes('@media(min-width:961px){.topbar .compact-credit{display:none}}'),'V6 fix2: desktop CREATED BY only in sidebar (footer kept)');
+assert(html.includes('HSE PMU Command • V6.0 · 11/12/2026 • Created by:'),'V6 fix2: footer version + credit kept');
+{const css=fs.readFileSync(__dirname+'/../apps/contractor-command-center/css/app.css','utf8');
+ assert(css.includes('.table-wrap .q7-table{min-width:0;width:100%}'),'V6 fix2: q7 table min-width specificity fix (mobile overflow root cause)');}
+console.log('PASS V6 fix2: CCC exitbar responsive rules, AI pill button, single CREATED BY, q7 mobile overflow CSS');
