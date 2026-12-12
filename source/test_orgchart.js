@@ -1,4 +1,5 @@
-// Org chart V3 Concept C (hai cánh một trục): mọi cạnh cha–con render ra phải khớp parent_id/reports_to.
+// Org chart V3.1 Concept C (hai cánh một trục, bố cục ngang 1240px, thẻ cô đọng):
+// mọi cạnh cha–con render ra phải khớp parent_id/reports_to.
 // Chạy: node source/test_orgchart.js  (sau python3 source/build.py)
 const vm=require('vm'),fs=require('fs'),assert=require('assert'),path=require('path');
 const root=path.join(__dirname,'..');
@@ -96,7 +97,7 @@ assert.deepStrictEqual(hlEdges,['A1>A2','A2>A4','A2>B1','A2>B2','A2>B3','GĐDA>A
 assert(appHtml().includes('anc-direct'),'A2: direct parent A1 distinguished');
 assert(appHtml().includes('direct-kid'),'A2: direct kids distinguished');
 // Điều kiện 6: đếm chức danh/người trực tiếp + tổng dưới quyền
-assert(appHtml().includes('Trực tiếp <b>4 chức danh · 4 người</b>'),'A2 foot direct titles/people');
+assert(appHtml().includes('↑ A1 · trực tiếp <b>4 chức danh · 4 người</b> · dưới quyền <b>4 người</b>'),'A2 foot one-line: parent + direct titles/people + total');
 assert(appHtml().includes('Báo cáo trực tiếp')&&appHtml().includes('Tổng dưới quyền'),'panel count rows');
 assert(appHtml().includes('org-detail-panel'),'A2 detail panel');
 assert(appHtml().includes('Phó Trưởng ban HSE'),'A2 panel title');
@@ -122,7 +123,9 @@ for(const n of nodes){if(n.id==='GĐDA')continue;
 // Fit-to-screen theo kích thước thật của sơ đồ
 const fitSrc=(tpl.match(/function org2FitScale\(viewportW,chartW\)\{[^}]*\}/)||[])[0];assert(fitSrc,'org2FitScale defined in template');assert(tpl.includes('fitScale=org2FitScale(vw,cw)'),'applyView uses fit from real chart width');const org2FitScale=eval('('+fitSrc.replace('function org2FitScale','function')+')');
 const cw=Number((appHtml().match(/data-chart-w="([\d.]+)"/)||[])[1]);
-assert.strictEqual(cw,1088,'chart width 1088 fits 1280/1440 at scale 100% with sidebar rail');
+assert.strictEqual(cw,1240,'V3.1 chart width 1240 (ngang hon, the canh 204px)');
+const chPA2=Number((appHtml().match(/data-chart-h="([\d.]+)"/)||[])[1]);
+assert(chPA2>0&&chPA2<900,'V3.1 PA2 chart height <900 (was 1484), got '+chPA2);
 assert(tpl.includes('body:has(#app[data-v6view="orgchart"][data-v6tab="chart"]) .sidebar{width:76px'),'sidebar rail on orgchart chart tab');
 assert(Math.abs(org2FitScale(cw/2,cw)-0.5)<1e-9,'fit scale halves at half viewport');
 assert.strictEqual(org2FitScale(cw*2,cw),1,'fit scale caps at 1');
@@ -133,11 +136,11 @@ const axisCx=nodeXY('A1').cx;
 assert.strictEqual(nodeXY('GĐDA').cx,axisCx,'GĐDA on axis');
 assert.strictEqual(nodeXY('A2').cx,axisCx,'A2 on axis below A1');
 assert(nodeXY('GĐDA').y<nodeXY('A1').y&&nodeXY('A1').y<nodeXY('A2').y,'axis GĐDA->A1->A2 vertical');
-for(const id of ['A3','A6','A7','A8','A9','A10'])assert(nodeXY(id).x<384,'left wing '+id);
-for(const id of ['A4','B1','B2','B3'])assert(nodeXY(id).x>=700,'right wing under A2 '+id);
+for(const id of ['A3','A6','A7','A8','A9','A10'])assert(nodeXY(id).x<444,'left wing '+id);
+for(const id of ['A4','B1','B2','B3'])assert(nodeXY(id).x>=796,'right wing under A2 '+id);
 const secPos=nodeXY('SEC'),a2Pos=nodeXY('A2');
-assert(secPos.x-a2Pos.x>=40&&secPos.cx-a2Pos.cx>=32,'SEC offset column from A2 (not same column below A2): dx='+(secPos.x-a2Pos.x));
-assert(secPos.x+secPos.w<=700,'SEC not in right wing/A2 group');
+assert(secPos.x-a2Pos.x>=40,'SEC offset column from A2 dx>=40: dx='+(secPos.x-a2Pos.x));
+assert(secPos.x+secPos.w<=796,'SEC not in right wing/A2 group');
 assert(appHtml().includes('AN NINH · BÁO CÁO A1'),'SEC zone label reports A1');
 assert(appHtml().includes('SEC báo cáo trực tiếp A1'),'SEC line label reports A1');
 assert(/class="org2-edge grp-slate edge-sec" data-org-edge="A1>SEC"/.test(appHtml()),'SEC edge solid slate thick class');
@@ -149,8 +152,8 @@ assert(appHtml().includes('Trục chỉ huy GĐDA → A1 → A2'),'legend axis e
 assert(appHtml().includes('SEC báo cáo trực tiếp A1 (slate nét liền đậm'),'legend SEC entry');
 assert(renderedEdges().includes('A1>SEC')&&!renderedEdges().includes('A2>SEC'),'SEC edge from A1 only');
 // Điều kiện 6 PA1: A1 trực tiếp 6 chức danh · 5 người + SEC ngoài BC; dưới quyền 11 + SEC
-assert(appHtml().includes('Trực tiếp <b>6 chức danh · 5 người + SEC ngoài BC</b>'),'A1 direct count');
-assert(appHtml().includes('Dưới quyền <b>11 người + SEC ngoài BC</b> (12 chức danh)'),'A1 total count');
+assert(appHtml().includes('↑ GĐDA · trực tiếp <b>6 chức danh · 5 người + SEC ngoài BC</b>'),'A1 direct count');
+assert(appHtml().includes('dưới quyền <b>11 người + SEC ngoài BC</b> (12 chức danh)'),'A1 total count');
 // Điều kiện 3: nhãn nhóm + số người theo nhóm trong legend
 for(const t of ['Lãnh đạo','Điều hành thi công','Chuyên môn','System & Assurance','CÁNH TRÁI','CÁNH PHẢI','TRỤC CHỈ HUY'])
  assert(appHtml().includes(t),'group/zone label '+t);
@@ -165,20 +168,82 @@ click({action:'orgplan',plan:'p2'});
 assert(appHtml().includes('data-org-coord="A13>HR"'),'PA2 A13-HR dashed coordination drawn');
 assert(appHtml().includes('data-org-ext="HR"'),'PA2 HR external node drawn');
 assert(appHtml().includes('phối hợp HR'),'PA2 HR label');
-assert(appHtml().includes('Trực tiếp <b>4 chức danh · 9 người</b>'),'PA2 A2 direct 4 titles 9 people');
-assert(appHtml().includes('Dưới quyền <b>15 người</b> (5 chức danh)'),'PA2 A2 total 15 people');
-assert(appHtml().includes('Trực tiếp <b>1 chức danh · 6 người</b>'),'PA2 A5 direct 1 title 6 people');
-assert(nodeXY('A6').x>=700&&nodeXY('A13').x<384,'PA2 wings: A6 right, A13 left');
+assert(appHtml().includes('↑ A1 · trực tiếp <b>4 chức danh · 9 người</b>'),'PA2 A2 direct 4 titles 9 people');
+assert(appHtml().includes('dưới quyền <b>15 người</b> (5 chức danh)'),'PA2 A2 total 15 people');
+assert(appHtml().includes('↑ A2 · trực tiếp <b>1 chức danh · 6 người</b>'),'PA2 A5 direct 1 title 6 people');
+assert(nodeXY('A6').x>=796&&nodeXY('A13').x<444,'PA2 wings: A6 right, A13 left');
+assert.strictEqual(nodeXY('A6').x,nodeXY('A5').x,'PA2 A6 same column under A5');
 assert(!appHtml().includes('data-org-node="SEC"'),'PA2 has no SEC');
 // Điều kiện 8: Presentation Mode controls + export
 for(const t of ['org3-present','org3-focus','org3-level','org3-export','Tổng quan','Nhánh A2','Xuất SVG','Xuất PNG'])
  assert(appHtml().includes(t)||tpl.includes(t),'present control '+t);
 assert(tpl.includes('body.org3-present .org2-node .org2-scope'),'present hides secondary text');
-assert(/body\.org3-present \.org2-node b\{font-size:18px\}/.test(tpl),'present title 18px');
+assert(/body\.org3-present \.org2-node b\{font-size:19px\}/.test(tpl),'present specialist title base 19px (>=16 real after fit)');
+assert(/body\.org3-present \.org2-node\.mgr b\{font-size:21px\}/.test(tpl),'present manager title 21px');
 // Chuẩn chữ + breakpoint iPad/mobile cây dọc (điều kiện 10), không cắt chữ ba chấm
-assert(tpl.includes('MINSCALE:.95'),'fit scale floor 95% (title 15px -> >=14px real)');
-assert(tpl.includes('@media(max-width:1180px)'),'vertical tree <=1180px (iPad 1180/820 + mobile)');
-assert(!/\.org2-scope\{[^}]*ellipsis/.test(tpl),'no ellipsis truncation on duty');
+assert(tpl.includes('MINSCALE:.89'),'fit scale floor 89% (specialist title 16px -> 14.2px, secondary 13.5px -> 12.0px real)');
 assert(!/\.org2-node b\{[^}]*line-clamp/.test(tpl),'no line-clamp truncation on title');
-assert(/\.org2-node b\{[^}]*font-size:15px/.test(tpl),'desktop title 15px');
-console.log(JSON.stringify({pass:true,pa1_edges:p1.edges.length,pa2_edges:p2.edges.length,pa1_total:12,pa2_total:23,chartW:cw,highlight:['A2','A6','A1'],collapse:true,fit:true,concept:'C',secSeparate:true,counts:true,present:true},null,2));
+assert(/\.org2-node b\{[^}]*font-size:16px/.test(tpl),'desktop specialist title 16px');
+assert(/\.org2-node\.mgr b\{font-size:18\.5px\}/.test(tpl),'desktop manager title 18.5px');
+
+// ===== V3.1 (Owner review 12/12/2026, Conditional Pass) =====
+click({action:'orgplan',plan:'p1'});
+const chPA1=Number((appHtml().match(/data-chart-h="([\d.]+)"/)||[])[1]);
+assert(chPA1>0&&chPA1<850,'V3.1 PA1 chart height <850 (was 1466), got '+chPA1);
+// The co dong: khong duty, khong chip hang duoi
+assert(!appHtml().includes('org2-scope'),'V3.1 card has no duty/scope line');
+assert(!appHtml().includes('org3-chip'),'V3.1 bottom chips removed');
+for(const t of ['Quyền dừng việc','EPC / nhà thầu:'])assert(appHtml().includes(t),'chip content preserved in legend: '+t);
+// Quan ly vs chuyen vien + vung System & Assurance duoi A6
+const nodeCls=id=>(appHtml().match(new RegExp('class="([^"]*)"[^>]*data-org-node="'+id+'"'))||[])[1]||'';
+for(const id of ['A1','A2','A6'])assert(nodeCls(id).includes('mgr'),'PA1 manager card '+id);
+for(const id of ['A3','A9','B1','SEC'])assert(!nodeCls(id).includes('mgr'),'PA1 specialist card '+id);
+assert(appHtml().includes('SYSTEM &amp; ASSURANCE — dưới A6'),'System & Assurance zone under A6');
+assert.strictEqual(nodeXY('A9').x,nodeXY('A6').x,'A9 same column under A6');
+assert.strictEqual(nodeXY('A10').x,nodeXY('A6').x,'A10 same column under A6');
+// Legend thu gon mac dinh dong, nut Chu giai mo du nhom mau + kieu duong
+assert(appHtml().includes('data-action="org-legend"'),'legend toggle button');
+assert(appHtml().includes('Chú giải'),'legend toggle label');
+assert(!appHtml().includes('org2-legend open'),'legend closed by default');
+click({action:'org-legend'});
+assert(appHtml().includes('org2-legend open'),'legend opens on toggle');
+for(const t of ['Lãnh đạo','Trục chỉ huy GĐDA → A1 → A2','Giám sát EPC','Phối hợp chức năng','Viền nét đứt'])
+ assert(appHtml().includes(t),'legend entry '+t);
+click({action:'org-legend'});
+assert(!appHtml().includes('org2-legend open'),'legend closes on toggle');
+// Nut chon So do truc quan | Cay doc; auto: 1180 so do, <=900 cay
+assert(appHtml().includes('data-action="org-view" data-mode="chart"'),'view toggle chart');
+assert(appHtml().includes('data-action="org-view" data-mode="tree"'),'view toggle tree');
+assert(appHtml().includes('Sơ đồ trực quan')&&appHtml().includes('Cây dọc'),'view toggle labels');
+assert(appHtml().includes('data-orgview="auto"'),'default view auto');
+assert(tpl.includes('@media(max-width:900px)')&&tpl.includes('.org2[data-orgview="auto"] .org2-mtree{display:block}'),'auto tree only <=900 (1180 defaults chart, 820 tree)');
+assert(tpl.includes('.org2[data-orgview="tree"] .org2-mtree{display:block}'),'tree selectable at any width');
+click({action:'org-view',mode:'tree'});
+assert(appHtml().includes('data-orgview="tree"'),'tree mode set');
+click({action:'org-view',mode:'chart'});
+assert(appHtml().includes('data-orgview="chart"'),'chart mode set (820/mobile can pick chart)');
+// EPC 3 hop bam duoc + panel quan tri nha thau
+for(const t of ['EPC HSE Manager','Giám sát HSE khu vực EPC','Nhà thầu phụ'])
+ assert(appHtml().includes(t),'EPC box '+t);
+assert.strictEqual([...appHtml().matchAll(/data-org-epc="EPC\d"/g)].length>=6,true,'EPC 3 boxes in chart + 3 in mobile tree');
+click({action:'org-epc',epc:'EPC1'});
+assert(appHtml().includes('org-epc-panel'),'EPC panel opens');
+for(const t of ['giám sát','kiểm chứng','dừng việc','Không trực thuộc','Không ký thay'])
+ assert(appHtml().includes(t),'EPC panel content '+t);
+click({action:'org2-close'});
+// Bbox nhanh khi mo panel: ca ngang lan doc
+click({orgNode:'A2'});
+for(const a of ['data-sel-min-x','data-sel-max-x','data-sel-min-y','data-sel-max-y']){
+ const v=(appHtml().match(new RegExp(a+'="([\\d.]+)"'))||[])[1];
+ assert(v!==undefined&&v!=='','sel bbox attr '+a);}
+const bbY=[...appHtml().matchAll(/data-sel-(?:min|max)-y="([\d.]+)"/g)].map(x=>Number(x[1]));
+assert(bbY[1]>bbY[0],'sel bbox height positive');
+assert(tpl.includes("num('selMinY')")&&tpl.includes("num('selMaxY')"),'applyView pans/zooms to bbox vertically too');
+click({action:'org2-close'});
+// PA2 quan ly dung phan cap rieng
+click({action:'orgplan',plan:'p2'});
+for(const id of ['A1','A2','A5'])assert(nodeCls(id).includes('mgr'),'PA2 manager card '+id);
+assert(!nodeCls('A6').includes('mgr'),'PA2 A6 specialist (under A5)');
+assert(appHtml().includes('PA2 · 23 người'),'PA2 chip info preserved in legend');
+click({action:'orgplan',plan:'p1'});
+console.log(JSON.stringify({pass:true,pa1_edges:p1.edges.length,pa2_edges:p2.edges.length,pa1_total:12,pa2_total:23,chartW:cw,highlight:['A2','A6','A1'],collapse:true,fit:true,concept:'C',secSeparate:true,counts:true,present:true,v31:{chartW:cw,pa1H:chPA1,pa2H:chPA2,legendToggle:true,viewToggle:true,epcBoxes:3}},null,2));

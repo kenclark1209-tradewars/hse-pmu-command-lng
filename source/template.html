@@ -687,7 +687,14 @@ h1{font-size:28px;line-height:1.15}h2{font-size:18px;line-height:1.3}h3{font-siz
 .org2-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .org2-tools .btn{min-height:36px;padding:6px 12px}
 .org2-scale{font-size:12.5px;color:var(--muted);min-width:44px;text-align:center}
-.org2-legend{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);padding:8px 0 10px;line-height:1.5}
+.org2-legend{display:none;gap:8px 18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);padding:8px 0 10px;line-height:1.5}
+.org2-legend.open{display:flex}
+.org2-legend .lg-note{flex-basis:100%}
+.org2-legend .lg-note b{color:var(--amber)}
+.org2-viewseg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.org2-viewseg .btn{border:0;border-radius:0;min-height:36px}
+.org2-viewseg .btn.on{background:var(--amber);color:#1a1405;font-weight:700}
+.org2[data-effective="tree"] .org2-tools [data-action="org-zoom-out"],.org2[data-effective="tree"] .org2-tools [data-action="org-zoom-in"],.org2[data-effective="tree"] .org2-tools [data-action="org-zoom-fit"],.org2[data-effective="tree"] .org2-scale{display:none}
 .org2-legend .lg-solid{display:inline-block;width:28px;border-top:2.5px solid #7fa6c4;vertical-align:middle;margin-right:6px}
 .org2-legend .lg-axis{display:inline-block;width:28px;border-top:4px solid #e8b34b;vertical-align:middle;margin-right:6px}
 .org2-legend .lg-sec{display:inline-block;width:28px;border-top:4px solid #aebfd0;vertical-align:middle;margin-right:6px}
@@ -714,10 +721,14 @@ h1{font-size:28px;line-height:1.15}h2{font-size:18px;line-height:1.3}h3{font-siz
 .org3-zone.sec{border:1.5px dashed #aebfd0;background:rgba(143,163,181,.10)}
 .org3-zone.sec .zh{color:#c7d8e6}
 .org3-zone.epc{border:1.5px dashed var(--amber);background:rgba(244,182,58,.05)}
-.org3-zone .zh{position:absolute;top:6px;left:50%;transform:translateX(-50%);max-width:calc(100% - 12px);padding:1px 8px;background:#0b1f33;border-radius:6px;font-size:12px;font-weight:700;letter-spacing:.06em;white-space:nowrap;overflow:hidden;color:var(--muted);text-align:center;line-height:1.35}
+.org3-zone .zh{position:absolute;z-index:3;top:6px;left:50%;transform:translateX(-50%);max-width:calc(100% - 12px);padding:1px 8px;background:#0b1f33;border-radius:6px;font-size:12px;font-weight:700;letter-spacing:.06em;white-space:nowrap;overflow:hidden;color:var(--muted);text-align:center;line-height:1.35}
 .org3-zone.axis .zh{color:var(--amber)}
 .org3-zone.epc .zh{color:var(--amber)}
-.org2-node{position:absolute;box-sizing:border-box;background:linear-gradient(180deg,#12304b,#0e2740);border:1px solid var(--line);border-left:5px solid var(--gc,#8fa3b5);border-radius:10px;padding:8px 11px 7px;color:var(--text);cursor:pointer;overflow:hidden;transition:opacity .2s}
+.org3-zone.sys{border:1.5px dashed #9a7fd4;background:rgba(154,127,212,.08)}
+.org3-zone.wing-l .zh{left:14px;transform:none}
+.org3-zone.wing-r .zh{left:auto;right:14px;transform:none}
+.org3-zone.sys .zh{top:auto;bottom:3px;left:8px;transform:none;color:#c9b8ec;font-size:11px;letter-spacing:.02em}
+.org2-node{position:absolute;box-sizing:border-box;background:linear-gradient(180deg,#12304b,#0e2740);border:1px solid var(--line);border-left:5px solid var(--gc,#8fa3b5);border-radius:10px;padding:6px 10px 5px;color:var(--text);cursor:pointer;overflow:hidden;transition:opacity .2s}
 :root[data-theme="light"] .org2-node{background:var(--surface-2)}
 .org2-node:hover{border-color:#4a7194;border-left-color:var(--gc,#8fa3b5)}
 .org2-node:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
@@ -733,28 +744,29 @@ h1{font-size:28px;line-height:1.15}h2{font-size:18px;line-height:1.3}h3{font-siz
 .org2-node.sel{box-shadow:0 0 0 3px var(--amber),0 10px 28px rgba(0,0,0,.45);z-index:5}
 .org2-node.dim{opacity:.3}
 .org2-node .org2-top{display:flex;align-items:center;gap:7px}
-.org2-node .org2-code{font-family:"Space Grotesk",sans-serif;font-weight:800;font-size:13px;letter-spacing:.05em;color:var(--gc,#eaf2f8);background:#081622;border:1px solid var(--gc,#8fa3b5);border-radius:5px;padding:1px 7px}
+.org2-node .org2-code{font-family:"Space Grotesk",sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.05em;color:var(--gc,#eaf2f8);background:#081622;border:1px solid var(--gc,#8fa3b5);border-radius:5px;padding:0 6px}
 :root[data-theme="light"] .org2-node .org2-code{background:var(--surface)}
 .org2-node .org2-count{font-size:13px;font-weight:700;color:var(--amber)}
 .org2-node .org2-badge{margin-left:auto;font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:0 7px;white-space:nowrap}
-.org2-node b{display:block;font-size:15px;line-height:1.22;margin-top:4px}
-.org2-node.a1card b{font-size:19px}
-.org2-node.a2card b{font-size:17.5px}
-.org2-node.gdda b{font-size:16px}
+.org2-node b{display:block;font-size:16px;line-height:1.18;margin-top:2px}
+.org2-node.mgr{border-width:2px;border-left-width:7px}
+.org2-node.mgr b{font-size:18.5px}
+.org2-node.a1card b{font-size:20px}
+.org2-node.a2card b{font-size:19px}
+.org2-node.gdda b{font-size:17px}
 .org2-node .org2-scope{display:block;font-size:13px;color:var(--muted);line-height:1.32;margin-top:3px}
-.org2-node .org2-foot{display:block;font-size:13px;color:#c7d8e6;line-height:1.38;margin-top:5px;border-top:1px dashed #24425e;padding-top:4px;padding-right:26px}
+.org2-node .org2-foot{display:block;font-size:13.5px;color:#c7d8e6;line-height:1.32;margin-top:3px;border-top:1px dashed #24425e;padding-top:2px}
+.org2-node.mgr .org2-foot{padding-right:26px}
 :root[data-theme="light"] .org2-node .org2-foot{color:var(--text)}
-.org2-node .org2-foot b{display:inline;font-size:13px;color:#fff;margin:0}
+.org2-node .org2-foot b{display:inline;font-size:13.5px;color:#fff;margin:0}
 :root[data-theme="light"] .org2-node .org2-foot b{color:var(--text)}
 .org2-toggle{position:absolute;right:6px;bottom:5px;width:24px;height:22px;border:1px solid var(--line);border-radius:6px;background:#081622;color:var(--amber);cursor:pointer;font-size:13px;line-height:1;z-index:3}
-.org3-chip{position:absolute;border:1px solid #24425e;background:rgba(10,28,44,.92);border-radius:9px;padding:9px 12px;font-size:13px;line-height:1.4;color:#c7d8e6;box-sizing:border-box}
-:root[data-theme="light"] .org3-chip{background:var(--surface-2);color:var(--text)}
-.org3-chip b{color:var(--amber)}
-.org3-chip.dim{opacity:.4}
-.org2-epc-node{position:absolute;box-sizing:border-box;border:1.5px dashed var(--amber);border-radius:10px;padding:9px 12px;background:rgba(244,182,58,.07);color:var(--text);text-align:center;overflow:hidden}
+.org2-epc-node{position:absolute;box-sizing:border-box;border:1.5px dashed var(--amber);border-radius:10px;padding:7px 12px;background:rgba(244,182,58,.07);color:var(--text);text-align:center;overflow:hidden;cursor:pointer;font:inherit}
+.org2-epc-node:hover{border-color:#ffd27a;background:rgba(244,182,58,.13)}
+.org2-epc-node.sel{box-shadow:0 0 0 3px var(--amber)}
 .org2-epc-node .org2-code{display:inline-block;font-family:"Space Grotesk",sans-serif;font-weight:800;font-size:13px;color:var(--amber);border:1px dashed var(--amber);border-radius:5px;padding:1px 7px}
-.org2-epc-node b{display:block;font-size:16px;margin-top:4px;color:var(--amber)}
-.org2-epc-node span{display:block;font-size:13px;color:var(--muted);line-height:1.38;margin-top:3px}
+.org2-epc-node b{display:block;font-size:16.5px;margin-top:2px;color:var(--amber)}
+.org2-epc-node span{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:2px}
 .org2-coord-label{position:absolute;transform:translate(-50%,-50%);background:#081622;border:1px solid rgba(244,182,58,.5);border-radius:6px;padding:2px 8px;font-size:12.5px;font-weight:700;color:var(--amber);white-space:nowrap;z-index:4}
 .org2-coord-label.coord{border-color:#8fa3b5;color:#c7d8e6}
 .org2-coord-label.sec-label{border-color:#aebfd0;color:#e6eef5;transform:translate(-50%,-50%) rotate(-90deg);font-size:12px}
@@ -767,7 +779,37 @@ h1{font-size:28px;line-height:1.15}h2{font-size:18px;line-height:1.3}h3{font-siz
 .org2-panel .org2-panel-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .org2-panel .org2-close{float:right}
 .org2-note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.6}
-.org2-mtree{display:none}
+.org2-mtree{display:none;flex:1 1 auto;min-width:0;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 10px}
+.org2[data-orgview="tree"] .org2-viewport{display:none}
+.org2[data-orgview="tree"] .org2-mtree{display:block}
+.org2-mtree ul{list-style:none;margin:0;padding-left:20px;border-left:2px solid var(--border-strong)}
+.org2-mtree>ul{padding-left:0;border-left:0}
+.org2-mtree li{position:relative;margin:8px 0}
+.org2-mtree li::before{content:"";position:absolute;left:-20px;top:24px;width:16px;border-top:2px solid var(--border-strong)}
+.org2-mtree>ul>li::before{display:none}
+.org2-mnode{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;background:var(--surface-2);border:1.5px solid var(--border-strong);border-left:5px solid var(--gc,#8fa3b5);border-radius:var(--r-md);padding:10px;color:var(--text);font:inherit;cursor:pointer}
+.org2-mnode.mgr{border-width:2px;border-left-width:7px}
+.org2-mnode.ext{border-style:dashed;border-left-style:solid;background:transparent}
+.org2-mnode.hl{border-color:var(--amber)}
+.org2-mnode.sel{box-shadow:0 0 0 2.5px var(--amber)}
+.org2-mnode.dim{opacity:.4}
+.org2-mnode .org2-code{flex:none;font-family:"Space Grotesk",sans-serif;font-weight:800;font-size:13px;color:var(--gc,#eaf2f8);border:1px solid var(--gc,#8fa3b5);border-radius:5px;padding:1px 7px}
+.org2-mnode b{font-size:15.5px;line-height:1.3}
+.org2-mnode.mgr b{font-size:17px}
+.org2-mnode small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.45}
+.org2-mtoggle{flex:none;min-width:32px;height:30px;border:1px solid var(--border-strong);border-radius:14px;background:var(--surface);color:var(--amber);cursor:pointer}
+.org2-mepc{margin-top:14px;border:1.5px dashed var(--amber);border-radius:var(--r-md);padding:12px}
+.org2-mepc>b{color:var(--amber);font-size:13px;letter-spacing:.05em}
+.org2-mepc p{font-size:12.5px;color:var(--muted);line-height:1.55;margin:6px 0 0}
+.org2-mepc-box{display:block;width:100%;text-align:left;margin-top:8px;border:1.5px dashed var(--amber);border-radius:var(--r-md);padding:9px 12px;background:rgba(244,182,58,.07);color:var(--text);font:inherit;cursor:pointer}
+.org2-mepc-box b{color:var(--amber);font-size:15px}
+.org2-mepc-box small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.45}
+.org2-mepc-box.sel{box-shadow:0 0 0 2.5px var(--amber)}
+/* 820/mobile mac dinh cay doc (auto); 1180 mac dinh so do truc quan; nut chon ghi de moi kho */
+@media(max-width:900px){
+ .org2[data-orgview="auto"] .org2-viewport{display:none}
+ .org2[data-orgview="auto"] .org2-mtree{display:block}
+}
 .org3-presentbar{display:none}
 .ent-legacy{border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 16px;margin:0 0 16px;background:var(--surface)}
 .ent-legacy summary{cursor:pointer;color:var(--muted);font-size:13px}
@@ -777,11 +819,13 @@ body.org3-present .org2{position:fixed;inset:0;z-index:90;margin:0;border:0;bord
 body.org3-present .org2-head,body.org3-present .org2-legend,body.org3-present .org2-note,body.org3-present .org2-panel,body.org3-present .org2-mtree{display:none!important}
 body.org3-present .org2-layout{flex:1;min-height:0}
 body.org3-present .org2-viewport{display:block!important;flex:1}
-body.org3-present .org2-node .org2-scope,body.org3-present .org3-chip,body.org3-present .org2-epc-node span{display:none}
-body.org3-present .org2-node b{font-size:18px}
-body.org3-present .org2-node.a1card b{font-size:23px}
-body.org3-present .org2-node.a2card b{font-size:21px}
-body.org3-present .org2-node.gdda b{font-size:19px}
+body.org3-present .org2-node .org2-scope,body.org3-present .org2-epc-node span{display:none}
+body.org3-present .org2-node b{font-size:19px}
+body.org3-present .org2-node.mgr b{font-size:21px}
+body.org3-present .org2-node.a1card b{font-size:24px}
+body.org3-present .org2-node.a2card b{font-size:22px}
+body.org3-present .org2-node.gdda b{font-size:20px}
+body.org3-present .org2-epc-node b{font-size:18px}
 body.org3-present .org2-toggle{display:none}
 body.org3-present .org2-node .org2-foot{padding-right:0}
 body.org3-present .org2-node .org2-foot{font-size:13.5px}
@@ -806,34 +850,15 @@ body.org3-present .org3-lvltxt{font-size:13px;min-width:82px;text-align:center;c
 /* Mobile 390: tab sticky không chui dưới topbar; breadcrumb không cắt chữ */
 @media(max-width:760px){.v6-tabs{top:100px}}
 @media(max-width:640px){.topbar .breadcrumb,.topbar .home-link{display:none}}
-/* iPad 1180/820 + mobile 390: cây dọc cha–con mở rộng nhánh */
+/* iPad 1180/820 + mobile 390: panel xuong duoi; chon so do/cay bang nut
+   (1180 mac dinh so do truc quan, <=900 mac dinh cay doc — xem tren) */
 @media(max-width:1180px){
  .org2{padding:16px 12px}
- .org2-tools [data-action="org-zoom-out"],.org2-tools [data-action="org-zoom-in"],.org2-tools [data-action="org-zoom-fit"],.org2-scale{display:none}
  .org2-layout{flex-direction:column}
- .org2-viewport{display:none}
  .org2-panel{flex:none;width:auto;max-height:none;margin-top:12px}
  .org2-legend-hint{display:none}
- .org2-mtree{display:block;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 10px}
- .org2-mtree ul{list-style:none;margin:0;padding-left:20px;border-left:2px solid var(--border-strong)}
- .org2-mtree>ul{padding-left:0;border-left:0}
- .org2-mtree li{position:relative;margin:8px 0}
- .org2-mtree li::before{content:"";position:absolute;left:-20px;top:24px;width:16px;border-top:2px solid var(--border-strong)}
- .org2-mtree>ul>li::before{display:none}
- .org2-mnode{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;background:var(--surface-2);border:1.5px solid var(--border-strong);border-left:5px solid var(--gc,#8fa3b5);border-radius:var(--r-md);padding:10px;color:var(--text);font:inherit;cursor:pointer}
- .org2-mnode.ext{border-style:dashed;border-left-style:solid;background:transparent}
- .org2-mnode.hl{border-color:var(--amber)}
- .org2-mnode.sel{box-shadow:0 0 0 2.5px var(--amber)}
- .org2-mnode.dim{opacity:.4}
- .org2-mnode .org2-code{flex:none;font-family:"Space Grotesk",sans-serif;font-weight:800;font-size:13px;color:var(--gc,#eaf2f8);border:1px solid var(--gc,#8fa3b5);border-radius:5px;padding:1px 7px}
- .org2-mnode b{font-size:15px;line-height:1.3}
- .org2-mnode small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.45}
- .org2-mtoggle{flex:none;min-width:32px;height:30px;border:1px solid var(--border-strong);border-radius:14px;background:var(--surface);color:var(--amber);cursor:pointer}
- .org2-mepc{margin-top:14px;border:1.5px dashed var(--amber);border-radius:var(--r-md);padding:12px}
- .org2-mepc b{color:var(--amber);font-size:13px;letter-spacing:.05em}
- .org2-mepc p{font-size:12.5px;color:var(--muted);line-height:1.55;margin:6px 0 0}
 }
-.org2-panhint{position:absolute;left:10px;bottom:10px;z-index:4;background:var(--surface);border:1px solid var(--amber);color:var(--amber);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;pointer-events:none}
+.org2-panhint{position:absolute;left:10px;top:10px;z-index:4;background:var(--surface);border:1px solid var(--amber);color:var(--amber);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;pointer-events:none}
 /* Pill Phương án không bị thanh workspace/tab sticky che chữ: nền đặc + neo cuộn chừa đủ 2 thanh */
 #app[data-v6view="orgchart"] .v6-tabs{background:var(--bg);z-index:3;box-shadow:0 -12px 0 0 var(--bg);-webkit-mask-image:none;mask-image:none}
 #mod-org-plan,#mod-org-ent{scroll-margin-top:150px}
@@ -1336,25 +1361,48 @@ function mmStaticNode(n){
    Hai cánh, một trục chỉ huy; cây + đường nối SVG orthogonal SINH TỪ
    parent_id (content.json orgChart.chartA1/chartA.roles[].parent_id).
    Khe cánh chỉ là sắp xếp không gian, không đổi quan hệ/tuyến báo cáo. */
-const ORG2={W:1088,MINSCALE:.95};
+/* V3.1: chart ngang 1240px, the canh 204px co dong (bo duty khoi the);
+   MINSCALE .89: chuc danh chuyen vien 16px x .89 = 14,2px that (>=14px),
+   chu phu 13.5px x .89 = 12,0px that (>=12px). */
+const ORG2={W:1240,MINSCALE:.89};
 const ORG3_GCOL={gold:'#f4b63a',blue:'#4f9dd8',teal:'#2bb3a3',purple:'#9a7fd4',slate:'#8fa3b5'};
 const ORG3_GLABEL={gold:'Lãnh đạo',blue:'Điều hành thi công',teal:'Chuyên môn',purple:'System & Assurance',slate:'Hỗ trợ / ngoài biên chế'};
 const ORG3_GROUPS={
  p1:{A1:'gold',A2:'gold',A3:'teal',A7:'teal',A8:'teal',A6:'purple',A9:'purple',A10:'purple',A4:'blue',B1:'blue',B2:'blue',B3:'blue',SEC:'slate'},
  p2:{A1:'gold',A2:'gold',A3:'teal',A7:'teal',A8:'teal',A9:'purple',A10:'purple',A13:'slate',A4:'blue',A5:'blue',A6:'blue',A11:'slate',A12:'slate'}};
-/* Khe cánh (chart 1088px, vừa khung 1280/1440 scale 100%):
-   L1/L2 cánh trái (báo cáo A1) · trục giữa GĐDA→A1→A2 (tâm 544) ·
-   R1/R2 cánh phải (dưới A2). SEC (PA1) LỆCH CỘT +56px so với A2
-   (x480 so với A2 x424, tâm 584 so với 544) trong vùng riêng, tuyến
-   slate nét liền đậm riêng từ A1 — không nằm cùng cột dưới A2.
-   HR (PA2) cùng cột lệch đó, phối hợp A13 nét đứt. */
+/* Khe cánh V3.1 (chart 1240px): L1/L2 cánh trái x12/x228 w204 (báo cáo A1)
+   · trục giữa GĐDA→A1→A2 tâm 620 · R1/R2 cánh phải x808/x1024 w204 (dưới A2).
+   SEC (PA1) LỆCH CỘT +70px so với A2 (x560 so với A2 x490, tâm 668 so với 620)
+   trong vùng riêng, tuyến slate nét liền đậm riêng từ A1 — không cùng cột dưới A2.
+   HR (PA2) cùng khe lệch đó, phối hợp A13 nét đứt. A9/A10 (PA1) cùng cột
+   dưới A6 trong vùng SYSTEM & ASSURANCE; A6 (PA2) cùng cột dưới A5. */
 const ORG3_SLOTS={
- p1:{GĐDA:[424,'top',240],A1:[384,'a1',320],A2:[424,0,240],
-     A3:[12,0,168],A6:[204,0,168],A7:[12,1,168],A9:[204,1,168],A8:[12,2,168],A10:[204,2,168],
-     A4:[708,0,168],B1:[900,0,168],B2:[708,1,168],B3:[900,1,168],SEC:[480,1,208]},
- p2:{GĐDA:[424,'top',240],A1:[384,'a1',320],A2:[424,0,240],
-     A3:[12,0,168],A9:[204,0,168],A7:[12,1,168],A10:[204,1,168],A8:[12,2,168],A13:[204,2,168],
-     A4:[708,0,168],A12:[900,0,168],A5:[708,1,168],A11:[900,1,168],A6:[708,2,168]}};
+ p1:{GĐDA:[490,'top',260],A1:[450,'a1',340],A2:[490,0,260],
+     A3:[12,0,204],A6:[228,0,204],A7:[12,1,204],A9:[228,1,204],A8:[12,2,204],A10:[228,2,204],
+     A4:[808,0,204],B1:[1024,0,204],B2:[808,1,204],B3:[1024,1,204],SEC:[560,1,216]},
+ p2:{GĐDA:[490,'top',260],A1:[450,'a1',340],A2:[490,0,260],
+     A3:[12,0,204],A9:[228,0,204],A7:[12,1,204],A10:[228,1,204],A8:[12,2,204],A13:[228,2,204],
+     A4:[808,0,204],A12:[1024,0,204],A5:[808,1,204],A11:[1024,1,204],A6:[808,2,204]}};
+/* Dai EPC V3.1: 3 hop bam duoc mo panel quan tri nha thau (khong truc thuoc) */
+const ORG3_EPC=[
+ {code:'EPC1',title:'EPC HSE Manager',sub:'Đội HSE tổng thầu tự vận hành hệ thống HSE của EPC',
+  rows:[['Vai trò','Người đứng đầu HSE của tổng thầu EPC; tự vận hành hệ thống quản lý HSE của EPC, chịu trách nhiệm thực thi an toàn của EPC và nhà thầu phụ'],
+   ['Quan hệ với PMU','PMU HSE giám sát, kiểm chứng (assurance/audit) và dừng việc khi không an toàn — tuyến amber nét đứt, không phải tuyến chỉ huy'],
+   ['Không trực thuộc','Không báo cáo A1/A2, không nằm trong biên chế 12/23 người của PMU'],
+   ['Không ký thay','PMU không ký thay EPC; EPC tự ký và chịu trách nhiệm hồ sơ, giấy phép, biện pháp thi công của mình'],
+   ['Leo thang','Vấn đề hiện trường qua A2 (điều hành thi công) → A1 (quyền dừng việc cao nhất phía PMU) → Giám đốc Dự án']]},
+ {code:'EPC2',title:'Giám sát HSE khu vực EPC',sub:'Cán bộ HSE của EPC tại từng khu vực thi công',
+  rows:[['Vai trò','Giám sát HSE của EPC tại khu vực thi công: kiểm tra hiện trường, PTW/SIMOPS, huấn luyện và tuân thủ của đội thi công trong khu vực'],
+   ['Quan hệ với PMU','Trưởng khu PMU (B1/B2/B3 ở PA1) và A4 kiểm chứng tại khu vực; PMU dừng việc khi phát hiện không an toàn'],
+   ['Không trực thuộc','Thuộc EPC, không báo cáo Trưởng khu PMU; phối hợp qua giao diện khu vực (interface)'],
+   ['Không ký thay','PMU kiểm chứng/đồng ký xác nhận theo quy trình, không ký thay trách nhiệm giám sát của EPC'],
+   ['Leo thang','Không thống nhất tại khu vực → A2 điều hành hiện trường → A1 quyết định dừng/cho phép tiếp tục']]},
+ {code:'EPC3',title:'Nhà thầu phụ',sub:'Đội thi công của nhà thầu phụ dưới EPC',
+  rows:[['Vai trò','Thực thi công việc theo biện pháp, PTW và giám sát của EPC; đội HSE nhà thầu phụ tự kiểm soát công việc của mình'],
+   ['Quan hệ với PMU','PMU giám sát gián tiếp qua EPC; kiểm chứng điểm dừng (hold point) và dừng việc khi nguy hiểm cận kề'],
+   ['Không trực thuộc','Không trực thuộc PMU và không nhận chỉ đạo trực tiếp từ PMU ngoài yêu cầu dừng việc an toàn'],
+   ['Không ký thay','PMU không ký thay nhà thầu phụ/EPC; trách nhiệm thực thi thuộc nhà thầu phụ và EPC'],
+   ['Leo thang','Qua Giám sát HSE khu vực EPC → EPC HSE Manager; phía PMU qua Trưởng khu → A2 → A1']]}];
 function org2Model(plan){
  const A=plan==='p1'?DATA.orgChart.chartA1:DATA.orgChart.chartA;
  const root={id:'GĐDA',parent:null,title_vi:'Giám đốc Dự án',title_en:'Project Director',count:null,in_establishment:false,duty:'Cấp quyết định dự án · A1 báo cáo trực tiếp',coordination:[]};
@@ -1377,69 +1425,74 @@ function org3Counts(model,id){
  return {directTitles:kids.length,directPeople:people(kids),directOutside:outside(kids),
          totalTitles:desc.length,totalPeople:people(desc),totalOutside:outside(desc),kids,desc};
 }
+/* The co dong V3.1: ma + chuc danh + so nguoi + cap tren (mui ten len)
+   + truc thuoc gon; duty chi con o panel chi tiet (Trach nhiem chinh).
+   Quan ly giu phan biet 3 so mot dong: truc tiep chuc danh/nguoi + duoi quyen. */
 function org3Foot(model,id,present){
  const n=model.byId[id],c=org3Counts(model,id);
- if(!c.directTitles)return n.in_establishment?`Báo cáo <b>${esc(n.parent||'—')}</b> · ${n.count>1?'×'+n.count+' người':'1 người'}`:`Báo cáo <b>${esc(n.parent||'—')}</b> · ngoài biên chế`;
+ const up=n.parent?`↑ ${esc(n.parent)}`:'Cấp quyết định dự án';
+ if(id==='GĐDA')return 'A1 báo cáo trực tiếp';
+ if(!c.directTitles)return up;
  const outTxt=c.directOutside.length?' + '+c.directOutside.join(', ')+' ngoài BC':'';
  const totOut=c.totalOutside.length?' + '+c.totalOutside.join(', ')+' ngoài BC':'';
- if(present)return `Trực tiếp <b>${c.directTitles} chức danh · ${c.directPeople} người${outTxt}</b> · Dưới quyền <b>${c.totalPeople} người${totOut}</b>`;
- return `Trực tiếp <b>${c.directTitles} chức danh · ${c.directPeople} người${outTxt}</b><br>Dưới quyền <b>${c.totalPeople} người${totOut}</b> (${c.totalTitles} chức danh)`;
+ const totTitles=c.totalTitles!==c.directTitles?` (${c.totalTitles} chức danh)`:'';
+ return `${up} · trực tiếp <b>${c.directTitles} chức danh · ${c.directPeople} người${outTxt}</b> · dưới quyền <b>${c.totalPeople} người${totOut}</b>${totTitles}`;
+}
+function org3TitlePx(model,id,present){
+ if(id==='A1')return present?24:20;
+ if(id==='A2')return present?22:19;
+ if(id==='GĐDA')return present?20:17;
+ return model.children[id].length?(present?21:18.5):(present?19:16);
 }
 function org3CardH(model,id,w,present){
- const n=model.byId[id];
- const titlePx=id==='A1'?(present?23:19):id==='A2'?(present?21:17.5):id==='GĐDA'?(present?19:16):(present?18:15);
- const tLines=Math.max(1,Math.ceil(String(n.title_vi).length/Math.max(8,(w-26)/(titlePx*.60))));
- let h=10+24+4+tLines*titlePx*1.24;
- if(!present&&n.duty)h+=3+Math.max(1,Math.ceil(String(n.duty).length/Math.max(10,(w-26)/7.1)))*13*1.34;
- const footTxt=org3Foot(model,id,present).replace(/<br>/g,'\n').replace(/<[^>]+>/g,'');
- const fLines=footTxt.split('\n').reduce((sum,seg)=>sum+Math.max(1,Math.ceil(seg.length/Math.max(10,(w-(present?26:54))/(present?7.0:6.4)))),0);
- h+=6+5+fLines*(present?13.5:13)*1.4+(present?12:26);
+ const n=model.byId[id],mgr=model.children[id].length>0;
+ const titlePx=org3TitlePx(model,id,present);
+ const tLines=Math.max(1,Math.ceil(String(n.title_vi).length/Math.max(8,(w-22)/(titlePx*.62))));
+ let h=43+tLines*titlePx*1.18;
+ const footTxt=org3Foot(model,id,present).replace(/<[^>]+>/g,'');
+ const fLines=Math.max(1,Math.ceil(footTxt.length/Math.max(10,(w-22-(mgr?26:0))/6.9)));
+ h+=fLines*13.5*1.32+2;
  return Math.ceil(h);
 }
 function org2Layout(model,collapsed,present){
  const slots=ORG3_SLOTS[model.plan],pos={};
  const hidden=id=>org2Ancestors(model,id).some(a=>collapsed[a]);
  const put=(id,x,y,w)=>{const h=org3CardH(model,id,w,present);pos[id]={x,y,w,h,cx:x+w/2,cy:y+h/2,level:model.level[id],hidden:hidden(id)};return h};
- const gddaH=put('GĐDA',424,6,240);
- const a1Y=6+gddaH+(present?22:30),a1H=put('A1',384,a1Y,320);
- const wingY=a1Y+a1H+(present?48:64);
+ const gddaH=put('GĐDA',490,6,260);
+ const a1Y=6+gddaH+16,a1H=put('A1',450,a1Y,340);
+ const wingY=a1Y+a1H+42;
  const rowH=[0,0,0];
  Object.keys(slots).forEach(id=>{const s=slots[id];if(typeof s[1]==='number')rowH[s[1]]=Math.max(rowH[s[1]],org3CardH(model,id,s[2],present))});
- const rowGap=present?18:26;
+ const rowGap=12;
  const rowY=[wingY,wingY+rowH[0]+rowGap,wingY+rowH[0]+rowGap+rowH[1]+rowGap];
  Object.keys(slots).forEach(id=>{const s=slots[id];if(typeof s[1]==='number')put(id,s[0],rowY[s[1]],s[2])});
  const wingsBottom=rowY[2]+rowH[2];
- const epcY=wingsBottom+(present?52:64),epcH=present?88:134,totalH=epcY+epcH+16;
+ const epcY=wingsBottom+34,epcH=present?86:98,totalH=epcY+epcH+10;
  /* Đường nối orthogonal theo quan hệ cha–con thật, kênh riêng từng cánh */
- const edges=[],busY=wingY-10;
+ const edges=[],busY=wingY-12;
  const P=id=>pos[id];
  model.nodes.forEach(n=>{
   if(!n.parent||!P(n.id)||!P(n.parent))return;
   const p=P(n.parent),q=P(n.id);let d;
   if(n.parent==='GĐDA')d=`M${p.cx},${p.y+p.h} V${q.y}`;
   else if(n.id==='A2')d=`M${p.cx},${p.y+p.h} V${q.y}`;
-  else if(n.id==='SEC')d=`M676,${p.y+p.h} V${q.y}`;
-  else if(n.parent==='A1'&&q.x<384){const l1=q.x<100;d=`M${p.x},${p.cy+(l1?-18:18)} H${l1?192:380} V${q.cy} H${l1?180:372}`}
-  else if(n.parent==='A2')d=`M${p.x+p.w},${p.cy} H696 V${busY} H888 V${q.cy} H${q.x===708?876:900}`;
-  else if(n.parent==='A6'&&model.plan==='p1')d=`M${p.x},${p.cy} H198 V${q.cy} H204`;
+  else if(n.id==='SEC')d=`M780,${p.y+p.h} V${q.cy} H${q.x+q.w}`;
+  else if(n.parent==='A1'&&q.x<444){const l1=q.x<100;d=`M${p.x},${p.cy+(l1?-18:18)} H${l1?222:438} V${q.cy} H${l1?216:432}`}
+  else if(n.parent==='A2')d=`M${p.x+p.w},${p.cy} H762 V${busY} H${q.x===808?800:1016} V${q.cy} H${q.x}`;
   else if(q.cx===p.cx)d=`M${p.cx},${p.y+p.h} V${q.y}`;
   else d=`M${p.cx},${p.y+p.h} V${(p.y+p.h+q.y)/2} H${q.cx} V${q.y}`;
   edges.push({from:n.parent,to:n.id,d,hidden:q.hidden});
  });
  const zones=[
-  {cls:'',x:6,y:wingY-40,w:372,h:wingsBottom-wingY+50,label:model.plan==='p1'?'CÁNH TRÁI — CHUYÊN MÔN/ASSURANCE':'CÁNH TRÁI — CHUYÊN MÔN & HỖ TRỢ'},
-  {cls:'axis',x:392,y:wingY-40,w:304,h:wingsBottom-wingY+50,label:'TRỤC CHỈ HUY'},
-  {cls:'',x:700,y:wingY-40,w:374,h:wingsBottom-wingY+50,label:'CÁNH PHẢI — THI CÔNG DƯỚI A2'},
+  {cls:'wing-l',x:6,y:wingY-38,w:438,h:wingsBottom-wingY+48,label:model.plan==='p1'?'CÁNH TRÁI — CHUYÊN MÔN/ASSURANCE':'CÁNH TRÁI — CHUYÊN MÔN & HỖ TRỢ'},
+  {cls:'axis',x:444,y:wingY-38,w:352,h:wingsBottom-wingY+48,label:'TRỤC CHỈ HUY'},
+  {cls:'wing-r',x:796,y:wingY-38,w:438,h:wingsBottom-wingY+48,label:'CÁNH PHẢI — THI CÔNG DƯỚI A2'},
   {cls:'epc',x:6,y:epcY,w:ORG2.W-12,h:epcH,label:'NGOÀI KHỐI PMU — EPC / NHÀ THẦU (KHÔNG TRỰC THUỘC PMU)'}];
- if(model.plan==='p1'&&P('SEC'))zones.splice(2,0,{cls:'sec',x:468,y:P('SEC').y-26,w:232,h:P('SEC').h+36,label:'AN NINH · BÁO CÁO A1'});
- const chips=[];
- if(model.plan==='p1')chips.push({x:424,y:rowY[2],w:240,h:rowH[2],html:'<b>Quyền dừng việc</b><br>A1 cao nhất · A2 điều hành hiện trường, thay A1 khi vắng. Hai cánh, một trục: chuyên môn báo cáo A1, thi công qua A2.'},
-  {x:708,y:rowY[2],w:360,h:rowH[2],html:'<b>EPC / nhà thầu</b><br>PMU giám sát, kiểm chứng, dừng việc khi không an toàn — không ký thay EPC, không phải tuyến chỉ huy.'});
- else chips.push({x:900,y:rowY[2],w:168,h:rowH[2],html:'<b>PA2 · 23 người</b><br>A5 ×5 trưởng khu vực, A6 ×6 cán bộ hiện trường. A9/A10/A13 báo cáo trực tiếp A1.'},
-  {x:424,y:rowY[2],w:240,h:rowH[2],html:'<b>Quyền dừng việc</b><br>A1 cao nhất · A2 điều hành ca, thay A1. EPC giám sát — không trực thuộc.'});
- const regions={all:[0,0,ORG2.W,totalH],left:[0,wingY-44,384,wingsBottom-wingY+60],
-  right:[692,wingY-44,396,wingsBottom-wingY+60],a2:[384,wingY-44,704,wingsBottom-wingY+60]};
- return {pos,edges,chartW:ORG2.W,totalH,epcY,epcH,wingY,wingsBottom,zones,chips,regions,hidden,rowY,rowH};
+ if(model.plan==='p1'&&P('SEC'))zones.splice(2,0,{cls:'sec',x:536,y:P('SEC').y-26,w:252,h:P('SEC').h+36,label:'AN NINH · BÁO CÁO A1'});
+ if(model.plan==='p1')zones.splice(1,0,{cls:'sys',x:220,y:wingY-4,w:220,h:wingsBottom-wingY+30,label:'SYSTEM & ASSURANCE — dưới A6'});
+ const regions={all:[0,0,ORG2.W,totalH],left:[0,wingY-42,444,wingsBottom-wingY+58],
+  right:[796,wingY-42,444,wingsBottom-wingY+58],a2:[444,wingY-42,796,wingsBottom-wingY+58]};
+ return {pos,edges,chartW:ORG2.W,totalH,epcY,epcH,wingY,wingsBottom,zones,regions,hidden,rowY,rowH};
 }
 function org2Collapsed(plan){return (ui.org2Collapsed&&ui.org2Collapsed[plan])||{}}
 function org2Sel(plan){const s=ui.org2Sel;return s&&s.plan===plan?s.code:null}
@@ -1455,7 +1508,7 @@ function org2Highlight(model,sel){
 }
 function org3NodeCls(model,id,hl,sel){
  const n=model.byId[id];
- const cls=['org2-node',n.in_establishment?'':'ext',(id==='A1'||id==='A2')?'lead':'',id==='A1'?'a1card':'',id==='A2'?'a2card':'',id==='GĐDA'?'gdda':''];
+ const cls=['org2-node',n.in_establishment?'':'ext',model.children[id].length?'mgr':'',(id==='A1'||id==='A2')?'lead':'',id==='A1'?'a1card':'',id==='A2'?'a2card':'',id==='GĐDA'?'gdda':''];
  if(hl){
   if(sel===id)cls.push('hl','sel');
   else if(id===hl.parent)cls.push('hl','anc-direct');
@@ -1470,20 +1523,19 @@ function org2NodeHtml(model,lay,id,hl,sel,collapsed){
  const n=model.byId[id],p=lay.pos[id],kids=model.children[id];
  const grp=ORG3_GROUPS[model.plan][id]||'slate';
  const count=n.in_establishment?(n.count>1?'×'+n.count+' người':'1 người'):'ngoài biên chế';
- const badge=(kids.length>1&&p.w>=220)?`<span class="org2-badge">${kids.length} trực tiếp</span>`:'';
  const toggle=kids.length?`<button type="button" class="org2-toggle" data-action="org2-toggle" data-node="${esc(id)}" aria-expanded="${!collapsed[id]}" aria-label="${collapsed[id]?'Mở':'Thu gọn'} nhánh ${esc(id)} (${kids.length} vị trí trực thuộc)">${collapsed[id]?'▸':'▾'}</button>`:'';
  const lvlDim=(ui.org3Present&&ui.org3Level!=null&&ui.org3Level<99&&model.level[id]>ui.org3Level&&!hl)?' dim':'';
- return `<div class="${org3NodeCls(model,id,hl,sel)}${lvlDim}" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px;--gc:${ORG3_GCOL[grp]}" data-org-node="${esc(id)}" data-parent="${esc(n.parent||'')}" data-level="${p.level}" data-group="${grp}" tabindex="0" role="button" aria-pressed="${sel===id}" aria-label="${esc(id)} ${esc(n.title_vi)}${n.parent?', báo cáo '+esc(n.parent):''}"><span class="org2-top"><span class="org2-code">${esc(id)}</span><span class="org2-count">${esc(count)}</span>${badge}</span><b>${esc(n.title_vi)}</b><span class="org2-scope">${esc(n.duty||'')}</span><span class="org2-foot">${org3Foot(model,id,!!ui.org3Present)}</span>${toggle}</div>`;
+ return `<div class="${org3NodeCls(model,id,hl,sel)}${lvlDim}" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px;--gc:${ORG3_GCOL[grp]}" data-org-node="${esc(id)}" data-parent="${esc(n.parent||'')}" data-level="${p.level}" data-group="${grp}" tabindex="0" role="button" aria-pressed="${sel===id}" aria-label="${esc(id)} ${esc(n.title_vi)}${n.parent?', báo cáo '+esc(n.parent):''}"><span class="org2-top"><span class="org2-code">${esc(id)}</span><span class="org2-count">${esc(count)}</span></span><b>${esc(n.title_vi)}</b><span class="org2-foot">${org3Foot(model,id,!!ui.org3Present)}</span>${toggle}</div>`;
 }
 function org2MobileTree(model,id,hl,sel,collapsed){
  const n=model.byId[id],kids=model.children[id];
  const grp=ORG3_GROUPS[model.plan][id]||'slate';
- const cls=['org2-mnode',n.in_establishment?'':'ext',sel===id?'sel':'',hl?(hl.nodes.has(id)?'hl':'dim'):''].filter(Boolean).join(' ');
+ const cls=['org2-mnode',n.in_establishment?'':'ext',kids.length?'mgr':'',sel===id?'sel':'',hl?(hl.nodes.has(id)?'hl':'dim'):''].filter(Boolean).join(' ');
  const count=n.in_establishment?(n.count>1?'×'+n.count+' người':'1 người'):'ngoài biên chế';
  const toggle=kids.length?`<button type="button" class="org2-mtoggle" data-action="org2-toggle" data-node="${esc(id)}" aria-expanded="${!collapsed[id]}" aria-label="${collapsed[id]?'Mở':'Thu gọn'} nhánh ${esc(id)}">${collapsed[id]?'▸':'▾'}</button>`:'';
  const sub=kids.length&&!collapsed[id]?`<ul>${kids.map(c=>`<li>${org2MobileTree(model,c,hl,sel,collapsed)}</li>`).join('')}</ul>`:'';
- const foot=org3Foot(model,id).replace(/<br>/g,' · ').replace(/<[^>]+>/g,'');
- return `<div style="display:flex;gap:8px"><button type="button" class="${cls}" style="--gc:${ORG3_GCOL[grp]}" data-org-node="${esc(id)}" data-parent="${esc(n.parent||'')}" data-level="${model.level[id]}" data-group="${grp}" aria-pressed="${sel===id}"><span class="org2-code">${esc(id)}</span><span><b>${esc(n.title_vi)}</b><small>${esc(count)}${n.parent?' · báo cáo '+esc(n.parent):''}${n.dotted?' · phối hợp HR nét đứt':''} · ${esc(n.duty||'')}</small><small>${esc(foot)}</small></span></button>${toggle}</div>${sub}`;
+ const foot=org3Foot(model,id).replace(/<[^>]+>/g,'');
+ return `<div style="display:flex;gap:8px"><button type="button" class="${cls}" style="--gc:${ORG3_GCOL[grp]}" data-org-node="${esc(id)}" data-parent="${esc(n.parent||'')}" data-level="${model.level[id]}" data-group="${grp}" aria-pressed="${sel===id}"><span class="org2-code">${esc(id)}</span><span><b>${esc(n.title_vi)}</b><small>${esc(count)}${n.parent?' · báo cáo '+esc(n.parent):''}${n.dotted?' · phối hợp HR nét đứt':''}</small><small>${esc(foot)}</small></span></button>${toggle}</div>${sub}`;
 }
 function org2PanelHtml(model,sel){
  const n=model.byId[sel];if(!n)return '';
@@ -1515,6 +1567,10 @@ function org2PanelHtml(model,sel){
  ];
  return `<aside class="org2-panel org-detail-panel" aria-label="Chi tiết vị trí ${esc(sel)}"><button type="button" class="btn small org2-close" data-action="org2-close" aria-label="Đóng panel chi tiết">Đóng ✕</button><span class="org2-code" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;color:#221303;background:var(--amber);border-radius:var(--r-sm);padding:1px 7px">${esc(sel)}</span><h3>${esc(n.title_vi)}</h3><p class="org2-panel-sub">${esc(n.title_en||'')}</p><dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl><div class="org2-panel-tools"><button type="button" class="btn small" data-action="org2-authority">Authority Matrix ↗</button><button type="button" class="btn small" data-action="org2-mywork">Việc của vị trí (CCC) ↗</button>${sel!=='GĐDA'?`<button type="button" class="btn small" data-node-detail="a-${esc(sel)}">Yêu cầu vị trí đầy đủ</button>`:''}</div></aside>`;
 }
+function org3EpcPanelHtml(plan,code){
+ const e=ORG3_EPC.find(x=>x.code===code);if(!e)return '';
+ return `<aside class="org2-panel org-detail-panel org-epc-panel" aria-label="Chi tiết quản trị nhà thầu ${esc(e.title)}"><button type="button" class="btn small org2-close" data-action="org2-close" aria-label="Đóng panel chi tiết">Đóng ✕</button><span class="org2-code" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;color:#221303;background:var(--amber);border-radius:var(--r-sm);padding:1px 7px">EPC / NHÀ THẦU</span><h3>${esc(e.title)}</h3><p class="org2-panel-sub">Ngoài khối PMU — giám sát/kiểm chứng/dừng việc, không trực thuộc, không ký thay</p><dl>${e.rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl></aside>`;
+}
 function org3GroupLegend(model){
  return Object.keys(ORG3_GLABEL).map(g=>{
   const ids=model.nodes.filter(n=>ORG3_GROUPS[model.plan][n.id]===g);
@@ -1528,17 +1584,17 @@ function entOrgHtml(plan){
  const present=!!ui.org3Present;
  const model=org2Model(plan),collapsed=org2Collapsed(plan),sel=org2Sel(plan);
  const lay=org2Layout(model,collapsed,present),hl=org2Highlight(model,sel);
- const tools=`<div class="org2-tools" role="group" aria-label="Điều khiển sơ đồ"><button type="button" class="btn small" data-action="org-zoom-out" aria-label="Thu nhỏ sơ đồ">−</button><span class="org2-scale" aria-live="polite">—</span><button type="button" class="btn small" data-action="org-zoom-in" aria-label="Phóng to sơ đồ">+</button><button type="button" class="btn small" data-action="org-zoom-fit">Vừa khung</button><button type="button" class="btn small" data-action="org2-expand">Mở hết nhánh</button><button type="button" class="btn small" data-action="org-full">Toàn màn hình</button><button type="button" class="btn small primary" data-action="org3-present">▶ Trình chiếu 16:9</button></div>`;
- const legend=`<div class="org2-legend">${org3GroupLegend(model)}<span><span class="lg-axis"></span>Trục chỉ huy GĐDA → A1 → A2 (vàng nét liền đậm)</span><span><span class="lg-solid"></span>Tuyến báo cáo trực tiếp (cha → con)</span>${plan==='p1'?'<span><span class="lg-sec"></span>SEC báo cáo trực tiếp A1 (slate nét liền đậm — ngoài biên chế)</span>':''}<span><span class="lg-epc"></span>Giám sát EPC (amber nét đứt — không trực thuộc)</span><span><span class="lg-coord"></span>Phối hợp chức năng (slate nét đứt mảnh)</span><span><span class="lg-ext"></span>Viền nét đứt = ngoài biên chế</span><span class="org2-legend-hint">Kéo để di chuyển · Ctrl + cuộn chuột để phóng · bấm vị trí để xem tuyến báo cáo</span></div>`;
- const leftPeople=model.nodes.filter(n=>lay.pos[n.id]&&lay.pos[n.id].x<384&&n.in_establishment).reduce((s,n)=>s+(n.count||0),0);
- const rightPeople=model.nodes.filter(n=>lay.pos[n.id]&&lay.pos[n.id].x>=700&&n.in_establishment).reduce((s,n)=>s+(n.count||0),0);
+ const viewMode=ui.orgViewMode||'auto';
+ const tools=`<div class="org2-tools" role="group" aria-label="Điều khiển sơ đồ"><span class="org2-viewseg" role="group" aria-label="Chọn dạng sơ đồ"><button type="button" class="btn small" data-action="org-view" data-mode="chart" aria-pressed="false">Sơ đồ trực quan</button><button type="button" class="btn small" data-action="org-view" data-mode="tree" aria-pressed="false">Cây dọc</button></span><button type="button" class="btn small" data-action="org-legend" aria-expanded="${!!ui.orgLegendOpen}">Chú giải ${ui.orgLegendOpen?'▾':'▸'}</button><button type="button" class="btn small" data-action="org-zoom-out" aria-label="Thu nhỏ sơ đồ">−</button><span class="org2-scale" aria-live="polite">—</span><button type="button" class="btn small" data-action="org-zoom-in" aria-label="Phóng to sơ đồ">+</button><button type="button" class="btn small" data-action="org-zoom-fit">Vừa khung</button><button type="button" class="btn small" data-action="org2-expand">Mở hết nhánh</button><button type="button" class="btn small" data-action="org-full">Toàn màn hình</button><button type="button" class="btn small primary" data-action="org3-present">▶ Trình chiếu 16:9</button></div>`;
+ const legend=`<div class="org2-legend${ui.orgLegendOpen?' open':''}">${org3GroupLegend(model)}<span><span class="lg-axis"></span>Trục chỉ huy GĐDA → A1 → A2 (vàng nét liền đậm)</span><span><span class="lg-solid"></span>Tuyến báo cáo trực tiếp (cha → con)</span>${plan==='p1'?'<span><span class="lg-sec"></span>SEC báo cáo trực tiếp A1 (slate nét liền đậm — ngoài biên chế)</span>':''}<span><span class="lg-epc"></span>Giám sát EPC (amber nét đứt — không trực thuộc)</span><span><span class="lg-coord"></span>Phối hợp chức năng (slate nét đứt mảnh)</span><span><span class="lg-ext"></span>Viền nét đứt = ngoài biên chế</span><span class="org2-legend-hint">Kéo để di chuyển · Ctrl + cuộn chuột để phóng · bấm vị trí để xem tuyến báo cáo</span><span class="lg-note"><b>Quyền dừng việc:</b> A1 cao nhất · A2 điều hành hiện trường, thay A1 khi vắng. Hai cánh, một trục: chuyên môn báo cáo A1, thi công qua A2.</span><span class="lg-note"><b>EPC / nhà thầu:</b> PMU giám sát, kiểm chứng, dừng việc khi không an toàn — không ký thay EPC, không phải tuyến chỉ huy.${plan==='p2'?' <b>PA2 · 23 người:</b> A5 ×5 trưởng khu vực, A6 ×6 cán bộ hiện trường; A9/A10/A13 báo cáo trực tiếp A1.':''}</span></div>`;
+ const leftPeople=model.nodes.filter(n=>lay.pos[n.id]&&lay.pos[n.id].x<444&&n.in_establishment).reduce((s,n)=>s+(n.count||0),0);
+ const rightPeople=model.nodes.filter(n=>lay.pos[n.id]&&lay.pos[n.id].x>=796&&n.in_establishment).reduce((s,n)=>s+(n.count||0),0);
  const zoneHtml=lay.zones.map(z=>{
   let label=z.label;
-  if(z.x===6&&z.cls==='')label+=' · '+leftPeople+' NGƯỜI';
-  if(z.x===700)label+=' · '+rightPeople+' NGƯỜI';
+  if(z.x===6&&z.cls==='wing-l')label+=' · '+leftPeople+' NGƯỜI';
+  if(z.x===796)label+=' · '+rightPeople+' NGƯỜI';
   return `<div class="org3-zone ${z.cls}" style="left:${z.x}px;top:${z.y}px;width:${z.w}px;height:${z.h}px"><div class="zh">${esc(label)}</div></div>`;
  }).join('');
- const chipHtml=lay.chips.map(c=>`<div class="org3-chip${hl?' dim':''}" style="left:${c.x}px;top:${c.y}px;width:${c.w}px;min-height:${c.h}px">${c.html}</div>`).join('');
  const lvl=ui.org3Level==null?99:ui.org3Level;
  const edgeHtml=lay.edges.filter(e=>!e.hidden).map(e=>{
   const grp=ORG3_GROUPS[plan][e.to]||'slate';
@@ -1548,31 +1604,34 @@ function entOrgHtml(plan){
   return halo+`<path class="org2-edge grp-${grp}${secCls}${hl?(hl.edges.has(e.from+'>'+e.to)?' hl':' dim'):lvlDim}" data-org-edge="${esc(e.from)}>${esc(e.to)}" d="${e.d}"></path>`;
  }).join('');
  const a1p=lay.pos['A1'],a2p=lay.pos['A2'];
- const epcSup=`<path class="org2-edge epc-sup${hl&&!(sel==='A1'||sel==='A2')?' dim':''}" data-org-coord="A1>EPC" d="M400,${a1p.y+a1p.h} V${lay.epcY}"></path><path class="org2-edge epc-sup${hl&&!(sel==='A1'||sel==='A2')?' dim':''}" data-org-coord="A2>EPC" d="M640,${a2p.y+a2p.h} V${a2p.y+a2p.h+14} H700 V${lay.epcY}"></path>`;
- const secLabel=plan==='p1'&&lay.pos['SEC']?`<span class="org2-coord-label sec-label" style="left:676px;top:${Math.round((a1p.y+a1p.h+lay.pos['SEC'].y)/2)}px">SEC báo cáo trực tiếp A1</span>`:'';
- const epcLabels=`<span class="org2-coord-label" style="left:400px;top:${lay.epcY-14}px">A1 giám sát EPC</span><span class="org2-coord-label" style="left:700px;top:${lay.epcY-14}px">A2 giám sát / kiểm soát — không trực thuộc PMU</span>`;
+ const epcSup=`<path class="org2-edge epc-sup${hl&&!(sel==='A1'||sel==='A2')?' dim':''}" data-org-coord="A1>EPC" d="M470,${a1p.y+a1p.h} V${lay.epcY}"></path><path class="org2-edge epc-sup${hl&&!(sel==='A1'||sel==='A2')?' dim':''}" data-org-coord="A2>EPC" d="M${a2p.x+a2p.w},${a2p.cy} H792 V${lay.epcY}"></path>`;
+ const secLabel=plan==='p1'&&lay.pos['SEC']?`<span class="org2-coord-label sec-label" style="left:780px;top:${Math.round((a1p.y+a1p.h+lay.pos['SEC'].y)/2)}px">SEC báo cáo trực tiếp A1</span>`:'';
+ const epcLabels=`<span class="org2-coord-label" style="left:565px;top:${lay.epcY-13}px">A1 giám sát EPC</span><span class="org2-coord-label" style="left:792px;top:${lay.epcY-13}px">A2 giám sát / kiểm soát EPC</span>`;
  /* A13 (PA2) phối hợp HR: nút HR ngoài biên chế ở trục, tuyến slate nét đứt */
  let hrHtml='';
  if(plan==='p2'&&lay.pos['A13']){
   const a13=lay.pos['A13'],hrCy=lay.rowY[1]+lay.rowH[1]/2;
-  hrHtml=`<path class="org2-edge coord" data-org-coord="A13>HR" d="M372,${a13.cy} H412 V${hrCy} H480"></path>`;
-  hrHtml+=`<span class="org2-coord-label coord" style="left:412px;top:${Math.round((a13.cy+hrCy)/2)}px">phối hợp HR</span>`;
+  hrHtml=`<path class="org2-edge coord" data-org-coord="A13>HR" d="M432,${a13.cy} H444 V${hrCy} H560"></path>`;
+  hrHtml+=`<span class="org2-coord-label coord" style="left:502px;top:${Math.round((a13.cy+hrCy)/2)}px">phối hợp HR</span>`;
  }
- const hrNode=plan==='p2'?`<div class="org2-node ext${hl?' dim':''}" style="left:480px;top:${lay.rowY[1]}px;width:208px;height:${lay.rowH[1]}px;--gc:#8fa3b5" data-org-ext="HR" title="Phòng Nhân sự (HR) — ngoài biên chế HSE, phối hợp chức năng với A13 theo tuyến nét đứt, không trực thuộc A13/A1"><span class="org2-top"><span class="org2-code">HR</span><span class="org2-count">ngoài biên chế</span></span><b>Phòng Nhân sự (HR)</b><span class="org2-scope">Phối hợp tuyển lao động địa phương với A13</span><span class="org2-foot">Phối hợp <b>A13</b> · không trực thuộc</span></div>`:'';
- const epcNode=`<div class="org2-epc-node" style="left:224px;top:${lay.epcY+36}px;width:640px;height:${lay.epcH-46}px"><span class="org2-code">EPC / NHÀ THẦU</span><b>Tổng thầu EPC &amp; nhà thầu phụ</b><span>Đội HSE của EPC tự vận hành · PMU HSE giám sát, kiểm chứng, dừng việc khi không an toàn — không ký thay EPC</span></div>`;
+ const hrNode=plan==='p2'?`<div class="org2-node ext${hl?' dim':''}" style="left:560px;top:${lay.rowY[1]}px;width:216px;height:${lay.rowH[1]}px;--gc:#8fa3b5" data-org-ext="HR" title="Phòng Nhân sự (HR) — ngoài biên chế HSE, phối hợp tuyển lao động địa phương với A13 theo tuyến nét đứt, không trực thuộc A13/A1"><span class="org2-top"><span class="org2-code">HR</span><span class="org2-count">ngoài biên chế</span></span><b>Phòng Nhân sự (HR)</b><span class="org2-foot">Phối hợp <b>A13</b> · không trực thuộc</span></div>`:'';
+ const epcNode=ORG3_EPC.map((e,i)=>`<button type="button" class="org2-epc-node${sel===e.code?' sel':''}" style="left:${20+i*400}px;top:${lay.epcY+30}px;width:384px;height:${lay.epcH-38}px" data-action="org-epc" data-epc="${e.code}" data-org-epc="${e.code}" aria-pressed="${sel===e.code}" aria-label="${esc(e.title)} — bấm xem quản trị nhà thầu"><b>${esc(e.title)}</b><span>${esc(e.sub)}</span></button>`).join('');
  const selCx=sel&&lay.pos[sel]?lay.pos[sel].cx:'',selCy=sel&&lay.pos[sel]?lay.pos[sel].cy:'';
  const hlIds=hl?[...hl.nodes].filter(id=>lay.pos[id]&&!lay.pos[id].hidden):[];
  const selMinX=hlIds.length?Math.min(...hlIds.map(id=>lay.pos[id].x)):'';
  const selMaxX=hlIds.length?Math.max(...hlIds.map(id=>lay.pos[id].x+lay.pos[id].w)):'';
- const stage=`<div class="org2-viewport" data-chart-w="${lay.chartW}" data-chart-h="${lay.totalH}" data-sel-cx="${selCx}" data-sel-cy="${selCy}" data-sel-min-x="${selMinX}" data-sel-max-x="${selMaxX}" data-regions="${esc(JSON.stringify(lay.regions))}" aria-label="Sơ đồ tổ chức hai cánh một trục — kéo để di chuyển"><div class="org2-stage" style="width:${lay.chartW}px;height:${lay.totalH}px">
+ const selMinY=hlIds.length?Math.min(...hlIds.map(id=>lay.pos[id].y)):'';
+ const selMaxY=hlIds.length?Math.max(...hlIds.map(id=>lay.pos[id].y+lay.pos[id].h)):'';
+ const epcIdx=ORG3_EPC.findIndex(e=>e.code===sel);
+ const bb=hlIds.length?[selMinX,selMaxX,selMinY,selMaxY]:(epcIdx>=0?[20+epcIdx*400,404+epcIdx*400,lay.epcY+30,lay.epcY+lay.epcH-8]:['','','','']);
+ const stage=`<div class="org2-viewport" data-chart-w="${lay.chartW}" data-chart-h="${lay.totalH}" data-sel-cx="${selCx}" data-sel-cy="${selCy}" data-sel-min-x="${bb[0]}" data-sel-max-x="${bb[1]}" data-sel-min-y="${bb[2]}" data-sel-max-y="${bb[3]}" data-regions="${esc(JSON.stringify(lay.regions))}" aria-label="Sơ đồ tổ chức hai cánh một trục — kéo để di chuyển"><div class="org2-stage" style="width:${lay.chartW}px;height:${lay.totalH}px">
  ${zoneHtml}
  <svg class="org2-edges" width="${lay.chartW}" height="${lay.totalH}" viewBox="0 0 ${lay.chartW} ${lay.totalH}" aria-hidden="true">${edgeHtml}${epcSup}${plan==='p2'?hrHtml.split('<span')[0]:''}</svg>
- ${chipHtml}
  ${Object.keys(lay.pos).filter(id=>!lay.pos[id].hidden).map(id=>org2NodeHtml(model,lay,id,hl,sel,collapsed)).join('')}
  ${plan==='p2'?hrNode+(hrHtml.includes('<span')?'<span'+hrHtml.split('<span')[1]:''):''}
  ${secLabel}${epcLabels}${epcNode}
  </div><div class="org2-panhint" hidden>Kéo ngang để xem hết sơ đồ ↔</div></div>`;
- const mtree=`<div class="org2-mtree" aria-label="Sơ đồ tổ chức dạng cây dọc cha con"><ul><li>${org2MobileTree(model,'GĐDA',hl,sel,collapsed)}</li></ul><div class="org2-mepc"><b>NGOÀI KHỐI PMU — EPC / NHÀ THẦU (KHÔNG TRỰC THUỘC)</b><p>Tổng thầu EPC &amp; nhà thầu phụ: đội HSE của EPC tự vận hành; PMU giám sát/kiểm chứng/dừng việc (amber nét đứt), không phải tuyến chỉ huy.${plan==='p2'?' A13 phối hợp Phòng Nhân sự (HR) ngoài biên chế theo tuyến nét đứt.':''}</p></div></div>`;
+ const mtree=`<div class="org2-mtree" aria-label="Sơ đồ tổ chức dạng cây dọc cha con"><ul><li>${org2MobileTree(model,'GĐDA',hl,sel,collapsed)}</li></ul><div class="org2-mepc"><b>NGOÀI KHỐI PMU — EPC / NHÀ THẦU (KHÔNG TRỰC THUỘC)</b>${ORG3_EPC.map(e=>`<button type="button" class="org2-mepc-box${sel===e.code?' sel':''}" data-action="org-epc" data-epc="${e.code}" data-org-epc="${e.code}" aria-pressed="${sel===e.code}"><b>${esc(e.title)}</b><small>${esc(e.sub)}</small></button>`).join('')}<p>Đội HSE của EPC tự vận hành; PMU giám sát/kiểm chứng/dừng việc (amber nét đứt), không ký thay EPC, không phải tuyến chỉ huy.${plan==='p2'?' A13 phối hợp Phòng Nhân sự (HR) ngoài biên chế theo tuyến nét đứt.':''}</p></div></div>`;
  const head=plan==='p1'
   ?`<h2>Sơ đồ tổ chức — Phương án 1 · 12 người</h2><p class="caption">Hai cánh, một trục chỉ huy GĐDA → A1 → A2. Cánh trái chuyên môn &amp; assurance báo cáo A1; cánh phải điều hành thi công dưới A2; SEC an ninh báo cáo trực tiếp A1, ngoài biên chế. Nhà thầu thực thi — PMU bảo đảm (assurance) và dừng việc khi cần, không ký thay EPC.</p>`
   :`<h2>Sơ đồ tổ chức — Phương án 2 · 23 người</h2><p class="caption">Hai cánh, một trục chỉ huy GĐDA → A1 → A2, cơ cấu riêng của Phương án 2 — không tương ứng mã CCC/Phương án 1 (A6 ở đây là cán bộ hiện trường ×6 báo cáo A5, khác A6 System &amp; Assurance Lead của Phương án 1). Cây dựng theo parent_id riêng của Phương án 2.</p>`;
@@ -1592,19 +1651,28 @@ function entOrgHtml(plan){
   <button type="button" class="btn small" data-action="org3-export" data-kind="svg">Xuất SVG</button>
   <button type="button" class="btn small" data-action="org3-export" data-kind="png">Xuất PNG</button>
   <button type="button" class="btn small primary" data-action="org3-exit-present">Thoát ✕</button></div>`;
- return `<section class="org2" id="mod-org-ent"><div class="org2-head"><div>${head}</div>${tools}</div>${legend}<div class="org2-layout">${stage}${mtree}${sel?org2PanelHtml(model,sel):''}</div>${note}${presentBar}</section>`;
+ const panelHtml=sel?(ORG3_EPC.some(e=>e.code===sel)?org3EpcPanelHtml(plan,sel):org2PanelHtml(model,sel)):'';
+ return `<section class="org2" id="mod-org-ent" data-orgview="${viewMode}"><div class="org2-head"><div>${head}</div>${tools}</div>${legend}<div class="org2-layout">${stage}${mtree}${panelHtml}</div>${note}${presentBar}</section>`;
 }
-/* Pan/zoom/fit: fit từ kích thước thật; sàn scale 95% để chức danh 15px
-   không xuống dưới 14px thật (khung hẹp thì kéo ngang). */
+/* Pan/zoom/fit V3.1: fit tu kich thuoc that; san scale 88% de chuc danh
+   chuyen vien 16px khong xuong duoi 14px that (khung hep thi keo ngang).
+   Mo panel: can vung nhin theo bbox nhanh (tuyen tren + cap duoi) ca
+   ngang lan doc. Dang hien thi: auto = so do >900px, cay doc <=900px;
+   nut chon ghi de moi kho (1180 mac dinh so do, 820/mobile chon duoc so do). */
 function org2FitScale(viewportW,chartW){return Math.min(1,viewportW/chartW)}
 function org2View(){return ui.org2View||(ui.org2View={mode:'fit',scale:1,x:0,y:0})}
 function org2ApplyView(){
+ const sec=document.getElementById('mod-org-ent');
+ const mode=ui.orgViewMode||'auto';
+ const eff=ui.org3Present?'chart':(mode!=='auto'?mode:((typeof window!=='undefined'&&window.innerWidth<=900)?'tree':'chart'));
+ if(sec&&sec.dataset)sec.dataset.effective=eff;
+ if(typeof document!=='undefined'&&document.querySelectorAll)document.querySelectorAll('[data-action="org-view"]').forEach(b=>{const on=b.dataset&&b.dataset.mode===eff;if(b.classList)b.classList.toggle('on',!!on);if(b.setAttribute)b.setAttribute('aria-pressed',String(!!on))});
  const vp=document.querySelector('.org2-viewport');if(!vp||!vp.clientWidth)return;
  const stage=vp.querySelector('.org2-stage');if(!stage)return;
  const cw=Number(vp.dataset.chartW),ch=Number(vp.dataset.chartH),vw=vp.clientWidth;
  const v=org2View(),present=!!ui.org3Present;
  if(present){
-  const vh=Math.max(320,window.innerHeight-120);vp.style.height=vh+'px';
+  const vh=Math.max(320,window.innerHeight-96);vp.style.height=vh+'px';
   let regions={};try{regions=JSON.parse(vp.dataset.regions||'{}')}catch(e){}
   const r=regions[ui.org3Focus||'all']||[0,0,cw,ch];
   if(v.mode==='fit'||ui.org3FocusDirty){
@@ -1618,28 +1686,30 @@ function org2ApplyView(){
   return;
  }
  const fitScale=org2FitScale(vw,cw);
- const selCx=vp.dataset.selCx===''?null:Number(vp.dataset.selCx);
+ const num=k=>vp.dataset[k]===''||vp.dataset[k]==null?null:Number(vp.dataset[k]);
+ const bMinX=num('selMinX'),bMaxX=num('selMaxX'),bMinY=num('selMinY'),bMaxY=num('selMaxY');
+ const hasBbox=bMinX!=null&&bMaxX!=null&&bMinY!=null&&bMaxY!=null;
+ const vhCap=Math.max(460,Math.min(840,(typeof window!=='undefined'?window.innerHeight:900)-230));
+ let vh;
  if(v.mode==='fit'){
   v.scale=Math.min(1,Math.max(ORG2.MINSCALE,fitScale));
-  const sw0=cw*v.scale;v.x=sw0>vw?0:(vw-sw0)/2;v.y=0;
-  if(selCx!=null&&window.innerWidth>1180){
-   const bMin=vp.dataset.selMinX===''?null:Number(vp.dataset.selMinX);
-   const bMax=vp.dataset.selMaxX===''?null:Number(vp.dataset.selMaxX);
-   if(bMin!=null&&bMax!=null&&(bMax-bMin)*v.scale<=vw){
-    if(bMax*v.scale+v.x>vw)v.x=vw-bMax*v.scale;
-    if(bMin*v.scale+v.x<0)v.x=-bMin*v.scale;
-   }else{
-    const selRight=selCx*v.scale+v.x+110*v.scale,selLeft=selCx*v.scale+v.x-110*v.scale;
-    if(selRight>vw)v.x-=(selRight-vw);
-    else if(selLeft<0)v.x-=selLeft;
-   }
+  if(hasBbox){
+   const bw=(bMaxX-bMinX)+48,bh=(bMaxY-bMinY)+48;
+   v.scale=Math.max(ORG2.MINSCALE,Math.min(1,vw/bw,vhCap/bh,Math.max(v.scale,Math.min(1,vw/bw))));
+   vh=Math.min(Math.round(ch*v.scale),vhCap);
+   v.x=(vw-(bMaxX-bMinX)*v.scale)/2-bMinX*v.scale;
+   v.y=(vh-(bMaxY-bMinY)*v.scale)/2-bMinY*v.scale;
+  }else{
+   vh=Math.round(ch*v.scale);
+   const sw0=cw*v.scale;v.x=sw0>vw?0:(vw-sw0)/2;v.y=0;
   }
+ }else{
+  vh=hasBbox?Math.min(Math.round(ch*v.scale),vhCap):Math.max(Math.round(ch*fitScale),Math.min(900,Math.round(ch*v.scale)));
  }
- const vh=v.mode==='fit'?Math.round(ch*v.scale):Math.max(Math.round(ch*fitScale),Math.min(900,Math.round(ch*v.scale)));
  vp.style.height=vh+'px';
  const sw=cw*v.scale,sh=ch*v.scale;
  v.x=Math.max(Math.min(0,vw-sw),Math.min(Math.max(0,vw-sw),v.x));
- v.y=Math.max(Math.min(0,vh-sh),Math.min(0,v.y));
+ v.y=Math.max(Math.min(0,vh-sh),Math.min(Math.max(0,vh-sh),v.y));
  stage.style.transform=`translate(${v.x}px,${v.y}px) scale(${v.scale})`;
  const hint=vp.querySelector('.org2-panhint');if(hint)hint.hidden=!(sw>vw+1);
  const lab=document.querySelector('.org2-scale');if(lab)lab.textContent=Math.round(v.scale*100)+'%';
@@ -1687,22 +1757,23 @@ function org3BuildSVG(plan){
  const wrap=(t,n)=>{const w=String(t).split(' ');let lines=[],cur='';w.forEach(x=>{if((cur+' '+x).trim().length>n){lines.push(cur.trim());cur=x}else cur+=' '+x});if(cur.trim())lines.push(cur.trim());return lines};
  let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${lay.chartW*2}" height="${lay.totalH*2}" viewBox="0 0 ${lay.chartW} ${lay.totalH}" font-family="Segoe UI,Arial,sans-serif">`;
  s+=`<rect width="${lay.chartW}" height="${lay.totalH}" fill="#081622"/>`;
- lay.zones.forEach(z=>{s+=`<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="14" fill="rgba(13,36,56,.55)" stroke="${z.cls==='epc'?'#f4b63a':'#27455f'}" ${z.cls==='epc'||z.cls==='sec'||z.cls==='axis'?'stroke-dasharray="7 5"':''}/><text x="${z.x+z.w/2}" y="${z.y+22}" fill="#9db4c6" font-size="13" font-weight="700" text-anchor="middle">${xesc(z.label)}</text>`});
+ lay.zones.forEach(z=>{s+=`<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="14" fill="rgba(13,36,56,.55)" stroke="${z.cls==='epc'?'#f4b63a':z.cls==='sys'?'#9a7fd4':'#27455f'}" ${['epc','sec','axis','sys'].includes(z.cls)?'stroke-dasharray="7 5"':''}/><text x="${z.x+z.w/2}" y="${z.cls==='sys'?z.y+z.h-8:z.y+22}" fill="#9db4c6" font-size="${z.cls==='sys'?11:13}" font-weight="700" text-anchor="middle">${xesc(z.label)}</text>`});
  lay.edges.forEach(e=>{const g=ORG3_GROUPS[plan][e.to]||'slate';const col=e.to==='SEC'?'#aebfd0':g==='gold'?'#e8b34b':ORG3_GCOL[g];const wdt=(e.to==='SEC'||g==='gold')?3.6:2.4;s+=`<path d="${e.d}" fill="none" stroke="${col}" stroke-width="${wdt}"/>`});
  const a1p=lay.pos['A1'],a2p=lay.pos['A2'];
- s+=`<path d="M400,${a1p.y+a1p.h} V${lay.epcY}" fill="none" stroke="#f4b63a" stroke-width="2.4" stroke-dasharray="7 6"/>`;
- s+=`<path d="M640,${a2p.y+a2p.h} V${a2p.y+a2p.h+14} H700 V${lay.epcY}" fill="none" stroke="#f4b63a" stroke-width="2.4" stroke-dasharray="7 6"/>`;
+ s+=`<path d="M470,${a1p.y+a1p.h} V${lay.epcY}" fill="none" stroke="#f4b63a" stroke-width="2.4" stroke-dasharray="7 6"/>`;
+ s+=`<path d="M${a2p.x+a2p.w},${a2p.cy} H792 V${lay.epcY}" fill="none" stroke="#f4b63a" stroke-width="2.4" stroke-dasharray="7 6"/>`;
  Object.keys(lay.pos).forEach(id=>{
   const n=model.byId[id],p=lay.pos[id],g=ORG3_GCOL[ORG3_GROUPS[plan][id]||'slate'];
   s+=`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="10" fill="#102a42" stroke="${g}" stroke-width="1.8" ${n.in_establishment?'':'stroke-dasharray="6 4"'}/>`;
   s+=`<rect x="${p.x}" y="${p.y}" width="5" height="${p.h}" fill="${g}"/>`;
   s+=`<text x="${p.x+12}" y="${p.y+22}" fill="${g}" font-size="13" font-weight="800">${xesc(id)} · ${n.in_establishment?(n.count>1?'×'+n.count:'1 người'):'ngoài biên chế'}</text>`;
-  wrap(n.title_vi,Math.floor(p.w/8.6)).slice(0,3).forEach((l,i)=>{s+=`<text x="${p.x+12}" y="${p.y+46+i*20}" fill="#eaf2f8" font-size="16" font-weight="700">${xesc(l)}</text>`});
+  wrap(n.title_vi,Math.floor(p.w/9.4)).slice(0,3).forEach((l,i)=>{s+=`<text x="${p.x+12}" y="${p.y+46+i*21}" fill="#eaf2f8" font-size="17" font-weight="700">${xesc(l)}</text>`});
   const foot=org3Foot(model,id).replace(/<[^>]+>/g,' ');
   wrap(foot,Math.floor(p.w/6.8)).slice(0,3).forEach((l,i)=>{s+=`<text x="${p.x+12}" y="${p.y+p.h-30+i*16}" fill="#c7d8e6" font-size="12.5">${xesc(l)}</text>`});
  });
- s+=`<rect x="224" y="${lay.epcY+34}" width="640" height="${lay.epcH-44}" rx="10" fill="rgba(244,182,58,.07)" stroke="#f4b63a" stroke-dasharray="7 5"/>`;
- s+=`<text x="544" y="${lay.epcY+66}" fill="#f4b63a" font-size="17" font-weight="700" text-anchor="middle">Tổng thầu EPC &amp; nhà thầu phụ — giám sát, không trực thuộc PMU</text>`;
+ ORG3_EPC.forEach((e,i)=>{const ex=20+i*400;
+  s+=`<rect x="${ex}" y="${lay.epcY+30}" width="384" height="${lay.epcH-38}" rx="10" fill="rgba(244,182,58,.07)" stroke="#f4b63a" stroke-dasharray="7 5"/>`;
+  s+=`<text x="${ex+192}" y="${lay.epcY+58}" fill="#f4b63a" font-size="17" font-weight="700" text-anchor="middle">${xesc(e.title)}</text>`;});
  return s+'</svg>';
 }
 function org3Export(kind){
@@ -2269,7 +2340,7 @@ if(action==='v61-focus'){v61FocusToggle();return}
 if(action==='v61-toc'){let n=document.getElementById(el.dataset.target);if(n)n.scrollIntoView({behavior:'smooth',block:'start'});return}
 if(action==='v61-font'){let cur=parseInt(document.documentElement.style.getPropertyValue('--v61-focus-font'))||17;let next=Math.max(14,Math.min(24,cur+Number(el.dataset.dir||1)));document.documentElement.style.setProperty('--v61-focus-font',next+'px');let out=document.getElementById('v61FontSize');if(out)out.textContent=next+'px';return}
 if(action==='v61-find'){let q=norm(document.getElementById('v61Find')?.value||'');let out=document.getElementById('v61FindOut');if(!q)return;let nodes=[...document.querySelectorAll('#app p,#app li,#app td,#app h2,#app h3,#app h4')];let hits=nodes.filter(n=>norm(n.textContent).includes(q));nodes.forEach(n=>n.classList.remove('v61-hit'));hits.slice(0,50).forEach(n=>n.classList.add('v61-hit'));if(out)out.textContent=hits.length+' vị trí khớp';if(hits[0])hits[0].scrollIntoView({behavior:'smooth',block:'center'});return}
-if(action==='org-zoom-in'||action==='org-zoom-out'){let v=org2View();v.mode='manual';v.scale=Math.max(.3,Math.min(2.2,v.scale*(action==='org-zoom-in'?1.18:0.85)));org2ApplyView();return}if(action==='org-zoom-fit'){ui.org2View={mode:'fit',scale:1,x:0,y:0};org2ApplyView();return}if(action==='org-full'){let n=document.getElementById('mod-org-ent');if(n&&n.requestFullscreen)n.requestFullscreen();setTimeout(()=>{try{org2ApplyView()}catch(e){}},350);return}if(action==='org2-toggle'){let plan=ui.orgPlan==='p2'?'p2':'p1';ui.org2Collapsed=ui.org2Collapsed||{};let st=ui.org2Collapsed[plan]=ui.org2Collapsed[plan]||{};st[el.dataset.node]=!st[el.dataset.node];render();return}if(action==='org2-expand'){let plan=ui.orgPlan==='p2'?'p2':'p1';ui.org2Collapsed=ui.org2Collapsed||{};ui.org2Collapsed[plan]={};render();return}if(action==='org2-close'){ui.org2Sel=null;render();return}if(action==='org3-present'){org3EnterPresent();return}if(action==='org3-exit-present'){org3ExitPresent();return}if(action==='org3-focus'){ui.org3Focus=el.dataset.region||'all';ui.org3FocusDirty=true;ui.org2View={mode:'fit',scale:1,x:0,y:0};org2ApplyView();return}if(action==='org3-level'){org3StepLevel(Number(el.dataset.dir||1));return}if(action==='org3-export'){org3Export(el.dataset.kind||'svg');return}if(action==='org2-authority'){goto('raci');return}if(action==='org2-mywork'){goto('ccc');return}if(action==='orgplan'){ui.orgPlan=el.dataset.plan==='p2'?'p2':'p1';ui.roleDetail=null;ui.org2Sel=null;ui.org2View={mode:'fit',scale:1,x:0,y:0};ui.org3FocusDirty=true;render();return}
+if(action==='org-view'){ui.orgViewMode=el.dataset.mode==='tree'?'tree':'chart';ui.org2View={mode:'fit',scale:1,x:0,y:0};render();return}if(action==='org-legend'){ui.orgLegendOpen=!ui.orgLegendOpen;render();return}if(action==='org-epc'){let plan=ui.orgPlan==='p2'?'p2':'p1';ui.org2Sel=(ui.org2Sel&&ui.org2Sel.plan===plan&&ui.org2Sel.code===el.dataset.epc)?null:{plan:plan,code:el.dataset.epc};ui.org2View={mode:'fit',scale:1,x:0,y:0};render();return}if(action==='org-zoom-in'||action==='org-zoom-out'){let v=org2View();v.mode='manual';v.scale=Math.max(.3,Math.min(2.2,v.scale*(action==='org-zoom-in'?1.18:0.85)));org2ApplyView();return}if(action==='org-zoom-fit'){ui.org2View={mode:'fit',scale:1,x:0,y:0};org2ApplyView();return}if(action==='org-full'){let n=document.getElementById('mod-org-ent');if(n&&n.requestFullscreen)n.requestFullscreen();setTimeout(()=>{try{org2ApplyView()}catch(e){}},350);return}if(action==='org2-toggle'){let plan=ui.orgPlan==='p2'?'p2':'p1';ui.org2Collapsed=ui.org2Collapsed||{};let st=ui.org2Collapsed[plan]=ui.org2Collapsed[plan]||{};st[el.dataset.node]=!st[el.dataset.node];render();return}if(action==='org2-expand'){let plan=ui.orgPlan==='p2'?'p2':'p1';ui.org2Collapsed=ui.org2Collapsed||{};ui.org2Collapsed[plan]={};render();return}if(action==='org2-close'){ui.org2Sel=null;render();return}if(action==='org3-present'){org3EnterPresent();return}if(action==='org3-exit-present'){org3ExitPresent();return}if(action==='org3-focus'){ui.org3Focus=el.dataset.region||'all';ui.org3FocusDirty=true;ui.org2View={mode:'fit',scale:1,x:0,y:0};org2ApplyView();return}if(action==='org3-level'){org3StepLevel(Number(el.dataset.dir||1));return}if(action==='org3-export'){org3Export(el.dataset.kind||'svg');return}if(action==='org2-authority'){goto('raci');return}if(action==='org2-mywork'){goto('ccc');return}if(action==='orgplan'){ui.orgPlan=el.dataset.plan==='p2'?'p2':'p1';ui.roleDetail=null;ui.org2Sel=null;ui.org2View={mode:'fit',scale:1,x:0,y:0};ui.org3FocusDirty=true;render();return}
 if(action==='orgmind-expand-all'){ui.orgMindmap={};render();return}
 if(action==='orgmind-collapse-all'){let o={};for(let k of orgMindmapNodeKeys())o[k]=true;ui.orgMindmap=o;render();return}
 if(action==='global-search'){ui.searchOpen?closeGlobalSearch(true):openGlobalSearch();return}
