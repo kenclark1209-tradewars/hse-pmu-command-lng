@@ -522,3 +522,308 @@ select,input,textarea{max-width:100%}
   .mob-matrix tbody td{display:block;border:0;padding:3px 0}
 }
 .ws-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+
+/* =====================================================================
+   ENTERPRISE REFINEMENT 11/12/2026 — Design System CCC đồng bộ app chính
+   Nhận diện: navy #081622 · amber #f4b63a (chỉ CTA/cảnh báo thương hiệu)
+   · Manrope/Space Grotesk nếu máy có sẵn (offline: không nạp CDN — T-15),
+     fallback system-ui. Spacing 4/8, radius 6/10/14, 1 lớp card.
+   Trạng thái DUY NHẤT toàn CCC (ma trận/dashboard/badge/register):
+     st-ok Đạt · st-missing Thiếu · st-fail Không đạt · st-notyet Chưa hiệu lực
+     st-expired Hết hạn · st-expiring Sắp hết hạn · st-neutral Trung tính
+   ===================================================================== */
+:root{
+  --bg:#081622; --surface:#0c1d2e; --surface-2:#102335; --surface-3:#142a40;
+  --panel:#0c1d2e; --panel2:#102335;
+  --border:#1b2f42; --border-strong:#2b4258; --line:#1b2f42;
+  --text:#e8f2fc; --muted:#a9c3d1; --muted2:#8fb0c4;
+  --amber:#f4b63a; --amber-ink:#221303; --link:#7cc4ff;
+  --st-ok:#4ade80; --st-ok-bg:rgba(74,222,128,.10);
+  --st-missing:#f4b63a; --st-missing-bg:rgba(244,182,58,.10);
+  --st-fail:#f87171; --st-fail-bg:rgba(248,113,113,.10);
+  --st-notyet:#a9c3d1; --st-notyet-bg:rgba(169,195,209,.10);
+  --st-expired:#fb7185; --st-expired-bg:rgba(251,113,133,.10);
+  --st-expiring:#fb923c; --st-expiring-bg:rgba(251,146,60,.10);
+  --st-neutral:#a9c3d1; --st-neutral-bg:rgba(169,195,209,.08);
+  --red:#f87171; --red-bg:rgba(248,113,113,.14);
+  --green:#4ade80; --green-bg:rgba(74,222,128,.14);
+  --yellow:#f4b63a; --yellow-bg:rgba(244,182,58,.14); --orange:#fb923c;
+  --r-sm:6px; --r-md:10px; --r-lg:14px; --radius:10px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px;
+  --top-h:56px;
+  --font:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-display:"Space Grotesk","Manrope",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+body{font-family:var(--font);font-size:14px;line-height:1.55;background:var(--bg);color:var(--text)}
+h1,h2,.present-top h2{font-family:var(--font-display);letter-spacing:-.01em}
+h2{font-size:22px;line-height:1.2} h3{font-size:16px;line-height:1.3} h4{font-size:14px;line-height:1.35}
+a{color:var(--link)}
+::selection{background:rgba(244,182,58,.35)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+/* ---- Một header duy nhất: nhúng iframe thì ẩn brand CCC (app chính đã có
+   thanh module); standalone giữ brand gọn 1 hàng. Pill amber -> text meta. ---- */
+.topbar{min-height:var(--top-h);padding:6px 16px;gap:12px;background:#0a1a29;
+  border-bottom:1px solid var(--border);flex-wrap:nowrap}
+.brand{flex:1 1 auto;gap:10px;min-width:0}
+.brand-logo-ccc{width:34px;height:41px}
+.brand-text h1{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:12px;color:var(--muted2)}
+body.ccc-embedded .brand{display:none}
+body.ccc-embedded .topbar{justify-content:flex-end}
+body.ccc-embedded .creator{display:none!important}
+.top-actions{gap:8px;flex-wrap:nowrap;flex:0 1 auto;justify-content:flex-end}
+.badge-demo{background:transparent;color:var(--muted);border:0;border-radius:0;
+  font-size:12px;font-weight:600;padding:2px 0;white-space:nowrap;text-align:left;max-width:none}
+.badge-demo::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:var(--st-ok);margin-right:6px;vertical-align:1px}
+body.ccc-present .badge-demo{color:var(--amber);font-weight:800;letter-spacing:.04em}
+body.ccc-present .badge-demo::before{background:var(--amber)}
+.creator{font-size:12px;color:var(--muted2)}
+.lang-switch{border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden;background:transparent}
+.lang-btn{min-height:36px;padding:4px 10px;color:var(--muted);font-size:13px}
+.lang-btn.active{background:var(--surface-3);color:var(--text);box-shadow:inset 0 -2px 0 var(--amber)}
+.role-switch select{min-height:38px;max-width:210px;background:var(--surface-2);
+  border:1px solid var(--border-strong);border-radius:var(--r-sm);font-size:13px}
+.en-scope-note{color:var(--amber);font-size:12px}
+.ccc-mobile-nav{display:none!important}
+.ccc-menu-btn{display:none}
+@media (max-width:1024px){
+  .ccc-menu-btn{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;flex:none}
+  body.ccc-embedded .topbar{justify-content:flex-start}
+  body.ccc-embedded .top-actions{margin-left:auto}
+}
+@media (max-width:1240px){.brand-sub{display:none}}
+@media (max-width:900px){
+  .topbar{flex-wrap:wrap;padding:6px 10px;gap:6px 8px;min-height:0}
+  .brand{flex:1 1 200px}
+  .brand-logo-ccc{width:30px;height:36px}
+  .brand-text h1{font-size:14px}
+  .top-actions{flex:1 1 100%;justify-content:flex-start;flex-wrap:wrap}
+  body.ccc-embedded .top-actions{flex:1 1 auto;margin-left:0}
+  .badge-demo{order:9;flex:1 1 100%;font-size:12px}
+  .creator{display:none!important}
+  .role-switch{flex:1 1 150px}
+  .role-switch select{width:100%;max-width:none;min-height:40px}
+  .lang-btn{min-height:40px}
+  #btnPresent{min-height:40px}
+}
+@media (max-width:480px){
+  .brand-text h1{white-space:normal;line-height:1.25}
+  .badge-demo{flex-basis:auto}
+}
+
+/* ---- Sidebar: 1 dòng/mục, mô tả thành tooltip (title), nhóm cách 16px ---- */
+.sidebar{top:var(--top-h);height:calc(100vh - var(--top-h));flex-basis:232px;
+  padding:12px 8px;background:#0a1a29;border-right:1px solid var(--border)}
+.nav-section{font-size:11px;letter-spacing:.08em;color:var(--muted2);padding:14px 10px 6px;font-weight:700}
+.nav-section:first-of-type{padding-top:2px}
+.nav-item{min-height:38px;padding:7px 10px;gap:9px;border-radius:var(--r-sm);border-left:3px solid transparent}
+.nav-item:hover{background:var(--surface-2)}
+.nav-item.active{background:var(--surface-2);border-left:3px solid var(--amber)}
+.nav-ico{flex-basis:18px;font-size:14px;color:var(--muted2)}
+.nav-item.active .nav-ico{color:var(--amber)}
+.nav-txt b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-txt small{display:none}
+.nav-count{background:var(--surface-3);color:var(--muted);font-size:12px;min-width:20px;padding:0 6px}
+.nav-count.alert{background:var(--st-fail-bg);color:var(--st-fail);border:1px solid rgba(248,113,113,.45)}
+.nav-count.ok{background:var(--surface-3);color:var(--muted)}
+.nav-note{border:0;border-top:1px solid var(--border);border-radius:0;padding:12px 10px 4px;font-size:12px}
+@media (max-width:1024px){
+  .sidebar{top:0;height:100dvh;width:min(320px,88vw)}
+  .sidebar .nav-item{min-height:44px}
+  .sidebar .nav-txt small{display:none}
+}
+
+/* ---- Nội dung: 1 lớp card, khối con chia divider, không card lồng card ---- */
+.content{padding:20px 24px 8px;max-width:1440px;margin:0 auto;width:100%}
+.view-head{margin-bottom:16px;gap:12px}
+.view-head h2{font-size:22px}
+.view-head .lede{font-size:13.5px;color:var(--muted);max-width:820px;margin-top:4px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:16px 20px;margin-bottom:16px;box-shadow:none}
+.panel h3{font-size:16px;margin-bottom:12px}
+.panel .panel,.panel .softcard,.detail .panel{background:transparent;border:0;border-radius:0;
+  padding:12px 0;margin:0;border-top:1px solid var(--border)}
+.softcard{background:transparent;border:0;border-top:1px solid var(--border);border-radius:0;padding:12px 0;margin:8px 0}
+.detail{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--amber);
+  border-radius:var(--r-md);padding:14px 16px}
+.fold-panel,.alerts-fold{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:6px 16px}
+.fold-panel summary,.alerts-fold summary{font-size:15px}
+.callout{background:var(--surface-2);border:0;border-left:3px solid var(--amber);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 14px;font-size:13.5px;color:var(--text)}
+.callout.yellow{background:var(--surface-2);color:var(--text);border:0;border-left:3px solid var(--amber)}
+.callout.red{border-left-color:var(--st-fail)}
+.callout.green{border-left-color:var(--st-ok)}
+.storage-note{background:var(--surface-2);border-left:3px solid var(--amber);border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:8px 14px;margin-bottom:16px;font-size:13px;color:var(--muted)}
+.storage-note summary{cursor:pointer;color:var(--text);font-weight:600;min-height:32px;display:flex;align-items:center}
+.storage-note p{margin:6px 0 4px;max-width:820px}
+.notice{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-md)}
+.notice.warn{border-color:rgba(244,182,58,.5);color:var(--text)}
+.empty{border:1px dashed var(--border-strong);border-radius:var(--r-md);color:var(--muted);padding:20px 16px}
+.empty .btn{margin-top:10px}
+
+/* ---- Button: 1 primary amber phẳng; còn lại trung tính ---- */
+.btn{background:var(--surface-2);border:1px solid var(--border-strong);border-radius:var(--r-sm);
+  padding:7px 14px;min-height:38px;font-weight:600;font-size:14px;box-shadow:none}
+.btn:hover{border-color:var(--muted2);background:var(--surface-3)}
+.btn-amber,.btn-primary{background:var(--amber);color:var(--amber-ink);border-color:var(--amber)}
+.btn-amber:hover,.btn-primary:hover{background:#ffc95c;border-color:#ffc95c}
+.btn-danger{background:transparent;color:var(--st-fail);border-color:rgba(248,113,113,.5)}
+.btn-danger:hover{border-color:var(--st-fail);background:var(--st-fail-bg)}
+.btn-sm{min-height:34px;padding:5px 10px;font-size:13px}
+@media (max-width:1024px){.btn,.btn-sm{min-height:42px}}
+
+/* ---- Chip trạng thái: tint + viền + chấm, một bộ màu duy nhất ---- */
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;
+  font-size:12.5px;font-weight:650;line-height:1.45;border:1px solid var(--border-strong);
+  background:var(--st-neutral-bg);color:var(--st-neutral);white-space:normal}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.chip.st-ok,.chip.green{background:var(--st-ok-bg);color:var(--st-ok);border-color:rgba(74,222,128,.4)}
+.chip.st-missing,.chip.yellow,.chip.amber{background:var(--st-missing-bg);color:var(--st-missing);border-color:rgba(244,182,58,.45)}
+.chip.st-fail,.chip.red{background:var(--st-fail-bg);color:var(--st-fail);border-color:rgba(248,113,113,.45)}
+.chip.st-expired{background:var(--st-expired-bg);color:var(--st-expired);border-color:rgba(251,113,133,.45)}
+.chip.st-expiring{background:var(--st-expiring-bg);color:var(--st-expiring);border-color:rgba(251,146,60,.45)}
+.chip.st-notyet,.chip.grey,.chip.blue{background:var(--st-notyet-bg);color:var(--st-notyet);border-color:rgba(169,195,209,.4)}
+.decision-tag{border:0;color:var(--muted2);font-size:11px;font-weight:700;letter-spacing:.05em;padding:0}
+.decision-tag::before{content:"· "}
+
+/* ---- Stat/KPI: số trung tính, màu chỉ khi vi phạm ngưỡng ---- */
+.grid{gap:12px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px}
+.stat .num{font-size:26px;font-weight:750;font-variant-numeric:tabular-nums;color:var(--text)}
+.stat .num .chip{font-size:16px}
+.stat .lbl{font-size:13px;color:var(--muted)}
+.stat .sub{font-size:12px;color:var(--muted2)}
+.stat.alert,.stat.warn,.stat.good{border-color:var(--border)}
+.stat.alert .num{color:var(--st-fail)}
+.stat.warn .num{color:var(--st-missing)}
+.stat.good .num{color:var(--text)}
+.stat-link:hover{border-color:var(--border-strong);background:var(--surface-2)}
+.stat-go{color:var(--amber);font-size:12px;font-weight:650}
+.ws-stats{gap:12px}
+
+/* ---- Bảng / lọc / tab / form / modal / timeline ---- */
+table{font-size:13.5px}
+th{font-size:12px;letter-spacing:.02em;color:var(--muted2);font-weight:650;padding:8px 10px;
+  border-bottom:1px solid var(--border-strong)}
+td{padding:9px 10px;border-bottom:1px solid var(--border)}
+tbody tr:hover{background:rgba(124,196,255,.05)}
+.toolbar{gap:8px;margin-bottom:12px}
+input,select,textarea{background:var(--surface-2);border:1px solid var(--border-strong);
+  border-radius:var(--r-sm);padding:8px 10px;min-height:38px;font-size:14px}
+input::placeholder,textarea::placeholder{color:var(--muted2)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:0;border-color:var(--amber)}
+.tabs,.ws-tabs{gap:2px;border-bottom:1px solid var(--border);flex-wrap:nowrap;overflow-x:auto;padding-bottom:0}
+.tab-btn,.ws-tabs .btn{background:transparent;border:0;border-radius:0;color:var(--muted);
+  padding:9px 12px;min-height:40px;font-size:14px;white-space:nowrap;box-shadow:inset 0 -2px 0 transparent}
+.tab-btn:hover,.ws-tabs .btn:hover{color:var(--text);background:transparent}
+.tab-btn.active,.ws-tabs .btn-primary{background:transparent;color:var(--text);font-weight:700;
+  box-shadow:inset 0 -2px 0 var(--amber)}
+.ws-form{gap:12px 16px;margin:8px 0 12px}
+@media (min-width:1100px){.ws-form{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:641px) and (max-width:1099px){.ws-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ws-form{grid-template-columns:1fr}}
+.ws-field{font-size:12.5px;font-weight:600;color:var(--muted);gap:5px}
+.ws-field>span{min-height:18px}
+.ws-field input,.ws-field select,.ws-field textarea{background:var(--surface-2);
+  border:1px solid var(--border-strong);border-radius:var(--r-sm);padding:8px 10px;min-height:40px}
+.form-grid{gap:12px 16px}
+.form-grid label{font-size:12.5px;color:var(--muted)}
+.search-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-top:12px}
+.search-row .ws-field{flex:1 1 260px}
+.search-row .btn{flex:none}
+.ws-progress{background:var(--surface-3);height:8px}
+.ws-progress>div{background:var(--amber)}
+.bar{background:var(--surface-3);height:8px}
+.bar>i{background:var(--st-ok)} .bar>i.warn{background:var(--st-missing)} .bar>i.bad{background:var(--st-fail)}
+.modal{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-lg);padding:20px}
+.modal-back{background:rgba(3,10,17,.72)}
+.modal-error{background:var(--st-fail-bg);color:var(--st-fail);border:1px solid rgba(248,113,113,.5);border-radius:var(--r-sm)}
+.timeline li{padding:10px 0;border-bottom:1px solid var(--border);gap:12px}
+.timeline .dot{background:var(--muted2)}
+.timeline .dot.red{background:var(--st-fail)}
+.timeline .dot.yellow{background:var(--st-missing)}
+.timeline .dot.green{background:var(--st-ok)}
+.timeline .when{color:var(--muted2);font-size:12.5px}
+.kv{gap:6px 16px;font-size:13.5px}
+.kv dt{color:var(--muted2)}
+.small{font-size:12.5px}.muted{color:var(--muted)}.progress-note{font-size:12.5px;color:var(--muted2)}
+.role-toast{background:var(--surface-3);border:1px solid var(--border-strong);border-radius:var(--r-md);font-size:13.5px}
+.footer{border-top:1px solid var(--border);color:var(--muted2);font-size:12.5px}
+.reg-detail{background:transparent;border-left:3px solid var(--border-strong);padding:4px 0 4px 14px}
+
+/* ---- Việc của tôi theo vai ---- */
+.mywork-role{border:1px solid var(--border);border-left:3px solid var(--amber);background:var(--surface);
+  border-radius:var(--r-md);padding:14px 16px;margin-bottom:16px}
+.mywork-role h3{margin:0 0 4px;font-size:16px}
+.mywork-role .scope{color:var(--muted);font-size:13.5px;margin:0 0 10px;max-width:820px}
+.mywork-counts{display:flex;gap:8px;flex-wrap:wrap}
+.mywork-counts .mc{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:6px 12px;font-size:13px;color:var(--muted)}
+.mywork-counts .mc b{color:var(--text);font-size:16px;font-variant-numeric:tabular-nums}
+.mywork-counts .mc.decide{border-color:rgba(248,113,113,.5)}
+.mywork-counts .mc.decide b{color:var(--st-fail)}
+.mywork-next{margin-top:10px;font-size:14px}
+.mywork-next a{font-weight:700}
+.dec-cat{font-size:11px;font-weight:750;letter-spacing:.06em;color:var(--muted2);text-transform:uppercase}
+.dec-cat.decide{color:var(--st-fail)} .dec-cat.waiting{color:var(--st-missing)}
+
+/* ---- Present Mode: giữ cấu trúc 1 cột, giảm chrome + đỏ tràn lan ---- */
+.present-inner{max-width:1160px;padding:20px 24px 40px}
+.present-kicker{font-size:11px;letter-spacing:.1em;color:var(--amber)}
+.present-top h2{font-size:26px}
+.present-top-actions{gap:6px}
+.present-top-actions .btn{min-height:36px;padding:6px 11px;font-size:13px;background:transparent}
+.present-steps-label{font-size:12px;color:var(--muted2)}
+.present-steps-label span{min-height:32px}
+.present-dot{width:32px;height:32px;flex-basis:32px;border-color:var(--border-strong);background:var(--surface)}
+.present-dot.active{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}
+.present-dot.done{background:var(--st-ok-bg);border-color:var(--st-ok);color:var(--st-ok)}
+.present-say{border-left-color:var(--amber)}
+@media (max-width:768px){
+  .content{padding:14px 12px 8px}
+  .panel{padding:14px}
+  .view-head h2{font-size:20px}
+  .present-inner{padding:14px 12px 32px}
+  .present-top-actions{width:100%}
+  .present-top-actions .btn{flex:1 1 44%;min-height:40px}
+  .stat .num{font-size:23px}
+}
+@media print{
+  .topbar,.sidebar,.ccc-menu-btn,.storage-note{display:none!important}
+  .content{max-width:none;padding:0}
+}
+
+/* Enterprise fix vòng 2 (sau xem ảnh After): Menu chung hàng với controls
+   ở ≤900px — chrome @390 ≤20% viewport kể cả thanh module app chính. */
+@media (max-width:900px){
+  .topbar{flex-wrap:wrap;align-items:center}
+  .top-actions{display:contents}
+  .ccc-menu-btn{order:1}
+  .brand{order:1}
+  .badge-demo{order:6;flex:1 1 auto}
+  .lang-switch{order:2}
+  .role-switch{order:4;flex:1 1 150px}
+  #btnPresent{order:3}
+  #btnReset{order:5}
+  .en-scope-note{order:7;flex:1 1 100%}
+}
+@media (min-width:641px) and (max-width:900px){
+  .badge-demo{order:5;flex:0 1 auto}
+  .role-switch{flex:0 1 230px}
+}
+@media (max-width:640px){
+  .topbar{gap:6px;padding:6px 8px}
+  .ccc-menu-btn{padding:6px 10px;min-height:40px}
+  .lang-btn{padding:4px 8px;min-height:40px}
+  #btnPresent{padding:6px 10px;font-size:13.5px;min-height:40px}
+  .role-switch{order:5;flex:1 1 140px}
+  .badge-demo{order:4;flex:1 1 150px;font-size:11.5px}
+  .brand{flex:1 1 170px}
+}
+@media (max-width:640px){.badge-demo{flex:1 1 168px}.role-switch{flex:1 1 128px}}
+@media (max-width:1600px){body.ccc-standalone .creator{display:none!important}}

@@ -56,6 +56,7 @@ class CDP {
     const view = () => cdp.eval('document.getElementById("view").innerText');
     const setVal = async (id, v) => cdp.eval('document.getElementById(' + JSON.stringify(id) + ').value=' + JSON.stringify(v));
     const click = async sel => { await cdp.eval('document.querySelector(' + JSON.stringify(sel) + ').click()'); await sleep(450); };
+    const setRoleUi = async role => { await cdp.eval('var rs=document.getElementById("roleSelect"); rs.value=' + JSON.stringify(role) + '; rs.dispatchEvent(new Event("change",{bubbles:true}));'); await sleep(450); };
 
     await setSize(1440, 900);
     await cdp.send('Page.navigate', { url: 'http://127.0.0.1:' + PORT + '/apps/contractor-command-center/index.html' });
@@ -89,7 +90,8 @@ class CDP {
     check('E07', 'Bấm xác nhận readiness bị chặn thật kèm lý do khóa cứng',
       (await view()).includes('khóa cứng') && await cdp.eval('CCC.Store.get().contracts[0].stageGateState') === 'Chưa đủ điều kiện');
     await cdp.shot('ccc-1440-register-blocked.png');
-    // Nộp + kiểm tra 1 hồ sơ qua UI (DR-04-01)
+    // Nộp + kiểm tra 1 hồ sơ qua UI (DR-04-01) — QA-N3: EPC nộp, CĐT kết luận
+    await setRoleUi('EPC');
     await cdp.eval(`(function(){var r=CCC.Store.get().requirements.find(x=>x.catalogueCode==='DR-04-01');
       document.getElementById('regQ').value='DR-04-01';})()`);
     await click('[data-ws-act="reg-filter"]');
@@ -97,11 +99,14 @@ class CDP {
     await setVal('docExpiry', '2020-01-01');
     await click('#btnSubmitDoc');
     check('E08', 'Nộp hồ sơ qua UI: Đã nộp ≠ đạt', (await view()).includes('Chưa kiểm tra'));
+    await setRoleUi('A1');
     await cdp.eval('document.querySelector("[data-transition=startReview]").click()'); await sleep(450);
     await cdp.eval('document.querySelector("[data-transition=accept]").click()'); await sleep(450);
     check('E09', 'Đạt nhưng hết hạn → hết hiệu lực chặn lại', (await view()).includes('Hết hiệu lực'));
-    // Bổ sung bản mới qua UI rồi đạt còn hạn
+    // Bổ sung bản mới qua UI rồi đạt còn hạn (EPC nộp lại, A1 kết luận)
+    await setRoleUi('EPC');
     await setVal('docExpiry', '2028-12-31'); await click('#btnSubmitDoc');
+    await setRoleUi('A1');
     await cdp.eval('document.querySelector("[data-transition=startReview]").click()'); await sleep(450);
     await cdp.eval('document.querySelector("[data-transition=accept]").click()'); await sleep(450);
     check('E10', 'Bổ sung phiên bản mới + Đạt còn hạn', await cdp.eval(
@@ -117,9 +122,9 @@ class CDP {
     check('E12', 'Import commit chỉ ghi dòng hợp lệ', await cdp.eval('CCC.Store.get().contractors.some(c=>c.id==="NT-IMP-QA")') === true);
     // Tiền kiểm + bổ sung blocker G3 bằng API lõi (bulk) rồi xác nhận readiness qua UI
     const bulk = await cdp.eval(`(function(){var st=CCC.Store.get(),W=CCC.WsCore,n=0;
-      function acc(req){var r=W.submitDocument(st,{requirementId:req.id,expiryDate:'2028-12-31'});
-        var rev=/B-khu/.test(req.reviewer||'')?'B1':((String(req.reviewer||'').match(/\b(A10|A1|A2|A3|A4|A6|A7|A8|A9|B1|B2|B3|SEC|EPC)\b/)||['','A1'])[1]);
-        if(r.ok){W.transitionDocument(st,r.document.id,'startReview',{reviewer:rev});W.transitionDocument(st,r.document.id,'accept',{reviewer:rev,expiryDate:'2028-12-31'});n++;}}
+      function acc(req){var prev=st.currentRole;st.currentRole='EPC';var r=W.submitDocument(st,{requirementId:req.id,expiryDate:'2028-12-31'});st.currentRole=prev;
+        var rev=(W.checkerRolesFor(req).filter(function(x){return x!=='A1'&&x!=='A2';})[0]||'A1'); /* AUD-E01: checker cấu trúc, không regex reviewer */
+        if(r.ok){W.transitionDocument(st,r.document.id,'startReview',{reviewer:rev});W.transitionDocument(st,r.document.id,'accept',{reviewer:rev,expiryDate:'2028-12-31',externalConfirmationRef:'VB-QA-EXT-001'});n++;}}
       W.gateEvaluation(st,'${HID}','G1').blockers.forEach(b=>acc(st.requirements.find(r=>r.id===b.requirementId)));
       var pq=W.evaluatePrequalification(st,'${HID}','Đạt');
       W.gateEvaluation(st,'${HID}','G3').blockers.forEach(b=>acc(st.requirements.find(r=>r.id===b.requirementId)));
@@ -134,9 +139,9 @@ class CDP {
     check('E15', 'G4 chặn khi thiếu SWMS/hồ sơ G4', (await view()).includes('Chưa thể cho phép bắt đầu'));
     await cdp.eval(`(function(){var st=CCC.Store.get(),W=CCC.WsCore;
       W.gateEvaluation(st,'${HID}','G4').blockers.forEach(b=>{var req=st.requirements.find(r=>r.id===b.requirementId);
-        var r=W.submitDocument(st,{requirementId:req.id,expiryDate:'2028-12-31'});
-        var rev=/B-khu/.test(req.reviewer||'')?'B1':((String(req.reviewer||'').match(/\b(A10|A1|A2|A3|A4|A6|A7|A8|A9|B1|B2|B3|SEC|EPC)\b/)||['','A1'])[1]);
-        if(r.ok){W.transitionDocument(st,r.document.id,'startReview',{reviewer:rev});W.transitionDocument(st,r.document.id,'accept',{reviewer:rev,expiryDate:'2028-12-31'});}});
+        var prev=st.currentRole;st.currentRole='EPC';var r=W.submitDocument(st,{requirementId:req.id,expiryDate:'2028-12-31'});st.currentRole=prev;
+        var rev=(W.checkerRolesFor(req).filter(function(x){return x!=='A1'&&x!=='A2';})[0]||'A1'); /* AUD-E01: checker cấu trúc, không regex reviewer */
+        if(r.ok){W.transitionDocument(st,r.document.id,'startReview',{reviewer:rev});W.transitionDocument(st,r.document.id,'accept',{reviewer:rev,expiryDate:'2028-12-31',externalConfirmationRef:'VB-QA-EXT-001'});}});
       W.addOperational(st,'swms',{code:'SWMS-QA',contractId:'${HID}',title:'SWMS QA',status:'Đã phê duyệt'});
       CCC.Store.save();})()`);
     await go('ws-register?contract=' + HID);

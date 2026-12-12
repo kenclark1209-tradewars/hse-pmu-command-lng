@@ -17,17 +17,21 @@ function check(group, name, cond, detail) {
   console.log((cond ? 'PASS' : 'FAIL') + ' [' + group + '] ' + name + (detail ? ' — ' + detail : ''));
 }
 function reviewerFor(req) {
-  const text = String(req.reviewer || 'A6');
-  if (/B-khu vực|B-trưởng khu/.test(text)) return 'B1';
-  const m = text.match(/\b(A10|A1|A2|A3|A4|A6|A7|A8|A9|B1|B2|B3|SEC|EPC)\b/);
-  return m ? m[1] : 'A1';
+  /* AUD-E01/E16 (11/12): helper cũ suy checker bằng regex chuỗi reviewer tự
+     do — chính là lỗi thẩm quyền đã sửa (EPC/A10/SEC tự kết luận được).
+     Nay lấy checker chuyên môn đầu tiên từ CHECKER_ROLES cấu trúc. */
+  const roles = W.checkerRolesFor(req);
+  return roles.find(r => r !== 'A1' && r !== 'A2') || 'A1';
 }
 function acceptReq(st, req) {
+  /* QA-N3 vòng 2: EPC nộp thật, CĐT kết luận (A1 nộp + ghi-thay checker bị chặn). */
+  const prevRole = st.currentRole; st.currentRole = 'EPC';
   const r = W.submitDocument(st, { requirementId: req.id, expiryDate: '2028-12-31' });
+  st.currentRole = prevRole;
   if (!r.ok) return r;
   const rev = reviewerFor(req);
   W.transitionDocument(st, r.document.id, 'startReview', { reviewer: rev });
-  return W.transitionDocument(st, r.document.id, 'accept', { reviewer: rev, expiryDate: '2028-12-31' });
+  return W.transitionDocument(st, r.document.id, 'accept', { reviewer: rev, expiryDate: '2028-12-31', externalConfirmationRef: 'VB-QA-EXT-001' });
 }
 (async function () {
   // (a) Trống + KPI N/A + catalogue chính thức
@@ -76,15 +80,15 @@ function acceptReq(st, req) {
   const conf0 = W.confirmReadiness(st, 'HD-QA1', { actor: 'A1', conditional: true, conditionalPlan: 'x', conditionalScope: 'Z1', conditionalDeadline: '2027-01-15' });
   check('c', 'Khóa cứng R1/R3/R6/R7/R12: không đạt có điều kiện', conf0.ok === false && /khóa cứng/.test(conf0.error));
   const hsse = st.requirements.find(r => r.contractId === 'HD-QA1' && r.catalogueCode === 'DR-04-01');
-  const sub = W.submitDocument(st, { requirementId: hsse.id, fileName: 'hsse-plan.pdf' });
+  st.currentRole='EPC'; const sub = W.submitDocument(st, { requirementId: hsse.id, fileName: 'hsse-plan.pdf' }); st.currentRole='A1';
   check('c', 'Đã nộp ≠ đạt (tải file chưa kiểm tra)', sub.ok
     && W.requirementStatus(st, hsse).satisfied !== true
     && W.gateEvaluation(st, 'HD-QA1', 'G3').blockers.some(b => b.code === 'DR-04-01'));
   check('c', 'Yêu cầu bổ sung phải có nhận xét',
     W.transitionDocument(st, sub.document.id, 'requestRevision', {}).ok === false);
   W.transitionDocument(st, sub.document.id, 'startReview', { reviewer: 'A6' });
-  W.transitionDocument(st, sub.document.id, 'requestRevision', { comment: 'Thiếu phụ lục ứng cứu' });
-  const sub2 = W.submitDocument(st, { requirementId: hsse.id, fileName: 'hsse-plan-v2.pdf' });
+  W.transitionDocument(st, sub.document.id, 'requestRevision', { reviewer: 'A6', comment: 'Thiếu phụ lục ứng cứu' }); // AUD-E01: yêu cầu bổ sung là kết luận checker, phải khai reviewer có thẩm quyền
+  st.currentRole='EPC'; const sub2 = W.submitDocument(st, { requirementId: hsse.id, fileName: 'hsse-plan-v2.pdf' }); st.currentRole='A1';
   check('c', 'Nộp lại tạo phiên bản mới, bản cũ giữ nguyên lịch sử',
     sub2.ok && sub2.document.version === 2 && sub.document.status === 'Yêu cầu bổ sung/sửa đổi'
     && sub.document.history.length >= 3);
@@ -92,7 +96,7 @@ function acceptReq(st, req) {
   W.transitionDocument(st, sub2.document.id, 'accept', { reviewer: 'A6', expiryDate: '2020-01-01' });
   check('c', 'Hồ sơ Đạt nhưng hết hạn → expired, chặn lại',
     W.requirementStatus(st, hsse).state === 'expired');
-  const sub3 = W.submitDocument(st, { requirementId: hsse.id });
+  st.currentRole='EPC'; const sub3 = W.submitDocument(st, { requirementId: hsse.id }); st.currentRole='A1';
   W.transitionDocument(st, sub3.document.id, 'startReview', { reviewer: 'A6' });
   W.transitionDocument(st, sub3.document.id, 'accept', { reviewer: 'A6', expiryDate: '2028-12-31' });
   check('c', 'Nộp lại + Đạt còn hạn → satisfied', W.requirementStatus(st, hsse).satisfied === true);
@@ -288,13 +292,13 @@ function acceptReq(st, req) {
   const rq = rt.requirements.filter(r => r.contractId === 'HD-INJ')[0];
   check('g', 'F7 ngày không tồn tại 2026-02-31 bị chặn khi nộp',
     W.submitDocument(rt, { requirementId: rq.id, expiryDate: '2026-02-31' }).ok === false);
-  const dOk = W.submitDocument(rt, { requirementId: rq.id });
+  rt.currentRole='EPC'; const dOk = W.submitDocument(rt, { requirementId: rq.id }); rt.currentRole='A1';
   check('g', 'F4 accept không reviewer / không expiry bị chặn',
     W.transitionDocument(rt, dOk.document.id, 'accept', { expiryDate: '2028-01-01' }).ok === false
     && W.transitionDocument(rt, dOk.document.id, 'accept', { reviewer: 'A6' }).ok === false
     && dOk.document.status === 'Đã nộp');
   W.transitionDocument(rt, dOk.document.id, 'startReview', { reviewer: 'A6' });
-  const accNoExp = W.transitionDocument(rt, dOk.document.id, 'accept', { reviewer: 'A6', noExpiryConfirmed: true });
+  const accNoExp = W.transitionDocument(rt, dOk.document.id, 'accept', { reviewer: 'A6', noExpiryConfirmed: true, externalConfirmationRef: 'VB-QA-EXT-001' }); // AUD-E16: rq là DR-01-01 cần xác nhận IPMT/Legal ngoài hệ thống
   check('g', 'F4 qua xem xét + xác nhận không thời hạn có ghi nhận người xác nhận',
     accNoExp.ok && dOk.document.noExpiryConfirmed === true && dOk.document.noExpiryConfirmedBy === 'A6'
     && W.requirementStatus(rt, rq).satisfied === true);

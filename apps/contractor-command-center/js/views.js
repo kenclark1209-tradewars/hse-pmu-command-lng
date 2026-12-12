@@ -162,15 +162,20 @@
     var d = new Date(v);
     return !isNaN(d) && d < now();
   }
+  /* Một bộ màu trạng thái duy nhất (đồng bộ ws-views chipState/stageChip):
+     Đạt=st-ok · Thiếu=st-missing · Không đạt=st-fail · Chưa hiệu lực=st-notyet
+     · Hết hạn=st-expired · Sắp hết hạn=st-expiring. Thứ tự kiểm tra quan trọng:
+     "sắp hết hạn/chưa hiệu lực" phải xét trước "đạt/hiệu lực". */
   function chip(status) {
     var s = norm(status);
-    var cls = 'grey', label = status || '—';
-    if (/mat hieu luc|het hieu luc|het han|qua han|tam dinh chi|tam dung|tu choi|chua du|chua dat|khong dat|dang dung|cho go|khong duoc xet|nguy hiem|major|nghi[em]m trong/.test(s)) cls = 'red';
-    else if (/dat co dieu kien|suy giam/.test(s)) cls = 'yellow';
-    else if (/dat|hieu luc|da dong|^dong$|hoan thanh|du dieu kien|da phe duyet|da cap|da go|tot/.test(s) && !/chua|cho |dang |mo\b|het/.test(s)) cls = 'green';
-    else if (/cho |dang khac phuc|dang dieu tra|mo\b|dang danh gia/.test(s)) cls = 'yellow';
-    else if (/dang thuc hien|dang huy dong|dang thi cong|da trao thau/.test(s)) cls = 'blue';
-    else if (/suy giam|can chu y/.test(s)) cls = 'yellow';
+    var cls = 'st-neutral', label = status || '—';
+    if (/sap het han|sap het hieu luc/.test(s)) cls = 'st-expiring';
+    else if (/chua toi.*hieu luc|chua hieu luc|chua toi ngay/.test(s)) cls = 'st-notyet';
+    else if (/het hieu luc|het han/.test(s)) cls = 'st-expired';
+    else if (/mat hieu luc|khong dat|tu choi|tam dinh chi|tam dung|dang dung|cho go|khong duoc xet|nguy hiem|major|nghiem trong|qua han/.test(s)) cls = 'st-fail';
+    else if (/thieu|chua du|chua dat|yeu cau bo sung|bo sung\/sua doi|suy giam|can chu y|dat co dieu kien/.test(s)) cls = 'st-missing';
+    else if (/^dat|dat yeu cau|du dieu kien|da dong|^dong$|hoan thanh|da phe duyet|da cap|da go|^tot|con hieu luc|dang hieu luc/.test(s) && !/chua|cho |dang |mo\b/.test(s)) cls = 'st-ok';
+    else if (/cho |dang khac phuc|dang dieu tra|mo\b|dang danh gia|dang thuc hien|dang huy dong|dang thi cong|da trao thau/.test(s)) cls = 'st-notyet';
     return '<span class="chip ' + cls + '">' + esc(label) + '</span>';
   }
   // UX-003: thẻ KPI bấm drill-down được khi có href.
@@ -507,36 +512,139 @@
 
     /* ---- Quyết định: sắp xếp theo độ nghiêm trọng (AUD-010) ---- */
     var decisions = [];
-    function pushDec(sev, rank, title, meta, link) { decisions.push({ sev: sev, rank: rank, title: title, meta: meta, link: link }); }
+    function pushDec(sev, rank, title, meta, link, kind, zone) { decisions.push({ sev: sev, rank: rank, title: title, meta: meta, link: link, kind: kind || '', zone: zone || '' }); }
     arr('stopWorks').filter(isStopWorkOpen).forEach(function (s) {
-      pushDec('red', 1, 'Stop Work đang dừng: ' + (s.reason || s.id), (s.contractor || '') + ' · ' + (s.zone || '') + ' · do ' + (s.issuedBy || '') + ' · ' + dstr(s.issuedAt), '#/remediation?sw=' + encodeURIComponent(s.id));
+      pushDec('red', 1, 'Stop Work đang dừng: ' + (s.reason || s.id), (s.contractor || '') + ' · ' + (s.zone || '') + ' · do ' + (s.issuedBy || '') + ' · ' + dstr(s.issuedAt), '#/remediation?sw=' + encodeURIComponent(s.id), 'stopwork', s.zone);
     });
     (d.ccIneffective || []).forEach(function (c) {
-      pushDec('red', 2, 'Kiểm soát trọng yếu MẤT HIỆU LỰC: ' + (c.name || c.id), (c.contractor || '') + ' · ' + (c.zone || '') + ' · xác minh lần cuối ' + dstr(c.lastVerified || c.verifiedAt), '#/field?cc=' + encodeURIComponent(c.id));
+      pushDec('red', 2, 'Kiểm soát trọng yếu MẤT HIỆU LỰC: ' + (c.name || c.id), (c.contractor || '') + ' · ' + (c.zone || '') + ' · xác minh lần cuối ' + dstr(c.lastVerified || c.verifiedAt), '#/field?cc=' + encodeURIComponent(c.id), 'cc', c.zone);
     });
     (d.ncrOverdue || []).filter(function (n) { return /major/i.test(String(n.level || '')); }).forEach(function (n) {
-      pushDec('red', 3, 'NCR quá hạn MAJOR: ' + (n.title || n.id), (n.contractor || '') + ' · hạn ' + dstr(n.dueDate), '#/remediation?ncr=' + encodeURIComponent(n.id));
+      pushDec('red', 3, 'NCR quá hạn MAJOR: ' + (n.title || n.id), (n.contractor || '') + ' · hạn ' + dstr(n.dueDate), '#/remediation?ncr=' + encodeURIComponent(n.id), 'ncrMajor', n.zone);
     });
     (d.ptwOverdue || []).forEach(function (p) {
-      pushDec('red', 4, 'PTW quá hạn: ' + (p.id || ''), (p.contractor || '') + ' · ' + (p.zone || '') + ' · ' + (p.type || '') + ' · hết hạn ' + dstr(p.expiry || p.expiryDate), '#/field?ptw=' + encodeURIComponent(p.id));
+      pushDec('red', 4, 'PTW quá hạn: ' + (p.id || ''), (p.contractor || '') + ' · ' + (p.zone || '') + ' · ' + (p.type || '') + ' · hết hạn ' + dstr(p.expiry || p.expiryDate), '#/field?ptw=' + encodeURIComponent(p.id), 'ptw', p.zone);
     });
     (d.ncrOverdue || []).filter(function (n) { return !/major/i.test(String(n.level || '')); }).forEach(function (n) {
-      pushDec('red', 5, 'NCR quá hạn: ' + (n.title || n.id), (n.contractor || '') + ' · hạn ' + dstr(n.dueDate), '#/remediation?ncr=' + encodeURIComponent(n.id));
+      pushDec('red', 5, 'NCR quá hạn: ' + (n.title || n.id), (n.contractor || '') + ' · hạn ' + dstr(n.dueDate), '#/remediation?ncr=' + encodeURIComponent(n.id), 'ncr', n.zone);
     });
     (d.ccDegraded || []).forEach(function (c) {
-      pushDec('yellow', 6, 'Kiểm soát SUY GIẢM (không làm ngoại lệ cho điều kiện an toàn bắt buộc): ' + (c.name || c.id), (c.contractor || '') + ' · ' + (c.zone || ''), '#/field?cc=' + encodeURIComponent(c.id));
+      pushDec('yellow', 6, 'Kiểm soát SUY GIẢM (không làm ngoại lệ cho điều kiện an toàn bắt buộc): ' + (c.name || c.id), (c.contractor || '') + ' · ' + (c.zone || ''), '#/field?cc=' + encodeURIComponent(c.id), 'ccDegraded', c.zone);
     });
     arr('contracts').filter(function (c) { return /chua du|tu choi/i.test(norm(effStage(c))); }).forEach(function (c) {
-      pushDec('yellow', 7, 'Hợp đồng chưa đủ điều kiện Stage-Gate: ' + c.id, contractorName(c.contractorId) + ' · ' + effStage(c), '#/readiness?c=' + encodeURIComponent(c.id));
+      pushDec('yellow', 7, 'Hợp đồng chưa đủ điều kiện Stage-Gate: ' + c.id, contractorName(c.contractorId) + ' · ' + effStage(c), '#/readiness?c=' + encodeURIComponent(c.id), 'stage', c.zone);
     });
     arr('incidents').filter(isOpen).forEach(function (i) {
-      pushDec('yellow', 8, 'Sự cố đang xử lý (' + (i.type || '') + '): ' + (i.description || i.id), (i.contractor || '') + ' · ' + dstr(i.date), '#/remediation?inc=' + encodeURIComponent(i.id));
+      pushDec('yellow', 8, 'Sự cố đang xử lý (' + (i.type || '') + '): ' + (i.description || i.id), (i.contractor || '') + ' · ' + dstr(i.date), '#/remediation?inc=' + encodeURIComponent(i.id), 'incident', i.zone);
     });
     decisions.sort(function (a, b) { return a.rank - b.rank || (a.sev === 'red' ? -1 : 1); });
-    var urgent = decisions.filter(function (x) { return x.sev === 'red'; });
-    var queued = decisions.filter(function (x) { return x.sev !== 'red'; });
+    /* AUD-E15 — Việc của tôi lọc theo vai bằng myWorkQueue(st, role) của
+       ws-core (một nguồn thẩm quyền với ACTION_ROLES/CHECKER_ROLES):
+       decide = vai này quyết/kết luận được, waiting = việc của vai này đang
+       chờ phía khác, monitor = ngoài thẩm quyền, chỉ theo dõi.
+       Danh sách severity toàn dự án (PTW/Stage-Gate/sự cố…) giữ ở fold tham
+       chiếu bên dưới, không trộn vào hàng đợi quyết định của vai. */
+    var queue = { decide: [], waiting: [], monitor: [] };
+    try {
+      if (window.CCC && CCC.WsCore && CCC.WsCore.myWorkQueue)
+        queue = CCC.WsCore.myWorkQueue(st, role, nowD) || queue;
+    } catch (e) { /* giữ hàng đợi trống, panel toàn dự án vẫn hiển thị */ }
+    function qLink(x) {
+      var id = encodeURIComponent(x.id || '');
+      if (x.kind === 'stop-work' || x.kind === 'stop-work-safe-state') return '#/remediation?sw=' + id;
+      if (x.kind === 'critical-control') return '#/field?cc=' + id;
+      if (x.kind === 'ncr') return '#/remediation?ncr=' + id;
+      if (x.kind === 'document-review' || x.kind === 'document-revision')
+        return '#/ws-register' + (x.contractId ? '?contract=' + encodeURIComponent(x.contractId) : '');
+      if (x.kind === 'do-not-use') return '#/evaluation';
+      return '#/remediation';
+    }
+    function qItem(x, cat) {
+      return { sev: x.severity === 'red' ? 'red' : 'yellow', cat: cat, title: x.title,
+        link: qLink(x), meta: [x.action, x.contractId ? 'Hợp đồng ' + x.contractId : '',
+          x.dueDate ? 'Hạn ' + dstr(x.dueDate) : '',
+          x.roles && x.roles.length ? 'Thẩm quyền: ' + x.roles.join('/') : '']
+          .filter(Boolean).join(' · ') };
+    }
+    var qDecide = (queue.decide || []).map(function (x) { return qItem(x, 'decide'); });
+    var qWaiting = (queue.waiting || []).map(function (x) { return qItem(x, 'waiting'); });
+    var informed = (queue.monitor || []).map(function (x) { return qItem(x, 'informed'); });
+    var mine = qDecide.concat(qWaiting);
+    var decideN = qDecide.length, waitingN = qWaiting.length;
+    var urgent = qDecide.filter(function (x) { return x.sev === 'red'; });
+    var queued = qWaiting;
     var showAll = UI.showAllDecisions;
-    var decList = urgent.concat(showAll ? queued : queued.slice(0, 6));
+    var decList = showAll ? mine : mine.slice(0, 8);
+    var roleScope = {
+      A1: 'Quyết gỡ Stop Work, đóng NCR Major, xác minh CAPA, kết luận hồ sơ (leo thang mọi mục).',
+      A2: 'Phó Trưởng ban: xác nhận trạng thái an toàn Stop Work, khôi phục kiểm soát trọng yếu, kết luận hồ sơ (leo thang).',
+      A3: 'Kết luận hồ sơ an toàn quy trình được giao (CHECKER_ROLES); chưa có workflow PSSR/MOC riêng (AUD-E08).',
+      A4: 'Xác minh/khôi phục kiểm soát trọng yếu, kết luận hồ sơ CoW/SIMOPS được giao; không cấp PTW thay EPC.',
+      A6: 'Xác minh CAPA/NCR độc lập, kết luận hồ sơ assurance/tiền kiểm được giao; đề xuất Do Not Use.',
+      A7: 'Kết luận hồ sơ môi trường được giao; mục khác là thông tin theo dõi.',
+      A8: 'Kết luận hồ sơ ứng cứu/y tế được giao; mục khác là thông tin theo dõi.',
+      A9: 'Kết luận hồ sơ đào tạo/năng lực được giao; chưa có ma trận năng lực vận hành riêng (AUD-E27).',
+      A10: 'Chỉ kết luận mục thuần hành chính được chỉ định; còn lại là ghi nhận/lưu hồ sơ, báo cáo, Backup.',
+      B1: 'Trưởng khu LNG: xác nhận an toàn Stop Work, khôi phục kiểm soát trọng yếu, kết luận hồ sơ hiện trường được giao.',
+      B2: 'Trưởng khu Nhà máy điện: xác nhận an toàn Stop Work, khôi phục kiểm soát trọng yếu, kết luận hồ sơ hiện trường được giao.',
+      B3: 'Trưởng khu Biển: xác nhận an toàn Stop Work, khôi phục kiểm soát trọng yếu, kết luận hồ sơ hiện trường được giao.',
+      SEC: 'Kết luận hồ sơ an ninh/ra vào được giao đích danh; chưa có workflow thẻ ra vào/sự cố an ninh riêng (AUD-E11).',
+      EPC: 'Phía nhà thầu: khắc phục CAPA, bổ sung hồ sơ bị yêu cầu sửa; việc đã nộp chờ CĐT kết luận nằm ở nhóm đang chờ.',
+      'contract-authority': 'Cấp hợp đồng: quyết định Do Not Use/chế tài; không xử lý tác nghiệp hiện trường.',
+      'GĐDA': 'Giám đốc Dự án: quyết định Do Not Use/chế tài; hàng đợi tác nghiệp thuộc Ban HSSE.',
+      GUEST: 'Khách xem — chỉ đọc. Mọi mục đều ở dạng theo dõi; đổi vai mô phỏng để diễn thẩm quyền.'
+    }[role] || '';
+    var nextMine = mine.length ? mine[0] : null;
+    var rolePanel = '<section class="mywork-role" aria-label="Hàng đợi theo vai mô phỏng">'
+      + '<h3>Hàng đợi của vai ' + esc(roleLabel(role)) + '</h3>'
+      + '<p class="scope">' + esc(roleScope) + ' Lọc bằng myWorkQueue của ws-core — vai trò là mô phỏng thẩm quyền, không phải phân quyền thật.</p>'
+      + '<div class="mywork-counts">'
+      + '<span class="mc decide"><b>' + decideN + '</b> tôi quyết / kết luận</span>'
+      + '<span class="mc"><b>' + waitingN + '</b> đang chờ phía khác</span>'
+      + '<span class="mc"><b>' + informed.length + '</b> theo dõi (ngoài thẩm quyền)</span></div>'
+      + (nextMine
+        ? '<p class="mywork-next">Việc tiếp theo: <a href="' + nextMine.link + '">' + esc(nextMine.title) + '</a></p>'
+        : '<p class="mywork-next">Không còn việc thuộc thẩm quyền vai này. '
+          + (decisions.length ? 'Tình hình toàn dự án nằm ở phần tham chiếu bên dưới.' : 'Bắt đầu từ <a href="#/ws-home">Workspace</a> — đăng ký nhà thầu và nhập dữ liệu thật.') + '</p>')
+      + '</section>'
+      + authorityMatrixHtml();
+    /* Authority Matrix sinh từ chính export của ws-core (ACTION_ROLES/
+       OPS_ROLES/CHECKER_ROLES/EXTERNAL_CONFIRMATION) — cùng nguồn code,
+       không chép tay danh sách vai. */
+    function authorityMatrixHtml() {
+      var Wc = (window.CCC && CCC.WsCore) || null;
+      if (!Wc || !Wc.ACTION_ROLES) return '';
+      var labels = { 'contractor.create': 'Tạo nhà thầu', 'contractor.update': 'Sửa nhà thầu',
+        'contractor.archive': 'Lưu trữ nhà thầu', 'package.create': 'Tạo gói thầu',
+        'contract.create': 'Tạo hợp đồng', 'contract.addendum': 'Thêm phụ lục',
+        'relationship.declare': 'Khai báo nhà thầu phụ', 'participation.create': 'Đăng ký dự thầu',
+        'requirement.toggle': 'Bật/tắt yêu cầu hồ sơ', 'requirement.custom': 'Thêm yêu cầu riêng',
+        'document.submit': 'Nộp hồ sơ', 'attachment.register': 'Đính kèm bằng chứng',
+        'workplan.create': 'Lập kế hoạch công việc', 'simops.create': 'Tạo kịch bản SIMOPS',
+        'import.commit': 'Ghi nhập hàng loạt', 'workspace.admin': 'Quản trị workspace/thiết lập dự án' };
+      var actionRows = Object.keys(Wc.ACTION_ROLES).map(function (k) {
+        return '<tr><td>' + esc(labels[k] || k) + '<br><span class="muted small mono">' + esc(k) + '</span></td>'
+          + '<td>' + esc(Wc.ACTION_ROLES[k].join(' · ')) + '</td></tr>';
+      }).join('');
+      var opsRows = Object.keys(Wc.OPS_ROLES || {}).map(function (k) {
+        var o = Wc.OPS_ROLES[k];
+        var fmt = function (a) { return a && a.length ? a.join(' · ') : '— (mặc định chặn)'; };
+        return '<tr><td class="mono">' + esc(k) + '</td><td>' + esc(fmt(o.create)) + '</td><td>'
+          + esc(fmt(o.update)) + '</td><td>' + esc(fmt(o.remove)) + '</td></tr>';
+      }).join('');
+      var ext = Wc.EXTERNAL_CONFIRMATION || {};
+      var extList = Object.keys(ext).map(function (c) { return c + ' (' + ext[c] + ')'; }).join(' · ');
+      return '<details class="fold-panel"><summary>Ma trận thẩm quyền — sinh từ ACTION_ROLES / OPS_ROLES / CHECKER_ROLES (cùng nguồn code)</summary>'
+        + '<div class="fold-body"><p class="progress-note">Mặc định chặn (deny-by-default): thao tác chưa khai vai thì không ai thực hiện được. '
+        + 'Kết luận hồ sơ theo CHECKER_ROLES từng mã catalogue (127 mục) + A1/A2 leo thang; EPC không bao giờ là checker phía CĐT; '
+        + 'A10 chỉ kết luận mục thuần hành chính được chỉ định; SEC chỉ mảng an ninh được giao.</p>'
+        + '<div class="two-col"><div class="table-wrap"><table><thead><tr><th>Hành động</th><th>Vai được phép</th></tr></thead><tbody>'
+        + actionRows + '</tbody></table></div>'
+        + '<div class="table-wrap"><table><thead><tr><th>Phân hệ vận hành</th><th>Tạo</th><th>Sửa</th><th>Xoá</th></tr></thead><tbody>'
+        + opsRows + '</tbody></table></div></div>'
+        + '<p class="progress-note"><b>' + Object.keys(ext).length + ' mục cần xác nhận ngoài hệ vai</b> (kết luận Đạt phải kèm mã văn bản externalConfirmationRef): '
+        + esc(extList) + '.</p></div></details>';
+    }
 
     /* ---- Lịch kiểm chứng sắp tới (AUD-008: isVerifDone dùng chung) ---- */
     var upcoming = [];
@@ -552,8 +660,10 @@
     });
     var upcomingAll = upcoming.filter(function (u) { return u.date; })
       .sort(function (a, b) { return new Date(a.date) - new Date(b.date); });
-    var upcomingOver = upcomingAll.filter(function (u) { return u.sev === 'red'; }).slice(0, 5);
-    var upcomingNext = upcomingAll.filter(function (u) { return u.sev !== 'red'; }).slice(0, 5);
+    var upcomingMine = upcomingAll;
+    var upcomingOtherN = 0;
+    var upcomingOver = upcomingMine.filter(function (u) { return u.sev === 'red'; }).slice(0, 5);
+    var upcomingNext = upcomingMine.filter(function (u) { return u.sev !== 'red'; }).slice(0, 5);
     upcoming = upcomingOver.concat(upcomingNext);
 
     /* ---- Dashboard 30 giây (Giai đoạn 3): 7 câu hỏi ---- */
@@ -574,21 +684,21 @@
       if (sim.field.loadPct != null && sim.field.loadPct > 100) overloaded.push('Nhóm hiện trường B1/B2/B3 (' + fmtVi(sim.field.loadPct) + '%)');
       if (sim.a10.loadPct != null && sim.a10.loadPct > 100) overloaded.push('A10 (' + fmtVi(sim.a10.loadPct) + '%)');
     }
-    var nextAction = urgent.length ? urgent[0].title : (queued.length ? queued[0].title : 'Không còn việc gấp — rà soát lịch kiểm chứng sắp tới.');
+    var nextAction = nextMine ? nextMine.title : 'Không còn việc thuộc thẩm quyền vai ' + roleLabel(role) + ' — rà soát lịch kiểm chứng và mục theo dõi.';
     var epc02Risk = arr('stopWorks').some(function (x) { return isStopWorkOpen(x) && x.contractId === 'HĐ-EPC-02-2026'; });
     var q7 =  '<div class="panel q7-panel"><h3>Bảng điều hành 30 giây — 7 câu hỏi của Trưởng ban (' + (isWs() ? 'dữ liệu workspace · ' : 'thời điểm mô phỏng ') + esc(dstr(nowD)) + ')</h3>'
       + '<div class="table-wrap"><table class="q7-table"><tbody>'
-      + '<tr><td><b>1. Trạng thái dự án?</b></td><td>' + (d.alerts && d.alerts.length ? '<span class="chip red">' + d.alerts.length + ' cảnh báo cần xử lý</span> ' : '<span class="chip green">Trong ngưỡng</span> ') + 'TRIR ' + fmtVi(d.trir) + ' · PTW quá hạn ' + (d.ptwOverdue ? d.ptwOverdue.length : 0) + '/' + d.ptwOpen + ' · kiểm soát trọng yếu mất hiệu lực ' + (d.ccIneffective || []).length + ' · Stop Work đang dừng ' + d.stopWorksActive + '</td></tr>'
+      + '<tr><td><b>1. Trạng thái dự án?</b></td><td>' + (d.alerts && d.alerts.length ? '<span class="chip st-fail">' + d.alerts.length + ' cảnh báo cần xử lý</span> ' : '<span class="chip st-ok">Trong ngưỡng</span> ') + 'TRIR ' + fmtVi(d.trir) + ' · PTW quá hạn ' + (d.ptwOverdue ? d.ptwOverdue.length : 0) + '/' + d.ptwOpen + ' · kiểm soát trọng yếu mất hiệu lực ' + (d.ccIneffective || []).length + ' · Stop Work đang dừng ' + d.stopWorksActive + '</td></tr>'
       + '<tr><td><b>2. Nhà thầu nào vấn đề nghiêm trọng nhất?</b></td><td>'
       + (worst ? 'Điểm kỳ thấp nhất: <a href="#/evaluation?c=' + encodeURIComponent(worst.id) + '">' + esc(worst.id) + ' (' + esc(contractorName(worst.contractorId)) + ')</a> — ' + fmtVi(worstScore) + ' điểm, hạng ' + esc((scorecardFor(worst.id).performanceRating || {}).grade || '—') + '. '
         + (epc02Risk ? 'Rủi ro vận hành trọng yếu nhất hiện tại: <a href="#/evaluation?c=' + encodeURIComponent('HĐ-EPC-02-2026') + '">HĐ-EPC-02-2026</a> — CC-07 mất hiệu lực + SW-014 đang dừng ở Z2.' : '')
         : 'Chưa có hợp đồng nào có hạng để so sánh') + '</td></tr>'
       + '<tr><td><b>3. Khu vực nào rủi ro trọng yếu?</b></td><td>' + (zoneRisk ? '<b>' + esc(zoneRisk) + '</b> — ' + zoneRiskN + ' mục mở (nhiều nhất dự án). Bấm sơ đồ khu vực bên dưới để xem chi tiết.' : '—') + '</td></tr>'
       + '<tr><td><b>4. Công việc nào đang bị dừng?</b></td><td>' + (d.stopWorksActive ? arr('stopWorks').filter(isStopWorkOpen).map(function (s) { return '<a href="#/remediation?sw=' + encodeURIComponent(s.id) + '">' + esc(s.id) + '</a> (' + esc(s.zone || '') + ' — ' + esc(s.reason || '') + ')'; }).join('<br>') : 'Không có lệnh Stop Work chính thức đang mở. Lưu ý: hàn cắt ở Z3 vẫn phải dừng theo phạm vi CC-10 mất hiệu lực (không phải lệnh Stop Work chính thức).') + '</td></tr>'
-      + '<tr><td><b>5. Việc gì cần tôi quyết định?</b></td><td><b>' + urgent.length + ' việc gấp</b> + ' + queued.length + ' việc xếp hàng đợi. Ba việc đầu: '
-      + urgent.slice(0, 3).map(function (x, i) { return (i + 1) + ') <a href="' + x.link + '">' + esc(x.title) + '</a>'; }).join(' · ')
-      + ' — danh sách đầy đủ ở mục "Việc cần quyết định" bên dưới.</td></tr>'
-      + '<tr><td><b>6. Nhân sự nào quá tải?</b></td><td>' + (overloaded.length ? '<span class="chip red">' + esc(overloaded.join(' · ')) + '</span>' : 'Chưa ai quá tải, nhưng hiện trường đã sát trần ' + fmtVi(sim ? sim.field.loadPct : null, 0) + '% (90,25/96 giờ), A10 ' + fmtVi(sim ? sim.a10.loadPct : null) + '% — một người nghỉ là vỡ (xem mô phỏng khối lượng).') + '</td></tr>'
+      + '<tr><td><b>5. Việc gì cần vai ' + esc(roleLabel(role)) + ' quyết định?</b></td><td><b>' + decideN + ' việc quyết/kết luận</b> + ' + waitingN + ' việc đang chờ phía khác (myWorkQueue). Ba việc đầu: '
+      + mine.slice(0, 3).map(function (x, i) { return (i + 1) + ') <a href="' + x.link + '">' + esc(x.title) + '</a>'; }).join(' · ')
+      + ' — danh sách đầy đủ ở mục "Việc của vai" bên dưới.</td></tr>'
+      + '<tr><td><b>6. Nhân sự nào quá tải?</b></td><td>' + (overloaded.length ? '<span class="chip st-fail">' + esc(overloaded.join(' · ')) + '</span>' : 'Chưa ai quá tải, nhưng hiện trường đã sát trần ' + fmtVi(sim ? sim.field.loadPct : null, 0) + '% (90,25/96 giờ), A10 ' + fmtVi(sim ? sim.a10.loadPct : null) + '% — một người nghỉ là vỡ (xem mô phỏng khối lượng).') + '</td></tr>'
       + '<tr><td><b>7. Biện pháp xử lý tiếp theo?</b></td><td>' + esc(nextAction) + '</td></tr>'
       + '</tbody></table></div></div>';
 
@@ -685,11 +795,12 @@
         + '<td><button type="button" class="btn btn-sm btn-amber" data-assign="' + esc(t.id) + '">Giao</button></td></tr>';
     }).join('');
 
-    var html = head('Việc của tôi — Dashboard Trưởng ban',
-      'Vai trò đang mô phỏng: ' + roleLabel(role) + ' · ' + t('common.simTag') + ' Bảng 30 giây trước, chi tiết bên dưới.',
+    var html = head('Việc của tôi',
+      'Vào để quyết định việc thuộc thẩm quyền vai đang mô phỏng (' + roleLabel(role) + '). ' + t('common.simTag'),
       '')
+      + rolePanel
       + q7
-      + ((d.alerts && d.alerts.length) ? '<details class="alerts-fold"><summary><span class="chip red">' + d.alerts.length + ' cảnh báo cần xử lý</span> — bấm để xem chi tiết</summary><div class="callout red"><p>'
+      + ((d.alerts && d.alerts.length) ? '<details class="alerts-fold"><summary><span class="chip st-fail">' + d.alerts.length + ' cảnh báo cần xử lý</span> — bấm để xem chi tiết</summary><div class="callout red"><p>'
         + d.alerts.map(function (a) { return esc(a.message || a.code); }).join('<br>') + '</p></div></details>' : '')
       + '<div class="grid g5">'
       + stat(d.totalContractors, 'Nhà thầu pháp nhân', d.totalContracts + ' hợp đồng', '', '#/contractors')
@@ -699,16 +810,24 @@
       + stat((d.ccIneffective || []).length, 'Kiểm soát trọng yếu mất hiệu lực', (d.ccDegraded || []).length + ' suy giảm', (d.ccIneffective || []).length ? 'alert' : 'good', '#/field')
       + '</div>'
       + zonePanel
-      + panel('Việc cần quyết định (' + decisions.length + ' — ' + urgent.length + ' gấp, ' + queued.length + ' xếp hàng đợi)', decisions.length
+      + panel('Việc của vai ' + roleLabel(role) + ' (' + mine.length + ' — ' + decideN + ' quyết/kết luận, ' + waitingN + ' đang chờ phía khác)', mine.length
         ? '<ul class="timeline">' + decList.map(function (x, i) {
-            return '<li><span class="dot ' + x.sev + '"></span><div>' + (i < 3 ? '<b>' : '') + '<a class="dec-link" href="' + x.link + '">' + esc(x.title) + '</a>' + (i < 3 ? '</b>' : '') + '<div class="muted small">' + esc(x.meta) + '</div></div></li>';
+            return '<li><span class="dot ' + x.sev + '"></span><div><span class="dec-cat ' + x.cat + '">' + (x.cat === 'decide' ? 'Tôi quyết / kết luận' : 'Đang chờ phía khác') + '</span><br>' + (i < 3 ? '<b>' : '') + '<a class="dec-link" href="' + x.link + '">' + esc(x.title) + '</a>' + (i < 3 ? '</b>' : '') + '<div class="muted small">' + esc(x.meta) + '</div></div></li>';
           }).join('') + '</ul>'
-          + (queued.length > 6 ? '<div style="margin-top:10px"><button type="button" class="btn btn-sm" id="btnMoreDecisions">' + (showAll ? 'Thu gọn (chỉ hiện 6 việc xếp hàng đợi đầu)' : 'Xem thêm (' + (queued.length - 6) + ' việc xếp hàng đợi nữa)') + '</button></div>' : '')
-          + '<p class="progress-note">Sắp xếp theo độ nghiêm trọng: Stop Work → kiểm soát trọng yếu mất hiệu lực → NCR Major quá hạn → PTW quá hạn → NCR quá hạn khác → kiểm soát suy giảm → hợp đồng chưa đủ điều kiện → sự cố đang xử lý. Toàn bộ ' + decisions.length + ' mục đều tới được (không cắt ngầm).</p>'
-        : empty('Không còn việc cần quyết định — mọi chỉ số đang trong ngưỡng.'),
-        decisions.length ? '<span class="chip red">' + urgent.length + ' gấp</span>' : '')
+          + (mine.length > 8 ? '<div style="margin-top:10px"><button type="button" class="btn btn-sm" id="btnMoreDecisions">' + (showAll ? 'Thu gọn (chỉ hiện 8 việc đầu)' : 'Xem thêm (' + (mine.length - 8) + ' việc nữa)') + '</button></div>' : '')
+          + '<p class="progress-note">Hàng đợi từ myWorkQueue(ws-core): việc quyết/kết luận trước, việc đang chờ phía khác sau; trong mỗi nhóm xếp theo mức nghiêm trọng rồi hạn.</p>'
+        : empty('Không còn việc thuộc thẩm quyền vai ' + roleLabel(role) + '.'),
+        urgent.length ? '<span class="chip st-fail">' + urgent.length + ' gấp</span>' : '')
+      + (decisions.length ? '<details class="fold-panel"><summary>Tham chiếu toàn dự án — Stop Work / kiểm soát / NCR / PTW / Stage-Gate / sự cố (' + decisions.length + ' mục, mọi vai)</summary><div class="fold-body"><ul class="timeline">'
+          + decisions.map(function (x) {
+            return '<li><span class="dot ' + x.sev + '"></span><div><a class="dec-link" href="' + x.link + '">' + esc(x.title) + '</a><div class="muted small">' + esc(x.meta) + '</div></div></li>';
+          }).join('') + '</ul></div></details>' : '')
+      + (informed.length ? '<details class="fold-panel"><summary>Theo dõi — ngoài thẩm quyền vai ' + esc(roleLabel(role)) + ' (' + informed.length + ' mục toàn dự án)</summary><div class="fold-body"><ul class="timeline">'
+          + informed.map(function (x) {
+            return '<li><span class="dot ' + x.sev + '"></span><div><span class="dec-cat">Theo dõi</span><br><a class="dec-link" href="' + x.link + '">' + esc(x.title) + '</a><div class="muted small">' + esc(x.meta) + '</div></div></li>';
+          }).join('') + '</ul><p class="progress-note">Các mục này thuộc thẩm quyền vai khác — hiển thị để nắm tình hình, không phải hàng đợi quyết định của vai hiện tại.</p></div></details>' : '')
       + '<div class="two-col">'
-      + panel('Hạn đã qua & sắp tới', upcoming.length
+      + panel('Hạn đã qua & sắp tới (toàn dự án)', (upcoming.length
           ? (upcomingOver.length ? '<h4>Đã qua hạn (' + upcomingOver.length + ')</h4><ul class="timeline">' + upcomingOver.map(function (u) {
               return '<li><span class="dot red"></span><span class="when">' + esc(dstr(u.date)) + '</span><div>' + esc(u.label) + '<div class="muted small">' + esc(u.meta) + '</div></div></li>';
             }).join('') + '</ul>' : '')
@@ -716,6 +835,7 @@
               return '<li><span class="dot green"></span><span class="when">' + esc(dstr(u.date)) + '</span><div>' + esc(u.label) + '<div class="muted small">' + esc(u.meta) + '</div></div></li>';
             }).join('') + '</ul>' : '')
           : empty('Chưa có hạn kiểm chứng nào.'))
+          + (upcomingOtherN ? '<p class="progress-note">+' + upcomingOtherN + ' hạn thuộc vai khác (theo dõi).</p>' : ''))
       + panel('Khối lượng công việc — B1 / B2 / B3 / A10', wlHtml)
       + '</div>'
       + '<details class="fold-panel" id="simFold"><summary>Mô phỏng khối lượng công việc — tương tác (Tần suất × Thời lượng)</summary><div class="fold-body">' + simHtml + '</div></details>'
@@ -777,7 +897,7 @@
         : 'Không có lệnh Stop Work chính thức đang mở' + (z === 'Z3' ? ' — nhưng hàn cắt ở Z3 phải dừng theo phạm vi CC-10 (giám sát khí) mất hiệu lực' : '')) + '</dd>'
       + '<dt>NCR đang mở</dt><dd>' + ncr.length + (ncr.length ? ' (' + ncr.map(function (n) { return esc(n.id); }).join(', ') + ')' : '') + '</dd>'
       + '<dt>Công việc nguy hiểm</dt><dd>' + (ptw.length ? ptw.map(function (p) { return esc(p.type || ''); }).filter(function (v, i, a) { return v && a.indexOf(v) === i; }).join(' · ') : '—') + '</dd>'
-      + '<dt>Nguồn lực ứng cứu</dt><dd>' + cov.map(function (c) { return esc(c.shift) + ': ' + c.firstAiders + ' sơ cứu viên, yêu cầu tối thiểu ' + c.requiredFirstAiders + ' (' + esc(c.status) + ')'; }).join(' · ') + (gaps.length ? ' — <span class="chip red">' + gaps.length + ' điểm thiếu hụt chưa đủ: ' + gaps.map(function (g) { return esc(g.id); }).join(', ') + '</span>' : '') + '</dd></dl></div>';
+      + '<dt>Nguồn lực ứng cứu</dt><dd>' + cov.map(function (c) { return esc(c.shift) + ': ' + c.firstAiders + ' sơ cứu viên, yêu cầu tối thiểu ' + c.requiredFirstAiders + ' (' + esc(c.status) + ')'; }).join(' · ') + (gaps.length ? ' — <span class="chip st-fail">' + gaps.length + ' điểm thiếu hụt chưa đủ: ' + gaps.map(function (g) { return esc(g.id); }).join(', ') + '</span>' : '') + '</dd></dl></div>';
   }
   /* Hồ sơ 8 mục của 1 vị trí (Giai đoạn 4). */
   function teamDetail(code) {
@@ -806,11 +926,11 @@
       return '<label style="display:block;font-size:13px;margin-bottom:6px">' + esc(label) + '<br><input type="number" id="' + id + '" value="' + val + '" min="' + min + '" max="' + max + '" step="' + (step || 1) + '" style="width:110px"></label>';
     }
     function bandChip(load) {
-      if (load == null || isNaN(load)) return '<span class="chip grey">Không có năng lực</span>';
-      if (load <= 75) return '<span class="chip green">' + fmtVi(load) + '% · Thoải mái</span>';
-      if (load <= 90) return '<span class="chip green">' + fmtVi(load) + '% · Cao — chấp nhận được</span>';
-      if (load <= 100) return '<span class="chip yellow">' + fmtVi(load) + '% · Sát trần</span>';
-      return '<span class="chip red">' + fmtVi(load) + '% · QUÁ TẢI</span>';
+      if (load == null || isNaN(load)) return '<span class="chip st-notyet">Không có năng lực</span>';
+      if (load <= 75) return '<span class="chip st-ok">' + fmtVi(load) + '% · Thoải mái</span>';
+      if (load <= 90) return '<span class="chip st-ok">' + fmtVi(load) + '% · Cao — chấp nhận được</span>';
+      if (load <= 100) return '<span class="chip st-missing">' + fmtVi(load) + '% · Sát trần</span>';
+      return '<span class="chip st-fail">' + fmtVi(load) + '% · QUÁ TẢI</span>';
     }
     var scHtml = '';
     try {
@@ -911,7 +1031,7 @@
     var selId = P.c || P.contractor || '';
     var sel = selId ? list.find(function (x) { return x.id === selId; }) : null;
     var html = head('Nhà thầu — Passport 360°',
-      'Pháp nhân, hợp đồng, nhà thầu phụ, năng lực, lịch sử vi phạm, hồ sơ, nghĩa vụ hợp đồng. Bấm một nhà thầu để xem chi tiết.',
+      'Vào để tra cứu một nhà thầu trong 360° và quyết định can thiệp ở đâu. Bấm một nhà thầu để xem chi tiết — ngữ cảnh giữ nguyên khi quay lại.',
       '<button class="btn" id="btnAddContractor">+ ' + esc(t('common.add')) + '</button>');
     if (sel) html += contractorDetail(sel);
     var rows = list.map(function (c) {
@@ -986,7 +1106,7 @@
       + '<dl class="kv"><dt>Loại</dt><dd>' + esc(c.type || '—') + '</dd>'
       + '<dt>Liên hệ</dt><dd>' + esc(c.contactName || '—') + (c.contactEmail ? ' · ' + esc(c.contactEmail) : '') + '</dd>'
       + '<dt>Tiền kiểm</dt><dd>' + (pq ? chip(effPq(pq)) + ' · điểm ' + esc(effPqScore(pq)) : '—') + '</dd>'
-      + '<dt>Do Not Use</dt><dd>' + (c.doNotUse ? '<span class="chip red">DO NOT USE</span>' : '<span class="chip green">Không</span>') + '</dd></dl>'
+      + '<dt>Do Not Use</dt><dd>' + (c.doNotUse ? '<span class="chip st-fail">DO NOT USE</span>' : '<span class="chip st-ok">Không</span>') + '</dd></dl>'
       + '<div class="tabs">'
       + '<button class="tab-btn active" data-dtab="contracts">Hợp đồng (' + cons.length + ')</button>'
       + '<button class="tab-btn" data-dtab="subs">Thầu phụ (' + rels.length + ')</button>'
@@ -1093,7 +1213,8 @@
     var selId = P.c || '';
     var sel = selId ? contractOf(selId) : null;
     var html = head('Sẵn sàng — Tiền kiểm & Stage-Gate G0–G7',
-      'Mỗi gate độc lập: trạng thái + hiệu lực + lịch sử riêng. Phân biệt rõ: “lập kế hoạch” được tạo ngay — “cho phép bắt đầu” chỉ khi gate đạt.');
+      'Vào để quyết định gate nào đã đạt, gate nào còn chặn. Lập kế hoạch được tạo ngay — cho phép bắt đầu chỉ khi gate đạt.',
+      '<a class="btn btn-amber" href="#/ws-register">Hồ sơ đang chặn gate →</a>');
     html += '<div class="callout"><p><b>Lập kế hoạch ≠ cho phép bắt đầu.</b> Gói công việc, SWMS, lịch nhân sự, lịch kiểm chứng được lập ngay từ khi trao thầu. '
       + 'Huy động cần <b>G3 đạt</b> (sẵn sàng huy động); bắt đầu từng công việc cần thêm <b>ExecutionAuthorization + 7 điều kiện G4</b> của gói việc đó. '
       + 'G7 là gate đánh giá cuối và đóng hợp đồng — không quyết việc bắt đầu.</p></div>';
@@ -1293,7 +1414,7 @@
     var selPTW = P.ptw ? ptws.find(function (x) { return x.id === P.ptw; }) : null;
     var selCC = P.cc ? ccs.find(function (x) { return x.id === P.cc; }) : null;
     var html = head('Hiện trường — PTW · SIMOPS · Kiểm soát trọng yếu',
-      'Giấy phép làm việc, công việc đồng thời, 6 trạng thái kiểm soát trọng yếu, kiểm tra hiện trường, sẵn sàng ứng cứu, môi trường, an ninh.',
+      'Vào để kiểm soát công việc hôm nay: PTW nào quá hạn, kiểm soát trọng yếu nào mất hiệu lực, khu vực nào phải dừng.',
       '<button class="btn btn-amber" id="btnAddPTW">' + esc(t('btn.addPTW')) + '</button>')
       + msgHtml('ptw');
     if (selPTW) html += ptwDetail(selPTW);
@@ -1312,9 +1433,9 @@
           var over = isOpen(p) && isOverdueDate(p.expiry || p.expiryDate);
           return '<tr data-status="' + esc(over ? 'Quá hạn' : (p.status || '')) + '"><td><a href="#/field?ptw=' + encodeURIComponent(p.id) + '"><b>' + esc(p.id) + '</b></a></td>'
             + '<td>' + esc(p.contractor || p.contractorId || '') + '</td><td>' + esc(p.zone || '') + '</td><td>' + esc(p.type || p.workType || '') + '</td>'
-            + '<td>' + esc(p.swmsId || '') + (p.swmsApproved === false ? ' <span class="chip red">SWMS chưa duyệt</span>' : '') + '</td>'
+            + '<td>' + esc(p.swmsId || '') + (p.swmsApproved === false ? ' <span class="chip st-fail">SWMS chưa duyệt</span>' : '') + '</td>'
             + '<td>' + esc(dstr(p.issued)) + '</td><td>' + esc(dstr(p.expiry || p.expiryDate)) + '</td>'
-            + '<td>' + (over ? '<span class="chip red">Quá hạn</span>' : chip(p.status)) + '</td></tr>';
+            + '<td>' + (over ? '<span class="chip st-fail">Quá hạn</span>' : chip(p.status)) + '</td></tr>';
         }).join('') + '</tbody></table></div>');
     html += '<div class="two-col">'
       + panel('Kiểm soát trọng yếu — 6 trạng thái (' + ccs.length + ')',
@@ -1387,7 +1508,7 @@
     return '<div class="detail"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>PTW ' + esc(p.id) + '</h3>'
       + '<a class="btn btn-sm" href="#/field">' + esc(t('common.back')) + '</a></div>'
       + '<dl class="kv"><dt>Nhà thầu</dt><dd>' + esc(p.contractor || '') + '</dd><dt>Khu vực</dt><dd>' + esc(p.zone || '') + '</dd>'
-      + '<dt>Loại việc</dt><dd>' + esc(p.type || p.workType || '') + '</dd><dt>SWMS</dt><dd>' + esc(p.swmsId || '—') + (p.swmsApproved === false ? ' — <span class="chip red">chưa duyệt</span>' : ' — đã duyệt') + '</dd>'
+      + '<dt>Loại việc</dt><dd>' + esc(p.type || p.workType || '') + '</dd><dt>SWMS</dt><dd>' + esc(p.swmsId || '—') + (p.swmsApproved === false ? ' — <span class="chip st-fail">chưa duyệt</span>' : ' — đã duyệt') + '</dd>'
       + '<dt>Cấp lúc</dt><dd>' + esc(dstr(p.issued)) + '</dd><dt>Hết hạn</dt><dd>' + esc(dstr(p.expiry || p.expiryDate)) + '</dd>'
       + '<dt>Người cấp</dt><dd>' + esc(p.issuedBy || 'EPC (PTW Coordinator)') + (p.authorizedBy ? ' · ghi nhận bởi ' + esc(roleLabel(p.authorizedBy)) : '') + (p.shift ? ' · ca ' + (p.shift === 'night' ? 'đêm' : 'ngày') : '') + '</dd>'
       + (p.a4SimopsVerifiedBy ? '<dt>Xác nhận SIMOPS</dt><dd>A4 đã xác nhận tách biệt (' + esc(p.simopsSeparationDoc || '') + ')</dd>' : '')
@@ -1413,7 +1534,7 @@
           try { ds = CCC.Rules.degradedStatus(S(), c.id); } catch (e) {}
           if (!ds || !ds.degraded) return '';
           return '<dt>Suy giảm từ</dt><dd>' + esc(dstr(ds.degradedSince)) + ' · đã suy giảm ' + ds.daysDegraded + '/' + ds.maxDays + ' ngày tối đa'
-            + (ds.overdue ? ' <span class="chip red">QUÁ GIỚI HẠN SUY GIẢM</span>' : '') + '</dd>'
+            + (ds.overdue ? ' <span class="chip st-fail">QUÁ GIỚI HẠN SUY GIẢM</span>' : '') + '</dd>'
             + '<dt>Tiêu chí tối thiểu</dt><dd>' + esc(ds.minimumCriterion || '—') + '</dd>'
             + '<dt>Biện pháp bù</dt><dd>' + esc(ds.compensatingMeasure || '—') + (ds.compensatingMeasureDoc ? ' (' + esc(ds.compensatingMeasureDoc) + ', xác minh bởi ' + esc(ds.compensatingVerifiedBy || '—') + ')' : '') + '</dd>'
             + '<dt>Hạn khôi phục</dt><dd>' + esc(dstr(ds.restoreDueDate)) + '</dd>';
@@ -1604,7 +1725,7 @@
     var selNcr = P.ncr ? ncrs.find(function (x) { return x.id === P.ncr; }) : null;
     var selSw = P.sw ? sws.find(function (x) { return x.id === P.sw; }) : null;
     var html = head('Khắc phục — Sự cố · NCR · CAPA · Stop Work',
-      'Bốn thực thể riêng biệt, không gộp chung một số đếm: sự cố ≠ NCR hệ thống ≠ vi phạm cá nhân ≠ quyết định chế tài.',
+      'Vào để xử lý sự cố/NCR/CAPA/Stop Work tới nơi: ai khắc phục, ai xác minh độc lập, việc nào cần Trưởng ban quyết.',
       '<button class="btn btn-amber" id="btnAddIncident">' + esc(t('btn.addIncident')) + '</button> <button class="btn" id="btnAddNCR">' + esc(t('btn.addNCR')) + '</button>');
     if (selInc) html += incidentDetail(selInc);
     if (selNcr) html += ncrDetail(selNcr);
@@ -1631,7 +1752,7 @@
       + ncrs.map(function (n) {
           var over = isOpen(n) && (ncrOverMap[n.id] != null || isOverdueDate(n.dueDate));
           var daysTxt = ncrOverMap[n.id] != null ? (ncrOverMap[n.id] + ' ngày') : '—';
-          return '<tr data-status="' + esc((n.status || '') + (over ? ' Quá hạn' : '')) + '"><td><a href="#/remediation?ncr=' + encodeURIComponent(n.id) + '"><b>' + esc(n.id) + '</b></a></td><td>' + esc(n.contractor || '') + '</td><td>' + esc(n.level || n.severity || '') + '</td><td>' + esc(n.title || '') + '</td><td>' + chip(n.status) + (over ? ' <span class="chip red">Quá hạn</span>' : '') + (norm(n.status) === 'cho xac minh' ? '<div class="muted small">Trách nhiệm xác minh: Owner (A6)</div>' : '') + '</td><td>' + esc(dstr(n.dueDate)) + '</td><td>' + esc(daysTxt) + '</td></tr>';
+          return '<tr data-status="' + esc((n.status || '') + (over ? ' Quá hạn' : '')) + '"><td><a href="#/remediation?ncr=' + encodeURIComponent(n.id) + '"><b>' + esc(n.id) + '</b></a></td><td>' + esc(n.contractor || '') + '</td><td>' + esc(n.level || n.severity || '') + '</td><td>' + esc(n.title || '') + '</td><td>' + chip(n.status) + (over ? ' <span class="chip st-fail">Quá hạn</span>' : '') + (norm(n.status) === 'cho xac minh' ? '<div class="muted small">Trách nhiệm xác minh: Owner (A6)</div>' : '') + '</td><td>' + esc(dstr(n.dueDate)) + '</td><td>' + esc(daysTxt) + '</td></tr>';
         }).join('') + '</tbody></table></div>');
     html += '<div class="two-col">'
       + panel('CAPA (' + capas.length + ') — xác minh hiệu quả khắc phục',
@@ -1729,7 +1850,7 @@
     var html = '<div class="detail"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>' + esc(n.id) + ' — ' + esc(n.title || '') + '</h3>'
       + '<a class="btn btn-sm" href="#/remediation">' + esc(t('common.back')) + '</a></div>'
       + '<dl class="kv"><dt>Nhà thầu</dt><dd>' + esc(n.contractor || '') + '</dd><dt>Mức</dt><dd>' + esc(n.level || n.severity || '') + '</dd>'
-      + '<dt>Trạng thái</dt><dd>' + chip(n.status) + (overDays !== null ? ' <span class="chip red">Quá hạn ' + overDays + ' ngày</span>' : '')
+      + '<dt>Trạng thái</dt><dd>' + chip(n.status) + (overDays !== null ? ' <span class="chip st-fail">Quá hạn ' + overDays + ' ngày</span>' : '')
       + (norm(n.status) === 'cho xac minh' ? ' <span class="muted small">Trách nhiệm xác minh: Owner (A6)</span>' : '') + '</dd><dt>Mở ngày</dt><dd>' + esc(dstr(n.opened)) + '</dd>'
       + '<dt>Hạn khắc phục / xác minh</dt><dd>' + esc(dstr(n.remediationDueDate || n.dueDate)) + ' / ' + esc(dstr(n.verificationDueDate || n.dueDate))
       + (overDays !== null ? ' · quá hạn ' + overDays + ' ngày tại thời điểm mô phỏng' : ' · chưa quá hạn') + '</dd>'
@@ -1829,7 +1950,8 @@
     var contracts = arr('contracts');
     var selId = P.c || '';
     var html = head('Đánh giá — KPI · Scorecard · Xếp hạng',
-      'Scorecard tách 5 đầu ra độc lập: Performance Rating (điểm kỳ + hiện tại), Critical Control Status, Operating Eligibility, Contractual Status, Capability Assessment. KPI cao không bù trừ kiểm soát trọng yếu mất hiệu lực.');
+      'Vào để xếp hạng và quyết định can thiệp nhà thầu yếu. 5 đầu ra độc lập — KPI cao không bù trừ kiểm soát trọng yếu mất hiệu lực.',
+      '<a class="btn" href="#/remediation">Việc khắc phục đang mở →</a>');
     var k = d.kpis || d.leading || d.lagging || null;
     var trir = (d.trir !== undefined) ? d.trir : (k && (k.TRIR !== undefined ? k.TRIR : (k.lagging && k.lagging.TRIR)));
     var ltir = (d.ltir !== undefined) ? d.ltir : (k && (k.LTIR !== undefined ? k.LTIR : (k.lagging && k.lagging.LTIR)));

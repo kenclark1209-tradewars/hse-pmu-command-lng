@@ -15,20 +15,25 @@ function check(name, cond, detail) {
   console.log((cond ? 'PASS ' : 'FAIL ') + name + (detail ? ' — ' + detail : ''));
 }
 function reviewerFor(req) {
-  const text = String(req.reviewer || 'A6');
-  if (/B-khu vực|B-trưởng khu/.test(text)) return 'B1';
-  const m = text.match(/\b(A10|A1|A2|A3|A4|A6|A7|A8|A9|B1|B2|B3|SEC|EPC)\b/);
-  return m ? m[1] : 'A1';
+  /* AUD-E01/E16 (11/12): helper cũ suy checker bằng regex chuỗi reviewer tự
+     do — chính là lỗi thẩm quyền đã sửa (EPC/A10/SEC tự kết luận được).
+     Nay lấy checker chuyên môn đầu tiên từ CHECKER_ROLES cấu trúc. */
+  const roles = W.checkerRolesFor(req);
+  return roles.find(r => r !== 'A1' && r !== 'A2') || 'A1';
 }
 function acceptReq(st, req, opts) {
   opts = opts || {};
+  /* QA-N3 vòng 2: EPC nộp thật, CĐT kết luận — A1 nộp rồi ghi-thay checker
+     tự accept bị chặn, helper phải mô hình đúng tách vai. */
+  const prevRole = st.currentRole; st.currentRole = 'EPC';
   const sub = W.submitDocument(st, { requirementId: req.id, expiryDate: opts.expiry || '2028-12-31',
     effectiveFrom: opts.effectiveFrom || '' });
+  st.currentRole = prevRole;
   if (!sub.ok) return sub;
   const rev = reviewerFor(req);
   W.transitionDocument(st, sub.document.id, 'startReview', { reviewer: rev });
   return W.transitionDocument(st, sub.document.id, 'accept',
-    { reviewer: rev, expiryDate: opts.expiry || '2028-12-31', effectiveFrom: opts.effectiveFrom || '' });
+    { reviewer: rev, expiryDate: opts.expiry || '2028-12-31', effectiveFrom: opts.effectiveFrom || '', externalConfirmationRef: 'VB-QA-EXT-001' });
 }
 function acceptSubject(st, subjectType, subjectId, skipCodes) {
   W.subjectRequirements(st, subjectType, subjectId)
@@ -87,13 +92,13 @@ function readyContract(code) {
     const st2 = freshContract('D2');
     const req2 = st2.requirements.find(r => r.contractId === 'HD-D2' && r.gate === 'G0');
     acceptReq(st2, req2);
-    const sub2 = W.submitDocument(st2, { requirementId: req2.id, expiryDate: '2028-12-31' });
+    st2.currentRole='EPC'; const sub2 = W.submitDocument(st2, { requirementId: req2.id, expiryDate: '2028-12-31' }); st2.currentRole='A1';
     W.transitionDocument(st2, sub2.document.id, 'startReview', { reviewer: reviewerFor(req2) });
     W.transitionDocument(st2, sub2.document.id, 'reject',
       { reviewer: reviewerFor(req2), comment: 'Bản mới thiếu dấu' });
     check('Phiên bản mới bị reject không làm mất satisfied của bản cũ còn hiệu lực',
       W.requirementStatus(st2, req2).satisfied === true);
-    const sub3 = W.submitDocument(st2, { requirementId: req2.id, expiryDate: '2028-12-31' });
+    st2.currentRole='EPC'; const sub3 = W.submitDocument(st2, { requirementId: req2.id, expiryDate: '2028-12-31' }); st2.currentRole='A1';
     const tpl = W.checklistTemplateFor(req2);
     W.setDocChecklist(st2, sub3.document.id,
       tpl.map((c, i) => ({ criterion: c.criterion, result: i === 0 ? 'Không đạt' : 'Đạt' })));
@@ -223,9 +228,9 @@ function readyContract(code) {
     check('Đối chiếu bảo hiểm theo danh sách → đủ điều kiện', comp2.eligible === true);
     /* Thiết bị hết hạn kiểm định chỉ chặn thiết bị đó */
     W.addOperational(st, 'equipment', { code: 'TB-01', contractId: 'HD-M1', name: 'Cần trục 50T',
-      type: 'Cần trục', serial: 'SN-1', zone: 'Z1', inspectionExpiry: '2020-01-01', operatorId: 'LD-01' });
+      type: 'Cần trục', serial: 'SN-1', zone: 'Z1', inspectionExpiry: '2020-01-01', operatorId: 'LD-01', evidenceRef: 'KD-TB01-2020' });
     W.addOperational(st, 'equipment', { code: 'TB-02', contractId: 'HD-M1', name: 'Máy phát',
-      type: 'Máy phát điện', serial: 'SN-2', zone: 'Z1', inspectionExpiry: '2028-01-01' });
+      type: 'Máy phát điện', serial: 'SN-2', zone: 'Z1', inspectionExpiry: '2028-01-01', evidenceRef: 'KD-TB02-2026' });
     acceptSubject(st, 'equipment', 'TB-02');
     sum = W.mobilizationSummary(st, 'HD-M1');
     check('Thiết bị hết hạn kiểm định bị chặn riêng, thiết bị khác vẫn đủ',

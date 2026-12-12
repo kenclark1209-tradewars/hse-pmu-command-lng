@@ -64,7 +64,18 @@
     if (!state) return;
     if (!Array.isArray(state.auditLog)) state.auditLog = [];
     var snap = nowOf({}, state).toISOString();
-    state.auditLog.push({ ts: snap, snapshotTs: snap, machineTs: new Date().toISOString(), actor: actor || state.currentRole || 'A1', action: action, detail: detail || '' });
+    /* AUD-E12: A1 ghi nhận thay vai khác — actor trong audit là vai THẬT đang
+       mô phỏng (A1), vai được ghi thay nằm ở onBehalfOf + ghi rõ trong detail.
+       Không ghi hành động dưới tên vai khác một cách mờ vết. */
+    var claimed = actor || state.currentRole || 'A1';
+    var onBehalf = state.currentRole === 'A1' && claimed !== 'A1';
+    var entry = { ts: snap, snapshotTs: snap, machineTs: new Date().toISOString(),
+      actor: onBehalf ? 'A1' : claimed, action: action,
+      detail: (onBehalf
+        ? '[Ghi nhận thay vai ' + claimed + ' bởi A1 — vai thật đang mô phỏng: A1] ' : '')
+        + (detail || '') };
+    if (onBehalf) { entry.recordedBy = 'A1'; entry.simulatedRole = 'A1'; entry.onBehalfOf = claimed; }
+    state.auditLog.push(entry);
   }
   /* I2: Stop Work đang mở = mọi trạng thái chưa "Đã gỡ" (whitelist chuẩn
      Đang dừng/Đang khắc phục/Chờ gỡ/Đã gỡ ở WsCore) — chỉ nguyên văn "Đã gỡ" mới đóng. */
@@ -93,6 +104,9 @@
      A1 quản trị workspace được ghi nhận thay vai. */
   function actorGuard(state, role, actionLabel) {
     var current = (state && state.currentRole) || '';
+    if (!current)
+      return { ok: false, blocked: true, code: 'ROLE_NOT_AUTHORIZED',
+        reason: 'Chưa xác định vai trò mô phỏng — không thực hiện ' + (actionLabel || 'thao tác') + ' (deny-by-default).' };
     if (current === 'GUEST')
       return { ok: false, blocked: true, code: 'ROLE_NOT_AUTHORIZED',
         reason: 'Khách xem (GUEST) chỉ đọc — không được ' + (actionLabel || 'thực hiện thao tác')
@@ -100,6 +114,22 @@
     if (role && current && role !== current && current !== 'A1')
       return { ok: false, blocked: true, code: 'ACTOR_SPOOF',
         reason: 'Vai khai "' + role + '" không trùng vai đang mô phỏng "' + current + '" — không thao tác thay vai khác.' };
+    if (role && current === 'A1' && role !== 'A1') {
+      /* AUD-E12: dấu vết ghi-thay tường minh, chống trùng trong cùng thao tác. */
+      if (!Array.isArray(state.auditLog)) state.auditLog = [];
+      var last = state.auditLog[state.auditLog.length - 1];
+      var nowMs = Date.now();
+      if (!(last && last.action === 'actor-on-behalf' && last.onBehalfOf === role
+          && last.detail.indexOf(actionLabel || '') >= 0 && nowMs - (last._ms || 0) < 2000)) {
+        var snap2 = nowOf({}, state).toISOString();
+        state.auditLog.push({ ts: snap2, snapshotTs: snap2, machineTs: new Date(nowMs).toISOString(),
+          _ms: nowMs, actor: 'A1', recordedBy: 'A1', simulatedRole: 'A1', onBehalfOf: role,
+          action: 'actor-on-behalf',
+          detail: 'Ghi nhận thay vai ' + role + ' bởi A1 (vai thật đang mô phỏng: A1) — '
+            + (actionLabel || 'thao tác') + '. Mô phỏng single-user: đây là ghi nhận thay, không phải '
+            + role + ' tự thực hiện.' });
+      }
+    }
     return null;
   }
   function findStopWork(state, id) {
@@ -447,6 +477,7 @@
   function returnToSafeState(state, stopWorkId, opts) {
     opts = opts || {};
     var actor = roleCode(opts.actor || opts.role, opts) || state.currentRole;
+    var _ag0 = actorGuard(state, actor, 'xác nhận trạng thái an toàn'); if (_ag0) return _ag0;
     if (['A1', 'A2', 'B1', 'B2', 'B3'].indexOf(actor) < 0) {
       return { ok: false, code: 'ROLE_NOT_AUTHORIZED', step: 1, reason: (actor || '(không rõ vai trò)') + ' không có thẩm quyền xác nhận trạng thái an toàn (A1/A2/B1/B2/B3). Vai "Khách xem" chỉ đọc.' };
     }
@@ -494,6 +525,7 @@
 
   function reissuePTW(state, role, stopWorkId, opts) {
     opts = opts || {};
+    var _agx = actorGuard(state, roleCode(role, opts) || state.currentRole, 'cấp lại PTW'); if (_agx) return _agx;
     var sw = findStopWork(state, stopWorkId);
     if (!sw) return { ok: false, code: 'NOT_FOUND', reason: 'Không tìm thấy lệnh Stop Work ' + stopWorkId + '.' };
     // QA-014: idempotent — gọi lặp không tạo PTW-RE2/RE3.
@@ -552,6 +584,7 @@
 
   function resumeWork(state, role, stopWorkId, opts) {
     opts = opts || {};
+    var _agx = actorGuard(state, roleCode(role, opts) || state.currentRole, 'cho phép thực hiện lại'); if (_agx) return _agx;
     var sw = findStopWork(state, stopWorkId);
     if (!sw) return { ok: false, code: 'NOT_FOUND', reason: 'Không tìm thấy lệnh Stop Work ' + stopWorkId + '.' };
     var steps = Array.isArray(sw.steps) ? sw.steps : [];
@@ -646,9 +679,16 @@
     if ((coreCc && coreCc.canonicalCcStatus ? coreCc.canonicalCcStatus(c.status) : c.status) === 'Có hiệu lực') {
       return { ok: true, code: 'OK', reason: controlId + ' đã Có hiệu lực từ trước — không ghi thêm (AUD-023).', changed: false, stopWorksUnchanged: true };
     }
-    var zoneOfRole = { B1: ['Z2', 'Z4'], B2: ['Z3', 'Z4'], B3: ['Z1', 'Z5'] };
-    if (zoneOfRole[verifier] && c.zone && zoneOfRole[verifier].indexOf(c.zone) < 0) {
-      return { ok: false, code: 'ZONE_NOT_RESPONSIBLE', reason: verifier + ' phụ trách khu vực ' + zoneOfRole[verifier].join('/') + ' — không khôi phục ' + controlId + ' ở ' + c.zone + ' thay trưởng khu phụ trách.' };
+    /* QA-N1 vòng 2: một khu vực/B theo sơ đồ PA1 (B1=Z2, B2=Z3, B3=Z1),
+       khớp WsCore.ccZoneGuard cho xoá/sửa/tạo CC. Zone trống/không xác định
+       được mã Z duy nhất = fail-closed với B. A1/A2 toàn dự án. */
+    var zoneOfRole = { B1: 'Z2', B2: 'Z3', B3: 'Z1' };
+    if (zoneOfRole[verifier]) {
+      var zm = String(c.zone == null ? '' : c.zone).toUpperCase().match(/\bZ\s*-?\s*(\d+)\b/g);
+      var zCode = (zm && zm.length === 1) ? 'Z' + zm[0].replace(/[^0-9]/g, '') : '';
+      if (zCode !== zoneOfRole[verifier]) {
+        return { ok: false, code: 'ZONE_NOT_RESPONSIBLE', reason: verifier + ' phụ trách khu vực ' + zoneOfRole[verifier] + ' (sơ đồ PA1) — không khôi phục ' + controlId + ' ở ' + (c.zone || '(chưa xác định khu vực)') + ' thay trưởng khu phụ trách.' };
+      }
     }
     if (!opts.verifiedBy) return { ok: false, code: 'VERIFIER_REQUIRED', reason: 'Khôi phục CC cần người xác minh (verifiedBy) — không khôi phục bằng lời nói.' };
     if (!evidenceOk(opts.evidence)) return { ok: false, code: 'EVIDENCE_REQUIRED', reason: 'Khôi phục CC cần mã biên bản xác minh lại có cấu trúc (VD: CVR-CC-07-2026-12-11) — chuỗi tự do/khoảng trắng không được chấp nhận.' };
@@ -807,6 +847,7 @@
   function proposeDoNotUse(state, role, contractorId, grounds, opts) {
     opts = opts || {};
     var code = roleCode(role, opts);
+    var _agp = actorGuard(state, code, 'đề xuất Do Not Use'); if (_agp) return _agp;
     if (code !== 'A6' && code !== 'A1') {
       return { ok: false, code: 'ROLE_NOT_AUTHORIZED', reason: 'Chỉ A6 (đánh giá) hoặc A1 (ý kiến HSE) được đề xuất Do Not Use. ' + (code || '(không rõ vai trò)') + ' không có thẩm quyền đề xuất.' };
     }
@@ -840,6 +881,7 @@
   function decideDoNotUse(state, role, contractorId, decision, opts) {
     opts = opts || {};
     var code = roleCode(role, opts);
+    var _agd = actorGuard(state, code, 'quyết định Do Not Use'); if (_agd) return _agd;
     if (decision !== 'approve' && decision !== 'reject') {
       return { ok: false, code: 'DECISION_INVALID', reason: 'Quyết định phải là phê duyệt (approve) hoặc từ chối (reject) — không ghi hồ sơ cho giá trị khác.' };
     }
@@ -939,6 +981,7 @@
   function markCapaComplete(state, role, capaId, opts) {
     opts = opts || {};
     var code = roleCode(role, opts);
+    var _agc = actorGuard(state, code, 'đánh dấu CAPA hoàn thành'); if (_agc) return _agc;
     if (code !== 'EPC') return { ok: false, code: 'ROLE_NOT_AUTHORIZED', reason: 'Chỉ phía EPC (nhà thầu thực hiện khắc phục) đánh dấu CAPA hoàn thành; chủ đầu tư xác minh độc lập sau đó. ' + (code || '(không rõ vai trò)') + ' không đóng vai EPC được (đổi vai mô phỏng sang EPC).' };
     var c = (state.capas || []).find(function (x) { return x.id === capaId; }) || null;
     if (!c) return { ok: false, code: 'NOT_FOUND', reason: 'Không tìm thấy CAPA ' + capaId + '.' };
@@ -1020,6 +1063,7 @@
   function assignTask(state, role, taskId, opts) {
     opts = opts || {};
     var code = roleCode(role, opts);
+    var _aga = actorGuard(state, code, 'giao nhiệm vụ'); if (_aga) return _aga;
     if (['A1', 'A2', 'A4', 'A6', 'B1', 'B2', 'B3'].indexOf(code) < 0) {
       return { ok: false, code: 'ROLE_NOT_AUTHORIZED', reason: (code || '(không rõ vai trò)') + ' không giao nhiệm vụ khắc phục trong mô phỏng (A1/A2 điều phối, A4/A6 chuyên môn, B1/B2/B3 trưởng khu). Vai quyết định cấp cao/khách xem không làm thay việc vận hành.' };
     }
@@ -1179,6 +1223,7 @@
   function createWorkPlan(state, workPlan, opts) {
     opts = opts || {};
     var actor = roleCode(opts.actor || opts.role, opts) || state.currentRole;
+    var _agw = actorGuard(state, actor, 'lập gói việc'); if (_agw) return _agw;
     if (['A1', 'A2', 'A4', 'A6', 'B1', 'B2', 'B3', 'EPC'].indexOf(actor) < 0) {
       return { ok: false, code: 'ROLE_NOT_AUTHORIZED', reason: (actor || '(không rõ vai trò)') + ' không lập gói việc trong mô phỏng (A1/A2/A4/A6/B trưởng khu/EPC lập kế hoạch). Vai "Khách xem" chỉ đọc.' };
     }
