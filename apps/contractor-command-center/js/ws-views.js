@@ -13,9 +13,20 @@
      hiển thị nguyên văn trong chip — hợp đồng đạt thật xanh "Đủ điều kiện",
      hợp đồng chưa đạt đỏ "Chưa đủ điều kiện", không trộn hai hợp đồng. */
   function stageChip(stage) {
-    var cls = stage === 'Đủ điều kiện' ? 'green'
-      : stage === 'Đạt có điều kiện' ? 'yellow' : 'red';
+    var cls = stage === 'Đủ điều kiện' ? 'st-ok'
+      : stage === 'Đạt có điều kiện' ? 'st-missing' : 'st-fail';
     return '<span class="chip ' + cls + '">' + esc(stage) + '</span>';
+  }
+  /* Một bộ màu trạng thái duy nhất (đồng bộ views.js chip()):
+     Đạt st-ok · Thiếu st-missing · Không đạt st-fail · Chưa hiệu lực st-notyet
+     · Hết hạn st-expired · Sắp hết hạn st-expiring. */
+  function stateClass(state, satisfied) {
+    if (state === 'expiring') return 'st-expiring';
+    if (satisfied || state === 'satisfied') return 'st-ok';
+    if (state === 'expired') return 'st-expired';
+    if (state === 'not-yet-effective' || state === 'disabled') return 'st-notyet';
+    if (state === 'rejected' || state === 'invalid-acceptance' || state === 'invalid-gate') return 'st-fail';
+    return 'st-missing'; /* missing / overdue / revision / chưa đạt */
   }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
   function save() { CCC.Store.save(); }
@@ -56,9 +67,12 @@
       + '<a class="btn btn-sm" href="#/ws-data">Quản lý dữ liệu</a></p></div>';
   }
   function storageWarning() {
-    return '<div class="callout yellow"><p><b>Dữ liệu trên thiết bị này</b> (IndexedDB của trình duyệt). '
-      + 'Dung lượng phụ thuộc trình duyệt; xóa dữ liệu trình duyệt/đổi máy có thể mất dữ liệu — hãy Backup định kỳ. '
-      + '<b>Không nhập hồ sơ mật/dữ liệu thật lên bản công khai chưa được phê duyệt bảo mật.</b> Hệ thống không gửi dữ liệu ra ngoài.</p></div>';
+    /* Banner thu gọn 1 dòng (Enterprise P0): cảnh báo cốt lõi luôn thấy,
+       chi tiết mở khi cần — không còn khối kem át CTA. */
+    return '<details class="storage-note"><summary>Dữ liệu trên thiết bị này — hãy Backup định kỳ. '
+      + 'Không nhập hồ sơ mật/dữ liệu thật lên bản công khai chưa được phê duyệt bảo mật.</summary>'
+      + '<p>Lưu trong IndexedDB của trình duyệt; dung lượng phụ thuộc trình duyệt, xóa dữ liệu trình duyệt/đổi máy có thể mất dữ liệu. '
+      + 'Hệ thống không gửi dữ liệu ra ngoài.</p></details>';
   }
   function contractOptions(selected) {
     var st = S();
@@ -127,16 +141,22 @@
       + '<li>' + (stepDone[3] ? '✓ ' : '') + '<a href="#/ws-ops">Vận hành hiện trường</a>: nhân sự, đào tạo, thiết bị, PTW, SIMOPS, sự cố, NCR/CAPA, Stop Work, giờ công</li>'
       + '<li><a href="#/ws-reports">Xuất báo cáo</a> CSV/Excel + <a href="#/ws-data">Backup</a> định kỳ</li></ol>'
       + (contractProgress ? '<p class="progress-note"><b>Tiến độ hồ sơ theo hợp đồng:</b></p><ul>' + contractProgress + '</ul>' : '')
-      + '<div class="ws-form">' + field('Tìm nhanh nhà thầu/hợp đồng/hồ sơ', 'wsSearchQ', '') + '</div>'
-      + '<button type="button" class="btn" data-ws-act="ws-search">Tìm trong workspace</button> <span id="wsSearchOut"></span></section>';
+      + '<div class="search-row">' + field('Tìm nhanh nhà thầu/hợp đồng/hồ sơ', 'wsSearchQ', '')
+      + '<button type="button" class="btn" data-ws-act="ws-search">Tìm trong workspace</button></div>'
+      + '<div id="wsSearchOut"></div></section>';
     var continueHtml = '<section class="panel"><h3>Tiếp tục công việc · Yêu thích</h3>'
       + (recent.length ? '<p>' + recent.map(function (r) { return '<a class="btn btn-sm" href="#/' + esc(r.route) + '">' + esc(r.label) + '</a>'; }).join(' ') + '</p>' : '<p class="muted">Chưa có mục gần đây.</p>')
       + (favs.length ? '<p>★ ' + favs.map(function (f) { return '<a class="btn btn-sm" href="#/' + esc(f.route) + '">' + esc(f.label) + '</a>'; }).join(' ') + '</p>' : '')
       + '<button type="button" class="btn btn-sm" data-ws-act="fav-home">☆ Yêu thích trang này</button></section>';
-    /* Màn trống: Hành động tiếp theo + Thiết lập dự án lên TRƯỚC tường KPI 0 (MINOR UX). */
-    el.innerHTML = head('Không gian làm việc cá nhân', 'Dữ liệu trên thiết bị · Bắt đầu từ trống, nhập dữ liệu thật của dự án. DEMO chỉ còn ở Present Mode.')
+    /* Màn trống: không tường KPI 0 — 1 panel trống + hành động tiếp theo nổi bật. */
+    var emptyHtml = '<section class="panel"><div class="empty"><b>Chưa có dữ liệu.</b> '
+      + 'TRIR: N/A — chưa đủ dữ liệu, không hiển thị 0 giả. '
+      + 'Bắt đầu bằng đăng ký nhà thầu đầu tiên, hoặc nhập hàng loạt từ CSV/Excel.'
+      + '<br><a class="btn btn-primary" href="#/ws-contractors">Đăng ký nhà thầu</a> '
+      + '<a class="btn" href="#/ws-import">Nhập hàng loạt</a></div></section>';
+    el.innerHTML = head('Không gian làm việc cá nhân', 'Vào để bắt đầu từ trống và nhập dữ liệu thật của dự án theo 5 bước. DEMO chỉ còn ở Present Mode.')
       + storageWarning()
-      + (isEmpty ? nextHtml + setupHtml + kpiHtml : kpiHtml + nextHtml + setupHtml)
+      + (isEmpty ? nextHtml + setupHtml + emptyHtml : kpiHtml + nextHtml + setupHtml)
       + continueHtml;
     bind(el);
   }
@@ -153,7 +173,7 @@
     trackRecent('ws-contractors', 'Đăng ký nhà thầu');
     var list = W().searchContractors(st, UI.q, { includeArchived: true });
     var sel = st.contractors.find(function (c) { return c.id === UI.contractorId; }) || null;
-    var html = head('Đăng ký nhà thầu & Contractor Passport', 'Pháp nhân → gói thầu → hợp đồng → danh mục hồ sơ → tiền kiểm → readiness. Nhà thầu mới không tự có trạng thái đủ điều kiện.')
+    var html = head('Đăng ký nhà thầu & Contractor Passport', 'Vào để đăng ký pháp nhân, tạo gói thầu/hợp đồng và mở Passport 360°. Nhà thầu mới không tự có trạng thái đủ điều kiện.')
       + '<section class="panel"><h3>Bước 1 · Đăng ký pháp nhân</h3><div class="ws-form">'
       + field('Mã nhà thầu (để trống tự sinh)', 'ctCode', '') + field('Tên pháp nhân *', 'ctName', '')
       + selectField('Loại nhà thầu', 'ctType', [['','— Chưa phân loại (chọn loại) —'],'EPC (nhà thầu chính)','Nhà thầu phụ','Nhà cung cấp dịch vụ','Nhà cung cấp vật tư/thiết bị','Khác'], '')
@@ -167,7 +187,7 @@
       + (list.length ? '<div class="table-wrap"><table><thead><tr><th>Mã</th><th>Pháp nhân</th><th>Loại</th><th>Trạng thái</th><th>Hợp đồng</th><th></th></tr></thead><tbody>'
         + list.map(function (c) {
             var n = st.contracts.filter(function (x) { return x.contractorId === c.id; }).length;
-            return '<tr><td><b>' + esc(c.id) + '</b></td><td>' + esc(c.name) + (c.archived ? ' <span class="chip grey">Đã lưu trữ</span>' : '')
+            return '<tr><td><b>' + esc(c.id) + '</b></td><td>' + esc(c.name) + (c.archived ? ' <span class="chip st-notyet">Đã lưu trữ</span>' : '')
               + '</td><td>' + esc(c.type) + '</td><td>' + esc(W().effectiveContractorStatus(st, c)) + '</td><td>' + n + '</td>'
               + '<td><a class="btn btn-sm" href="#/ws-contractors?c=' + encodeURIComponent(c.id) + '">Passport 360°</a></td></tr>';
           }).join('') + '</tbody></table></div>'
@@ -178,11 +198,15 @@
   }
   /* ===== Trung tâm kiểm soát huy động (8 tab trong Passport) ===== */
   function chipState(satisfied, state) {
-    if (satisfied) return '<span class="chip green">Đủ</span>';
-    if (state === 'expired' || state === 'rejected') return '<span class="chip red">' + esc(state === 'expired' ? 'Hết hạn' : 'Không đạt') + '</span>';
-    if (state === 'not-yet-effective') return '<span class="chip yellow">Chưa hiệu lực</span>';
-    if (state === 'missing' || state === 'overdue') return '<span class="chip red">Thiếu</span>';
-    return '<span class="chip yellow">Chưa đạt</span>';
+    var label = state === 'expiring' ? 'Đạt — sắp hết hạn'
+      : satisfied ? 'Đủ'
+      : state === 'expired' ? 'Hết hạn'
+      : state === 'rejected' ? 'Không đạt'
+      : state === 'not-yet-effective' ? 'Chưa hiệu lực'
+      : (state === 'missing' || state === 'overdue') ? 'Thiếu'
+      : state === 'revision' ? 'Bổ sung/sửa đổi'
+      : state === 'disabled' ? 'Không áp dụng' : 'Chưa đạt';
+    return '<span class="chip ' + stateClass(state, satisfied) + '">' + esc(label) + '</span>';
   }
   function gapsTable(gaps, limit) {
     if (!gaps.length) return '<div class="empty">Không có hồ sơ thiếu trong phạm vi tab này.</div>';
@@ -264,7 +288,7 @@
                 var e = r.equipment;
                 return '<tr><td><b>' + esc(e.id) + '</b><br>' + esc(e.name || '') + '</td><td>' + esc(e.type || '')
                   + '</td><td>' + esc(e.serial || '') + '</td><td>' + esc(e.inspectionExpiry || '—')
-                  + (e.inspectionExpiry && e.inspectionExpiry < W().today() ? ' <span class="chip red">Hết hạn</span>' : '') + '</td><td>'
+                  + (e.inspectionExpiry && e.inspectionExpiry < W().today() ? ' <span class="chip st-fail">Hết hạn</span>' : '') + '</td><td>'
                   + esc(e.operatorId || '') + '</td><td>' + chipState(r.compliance.eligible, 'missing') + '</td><td>'
                   + r.compliance.missing.map(function (m) { return esc(m.title) + ' (' + esc(m.code) + ')'; }).join('; ') + '</td></tr>';
               }).join('') + '</tbody></table></div>'
@@ -291,14 +315,14 @@
       var cnt = sum.counts;
       return head4
         + '<div class="ws-stats">'
-        + [[cnt.applicable,'Hồ sơ áp dụng (4 cấp)',''],[cnt.verified,'Đã xác minh đạt','green'],
-           [cnt.missing,'Thiếu','red'],[cnt.rejected,'Không đạt/bổ sung','red'],
-           [cnt.notYetEffective,'Chưa tới hiệu lực','yellow'],[cnt.expired,'Hết hạn','red'],
-           [cnt.expiring,'Sắp hết hạn ≤30 ngày','yellow'],
+        + [[cnt.applicable,'Hồ sơ áp dụng (4 cấp)',''],[cnt.verified,'Đã xác minh đạt','st-ok'],
+           [cnt.missing,'Thiếu','st-missing'],[cnt.rejected,'Không đạt/bổ sung','st-fail'],
+           [cnt.notYetEffective,'Chưa tới hiệu lực','st-notyet'],[cnt.expired,'Hết hạn','st-expired'],
+           [cnt.expiring,'Sắp hết hạn ≤30 ngày','st-expiring'],
            [sum.workers.eligible + '/' + sum.workers.total,'Lao động đủ điều kiện',
-             sum.workers.total && sum.workers.eligible === sum.workers.total ? 'green' : 'red'],
+             sum.workers.total && sum.workers.eligible === sum.workers.total ? 'st-ok' : 'st-missing'],
            [sum.equipment.eligible + '/' + sum.equipment.total,'Thiết bị đủ điều kiện',
-             sum.equipment.total && sum.equipment.eligible === sum.equipment.total ? 'green' : 'red']]
+             sum.equipment.total && sum.equipment.eligible === sum.equipment.total ? 'st-ok' : 'st-missing']]
           .map(function (c) {
             return '<div class="stat"><div class="num">'
               + (c[2] ? '<span class="chip ' + c[2] + '">' + esc(c[0]) + '</span>' : esc(c[0]))
@@ -392,7 +416,7 @@
     var st = S(); var contractId = pickContract(params);
     trackRecent('ws-register', 'Hồ sơ đầu vào' + (contractId ? ' · ' + contractId : ''));
     if (!contractId) {
-      el.innerHTML = head('Hồ sơ đầu vào — Contractor Document Register', '127 yêu cầu · 14 nhóm · liên kết Stage-Gate G0–G7.')
+      el.innerHTML = head('Hồ sơ đầu vào — Contractor Document Register', 'Vào để biết hồ sơ nào đang chặn gate và quyết định đạt/không đạt từng mục. 127 yêu cầu · 14 nhóm · Stage-Gate G0–G7.')
         + '<div class="empty">Chưa có hợp đồng nào. <a href="#/ws-contractors">Đăng ký nhà thầu và tạo hợp đồng</a> để sinh danh mục hồ sơ theo hợp đồng.</div>';
       bind(el); return;
     }
@@ -425,7 +449,7 @@
     var shownReqs = reqs.slice(0, UI.regLimit || 25);
     var selReq = st.requirements.find(function (r) { return r.id === UI.reqId; }) || null;
     var html = head('Hồ sơ đầu vào — Contractor Document Register',
-      'Hợp đồng ' + contractId + ' · ' + W().contractorName(st, c.contractorId) + ' · ' + c.mode
+      'Vào để xử lý hồ sơ đang chặn gate của hợp đồng ' + contractId + ' · ' + W().contractorName(st, c.contractorId) + ' · ' + c.mode
       + ' · Đã nộp ≠ đạt ≠ sẵn sàng huy động G3 ≠ sẵn sàng thực hiện G4 ≠ quyền PTW của EPC.')
       + '<section class="panel"><div class="ws-form">'
       + '<label class="ws-field"><span>Hợp đồng</span><select id="regContract">' + contractOptions(contractId) + '</select></label>'
@@ -476,11 +500,11 @@
       + '<th class="reg-status">Trạng thái</th><th class="reg-action">Hành động</th></tr></thead><tbody>'
       + shownReqs.map(function (r) {
           var s = W().requirementStatus(st, r);
-          var cls = s.satisfied ? 'green' : (s.state === 'expired' || s.state === 'overdue' || s.state === 'rejected' ? 'red' : 'yellow');
+          var cls = stateClass(s.state, s.satisfied);
           var groupLabel = (W().GROUPS.find(function (g) { return g[0] === r.group; }) || ['', r.group])[1];
           var row = '<tr><td class="reg-code"><b>' + esc(r.catalogueCode) + '</b>'
-            + (r.hardGate ? '<br><span class="chip red">Khóa cứng ' + esc(r.rItem) + '</span>'
-              : (r.rItem ? '<br><span class="chip grey">' + esc(r.rItem) + '</span>' : ''))
+            + (r.hardGate ? '<br><span class="chip st-fail">Khóa cứng ' + esc(r.rItem) + '</span>'
+              : (r.rItem ? '<br><span class="chip st-notyet">' + esc(r.rItem) + '</span>' : ''))
             + (!r.enabled ? '<br><span class="chip ' + (W().isHardRequirement(r) ? 'red' : 'grey') + '">'
               + (W().isHardRequirement(r) ? 'Đã tắt trái quy định — vẫn chặn' : 'Không áp dụng') + '</span>' : '')
             + '</td><td class="reg-title"><b>' + esc(r.title) + '</b><br><span class="muted small">' + esc(groupLabel) + '</span></td>'
@@ -498,7 +522,11 @@
             row += '<tr class="reg-detail-row"><td colspan="5"><div class="reg-detail">'
               + '<p><b>Nguồn:</b> ' + esc(r.source) + '</p>'
               + '<p><b>Phạm vi:</b> ' + esc(r.scope) + '</p>'
-              + '<p><b>Người kiểm tra:</b> ' + esc(r.reviewer) + ' · <b>Hiệu lực/hạn:</b> ' + esc(r.dueRule)
+              + '<p><b>Người kiểm tra:</b> ' + esc(r.reviewer)
+              + (W().checkerRolesFor ? ' · <b>Vai được kết luận:</b> ' + esc(W().checkerRolesFor(r).join('/')) : '')
+              + (W().externalConfirmationFor && W().externalConfirmationFor(r)
+                  ? ' · <b>Xác nhận ngoài hệ thống:</b> ' + esc(W().externalConfirmationFor(r)) + ' — kết luận Đạt phải kèm mã văn bản (externalConfirmationRef)' : '')
+              + ' · <b>Hiệu lực/hạn:</b> ' + esc(r.dueRule)
               + (r.dueDate ? ' · Hạn cụ thể: ' + esc(r.dueDate) : '') + '</p>'
               + '<p><b>Trạng thái phê duyệt yêu cầu:</b> ' + esc(r.approvalStatus) + '</p>'
               + (r.evidence ? '<p><b>Bằng chứng chấp nhận:</b> ' + esc(r.evidence) + '</p>' : '')
@@ -533,10 +561,15 @@
   function docPanelHtml(st, req) {
     var docs = st.documents.filter(function (d) { return d.requirementId === req.id; });
     var s = W().requirementStatus(st, req);
+    var extWho = W().externalConfirmationFor ? W().externalConfirmationFor(req) : '';
+    var checkerRoles = W().checkerRolesFor ? W().checkerRolesFor(req) : [];
     return '<section class="panel" id="docPanel"><h3>Nộp / kiểm tra hồ sơ — ' + esc(req.catalogueCode) + ' · ' + esc(req.title) + '</h3>'
       + '<p><button type="button" class="btn btn-sm" data-ws-act="back-to-register">↑ Quay lại danh sách hồ sơ</button></p>'
       + '<p class="progress-note">Trạng thái hiện tại: <b>' + esc(s.label) + '</b> · Bằng chứng chấp nhận: ' + esc(req.evidence || 'Bản còn hiệu lực, đúng pháp nhân/hợp đồng/phạm vi.')
-      + ' · Tải file ≠ đã kiểm tra; chỉ người kiểm tra kết luận Đạt mới tính đạt yêu cầu.</p>'
+      + ' · Tải file ≠ đã kiểm tra; chỉ người kiểm tra kết luận Đạt mới tính đạt yêu cầu.'
+      + (checkerRoles.length ? ' Vai được kết luận: <b>' + esc(checkerRoles.join('/')) + '</b>.' : '')
+      + (extWho ? ' <b>Mục này cần xác nhận của ' + esc(extWho) + '</b> (ngoài hệ vai mô phỏng): kết luận Đạt phải nhập mã văn bản xác nhận ngoài hệ thống ở dòng hồ sơ — thiếu mã hệ thống sẽ chặn.' : '')
+      + '</p>'
       + '<div class="ws-form">'
       + field('Mã hồ sơ (để trống tự sinh)', 'docCode', '') + field('Tên bản nộp', 'docTitle', req.title)
       + field('Ngày nhận', 'docReceived', W().today(), 'type="date"') + field('Hạn nộp', 'docDue', req.dueDate || '', 'type="date"')
@@ -567,7 +600,7 @@
                     + esc(meta ? meta.name : aid) + '</button> '
                     + '<button type="button" class="btn btn-sm" data-ws-act="att-download" data-id="' + esc(aid) + '">Tải bản gốc</button>'
                     + (meta && meta.sha256 ? '<br><span class="muted small">SHA-256 ' + esc(meta.sha256.slice(0, 16)) + '… · '
-                      + esc(meta.size) + ' bytes</span>' : '<br><span class="chip red">Chưa có metadata/SHA-256 — kiểm tra file</span>');
+                      + esc(meta.size) + ' bytes</span>' : '<br><span class="chip st-fail">Chưa có metadata/SHA-256 — kiểm tra file</span>');
                 }).join('<br>') + '</div><div id="attPreview-' + esc(d.id) + '"></div>' : '')
               + '<details><summary>Checklist kiểm tra (' + ((d.checklist || []).filter(function (i) { return i.result === 'Đạt'; }).length)
               + '/' + ((d.checklist && d.checklist.length) || W().checklistTemplateFor(req).length) + ' đạt)</summary>'
@@ -580,8 +613,11 @@
               + '<div class="ws-form" style="margin-top:6px">' + field('Người kiểm tra kết luận', 'rev-' + d.id, st.currentRole)
               + field('Nhận xét/yêu cầu sửa', 'cmt-' + d.id, '')
               + field('Hết hạn khi Đạt', 'exp-' + d.id, d.expiryDate || '', 'type="date"')
+              + (extWho ? field('Mã văn bản xác nhận ngoài hệ thống * (' + extWho + ')', 'extref-' + d.id,
+                  d.externalConfirmationRef || '', 'placeholder="VD: VB-IPMT-2026-001" required') : '')
               + '<label class="ws-field"><span>Không thời hạn (người kiểm tra xác nhận)</span>'
               + '<input type="checkbox" id="noexp-' + esc(d.id) + '"></label></div>'
+              + (d.externalConfirmationRef ? '<div class="muted small">Mã xác nhận ngoài đã ghi: <b>' + esc(d.externalConfirmationRef) + '</b></div>' : '')
               + '</td></tr>';
           }).join('') + '</tbody></table></div>'
         : '<div class="empty">Chưa nộp bản hồ sơ nào cho yêu cầu này.</div>')
@@ -596,7 +632,7 @@
     trackRecent('ws-import', 'Nhập hàng loạt');
     var kind = UI.importKind, spec = W().IMPORT_SPECS[kind];
     var plan = UI.importPlan;
-    el.innerHTML = head('Nhập hàng loạt CSV / Excel', 'Xem trước → nhận diện cột (tiếng Việt có/không dấu + tiếng Anh) → xác nhận ánh xạ → phát hiện trùng/lỗi từng dòng → chỉ ghi khi bạn xác nhận. Cột chưa ánh xạ có dữ liệu sẽ được cảnh báo rõ, không mất âm thầm.')
+    el.innerHTML = head('Nhập hàng loạt CSV / Excel', 'Vào để nhập hàng loạt có kiểm soát: xem trước → ánh xạ cột → phát hiện trùng/lỗi từng dòng → chỉ ghi khi bạn xác nhận.')
       + '<section class="panel"><div class="ws-form">'
       + selectField('Loại dữ liệu', 'impKind', Object.keys(W().IMPORT_SPECS).map(function (k) { return [k, W().IMPORT_SPECS[k].label]; }), kind)
       + '<label class="ws-field"><span>File .csv hoặc .xlsx</span><input type="file" id="impFile" accept=".csv,.xlsx,text/csv"></label>'
@@ -726,7 +762,7 @@
         + '" value="' + esc(value || '') + '"></label>';
     }
     el.innerHTML = head('Vận hành hiện trường — tạo dữ liệu nguồn từ trống',
-      'Chọn phân hệ để hiện đúng trường của loại bản ghi đó; Trạng thái chọn theo workflow, không gõ tự do. Cùng một nguồn dữ liệu với Register/Gate/Scorecard.')
+      'Vào để ghi dữ liệu vận hành nguồn (lao động, PTW, NCR, giờ công…). Trạng thái chọn theo workflow, không gõ tự do.')
       + '<section class="panel"><p class="progress-note">' + esc(counts) + ' · SIMOPS: ' + st.simops.scenarios.length + '</p>'
       + '<div class="ws-form">'
       + selectField('Phân hệ', 'opsColl', Object.keys(OPS_LABELS).map(function (k) { return [k, OPS_LABELS[k]]; }), coll)
@@ -787,7 +823,7 @@
   function renderReports(el) {
     var st = S(); trackRecent('ws-reports', 'Báo cáo');
     var r = W().reportData(st, UI.reportKind);
-    el.innerHTML = head('Báo cáo & đầu ra', 'Xuất CSV + Excel (.xls) mở được thật; bản in dùng print stylesheet của trình duyệt.')
+    el.innerHTML = head('Báo cáo & đầu ra', 'Vào để xuất báo cáo gửi đi: CSV, Excel (.xls) hoặc bản in. Chọn loại báo cáo rồi tải — không sửa dữ liệu tại đây.')
       + '<section class="panel"><div class="ws-form">'
       + selectField('Loại báo cáo', 'repKind', W().REPORT_KINDS, UI.reportKind)
       + '</div><button type="button" class="btn" data-ws-act="rep-preview">Xem trước</button> '
@@ -806,7 +842,7 @@
   function renderData(el) {
     var st = S(); trackRecent('ws-data', 'Dữ liệu & Backup');
     var info = CCC.Store.legacyInfo && CCC.Store.legacyInfo();
-    el.innerHTML = head('Dữ liệu, Backup & khôi phục', 'IndexedDB trên thiết bị · Backup gồm dữ liệu + lịch sử + đính kèm (JSON + base64) · Không gửi dữ liệu ra ngoài.')
+    el.innerHTML = head('Dữ liệu, Backup & khôi phục', 'Vào để Backup/khôi phục và quản lý vòng đời dữ liệu trên thiết bị. Backup gồm dữ liệu + lịch sử + đính kèm; không gửi ra ngoài.')
       + storageWarning()
       + '<section class="panel"><h3>Trạng thái lưu trữ</h3><p id="storageInfo">Đang đọc dung lượng…</p>'
       + '<p class="progress-note">Workspace: ' + st.contractors.length + ' nhà thầu · ' + st.contracts.length + ' hợp đồng · '
@@ -902,6 +938,13 @@
     var st = S(), Wc = W(), id = btn.getAttribute('data-id');
     switch (action) {
       case 'save-project': {
+        /* Thẩm quyền: ws-core chưa có mutator thiết lập dự án riêng — đi qua
+           guard assertActor với ACTION_ROLES['workspace.admin'] (A1/A10) cùng
+           nguồn ma trận, thay vì gán thẳng không kiểm tra. Giới hạn còn lại:
+           việc ghi st.project vẫn ở view; đề xuất ws-core bổ sung
+           setupProject(st, data) để đóng hẳn đường ghi trực tiếp. */
+        var _gp = Wc.assertActor ? Wc.assertActor(st, {}, (Wc.ACTION_ROLES || {})['workspace.admin'], 'thiết lập dự án') : null;
+        if (_gp) { done(_gp); break; }
         st.project = { name: val('pjName'), owner: val('pjOwner'),
           areas: val('pjAreas').split(',').map(function (x) { return x.trim(); }).filter(Boolean),
           phase: val('pjPhase'), milestones: val('pjMilestones'), scale: val('pjScale'),
@@ -1122,6 +1165,7 @@
         var noExpEl = document.getElementById('noexp-' + id);
         done(Wc.transitionDocument(st, id, tr, { comment: val('cmt-' + id), expiryDate: val('exp-' + id),
           reviewer: val('rev-' + id) || st.currentRole,
+          externalConfirmationRef: val('extref-' + id),
           noExpiryConfirmed: !!(noExpEl && noExpEl.checked) }), 'Đã cập nhật trạng thái hồ sơ. Mọi màn hình tính lại.'); break;
       }
       case 'confirm-readiness':

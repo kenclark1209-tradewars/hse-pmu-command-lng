@@ -75,7 +75,18 @@
       + ncrs.filter(function (n) { return /major/i.test(String(n.level || n.severity || '')) && isOpen(n); }).length;
     var openSw = sws.filter(isStopWorkOpen).length;
     var badCc = ccs.filter(ccBlocking).length;
-    set('count-my-work', decisions, openSw + badCc > 0, decisions + ' việc cần quyết định (Stop Work mở + CC mất/hết hiệu lực + NCR Major mở)');
+    /* Badge Việc của tôi = decide + waiting của myWorkQueue(ws-core) — một
+       nguồn thẩm quyền với panel Việc của tôi (AUD-E15). */
+    var roleNow = roleOf(st);
+    var roleDecisions = decisions;
+    try {
+      if (window.CCC && CCC.WsCore && CCC.WsCore.myWorkQueue) {
+        var q = CCC.WsCore.myWorkQueue(st, roleNow, (CCC.Clock) ? CCC.Clock.now(st) : undefined);
+        roleDecisions = (q.decide || []).length + (q.waiting || []).length;
+      }
+    } catch (e) { /* fallback: tổng quyết định toàn dự án */ }
+    set('count-my-work', roleDecisions, roleDecisions > 0 && openSw + badCc > 0,
+      roleDecisions + ' việc của vai ' + roleNow + ' (quyết/kết luận + đang chờ phía khác, theo myWorkQueue)');
     set('count-contractors', arr('contractors').length, false, arr('contractors').length + ' nhà thầu');
     /* H1: badge đếm theo Stage-Gate hiệu lực (KPI.stageGateOf — một nguồn sự thật
        với scorecard eligibility/WsCore), không tin trường stage thô. */
@@ -110,10 +121,10 @@
     /* Reset workspace chỉ ở màn Dữ liệu & Backup (khu vực nguy hiểm, xác nhận 2 bước);
        nút Reset trên header chỉ hiện trong Present để về fixture demo. */
     if (brTop) { brTop.hidden = !present; brTop.textContent = 'Reset Demo (Present)'; }
-    var smallScreen = window.innerWidth && window.innerWidth <= 1600;
+    document.body.classList.toggle('ccc-present', present);
     if (badge) badge.textContent = present
-      ? (smallScreen ? 'DEMO — DỮ LIỆU GIẢ ĐỊNH' : 'DEMO — DỮ LIỆU GIẢ ĐỊNH (PRESENT)')
-      : (smallScreen ? 'WORKSPACE — DỮ LIỆU TRÊN THIẾT BỊ' : 'KHÔNG GIAN LÀM VIỆC CÁ NHÂN — DỮ LIỆU TRÊN THIẾT BỊ');
+      ? 'DEMO — dữ liệu giả định (Present)'
+      : 'Workspace · dữ liệu trên thiết bị';
     var curLabel = document.getElementById('cccCurrentRoute');
     if (curLabel) {
       var activeNav = document.querySelector('.nav-item[data-route="' + current.route + '"] .nav-txt b');
@@ -224,7 +235,26 @@
     toast._timer = setTimeout(function () { toast.classList.remove('show'); }, 3500);
   }
 
+  function markEmbed() {
+    var embedded = false;
+    try { embedded = window.self !== window.top; } catch (e) { embedded = true; }
+    if (/[?&]embed=1\b/.test(location.search || '')) embedded = true;
+    document.body.classList.toggle('ccc-embedded', embedded);
+    document.body.classList.toggle('ccc-standalone', !embedded);
+    /* Menu mobile nằm trong topbar duy nhất (không thêm hàng chrome riêng);
+       mô tả nav thành tooltip vì sidebar chỉ còn 1 dòng/mục. */
+    var menuBtn = document.getElementById('cccMenuBtn');
+    var topbar = document.querySelector('.topbar');
+    if (menuBtn && topbar && menuBtn.parentNode !== topbar) topbar.insertBefore(menuBtn, topbar.firstChild);
+    document.querySelectorAll('.nav-item').forEach(function (a) {
+      var small = a.querySelector('.nav-txt small');
+      var b = a.querySelector('.nav-txt b');
+      if (small && b && !a.title) a.title = b.textContent + ' — ' + small.textContent;
+    });
+  }
+
   function bindChrome() {
+    markEmbed();
     var vi = document.getElementById('btnLangVi');
     var en = document.getElementById('btnLangEn');
     if (vi) vi.addEventListener('click', function () { applyLang('vi'); });

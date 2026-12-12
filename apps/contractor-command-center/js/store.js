@@ -181,7 +181,20 @@
     if (mode !== 'present') { load(); workspaceState = state; mode = 'present'; }
     state = window.CCC.Seed.baseSeed(); save(); return state;
   }
+  /* AUD-E02: ghi đè toàn bộ workspace (import/restore/reset) là quản trị dữ
+     liệu — chỉ A1 (quản trị workspace) / A10 (hồ sơ & dữ liệu). EPC/SEC/
+     GĐDA/GUEST không import ghi đè hay reset dữ liệu hệ thống. Present demo
+     reset() giữ nguyên (fixture giả lập cô lập, nhãn DEMO). */
+  function workspaceAdminGuard(actionLabel) {
+    var role = (get() && get().currentRole) || '';
+    if (role === 'A1' || role === 'A10') return null;
+    return { ok: false, blocked: true, code: 'ROLE_NOT_AUTHORIZED',
+      error: 'Vai ' + (role || '(chưa xác định)') + ' không có thẩm quyền ' + actionLabel
+        + ' — chỉ A1/A10 quản trị workspace. Dữ liệu hiện tại còn nguyên.' };
+  }
   function resetWorkspace() {
+    var _gr = workspaceAdminGuard('reset workspace về trống');
+    if (_gr) return _gr;
     workspaceState = emptyWs(); state = workspaceState; mode = 'workspace';
     var store = ls(); if (store) { try { store.removeItem(WS_LS_KEY); } catch (e) {} }
     saveAsync();
@@ -210,13 +223,17 @@
     try { o = JSON.parse(text); } catch (e) {
       return { ok: false, error: 'File không phải JSON hợp lệ. Dữ liệu hiện tại còn nguyên.' };
     }
-    // Backup workspace V6.1
+    // Backup workspace V6.1 — ghi đè workspace thật: chỉ A1/A10 (AUD-E02).
     if (o && o.format === 'ccc-workspace-backup') {
+      var _gi1 = workspaceAdminGuard('import backup ghi đè workspace');
+      if (_gi1) return _gi1;
       var c = core(); var r = c.restoreBackup(o);
       if (!r.ok) return r;
       return restoreWorkspaceBackup(o);
     }
     if (o && o.version === 'ccc-workspace-v61') {
+      var _gi2 = workspaceAdminGuard('import state ghi đè workspace');
+      if (_gi2) return _gi2;
       /* State thô (không wrapper backup/checksum) đi qua CÙNG chuẩn hoá như restore
          backup (R06): đủ mảng lõi mới nạp; catalogue 127 mục được dựng lại, khóa
          cứng/LAW đã tắt bật lại, status/stage/lifecycle tự phong hạ theo gate thật.
@@ -235,6 +252,12 @@
     }
     if (!o || typeof o !== 'object' || Array.isArray(o))
       return { ok: false, error: 'File import phải là dữ liệu dạng object JSON. Dữ liệu hiện tại còn nguyên.' };
+    /* Import fixture DEMO vào Present: vai quản trị/assurance (A1/A2/A6/A10);
+       EPC/SEC/GĐDA/GUEST không nạp dữ liệu thay hệ thống. */
+    var _roleImp = (get() && get().currentRole) || '';
+    if (['A1','A2','A6','A10'].indexOf(_roleImp) < 0)
+      return { ok: false, blocked: true, code: 'ROLE_NOT_AUTHORIZED',
+        error: 'Vai ' + (_roleImp || '(chưa xác định)') + ' không có thẩm quyền import dữ liệu — chỉ A1/A2/A6/A10. Dữ liệu hiện tại còn nguyên.' };
     if (o.version !== 'ccc-demo-v1')
       return { ok: false, error: 'Phiên bản dữ liệu không khớp (nhận "' + (o.version || '(thiếu)') + '"). Dữ liệu hiện tại còn nguyên.' };
     var missing = CORE_ARRAYS.filter(function (k) { return !Array.isArray(o[k]); });
@@ -275,6 +298,8 @@
     return { ok: true, contracts: o.contracts.length, workers: o.workers.length, present: true };
   }
   function restoreWorkspaceBackup(obj) {
+    var _gb = workspaceAdminGuard('khôi phục backup ghi đè workspace');
+    if (_gb) return Promise.resolve(_gb);
     var c = core(); var r = c.restoreBackup(obj);
     if (!r.ok) return r;
     var prevState = workspaceState; var prevMode = mode;
