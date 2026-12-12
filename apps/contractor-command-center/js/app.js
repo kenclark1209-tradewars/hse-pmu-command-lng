@@ -213,13 +213,13 @@
     }
     render();
     // UX-023: phản hồi nhìn thấy khi đổi vai.
-    var labels = { A1: 'Trưởng ban HSSE — quyết gỡ Stop Work, EA có điều kiện, đóng NCR Major',
-      A2: 'Phó Trưởng ban — gỡ Stop Work khi có ủy quyền', A3: 'Quản lý xây dựng',
-      A4: 'Control of Work — kiểm chứng SIMOPS/PTW, không cấp PTW thay EPC',
-      A6: 'Assurance Lead — xác minh CAPA, đề xuất Do Not Use', A7: 'Môi trường',
-      A8: 'Ứng cứu khẩn cấp — quyết điểm thiếu hụt ứng cứu', A9: 'Đào tạo & Năng lực',
-      A10: 'Hồ sơ & Dữ liệu', B1: 'Trưởng khu LNG (Z2/Z4)', B2: 'Trưởng khu Nhà máy điện (Z3/Z4)',
-      B3: 'Trưởng khu Biển (Z1/Z5)', SEC: 'An ninh (ngoài biên chế)',
+    var labels = { A1: 'Trưởng ban HSE — quyết gỡ Stop Work, EA có điều kiện, đóng NCR Major',
+      A2: 'Phó Trưởng ban HSE — gỡ Stop Work khi có ủy quyền', A3: 'Kỹ sư An toàn quy trình',
+      A4: 'Control of Work & Interface Coordinator — kiểm chứng SIMOPS/PTW, không cấp PTW thay EPC',
+      A6: 'System & Assurance Lead — xác minh CAPA, đề xuất Do Not Use', A7: 'Chuyên viên Môi trường',
+      A8: 'Chuyên viên SKNN & Y tế — quyết điểm thiếu hụt ứng cứu', A9: 'Chuyên viên Đào tạo & Năng lực',
+      A10: 'Chuyên viên Hồ sơ & Dữ liệu', B1: 'Trưởng khu LNG — Z2', B2: 'Trưởng khu Nhà máy điện — Z3',
+      B3: 'Trưởng khu Biển — Z1', SEC: 'Security Coordinator (ngoài biên chế)',
       EPC: 'PTW Coordinator phía nhà thầu — cấp PTW, đánh dấu CAPA hoàn thành',
       'contract-authority': 'Cấp có thẩm quyền hợp đồng — quyết Do Not Use',
       'GĐDA': 'Giám đốc Dự án — quyết Do Not Use', GUEST: 'Khách xem — chỉ đọc' };

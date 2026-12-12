@@ -143,12 +143,15 @@
     G6:'Rút quân', G7:'Đánh giá cuối & đóng hợp đồng' };
 
   /* ============ WORKSPACE TRỐNG ============ */
+  /* Danh mục chức danh chuẩn PA1 — đồng bộ content.json orgChart.chartA1
+     (org-hierarchy v2, 12/12/2026). Chỉ nhãn hiển thị; mã vai và thẩm
+     quyền trong rules/ws-core không đổi theo nhãn. */
   var HSSE_TEMPLATE = [
-    ['A1','Trưởng ban HSSE'],['A2','Phó Trưởng ban'],['A3','Quản lý xây dựng'],
-    ['A4','Control of Work / SIMOPS'],['A6','Assurance Lead'],['A7','Môi trường'],
-    ['A8','Ứng cứu khẩn cấp'],['A9','Đào tạo & Năng lực'],['A10','Hồ sơ & Dữ liệu'],
-    ['B1','Trưởng khu vực 1'],['B2','Trưởng khu vực 2'],['B3','Trưởng khu vực 3'],
-    ['SEC','An ninh (ngoài biên chế)']
+    ['A1','Trưởng ban HSE'],['A2','Phó Trưởng ban HSE'],['A3','Kỹ sư An toàn quy trình'],
+    ['A4','Control of Work & Interface Coordinator'],['A6','System & Assurance Lead'],['A7','Chuyên viên Môi trường'],
+    ['A8','Chuyên viên SKNN & Y tế'],['A9','Chuyên viên Đào tạo & Năng lực'],['A10','Chuyên viên Hồ sơ & Dữ liệu'],
+    ['B1','Trưởng khu LNG — Z2'],['B2','Trưởng khu Nhà máy điện — Z3'],['B3','Trưởng khu Biển — Z1'],
+    ['SEC','Security Coordinator (ngoài biên chế)']
   ];
   function emptyWorkspace(nowIso) {
     var now = nowIso || new Date().toISOString();
