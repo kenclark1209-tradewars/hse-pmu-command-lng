@@ -285,31 +285,6 @@ body{font-size:14px;line-height:1.62}h1,h2,h3,h4{letter-spacing:-.018em}h1{font-
    Mỗi cột = 1 vị trí báo cáo trực tiếp A1 + các vị trí do vị trí đó quản (xếp dọc bên dưới).
    Desktop: các cột chia đều khung, chữ vẫn đọc được. Mobile (<=760px): các cột xếp dọc 1 cột.
    Mindmap tương tác phía trên vẫn giữ cây ngang + cuộn khi tràn (công cụ khám phá riêng). */
-.treefit{margin:6px 0 4px}
-.treefit-top{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:10px}
-.treefit-top .tf-node{width:100%;max-width:430px}
-.treefit-band{text-align:center;font-size:12px;font-weight:700;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:7px 12px;margin-bottom:10px;line-height:1.55}
-.treefit-band b{color:var(--text)}
-.treefit-grid{display:grid;gap:10px}
-.treefit-branch{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;background:var(--panel2)}
-.tf-sub{font-size:11px;font-weight:700;color:var(--muted)}
-.tf-node{display:block;text-align:left;padding:10px 12px;border:1px solid var(--line);border-top:3px solid var(--mmc,var(--faint));border-radius:10px;background:var(--panel3);overflow-wrap:break-word;cursor:pointer}
-.tf-node.fam-lead{--mmc:var(--accent)}
-.tf-node.fam-ops{--mmc:var(--accent2)}
-.tf-node.fam-spec{--mmc:var(--purple)}
-.tf-node.fam-sup{--mmc:var(--faint)}
-.tf-node.dotted{border-style:dashed}
-.tf-node.external{border-style:dashed;border-color:var(--amber)}
-.tf-node.center{border-color:var(--accent)}
-.tf-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px}
-.tf-num{font:800 11px ui-monospace,monospace;color:#fff;background:var(--accent);border-radius:99px;padding:2px 8px;white-space:nowrap}
-.tf-code{font:800 11px ui-monospace,monospace;color:var(--mmc);background:color-mix(in srgb,var(--mmc) 12%,transparent);border:1px solid color-mix(in srgb,var(--mmc) 40%,transparent);padding:2px 7px;border-radius:99px;white-space:nowrap}
-.tf-count{margin-left:auto;font-size:11px;font-weight:750;color:var(--muted)}
-.tf-node b{font-size:13px;line-height:1.35;display:block}
-.tf-node .tf-tag{display:block;font-size:11px;font-weight:700;color:var(--amber);margin-top:2px}
-.tf-node .tf-duty{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45}
-.tf-child{margin-left:12px;border-left:2px solid var(--line);padding-left:8px;display:flex;flex-direction:column;gap:8px}
-@media(max-width:760px){.treefit-grid{grid-template-columns:1fr!important}.treefit-top .tf-node{max-width:none}}
 @media(max-width:760px){.mm-node{width:170px}.mm-node.center{width:230px}}
 .deck-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .deck-card{display:flex;flex-direction:column;gap:9px}
@@ -699,60 +674,195 @@ h1{font-size:28px;line-height:1.15}h2{font-size:18px;line-height:1.3}h3{font-siz
 @media(max-width:640px){.mode-toggle span,.focus-read-btn{display:none!important}.breadcrumb strong{max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 /* Chatbot FAB bớt glow */
 .chatbot-fab,.chatbot-fab-label{box-shadow:none!important}
-/* ===== Sơ đồ tổ chức enterprise ===== */
+/* ===== Org chart V3 Concept C (12/12/2026, APPROVED WITH CONDITIONS):
+   Hybrid Executive Command — hai cánh, một trục chỉ huy GĐDA→A1→A2.
+   Quan hệ cha–con sinh từ parent_id; vị trí cánh chỉ là sắp xếp không gian.
+   Nét liền = báo cáo trực tiếp · amber nét đứt = giám sát EPC ·
+   slate nét đứt = phối hợp chức năng · viền đứt = ngoài biên chế. ===== */
 #app[data-v6view="orgchart"]:not([data-v6tab="chart"]) :is(#mod-org-ent,.ent-legacy){display:none}
-.ent-org{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:20px;margin:0 0 16px}
-.ent-org-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
-.ent-org-head h2{margin:0}
-.ent-tools{display:flex;gap:8px;flex-wrap:wrap}
-.ent-tools .btn{min-height:36px;padding:6px 12px}
-.ent-legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:8px 0 4px}
-.ent-legend .lg-solid{display:inline-block;width:28px;border-top:2px solid var(--border-strong);vertical-align:middle;margin-right:6px}
-.ent-legend .lg-dash{display:inline-block;width:28px;border-top:2px dashed var(--amber);vertical-align:middle;margin-right:6px}
-.ent-viewport{overflow:auto;padding:8px 4px 4px}
-.ent-org-inner{transform-origin:top center;min-width:0}
-.ent-pmu{border:1px solid var(--border-strong);border-radius:var(--r-lg);padding:20px 16px 16px;position:relative}
-.ent-pmu-label{position:absolute;top:-10px;left:16px;background:var(--surface);padding:0 8px;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--text)}
-.ent-tier{display:grid;gap:12px;position:relative;margin-top:28px}
-.ent-tier:first-of-type{margin-top:8px}
-.ent-tier.t1{grid-template-columns:minmax(0,340px);justify-content:center}
-.ent-tier.t2{grid-template-columns:repeat(5,minmax(0,1fr))}
-.ent-tier.t3{grid-template-columns:repeat(6,minmax(0,1fr))}
-.ent-tier::before{content:"";position:absolute;top:-15px;left:8%;right:8%;border-top:2px solid var(--border-strong)}
-.ent-tier.t1::before{display:none}
-.ent-node{position:relative;display:block;width:100%;text-align:left;background:var(--surface-2);border:1px solid var(--border-strong);border-radius:var(--r-md);padding:12px;color:var(--text);min-height:88px;cursor:pointer;font:inherit}
-.ent-node::before{content:"";position:absolute;top:-15px;left:50%;height:14px;border-left:2px solid var(--border-strong)}
-.ent-tier.t1 .ent-node::before{display:none}
-.ent-node:hover{border-color:var(--amber)}
-.ent-node:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-.ent-node .ent-code{display:inline-block;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:12px;color:#221303;background:var(--amber);border-radius:var(--r-sm);padding:1px 7px;margin-bottom:6px}
-.ent-node.lead{border-color:var(--amber)}
-.ent-node.ext{border-style:dashed;background:transparent}
-.ent-node.ext .ent-code{background:transparent;color:var(--amber);border:1px dashed var(--amber)}
-.ent-node b{display:block;font-size:13.5px;line-height:1.35}
-.ent-node .ent-scope{display:block;font-size:12px;color:var(--muted);line-height:1.45;margin-top:4px}
-.ent-node .ent-count{float:right;font-size:12px;color:var(--faint)}
-.ent-tier.t3{grid-template-columns:2fr 1fr}.ent-sub-grid{display:grid;gap:12px;margin-top:8px}.ent-sub-grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.ent-sub-grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.v6-tabs{background:var(--bg);z-index:6}
-.ent-group-label{grid-column:1/-1;font-size:12px;color:var(--muted);margin:0}
-.ent-sec-row{display:grid;grid-template-columns:minmax(0,340px);justify-content:center;margin-top:28px;position:relative}
-.ent-sec-row::before{content:"";position:absolute;top:-15px;left:50%;height:14px;border-left:2px dashed var(--amber)}
-.ent-contractor{border:1px dashed var(--amber);border-radius:var(--r-lg);padding:20px 16px 16px;position:relative;margin-top:36px}
-.ent-contractor::before{content:"";position:absolute;top:-29px;left:50%;height:28px;border-left:2px dashed var(--amber)}
-.ent-contractor-label{position:absolute;top:-10px;left:16px;background:var(--surface);padding:0 8px;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--amber)}
-.ent-contractor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.ent-note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.6}
+.org2{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:20px;margin:0 0 16px}
+.org2:fullscreen{background:var(--bg);overflow:auto;padding:24px}
+.org2-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:4px}
+.org2-head h2{margin:0}
+.org2-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.org2-tools .btn{min-height:36px;padding:6px 12px}
+.org2-scale{font-size:12.5px;color:var(--muted);min-width:44px;text-align:center}
+.org2-legend{display:none;gap:8px 18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);padding:8px 0 10px;line-height:1.5}
+.org2-legend.open{display:flex}
+.org2-legend .lg-note{flex-basis:100%}
+.org2-legend .lg-note b{color:var(--amber)}
+.org2-viewseg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.org2-viewseg .btn{border:0;border-radius:0;min-height:36px}
+.org2-viewseg .btn.on{background:var(--amber);color:#1a1405;font-weight:700}
+.org2[data-effective="tree"] .org2-tools [data-action="org-zoom-out"],.org2[data-effective="tree"] .org2-tools [data-action="org-zoom-in"],.org2[data-effective="tree"] .org2-tools [data-action="org-zoom-fit"],.org2[data-effective="tree"] .org2-scale{display:none}
+.org2-legend .lg-solid{display:inline-block;width:28px;border-top:2.5px solid #7fa6c4;vertical-align:middle;margin-right:6px}
+.org2-legend .lg-axis{display:inline-block;width:28px;border-top:4px solid #e8b34b;vertical-align:middle;margin-right:6px}
+.org2-legend .lg-sec{display:inline-block;width:28px;border-top:4px solid #aebfd0;vertical-align:middle;margin-right:6px}
+.org2-legend .lg-epc{display:inline-block;width:28px;border-top:2.5px dashed var(--amber);vertical-align:middle;margin-right:6px}
+.org2-legend .lg-coord{display:inline-block;width:28px;border-top:2.5px dashed #8fa3b5;vertical-align:middle;margin-right:6px}
+.org2-legend .lg-ext{display:inline-block;width:20px;height:12px;border:1.5px dashed var(--amber);border-radius:3px;vertical-align:middle;margin-right:6px}
+.org2-legend .lg-sw{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.org2-layout{display:flex;gap:14px;align-items:stretch}
+.org2-viewport{position:relative;flex:1 1 auto;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-md);background:radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 0);background-size:26px 26px;cursor:grab;touch-action:none;min-height:320px}
+.org2-viewport.panning{cursor:grabbing}
+.org2-stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.org2-edges{position:absolute;left:0;top:0;overflow:visible}
+.org2-edge{fill:none;stroke:#7fa6c4;stroke-width:2.4;stroke-linejoin:round}
+.org2-edge.grp-blue{stroke:#4f9dd8}.org2-edge.grp-purple{stroke:#9a7fd4}.org2-edge.grp-slate{stroke:#8fa3b5}
+.org2-edge.grp-gold{stroke:#e8b34b;stroke-width:3.6}
+.org2-edge.edge-sec{stroke:#aebfd0;stroke-width:3.6}
+.org2-edge.edge-sec-halo{stroke:var(--bg);stroke-width:7;opacity:.85}
+.org2-edge.hl{stroke:var(--amber);stroke-width:3.8}
+.org2-edge.dim{opacity:.12}
+.org2-edge.epc-sup{stroke:var(--amber);stroke-width:2.4;stroke-dasharray:7 6}
+.org2-edge.coord{stroke:#8fa3b5;stroke-width:2.2;stroke-dasharray:3 5}
+.org3-zone{position:absolute;border:1px solid #1d3a52;border-radius:14px;background:rgba(13,36,56,.5);pointer-events:none}
+.org3-zone.axis{border-style:dashed;border-color:#3a5a76;background:rgba(244,182,58,.045)}
+.org3-zone.sec{border:1.5px dashed #aebfd0;background:rgba(143,163,181,.10)}
+.org3-zone.sec .zh{color:#c7d8e6}
+.org3-zone.epc{border:1.5px dashed var(--amber);background:rgba(244,182,58,.05)}
+.org3-zone .zh{position:absolute;z-index:3;top:6px;left:50%;transform:translateX(-50%);max-width:calc(100% - 12px);padding:1px 8px;background:#0b1f33;border-radius:6px;font-size:12px;font-weight:700;letter-spacing:.06em;white-space:nowrap;overflow:hidden;color:var(--muted);text-align:center;line-height:1.35}
+.org3-zone.axis .zh{color:var(--amber)}
+.org3-zone.epc .zh{color:var(--amber)}
+.org3-zone.sys{border:1.5px dashed #9a7fd4;background:rgba(154,127,212,.08)}
+.org3-zone.wing-l .zh{left:14px;transform:none}
+.org3-zone.wing-r .zh{left:auto;right:14px;transform:none}
+.org3-zone.sys .zh{top:auto;bottom:3px;left:8px;transform:none;color:#c9b8ec;font-size:11px;letter-spacing:.02em}
+.org2-node{position:absolute;box-sizing:border-box;background:linear-gradient(180deg,#12304b,#0e2740);border:1px solid var(--line);border-left:5px solid var(--gc,#8fa3b5);border-radius:10px;padding:6px 10px 5px;color:var(--text);cursor:pointer;overflow:hidden;transition:opacity .2s}
+:root[data-theme="light"] .org2-node{background:var(--surface-2)}
+.org2-node:hover{border-color:#4a7194;border-left-color:var(--gc,#8fa3b5)}
+.org2-node:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.org2-node.lead{border:2px solid #d99a2b;border-left:6px solid var(--amber)}
+.org2-node.a1card{border-color:var(--amber);background:linear-gradient(180deg,#1a3350,#122a44)}
+:root[data-theme="light"] .org2-node.a1card{background:var(--surface-2)}
+.org2-node.ext{border-style:dashed;border-left-style:solid}
+.org2-node.hl{box-shadow:0 0 0 2px var(--amber)}
+.org2-node.anc-direct{box-shadow:0 0 0 2.5px var(--amber)}
+.org2-node.anc{box-shadow:0 0 0 2px #d99a2b;outline:1.5px dashed #d99a2b;outline-offset:3px}
+.org2-node.direct-kid{box-shadow:0 0 0 2.5px #4f9dd8}
+.org2-node.indirect-kid{box-shadow:0 0 0 2px #7fb6dd;outline:1.5px dashed #7fb6dd;outline-offset:3px}
+.org2-node.sel{box-shadow:0 0 0 3px var(--amber),0 10px 28px rgba(0,0,0,.45);z-index:5}
+.org2-node.dim{opacity:.3}
+.org2-node .org2-top{display:flex;align-items:center;gap:7px}
+.org2-node .org2-code{font-family:"Space Grotesk",sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.05em;color:var(--gc,#eaf2f8);background:#081622;border:1px solid var(--gc,#8fa3b5);border-radius:5px;padding:0 6px}
+:root[data-theme="light"] .org2-node .org2-code{background:var(--surface)}
+.org2-node .org2-count{font-size:13px;font-weight:700;color:var(--amber)}
+.org2-node .org2-badge{margin-left:auto;font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:0 7px;white-space:nowrap}
+.org2-node b{display:block;font-size:16px;line-height:1.18;margin-top:2px}
+.org2-node.mgr{border-width:2px;border-left-width:7px}
+.org2-node.mgr b{font-size:18.5px}
+.org2-node.a1card b{font-size:20px}
+.org2-node.a2card b{font-size:19px}
+.org2-node.gdda b{font-size:17px}
+.org2-node .org2-scope{display:block;font-size:13px;color:var(--muted);line-height:1.32;margin-top:3px}
+.org2-node .org2-foot{display:block;font-size:13.5px;color:#c7d8e6;line-height:1.32;margin-top:3px;border-top:1px dashed #24425e;padding-top:2px}
+.org2-node.mgr .org2-foot{padding-right:26px}
+:root[data-theme="light"] .org2-node .org2-foot{color:var(--text)}
+.org2-node .org2-foot b{display:inline;font-size:13.5px;color:#fff;margin:0}
+:root[data-theme="light"] .org2-node .org2-foot b{color:var(--text)}
+.org2-toggle{position:absolute;right:6px;bottom:5px;width:24px;height:22px;border:1px solid var(--line);border-radius:6px;background:#081622;color:var(--amber);cursor:pointer;font-size:13px;line-height:1;z-index:3}
+.org2-epc-node{position:absolute;box-sizing:border-box;border:1.5px dashed var(--amber);border-radius:10px;padding:7px 12px;background:rgba(244,182,58,.07);color:var(--text);text-align:center;overflow:hidden;cursor:pointer;font:inherit}
+.org2-epc-node:hover{border-color:#ffd27a;background:rgba(244,182,58,.13)}
+.org2-epc-node.sel{box-shadow:0 0 0 3px var(--amber)}
+.org2-epc-node .org2-code{display:inline-block;font-family:"Space Grotesk",sans-serif;font-weight:800;font-size:13px;color:var(--amber);border:1px dashed var(--amber);border-radius:5px;padding:1px 7px}
+.org2-epc-node b{display:block;font-size:16.5px;margin-top:2px;color:var(--amber)}
+.org2-epc-node span{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.org2-coord-label{position:absolute;transform:translate(-50%,-50%);background:#081622;border:1px solid rgba(244,182,58,.5);border-radius:6px;padding:2px 8px;font-size:12.5px;font-weight:700;color:var(--amber);white-space:nowrap;z-index:4}
+.org2-coord-label.coord{border-color:#8fa3b5;color:#c7d8e6}
+.org2-coord-label.sec-label{border-color:#aebfd0;color:#e6eef5;transform:translate(-50%,-50%) rotate(-90deg);font-size:12px}
+.org2-panel{flex:0 0 330px;width:330px;max-height:100%;overflow:auto;background:var(--surface);border:1px solid var(--amber);border-radius:var(--r-md);padding:16px}
+.org2-panel h3{margin:4px 0 2px;font-size:17px}
+.org2-panel .org2-panel-sub{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.org2-panel dl{display:grid;grid-template-columns:118px 1fr;gap:7px 12px;margin:0;font-size:13px}
+.org2-panel dt{color:var(--muted);font-weight:600}
+.org2-panel dd{margin:0;line-height:1.5}
+.org2-panel .org2-panel-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.org2-panel .org2-close{float:right}
+.org2-note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.6}
+.org2-mtree{display:none;flex:1 1 auto;min-width:0;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 10px}
+.org2[data-orgview="tree"] .org2-viewport{display:none}
+.org2[data-orgview="tree"] .org2-mtree{display:block}
+.org2-mtree ul{list-style:none;margin:0;padding-left:20px;border-left:2px solid var(--border-strong)}
+.org2-mtree>ul{padding-left:0;border-left:0}
+.org2-mtree li{position:relative;margin:8px 0}
+.org2-mtree li::before{content:"";position:absolute;left:-20px;top:24px;width:16px;border-top:2px solid var(--border-strong)}
+.org2-mtree>ul>li::before{display:none}
+.org2-mnode{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;background:var(--surface-2);border:1.5px solid var(--border-strong);border-left:5px solid var(--gc,#8fa3b5);border-radius:var(--r-md);padding:10px;color:var(--text);font:inherit;cursor:pointer}
+.org2-mnode.mgr{border-width:2px;border-left-width:7px}
+.org2-mnode.ext{border-style:dashed;border-left-style:solid;background:transparent}
+.org2-mnode.hl{border-color:var(--amber)}
+.org2-mnode.sel{box-shadow:0 0 0 2.5px var(--amber)}
+.org2-mnode.dim{opacity:.4}
+.org2-mnode .org2-code{flex:none;font-family:"Space Grotesk",sans-serif;font-weight:800;font-size:13px;color:var(--gc,#eaf2f8);border:1px solid var(--gc,#8fa3b5);border-radius:5px;padding:1px 7px}
+.org2-mnode b{font-size:15.5px;line-height:1.3}
+.org2-mnode.mgr b{font-size:17px}
+.org2-mnode small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.45}
+.org2-mtoggle{flex:none;min-width:32px;height:30px;border:1px solid var(--border-strong);border-radius:14px;background:var(--surface);color:var(--amber);cursor:pointer}
+.org2-mepc{margin-top:14px;border:1.5px dashed var(--amber);border-radius:var(--r-md);padding:12px}
+.org2-mepc>b{color:var(--amber);font-size:13px;letter-spacing:.05em}
+.org2-mepc p{font-size:12.5px;color:var(--muted);line-height:1.55;margin:6px 0 0}
+.org2-mepc-box{display:block;width:100%;text-align:left;margin-top:8px;border:1.5px dashed var(--amber);border-radius:var(--r-md);padding:9px 12px;background:rgba(244,182,58,.07);color:var(--text);font:inherit;cursor:pointer}
+.org2-mepc-box b{color:var(--amber);font-size:15px}
+.org2-mepc-box small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.45}
+.org2-mepc-box.sel{box-shadow:0 0 0 2.5px var(--amber)}
+/* 820/mobile mac dinh cay doc (auto); 1180 mac dinh so do truc quan; nut chon ghi de moi kho */
+@media(max-width:900px){
+ .org2[data-orgview="auto"] .org2-viewport{display:none}
+ .org2[data-orgview="auto"] .org2-mtree{display:block}
+}
+.org3-presentbar{display:none}
 .ent-legacy{border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 16px;margin:0 0 16px;background:var(--surface)}
 .ent-legacy summary{cursor:pointer;color:var(--muted);font-size:13px}
-@media(max-width:900px){.ent-tier.t2{grid-template-columns:repeat(3,minmax(0,1fr))}.ent-tier.t3{grid-template-columns:1fr}.ent-sub-grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.ent-contractor-grid{grid-template-columns:1fr}}
-@media(max-width:560px){
- .ent-org{padding:16px 12px}.ent-pmu,.ent-contractor{padding:16px 10px 12px}
- .ent-tier.t1,.ent-tier.t2,.ent-tier.t3,.ent-sec-row,.ent-sub-grid.g4,.ent-sub-grid.g2{grid-template-columns:1fr;justify-content:stretch;margin-top:20px}
- .ent-tier::before{display:none}
- .ent-node{min-height:0;padding:12px 12px 12px 20px}
- .ent-node::before{top:50%;left:6px;height:0;width:8px;border-left:0;border-top:2px solid var(--border-strong)}
- .ent-contractor-grid{grid-template-columns:1fr}
+/* Presentation Mode 16:9 — khác thật Operational: ẩn chữ phụ, chức danh lớn */
+body.org3-present{overflow:hidden}
+body.org3-present .org2{position:fixed;inset:0;z-index:90;margin:0;border:0;border-radius:0;background:var(--bg);padding:14px 18px 84px;display:flex;flex-direction:column}
+body.org3-present .org2-head,body.org3-present .org2-legend,body.org3-present .org2-note,body.org3-present .org2-panel,body.org3-present .org2-mtree{display:none!important}
+body.org3-present .org2-layout{flex:1;min-height:0}
+body.org3-present .org2-viewport{display:block!important;flex:1}
+body.org3-present .org2-node .org2-scope,body.org3-present .org2-epc-node span{display:none}
+body.org3-present .org2-node b{font-size:19px}
+body.org3-present .org2-node.mgr b{font-size:21px}
+body.org3-present .org2-node.a1card b{font-size:24px}
+body.org3-present .org2-node.a2card b{font-size:22px}
+body.org3-present .org2-node.gdda b{font-size:20px}
+body.org3-present .org2-epc-node b{font-size:18px}
+body.org3-present .org2-toggle{display:none}
+body.org3-present .org2-node .org2-foot{padding-right:0}
+body.org3-present .org2-node .org2-foot{font-size:13.5px}
+body.org3-present .org2-node .org2-foot b{font-size:13.5px}
+body.org3-present .org3-presentbar{display:flex;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:95;gap:8px;background:rgba(8,22,34,.94);border:1px solid var(--line);border-radius:12px;padding:8px;align-items:center;flex-wrap:nowrap;justify-content:center;max-width:98vw;overflow-x:auto}
+body.org3-present .org3-presentbar .btn{white-space:nowrap;min-height:38px}
+body.org3-present .org3-presentbar .btn.on{background:var(--amber);color:#1a1405;border-color:var(--amber)}
+body.org3-present .org3-lvltxt{font-size:13px;min-width:82px;text-align:center;color:var(--text)}
+/* Desktop sơ đồ: thu sidebar thành rail icon + giảm padding để chart
+   1088px vừa khung ngay lúc mở ở 1280/1440 (scale 100%, không pan).
+   Chỉ áp dụng tab Sơ đồ A; màn khác giữ sidebar đầy đủ. */
+@media(min-width:1181px){
+ body:has(#app[data-v6view="orgchart"][data-v6tab="chart"]) .sidebar{width:76px;flex-basis:76px;padding:18px 10px}
+ body:has(#app[data-v6view="orgchart"][data-v6tab="chart"]) .sidebar .brand{justify-content:center;padding:0 0 16px}
+ body:has(#app[data-v6view="orgchart"][data-v6tab="chart"]) .sidebar :is(.brand-copy,.brand-credit,.project-identity,.sidebottom,.nav-group-label,.navlabel,.navshort){display:none!important}
+ body:has(#app[data-v6view="orgchart"][data-v6tab="chart"]) .sidebar .nav button{justify-content:center;padding:11px 0}
+ body:has(#app[data-v6view="orgchart"][data-v6tab="chart"]) .sidebar .navicon{width:auto}
+ body:has(#app[data-v6view="orgchart"][data-v6tab="chart"]) .sidebar .brand-logo{width:52px;height:62px}
+ body:has(#app[data-v6view="orgchart"][data-v6tab="chart"]) .main{padding:20px 18px}
+ body:has(#app[data-v6view="orgchart"][data-v6tab="chart"]) .org2{padding:16px}
 }
+/* Mobile 390: tab sticky không chui dưới topbar; breadcrumb không cắt chữ */
+@media(max-width:760px){.v6-tabs{top:100px}}
+@media(max-width:640px){.topbar .breadcrumb,.topbar .home-link{display:none}}
+/* iPad 1180/820 + mobile 390: panel xuong duoi; chon so do/cay bang nut
+   (1180 mac dinh so do truc quan, <=900 mac dinh cay doc — xem tren) */
+@media(max-width:1180px){
+ .org2{padding:16px 12px}
+ .org2-layout{flex-direction:column}
+ .org2-panel{flex:none;width:auto;max-height:none;margin-top:12px}
+ .org2-legend-hint{display:none}
+}
+.org2-panhint{position:absolute;left:10px;top:10px;z-index:4;background:var(--surface);border:1px solid var(--amber);color:var(--amber);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;pointer-events:none}
+/* Pill Phương án không bị thanh workspace/tab sticky che chữ: nền đặc + neo cuộn chừa đủ 2 thanh */
+#app[data-v6view="orgchart"] .v6-tabs{background:var(--bg);z-index:3;box-shadow:0 -12px 0 0 var(--bg);-webkit-mask-image:none;mask-image:none}
+#mod-org-plan,#mod-org-ent{scroll-margin-top:150px}
+.ent-note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.6}
 /* Authority matrix + gate sync */
 .auth-matrix td{text-align:center;white-space:nowrap}
 .auth-matrix td:first-child{text-align:left;white-space:normal;min-width:220px}
@@ -837,7 +947,7 @@ function lngLinks(s){return esc(s).replace(/LNG-(\d{4}(?:-\d{4})?)/g,(m,d)=>{let
 const storageKey='hse_owner_pmu_playbook_v1';
 function load(){try{let x=JSON.parse(localStorage.getItem(storageKey)||'{}');return x&&typeof x==='object'?x:{}}catch(e){return {}}}
 let saved=load();if(!saved.tasks||typeof saved.tasks!=='object')saved.tasks={};if(!saved.cases)saved.cases={};if(!saved.context)saved.context={};if(!saved.templateChecks||typeof saved.templateChecks!=='object')saved.templateChecks={};if(!saved.ownerMilestones||typeof saved.ownerMilestones!=='object')saved.ownerMilestones={};if(!saved.riskPractice||typeof saved.riskPractice!=='object'||Array.isArray(saved.riskPractice))saved.riskPractice={};
-let ui={view:'dashboard',phase:'all',area:'all',query:'',sourceDomain:'all',sourceQuery:'',selected:DATA.tasks[0].id,template:DATA.templates[0].id,case:DATA.scenarios[0].id,casePhase:'all',caseDifficulty:'all',caseUntried:'all',caseQuery:'',glossaryQuery:'',ownerDecision:0,ownerStage:0,ownerLegal:0,riskPhase:'all',riskGroup:'all',riskSystem:'all',riskQuery:'',nsrpGroup:'all',nsrpQuery:'',nsrpDetail:'',nsrpAnchor:'',nsrpFormQuery:'',nsrpFormDoc:'all',trDocQuery:'',trCommonQuery:'',trDeckQuery:'',trMatrixQuery:'',hashNotice:'',orgMindmap:{A2:true},orgPlan:'p1',riskId:DATA.criticalRisks[0].id,executive:true,searchOpen:false,mobileMenu:false,globalQuery:'',raciFocus:'all',raciWork:8,sourceKind:'all',glossaryLetter:'all',revealCase:'',techSelected:'',deck:'',slide:0,deckQuiz:{},roleDetail:null,ppt:null,sections:{'mod-dash-lifecycle':false,'mod-dash-focus':false,'mod-dash-assurance':false,'mod-dash-scope':false,'mod-org-assumptions':false,'mod-org-argument':false,'mod-org-budget':false,'mod-org-roadmap':false,'mod-org-sources':false,'mod-tr-intro':false,'mod-tr-modules':false,'mod-tr-records':false,'mod-tr-nd44':false,'mod-tr-plan-0':false,'mod-tr-plan-1':false,'mod-tr-plan-2':false,'mod-nsrp-forms':false,'mod-nsrp-training':false,'mod-nsrp-reader':false,'mod-nsrp-flow':false,'mod-nsrp-links':false,'mod-plan-rhythm':false,'mod-owner-facts':false,'mod-owner-priorities':false}};
+let ui={view:'dashboard',phase:'all',area:'all',query:'',sourceDomain:'all',sourceQuery:'',selected:DATA.tasks[0].id,template:DATA.templates[0].id,case:DATA.scenarios[0].id,casePhase:'all',caseDifficulty:'all',caseUntried:'all',caseQuery:'',glossaryQuery:'',ownerDecision:0,ownerStage:0,ownerLegal:0,riskPhase:'all',riskGroup:'all',riskSystem:'all',riskQuery:'',nsrpGroup:'all',nsrpQuery:'',nsrpDetail:'',nsrpAnchor:'',nsrpFormQuery:'',nsrpFormDoc:'all',trDocQuery:'',trCommonQuery:'',trDeckQuery:'',trMatrixQuery:'',hashNotice:'',orgMindmap:{A2:true},orgPlan:'p1',org2Sel:null,org2Collapsed:{},org2View:{mode:'fit',scale:1,x:0,y:0},riskId:DATA.criticalRisks[0].id,executive:true,searchOpen:false,mobileMenu:false,globalQuery:'',raciFocus:'all',raciWork:8,sourceKind:'all',glossaryLetter:'all',revealCase:'',techSelected:'',deck:'',slide:0,deckQuiz:{},roleDetail:null,ppt:null,sections:{'mod-dash-lifecycle':false,'mod-dash-focus':false,'mod-dash-assurance':false,'mod-dash-scope':false,'mod-org-assumptions':false,'mod-org-argument':false,'mod-org-budget':false,'mod-org-roadmap':false,'mod-org-sources':false,'mod-tr-intro':false,'mod-tr-modules':false,'mod-tr-records':false,'mod-tr-nd44':false,'mod-tr-plan-0':false,'mod-tr-plan-1':false,'mod-tr-plan-2':false,'mod-nsrp-forms':false,'mod-nsrp-training':false,'mod-nsrp-reader':false,'mod-nsrp-flow':false,'mod-nsrp-links':false,'mod-plan-rhythm':false,'mod-owner-facts':false,'mod-owner-priorities':false}};
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(saved));return true}catch(e){alert('Trình duyệt không cho phép lưu trên thiết bị này. Hãy Xuất tiến độ ra JSON trước khi đóng.');return false}}
 function getprogress(id){return saved.tasks[id]||{status:'not_started',note:'',evidence:'',owner:'',due:''}}
 function statuselem(st){let s=STATUS[st]||STATUS.not_started;return `<span class="tag ${s[1]}">${esc(s[0])}</span>`}
@@ -1177,7 +1287,7 @@ function orgMindmapHtml(){
  let a1=roles.find(r=>r.code==='A1');
  let zonesNode=plan==='p1'?mmNode('zones','KV','5 khu vực thi công','Z1–Z5','',B.zones.map(z=>mmNode(z.code,z.code,z.name_vi,zoneStaff(z),z.scope,[],'fam-ops')),'fam-ops'):null;
  let center=mmNode('A1','A1',a1.title_vi,'Ban HSE · '+A.peak_headcount+' người cao điểm · Báo cáo Giám đốc Dự án',a1.duty||'',kids('A1').map(roleNode).concat(zonesNode?[zonesNode]:[]).concat([budget]),'center fam-lead');
- return `<section class="module-panel" id="mod-org-mindmap"><div class="sectionrow"><h3>Sơ đồ tổ chức HSSE — Mindmap tương tác</h3><span class="caption">Nhánh Vận hành (A2) thu gọn mặc định để vừa khung · Bấm [+] để mở từng nhánh · Bấm vào từng ô để xem vai trò và trách nhiệm${plan==='p1'?' · Mindmap gồm cả nút khu vực + ngân sách — muốn đếm đủ 12 người thì xem Sơ đồ A bên dưới (đánh số 1–12).':' · Mindmap gồm cả nút khu vực + ngân sách — muốn đếm đủ 23 người thì xem bảng vai trò Sơ đồ A bên dưới (có phép cộng).'}</span></div><p class="muted">Mindmap vẽ lại từ Sơ đồ A (Ban HSE), Sơ đồ B (5 khu vực) và ngân sách bên dưới — không đổi số liệu. Sơ đồ A và Sơ đồ B vẽ dạng cây ngang ngay sau mục này, bảng chi tiết giữ nguyên bên dưới.</p><div class="mm-legend"><span class="mm-leg-lead"><i></i>Lãnh đạo Ban HSE</span><span class="mm-leg-ops"><i></i>Vận hành hiện trường</span><span class="mm-leg-spec"><i></i>Chuyên môn kỹ thuật</span><span class="mm-leg-sup"><i></i>Hỗ trợ & cộng đồng</span><span class="mm-leg-budget"><i></i>Ngân sách & nhân lực</span></div><div class="mindmap"><ul>${center}</ul></div><div class="mm-scroll-hint">Vuốt ngang để xem đủ cây →</div><div class="btnrow" style="margin-top:12px"><button class="btn small" data-action="orgmind-expand-all">Mở tất cả nhánh</button><button class="btn small" data-action="orgmind-collapse-all">Thu gọn tất cả</button><button class="btn small" data-scroll="mod-org-chart-a">Xem Sơ đồ A — Ban HSE ↓</button><button class="btn small" data-scroll="mod-org-chart-b">Xem Sơ đồ B — Khu vực ↓</button></div></section>`;
+ return `<section class="module-panel" id="mod-org-mindmap"><div class="sectionrow"><h3>Sơ đồ tổ chức HSSE — Mindmap tương tác</h3><span class="caption">Nhánh Vận hành (A2) thu gọn mặc định để vừa khung · Bấm [+] để mở từng nhánh · Bấm vào từng ô để xem vai trò và trách nhiệm${plan==='p1'?' · Mindmap gồm cả nút khu vực + ngân sách — muốn đếm đủ 12 người thì xem bảng vai trò Sơ đồ A bên dưới.':' · Mindmap gồm cả nút khu vực + ngân sách — muốn đếm đủ 23 người thì xem bảng vai trò Sơ đồ A bên dưới (có phép cộng).'}</span></div><p class="muted">Mindmap vẽ lại từ Sơ đồ A (Ban HSE), Sơ đồ B (5 khu vực) và ngân sách bên dưới — không đổi số liệu. Sơ đồ A và Sơ đồ B vẽ dạng cây ngang ngay sau mục này, bảng chi tiết giữ nguyên bên dưới.</p><div class="mm-legend"><span class="mm-leg-lead"><i></i>Lãnh đạo Ban HSE</span><span class="mm-leg-ops"><i></i>Vận hành hiện trường</span><span class="mm-leg-spec"><i></i>Chuyên môn kỹ thuật</span><span class="mm-leg-sup"><i></i>Hỗ trợ & cộng đồng</span><span class="mm-leg-budget"><i></i>Ngân sách & nhân lực</span></div><div class="mindmap"><ul>${center}</ul></div><div class="mm-scroll-hint">Vuốt ngang để xem đủ cây →</div><div class="btnrow" style="margin-top:12px"><button class="btn small" data-action="orgmind-expand-all">Mở tất cả nhánh</button><button class="btn small" data-action="orgmind-collapse-all">Thu gọn tất cả</button><button class="btn small" data-scroll="mod-org-chart-a">Xem Sơ đồ A — Ban HSE ↓</button><button class="btn small" data-scroll="mod-org-chart-b">Xem Sơ đồ B — Khu vực ↓</button></div></section>`;
 }
 function nsrpDetailView(x){
  let L=DATA.nsrpLibrary,sib=nsrpSiblings(x),anchor=ui.nsrpAnchor||'';
@@ -1247,75 +1357,433 @@ function mmStaticNode(n){
  let head=`<span class="mm-head">${n.code?`<span class="mm-code">${esc(n.code)}</span>`:''}${n.meta?`<span class="mm-count">${esc(n.meta)}</span>`:''}</span>`;
  return `<li><span class="mm-node${n.cls?' '+n.cls:''}${n.dotted?' dotted':''}"${n.code?` data-node-detail="${esc(n.code)}"`:''}>${head}<b>${esc(n.title)}</b>${n.duty?`<span class="mm-duty">${esc(n.duty)}</span>`:''}</span>${kids?'<ul>'+kids+'</ul>':''}</li>`;
 }
-/* Sơ đồ A gọn 1 trang (10/12/2026): lưới nhánh theo tuyến báo cáo, dữ liệu từ
-   orgChart (roles + reports_to), không hard-code cây, không nhúng ảnh.
-   - Đánh số 1–12 cho đúng 12 ô trong biên chế (Phương án 1); Giám đốc Dự án
-     và SEC ghi rõ ngoài biên chế, không tính vào 12.
-   - Dải cấp 2 nói rõ: Phó ban (A2) CÙNG CẤP với A7/A8/A3/A6 (cùng báo cáo
-     trực tiếp A1) — A2 chỉ quản thêm nhóm hiện trường bên dưới.
-   - Bấm vào ô mở panel chi tiết vị trí (data-node-detail="a-MÃ", như cây cũ). */
-function orgChartACompact(){
- let O=DATA.orgChart,plan=ui.orgPlan==='p2'?'p2':'p1',A=plan==='p1'?O.chartA1:O.chartA;
- const famMap=plan==='p1'?{A1:'lead',A2:'lead',A4:'ops',B1:'ops',B2:'ops',B3:'ops',A3:'spec',A7:'spec',A8:'spec',A6:'spec',A9:'spec',A10:'spec',SEC:'sup'}:{A1:'lead',A2:'lead',A4:'ops',A5:'ops',A6:'ops',A3:'spec',A7:'spec',A8:'spec',A9:'spec',A10:'spec',A11:'sup',A12:'sup',A13:'sup'};
- const kids=code=>A.roles.filter(r=>String(r.reports_to).split(' ')[0]===code);
- function tfNode(r){
-  const meta=r.external?'Ngoài biên chế':(r.count>1?r.count+' người':'1 người');
-  const num=(plan==='p1'&&r.num)?`<span class="tf-num">${r.num}</span>`:'';
-  return `<span class="tf-node fam-${famMap[r.code]||'sup'}${r.dotted_line?' dotted':''}${r.external?' external':''}" data-node-detail="a-${esc(r.code)}"><span class="tf-head">${num}<span class="tf-code">${esc(r.code)}</span><span class="tf-count">${esc(meta)}</span></span><b>${esc(r.title_vi)}</b>${r.groups?`<span class="tf-tag">Gánh: ${esc(r.groups)}</span>`:''}${r.duty?`<span class="tf-duty">${esc(r.duty)}</span>`:''}</span>`;
- }
- function branch(r){
-  const sub=kids(r.code);
-  const subHtml=sub.map(c=>{
-   const grand=kids(c.code);
-   return tfNode(c)+(grand.length?`<div class="tf-child">${grand.map(tfNode).join('')}</div>`:'');
-  }).join('');
-  const subNote=sub.length?`<span class="tf-sub">↓ Quản ${sub.length} vị trí: ${sub.map(c=>esc(c.code)).join(', ')}</span>`:'';
-  return `<div class="treefit-branch">${tfNode(r)}${subNote}${subHtml}</div>`;
- }
- const a1=A.roles.find(r=>r.code==='A1');
- const direct=kids('A1');
- const gdMeta=plan==='p1'?'Không tính vào 12 người':'Không tính vào 23 người';
- const band=plan==='p1'
-  ?'<b>CẤP 2 — BÁO CÁO TRỰC TIẾP A1 (5 vị trí).</b> Phó ban (A2) <b>chỉ sau Trưởng ban (A1)</b> — là cấp phó của Ban, quản thêm nhóm hiện trường bên dưới (A4 + B1/B2/B3). Đánh số <b>1–12</b> là đúng 12 người trong biên chế; Giám đốc Dự án và SEC ngoài biên chế, không tính vào 12.'
-  :'<b>CẤP 2 — BÁO CÁO TRỰC TIẾP A1 (7 vị trí).</b> Phó ban (A2) <b>chỉ sau Trưởng ban (A1)</b> — là cấp phó của Ban, quản thêm nhóm vận hành bên dưới (A4, A5, A11, A12). Tổng 23 người xem phép cộng ở bảng vai trò bên dưới; Giám đốc Dự án không tính vào 23.';
- return `<div class="treefit"><div class="treefit-top"><span class="tf-node center fam-lead" data-node-detail="a-PD"><span class="tf-head"><span class="tf-code">GĐDA</span><span class="tf-count">${esc(gdMeta)}</span></span><b>Giám đốc Dự án</b><span class="tf-duty">Người đứng đầu dự án · Trưởng ban HSE báo cáo trực tiếp</span></span><span aria-hidden="true">↓</span>${tfNode(a1)}</div><div class="treefit-band">${band}</div><div class="treefit-grid" style="grid-template-columns:repeat(${direct.length},minmax(0,1fr))">${direct.map(branch).join('')}</div></div>`;
+/* ===== Org chart V3 Concept C (12/12/2026) =====
+   Hai cánh, một trục chỉ huy; cây + đường nối SVG orthogonal SINH TỪ
+   parent_id (content.json orgChart.chartA1/chartA.roles[].parent_id).
+   Khe cánh chỉ là sắp xếp không gian, không đổi quan hệ/tuyến báo cáo. */
+/* V3.1: chart ngang 1240px, the canh 204px co dong (bo duty khoi the);
+   MINSCALE .89: chuc danh chuyen vien 16px x .89 = 14,2px that (>=14px),
+   chu phu 13.5px x .89 = 12,0px that (>=12px). */
+const ORG2={W:1240,MINSCALE:.89};
+const ORG3_GCOL={gold:'#f4b63a',blue:'#4f9dd8',teal:'#2bb3a3',purple:'#9a7fd4',slate:'#8fa3b5'};
+const ORG3_GLABEL={gold:'Lãnh đạo',blue:'Điều hành thi công',teal:'Chuyên môn',purple:'System & Assurance',slate:'Hỗ trợ / ngoài biên chế'};
+const ORG3_GROUPS={
+ p1:{A1:'gold',A2:'gold',A3:'teal',A7:'teal',A8:'teal',A6:'purple',A9:'purple',A10:'purple',A4:'blue',B1:'blue',B2:'blue',B3:'blue',SEC:'slate'},
+ p2:{A1:'gold',A2:'gold',A3:'teal',A7:'teal',A8:'teal',A9:'purple',A10:'purple',A13:'slate',A4:'blue',A5:'blue',A6:'blue',A11:'slate',A12:'slate'}};
+/* Khe cánh V3.1 (chart 1240px): L1/L2 cánh trái x12/x228 w204 (báo cáo A1)
+   · trục giữa GĐDA→A1→A2 tâm 620 · R1/R2 cánh phải x808/x1024 w204 (dưới A2).
+   SEC (PA1) LỆCH CỘT +70px so với A2 (x560 so với A2 x490, tâm 668 so với 620)
+   trong vùng riêng, tuyến slate nét liền đậm riêng từ A1 — không cùng cột dưới A2.
+   HR (PA2) cùng khe lệch đó, phối hợp A13 nét đứt. A9/A10 (PA1) cùng cột
+   dưới A6 trong vùng SYSTEM & ASSURANCE; A6 (PA2) cùng cột dưới A5. */
+const ORG3_SLOTS={
+ p1:{GĐDA:[490,'top',260],A1:[450,'a1',340],A2:[490,0,260],
+     A3:[12,0,204],A6:[228,0,204],A7:[12,1,204],A9:[228,1,204],A8:[12,2,204],A10:[228,2,204],
+     A4:[808,0,204],B1:[1024,0,204],B2:[808,1,204],B3:[1024,1,204],SEC:[560,1,216]},
+ p2:{GĐDA:[490,'top',260],A1:[450,'a1',340],A2:[490,0,260],
+     A3:[12,0,204],A9:[228,0,204],A7:[12,1,204],A10:[228,1,204],A8:[12,2,204],A13:[228,2,204],
+     A4:[808,0,204],A12:[1024,0,204],A5:[808,1,204],A11:[1024,1,204],A6:[808,2,204]}};
+/* Dai EPC V3.1: 3 hop bam duoc mo panel quan tri nha thau (khong truc thuoc) */
+const ORG3_EPC=[
+ {code:'EPC1',title:'EPC HSE Manager',sub:'Đội HSE tổng thầu tự vận hành hệ thống HSE của EPC',
+  rows:[['Vai trò','Người đứng đầu HSE của tổng thầu EPC; tự vận hành hệ thống quản lý HSE của EPC, chịu trách nhiệm thực thi an toàn của EPC và nhà thầu phụ'],
+   ['Quan hệ với PMU','PMU HSE giám sát, kiểm chứng (assurance/audit) và dừng việc khi không an toàn — tuyến amber nét đứt, không phải tuyến chỉ huy'],
+   ['Không trực thuộc','Không báo cáo A1/A2, không nằm trong biên chế 12/23 người của PMU'],
+   ['Không ký thay','PMU không ký thay EPC; EPC tự ký và chịu trách nhiệm hồ sơ, giấy phép, biện pháp thi công của mình'],
+   ['Leo thang','Vấn đề hiện trường qua A2 (điều hành thi công) → A1 (quyền dừng việc cao nhất phía PMU) → Giám đốc Dự án']]},
+ {code:'EPC2',title:'Giám sát HSE khu vực EPC',sub:'Cán bộ HSE của EPC tại từng khu vực thi công',
+  rows:[['Vai trò','Giám sát HSE của EPC tại khu vực thi công: kiểm tra hiện trường, PTW/SIMOPS, huấn luyện và tuân thủ của đội thi công trong khu vực'],
+   ['Quan hệ với PMU','Trưởng khu PMU (B1/B2/B3 ở PA1) và A4 kiểm chứng tại khu vực; PMU dừng việc khi phát hiện không an toàn'],
+   ['Không trực thuộc','Thuộc EPC, không báo cáo Trưởng khu PMU; phối hợp qua giao diện khu vực (interface)'],
+   ['Không ký thay','PMU kiểm chứng/đồng ký xác nhận theo quy trình, không ký thay trách nhiệm giám sát của EPC'],
+   ['Leo thang','Không thống nhất tại khu vực → A2 điều hành hiện trường → A1 quyết định dừng/cho phép tiếp tục']]},
+ {code:'EPC3',title:'Nhà thầu phụ',sub:'Đội thi công của nhà thầu phụ dưới EPC',
+  rows:[['Vai trò','Thực thi công việc theo biện pháp, PTW và giám sát của EPC; đội HSE nhà thầu phụ tự kiểm soát công việc của mình'],
+   ['Quan hệ với PMU','PMU giám sát gián tiếp qua EPC; kiểm chứng điểm dừng (hold point) và dừng việc khi nguy hiểm cận kề'],
+   ['Không trực thuộc','Không trực thuộc PMU và không nhận chỉ đạo trực tiếp từ PMU ngoài yêu cầu dừng việc an toàn'],
+   ['Không ký thay','PMU không ký thay nhà thầu phụ/EPC; trách nhiệm thực thi thuộc nhà thầu phụ và EPC'],
+   ['Leo thang','Qua Giám sát HSE khu vực EPC → EPC HSE Manager; phía PMU qua Trưởng khu → A2 → A1']]}];
+function org2Model(plan){
+ const A=plan==='p1'?DATA.orgChart.chartA1:DATA.orgChart.chartA;
+ const root={id:'GĐDA',parent:null,title_vi:'Giám đốc Dự án',title_en:'Project Director',count:null,in_establishment:false,duty:'Cấp quyết định dự án · A1 báo cáo trực tiếp',coordination:[]};
+ const nodes=[root].concat(A.roles.map(r=>({id:r.code,parent:r.parent_id||String(r.reports_to||'').split(' ')[0],title_vi:r.title_vi,title_en:r.title_en,count:r.count,in_establishment:r.in_establishment!==false&&!r.external,duty:r.duty||'',groups:r.groups||'',workload:r.workload||'',coordination:r.coordination||[],dotted:!!r.dotted_line,role:r})));
+ const byId={};nodes.forEach(n=>byId[n.id]=n);
+ const children={};nodes.forEach(n=>children[n.id]=[]);
+ nodes.forEach(n=>{if(n.parent&&children[n.parent])children[n.parent].push(n.id)});
+ const codeKey=id=>{const m=String(id).match(/^([A-ZĐ]+)(\d*)$/);return m?[m[1],m[2]===''?999:Number(m[2])]:[String(id),999]};
+ Object.keys(children).forEach(id=>children[id].sort((a,b)=>{const ka=codeKey(a),kb=codeKey(b);return ka[0]<kb[0]?-1:ka[0]>kb[0]?1:ka[1]-kb[1]}));
+ const level={};const walk=(id,lv)=>{level[id]=lv;children[id].forEach(c=>walk(c,lv+1))};walk('GĐDA',0);
+ return {plan,A,nodes,byId,children,level};
 }
-/* Enterprise org chart (11/12/2026): sơ đồ phân tầng đọc được mọi khổ,
-   thay mindmap làm mặt chính; mindmap cũ giữ trong details (không mất nội dung). */
-function entNode(r,cls){
- if(!r)return '';
- const scope=String(r.duty||'').split('·').slice(0,2).join('·').trim();
- return `<button type="button" class="ent-node ${cls||''}${r.external?' ext':''}" data-node-detail="a-${esc(r.code)}" aria-label="Chi tiết ${esc(r.code)} ${esc(r.title_vi)}"><span class="ent-code">${esc(r.code)}</span>${r.count>1?`<span class="ent-count">×${r.count} người</span>`:''}${r.external?'<span class="ent-count">ngoài biên chế</span>':''}<b>${esc(r.title_vi)}</b><span class="ent-scope">${esc(scope)}</span></button>`;
+function org2Ancestors(model,id){const out=[];let cur=model.byId[id];while(cur&&cur.parent){out.push(cur.parent);cur=model.byId[cur.parent]}return out}
+function org3Descendants(model,id){const out=[];const walk=c=>model.children[c].forEach(k=>{out.push(k);walk(k)});walk(id);return out}
+/* Điều kiện 6: phân biệt chức danh / nhân sự trực tiếp / tổng dưới quyền */
+function org3Counts(model,id){
+ const kids=model.children[id],desc=org3Descendants(model,id);
+ const people=ids=>ids.reduce((s,c)=>s+(model.byId[c].in_establishment?(model.byId[c].count||0):0),0);
+ const outside=ids=>ids.filter(c=>!model.byId[c].in_establishment);
+ return {directTitles:kids.length,directPeople:people(kids),directOutside:outside(kids),
+         totalTitles:desc.length,totalPeople:people(desc),totalOutside:outside(desc),kids,desc};
+}
+/* The co dong V3.1: ma + chuc danh + so nguoi + cap tren (mui ten len)
+   + truc thuoc gon; duty chi con o panel chi tiet (Trach nhiem chinh).
+   Quan ly giu phan biet 3 so mot dong: truc tiep chuc danh/nguoi + duoi quyen. */
+function org3Foot(model,id,present){
+ const n=model.byId[id],c=org3Counts(model,id);
+ const up=n.parent?`↑ ${esc(n.parent)}`:'Cấp quyết định dự án';
+ if(id==='GĐDA')return 'A1 báo cáo trực tiếp';
+ if(!c.directTitles)return up;
+ const outTxt=c.directOutside.length?' + '+c.directOutside.join(', ')+' ngoài BC':'';
+ const totOut=c.totalOutside.length?' + '+c.totalOutside.join(', ')+' ngoài BC':'';
+ const totTitles=c.totalTitles!==c.directTitles?` (${c.totalTitles} chức danh)`:'';
+ return `${up} · trực tiếp <b>${c.directTitles} chức danh · ${c.directPeople} người${outTxt}</b> · dưới quyền <b>${c.totalPeople} người${totOut}</b>${totTitles}`;
+}
+function org3TitlePx(model,id,present){
+ if(id==='A1')return present?24:20;
+ if(id==='A2')return present?22:19;
+ if(id==='GĐDA')return present?20:17;
+ return model.children[id].length?(present?21:18.5):(present?19:16);
+}
+function org3CardH(model,id,w,present){
+ const n=model.byId[id],mgr=model.children[id].length>0;
+ const titlePx=org3TitlePx(model,id,present);
+ const tLines=Math.max(1,Math.ceil(String(n.title_vi).length/Math.max(8,(w-22)/(titlePx*.62))));
+ let h=43+tLines*titlePx*1.18;
+ const footTxt=org3Foot(model,id,present).replace(/<[^>]+>/g,'');
+ const fLines=Math.max(1,Math.ceil(footTxt.length/Math.max(10,(w-22-(mgr?26:0))/6.9)));
+ h+=fLines*13.5*1.32+2;
+ return Math.ceil(h);
+}
+function org2Layout(model,collapsed,present){
+ const slots=ORG3_SLOTS[model.plan],pos={};
+ const hidden=id=>org2Ancestors(model,id).some(a=>collapsed[a]);
+ const put=(id,x,y,w)=>{const h=org3CardH(model,id,w,present);pos[id]={x,y,w,h,cx:x+w/2,cy:y+h/2,level:model.level[id],hidden:hidden(id)};return h};
+ const gddaH=put('GĐDA',490,6,260);
+ const a1Y=6+gddaH+16,a1H=put('A1',450,a1Y,340);
+ const wingY=a1Y+a1H+42;
+ const rowH=[0,0,0];
+ Object.keys(slots).forEach(id=>{const s=slots[id];if(typeof s[1]==='number')rowH[s[1]]=Math.max(rowH[s[1]],org3CardH(model,id,s[2],present))});
+ const rowGap=12;
+ const rowY=[wingY,wingY+rowH[0]+rowGap,wingY+rowH[0]+rowGap+rowH[1]+rowGap];
+ Object.keys(slots).forEach(id=>{const s=slots[id];if(typeof s[1]==='number')put(id,s[0],rowY[s[1]],s[2])});
+ const wingsBottom=rowY[2]+rowH[2];
+ const epcY=wingsBottom+34,epcH=present?86:98,totalH=epcY+epcH+10;
+ /* Đường nối orthogonal theo quan hệ cha–con thật, kênh riêng từng cánh */
+ const edges=[],busY=wingY-12;
+ const P=id=>pos[id];
+ model.nodes.forEach(n=>{
+  if(!n.parent||!P(n.id)||!P(n.parent))return;
+  const p=P(n.parent),q=P(n.id);let d;
+  if(n.parent==='GĐDA')d=`M${p.cx},${p.y+p.h} V${q.y}`;
+  else if(n.id==='A2')d=`M${p.cx},${p.y+p.h} V${q.y}`;
+  else if(n.id==='SEC')d=`M780,${p.y+p.h} V${q.cy} H${q.x+q.w}`;
+  else if(n.parent==='A1'&&q.x<444){const l1=q.x<100;d=`M${p.x},${p.cy+(l1?-18:18)} H${l1?222:438} V${q.cy} H${l1?216:432}`}
+  else if(n.parent==='A2')d=`M${p.x+p.w},${p.cy} H762 V${busY} H${q.x===808?800:1016} V${q.cy} H${q.x}`;
+  else if(q.cx===p.cx)d=`M${p.cx},${p.y+p.h} V${q.y}`;
+  else d=`M${p.cx},${p.y+p.h} V${(p.y+p.h+q.y)/2} H${q.cx} V${q.y}`;
+  edges.push({from:n.parent,to:n.id,d,hidden:q.hidden});
+ });
+ const zones=[
+  {cls:'wing-l',x:6,y:wingY-38,w:438,h:wingsBottom-wingY+48,label:model.plan==='p1'?'CÁNH TRÁI — CHUYÊN MÔN/ASSURANCE':'CÁNH TRÁI — CHUYÊN MÔN & HỖ TRỢ'},
+  {cls:'axis',x:444,y:wingY-38,w:352,h:wingsBottom-wingY+48,label:'TRỤC CHỈ HUY'},
+  {cls:'wing-r',x:796,y:wingY-38,w:438,h:wingsBottom-wingY+48,label:'CÁNH PHẢI — THI CÔNG DƯỚI A2'},
+  {cls:'epc',x:6,y:epcY,w:ORG2.W-12,h:epcH,label:'NGOÀI KHỐI PMU — EPC / NHÀ THẦU (KHÔNG TRỰC THUỘC PMU)'}];
+ if(model.plan==='p1'&&P('SEC'))zones.splice(2,0,{cls:'sec',x:536,y:P('SEC').y-26,w:252,h:P('SEC').h+36,label:'AN NINH · BÁO CÁO A1'});
+ if(model.plan==='p1')zones.splice(1,0,{cls:'sys',x:220,y:wingY-4,w:220,h:wingsBottom-wingY+30,label:'SYSTEM & ASSURANCE — dưới A6'});
+ const regions={all:[0,0,ORG2.W,totalH],left:[0,wingY-42,444,wingsBottom-wingY+58],
+  right:[796,wingY-42,444,wingsBottom-wingY+58],a2:[444,wingY-42,796,wingsBottom-wingY+58]};
+ return {pos,edges,chartW:ORG2.W,totalH,epcY,epcH,wingY,wingsBottom,zones,regions,hidden,rowY,rowH};
+}
+function org2Collapsed(plan){return (ui.org2Collapsed&&ui.org2Collapsed[plan])||{}}
+function org2Sel(plan){const s=ui.org2Sel;return s&&s.plan===plan?s.code:null}
+/* Điều kiện 9: tuyến trên trực tiếp/gián tiếp + cấp dưới trực tiếp/gián tiếp */
+function org2Highlight(model,sel){
+ if(!sel||!model.byId[sel])return null;
+ const anc=org2Ancestors(model,sel),kids=model.children[sel],desc=org3Descendants(model,sel);
+ const nodes=new Set([sel].concat(anc).concat(desc));
+ const edges=new Set();let cur=sel;
+ while(model.byId[cur]&&model.byId[cur].parent){edges.add(model.byId[cur].parent+'>'+cur);cur=model.byId[cur].parent}
+ desc.forEach(c=>edges.add(model.byId[c].parent+'>'+c));
+ return {nodes,edges,anc,kids,desc,parent:model.byId[sel].parent};
+}
+function org3NodeCls(model,id,hl,sel){
+ const n=model.byId[id];
+ const cls=['org2-node',n.in_establishment?'':'ext',model.children[id].length?'mgr':'',(id==='A1'||id==='A2')?'lead':'',id==='A1'?'a1card':'',id==='A2'?'a2card':'',id==='GĐDA'?'gdda':''];
+ if(hl){
+  if(sel===id)cls.push('hl','sel');
+  else if(id===hl.parent)cls.push('hl','anc-direct');
+  else if(hl.anc.includes(id))cls.push('hl','anc');
+  else if(hl.kids.includes(id))cls.push('hl','direct-kid');
+  else if(hl.desc.includes(id))cls.push('hl','indirect-kid');
+  else cls.push('dim');
+ }
+ return cls.filter(Boolean).join(' ');
+}
+function org2NodeHtml(model,lay,id,hl,sel,collapsed){
+ const n=model.byId[id],p=lay.pos[id],kids=model.children[id];
+ const grp=ORG3_GROUPS[model.plan][id]||'slate';
+ const count=n.in_establishment?(n.count>1?'×'+n.count+' người':'1 người'):'ngoài biên chế';
+ const toggle=kids.length?`<button type="button" class="org2-toggle" data-action="org2-toggle" data-node="${esc(id)}" aria-expanded="${!collapsed[id]}" aria-label="${collapsed[id]?'Mở':'Thu gọn'} nhánh ${esc(id)} (${kids.length} vị trí trực thuộc)">${collapsed[id]?'▸':'▾'}</button>`:'';
+ const lvlDim=(ui.org3Present&&ui.org3Level!=null&&ui.org3Level<99&&model.level[id]>ui.org3Level&&!hl)?' dim':'';
+ return `<div class="${org3NodeCls(model,id,hl,sel)}${lvlDim}" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px;--gc:${ORG3_GCOL[grp]}" data-org-node="${esc(id)}" data-parent="${esc(n.parent||'')}" data-level="${p.level}" data-group="${grp}" tabindex="0" role="button" aria-pressed="${sel===id}" aria-label="${esc(id)} ${esc(n.title_vi)}${n.parent?', báo cáo '+esc(n.parent):''}"><span class="org2-top"><span class="org2-code">${esc(id)}</span><span class="org2-count">${esc(count)}</span></span><b>${esc(n.title_vi)}</b><span class="org2-foot">${org3Foot(model,id,!!ui.org3Present)}</span>${toggle}</div>`;
+}
+function org2MobileTree(model,id,hl,sel,collapsed){
+ const n=model.byId[id],kids=model.children[id];
+ const grp=ORG3_GROUPS[model.plan][id]||'slate';
+ const cls=['org2-mnode',n.in_establishment?'':'ext',kids.length?'mgr':'',sel===id?'sel':'',hl?(hl.nodes.has(id)?'hl':'dim'):''].filter(Boolean).join(' ');
+ const count=n.in_establishment?(n.count>1?'×'+n.count+' người':'1 người'):'ngoài biên chế';
+ const toggle=kids.length?`<button type="button" class="org2-mtoggle" data-action="org2-toggle" data-node="${esc(id)}" aria-expanded="${!collapsed[id]}" aria-label="${collapsed[id]?'Mở':'Thu gọn'} nhánh ${esc(id)}">${collapsed[id]?'▸':'▾'}</button>`:'';
+ const sub=kids.length&&!collapsed[id]?`<ul>${kids.map(c=>`<li>${org2MobileTree(model,c,hl,sel,collapsed)}</li>`).join('')}</ul>`:'';
+ const foot=org3Foot(model,id).replace(/<[^>]+>/g,'');
+ return `<div style="display:flex;gap:8px"><button type="button" class="${cls}" style="--gc:${ORG3_GCOL[grp]}" data-org-node="${esc(id)}" data-parent="${esc(n.parent||'')}" data-level="${model.level[id]}" data-group="${grp}" aria-pressed="${sel===id}"><span class="org2-code">${esc(id)}</span><span><b>${esc(n.title_vi)}</b><small>${esc(count)}${n.parent?' · báo cáo '+esc(n.parent):''}${n.dotted?' · phối hợp HR nét đứt':''}</small><small>${esc(foot)}</small></span></button>${toggle}</div>${sub}`;
+}
+function org2PanelHtml(model,sel){
+ const n=model.byId[sel];if(!n)return '';
+ const parent=n.parent?model.byId[n.parent]:null;
+ const c=org3Counts(model,sel);
+ const kids=model.children[sel].map(x=>x+' '+model.byId[x].title_vi+(model.byId[x].count>1?' ×'+model.byId[x].count:''));
+ const route=org2Ancestors(model,sel).slice().reverse().concat(sel).join(' → ');
+ const missing='chưa có dữ liệu — chờ Owner duyệt';
+ let authority=missing;
+ if(typeof AUTHORITY_MATRIX!=='undefined'){
+  const idx=AUTHORITY_MATRIX.cols.indexOf(sel);
+  if(idx>=0){const sym={Y:'● Được quyết/thực hiện',P:'◐ Đề xuất / trong phạm vi được giao',N:'○ Không có thẩm quyền'};
+   authority=AUTHORITY_MATRIX.rows.map(r=>sym[r[1][idx]]+': '+r[0]).join('; ')}
+  else if(sel!=='GĐDA')authority='Không liệt kê riêng trong Authority Matrix hiện hành — kiểm tra chuyên môn/khu vực theo phân công, là checker ở các mục được giao đích danh (xem ma trận). '+missing+' cho thẩm quyền riêng.';
+ }
+ const kpi=/TRIR|0 tử vong/.test(n.duty||'')?'Nêu trong trách nhiệm chính (mục tiêu đề xuất): '+n.duty:missing;
+ const rows=[
+  ['Mã / cấp báo cáo',sel+' · cấp '+(model.level[sel])+(parent?' · báo cáo trực tiếp '+parent.id+' '+parent.title_vi:' · cấp cao nhất trong sơ đồ')],
+  ['Tuyến lên GĐDA',route],
+  ['Biên chế',n.in_establishment?('Trong biên chế '+(model.plan==='p1'?'12':'23')+' người · '+(n.count>1?n.count+' người':'1 người')):'Ngoài biên chế '+(model.plan==='p1'?'12':'23')+' người — không tính vào định biên'],
+  ['Báo cáo trực tiếp',c.directTitles?c.directTitles+' chức danh · '+c.directPeople+' người'+(c.directOutside.length?' + '+c.directOutside.join(', ')+' ngoài biên chế':'')+': '+kids.join('; '):'Không có vị trí trực thuộc trong sơ đồ'],
+  ['Tổng dưới quyền',c.totalTitles?c.totalTitles+' chức danh · '+c.totalPeople+' người'+(c.totalOutside.length?' + '+c.totalOutside.join(', ')+' ngoài biên chế':'')+' (trực tiếp + gián tiếp)':'—'],
+  ['Trách nhiệm chính',n.duty||missing],
+  ['Công việc / nhóm đầu việc',n.groups||missing],
+  ['Khối lượng công việc',n.workload||missing],
+  ['Quyền hạn (Authority Matrix)',authority],
+  ['KPI',kpi],
+  ['Phối hợp chức năng',n.coordination&&n.coordination.length?n.coordination.join('; '):missing]
+ ];
+ return `<aside class="org2-panel org-detail-panel" aria-label="Chi tiết vị trí ${esc(sel)}"><button type="button" class="btn small org2-close" data-action="org2-close" aria-label="Đóng panel chi tiết">Đóng ✕</button><span class="org2-code" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;color:#221303;background:var(--amber);border-radius:var(--r-sm);padding:1px 7px">${esc(sel)}</span><h3>${esc(n.title_vi)}</h3><p class="org2-panel-sub">${esc(n.title_en||'')}</p><dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl><div class="org2-panel-tools"><button type="button" class="btn small" data-action="org2-authority">Authority Matrix ↗</button><button type="button" class="btn small" data-action="org2-mywork">Việc của vị trí (CCC) ↗</button>${sel!=='GĐDA'?`<button type="button" class="btn small" data-node-detail="a-${esc(sel)}">Yêu cầu vị trí đầy đủ</button>`:''}</div></aside>`;
+}
+function org3EpcPanelHtml(plan,code){
+ const e=ORG3_EPC.find(x=>x.code===code);if(!e)return '';
+ return `<aside class="org2-panel org-detail-panel org-epc-panel" aria-label="Chi tiết quản trị nhà thầu ${esc(e.title)}"><button type="button" class="btn small org2-close" data-action="org2-close" aria-label="Đóng panel chi tiết">Đóng ✕</button><span class="org2-code" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;color:#221303;background:var(--amber);border-radius:var(--r-sm);padding:1px 7px">EPC / NHÀ THẦU</span><h3>${esc(e.title)}</h3><p class="org2-panel-sub">Ngoài khối PMU — giám sát/kiểm chứng/dừng việc, không trực thuộc, không ký thay</p><dl>${e.rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl></aside>`;
+}
+function org3GroupLegend(model){
+ return Object.keys(ORG3_GLABEL).map(g=>{
+  const ids=model.nodes.filter(n=>ORG3_GROUPS[model.plan][n.id]===g);
+  if(!ids.length)return '';
+  const people=ids.reduce((s,n)=>s+(n.in_establishment?(n.count||0):0),0);
+  const out=ids.filter(n=>!n.in_establishment).map(n=>n.id);
+  return `<span><span class="lg-sw" style="background:${ORG3_GCOL[g]}"></span>${ORG3_GLABEL[g]}: ${ids.map(n=>n.id).join(', ')}${people?' · '+people+' người':''}${out.length?(people?' + '+out.join(', ')+' ngoài BC':' · ngoài biên chế'):''}</span>`;
+ }).join('');
 }
 function entOrgHtml(plan){
- const O=DATA.orgChart;
- const zoom=(ui.orgZoom||1);
- const tools=`<div class="ent-tools" role="group" aria-label="Điều khiển sơ đồ"><button type="button" class="btn small" data-action="org-zoom-out" aria-label="Thu nhỏ sơ đồ">−</button><button type="button" class="btn small" data-action="org-zoom-fit">Vừa khung</button><button type="button" class="btn small" data-action="org-zoom-in" aria-label="Phóng to sơ đồ">+</button><button type="button" class="btn small" data-action="org-full">Toàn màn hình</button></div>`;
- const legend=`<div class="ent-legend"><span><span class="lg-solid"></span>Tuyến báo cáo trực tiếp</span><span><span class="lg-dash"></span>Phối hợp / assurance (không trực thuộc)</span><span>Bấm vào từng vị trí để xem trách nhiệm, yêu cầu và thẩm quyền</span></div>`;
- if(plan!=='p1'){
-  const A=O.chartA,by={};A.roles.forEach(r=>by[r.code]=r);
-  const rest=A.roles.filter(r=>r.code!=='A1');
-  return `<section class="ent-org" id="mod-org-ent"><div class="ent-org-head"><div><h2>Sơ đồ tổ chức — Phương án 2 · 23 người</h2><p class="caption">Hệ mã Phương án 2 — không tương ứng mã CCC/Phương án 1 (A6 ở đây là cán bộ hiện trường ×6, khác A6 Assurance Lead của Phương án 1).</p></div>${tools}</div>${legend}<div class="ent-viewport"><div class="ent-org-inner" style="transform:scale(${zoom})"><div class="ent-pmu"><span class="ent-pmu-label">BAN HSE CHỦ ĐẦU TƯ — PHƯƠNG ÁN 2</span><div class="ent-tier t1"><button type="button" class="ent-node lead" data-node-detail="a-PD"><span class="ent-code">GĐDA</span><span class="ent-count">không tính vào 23</span><b>Giám đốc Dự án</b><span class="ent-scope">Trưởng ban HSE báo cáo trực tiếp</span></button></div><div class="ent-tier t1">${entNode(by.A1,'lead')}</div><div class="ent-tier t2" style="grid-template-columns:repeat(4,minmax(0,1fr))">${rest.map(r=>entNode(r)).join('')}</div></div></div></div><p class="ent-note">Tổng 23 người ở cao điểm (A5 ×5, A6 ×6, A11 ×2, còn lại mỗi vị trí 1 người). Chi tiết từng vị trí: bấm vào ô hoặc xem bảng vai trò bên dưới.</p></section>`;
+ const present=!!ui.org3Present;
+ const model=org2Model(plan),collapsed=org2Collapsed(plan),sel=org2Sel(plan);
+ const lay=org2Layout(model,collapsed,present),hl=org2Highlight(model,sel);
+ const viewMode=ui.orgViewMode||'auto';
+ const tools=`<div class="org2-tools" role="group" aria-label="Điều khiển sơ đồ"><span class="org2-viewseg" role="group" aria-label="Chọn dạng sơ đồ"><button type="button" class="btn small" data-action="org-view" data-mode="chart" aria-pressed="false">Sơ đồ trực quan</button><button type="button" class="btn small" data-action="org-view" data-mode="tree" aria-pressed="false">Cây dọc</button></span><button type="button" class="btn small" data-action="org-legend" aria-expanded="${!!ui.orgLegendOpen}">Chú giải ${ui.orgLegendOpen?'▾':'▸'}</button><button type="button" class="btn small" data-action="org-zoom-out" aria-label="Thu nhỏ sơ đồ">−</button><span class="org2-scale" aria-live="polite">—</span><button type="button" class="btn small" data-action="org-zoom-in" aria-label="Phóng to sơ đồ">+</button><button type="button" class="btn small" data-action="org-zoom-fit">Vừa khung</button><button type="button" class="btn small" data-action="org2-expand">Mở hết nhánh</button><button type="button" class="btn small" data-action="org-full">Toàn màn hình</button><button type="button" class="btn small primary" data-action="org3-present">▶ Trình chiếu 16:9</button></div>`;
+ const legend=`<div class="org2-legend${ui.orgLegendOpen?' open':''}">${org3GroupLegend(model)}<span><span class="lg-axis"></span>Trục chỉ huy GĐDA → A1 → A2 (vàng nét liền đậm)</span><span><span class="lg-solid"></span>Tuyến báo cáo trực tiếp (cha → con)</span>${plan==='p1'?'<span><span class="lg-sec"></span>SEC báo cáo trực tiếp A1 (slate nét liền đậm — ngoài biên chế)</span>':''}<span><span class="lg-epc"></span>Giám sát EPC (amber nét đứt — không trực thuộc)</span><span><span class="lg-coord"></span>Phối hợp chức năng (slate nét đứt mảnh)</span><span><span class="lg-ext"></span>Viền nét đứt = ngoài biên chế</span><span class="org2-legend-hint">Kéo để di chuyển · Ctrl + cuộn chuột để phóng · bấm vị trí để xem tuyến báo cáo</span><span class="lg-note"><b>Quyền dừng việc:</b> A1 cao nhất · A2 điều hành hiện trường, thay A1 khi vắng. Hai cánh, một trục: chuyên môn báo cáo A1, thi công qua A2.</span><span class="lg-note"><b>EPC / nhà thầu:</b> PMU giám sát, kiểm chứng, dừng việc khi không an toàn — không ký thay EPC, không phải tuyến chỉ huy.${plan==='p2'?' <b>PA2 · 23 người:</b> A5 ×5 trưởng khu vực, A6 ×6 cán bộ hiện trường; A9/A10/A13 báo cáo trực tiếp A1.':''}</span></div>`;
+ const leftPeople=model.nodes.filter(n=>lay.pos[n.id]&&lay.pos[n.id].x<444&&n.in_establishment).reduce((s,n)=>s+(n.count||0),0);
+ const rightPeople=model.nodes.filter(n=>lay.pos[n.id]&&lay.pos[n.id].x>=796&&n.in_establishment).reduce((s,n)=>s+(n.count||0),0);
+ const zoneHtml=lay.zones.map(z=>{
+  let label=z.label;
+  if(z.x===6&&z.cls==='wing-l')label+=' · '+leftPeople+' NGƯỜI';
+  if(z.x===796)label+=' · '+rightPeople+' NGƯỜI';
+  return `<div class="org3-zone ${z.cls}" style="left:${z.x}px;top:${z.y}px;width:${z.w}px;height:${z.h}px"><div class="zh">${esc(label)}</div></div>`;
+ }).join('');
+ const lvl=ui.org3Level==null?99:ui.org3Level;
+ const edgeHtml=lay.edges.filter(e=>!e.hidden).map(e=>{
+  const grp=ORG3_GROUPS[plan][e.to]||'slate';
+  const lvlDim=(present&&lvl<99&&model.level[e.to]>lvl&&!hl)?' dim':'';
+  const secCls=e.to==='SEC'?' edge-sec':'';
+  const halo=e.to==='SEC'?`<path class="org2-edge edge-sec-halo" d="${e.d}"></path>`:'';
+  return halo+`<path class="org2-edge grp-${grp}${secCls}${hl?(hl.edges.has(e.from+'>'+e.to)?' hl':' dim'):lvlDim}" data-org-edge="${esc(e.from)}>${esc(e.to)}" d="${e.d}"></path>`;
+ }).join('');
+ const a1p=lay.pos['A1'],a2p=lay.pos['A2'];
+ const epcSup=`<path class="org2-edge epc-sup${hl&&!(sel==='A1'||sel==='A2')?' dim':''}" data-org-coord="A1>EPC" d="M470,${a1p.y+a1p.h} V${lay.epcY}"></path><path class="org2-edge epc-sup${hl&&!(sel==='A1'||sel==='A2')?' dim':''}" data-org-coord="A2>EPC" d="M${a2p.x+a2p.w},${a2p.cy} H792 V${lay.epcY}"></path>`;
+ const secLabel=plan==='p1'&&lay.pos['SEC']?`<span class="org2-coord-label sec-label" style="left:780px;top:${Math.round((a1p.y+a1p.h+lay.pos['SEC'].y)/2)}px">SEC báo cáo trực tiếp A1</span>`:'';
+ const epcLabels=`<span class="org2-coord-label" style="left:565px;top:${lay.epcY-13}px">A1 giám sát EPC</span><span class="org2-coord-label" style="left:792px;top:${lay.epcY-13}px">A2 giám sát / kiểm soát EPC</span>`;
+ /* A13 (PA2) phối hợp HR: nút HR ngoài biên chế ở trục, tuyến slate nét đứt */
+ let hrHtml='';
+ if(plan==='p2'&&lay.pos['A13']){
+  const a13=lay.pos['A13'],hrCy=lay.rowY[1]+lay.rowH[1]/2;
+  hrHtml=`<path class="org2-edge coord" data-org-coord="A13>HR" d="M432,${a13.cy} H444 V${hrCy} H560"></path>`;
+  hrHtml+=`<span class="org2-coord-label coord" style="left:502px;top:${Math.round((a13.cy+hrCy)/2)}px">phối hợp HR</span>`;
  }
- const A=O.chartA1,by={};A.roles.forEach(r=>by[r.code]=r);
- return `<section class="ent-org" id="mod-org-ent"><div class="ent-org-head"><div><h2>Sơ đồ tổ chức — Phương án 1 · 12 người</h2><p class="caption">Ban HSE phía chủ đầu tư: bảo đảm (assurance) và dừng việc khi cần — nhà thầu thực thi, không ký thay EPC.</p></div>${tools}</div>${legend}<div class="ent-viewport"><div class="ent-org-inner" style="transform:scale(${zoom})">
- <div class="ent-pmu"><span class="ent-pmu-label">KHỐI HSE PMU — CHỦ ĐẦU TƯ · 12 NGƯỜI</span>
-  <div class="ent-tier t1"><button type="button" class="ent-node lead" data-node-detail="a-PD"><span class="ent-code">GĐDA</span><span class="ent-count">không tính vào 12</span><b>Giám đốc Dự án</b><span class="ent-scope">Cấp quyết định dự án — A1 báo cáo trực tiếp</span></button></div>
-  <div class="ent-tier t1">${entNode(by.A1,'lead')}</div>
-  <div class="ent-tier t2">${['A2','A7','A8','A3','A6'].map(c=>entNode(by[c],c==='A2'?'lead':'')).join('')}</div>
-  <div class="ent-tier t3"><div class="ent-sub"><p class="ent-group-label">Báo cáo A2 (Phó Trưởng ban — chỉ sau A1): điều hành hiện trường</p><div class="ent-sub-grid g4">${['A4','B1','B2','B3'].map(c=>entNode(by[c])).join('')}</div></div><div class="ent-sub"><p class="ent-group-label">Báo cáo A6: đào tạo &amp; hồ sơ</p><div class="ent-sub-grid g2">${['A9','A10'].map(c=>entNode(by[c])).join('')}</div></div></div>
-  <div class="ent-sec-row">${entNode(by.SEC)}</div>
-  <p class="ent-note">SEC ngoài biên chế 12 người (dịch vụ do BQLDA bố trí), báo cáo A1 — tuyến nét đứt. Đối chiếu tên vai với CCC: A3 trong CCC ghi “Quản lý xây dựng”, A8 ghi “Ứng cứu khẩn cấp”, B1–B3 ghi “Trưởng khu vực 1/2/3” — cùng mã, tên hiển thị đang chờ đồng bộ một danh mục chuẩn (AUD-E05).</p>
- </div>
- <div class="ent-contractor"><span class="ent-contractor-label">NGOÀI KHỐI HSE PMU — HSE NHÀ THẦU / EPC (KHÔNG TRỰC THUỘC)</span>
-  <div class="ent-contractor-grid">
-   <div class="ent-node ext" aria-label="HSE Manager của EPC"><span class="ent-code">EPC</span><b>HSE Manager phía EPC</b><span class="ent-scope">Chịu trách nhiệm thực thi HSE của nhà thầu; PMU kiểm tra, không ký thay</span></div>
-   <div class="ent-node ext"><span class="ent-code">EPC</span><b>Giám sát HSE khu vực EPC</b><span class="ent-scope">Đội thực thi tại hiện trường — phối hợp với B1/B2/B3 và A4</span></div>
-   <div class="ent-node ext"><span class="ent-code">NTP</span><b>Nhà thầu phụ các cấp</b><span class="ent-scope">Thực thi qua EPC; PMU assurance qua tuyến nét đứt</span></div>
-  </div>
-  <p class="ent-note">Quan hệ PMU ↔ EPC là assurance/audit/dừng việc (nét đứt), không phải tuyến chỉ huy. Quy mô đội HSSE nhà thầu và tỉ lệ giám sát: xem ghi chú Sơ đồ A bên dưới.</p>
- </div>
- </div></div></section>`;
+ const hrNode=plan==='p2'?`<div class="org2-node ext${hl?' dim':''}" style="left:560px;top:${lay.rowY[1]}px;width:216px;height:${lay.rowH[1]}px;--gc:#8fa3b5" data-org-ext="HR" title="Phòng Nhân sự (HR) — ngoài biên chế HSE, phối hợp tuyển lao động địa phương với A13 theo tuyến nét đứt, không trực thuộc A13/A1"><span class="org2-top"><span class="org2-code">HR</span><span class="org2-count">ngoài biên chế</span></span><b>Phòng Nhân sự (HR)</b><span class="org2-foot">Phối hợp <b>A13</b> · không trực thuộc</span></div>`:'';
+ const epcNode=ORG3_EPC.map((e,i)=>`<button type="button" class="org2-epc-node${sel===e.code?' sel':''}" style="left:${20+i*400}px;top:${lay.epcY+30}px;width:384px;height:${lay.epcH-38}px" data-action="org-epc" data-epc="${e.code}" data-org-epc="${e.code}" aria-pressed="${sel===e.code}" aria-label="${esc(e.title)} — bấm xem quản trị nhà thầu"><b>${esc(e.title)}</b><span>${esc(e.sub)}</span></button>`).join('');
+ const selCx=sel&&lay.pos[sel]?lay.pos[sel].cx:'',selCy=sel&&lay.pos[sel]?lay.pos[sel].cy:'';
+ const hlIds=hl?[...hl.nodes].filter(id=>lay.pos[id]&&!lay.pos[id].hidden):[];
+ const selMinX=hlIds.length?Math.min(...hlIds.map(id=>lay.pos[id].x)):'';
+ const selMaxX=hlIds.length?Math.max(...hlIds.map(id=>lay.pos[id].x+lay.pos[id].w)):'';
+ const selMinY=hlIds.length?Math.min(...hlIds.map(id=>lay.pos[id].y)):'';
+ const selMaxY=hlIds.length?Math.max(...hlIds.map(id=>lay.pos[id].y+lay.pos[id].h)):'';
+ const epcIdx=ORG3_EPC.findIndex(e=>e.code===sel);
+ const bb=hlIds.length?[selMinX,selMaxX,selMinY,selMaxY]:(epcIdx>=0?[20+epcIdx*400,404+epcIdx*400,lay.epcY+30,lay.epcY+lay.epcH-8]:['','','','']);
+ const stage=`<div class="org2-viewport" data-chart-w="${lay.chartW}" data-chart-h="${lay.totalH}" data-sel-cx="${selCx}" data-sel-cy="${selCy}" data-sel-min-x="${bb[0]}" data-sel-max-x="${bb[1]}" data-sel-min-y="${bb[2]}" data-sel-max-y="${bb[3]}" data-regions="${esc(JSON.stringify(lay.regions))}" aria-label="Sơ đồ tổ chức hai cánh một trục — kéo để di chuyển"><div class="org2-stage" style="width:${lay.chartW}px;height:${lay.totalH}px">
+ ${zoneHtml}
+ <svg class="org2-edges" width="${lay.chartW}" height="${lay.totalH}" viewBox="0 0 ${lay.chartW} ${lay.totalH}" aria-hidden="true">${edgeHtml}${epcSup}${plan==='p2'?hrHtml.split('<span')[0]:''}</svg>
+ ${Object.keys(lay.pos).filter(id=>!lay.pos[id].hidden).map(id=>org2NodeHtml(model,lay,id,hl,sel,collapsed)).join('')}
+ ${plan==='p2'?hrNode+(hrHtml.includes('<span')?'<span'+hrHtml.split('<span')[1]:''):''}
+ ${secLabel}${epcLabels}${epcNode}
+ </div><div class="org2-panhint" hidden>Kéo ngang để xem hết sơ đồ ↔</div></div>`;
+ const mtree=`<div class="org2-mtree" aria-label="Sơ đồ tổ chức dạng cây dọc cha con"><ul><li>${org2MobileTree(model,'GĐDA',hl,sel,collapsed)}</li></ul><div class="org2-mepc"><b>NGOÀI KHỐI PMU — EPC / NHÀ THẦU (KHÔNG TRỰC THUỘC)</b>${ORG3_EPC.map(e=>`<button type="button" class="org2-mepc-box${sel===e.code?' sel':''}" data-action="org-epc" data-epc="${e.code}" data-org-epc="${e.code}" aria-pressed="${sel===e.code}"><b>${esc(e.title)}</b><small>${esc(e.sub)}</small></button>`).join('')}<p>Đội HSE của EPC tự vận hành; PMU giám sát/kiểm chứng/dừng việc (amber nét đứt), không ký thay EPC, không phải tuyến chỉ huy.${plan==='p2'?' A13 phối hợp Phòng Nhân sự (HR) ngoài biên chế theo tuyến nét đứt.':''}</p></div></div>`;
+ const head=plan==='p1'
+  ?`<h2>Sơ đồ tổ chức — Phương án 1 · 12 người</h2><p class="caption">Hai cánh, một trục chỉ huy GĐDA → A1 → A2. Cánh trái chuyên môn &amp; assurance báo cáo A1; cánh phải điều hành thi công dưới A2; SEC an ninh báo cáo trực tiếp A1, ngoài biên chế. Nhà thầu thực thi — PMU bảo đảm (assurance) và dừng việc khi cần, không ký thay EPC.</p>`
+  :`<h2>Sơ đồ tổ chức — Phương án 2 · 23 người</h2><p class="caption">Hai cánh, một trục chỉ huy GĐDA → A1 → A2, cơ cấu riêng của Phương án 2 — không tương ứng mã CCC/Phương án 1 (A6 ở đây là cán bộ hiện trường ×6 báo cáo A5, khác A6 System &amp; Assurance Lead của Phương án 1). Cây dựng theo parent_id riêng của Phương án 2.</p>`;
+ const note=plan==='p1'
+  ?`<p class="org2-note">Đúng 12 người trong biên chế; Giám đốc Dự án và SEC (Security Coordinator, dịch vụ BQLDA bố trí) ngoài biên chế, không tính vào 12 — SEC đặt lệch cột so với A2 trong vùng riêng và báo cáo trực tiếp A1 bằng tuyến slate nét liền đậm riêng (khác amber nét đứt giám sát EPC và slate nét đứt mảnh phối hợp); viền nét đứt chỉ biểu thị ngoài biên chế. Nhãn vai CCC đã đồng bộ một danh mục chuẩn Phương án 1 (A3 Kỹ sư An toàn quy trình, A8 Chuyên viên SKNN &amp; Y tế, B1 Trưởng khu LNG — Z2, B2 Trưởng khu Nhà máy điện — Z3, B3 Trưởng khu Biển — Z1); phạm vi phụ Z4/Z5 trong CCC chờ Owner phê duyệt (xem docs/org-hierarchy-v2/BACKLOG-RR.md).</p>`
+  :`<p class="org2-note">Tổng 23 người ở cao điểm (A5 ×5, A6 ×6, A11 ×2, các vị trí còn lại 1 người); Giám đốc Dự án không tính vào 23. A13 báo cáo trực tiếp A1, phối hợp HR theo tuyến nét đứt. Hệ mã Phương án 2 tách biệt hoàn toàn với Phương án 1/CCC — không dùng chung mã để cấp quyền.</p>`;
+ const presentBar=`<div class="org3-presentbar" role="group" aria-label="Điều khiển trình chiếu">
+  <button type="button" class="btn small${plan==='p1'?' on':''}" data-action="orgplan" data-plan="p1">PA1 · 12</button>
+  <button type="button" class="btn small${plan==='p2'?' on':''}" data-action="orgplan" data-plan="p2">PA2 · 23</button>
+  <button type="button" class="btn small" data-action="org3-focus" data-region="all">Tổng quan</button>
+  <button type="button" class="btn small" data-action="org3-focus" data-region="left">Cánh trái</button>
+  <button type="button" class="btn small" data-action="org3-focus" data-region="right">Cánh phải</button>
+  <button type="button" class="btn small" data-action="org3-focus" data-region="a2">Nhánh A2</button>
+  <button type="button" class="btn small" data-action="org3-level" data-dir="-1" aria-label="Lùi một cấp">◀ Cấp</button>
+  <span class="org3-lvltxt">${lvl>=99?'Mọi cấp':'Tới cấp '+lvl}</span>
+  <button type="button" class="btn small" data-action="org3-level" data-dir="1" aria-label="Tiến một cấp">Cấp ▶</button>
+  <button type="button" class="btn small" data-action="org3-export" data-kind="svg">Xuất SVG</button>
+  <button type="button" class="btn small" data-action="org3-export" data-kind="png">Xuất PNG</button>
+  <button type="button" class="btn small primary" data-action="org3-exit-present">Thoát ✕</button></div>`;
+ const panelHtml=sel?(ORG3_EPC.some(e=>e.code===sel)?org3EpcPanelHtml(plan,sel):org2PanelHtml(model,sel)):'';
+ return `<section class="org2" id="mod-org-ent" data-orgview="${viewMode}"><div class="org2-head"><div>${head}</div>${tools}</div>${legend}<div class="org2-layout">${stage}${mtree}${panelHtml}</div>${note}${presentBar}</section>`;
+}
+/* Pan/zoom/fit V3.1: fit tu kich thuoc that; san scale 88% de chuc danh
+   chuyen vien 16px khong xuong duoi 14px that (khung hep thi keo ngang).
+   Mo panel: can vung nhin theo bbox nhanh (tuyen tren + cap duoi) ca
+   ngang lan doc. Dang hien thi: auto = so do >900px, cay doc <=900px;
+   nut chon ghi de moi kho (1180 mac dinh so do, 820/mobile chon duoc so do). */
+function org2FitScale(viewportW,chartW){return Math.min(1,viewportW/chartW)}
+function org2View(){return ui.org2View||(ui.org2View={mode:'fit',scale:1,x:0,y:0})}
+function org2ApplyView(){
+ const sec=document.getElementById('mod-org-ent');
+ const mode=ui.orgViewMode||'auto';
+ const eff=ui.org3Present?'chart':(mode!=='auto'?mode:((typeof window!=='undefined'&&window.innerWidth<=900)?'tree':'chart'));
+ if(sec&&sec.dataset)sec.dataset.effective=eff;
+ if(typeof document!=='undefined'&&document.querySelectorAll)document.querySelectorAll('[data-action="org-view"]').forEach(b=>{const on=b.dataset&&b.dataset.mode===eff;if(b.classList)b.classList.toggle('on',!!on);if(b.setAttribute)b.setAttribute('aria-pressed',String(!!on))});
+ const vp=document.querySelector('.org2-viewport');if(!vp||!vp.clientWidth)return;
+ const stage=vp.querySelector('.org2-stage');if(!stage)return;
+ const cw=Number(vp.dataset.chartW),ch=Number(vp.dataset.chartH),vw=vp.clientWidth;
+ const v=org2View(),present=!!ui.org3Present;
+ if(present){
+  const vh=Math.max(320,window.innerHeight-96);vp.style.height=vh+'px';
+  let regions={};try{regions=JSON.parse(vp.dataset.regions||'{}')}catch(e){}
+  const r=regions[ui.org3Focus||'all']||[0,0,cw,ch];
+  if(v.mode==='fit'||ui.org3FocusDirty){
+   v.scale=Math.min(vw/r[2],vh/r[3],2);
+   v.x=(vw-r[2]*v.scale)/2-r[0]*v.scale;
+   v.y=(vh-r[3]*v.scale)/2-r[1]*v.scale;
+   ui.org3FocusDirty=false;
+  }
+  stage.style.transform=`translate(${v.x}px,${v.y}px) scale(${v.scale})`;
+  const hint=vp.querySelector('.org2-panhint');if(hint)hint.hidden=true;
+  return;
+ }
+ const fitScale=org2FitScale(vw,cw);
+ const num=k=>vp.dataset[k]===''||vp.dataset[k]==null?null:Number(vp.dataset[k]);
+ const bMinX=num('selMinX'),bMaxX=num('selMaxX'),bMinY=num('selMinY'),bMaxY=num('selMaxY');
+ const hasBbox=bMinX!=null&&bMaxX!=null&&bMinY!=null&&bMaxY!=null;
+ const vhCap=Math.max(460,Math.min(840,(typeof window!=='undefined'?window.innerHeight:900)-230));
+ let vh;
+ if(v.mode==='fit'){
+  v.scale=Math.min(1,Math.max(ORG2.MINSCALE,fitScale));
+  if(hasBbox){
+   const bw=(bMaxX-bMinX)+48,bh=(bMaxY-bMinY)+48;
+   v.scale=Math.max(ORG2.MINSCALE,Math.min(1,vw/bw,vhCap/bh,Math.max(v.scale,Math.min(1,vw/bw))));
+   vh=Math.min(Math.round(ch*v.scale),vhCap);
+   v.x=(vw-(bMaxX-bMinX)*v.scale)/2-bMinX*v.scale;
+   v.y=(vh-(bMaxY-bMinY)*v.scale)/2-bMinY*v.scale;
+  }else{
+   vh=Math.round(ch*v.scale);
+   const sw0=cw*v.scale;v.x=sw0>vw?0:(vw-sw0)/2;v.y=0;
+  }
+ }else{
+  vh=hasBbox?Math.min(Math.round(ch*v.scale),vhCap):Math.max(Math.round(ch*fitScale),Math.min(900,Math.round(ch*v.scale)));
+ }
+ vp.style.height=vh+'px';
+ const sw=cw*v.scale,sh=ch*v.scale;
+ v.x=Math.max(Math.min(0,vw-sw),Math.min(Math.max(0,vw-sw),v.x));
+ v.y=Math.max(Math.min(0,vh-sh),Math.min(Math.max(0,vh-sh),v.y));
+ stage.style.transform=`translate(${v.x}px,${v.y}px) scale(${v.scale})`;
+ const hint=vp.querySelector('.org2-panhint');if(hint)hint.hidden=!(sw>vw+1);
+ const lab=document.querySelector('.org2-scale');if(lab)lab.textContent=Math.round(v.scale*100)+'%';
+}
+function org2Bind(){
+ const vp=document.querySelector('.org2-viewport');if(!vp||vp.dataset.bound)return;vp.dataset.bound='1';
+ let drag=null;
+ vp.addEventListener('pointerdown',e=>{if(e.target.closest('.org2-toggle'))return;drag={x:e.clientX,y:e.clientY,moved:false};vp.setPointerCapture&&e.pointerId!=null&&vp.setPointerCapture(e.pointerId)});
+ vp.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.abs(dx)+Math.abs(dy)>4){drag.moved=true;vp.classList.add('panning')}
+  if(drag.moved){const v=org2View();if(v.mode==='fit'){v.mode='manual'}v.x+=dx;v.y+=dy;drag.x=e.clientX;drag.y=e.clientY;org2ApplyView()}});
+ const end=()=>{if(drag&&drag.moved)ui.org2SuppressClick=true;drag=null;vp.classList.remove('panning')};
+ vp.addEventListener('pointerup',end);vp.addEventListener('pointercancel',end);
+ vp.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey&&!ui.org3Present)return;e.preventDefault();const v=org2View();v.mode='manual';v.scale=Math.max(.3,Math.min(2.4,v.scale*(e.deltaY<0?1.12:0.89)));org2ApplyView()},{passive:false});
+ if(!document.documentElement.dataset.org3Keys){document.documentElement.dataset.org3Keys='1';
+  document.addEventListener('keydown',e=>{
+   if(!ui.org3Present)return;
+   if(e.key==='Escape')org3ExitPresent();
+   else if(e.key==='ArrowRight')org3StepLevel(1);
+   else if(e.key==='ArrowLeft')org3StepLevel(-1);
+  });}
+}
+function org3EnterPresent(){
+ ui.org3Present=true;ui.org3Focus='all';ui.org3FocusDirty=true;ui.org3Level=99;
+ ui.org2View={mode:'fit',scale:1,x:0,y:0};
+ document.body.classList.add('org3-present');render();
+ try{const n=document.getElementById('mod-org-ent');if(n&&n.requestFullscreen)n.requestFullscreen().catch(()=>{})}catch(e){}
+ setTimeout(()=>{try{org2ApplyView()}catch(e){}},80);
+}
+function org3ExitPresent(){
+ ui.org3Present=false;ui.org3Level=99;ui.org2View={mode:'fit',scale:1,x:0,y:0};
+ document.body.classList.remove('org3-present');
+ try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+ render();
+}
+function org3StepLevel(d){
+ let lvl=ui.org3Level==null?99:ui.org3Level;
+ lvl=lvl>=99?(d>0?0:99):lvl+d;
+ if(lvl>3||lvl<0)lvl=99;
+ ui.org3Level=lvl;ui.org2Sel=null;render();
+}
+function org3BuildSVG(plan){
+ const model=org2Model(plan),lay=org2Layout(model,{},true);
+ const xesc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const wrap=(t,n)=>{const w=String(t).split(' ');let lines=[],cur='';w.forEach(x=>{if((cur+' '+x).trim().length>n){lines.push(cur.trim());cur=x}else cur+=' '+x});if(cur.trim())lines.push(cur.trim());return lines};
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${lay.chartW*2}" height="${lay.totalH*2}" viewBox="0 0 ${lay.chartW} ${lay.totalH}" font-family="Segoe UI,Arial,sans-serif">`;
+ s+=`<rect width="${lay.chartW}" height="${lay.totalH}" fill="#081622"/>`;
+ lay.zones.forEach(z=>{s+=`<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="14" fill="rgba(13,36,56,.55)" stroke="${z.cls==='epc'?'#f4b63a':z.cls==='sys'?'#9a7fd4':'#27455f'}" ${['epc','sec','axis','sys'].includes(z.cls)?'stroke-dasharray="7 5"':''}/><text x="${z.x+z.w/2}" y="${z.cls==='sys'?z.y+z.h-8:z.y+22}" fill="#9db4c6" font-size="${z.cls==='sys'?11:13}" font-weight="700" text-anchor="middle">${xesc(z.label)}</text>`});
+ lay.edges.forEach(e=>{const g=ORG3_GROUPS[plan][e.to]||'slate';const col=e.to==='SEC'?'#aebfd0':g==='gold'?'#e8b34b':ORG3_GCOL[g];const wdt=(e.to==='SEC'||g==='gold')?3.6:2.4;s+=`<path d="${e.d}" fill="none" stroke="${col}" stroke-width="${wdt}"/>`});
+ const a1p=lay.pos['A1'],a2p=lay.pos['A2'];
+ s+=`<path d="M470,${a1p.y+a1p.h} V${lay.epcY}" fill="none" stroke="#f4b63a" stroke-width="2.4" stroke-dasharray="7 6"/>`;
+ s+=`<path d="M${a2p.x+a2p.w},${a2p.cy} H792 V${lay.epcY}" fill="none" stroke="#f4b63a" stroke-width="2.4" stroke-dasharray="7 6"/>`;
+ Object.keys(lay.pos).forEach(id=>{
+  const n=model.byId[id],p=lay.pos[id],g=ORG3_GCOL[ORG3_GROUPS[plan][id]||'slate'];
+  s+=`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="10" fill="#102a42" stroke="${g}" stroke-width="1.8" ${n.in_establishment?'':'stroke-dasharray="6 4"'}/>`;
+  s+=`<rect x="${p.x}" y="${p.y}" width="5" height="${p.h}" fill="${g}"/>`;
+  s+=`<text x="${p.x+12}" y="${p.y+22}" fill="${g}" font-size="13" font-weight="800">${xesc(id)} · ${n.in_establishment?(n.count>1?'×'+n.count:'1 người'):'ngoài biên chế'}</text>`;
+  wrap(n.title_vi,Math.floor(p.w/9.4)).slice(0,3).forEach((l,i)=>{s+=`<text x="${p.x+12}" y="${p.y+46+i*21}" fill="#eaf2f8" font-size="17" font-weight="700">${xesc(l)}</text>`});
+  const foot=org3Foot(model,id).replace(/<[^>]+>/g,' ');
+  wrap(foot,Math.floor(p.w/6.8)).slice(0,3).forEach((l,i)=>{s+=`<text x="${p.x+12}" y="${p.y+p.h-30+i*16}" fill="#c7d8e6" font-size="12.5">${xesc(l)}</text>`});
+ });
+ ORG3_EPC.forEach((e,i)=>{const ex=20+i*400;
+  s+=`<rect x="${ex}" y="${lay.epcY+30}" width="384" height="${lay.epcH-38}" rx="10" fill="rgba(244,182,58,.07)" stroke="#f4b63a" stroke-dasharray="7 5"/>`;
+  s+=`<text x="${ex+192}" y="${lay.epcY+58}" fill="#f4b63a" font-size="17" font-weight="700" text-anchor="middle">${xesc(e.title)}</text>`;});
+ return s+'</svg>';
+}
+function org3Export(kind){
+ const plan=ui.orgPlan==='p2'?'p2':'p1',svg=org3BuildSVG(plan);
+ const dl=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+ if(kind==='svg'){dl(new Blob([svg],{type:'image/svg+xml'}),'so-do-to-chuc-'+plan.toUpperCase()+'.svg');return}
+ const img=new Image();
+ img.onload=()=>{const cv=document.createElement('canvas');cv.width=img.width;cv.height=img.height;
+  cv.getContext('2d').drawImage(img,0,0);cv.toBlob(b=>dl(b,'so-do-to-chuc-'+plan.toUpperCase()+'.png'),'image/png')};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
 
 function orgchart(){
@@ -1324,11 +1792,11 @@ function orgchart(){
  const vnd=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
  const fmtTy=n=>(Math.round(n/10)/100).toFixed(2).replace('.',',');
  const hasGroups=A.roles.some(r=>r.groups);
- /* Dòng tổng ở bảng vai trò: P1 đánh số 1–12 (12 vị trí × 1 người); P2 phép
+ /* Dòng tổng ở bảng vai trò: P1 12 vị trí × 1 người; P2 phép
     cộng tường minh từ dữ liệu (A5 ×5, A6 ×6, A11 ×2 + các vị trí 1 người). */
- const roleCols=6+(hasGroups?1:0)+(plan==='p1'?1:0);
+ const roleCols=6+(hasGroups?1:0);
  const roleSum=plan==='p1'
-  ?'Tổng: 12 vị trí × 1 người = <b>12 người</b> (đánh số 1–12 trên Sơ đồ A; Giám đốc Dự án và SEC ngoài biên chế không tính vào 12)'
+  ?'Tổng: 12 vị trí × 1 người = <b>12 người</b> (Giám đốc Dự án và SEC ngoài biên chế không tính vào 12)'
   :'Tổng: '+A.roles.filter(r=>!r.external).map(r=>r.count).join('+')+' = <b>'+A.roles.filter(r=>!r.external).reduce((n,r)=>n+r.count,0)+' người</b> (A5 ×5 Trưởng khu vực, A6 ×6 cán bộ hiện trường, A11 ×2 admin; các vị trí còn lại 1 người)';
  let zoneStaff=z=>z.staff||(z.owner_staff.site_officers===0?'Trưởng khu vực 1 (phối hợp Chuyên viên SKNN A8 + Cán bộ SCO A13)':'Trưởng khu vực '+z.owner_staff.zone_lead+' + '+z.owner_staff.site_officers+' cán bộ hiện trường');
  let bTreeHtml=mmStaticNode({code:'',title:'5 khu vực thi công',meta:'Z1–Z5',duty:'',cls:'center fam-ops',children:B.zones.map(z=>({code:z.code,title:z.name_vi,meta:zoneStaff(z),duty:z.scope+(z.key_risks&&z.key_risks.length?' · Rủi ro chính: '+z.key_risks.join('; '):''),cls:'fam-ops'}))});
@@ -1340,8 +1808,8 @@ function orgchart(){
  <div class="detailsection"><h3>Giả định dùng để thiết kế bộ máy</h3><div class="tablewrap"><table class="datatable"><thead><tr><th>Giả định</th><th>Giá trị</th><th>Căn cứ</th></tr></thead><tbody>${assumptions.map(x=>`<tr><td><b>${esc(x.item)}</b></td><td>${esc(x.value)}</td><td>${esc(x.basis)}</td></tr>`).join('')}</tbody></table></div></div></section>`+
  `${entOrgHtml(plan)}<details class="ent-legacy"><summary><span class="ent-legacy-tag">Bản cũ · tham khảo</span> Mindmap chi tiết từng nhánh — sơ đồ chính là sơ đồ phân tầng ở trên, bấm để mở bản cũ</summary>${orgMindmapHtml()}</details>`+
  `<section class="module-panel" id="mod-org-chart-a"><div class="sectionrow"><h3>Sơ đồ A — Ban HSE chủ đầu tư tại công trường (HSSE&S tại công trường)</h3><span class="caption">${A.peak_headcount} người ở cao điểm · 1 cán bộ / ~${A.owner_ratio.split(':')[1]} công nhân</span></div><p class="caption">Căn cứ: ${esc(A.source)}</p><div class="detailsection"><h3>Nguyên tắc thiết kế</h3><ul class="bullets">${principles.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
- <div class="detailsection"><h3>Sơ đồ báo cáo — gọn 1 trang, không cuộn ngang</h3>${orgChartACompact()}${plan==='p1'?`<div class="sec-bar">SEC · SECURITY COORDINATOR — <span>BÁO CÁO TRỰC TIẾP A1 · BQLDA BỐ TRÍ · DỊCH VỤ 55 TRIỆU/THÁNG × 36 THÁNG · NGOÀI BIÊN CHẾ 12 NGƯỜI</span></div>`:''}<p class="caption">${plan==='p1'?esc(O.treeNote1):'Ban An toàn tổng (tập đoàn) hỗ trợ chuyên môn cho Trưởng ban HSE (đường nét đứt). EPC &amp; nhà thầu phụ: đội HSSE thực thi ~60 người (1 cán bộ / 50 công nhân), do EPC trả lương, nằm trong giá thầu EPC — Ban HSE chủ đầu tư assurance / audit / dừng việc qua các Trưởng khu vực và Điều phối PTW/SIMOPS.'}</p></div>
- <div class="detailsection"><h3>Bảng vai trò — Ban HSE chủ đầu tư (cao điểm: ${A.peak_headcount} người${A.roles.some(r=>r.external)?' + SEC ngoài biên chế':''})</h3><div class="tablewrap"><table class="datatable"><thead><tr>${plan==='p1'?'<th>STT</th>':''}<th>Mã</th><th>Chức danh</th><th>SL</th><th>Báo cáo cho</th><th>Nhiệm vụ chính</th>${hasGroups?'<th>Nhóm đầu việc</th>':''}<th>Căn cứ quy mô</th></tr></thead><tbody>${A.roles.map(r=>`<tr>${plan==='p1'?`<td class="mono"><b>${r.num||'—'}</b></td>`:''}<td class="mono"><b>${esc(r.code)}</b></td><td>${esc(r.title_vi)}${r.title_en?`<br><span class="caption">${esc(r.title_en)}</span>`:''}${r.dotted_line?'<br><span class="caption">Đường nét đứt · phối hợp HR</span>':''}${r.external?'<br><span class="caption">Ngoài biên chế · BQLDA bố trí</span>':''}</td><td>${r.external?'—':r.count}</td><td>${esc(r.reports_to)}</td><td>${esc(r.duty)}</td>${hasGroups?`<td>${esc(r.groups||'—')}</td>`:''}<td>${esc(r.scale_basis)}</td></tr>`).join('')}<tr><td colspan="${roleCols}">${roleSum}</td></tr></tbody></table></div><p class="caption">${esc(meeting)}</p></div></section>`+
+ <div class="detailsection"><h3>Sơ đồ báo cáo</h3><p class="caption">Sơ đồ phân cấp chính ở trên (khối PMU) là bản duy nhất thể hiện tuyến báo cáo — sinh trực tiếp từ dữ liệu parent_id, mỗi đường nối là một quan hệ cha–con thật. ${plan==='p1'?'Phó Trưởng ban (A2) <b>chỉ sau Trưởng ban (A1)</b> — cấp phó của Ban, quản trực tiếp A4 + B1/B2/B3; A3/A6/A7/A8 cùng báo cáo trực tiếp A1, A9/A10 báo cáo A6.':'Phó Trưởng ban (A2) <b>chỉ sau Trưởng ban (A1)</b> — quản trực tiếp A4, A5 (×5), A11, A12; A6 (×6) báo cáo A5; A3/A7/A8/A9/A10/A13 báo cáo trực tiếp A1.'}</p>${plan==='p1'?`<div class="sec-bar">SEC · SECURITY COORDINATOR — <span>BÁO CÁO TRỰC TIẾP A1 · BQLDA BỐ TRÍ · DỊCH VỤ 55 TRIỆU/THÁNG × 36 THÁNG · NGOÀI BIÊN CHẾ 12 NGƯỜI</span></div>`:''}<p class="caption">${plan==='p1'?esc(O.treeNote1):'Ban An toàn tổng (tập đoàn) hỗ trợ chuyên môn cho Trưởng ban HSE (đường nét đứt). EPC &amp; nhà thầu phụ: đội HSSE thực thi ~60 người (1 cán bộ / 50 công nhân), do EPC trả lương, nằm trong giá thầu EPC — Ban HSE chủ đầu tư assurance / audit / dừng việc qua các Trưởng khu vực và Điều phối PTW/SIMOPS.'}</p></div>
+ <div class="detailsection"><h3>Bảng vai trò — Ban HSE chủ đầu tư (cao điểm: ${A.peak_headcount} người${A.roles.some(r=>r.external)?' + SEC ngoài biên chế':''})</h3><div class="tablewrap"><table class="datatable"><thead><tr><th>Mã</th><th>Chức danh</th><th>SL</th><th>Báo cáo cho</th><th>Nhiệm vụ chính</th>${hasGroups?'<th>Nhóm đầu việc</th>':''}<th>Căn cứ quy mô</th></tr></thead><tbody>${A.roles.map(r=>`<tr><td class="mono"><b>${esc(r.code)}</b></td><td>${esc(r.title_vi)}${r.title_en?`<br><span class="caption">${esc(r.title_en)}</span>`:''}${r.dotted_line?'<br><span class="caption">Đường nét đứt · phối hợp HR</span>':''}${r.external?'<br><span class="caption">Ngoài biên chế · BQLDA bố trí</span>':''}</td><td>${r.external?'—':r.count}</td><td>${esc(r.reports_to)}</td><td>${esc(r.duty)}</td>${hasGroups?`<td>${esc(r.groups||'—')}</td>`:''}<td>${esc(r.scale_basis)}</td></tr>`).join('')}<tr><td colspan="${roleCols}">${roleSum}</td></tr></tbody></table></div><p class="caption">${esc(meeting)}</p></div></section>`+
  `<section class="module-panel" id="mod-org-chart-b"><div class="sectionrow"><h3>Sơ đồ B — HSSE theo khu vực (5 khu vực thi công)</h3><span class="caption">${plan==='p1'?esc(B.caption):(B.owner_zone_total.zone_leads+' Trưởng khu vực + '+B.owner_zone_total.site_officers+' Cán bộ hiện trường = '+B.owner_zone_total.total+' người')}</span></div><p class="caption">Căn cứ: ${esc(B.source)} · Chia theo rủi ro và mặt bằng thi công, không chia theo nhà thầu — vì một khu vực có thể có nhiều nhà thầu cùng làm, và ranh giới rủi ro không trùng ranh giới hợp đồng.</p><div class="detailsection"><h3>Sơ đồ khu vực</h3><div class="mindmap"><ul>${bTreeHtml}</ul></div><div class="mm-scroll-hint">Vuốt ngang để xem đủ cây →</div></div><div class="tablewrap"><table class="datatable"><thead><tr><th>Khu vực</th><th>Phạm vi</th><th>Rủi ro chính</th><th>Đội chủ đầu tư</th><th>Đội thực thi của nhà thầu trong khu vực</th></tr></thead><tbody>${B.zones.map(z=>`<tr><td class="mono"><b>${esc(z.code)}</b><br>${esc(z.name_vi)}</td><td>${esc(z.scope)}</td><td>${z.key_risks.map(esc).join(', ')}</td><td>${zoneStaff(z)}</td><td>${esc(z.contractor_note)}</td></tr>`).join('')}</tbody></table></div><p class="caption">${esc(nightShift)}</p></section>`+
  `<section class="module-panel${secOpen('mod-org-argument')?'':' sec-collapsed'}" id="mod-org-argument"><div class="sectionrow sec-head"><h3>${esc(arg.title)}</h3><button class="btn small" data-action="section-toggle" data-section="mod-org-argument" aria-expanded="${secOpen('mod-org-argument')}">${secOpen('mod-org-argument')?'Thu gọn −':'Mở +'}</button></div><div class="callout"><strong>Câu trả lời 60 giây (trình bày trước hội đồng):</strong><p>${esc(arg.answer60)}</p></div>${arg.points.map(p=>`<div class="detailsection"><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></div>`).join('')}<div class="detailsection"><h3>Câu hỏi có thể gặp — và cách đáp ngắn</h3><div class="tablewrap"><table class="datatable"><thead><tr><th>Hội đồng có thể hỏi</th><th>Đáp ngắn</th></tr></thead><tbody>${arg.qa.map(x=>`<tr><td>${esc(x.q)}</td><td>${esc(x.a)}</td></tr>`).join('')}</tbody></table></div></div></section>`+
  `<section class="module-panel${secOpen('mod-org-budget')?'':' sec-collapsed'}" id="mod-org-budget"><div class="sectionrow sec-head"><h3>Ngân sách &amp; tài nguyên để vận hành bộ máy (Ước tính)</h3><span class="caption">${esc(bd.summary.caption||('36 tháng · ~'+Math.round(bd.summary.total_36_months/1000)+' tỷ + dự phòng 10% ≈ '+Math.ceil(bd.summary.total_with_contingency/1000)+' tỷ'))}</span><button class="btn small" data-action="section-toggle" data-section="mod-org-budget" aria-expanded="${secOpen('mod-org-budget')}">${secOpen('mod-org-budget')?'Thu gọn −':'Mở +'}</button></div><div class="callout"><p>${esc(bd.note)}</p><p>${esc(bd.scope)}</p></div>
@@ -1381,7 +1849,7 @@ function roleDetailHtml(){
    let r=(A.roles||[]).find(x=>x.code===key);
    if(!r)return '';
    title=r.code+' — '+r.title_vi;sub=(r.title_en||'')+(r.count?' · '+r.count+' người':'');
-   rows=[['Chức danh',r.title_vi+(r.title_en?' · '+r.title_en:'')],['Tuyến báo cáo',r.reports_to||'—'],['Trách nhiệm chính',r.duty||'—'],['Công việc / nhóm đầu việc',r.groups||'Chưa có dữ liệu đã duyệt'],['Thẩm quyền quyết định','Xem Authority Matrix ở màn Vai trò & thẩm quyền (theo rules CCC hiện hành)'],['KPI',/TRIR|0 tử vong/.test(r.duty||'')?'Nêu trong nhiệm vụ chính ở trên (mục tiêu đề xuất)':'Chưa có dữ liệu đã duyệt'],['Đầu mối phối hợp','Chưa có dữ liệu đã duyệt (xem tuyến báo cáo và sơ đồ)'],['Khối lượng công việc',r.workload||'Chưa có dữ liệu đã duyệt'],['Theo giai đoạn','Chưa có dữ liệu đã duyệt (xem Lộ trình nhân sự)'],['Căn cứ quy mô',r.scale_basis||'—']];
+   rows=[['Chức danh',r.title_vi+(r.title_en?' · '+r.title_en:'')],['Tuyến báo cáo',r.reports_to||'—'],['Trách nhiệm chính',r.duty||'—'],['Công việc / nhóm đầu việc',r.groups||'chưa có dữ liệu — chờ Owner duyệt'],['Thẩm quyền quyết định','Xem Authority Matrix ở màn Vai trò & thẩm quyền (theo rules CCC hiện hành)'],['KPI',/TRIR|0 tử vong/.test(r.duty||'')?'Nêu trong nhiệm vụ chính ở trên (mục tiêu đề xuất)':'chưa có dữ liệu — chờ Owner duyệt'],['Đầu mối phối hợp',(r.coordination&&r.coordination.length)?r.coordination.join('; '):'chưa có dữ liệu — chờ Owner duyệt'],['Khối lượng công việc',r.workload||'chưa có dữ liệu — chờ Owner duyệt'],['Theo giai đoạn','chưa có dữ liệu — chờ Owner duyệt (xem Lộ trình nhân sự)'],['Căn cứ quy mô',r.scale_basis||'—']];
    if(r.dotted_line)rows.push(['Ghi chú','Đường nét đứt · phối hợp HR']);
    if(r.external)rows.push(['Ghi chú','Ngoài biên chế 12 người · BQLDA bố trí · dịch vụ 55 triệu/tháng × 36 tháng']);
    /* Hàng 4 — Yêu cầu vị trí (đề xuất): học vấn, kinh nghiệm, chứng chỉ/
@@ -1617,22 +2085,23 @@ function gates(){
  return header('Quản trị milestone','8 mốc quyết định G0–G7 – Gate Map','Một từ điển Gate duy nhất toàn hệ, thống nhất với Contractor Command Center (G0–G7). Các gate là khung quản trị nội bộ đề xuất, không phải danh mục thủ tục pháp lý bắt buộc.')
  +`<section class="module-panel gate-map" id="mod-gate-map"><div class="sectionrow"><div><h2>Điều kiện chuyển giai đoạn</h2></div><span class="caption">Không thể hiện trạng thái hoàn thành</span></div><div class="gate-rail">${G.map(([id,name])=>`<button data-scroll="mod-gate-${id.toLowerCase()}" class="gate-rail-item"><span class="gate-diamond">${id}</span><b>${esc(name)}</b></button>`).join('')}</div><div class="gate-rule"><span>${uiIcon('shield',20)} <b>GO:</b> Đủ căn cứ, đúng thẩm quyền</span><span>${uiIcon('risk',20)} <b>HOLD:</b> Chưa chứng minh điều kiện</span></div><p class="ent-note">Ánh xạ cũ → mới: G0 phạm vi → G0 · G1 pháp lý → điều kiện trong G1 tiền kiểm · G2 khóa yêu cầu EPC → G2 đấu thầu · G3 mobilization → G3 huy động · G4 rủi ro cao → G4 bắt đầu việc · G5 PSSR/first gas → điều kiện trong G5 thi công &amp; kiểm soát · G6 handover O&amp;M → G6 rút quân/hoàn thành · G7 đánh giá cuối (mới, theo CCC).</p></section><div class="sectionrow module-section-heading" id="mod-gate-register"><h2>Gate Register · 8 mốc G0–G7</h2><span class="caption">Điều kiện · Hồ sơ · Can thiệp</span></div><div class="gate-register">${G.map(([id,name,o],i)=>`<article class="card gate gate-record${o?'':' gate-record-new'}" id="mod-gate-${id.toLowerCase()}"><div class="gate-record-head"><span class="gate-number">${id}</span><div><h3>${id} · ${esc(name)}</h3></div><span class="caption">${String(i+1).padStart(2,'0')} / 8</span></div><p class="caption">${esc(note[id])}</p>${o?vizGateDecision(o)+`<p class="caption">Mốc gốc: ${esc(o.title)} · giai đoạn ${esc(o.phase)}</p>`:'<p>Đánh giá cuối nhà thầu, đóng hợp đồng và bài học kinh nghiệm theo từ điển Gate CCC. Nội dung chi tiết: chưa có dữ liệu đã duyệt trong app chính — vận hành tại CCC (G7).</p>'}<div class="btnrow gate-record-footer"><button class="btn small" data-view="ccc">Mở Contractor Command Center →</button></div></article>`).join('')}</div>`;
 }
+const AUTHORITY_MATRIX={cols:['A1','A2','A6','A10','EPC','SEC','GĐDA'],
+rows:[
+  ['Kết luận hồ sơ Đạt / Không đạt (checker)',['Y','Y','Y','P','N','P','N'],'Checker theo từng mã yêu cầu; A1/A2 là cấp leo thang; A10 chỉ mục hành chính được chỉ định; SEC chỉ mảng an ninh đích danh; EPC chỉ nộp, không tự kết luận hồ sơ của mình.'],
+  ['Xác nhận readiness G3 — chuyển gate huy động',['Y','Y','N','N','N','N','N'],'Chỉ A1/A2; xác nhận có điều kiện (conditional) chỉ A1 kèm kế hoạch.'],
+  ['Dừng việc (khởi tạo Stop Work)',['Y','Y','Y','Y','Y','Y','N'],'Vai HSE PMU, SEC (an ninh) và EPC đều khởi tạo được khi thấy nguy cơ; GĐDA không thao tác tác nghiệp.'],
+  ['Gỡ lệnh dừng việc',['Y','P','N','N','N','N','N'],'Chỉ A1; A2 chỉ khi có ủy quyền văn bản còn hiệu lực, sau xác minh kiểm soát trọng yếu.'],
+  ['Đình chỉ / gỡ đình chỉ hợp đồng',['Y','N','N','N','N','N','Y'],'A1, GĐDA hoặc cấp có thẩm quyền hợp đồng; phải ghi lý do.'],
+  ['Do Not Use nhà thầu',['P','N','P','N','N','N','Y'],'A6/A1 đề xuất kèm căn cứ; GĐDA/cấp thẩm quyền hợp đồng quyết.'],
+  ['Cho phép bắt đầu thi công (Execution Authorization, G4)',['Y','Y','N','N','N','N','N'],'A1/A2 (và A4 Control of Work); quyền cấp PTW vẫn thuộc EPC.'],
+  ['Cấp giấy phép làm việc PTW',['N','N','N','N','Y','N','N'],'Chỉ EPC cấp (Mode 2); PMU kiểm chứng, không ký thay EPC.'],
+  ['Miễn trừ / tắt yêu cầu hồ sơ',['Y','Y','Y','N','N','N','N'],'Chỉ A1/A2/A6; không tắt được yêu cầu khóa cứng / bắt buộc pháp luật.'],
+  ['Xác minh hiệu quả CAPA',['Y','N','Y','N','P','N','N'],'EPC đánh dấu hoàn thành khắc phục; A6/A1 xác minh độc lập mới đóng.']
+]};
 function authorityMatrixHtml(){
- const cols=['A1','A2','A6','A10','EPC','SEC','GĐDA'];
- const Y='<span class="auth-yes" title="Được quyết/thực hiện">●</span>',P='<span class="auth-part" title="Đề xuất / thực hiện trong phạm vi được giao">◐</span>',N='<span class="auth-no" title="Không có thẩm quyền">○</span>';
- const rows=[
-  ['Kết luận hồ sơ Đạt / Không đạt (checker)',[Y,Y,Y,P,N,P,N],'Checker theo từng mã yêu cầu; A1/A2 là cấp leo thang; A10 chỉ mục hành chính được chỉ định; SEC chỉ mảng an ninh đích danh; EPC chỉ nộp, không tự kết luận hồ sơ của mình.'],
-  ['Xác nhận readiness G3 — chuyển gate huy động',[Y,Y,N,N,N,N,N],'Chỉ A1/A2; xác nhận có điều kiện (conditional) chỉ A1 kèm kế hoạch.'],
-  ['Dừng việc (khởi tạo Stop Work)',[Y,Y,Y,Y,Y,Y,N],'Vai HSE PMU, SEC (an ninh) và EPC đều khởi tạo được khi thấy nguy cơ; GĐDA không thao tác tác nghiệp.'],
-  ['Gỡ lệnh dừng việc',[Y,P,N,N,N,N,N],'Chỉ A1; A2 chỉ khi có ủy quyền văn bản còn hiệu lực, sau xác minh kiểm soát trọng yếu.'],
-  ['Đình chỉ / gỡ đình chỉ hợp đồng',[Y,N,N,N,N,N,Y],'A1, GĐDA hoặc cấp có thẩm quyền hợp đồng; phải ghi lý do.'],
-  ['Do Not Use nhà thầu',[P,N,P,N,N,N,Y],'A6/A1 đề xuất kèm căn cứ; GĐDA/cấp thẩm quyền hợp đồng quyết.'],
-  ['Cho phép bắt đầu thi công (Execution Authorization, G4)',[Y,Y,N,N,N,N,N],'A1/A2 (và A4 Control of Work); quyền cấp PTW vẫn thuộc EPC.'],
-  ['Cấp giấy phép làm việc PTW',[N,N,N,N,Y,N,N],'Chỉ EPC cấp (Mode 2); PMU kiểm chứng, không ký thay EPC.'],
-  ['Miễn trừ / tắt yêu cầu hồ sơ',[Y,Y,Y,N,N,N,N],'Chỉ A1/A2/A6; không tắt được yêu cầu khóa cứng / bắt buộc pháp luật.'],
-  ['Xác minh hiệu quả CAPA',[Y,N,Y,N,P,N,N],'EPC đánh dấu hoàn thành khắc phục; A6/A1 xác minh độc lập mới đóng.']
- ];
- return `<section class="module-panel" id="mod-authority-matrix"><div class="sectionrow"><div><h2>Authority Matrix — thẩm quyền quyết định chính</h2><p class="caption">Theo đúng rules vận hành hiện hành của Contractor Command Center (rules.js / ws-core.js), không phải đề xuất mới. ● Được quyết/thực hiện · ◐ Đề xuất hoặc thực hiện trong phạm vi được giao · ○ Không có thẩm quyền.</p></div></div><div class="tablewrap"><table class="datatable auth-matrix"><thead><tr><th>Hành động / quyết định</th>${cols.map(c=>`<th>${c}</th>`).join('')}<th>Căn cứ &amp; giới hạn</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td>${r[1].map(v=>`<td>${v}</td>`).join('')}<td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div><p class="ent-note">Vai không liệt kê (A3/A4/A7/A8/A9/B1–B3) thực hiện kiểm tra chuyên môn/khu vực theo phân công và là checker ở các mục được giao đích danh; A4 cùng A1/A2 cho phép bắt đầu công việc. Ma trận này trình bày thẩm quyền đã mã hoá trong hệ thống — không thay quyết định phân cấp chính thức của dự án.</p></section>`;
+ const cols=AUTHORITY_MATRIX.cols,rows=AUTHORITY_MATRIX.rows;
+ const sym={Y:'<span class="auth-yes" title="Được quyết/thực hiện">●</span>',P:'<span class="auth-part" title="Đề xuất / thực hiện trong phạm vi được giao">◐</span>',N:'<span class="auth-no" title="Không có thẩm quyền">○</span>'};
+ return `<section class="module-panel" id="mod-authority-matrix"><div class="sectionrow"><div><h2>Authority Matrix — thẩm quyền quyết định chính</h2><p class="caption">Theo đúng rules vận hành hiện hành của Contractor Command Center (rules.js / ws-core.js), không phải đề xuất mới. ● Được quyết/thực hiện · ◐ Đề xuất hoặc thực hiện trong phạm vi được giao · ○ Không có thẩm quyền.</p></div></div><div class="tablewrap"><table class="datatable auth-matrix"><thead><tr><th>Hành động / quyết định</th>${cols.map(c=>`<th>${c}</th>`).join('')}<th>Căn cứ &amp; giới hạn</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td>${r[1].map(v=>`<td>${sym[v]}</td>`).join('')}<td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div><p class="ent-note">Vai không liệt kê (A3/A4/A7/A8/A9/B1–B3) thực hiện kiểm tra chuyên môn/khu vực theo phân công và là checker ở các mục được giao đích danh; A4 cùng A1/A2 cho phép bắt đầu công việc. Ma trận này trình bày thẩm quyền đã mã hoá trong hệ thống — không thay quyết định phân cấp chính thức của dự án.</p></section>`;
 }
 
 function raci(){let roleKeys=['owner','hse','legal','design','epc'],cols=['work','owner','hse','legal','design','epc'];let headers=['Công việc','PM / Chủ đầu tư','HSE BQLDA','Legal','Engineering','EPC'];return header('Phạm vi trách nhiệm','Ai làm, ai kiểm soát, ai được ký?','Ma trận dưới đây là ví dụ tổ chức. RACI không thay cho quyết định phân cấp, luật, hợp đồng hoặc người có đủ năng lực kỹ thuật.')+`<div class="card" style="margin-bottom:18px"><div class="threecol"><div><span class="tag teal">R · Responsible</span><p class="muted">Đơn vị/cá nhân thực hiện công việc.</p></div><div><span class="tag blue">A · Accountable</span><p class="muted">Đầu mối chịu trách nhiệm tổng thể về kết quả.</p></div><div><span class="tag violet">C/I</span><p class="muted">Tham vấn / được thông báo. A không đồng nghĩa thẩm quyền ký kỹ thuật/pháp lý.</p></div></div><div class="notice">Không có công thức “HSE phê duyệt tất cả JSA, HAZOP, QRA”. Người chấp thuận/định đoạt phải được xác định đúng theo pháp luật, phân quyền, năng lực và hợp đồng.</div></div>${vizRaci()}${authorityMatrixHtml()}<section class="module-panel raci-panel" id="mod-raci-matrix"><div class="sectionrow"><div><span class="micro-label">RESPONSIBILITY MATRIX</span><h2>Ma trận phân công trách nhiệm</h2></div><span class="caption">Chọn vai trò để làm nổi bật cột, không ẩn các vai trò khác.</span></div><div class="raci-focus"><button class="btn ${ui.raciFocus==="all"?"primary":""}" data-action="raci-all" aria-pressed="${ui.raciFocus==="all"}">Tất cả</button>${roleKeys.map((k,i)=>`<button class="btn ${ui.raciFocus===k?"primary":""}" data-action="raci-${k}" aria-pressed="${ui.raciFocus===k}">${esc(headers[i+1])}</button>`).join("")}</div><div class="raci-legend">${[["R","Thực hiện"],["A","Chịu trách nhiệm tổng thể"],["C","Tham vấn"],["I","Thông báo"]].map(([k,v])=>`<span><i class="raci-chip raci-${k}">${k}</i>${esc(v)}</span>`).join("")}</div>${ui.raciFocus!=="all"?`<div class="raci-role-summary"><b>${esc(headers[roleKeys.indexOf(ui.raciFocus)+1])}</b>${["R","A","C","I"].map(k=>`<span>${k}: ${DATA.raci.filter(r=>String(r[ui.raciFocus]).split("/").includes(k)).length} hạng mục</span>`).join("")}<small>Một hạng mục có thể mang nhiều ký hiệu.</small></div>`:""}<div class="tablewrap"><table class="datatable raci-table"><thead><tr>${headers.map((h,i)=>`<th class="${ui.raciFocus===cols[i]?"raci-highlight":""}">${esc(h)}</th>`).join("")}<th>Giới hạn thực tế</th></tr></thead><tbody>${DATA.raci.map(r=>`<tr>${cols.map((k,i)=>`<td class="${ui.raciFocus===k?"raci-highlight":""}">${i===0?`<b>${esc(r[k])}</b>`:`<span class="raci-code" aria-label="${esc(r[k])}">${String(r[k]).split("/").map(v=>`<span class="raci-chip raci-${/^[RACI]$/.test(v)?v:"other"}">${esc(v)}</span>`).join('<span class="raci-sep">/</span>')}</span>`}</td>`).join("")}<td>${esc(r.note)}</td></tr>`).join("")}</tbody></table></div></section><div class="gridsection twocol" id="mod-raci-limits"><div class="card"><h3>HSE BQLDA phải “sở hữu” điều gì?</h3><ul class="bullets"><li>Đề xuất chiến lược và yêu cầu HSE toàn dự án.</li><li>Kiểm chứng các hệ thống nhà thầu hoạt động hiệu lực.</li><li>Nhận diện rủi ro giao diện giữa gói thầu và giữa thi công – vận hành.</li><li>Giữ luồng báo cáo, escalation và quyết định ở cấp chủ đầu tư.</li><li>Tham mưu về pháp lý và điều kiện HSE theo từng milestone.</li></ul></div><div class="card"><h3>HSE BQLDA không được mặc định làm thay</h3><ul class="bullets"><li>Thiết kế giải pháp kỹ thuật nâng hạ cho EPC.</li><li>Tự thẩm định chuyên môn HAZOP/QRA nếu không đủ năng lực.</li><li>Tự ký các thủ tục môi trường/PCCC không được ủy quyền.</li><li>Giám sát từng người lao động để thay toàn bộ hệ thống EPC.</li><li>Điều tra pháp định thay cơ quan có thẩm quyền.</li></ul></div></div>`}
@@ -1786,7 +2255,7 @@ function v61DetailBar(){if(!v61IsDetail())return '';const key=v61DetailKey(),fav
 function v61Persist(){try{const keep={};['view','nsrpDetail','v6tab','phase','area','query','selected','template','case','riskId','riskQuery','nsrpQuery','sourceQuery','glossaryQuery','ownerLegal','raciFocus'].forEach(k=>{if(ui[k]!==undefined)keep[k]=ui[k]});keep.scrollY=(typeof window!=='undefined'&&window.scrollY)||0;v61Set('ui',keep)}catch(e){}}
 function v61Restore(){try{if(typeof location!=='undefined'&&location.hash&&location.hash!=='#')return;const keep=v61Get('ui',null);if(keep&&NAV.some(x=>x[0]===keep.view)){const sy=keep.scrollY||0;delete keep.scrollY;Object.assign(ui,keep);window.__v61ScrollY=sy;if(ui.view==='nsrplibrary'&&ui.nsrpDetail&&!nsrpItem(ui.nsrpDetail))ui.nsrpDetail=''}}catch(e){}}
 function v61FocusToggle(){let bar=document.getElementById('v61FocusBar');const on=document.body.classList.toggle('focus-reading');document.querySelectorAll('[data-action="v61-focus"]').forEach(b=>b.setAttribute('aria-pressed',String(on)));if(!on){if(bar){bar.hidden=true;bar.innerHTML=''}return}if(!bar){bar=document.createElement('div');bar.id='v61FocusBar';const app=document.getElementById('app');if(app&&app.parentNode)app.parentNode.insertBefore(bar,app)}const heads=[...document.querySelectorAll('#app h1,#app h2,#app h3')].filter(h=>h.textContent.trim()).slice(0,40);heads.forEach((h,i)=>{if(!h.id)h.id='v61-toc-'+i});const curFont=parseInt(document.documentElement.style.getPropertyValue('--v61-focus-font'))||17;document.documentElement.style.setProperty('--v61-focus-font',curFont+'px');bar.hidden=false;bar.innerHTML='<div class="v61-focusbar" role="region" aria-label="Đọc tập trung"><b>Đọc tập trung</b><input id="v61Find" class="field" placeholder="Tìm trong tài liệu…" aria-label="Tìm trong tài liệu"><button type="button" class="btn small" data-action="v61-find">Tìm trong tài liệu</button><span>Cỡ chữ <button type="button" class="btn small" data-action="v61-font" data-dir="-1" aria-label="Giảm cỡ chữ">A−</button> <b id="v61FontSize">'+curFont+'px</b> <button type="button" class="btn small" data-action="v61-font" data-dir="1" aria-label="Tăng cỡ chữ">A+</button></span><button type="button" class="btn small" data-action="v61-focus">Thoát đọc tập trung</button><nav class="v61-toc" aria-label="Mục lục"><span class="v61-toc-label">Mục lục</span>'+(heads.length?heads.map(h=>'<button type="button" class="btn small" data-action="v61-toc" data-target="'+h.id+'">'+esc((h.innerText||h.textContent).trim().replace(/\s+/g,' ').slice(0,70))+'</button>').join(''):'<span class="muted small">Trang này không có tiêu đề mục.</span>')+'</nav><span id="v61FindOut" class="muted small" role="status"></span></div>';bar.scrollIntoView({behavior:'smooth',block:'start'})} function v6Track(){try{let r=v6Get('recent',[]).filter(x=>x!==ui.view);r.unshift(ui.view);v6Set('recent',r.slice(0,8));v6Set('lastView',ui.view);const key=v61DetailKey();let items=v61Get('recentItems',[]).filter(x=>x.key!==key);items.unshift({key,label:v61DetailLabel(),view:ui.view,detail:ui.nsrpDetail||ui.selected||ui.template||ui.riskId||'',tab:ui.v6tab||''});v61Set('recentItems',items.slice(0,10));v61Persist()}catch(e){}}
-function render(){updateViewMode();try{document.body?.classList?.toggle('deck-open',!!ui.deck)}catch{}try{document.body?.classList?.toggle('mobile-nav-open',!!ui.mobileMenu)}catch{}navrender();let app=$('#app');if(!app)return;const selectors=['.tasklist','.owner-scroll','.scroll-catalog','.template-catalog'];const offsets=lastRenderedView===ui.view?selectors.map(s=>app.querySelector?.(s)?.scrollTop||0):[];let fn={dashboard,ownerstart,ownerplan,ownerlegal,criticalrisk,playbooks,nsrplibrary,orgchart,training,gates,raci,legal,templates,scenarios,glossary,ccc}[ui.view]||dashboard;let html=fn();if(ui.view==='dashboard'){const cut=html.indexOf('<section class="dashboard-section lifecycle');html=cut>0?html.slice(0,cut)+v6Home()+html.slice(cut):html+v6Home()}html=v61DetailBar()+html;if(ui.hashNotice)html='<div class="v6-notice" role="alert"><span>'+esc(ui.hashNotice)+'</span><button class="btn small" data-action="v6-dismiss-notice">Đóng</button></div>'+html;if(V6_TABS[v6TabKey()])html=v6TabBar()+html;app.innerHTML=html;try{app.dataset.v6view=ui.view;app.dataset.v6tab=ui.v6tab||'';app.dataset.v6detail=(ui.view==='nsrplibrary'&&ui.nsrpDetail)?'1':'0';document.body?.classList?.toggle('ccc-mode',ui.view==='ccc')}catch(e){}v6Track();offsets.forEach((v,i)=>{let list=app.querySelector?.(selectors[i]);if(list)list.scrollTop=v});lastRenderedView=ui.view;try{fitMindmap()}catch(e){}}
+function render(){updateViewMode();try{document.body?.classList?.toggle('deck-open',!!ui.deck)}catch{}try{document.body?.classList?.toggle('mobile-nav-open',!!ui.mobileMenu)}catch{}navrender();let app=$('#app');if(!app)return;const selectors=['.tasklist','.owner-scroll','.scroll-catalog','.template-catalog'];const offsets=lastRenderedView===ui.view?selectors.map(s=>app.querySelector?.(s)?.scrollTop||0):[];let fn={dashboard,ownerstart,ownerplan,ownerlegal,criticalrisk,playbooks,nsrplibrary,orgchart,training,gates,raci,legal,templates,scenarios,glossary,ccc}[ui.view]||dashboard;let html=fn();if(ui.view==='dashboard'){const cut=html.indexOf('<section class="dashboard-section lifecycle');html=cut>0?html.slice(0,cut)+v6Home()+html.slice(cut):html+v6Home()}html=v61DetailBar()+html;if(ui.hashNotice)html='<div class="v6-notice" role="alert"><span>'+esc(ui.hashNotice)+'</span><button class="btn small" data-action="v6-dismiss-notice">Đóng</button></div>'+html;if(V6_TABS[v6TabKey()])html=v6TabBar()+html;app.innerHTML=html;try{app.dataset.v6view=ui.view;app.dataset.v6tab=ui.v6tab||'';app.dataset.v6detail=(ui.view==='nsrplibrary'&&ui.nsrpDetail)?'1':'0';document.body?.classList?.toggle('ccc-mode',ui.view==='ccc')}catch(e){}v6Track();offsets.forEach((v,i)=>{let list=app.querySelector?.(selectors[i]);if(list)list.scrollTop=v});lastRenderedView=ui.view;try{fitMindmap()}catch(e){}try{org2ApplyView();org2Bind()}catch(e){}}
 function revealDetail(selector){const el=$('#app')?.querySelector?.(selector);if(!el)return;const rect=el.getBoundingClientRect?.();if(window.matchMedia?.('(max-width:760px)')?.matches||(rect&&rect.top<75))el.scrollIntoView({behavior:'auto',block:'start'})}
 function v6HashFor(view){return view==='nsrplibrary'&&ui.nsrpDetail&&nsrpItem(ui.nsrpDetail)?'#/nsrplibrary/'+encodeURIComponent(ui.nsrpDetail):'#/'+view}
 function goto(view,keepNotice){closeGlobalSearch();ui.v6tab='';if(!keepNotice)ui.hashNotice='';try{if(typeof location!=='undefined'&&location.hash!==v6HashFor(view))location.hash=v6HashFor(view)}catch(e){}ui.roleDetail=null;ui.ppt=null;if(view!=='training'){ui.deck='';ui.slide=0;ui.deckQuiz={}}ui.view=view;render();window.scrollTo({top:0,behavior:'instant'})}
@@ -1820,7 +2289,7 @@ function csvdownload(t){let rows=[t.columns,t.row];let csv='\ufeff'+rows.map(r=>
 function downloadChecklist(t){let columns=['ID','Tiêu chí review','Mức','Cách xác minh','Bằng chứng mong đợi','Trạng thái','Bằng chứng thực tế','Ghi chú / N/A reason'];let rows=t.checklist.map(c=>{let a=getReview(t,c.id);return [c.id,c.question,c.critical?'Trọng yếu':'Thông thường',c.how,c.evidence,a.status||'pending',a.evidence||'',a.note||'']});let csv='\ufeff'+[columns,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),'HSE_PMU_CHECKLIST_'+t.id+'.csv')}
 function downloadBlob(blob,name){let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 function exportProgress(){let payload={app:'HSE PMU Command',version:4,exportedAt:new Date().toISOString(),project:saved.context,tasks:saved.tasks,cases:saved.cases,templateChecks:saved.templateChecks,ownerMilestones:saved.ownerMilestones,riskPractice:saved.riskPractice};downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'HSE_PMU_Progress_'+new Date().toISOString().slice(0,10)+'.json')}
-function handleClick(e){const el=e.target.closest('[data-view],[data-task],[data-go-phase],[data-action],[data-template],[data-download-template],[data-download-checklist],[data-case],[data-choice],[data-next-case],[data-owner-decision],[data-owner-stage],[data-owner-legal],[data-risk],[data-nsrpdetail],[data-jump],[data-scroll],[data-deck],[data-deck-quiz],[data-node-detail],[data-ppt]');if(!el)return;
+function handleClick(e){const el=e.target.closest('[data-view],[data-task],[data-go-phase],[data-action],[data-template],[data-download-template],[data-download-checklist],[data-case],[data-choice],[data-next-case],[data-owner-decision],[data-owner-stage],[data-owner-legal],[data-risk],[data-nsrpdetail],[data-jump],[data-scroll],[data-deck],[data-deck-quiz],[data-node-detail],[data-ppt],[data-org-node]');if(!el)return;
 if(el.dataset.ppt){ui.ppt={url:el.dataset.ppt,title:el.dataset.pptTitle||'PowerPoint',slides:el.dataset.pptSlides||''};render();return}
 if(el.dataset.deck){chatbotClose();let d=deckById(el.dataset.deck);if(d){let s=Number(el.dataset.slide);ui.deck=d.id;ui.slide=Number.isInteger(s)?Math.min(Math.max(s,0),d.slides.length-1):0;ui.deckQuiz={};render()}else if(String(el.dataset.deck).indexOf('tdoc:')===0){ui.deck=el.dataset.deck;ui.slide=0;ui.deckQuiz={};trainingDocsKick();render()}return}
 if(el.dataset.deckQuiz!==undefined){let parts=String(el.dataset.deckQuiz).split(':');let qi=Number(parts[0]),oi=Number(parts[1]);if(Number.isInteger(qi)&&Number.isInteger(oi)&&ui.deckQuiz[qi]===undefined){ui.deckQuiz[qi]=oi;render()}return}
@@ -1841,6 +2310,8 @@ if(el.dataset.case){ui.case=el.dataset.case;ui.revealCase='';render();revealDeta
 if(el.dataset.choice){let [id,choice]=el.dataset.choice.split(':');ui.revealCase='';saved.cases[id]=Number(choice);persist();render();return}
 if(el.dataset.nextCase){ui.revealCase='';let filtered=scenarioFilter();let i=filtered.findIndex(x=>x.id===el.dataset.nextCase);ui.case=filtered[(i+1)%filtered.length]?.id||DATA.scenarios[0].id;render();return}
 let action=el.dataset.action;
+ if(ui.org2SuppressClick){ui.org2SuppressClick=false;return}
+ if(el.dataset.orgNode&&!action){let plan=ui.orgPlan==='p2'?'p2':'p1';ui.org2Sel=(ui.org2Sel&&ui.org2Sel.plan===plan&&ui.org2Sel.code===el.dataset.orgNode)?null:{plan:plan,code:el.dataset.orgNode};ui.org2View={mode:'fit',scale:1,x:0,y:0};render();return}
  if(el.dataset.nodeDetail&&!action){ui.roleDetail=el.dataset.nodeDetail;render();return}
  if(action==='section-toggle'){if(e&&e.preventDefault)e.preventDefault();let id=el.dataset.section;if(id&&ui.sections){ui.sections[id]=!secOpen(id);render();}return}
  if(action==='role-close'){ui.roleDetail=null;render();return}
@@ -1869,7 +2340,7 @@ if(action==='v61-focus'){v61FocusToggle();return}
 if(action==='v61-toc'){let n=document.getElementById(el.dataset.target);if(n)n.scrollIntoView({behavior:'smooth',block:'start'});return}
 if(action==='v61-font'){let cur=parseInt(document.documentElement.style.getPropertyValue('--v61-focus-font'))||17;let next=Math.max(14,Math.min(24,cur+Number(el.dataset.dir||1)));document.documentElement.style.setProperty('--v61-focus-font',next+'px');let out=document.getElementById('v61FontSize');if(out)out.textContent=next+'px';return}
 if(action==='v61-find'){let q=norm(document.getElementById('v61Find')?.value||'');let out=document.getElementById('v61FindOut');if(!q)return;let nodes=[...document.querySelectorAll('#app p,#app li,#app td,#app h2,#app h3,#app h4')];let hits=nodes.filter(n=>norm(n.textContent).includes(q));nodes.forEach(n=>n.classList.remove('v61-hit'));hits.slice(0,50).forEach(n=>n.classList.add('v61-hit'));if(out)out.textContent=hits.length+' vị trí khớp';if(hits[0])hits[0].scrollIntoView({behavior:'smooth',block:'center'});return}
-if(action==='org-zoom-in'){ui.orgZoom=Math.min(1.6,(ui.orgZoom||1)+0.15);render();return}if(action==='org-zoom-out'){ui.orgZoom=Math.max(0.6,(ui.orgZoom||1)-0.15);render();return}if(action==='org-zoom-fit'){ui.orgZoom=1;render();return}if(action==='org-full'){let n=document.getElementById('mod-org-ent');if(n&&n.requestFullscreen)n.requestFullscreen();return}if(action==='orgplan'){ui.orgPlan=el.dataset.plan==='p2'?'p2':'p1';ui.roleDetail=null;render();return}
+if(action==='org-view'){ui.orgViewMode=el.dataset.mode==='tree'?'tree':'chart';ui.org2View={mode:'fit',scale:1,x:0,y:0};render();return}if(action==='org-legend'){ui.orgLegendOpen=!ui.orgLegendOpen;render();return}if(action==='org-epc'){let plan=ui.orgPlan==='p2'?'p2':'p1';ui.org2Sel=(ui.org2Sel&&ui.org2Sel.plan===plan&&ui.org2Sel.code===el.dataset.epc)?null:{plan:plan,code:el.dataset.epc};ui.org2View={mode:'fit',scale:1,x:0,y:0};render();return}if(action==='org-zoom-in'||action==='org-zoom-out'){let v=org2View();v.mode='manual';v.scale=Math.max(.3,Math.min(2.2,v.scale*(action==='org-zoom-in'?1.18:0.85)));org2ApplyView();return}if(action==='org-zoom-fit'){ui.org2View={mode:'fit',scale:1,x:0,y:0};org2ApplyView();return}if(action==='org-full'){let n=document.getElementById('mod-org-ent');if(n&&n.requestFullscreen)n.requestFullscreen();setTimeout(()=>{try{org2ApplyView()}catch(e){}},350);return}if(action==='org2-toggle'){let plan=ui.orgPlan==='p2'?'p2':'p1';ui.org2Collapsed=ui.org2Collapsed||{};let st=ui.org2Collapsed[plan]=ui.org2Collapsed[plan]||{};st[el.dataset.node]=!st[el.dataset.node];render();return}if(action==='org2-expand'){let plan=ui.orgPlan==='p2'?'p2':'p1';ui.org2Collapsed=ui.org2Collapsed||{};ui.org2Collapsed[plan]={};render();return}if(action==='org2-close'){ui.org2Sel=null;render();return}if(action==='org3-present'){org3EnterPresent();return}if(action==='org3-exit-present'){org3ExitPresent();return}if(action==='org3-focus'){ui.org3Focus=el.dataset.region||'all';ui.org3FocusDirty=true;ui.org2View={mode:'fit',scale:1,x:0,y:0};org2ApplyView();return}if(action==='org3-level'){org3StepLevel(Number(el.dataset.dir||1));return}if(action==='org3-export'){org3Export(el.dataset.kind||'svg');return}if(action==='org2-authority'){goto('raci');return}if(action==='org2-mywork'){goto('ccc');return}if(action==='orgplan'){ui.orgPlan=el.dataset.plan==='p2'?'p2':'p1';ui.roleDetail=null;ui.org2Sel=null;ui.org2View={mode:'fit',scale:1,x:0,y:0};ui.org3FocusDirty=true;render();return}
 if(action==='orgmind-expand-all'){ui.orgMindmap={};render();return}
 if(action==='orgmind-collapse-all'){let o={};for(let k of orgMindmapNodeKeys())o[k]=true;ui.orgMindmap=o;render();return}
 if(action==='global-search'){ui.searchOpen?closeGlobalSearch(true):openGlobalSearch();return}
@@ -1903,11 +2374,11 @@ if(action==='save-template-review'){
 }
 if(action==='save-progress'){let id=ui.selected;if(!task(id))return;let status=$('#progressStatus')?.value||'not_started',owner=$('#progressOwner')?.value||'',due=$('#progressDue')?.value||'',evidence=$('#progressEvidence')?.value?.trim()||'',note=$('#progressNote')?.value?.trim()||'';if(status==='verified'&&!evidence&&!note){alert('Muốn đánh dấu Đã kiểm chứng, cần ghi bằng chứng hoặc ghi chú xác minh.');return}if(status==='na'&&note.length<10){alert('Khi chọn Không áp dụng, hãy ghi lý do (ít nhất 10 ký tự).');return}saved.tasks[id]={status,owner,due,evidence,note,updated:new Date().toISOString()};persist();render();let f=$('#saveResult');if(f)f.textContent='✓ Đã lưu';return}}
 document.addEventListener('click',handleClick);
-let mmResizeT=null;if(typeof window!=='undefined'&&typeof window.addEventListener==='function')window.addEventListener('resize',()=>{clearTimeout(mmResizeT);mmResizeT=setTimeout(()=>{try{fitMindmap()}catch(e){}},120)});
+let mmResizeT=null;if(typeof window!=='undefined'&&typeof window.addEventListener==='function')window.addEventListener('resize',()=>{clearTimeout(mmResizeT);mmResizeT=setTimeout(()=>{try{fitMindmap()}catch(e){}try{org2ApplyView()}catch(e){}},120)});
 document.addEventListener('change',e=>{let id=e.target.id;if(id==='visualRaciWork'){const i=Number(e.target.value);if(Number.isInteger(i)&&DATA.raci[i]){ui.raciWork=i;render();$('#visualRaciWork')?.focus()}return}if(id==='nsrpVersionSelect'){ui.nsrpDetail=e.target.value;ui.nsrpAnchor='';goto('nsrplibrary');return}
 let filters={riskPhase:'riskPhase',riskGroup:'riskGroup',riskSystem:'riskSystem',taskPhase:'phase',taskArea:'area',sourceDomain:'sourceDomain',casePhase:'casePhase',caseDifficulty:'caseDifficulty',caseUntried:'caseUntried',nsrpGroup:'nsrpGroup',nsrpFormDoc:'nsrpFormDoc'};if(filters[id]){ui[filters[id]]=e.target.value;if(id==='riskSystem'&&ui.riskSystem!=='all'){ui.riskPhase='P5';ui.riskGroup='all'}if(id==='riskPhase'&&ui.riskPhase!=='P5')ui.riskSystem='all';if(id==='riskGroup')ui.riskSystem='all';render()}});
 document.addEventListener('input',e=>{let id=e.target.id;if(id==='globalSearchInput'){ui.globalQuery=e.target.value;renderGlobalResults();return}let keys={riskSearch:'riskQuery',taskSearch:'query',sourceSearch:'sourceQuery',glossarySearch:'glossaryQuery',caseSearch:'caseQuery',nsrpSearch:'nsrpQuery',nsrpFormSearch:'nsrpFormQuery',trDocSearch:'trDocQuery',trCommonSearch:'trCommonQuery',trDeckSearch:'trDeckQuery',trMatrixSearch:'trMatrixQuery'};if(keys[id]){ui[keys[id]]=e.target.value;let position=e.target.selectionStart;render();let x=$('#'+id);if(x){x.focus();try{x.setSelectionRange(position,position)}catch{}}}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&chatbotOpen){e.preventDefault();chatbotClose();return}else if(e.key==='Enter'&&e.target?.id==='chatbotInput'){e.preventDefault();chatbotSend();return}else if(e.key==='Escape'&&ui.searchOpen){e.preventDefault();closeGlobalSearch(true)}else if(e.key==='Escape'&&ui.mobileMenu){if(e&&e.preventDefault)e.preventDefault();ui.mobileMenu=false;render();return}else if(e.key==='Escape'&&ui.roleDetail){if(e&&e.preventDefault)e.preventDefault();ui.roleDetail=null;render();return}else if(e.key==='Escape'&&ui.ppt){if(e&&e.preventDefault)e.preventDefault();ui.ppt=null;render();return}else if(ui.deck){let d=deckById(ui.deck);if(!d)return;let tag=e.target?.tagName||'',inField=/^(INPUT|TEXTAREA|SELECT)$/.test(tag)||e.target?.isContentEditable;if(e.key==='Escape'){e.preventDefault();ui.deck='';ui.slide=0;ui.deckQuiz={};render()}else if((e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' ')&&!inField&&tag!=='BUTTON'){e.preventDefault();if(ui.slide<d.slides.length-1){ui.slide++;render()}}else if((e.key==='ArrowLeft'||e.key==='ArrowUp')&&!inField){e.preventDefault();if(ui.slide>0){ui.slide--;render()}}}else if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||'')&&!e.target?.isContentEditable){e.preventDefault();openGlobalSearch()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&chatbotOpen){e.preventDefault();chatbotClose();return}else if(e.key==='Enter'&&e.target?.id==='chatbotInput'){e.preventDefault();chatbotSend();return}else if(e.key==='Escape'&&ui.searchOpen){e.preventDefault();closeGlobalSearch(true)}else if(e.key==='Escape'&&ui.mobileMenu){if(e&&e.preventDefault)e.preventDefault();ui.mobileMenu=false;render();return}else if((e.key==='Enter'||e.key===' ')&&e.target?.dataset?.orgNode){e.preventDefault();let plan=ui.orgPlan==='p2'?'p2':'p1';ui.org2Sel={plan:plan,code:e.target.dataset.orgNode};ui.org2View={mode:'fit',scale:1,x:0,y:0};render();return}else if(e.key==='Escape'&&ui.roleDetail){if(e&&e.preventDefault)e.preventDefault();ui.roleDetail=null;render();return}else if(e.key==='Escape'&&ui.ppt){if(e&&e.preventDefault)e.preventDefault();ui.ppt=null;render();return}else if(ui.deck){let d=deckById(ui.deck);if(!d)return;let tag=e.target?.tagName||'',inField=/^(INPUT|TEXTAREA|SELECT)$/.test(tag)||e.target?.isContentEditable;if(e.key==='Escape'){e.preventDefault();ui.deck='';ui.slide=0;ui.deckQuiz={};render()}else if((e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' ')&&!inField&&tag!=='BUTTON'){e.preventDefault();if(ui.slide<d.slides.length-1){ui.slide++;render()}}else if((e.key==='ArrowLeft'||e.key==='ArrowUp')&&!inField){e.preventDefault();if(ui.slide>0){ui.slide--;render()}}}else if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||'')&&!e.target?.isContentEditable){e.preventDefault();openGlobalSearch()}});
 try{ui.executive=localStorage.getItem('hse_view_mode')!=='work'}catch{}
 try{v61Restore()}catch(e){}try{v6ApplyHash(true)}catch(e){try{render()}catch(_){}}
 try{if(window.__v61ScrollY>0)setTimeout(()=>window.scrollTo(0,window.__v61ScrollY),350);
