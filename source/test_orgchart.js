@@ -1,4 +1,4 @@
-// Org hierarchy v2: mọi cạnh cha–con render ra phải khớp parent_id/reports_to.
+// Org chart V3 Concept C (hai cánh một trục): mọi cạnh cha–con render ra phải khớp parent_id/reports_to.
 // Chạy: node source/test_orgchart.js  (sau python3 source/build.py)
 const vm=require('vm'),fs=require('fs'),assert=require('assert'),path=require('path');
 const root=path.join(__dirname,'..');
@@ -87,17 +87,22 @@ for(const n of nodes){if(n.id==='GĐDA')continue;
  const r=p1.roles.find(x=>x.code===n.id);
  assert.strictEqual(n.parent,r.parent_id,'PA1 node parent '+n.id);
  assert.strictEqual(n.level,r._level,'PA1 node level '+n.id);}
-assert(appHtml().includes('data-org-coord="PMU>EPC"'),'EPC assurance dashed connector');
+assert(appHtml().includes('data-org-coord="A1>EPC"')&&appHtml().includes('data-org-coord="A2>EPC"'),'EPC supervision amber dashed from A1 and A2');
 assert(appHtml().includes('NGOÀI KHỐI PMU'),'EPC outside PMU block');
 // Highlight A2: tuyến GĐDA-A1-A2 + trực thuộc A4/B1/B2/B3
 click({orgNode:'A2'});
-let hlEdges=[...appHtml().matchAll(/class="org2-edge hl" data-org-edge="([^"]+)"/g)].map(x=>x[1]).sort();
+let hlEdges=[...appHtml().matchAll(/class="org2-edge[^"]* hl" data-org-edge="([^"]+)"/g)].map(x=>x[1]).sort();
 assert.deepStrictEqual(hlEdges,['A1>A2','A2>A4','A2>B1','A2>B2','A2>B3','GĐDA>A1'],'A2 highlight edges '+hlEdges);
+assert(appHtml().includes('anc-direct'),'A2: direct parent A1 distinguished');
+assert(appHtml().includes('direct-kid'),'A2: direct kids distinguished');
+// Điều kiện 6: đếm chức danh/người trực tiếp + tổng dưới quyền
+assert(appHtml().includes('Trực tiếp <b>4 chức danh · 4 người</b>'),'A2 foot direct titles/people');
+assert(appHtml().includes('Báo cáo trực tiếp')&&appHtml().includes('Tổng dưới quyền'),'panel count rows');
 assert(appHtml().includes('org-detail-panel'),'A2 detail panel');
 assert(appHtml().includes('Phó Trưởng ban HSE'),'A2 panel title');
 // Highlight A6: tuyến GĐDA-A1-A6 + A9/A10
 click({orgNode:'A6'});
-hlEdges=[...appHtml().matchAll(/class="org2-edge hl" data-org-edge="([^"]+)"/g)].map(x=>x[1]).sort();
+hlEdges=[...appHtml().matchAll(/class="org2-edge[^"]* hl" data-org-edge="([^"]+)"/g)].map(x=>x[1]).sort();
 assert.deepStrictEqual(hlEdges,['A1>A6','A6>A10','A6>A9','GĐDA>A1'],'A6 highlight edges '+hlEdges);
 click({action:'org2-close'});
 // Collapse A2: cạnh xuống A4/B biến mất, cạnh còn lại vẫn khớp dữ liệu con
@@ -117,20 +122,63 @@ for(const n of nodes){if(n.id==='GĐDA')continue;
 // Fit-to-screen theo kích thước thật của sơ đồ
 const fitSrc=(tpl.match(/function org2FitScale\(viewportW,chartW\)\{[^}]*\}/)||[])[0];assert(fitSrc,'org2FitScale defined in template');assert(tpl.includes('fitScale=org2FitScale(vw,cw)'),'applyView uses fit from real chart width');const org2FitScale=eval('('+fitSrc.replace('function org2FitScale','function')+')');
 const cw=Number((appHtml().match(/data-chart-w="([\d.]+)"/)||[])[1]);
-assert(cw>1000,'chart width from layout: '+cw);
+assert.strictEqual(cw,1088,'chart width 1088 fits 1280/1440 at scale 100% with sidebar rail');
+assert(tpl.includes('body:has(#app[data-v6view="orgchart"][data-v6tab="chart"]) .sidebar{width:76px'),'sidebar rail on orgchart chart tab');
 assert(Math.abs(org2FitScale(cw/2,cw)-0.5)<1e-9,'fit scale halves at half viewport');
 assert.strictEqual(org2FitScale(cw*2,cw),1,'fit scale caps at 1');
-// Vòng sửa 2: thứ tự trực thuộc A1 theo mã (trái->phải theo x render), HR nét đứt PA2, sàn scale + breakpoint
+// V3 Concept C: hai cánh một trục, SEC tách khỏi nhóm A2 (điều kiện 1,4)
 click({action:'orgplan',plan:'p1'});
-const nodeX=id=>Number((appHtml().match(new RegExp('style="left:([\\d.]+)px;top:[\\d.]+px;width:[\\d.]+px;height:[\\d.]+px" data-org-node="'+id+'"'))||[])[1]);
-const a1Kids=['A2','A3','A6','A7','A8','SEC'];
-assert.deepStrictEqual([...a1Kids].sort((a,b)=>nodeX(a)-nodeX(b)),a1Kids,'PA1 A1 direct reports left->right by code');
-assert(nodeX('A2')<nodeX('A3')&&nodeX('A6')>nodeX('A3'),'PA1 order positions');
+const nodeXY=id=>{const m=appHtml().match(new RegExp('style="left:([\\d.]+)px;top:([\\d.]+)px;width:([\\d.]+)px;height:([\\d.]+)px[^"]*" data-org-node="'+id+'"'));assert(m,'pos '+id);return{x:+m[1],y:+m[2],w:+m[3],h:+m[4],cx:+m[1]+ +m[3]/2}};
+const axisCx=nodeXY('A1').cx;
+assert.strictEqual(nodeXY('GĐDA').cx,axisCx,'GĐDA on axis');
+assert.strictEqual(nodeXY('A2').cx,axisCx,'A2 on axis below A1');
+assert(nodeXY('GĐDA').y<nodeXY('A1').y&&nodeXY('A1').y<nodeXY('A2').y,'axis GĐDA->A1->A2 vertical');
+for(const id of ['A3','A6','A7','A8','A9','A10'])assert(nodeXY(id).x<384,'left wing '+id);
+for(const id of ['A4','B1','B2','B3'])assert(nodeXY(id).x>=700,'right wing under A2 '+id);
+const secPos=nodeXY('SEC'),a2Pos=nodeXY('A2');
+assert(secPos.x-a2Pos.x>=40&&secPos.cx-a2Pos.cx>=32,'SEC offset column from A2 (not same column below A2): dx='+(secPos.x-a2Pos.x));
+assert(secPos.x+secPos.w<=700,'SEC not in right wing/A2 group');
+assert(appHtml().includes('AN NINH · BÁO CÁO A1'),'SEC zone label reports A1');
+assert(appHtml().includes('SEC báo cáo trực tiếp A1'),'SEC line label reports A1');
+assert(/class="org2-edge grp-slate edge-sec" data-org-edge="A1>SEC"/.test(appHtml()),'SEC edge solid slate thick class');
+assert(/class="org2-edge grp-gold" data-org-edge="A1>A2"/.test(appHtml()),'A1>A2 axis edge gold class');
+assert(/class="org2-edge grp-gold" data-org-edge="GĐDA>A1"/.test(appHtml()),'GĐDA>A1 axis edge gold class');
+assert(tpl.includes('.org2-edge.edge-sec{stroke:#aebfd0;stroke-width:3.6}'),'SEC edge solid (no dash) slate 3.6');
+assert(tpl.includes('.org2-edge.grp-gold{stroke:#e8b34b;stroke-width:3.6}'),'axis edge gold solid 3.6');
+assert(appHtml().includes('Trục chỉ huy GĐDA → A1 → A2'),'legend axis entry');
+assert(appHtml().includes('SEC báo cáo trực tiếp A1 (slate nét liền đậm'),'legend SEC entry');
+assert(renderedEdges().includes('A1>SEC')&&!renderedEdges().includes('A2>SEC'),'SEC edge from A1 only');
+// Điều kiện 6 PA1: A1 trực tiếp 6 chức danh · 5 người + SEC ngoài BC; dưới quyền 11 + SEC
+assert(appHtml().includes('Trực tiếp <b>6 chức danh · 5 người + SEC ngoài BC</b>'),'A1 direct count');
+assert(appHtml().includes('Dưới quyền <b>11 người + SEC ngoài BC</b> (12 chức danh)'),'A1 total count');
+// Điều kiện 3: nhãn nhóm + số người theo nhóm trong legend
+for(const t of ['Lãnh đạo','Điều hành thi công','Chuyên môn','System & Assurance','CÁNH TRÁI','CÁNH PHẢI','TRỤC CHỈ HUY'])
+ assert(appHtml().includes(t),'group/zone label '+t);
+// Điều kiện 9: chọn A1 -> cấp dưới gián tiếp phân biệt, nhánh khác mờ
+click({orgNode:'A1'});
+assert(appHtml().includes('indirect-kid'),'A1 indirect descendants distinguished');
+hlEdges=[...appHtml().matchAll(/class="org2-edge[^"]* hl" data-org-edge="([^"]+)"/g)].map(x=>x[1]).sort();
+assert.deepStrictEqual(hlEdges,p1.edges,'A1 highlight = whole tree edges');
+click({action:'org2-close'});
+// PA2 cơ cấu riêng + đếm người (điều kiện 4,6): A2 trực tiếp 4 chức danh · 9 người, dưới quyền 15
 click({action:'orgplan',plan:'p2'});
 assert(appHtml().includes('data-org-coord="A13>HR"'),'PA2 A13-HR dashed coordination drawn');
 assert(appHtml().includes('data-org-ext="HR"'),'PA2 HR external node drawn');
 assert(appHtml().includes('phối hợp HR'),'PA2 HR label');
-assert(tpl.includes('MINSCALE:.78'),'fit scale floor 78%');
-assert(tpl.includes('@media(max-width:1000px)'),'indented tree breakpoint <=1000px (iPad portrait)');
-assert(tpl.includes('white-space:nowrap;overflow:hidden;text-overflow:ellipsis'),'node scope single-line ellipsis');
-console.log(JSON.stringify({pass:true,pa1_edges:p1.edges.length,pa2_edges:p2.edges.length,pa1_total:12,pa2_total:23,chartW:cw,highlight:['A2','A6'],collapse:true,fit:true},null,2));
+assert(appHtml().includes('Trực tiếp <b>4 chức danh · 9 người</b>'),'PA2 A2 direct 4 titles 9 people');
+assert(appHtml().includes('Dưới quyền <b>15 người</b> (5 chức danh)'),'PA2 A2 total 15 people');
+assert(appHtml().includes('Trực tiếp <b>1 chức danh · 6 người</b>'),'PA2 A5 direct 1 title 6 people');
+assert(nodeXY('A6').x>=700&&nodeXY('A13').x<384,'PA2 wings: A6 right, A13 left');
+assert(!appHtml().includes('data-org-node="SEC"'),'PA2 has no SEC');
+// Điều kiện 8: Presentation Mode controls + export
+for(const t of ['org3-present','org3-focus','org3-level','org3-export','Tổng quan','Nhánh A2','Xuất SVG','Xuất PNG'])
+ assert(appHtml().includes(t)||tpl.includes(t),'present control '+t);
+assert(tpl.includes('body.org3-present .org2-node .org2-scope'),'present hides secondary text');
+assert(/body\.org3-present \.org2-node b\{font-size:18px\}/.test(tpl),'present title 18px');
+// Chuẩn chữ + breakpoint iPad/mobile cây dọc (điều kiện 10), không cắt chữ ba chấm
+assert(tpl.includes('MINSCALE:.95'),'fit scale floor 95% (title 15px -> >=14px real)');
+assert(tpl.includes('@media(max-width:1180px)'),'vertical tree <=1180px (iPad 1180/820 + mobile)');
+assert(!/\.org2-scope\{[^}]*ellipsis/.test(tpl),'no ellipsis truncation on duty');
+assert(!/\.org2-node b\{[^}]*line-clamp/.test(tpl),'no line-clamp truncation on title');
+assert(/\.org2-node b\{[^}]*font-size:15px/.test(tpl),'desktop title 15px');
+console.log(JSON.stringify({pass:true,pa1_edges:p1.edges.length,pa2_edges:p2.edges.length,pa1_total:12,pa2_total:23,chartW:cw,highlight:['A2','A6','A1'],collapse:true,fit:true,concept:'C',secSeparate:true,counts:true,present:true},null,2));
