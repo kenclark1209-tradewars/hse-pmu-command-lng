@@ -274,7 +274,15 @@
       };
       if (s && !s.isPresent() && s.makeBackup) {
         s.makeBackup().then(function (bk) {
-          dl(JSON.stringify(bk, null, 2), 'ccc-workspace-backup-' + bk.exportedAt.slice(0, 10) + '.json');
+          var plain = JSON.stringify(bk);
+          var done = function (text, suffix) {
+            dl(text, 'ccc-workspace-backup-' + bk.exportedAt.slice(0, 10) + suffix);
+          };
+          if (s.compressBackupText) {
+            s.compressBackupText(plain).then(function (r) {
+              done(r.text, r.compressed ? '.gzip.json' : '.json');
+            }).catch(function () { done(plain, '.json'); });
+          } else done(plain, '.json');
         }).catch(function (e) { alert('Backup lỗi: ' + e.message); });
         return;
       }
@@ -292,7 +300,8 @@
         r.onload = function () {
           var s = store();
           try {
-            var res = (s && s.importJSON) ? s.importJSON(String(r.result)) : null;
+            var res = (s && s.importBackupText) ? s.importBackupText(String(r.result))
+              : (s && s.importJSON) ? s.importJSON(String(r.result)) : null;
             Promise.resolve(res).then(function (res2) {
               if (res2 && res2.ok === false) { alert(res2.error || 'File không hợp lệ. Dữ liệu hiện tại còn nguyên.'); return; }
               if (!res2) { alert('Không nạp được file. Dữ liệu hiện tại còn nguyên.'); return; }

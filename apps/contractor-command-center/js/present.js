@@ -173,8 +173,8 @@
           aEn: 'Because they are two different decisions: technical verification and permission to resume. Merging them is how stops get lifted while other conditions (SWMS, PTW, another stop in the same zone) are not ready.' }
       ] },
     { id: 'scorecard', title: 'Đánh giá bằng Scorecard', titleEn: 'Scorecard evaluation',
-      say: 'Cuối kỳ tôi không chấm nhà thầu bằng cảm giác mà bằng 5 đầu ra độc lập: điểm hiệu quả kỳ và hiện tại, trạng thái kiểm soát trọng yếu, tư cách vận hành, trạng thái hợp đồng và đánh giá năng lực. EPC-02 điểm kỳ 62,5 hạng C — 1 kiểm soát mất hiệu lực kéo nhóm 30% về 0; khôi phục xong điểm hiện tại lên 92,5 nhưng điểm kỳ vẫn giữ dấu vết.',
-      sayEn: 'At period end I do not grade contractors by feel but by five independent outputs: period and current performance rating, critical control status, operating eligibility, contractual status and capability assessment. EPC-02 period score is 62.5, grade C — one ineffective control zeroed the 30% group; after restoration the current score rises to 92.5 while the period score keeps the trace.',
+      say: 'Cuối kỳ tôi không chấm nhà thầu bằng cảm giác mà bằng 5 đầu ra độc lập: điểm hiệu quả kỳ và hiện tại, trạng thái kiểm soát trọng yếu, tư cách vận hành, trạng thái hợp đồng và đánh giá năng lực. EPC-02 điểm kỳ 50 hạng D — 1 kiểm soát mất hiệu lực kéo nhóm 30% về 0; khôi phục xong điểm hiện tại lên 90 nhưng điểm kỳ vẫn giữ dấu vết.',
+      sayEn: 'At period end I do not grade contractors by feel but by five independent outputs: period and current performance rating, critical control status, operating eligibility, contractual status and capability assessment. EPC-02 period score is 50, grade D — one ineffective control zeroed the 30% group; after restoration the current score rises to 90 while the period score keeps the trace.',
       qa: [
         { q: 'Một kiểm soát hỏng kéo 30% điểm về 0 có công bằng không?', qEn: 'Is it fair that one failed control zeroes 30%?',
           a: 'Đó là chủ đích thiết kế: kiểm soát trọng yếu là điều kiện tiên quyết, không phải mục cộng điểm. Nhà thầu làm tốt mọi thứ khác nhưng để mất kiểm soát bắt buộc thì không thể đạt hạng cao — và điểm phục hồi ngay khi kiểm soát được khôi phục, như anh/chị vừa thấy.',
@@ -347,8 +347,8 @@
       + '<option value="">— Chọn SWMS thuộc HĐ-EPC-02-2026 —</option>'
       + swmsOpts.map(function (w) { return '<option value="' + esc(w.id) + '">' + esc(w.id) + ' · ' + esc(w.zone || '') + (w.approved ? ' · đã duyệt' : ' · CHƯA duyệt') + '</option>'; }).join('')
       + '</select></label> '
-      + '<label><input type="checkbox" id="presentJsa" class="big-check"> JSA/START đã thực hiện lại</label> '
-      + '<label><input type="checkbox" id="presentLoto" class="big-check"> Cô lập năng lượng (LOTO) đã xác nhận</label></div>'
+      + '<label>Mã bằng chứng JSA/START <input type="text" id="presentJsa" value="JSA-BB-001"></label> '
+      + '<label>Mã bằng chứng LOTO <input type="text" id="presentLoto" value="LOTO-BB-001"></label></div>'
       + '<div class="present-actions">'
       + '<button type="button" class="btn" data-act="block-night">1 · B1 ca đêm thử gỡ SW-014</button> '
       + '<button type="button" class="btn" data-act="try-lift">2 · A1 thử gỡ (kiểm tra xác minh)</button> '
@@ -412,7 +412,7 @@
       + '<p class="progress-note">TRIR ' + fmt(cur.trir) + ' · LTIR ' + fmt(cur.ltir, 4) + ' · kỳ ' + esc(dq.period || 'lăn 12 tháng')
       + ' · ' + (dq.recordableCases != null ? dq.recordableCases + ' ca ghi nhận, ' + dq.ltiCases + ' ca mất ngày công · ' : '')
       + 'mẫu số ' + fmt(cur.hours) + ' giờ · chất lượng dữ liệu: ' + esc(dq.qualityLabel || '—')
-      + '. TRIR/LTIR hiển thị riêng, không chấm vào hạng. Trọng số 30/25/15/15/15 là DEMO PARAMETER.</p></div>'
+      + '. TRIR/LTIR hiển thị riêng, không chấm vào hạng. Trọng số nhà thầu 30/15/15/15 là PROPOSED/DEMO PARAMETER; Assurance thuộc Project HSSE Operational KPI riêng.</p></div>'
       + '<div class="panel"><h3>Toàn dự án</h3><p>Đã có hạng: <b>' + (d ? d.scorecards.graded : '—') + '</b> hợp đồng · Chưa đủ dữ liệu: <b>' + (d ? d.scorecards.notGraded : '—') + '</b> (Insufficient Data, không sinh điểm giả). Phân bố hạng kỳ: '
       + (d ? Object.keys(d.scorecards.gradeCounts).map(function (g) { return g + ': ' + d.scorecards.gradeCounts[g]; }).join(' · ') : '—') + '.</p>'
       + (trends && trends.months && trends.months.length
@@ -645,8 +645,8 @@
       var lotoEl = document.getElementById('presentLoto');
       r = CCC.Rules.liftStopWorkFlow(st, curRole, 'SW-014', {
         swmsId: swmsSel ? swmsSel.value : '',
-        jsaStartConfirmed: !!(jsaEl && jsaEl.checked),
-        lotoConfirmed: !!(lotoEl && lotoEl.checked),
+        jsaEvidenceRef: jsaEl ? jsaEl.value : '',
+        lotoEvidenceRef: lotoEl ? lotoEl.value : '',
         now: nowStr()
       });
       if (r.ok) save(); // quy tắc đã ghi nhật ký từng bước — không ghi trùng

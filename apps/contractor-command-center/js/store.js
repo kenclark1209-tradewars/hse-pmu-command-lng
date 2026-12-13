@@ -449,6 +449,67 @@
     return Promise.resolve(null);
   }
 
+
+  /* ===== Phase 1.2 P1 STORAGE: nén backup =====
+     Backup quy mô 30/3.000 ~137MB JSON: nén gzip bằng CompressionStream
+     khi trình duyệt hỗ trợ, fallback JSON thường khi không có — không
+     tự xóa dữ liệu, không giảm an toàn (checksum backup giữ nguyên bên
+     trong payload đã nén; giải nén xong vẫn qua validate/restore như cũ). */
+  function bytesToBase64(bytes) {
+    var bin = '';
+    for (var i = 0; i < bytes.length; i += 8192)
+      bin += String.fromCharCode.apply(null, bytes.slice(i, i + 8192));
+    return btoa(bin);
+  }
+  function base64ToBytes(b64) {
+    var bin = atob(b64), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+  function compressBackupText(text) {
+    text = String(text == null ? '' : text);
+    if (typeof CompressionStream === 'undefined' || typeof Blob === 'undefined'
+        || typeof Response === 'undefined')
+      return Promise.resolve({ compressed: false, text: text,
+        originalBytes: text.length, storedBytes: text.length,
+        note: 'CompressionStream không khả dụng — fallback JSON thường.' });
+    var stream = new Blob([text]).stream()
+      .pipeThrough(new CompressionStream('gzip'));
+    return new Response(stream).arrayBuffer().then(function (buf) {
+      var bytes = new Uint8Array(buf);
+      var wrapper = JSON.stringify({ format: 'ccc-backup-gzip', version: 1,
+        encoding: 'gzip+base64', originalBytes: text.length,
+        compressedBytes: bytes.length, data: bytesToBase64(bytes) });
+      return { compressed: true, text: wrapper, originalBytes: text.length,
+        storedBytes: wrapper.length,
+        note: 'Đã nén gzip: ' + text.length + ' → ' + wrapper.length + ' byte.' };
+    }).catch(function () {
+      return { compressed: false, text: text, originalBytes: text.length,
+        storedBytes: text.length, note: 'Nén lỗi — fallback JSON thường.' };
+    });
+  }
+  function decompressBackupText(text) {
+    text = String(text == null ? '' : text);
+    var obj = null;
+    try { obj = JSON.parse(text); } catch (e) { obj = null; }
+    if (!obj || obj.format !== 'ccc-backup-gzip')
+      return Promise.resolve({ compressed: false, text: text });
+    if (typeof DecompressionStream === 'undefined')
+      return Promise.reject(new Error('File backup đã nén gzip nhưng trình duyệt không hỗ trợ '
+        + 'DecompressionStream — mở bằng trình duyệt mới hơn. Dữ liệu hiện tại còn nguyên.'));
+    var bytes = base64ToBytes(obj.data || '');
+    var stream = new Blob([bytes]).stream()
+      .pipeThrough(new DecompressionStream('gzip'));
+    return new Response(stream).text().then(function (plain) {
+      return { compressed: true, text: plain, originalBytes: obj.originalBytes };
+    });
+  }
+  /* Import nhận cả backup nén lẫn JSON thường; giải nén xong đi đúng
+     đường importJSON cũ (checksum/normalize/repair không đổi). */
+  function importBackupText(text) {
+    return decompressBackupText(text).then(function (r) { return importJSON(r.text); });
+  }
+
   function log(action, detail) {
     var s = get();
     if (!Array.isArray(s.auditLog)) s.auditLog = [];
@@ -486,6 +547,9 @@
     putAttachment: putAttachment, listAttachments: listAttachments,
     sha256Hex: sha256Hex, commitStateWithAttachments: commitStateWithAttachments,
     getAttachment: getAttachment, deleteAttachment: deleteAttachment,
-    storageEstimate: storageEstimate
+    storageEstimate: storageEstimate,
+    compressBackupText: compressBackupText,
+    decompressBackupText: decompressBackupText,
+    importBackupText: importBackupText
   };
 })();
