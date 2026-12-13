@@ -965,6 +965,10 @@
       recordedByRole: code,
       supervisorId: ptw.supervisorId || opts.supervisorId || null,
       workPlanId: ptw.workPlanId || opts.workPlanId || null,
+      /* QA Phase 1.2: ghi phạm vi việc vào bản ghi PTW để refresh hiệu
+         lực tính lại đúng phạm vi kể cả PTW không gắn workPlan. */
+      scope: trimStr(ptw.scope || opts.scope)
+        || ((ptw.type || 'Công việc') + ' tại ' + ptw.zone + ' theo SWMS ' + ptw.swmsId),
       equipmentIds: Array.isArray(ptw.equipmentIds) ? ptw.equipmentIds : [],
       criticalControlIds: Array.isArray(ptw.criticalControlIds) ? ptw.criticalControlIds : [],
       a4SimopsVerifiedBy: trimStr(opts.a4VerifiedBy) || null,

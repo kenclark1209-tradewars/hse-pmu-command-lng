@@ -203,8 +203,12 @@ function mkTask(i, over) {
     && r.steps.every(s => ['pass', 'fail', 'missing'].includes(s.state)),
     JSON.stringify(r && r.steps && r.steps.map(s => s.key + ':' + s.state)));
   const html = V7.renderPtwWizard ? V7.renderPtwWizard(st, W, { contractId: 'HD-UX', workPlanId: 'WP-UX' }, NOW) : '';
+  /* Phase 1.2: assertion về NHÃN ISSUER — tiêu đề nghĩa vụ nguồn có thể
+     nhắc EPC như một bên liên quan, không phải nhãn cấp PTW. */
   check('B4-02 PTW gói trực tiếp (Mode 1) không còn nhãn EPC, ghi rõ mô phỏng PENDING APPROVAL',
-    html.length > 0 && !/EPC/.test(html) && /MÔ PHỎNG/.test(html) && /PENDING APPROVAL/.test(html),
+    html.length > 0 && !/EPC cấp|PTW Coordinator phía EPC|Đã cấp \(EPC\)/.test(html)
+    && /PTW tập trung phía chủ đầu tư/.test(html)
+    && /MÔ PHỎNG/.test(html) && /PENDING APPROVAL/.test(html),
     html.slice(0, 200));
   const st2 = baseState('Mode 2');
   st2.workPlans.push({ id: 'WP-UX', contractId: 'HD-UX', name: 'Hàn cắt', zone: 'Khu A',

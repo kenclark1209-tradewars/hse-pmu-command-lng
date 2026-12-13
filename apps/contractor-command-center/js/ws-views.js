@@ -363,11 +363,12 @@
   function passportHtml(st, c) {
     var contracts = st.contracts.filter(function (x) { return x.contractorId === c.id; });
     var tab = UI.tab || 'overview';
+    /* Phase 1.2: tab điều hành trước (360 → nghĩa vụ → readiness), rồi
+       hồ sơ/tổ chức/đào tạo/thiết bị/biện pháp/ứng cứu. */
     var tabs = [['overview','Tổng quan'],['command360','Điều hành 360°'],['obligations','Nghĩa vụ & nhiệm vụ'],
-      ['legal','Hồ sơ pháp nhân'],['org','Tổ chức và nhân sự'],
+      ['readiness','Đánh giá readiness'],['legal','Hồ sơ pháp nhân'],['org','Tổ chức và nhân sự'],
       ['training','Đào tạo, chứng chỉ, sức khỏe và bảo hiểm'],['equipment','Thiết bị'],
-      ['method','Biện pháp thi công'],['emergency','Ứng cứu, môi trường và an ninh'],
-      ['readiness','Đánh giá readiness']];
+      ['method','Biện pháp thi công'],['emergency','Ứng cứu, môi trường và an ninh']];
     if (tab === 'docs') tab = 'legal';
     var html = '<section class="panel" id="passport"><h3>Contractor Passport 360° — ' + esc(c.id) + ' · ' + esc(c.name) + '</h3>'
       + '<div class="ws-tabs" role="tablist">' + tabs.map(function (t) {
@@ -1432,8 +1433,17 @@
       case 'rep-print': window.print(); break;
       case 'backup': {
         CCC.Store.makeBackup().then(function (bk) {
-          download('ccc-workspace-backup-' + Wc.today() + '.json', JSON.stringify(bk, null, 2), 'application/json');
-          setMsg('Đã tải Backup đầy đủ (dữ liệu + lịch sử + ' + bk.counts.attachments + ' đính kèm).', true); rerender();
+          var plain = JSON.stringify(bk);
+          var finish = function (text, suffix, note) {
+            download('ccc-workspace-backup-' + Wc.today() + suffix, text, 'application/json');
+            setMsg('Đã tải Backup đầy đủ (dữ liệu + lịch sử + ' + bk.counts.attachments
+              + ' đính kèm). ' + note, true); rerender();
+          };
+          if (CCC.Store.compressBackupText) {
+            CCC.Store.compressBackupText(plain).then(function (r) {
+              finish(r.text, r.compressed ? '.gzip.json' : '.json', r.note || '');
+            }).catch(function () { finish(plain, '.json', ''); });
+          } else finish(plain, '.json', '');
         }).catch(function (e) { setMsg('Backup lỗi: ' + e.message, false); rerender(); });
         break;
       }

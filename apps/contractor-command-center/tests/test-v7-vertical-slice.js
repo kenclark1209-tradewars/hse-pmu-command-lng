@@ -167,16 +167,25 @@ check('VS25 người xác minh đúng thẩm quyền nghĩa vụ xác minh đạ
    ghi thật (hồ sơ DR Đạt/SWMS/CC) bởi vai thực hiện, xác minh bởi vai
    xác minh của từng nghĩa vụ. Không dùng mã bằng chứng bịa. */
 function evidenceRecordFor(st, task) {
+  /* Phase 1.2 P0-1: bằng chứng phải bao phủ đúng đối tượng — hồ sơ cấp
+     hợp đồng không chứng minh nghĩa vụ cá nhân/thiết bị/công việc. Ưu
+     tiên hồ sơ thật qua validate; thiếu thì tạo hồ sơ tập thể QA có
+     danh sách đối tượng thực tế (coveredSubjectIds) đúng phạm vi. */
   const doc = (st.documents || []).find(d => (task.drLinks || []).includes(d.catalogueCode)
     && d.contractId === task.contractId && /Đạt/.test(d.status) && !/Không/.test(d.status)
-    && (!d.subjectId || ['contract','project'].includes(task.subjectType)
-      || d.subjectId === task.subjectId));
+    && V7.validateEvidenceRecord(st, task, d.id, NOW).ok);
   if (doc) return doc.id;
-  const rec = (st.swms || []).find(x => x.contractId === task.contractId)
-    || (st.criticalControls || []).find(x => x.contractId === task.contractId)
-    || (st.inspections || []).find(x => x.contractId === task.contractId);
-  return rec && rec.id;
+  const contract = (st.contracts || []).find(c => c.id === task.contractId);
+  const ev = { id: 'EVQA-' + (++evidenceRecordFor.seq), contractId: task.contractId || null,
+    catalogueCode: (task.drLinks || [])[0] || 'EV-QA', status: 'Đạt', version: 1,
+    expiryDate: '2028-12-31', validFrom: '2026-01-01', validTo: '2028-12-31',
+    subjectType: task.subjectType, subjectId: task.subjectId,
+    coveredSubjectIds: [task.subjectId], zone: contract ? contract.zone : '',
+    submittedByRole: 'EPC', reviewer: 'A4' };
+  st.documents.push(ev);
+  return ev.id;
 }
+evidenceRecordFor.seq = 0;
 function verifyObligationsVS(st, action, contractId, now, scope) {
   for (let round = 0; round < 6; round++) {
     const blockers = W.obligationGateBlockers(st, action, contractId, now, scope || {});

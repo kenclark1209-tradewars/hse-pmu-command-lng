@@ -912,3 +912,34 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
 .v7-kpi .stat-go{display:block;margin-top:2px}
 .v7-obl-table td label{display:block;margin:6px 0}
 .v7-obl-table td input[type="checkbox"]{width:auto;margin-right:6px;vertical-align:middle}
+
+/* ===== V7 Phase 1.2 — Executive Dashboard + 360 split + exception groups =====
+   PC/iPad ngang nhiều cột; iPad dọc 1 cột, không thu nhỏ chữ. */
+.exec-main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px;align-items:start}
+.exec-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.exec-main>.v7-layer,.exec-bottom>.v7-layer{min-width:0}
+.exc-group{border:1px solid var(--border);border-radius:var(--radius);
+  padding:10px 12px;margin-bottom:10px;background:var(--panel)}
+.exc-group p{margin:0 0 6px;line-height:1.45}
+.exc-group details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;
+  font-weight:650;color:var(--amber)}
+.c360-split-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.c360-split-item{border:1px solid var(--border);border-radius:var(--radius);
+  padding:10px 12px;line-height:1.45;background:var(--panel)}
+/* Thanh cuộn ngang tab: màu theo theme, không còn thanh trắng lệch dark mode */
+.ws-tabs,.v7-viewtabs{scrollbar-color:var(--border-strong) transparent}
+.ws-tabs::-webkit-scrollbar,.v7-viewtabs::-webkit-scrollbar{height:8px}
+.ws-tabs::-webkit-scrollbar-thumb,.v7-viewtabs::-webkit-scrollbar-thumb{
+  background:var(--border-strong);border-radius:999px}
+.ws-tabs::-webkit-scrollbar-track,.v7-viewtabs::-webkit-scrollbar-track{background:transparent}
+@media (max-width:1240px){
+  .exec-main{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+  .c360-split-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  /* iPad dọc: xếp dọc, giữ nguyên cỡ chữ/vùng bấm */
+  .exec-main,.exec-bottom{grid-template-columns:minmax(0,1fr)}
+  .c360-split-grid{grid-template-columns:minmax(0,1fr)}
+  .exc-group{padding:12px}
+  .exc-group details summary{min-height:48px;font-size:14px}
+}

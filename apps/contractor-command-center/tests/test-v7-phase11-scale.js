@@ -135,9 +135,11 @@ const allTasks = st.obligationTasks;
 const nowMs = new Date(NOW).getTime();
 const independent = {
   all: allTasks.length,
-  overdue: allTasks.filter(t => t.state !== 'VERIFIED' && t.dueAt
-    && (String(t.dueAt).slice(0, 10) < TODAY
-      || (t.state !== 'SUBMITTED' && new Date(t.dueAt).getTime() < nowMs))).length,
+  /* Phase 1.2: một định nghĩa quá hạn dùng chung (Engine.isOverdue):
+     chưa VERIFIED, còn áp dụng, dueAt < now — kể cả SUBMITTED. */
+  overdue: allTasks.filter(t => t.state !== 'VERIFIED'
+    && t.lifecycleStatus !== 'NOT_APPLICABLE' && t.dueAt
+    && new Date(t.dueAt).getTime() < nowMs).length,
   awaiting: allTasks.filter(t => t.state === 'SUBMITTED').length,
   blocking: allTasks.filter(t => t.blocking && (t.blocking.blocks || []).length
     && t.state !== 'VERIFIED').length,
@@ -202,10 +204,12 @@ const overdueDefs = {
   obligationTabOverdue: independent.overdue
 };
 measure('overdueDefinitions', JSON.stringify(overdueDefs));
-finding('3 định nghĩa quá hạn cùng tồn tại và được ghi nhãn khác nhau: Daily past-due(kể cả chờ xác minh, theo ngày)='
-  + overdueDefs.dailyPastDueTotal + ', summarize OVERDUE(chưa nộp, theo giờ)='
-  + overdueDefs.summarizeOverdue + ', tab Obligation Center=' + overdueDefs.obligationTabOverdue
-  + ' — chênh lệch do nhiệm vụ tới hạn hôm nay trước 09:00 và nhiệm vụ SUBMITTED.');
+finding('Phase 1.2: một định nghĩa quá hạn dùng chung Daily/summarize/tab: '
+  + JSON.stringify(overdueDefs));
+check('S9-05 Phase 1.2: Daily = summarize = tab quá hạn (một định nghĩa chung)',
+  overdueDefs.dailyPastDueTotal === overdueDefs.summarizeOverdue
+  && overdueDefs.summarizeOverdue === overdueDefs.obligationTabOverdue,
+  JSON.stringify(overdueDefs));
 /* Điểm danh hôm nay 123 người -> có mặt thực tế phải thành số thật. */
 for (let h = 1; h <= 100; h++) {
   W.addOperational(st, 'workHoursRecords', { code: 'WH-TODAY-D01-' + h, contractId: 'HD-D01',
@@ -223,16 +227,22 @@ check('S9-04 sau điểm danh 123 người: có mặt thực tế = 123 (không 
 
 /* ===== Helper xác minh nghĩa vụ chặn cổng (bằng chứng bản ghi thật) ===== */
 function evidenceRecordFor(task) {
+  /* Phase 1.2 P0-1: bằng chứng đúng đối tượng (xem test-v7-phase12). */
   const doc = (st.documents || []).find(d => (task.drLinks || []).includes(d.catalogueCode)
     && d.contractId === task.contractId && /Đạt/.test(d.status) && !/Không/.test(d.status)
-    && (!d.subjectId || ['contract', 'project'].includes(task.subjectType)
-      || d.subjectId === task.subjectId));
+    && V7.validateEvidenceRecord(st, task, d.id, NOW).ok);
   if (doc) return doc.id;
-  const rec = (st.swms || []).find(x => x.contractId === task.contractId)
-    || (st.criticalControls || []).find(x => x.contractId === task.contractId)
-    || (st.inspections || []).find(x => x.contractId === task.contractId);
-  return rec && rec.id;
+  const contract = (st.contracts || []).find(c => c.id === task.contractId);
+  const ev = { id: 'EVQA-S-' + (++evidenceRecordFor.seq), contractId: task.contractId || null,
+    catalogueCode: (task.drLinks || [])[0] || 'EV-QA', status: 'Đạt', version: 1,
+    expiryDate: '2028-12-31', validFrom: '2026-01-01', validTo: '2028-12-31',
+    subjectType: task.subjectType, subjectId: task.subjectId,
+    coveredSubjectIds: [task.subjectId], zone: contract ? contract.zone : '',
+    submittedByRole: 'EPC', reviewer: 'A4' };
+  st.documents.push(ev);
+  return ev.id;
 }
+evidenceRecordFor.seq = 0;
 function verifyGateBlockers(action, contractId, scope) {
   let verified = 0;
   for (let round = 0; round < 6; round++) {
@@ -338,10 +348,17 @@ check('S4-04 EA việc mới bị chặn sau khi chứng chỉ/thiết bị/hồ
 const gateAfter = W.gateEvaluation(st, 'HD-D02', 'G3', NOW);
 check('S4-05 hồ sơ hết hiệu lực làm cổng G3 có blocker trở lại (hạ trạng thái hồ sơ)',
   gateAfter.blockers.length > 0, 'blockers=' + gateAfter.blockers.length);
+const validityS4 = W.refreshOperationalEligibility(st, { now: NOW, skipSync: true });
 finding('Bản ghi EA đã cấp WP-D02 status="' + (eaRecord && eaRecord.status)
-  + '" — hệ thống chặn việc mới/readiness/gate nhưng không tự đổi trạng thái bản ghi EA cũ; '
-  + 'Trưởng ban cần nhìn Daily/eligibility để đình chỉ phạm vi EA đang chạy.');
+  + '" (quyết định lịch sử giữ nguyên) — Phase 1.2 P0-2: currentValidity='
+  + JSON.stringify(eaRecord && eaRecord.currentValidity && eaRecord.currentValidity.state)
+  + ', cảnh báo P1=' + validityS4.alerts.length + '.');
 measure('eaRecordStatusAfterExpiry', eaRecord && eaRecord.status);
+check('S4-06 Phase 1.2: EA cũ mất hiệu lực hiện tại + cảnh báo P1, lịch sử giữ nguyên',
+  !!(eaRecord && eaRecord.currentValidity && eaRecord.currentValidity.valid === false
+    && eaRecord.status === 'Đã cho phép bắt đầu'
+    && validityS4.alerts.some(a => a.priority === 'P1' && a.workPlanId === 'WP-D02')),
+  JSON.stringify(eaRecord && eaRecord.currentValidity));
 
 /* ===== S5: SIMOPS nhiều nhà thầu cùng khu vực ===== */
 currentScenario = 5;
@@ -472,12 +489,23 @@ if (taskS8) {
       false, 'không có ứng viên tương đương');
   }
 }
-const autoVerifiedWorker = st.obligationTasks.filter(t => t.subjectType === 'worker'
-  && t.state === 'VERIFIED' && t.history.some(h => h.action === 'AUTO_LINK_DR_VERIFIED')).length;
+/* Chỉ đếm auto-verify từ hồ sơ KHÔNG gắn đúng lao động (cấp hợp đồng/
+   tập thể thiếu danh sách) — hồ sơ gắn đúng subjectId lao động là
+   bằng chứng cá nhân hợp lệ. */
+const autoVerifiedWorker = st.obligationTasks.filter(t => {
+  if (t.subjectType !== 'worker' || t.state !== 'VERIFIED'
+      || !t.history.some(h => h.action === 'AUTO_LINK_DR_VERIFIED')) return false;
+  const rec = (st.documents || []).find(d => d.id === (t.evidence && t.evidence.recordId));
+  if (!rec) return true;
+  const covered = rec.coveredSubjectIds || rec.subjectIds || [];
+  return !(rec.subjectId === t.subjectId || covered.includes(t.subjectId));
+}).length;
 measure('autoVerifiedWorkerTasksByContractDoc', autoVerifiedWorker);
 finding(autoVerifiedWorker + ' nhiệm vụ cấp lao động được tự xác minh từ hồ sơ Document Register '
-  + 'cấp hợp đồng (auto-link) — cần QA vòng sau quyết đây là tái sử dụng tương đương hợp lệ '
-  + 'hay phải yêu cầu bằng chứng theo từng lao động.');
+  + 'cấp hợp đồng (auto-link). Phase 1.2 P0-1: kỳ vọng 0 — hồ sơ cấp hợp đồng '
+  + 'không chứng minh compliance cấp cá nhân (trước sửa: 19.264).');
+check('S8-07 Phase 1.2: 0 nhiệm vụ lao động auto-verify từ hồ sơ cấp hợp đồng',
+  autoVerifiedWorker === 0, 'autoVerifiedWorker=' + autoVerifiedWorker);
 
 /* ===== S10: Restore/import không bỏ qua điều kiện an toàn ===== */
 currentScenario = 10;

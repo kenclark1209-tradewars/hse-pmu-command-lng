@@ -511,9 +511,10 @@
         t.obligationVersion = libVersion; reopened++;
       } else if (!t.obligationVersion && libVersion) t.obligationVersion = libVersion;
     });
+    var scopeRepair = repairEvidenceScope(st, { now: nowIso });
     var reused = reuseVerifiedEvidence(st, nowIso);
     var autoLinked = autoLinkDocumentRegister(st, nowIso) + reused;
-    if ((gen.created.length || updated || superseded || reopened || autoLinked)
+    if ((gen.created.length || updated || superseded || reopened || autoLinked || scopeRepair.repaired.length)
         && Array.isArray(st.auditLog)) {
       st.auditLog.push({ ts: new Date().toISOString(), actor: st.currentRole || 'A1',
         action: 'obligation-tasks-generated',
@@ -526,8 +527,236 @@
     }
     return { ok: true, created: gen.created.length, total: st.obligationTasks.length,
       updated: updated, superseded: superseded, reopened: reopened, autoLinked: autoLinked,
+      scopeRepaired: scopeRepair.repaired.length,
       skippedExisting: gen.skippedExisting, skippedNoAnchor: gen.skippedNoAnchor,
       skippedInsufficientData: gen.skippedInsufficientData || [] };
+  }
+
+  /* ===== Phase 1.2 P0-1: EVIDENCE SCOPE MATRIX =====
+     Hồ sơ cấp hợp đồng KHÔNG mặc định chứng minh compliance cấp cá nhân/
+     thiết bị/công việc. Bằng chứng tập thể phải xác định danh sách đối
+     tượng thực tế (coveredSubjectIds/subjectIds/coveredSubjects); kiểm
+     tiêu chí (DR/obligation), phạm vi (hợp đồng/đối tượng/khu vực/công
+     việc), phiên bản, thời điểm/thời kỳ bao phủ và hiệu lực trước khi
+     xác minh hoặc tái sử dụng. */
+  var EVIDENCE_SCOPE_MATRIX = {
+    contract: 'Bằng chứng phải thuộc đúng hợp đồng và cấp hợp đồng (subjectType=contract hoặc subjectId=mã hợp đồng hoặc không gắn đối tượng con); hồ sơ của một cá nhân/thiết bị không chứng minh nghĩa vụ toàn hợp đồng.',
+    worker: 'Bằng chứng phải gắn đúng lao động (subjectId/workerId) hoặc hồ sơ tập thể có coveredSubjectIds chứa đúng lao động; hồ sơ cấp hợp đồng không có danh sách đối tượng không chứng minh nghĩa vụ cá nhân.',
+    equipment: 'Bằng chứng phải gắn đúng thiết bị (subjectId/equipmentId) hoặc danh sách bao phủ chứa đúng thiết bị; hồ sơ cấp hợp đồng không chứng minh nghĩa vụ từng thiết bị.',
+    workPackage: 'Bằng chứng phải gắn đúng gói việc (subjectId/workPlanId) hoặc danh sách bao phủ chứa đúng gói việc; hồ sơ cấp hợp đồng không chứng minh nghĩa vụ từng công việc.',
+    zone: 'Bằng chứng có khai khu vực (zone/zones) phải khớp khu vực của đối tượng/công việc; sai khu vực bị chặn.',
+    period: 'Bằng chứng có thời kỳ bao phủ (validFrom/validTo, periodStart/periodEnd, effectiveFrom) phải bao phủ hạn nghĩa vụ (dueAt) hoặc ngày xét, chưa tới ngày hiệu lực hoặc sai thời kỳ bị chặn; hết hiệu lực/phiên bản cũ bị chặn.'
+  };
+  function coveredSubjectsOf(rec) {
+    var out = [];
+    /* QA Phase 1.2: coveredWorkerIds/coveredEquipmentIds mang type cố định —
+       danh sách lao động không chứng minh nghĩa vụ thiết bị và ngược lại. */
+    var fieldType = { coveredWorkerIds: 'worker', coveredEquipmentIds: 'equipment' };
+    ['coveredSubjectIds', 'subjectIds', 'coveredSubjects', 'coveredWorkerIds',
+     'coveredEquipmentIds'].forEach(function (k) {
+      (Array.isArray(rec[k]) ? rec[k] : []).forEach(function (x) {
+        if (x && typeof x === 'object') out.push({ id: x.id || x.subjectId, type: x.type || x.subjectType || fieldType[k] || null });
+        else if (x) out.push({ id: x, type: fieldType[k] || null });
+      });
+    });
+    if (rec.workerId) out.push({ id: rec.workerId, type: 'worker' });
+    if (rec.equipmentId) out.push({ id: rec.equipmentId, type: 'equipment' });
+    if (rec.workPlanId) out.push({ id: rec.workPlanId, type: 'workPackage' });
+    return out;
+  }
+  function taskZoneOf(st, task) {
+    if (task.zone) return task.zone;
+    var col = { worker: 'workers', equipment: 'equipment',
+      workPackage: 'workPlans', contract: 'contracts' }[task.subjectType];
+    var rec = col && (st[col] || []).find(function (x) { return x.id === task.subjectId; });
+    if (rec && rec.zone) return rec.zone;
+    var contract = task.contractId
+      && (st.contracts || []).find(function (x) { return x.id === task.contractId; });
+    return (contract && contract.zone) || '';
+  }
+  var _knownSubjectCache = (typeof WeakMap !== 'undefined') ? new WeakMap() : null;
+  function knownSubjectIds(st) {
+    var cols = ['workers', 'equipment', 'workPlans', 'contracts', 'contractors',
+      'participations', 'packages'];
+    var sig = cols.map(function (c) { return (st[c] || []).length; }).join('/');
+    if (_knownSubjectCache) {
+      var hit = _knownSubjectCache.get(st);
+      if (hit && hit.sig === sig) return hit.set;
+    }
+    var set = { PROJECT: true };
+    cols.forEach(function (c) {
+      (st[c] || []).forEach(function (x) { if (x && x.id) set[x.id] = true; });
+    });
+    if (_knownSubjectCache) _knownSubjectCache.set(st, { sig: sig, set: set });
+    return set;
+  }
+  function evidenceScopeCheck(st, task, rec, collection, nowIso) {
+    var today = todayStr(nowIso);
+    function fail(code, error) { return { ok: false, code: code, error: error }; }
+    /* Tiêu chí: mã DR / nghĩa vụ cụ thể nếu bằng chứng khai. */
+    var recDr = rec.catalogueCode || rec.drCode || null;
+    if (recDr && (task.drLinks || []).length && task.drLinks.indexOf(recDr) < 0)
+      return fail('EVIDENCE_DR_MISMATCH', 'Bằng chứng ' + rec.id + ' là mục ' + recDr
+        + ' — không thuộc Document Register link của nghĩa vụ (' + task.drLinks.join('/') + ').');
+    if (Array.isArray(rec.obligationIds) && rec.obligationIds.length
+        && rec.obligationIds.indexOf(task.obligationId) < 0)
+      return fail('EVIDENCE_CRITERIA_MISMATCH', 'Bằng chứng ' + rec.id
+        + ' khai cho nghĩa vụ ' + rec.obligationIds.join(', ')
+        + ', không phải ' + task.obligationId + '.');
+    /* Phạm vi hợp đồng. */
+    var coveredContracts = rec.coveredContractIds || rec.contractIds || null;
+    if (task.subjectType === 'project') {
+      if (rec.contractId && !(coveredContracts && coveredContracts.indexOf('PROJECT') >= 0)
+          && rec.subjectType !== 'project')
+        return fail('EVIDENCE_SCOPE_MISMATCH', 'Bằng chứng ' + rec.id + ' thuộc hợp đồng '
+          + rec.contractId + ' — hồ sơ một hợp đồng không chứng minh nghĩa vụ cấp dự án.');
+    } else if (task.contractId) {
+      var contractOk = rec.contractId === task.contractId
+        || (coveredContracts && coveredContracts.indexOf(task.contractId) >= 0);
+      if (!contractOk)
+        return fail('EVIDENCE_SCOPE_MISMATCH', 'Bằng chứng ' + rec.id + ' thuộc hợp đồng '
+          + (rec.contractId || '(chưa gắn)') + ', không thuộc phạm vi nghĩa vụ ('
+          + task.contractId + ').');
+    }
+    /* Phạm vi đối tượng theo ma trận. Fast-path scale: candidate không
+       gắn đúng đối tượng và không khai danh sách bao phủ thì loại ngay,
+       không cấp phát mảng covered cho hàng triệu candidate auto-link. */
+    if (['worker', 'equipment', 'workPackage'].indexOf(task.subjectType) >= 0
+        && rec.subjectId !== task.subjectId
+        && !rec.coveredSubjectIds && !rec.subjectIds && !rec.coveredSubjects
+        && !rec.coveredWorkerIds && !rec.coveredEquipmentIds
+        && rec.workerId !== task.subjectId && rec.equipmentId !== task.subjectId
+        && rec.workPlanId !== task.subjectId)
+      return fail('EVIDENCE_SUBJECT_NOT_COVERED', 'Bằng chứng ' + rec.id
+        + ' không xác định đối tượng ' + task.subjectType + ' ' + task.subjectId
+        + ' (subjectId=' + (rec.subjectId || '(không gắn)')
+        + ', không có danh sách đối tượng) — hồ sơ cấp hợp đồng/tập thể thiếu '
+        + 'danh sách đối tượng thực tế không chứng minh compliance cấp '
+        + task.subjectType + '.');
+    /* QA Phase 1.2 cross-subject: hồ sơ gắn một đối tượng con cụ thể
+       (worker/equipment/workPackage) không chứng minh nghĩa vụ của loại
+       đối tượng khác chỉ vì liệt kê mã của đối tượng đó trong covered —
+       hồ sơ tập thể hợp lệ phải là cấp hợp đồng/dự án hoặc không gắn
+       đối tượng con, kèm danh sách đối tượng thực tế. */
+    if (['worker', 'equipment', 'workPackage'].indexOf(rec.subjectType) >= 0
+        && rec.subjectType !== task.subjectType)
+      return fail('EVIDENCE_SUBJECT_TYPE_MISMATCH', 'Bằng chứng ' + rec.id
+        + ' là hồ sơ cấp ' + rec.subjectType + ' (' + (rec.subjectId || '(không gắn)')
+        + ') — không chứng minh nghĩa vụ cấp ' + task.subjectType + ' ' + task.subjectId
+        + ' dù danh sách bao phủ có liệt kê mã đối tượng.');
+    var covered = coveredSubjectsOf(rec);
+    /* Danh sách tập thể giả: mọi mã bao phủ phải là đối tượng thật trong
+       workspace — danh sách chứa mã ma không đáng tin làm căn cứ xác minh. */
+    if (covered.length) {
+      var known = knownSubjectIds(st);
+      var ghost = covered.filter(function (x) { return x.id && !known[x.id]; });
+      if (ghost.length)
+        return fail('EVIDENCE_COVERED_LIST_INVALID', 'Bằng chứng ' + rec.id
+          + ' có danh sách bao phủ chứa đối tượng không tồn tại trong workspace: '
+          + ghost.map(function (x) { return x.id; }).join(', ')
+          + ' — danh sách tập thể phải là đối tượng thực tế.');
+    }
+    var coversSubject = covered.some(function (x) {
+      return x.id === task.subjectId && (!x.type || x.type === task.subjectType);
+    });
+    if (['worker', 'equipment', 'workPackage'].indexOf(task.subjectType) >= 0) {
+      var direct = rec.subjectId === task.subjectId
+        && (!rec.subjectType || rec.subjectType === task.subjectType);
+      if (!direct && !coversSubject)
+        return fail('EVIDENCE_SUBJECT_NOT_COVERED', 'Bằng chứng ' + rec.id
+          + ' không xác định đối tượng ' + task.subjectType + ' ' + task.subjectId
+          + ' (subjectId=' + (rec.subjectId || '(không gắn)')
+          + (covered.length ? ', danh sách bao phủ: '
+              + covered.map(function (x) { return x.id; }).join(', ') : ', không có danh sách đối tượng')
+          + ') — hồ sơ cấp hợp đồng/tập thể thiếu danh sách đối tượng thực tế '
+          + 'không chứng minh compliance cấp ' + task.subjectType + '.');
+    } else if (task.subjectType === 'contract') {
+      var childSubject = rec.subjectId && rec.subjectId !== task.contractId
+        && rec.subjectType !== 'contract';
+      if (childSubject && !coversSubject && rec.subjectId !== task.subjectId)
+        return fail('EVIDENCE_SCOPE_MISMATCH', 'Bằng chứng ' + rec.id + ' thuộc đối tượng '
+          + rec.subjectId + ' — hồ sơ một đối tượng con không chứng minh nghĩa vụ toàn hợp đồng '
+          + task.contractId + '.');
+    }
+    /* Khu vực. */
+    var recZones = rec.zones || (rec.zone ? [rec.zone] : []);
+    var tZone = taskZoneOf(st, task);
+    if (recZones.length && tZone && !recZones.some(function (z) {
+        return norm(z) === norm(tZone);
+      }))
+      return fail('EVIDENCE_ZONE_MISMATCH', 'Bằng chứng ' + rec.id + ' áp dụng khu vực '
+        + recZones.join(', ') + ', không phải khu vực nghĩa vụ ' + tZone + '.');
+    /* Thời kỳ bao phủ + thời điểm hiệu lực. */
+    var from = dateOf(rec.validFrom || rec.periodStart || rec.effectiveFrom || '');
+    var to = dateOf(rec.validTo || rec.periodEnd || '');
+    if (from && from > today)
+      return fail('EVIDENCE_NOT_YET_EFFECTIVE', 'Bằng chứng ' + rec.id
+        + ' chưa tới ngày hiệu lực (' + from + ') — không chứng minh compliance hiện tại.');
+    /* QA Phase 1.2: thời kỳ bao phủ đã kết thúc trước ngày xét thì không
+       chứng minh compliance hiện tại, kể cả khi hạn nghĩa vụ nằm trong
+       thời kỳ cũ (xác minh/cổng việc xét tại thời điểm hiện tại). */
+    if (to && to < today)
+      return fail('EVIDENCE_PERIOD_EXPIRED', 'Bằng chứng ' + rec.id
+        + ' bao phủ thời kỳ tới ' + to + ' — đã kết thúc trước ngày xét ' + today
+        + ', không chứng minh compliance hiện tại.');
+    if (from || to) {
+      var anchor = dateOf(task.dueAt) || today;
+      if ((from && anchor < from) || (to && anchor > to))
+        return fail('EVIDENCE_PERIOD_MISMATCH', 'Bằng chứng ' + rec.id
+          + ' bao phủ thời kỳ ' + (from || '—') + ' → ' + (to || '—')
+          + ', không bao phủ hạn nghĩa vụ ' + anchor + ' (sai thời kỳ).');
+    }
+    return { ok: true };
+  }
+  function evidenceIndex(st) {
+    var index = {}, maxDocVersion = {};
+    EVIDENCE_COLLECTIONS.forEach(function (col) {
+      (st[col] || []).forEach(function (r) {
+        if (r && r.id && !index[r.id]) index[r.id] = { collection: col, record: r };
+      });
+    });
+    (st.documents || []).forEach(function (d) {
+      if (d.requirementId && /dat/.test(norm(d.status)) && !/khong/.test(norm(d.status)))
+        maxDocVersion[d.requirementId] = Math.max(maxDocVersion[d.requirementId] || 0, d.version || 1);
+    });
+    return { index: index, maxDocVersion: maxDocVersion };
+  }
+  /* Rà soát bản ghi đã auto-verify/xác minh thiếu căn cứ phạm vi: hạ trạng
+     thái + audit trail, giữ lịch sử xác minh cũ. Chạy khi sync (load/
+     restore qua normalize) — không xóa dấu vết, không tự xác minh lại. */
+  function repairEvidenceScope(st, opts) {
+    opts = opts || {};
+    var nowIso = opts.now || new Date().toISOString();
+    var repairs = opts.repairs || [];
+    var repaired = [];
+    if (!st || !Array.isArray(st.obligationTasks)) return { repaired: repaired, repairs: repairs };
+    var ctx = evidenceIndex(st);
+    st.obligationTasks.forEach(function (t) {
+      if (!t || (t.state !== 'VERIFIED' && t.state !== 'SUBMITTED')) return;
+      if (!t.evidence || !(t.evidence.recordId || t.evidence.ref)) return;
+      var v = validateEvidenceRecord(st, t, t.evidence.recordId || t.evidence.ref, nowIso, ctx);
+      if (v.ok) return;
+      var prevState = t.state, prevBy = t.verifiedBy || '', ref = t.evidence.recordId || t.evidence.ref;
+      t.state = 'OPEN'; t.verifiedBy = ''; t.verifiedAt = ''; t.verificationAuthority = '';
+      t.evidence = null;
+      if (!Array.isArray(t.history)) t.history = [];
+      t.history.push({ action: 'REPAIR_EVIDENCE_SCOPE', actor: 'system', at: nowIso,
+        note: 'Hạ ' + prevState + ' thiếu căn cứ phạm vi bằng chứng về OPEN: bằng chứng '
+          + ref + ' — ' + (v.error || v.code)
+          + (prevBy ? ' (xác minh cũ bởi ' + prevBy + ' giữ trong lịch sử)' : '')
+          + ' Nộp bằng chứng đúng đối tượng/thời kỳ/khu vực và xác minh lại.' });
+      repairs.push('Nhiệm vụ nghĩa vụ ' + t.id + ': hạ ' + prevState
+        + ' thiếu căn cứ phạm vi bằng chứng (' + ref + ') về OPEN — ' + (v.code || ''));
+      repaired.push(t.id);
+    });
+    if (repaired.length && Array.isArray(st.auditLog)) {
+      st.auditLog.push({ ts: new Date().toISOString(), actor: 'system',
+        action: 'evidence-scope-repair',
+        detail: 'Rà soát Evidence Scope: hạ ' + repaired.length
+          + ' nhiệm vụ xác minh thiếu căn cứ đối tượng/thời kỳ/khu vực về OPEN (giữ lịch sử): '
+          + repaired.slice(0, 10).join(', ') + (repaired.length > 10 ? '…' : '') });
+    }
+    return { repaired: repaired, repairs: repairs };
   }
 
   /* Hồ sơ Document Register (127 mục) Đạt + còn hiệu lực + đúng hợp
@@ -561,15 +790,18 @@
           });
         }
       });
+      /* Phase 1.2 P0-1: chỉ liên kết khi bằng chứng bao phủ đúng đối
+         tượng theo Evidence Scope Matrix — hồ sơ cấp hợp đồng không
+         auto-verify nhiệm vụ lao động/thiết bị/công việc. */
       var doc = candidates.filter(function (d) {
-        return !d.subjectId || t.subjectType === 'contract' || t.subjectType === 'project'
-          || d.subjectId === t.subjectId || d.subjectId === t.contractId;
+        return evidenceScopeCheck(st, t, d, 'documents', nowIso).ok;
       }).sort(function (a, b) {
         return ((b.version || 1) - (a.version || 1))
           || ((docOrder[a.id] || 0) - (docOrder[b.id] || 0));
       })[0];
       if (!doc) return;
-      t.evidence = { ref: doc.id, recordId: doc.id, recordType: 'documents',
+      t.evidence = { ref: Engine.evidenceStructured(doc.id) ? doc.id : doc.id + '-DR1',
+        recordId: doc.id, recordType: 'documents',
         drCode: doc.catalogueCode, version: doc.version || 1,
         expiryDate: doc.expiryDate || null,
         note: 'Tự liên kết hồ sơ Document Register Đạt sẵn có — không nộp lặp.',
@@ -614,11 +846,16 @@
       if (x.state === 'VERIFIED' && x.evidence && x.evidence.recordId
           && !verifiedByKey[sibKey(x)]) verifiedByKey[sibKey(x)] = x;
     });
+    var evCtx = evidenceIndex(st);
     tasks.forEach(function (t) {
       if (t.state === 'VERIFIED' || t.lifecycleStatus === 'NOT_APPLICABLE') return;
       var sib = verifiedByKey[sibKey(t)];
       if (sib === t) sib = null;
       if (!sib) return;
+      /* Tái sử dụng phải qua lại kiểm phạm vi/tiêu chí/hiệu lực/phiên bản
+         tại thời điểm tái sử dụng — bằng chứng hết hạn/sai đối tượng
+         không được nhân bản trạng thái VERIFIED. */
+      if (!validateEvidenceRecord(st, t, sib.evidence.recordId, nowIso, evCtx).ok) return;
       t.evidence = JSON.parse(JSON.stringify(sib.evidence));
       t.state = 'VERIFIED'; t.verifiedBy = sib.verifiedBy; t.verifiedAt = sib.verifiedAt;
       t.verificationAuthority = sib.verificationAuthority;
@@ -644,7 +881,8 @@
   var EVIDENCE_COLLECTIONS = ['documents','attachments','inspections','verificationChecks',
     'audits','ncrs','capas','swms','ptw','criticalControls','trainingRecords',
     'incidents','stopWorks','workPlans','executionAuthorizations','requirements'];
-  function findEvidenceRecord(st, ref) {
+  function findEvidenceRecord(st, ref, ctx) {
+    if (ctx && ctx.index) return ctx.index[ref] || null;
     for (var i = 0; i < EVIDENCE_COLLECTIONS.length; i++) {
       var col = EVIDENCE_COLLECTIONS[i];
       var rec = (st[col] || []).find(function (x) { return x.id === ref; });
@@ -652,22 +890,32 @@
     }
     return null;
   }
-  function validateEvidenceRecord(st, task, ref, nowIso) {
-    var found = findEvidenceRecord(st, ref);
+  function validateEvidenceRecord(st, task, ref, nowIso, ctx) {
+    var found = findEvidenceRecord(st, ref, ctx);
     if (!found) return { ok: false, code: 'EVIDENCE_NOT_FOUND',
       error: 'Bằng chứng "' + ref + '" không tồn tại trong workspace — mã đúng định dạng không thay bản ghi thật. '
         + 'Liên kết mã hồ sơ Document Register/file đính kèm/biên bản kiểm tra thật (vd mã hồ sơ Đạt của '
         + ((task.drLinks || []).join('/') || 'nghĩa vụ này') + ').' };
     var rec = found.record, today = todayStr(nowIso);
-    if (task.contractId && rec.contractId && rec.contractId !== task.contractId)
-      return { ok: false, code: 'EVIDENCE_SCOPE_MISMATCH',
-        error: 'Bằng chứng ' + ref + ' thuộc hợp đồng ' + rec.contractId
-          + ', không thuộc phạm vi nghĩa vụ (' + task.contractId + ').' };
-    if (rec.subjectId && ['worker','equipment','workPackage'].indexOf(task.subjectType) >= 0
-        && rec.subjectId !== task.subjectId && rec.subjectId !== task.contractId)
-      return { ok: false, code: 'EVIDENCE_SCOPE_MISMATCH',
-        error: 'Bằng chứng ' + ref + ' thuộc đối tượng ' + rec.subjectId
-          + ', không thuộc đối tượng nghĩa vụ ' + task.subjectId + '.' };
+    /* Phase 1.2 P0-1 Evidence Scope Matrix: hợp đồng/đối tượng/khu vực/
+       thời kỳ/tiêu chí — hồ sơ cấp hợp đồng không chứng minh cấp cá nhân. */
+    var scopeCheck = evidenceScopeCheck(st, task, rec, found.collection, nowIso);
+    if (!scopeCheck.ok) return scopeCheck;
+    /* QA Phase 1.2: bản ghi không phải hồ sơ kiểm chứng (attachment trần/
+       requirement/kế hoạch/EA) không tự làm bằng chứng chỉ vì tồn tại +
+       liệt kê đối tượng — phải khai tiêu chí khớp nghĩa vụ (mã DR thuộc
+       drLinks hoặc obligationIds chứa nghĩa vụ). */
+    if (['attachments', 'requirements', 'workPlans', 'executionAuthorizations']
+        .indexOf(found.collection) >= 0) {
+      var recDr2 = rec.catalogueCode || rec.drCode || null;
+      var criteriaOk = (recDr2 && (task.drLinks || []).indexOf(recDr2) >= 0)
+        || (Array.isArray(rec.obligationIds) && rec.obligationIds.indexOf(task.obligationId) >= 0);
+      if (!criteriaOk)
+        return { ok: false, code: 'EVIDENCE_CRITERIA_MISMATCH',
+          error: 'Bản ghi ' + ref + ' (' + found.collection + ') không khai tiêu chí khớp nghĩa vụ '
+            + task.obligationId + ' (mã DR ' + ((task.drLinks || []).join('/') || '—')
+            + ') — file/bản ghi trần không thay hồ sơ kiểm chứng đúng tiêu chí.' };
+    }
     if (found.collection === 'documents') {
       if ((task.drLinks || []).length && task.drLinks.indexOf(rec.catalogueCode) < 0)
         return { ok: false, code: 'EVIDENCE_DR_MISMATCH',
@@ -679,10 +927,12 @@
       if (rec.expiryDate && rec.expiryDate < today)
         return { ok: false, code: 'EVIDENCE_EXPIRED',
           error: 'Hồ sơ ' + ref + ' đã hết hiệu lực ' + rec.expiryDate + ' — gia hạn/nộp phiên bản mới.' };
-      var newer = (st.documents || []).some(function (d) {
-        return rec.requirementId && d.requirementId === rec.requirementId && (d.version || 1) > (rec.version || 1)
-          && /dat/.test(norm(d.status)) && !/khong/.test(norm(d.status));
-      });
+      var newer = ctx && ctx.maxDocVersion
+        ? (rec.requirementId && (ctx.maxDocVersion[rec.requirementId] || 0) > (rec.version || 1))
+        : (st.documents || []).some(function (d) {
+            return rec.requirementId && d.requirementId === rec.requirementId && (d.version || 1) > (rec.version || 1)
+              && /dat/.test(norm(d.status)) && !/khong/.test(norm(d.status));
+          });
       if (newer) return { ok: false, code: 'EVIDENCE_SUPERSEDED',
         error: 'Hồ sơ ' + ref + ' v' + (rec.version || 1)
           + ' đã có phiên bản mới Đạt — liên kết phiên bản hiện hành.' };
@@ -739,7 +989,8 @@
     var ref = String(evidenceRef || '').trim();
     var v = validateEvidenceRecord(st, t, ref, opts.now);
     if (!v.ok) return v;
-    var r = Engine.submitEvidence(t, { ref: ref, recordId: v.record.id,
+    var r = Engine.submitEvidence(t, { ref: Engine.evidenceStructured(ref) ? ref : ref + '-EV1',
+      recordId: v.record.id,
       recordType: v.collection, drCode: v.record.catalogueCode || null,
       version: v.record.version != null ? v.record.version : null,
       expiryDate: v.record.expiryDate || null,
@@ -760,6 +1011,8 @@
     if (decision === 'approve' && t.evidence && t.evidence.recordId) {
       var v = validateEvidenceRecord(st, t, t.evidence.recordId, opts.now);
       if (!v.ok) return v;
+      if (!Engine.evidenceStructured(t.evidence.ref || ''))
+        t.evidence.ref = (t.evidence.ref || t.evidence.recordId) + '-EV1';
     }
     var r = Engine.verifyTask(t, decision, actor, opts.now, opts.note);
     if (r.ok && Array.isArray(st.auditLog)) st.auditLog.push({ ts: new Date().toISOString(), actor: actor,
@@ -783,7 +1036,11 @@
     }
     var nowIso = now || new Date().toISOString();
     var extraEvents = [];
-    if (action === 'PTW_ISSUE' && (scope.workPlanId || scope.zone || scope.swmsId)) {
+    /* Phase 1.2: _skipSync (refresh hiệu lực EA/PTW đã cấp) không sync
+       toàn bộ và không sinh lại sự kiện PTW_REQUESTED — kiểm cổng trên
+       nhiệm vụ hiện có; sync đầy đủ chỉ tại điểm quyết định cấp mới. */
+    if (!scope._skipSync && action === 'PTW_ISSUE'
+        && (scope.workPlanId || scope.zone || scope.swmsId)) {
       var reqKey = scope.workPlanId
         || ('REQ-' + contractId + '-' + (scope.zone || '') + '-' + (scope.swmsId || ''));
       extraEvents.push({ id: 'PTWREQ-' + reqKey, type: 'PTW_REQUESTED',
@@ -791,13 +1048,15 @@
         subjectId: scope.workPlanId || null, subjectType: 'workPackage',
         contractId: contractId || null });
     }
-    syncObligationTasks(st, { now: nowIso, extraEvents: extraEvents });
-    var ctx = buildContext(st);
-    ctx.events = ctx.events.concat(extraEvents);
+    if (!scope._skipSync)
+      syncObligationTasks(st, { now: nowIso, extraEvents: extraEvents });
+    var ctx = scope._context || buildContext(st);
+    if (extraEvents.length) ctx = Object.assign({}, ctx,
+      { events: (ctx.events || []).concat(extraEvents) });
     var evalScope = { contractId: contractId || null,
       workPlanId: scope.workPlanId || null,
       workerIds: scope.workerIds, equipmentIds: scope.equipmentIds,
-      zone: scope.zone || null };
+      zone: scope.zone || null, _tasksByOblSubject: scope._tasksByOblSubject || null };
     return Engine.evaluateGate(Library, ctx, st.obligationTasks || [], action, evalScope, nowIso);
   }
   function obligationGateBlockers(st, action, contractId, now, scope) {
@@ -826,6 +1085,11 @@
     var today = todayStr(now), tomorrow = addDays(today, 1);
     var nowIso = (now && String(now).length > 10) ? now : today + 'T07:00:00+07:00';
     var contracts = (st.contracts || []).filter(function (c) { return !c.archived; });
+    /* Phase 1.2 P0-2: tính lại hiệu lực EA/PTW khi mở Daily (điều kiện có
+       thể đã đổi/hết hạn từ lần ghi cuối) — cảnh báo P1 vào Priority. */
+    var validity = (W && W.refreshOperationalEligibility)
+      ? W.refreshOperationalEligibility(st, { now: nowIso, skipSync: true })
+      : { alerts: [] };
     var nameOf = function (cid) {
       var c = (st.contractors || []).find(function (x) { return x.id === cid; });
       return c ? c.name : cid;
@@ -889,7 +1153,7 @@
     }).concat(tasks.filter(function (t) { return t.state === 'SUBMITTED'; }).map(function (t) {
       return { label: 'Nghĩa vụ chờ xác minh: ' + t.title, sub: t.id,
         href: '#/ws-contractors?c=' + encodeURIComponent(t.contractorId || '') + '&tab=obligations&task=' + encodeURIComponent(t.id) };
-    })).concat(sum.overdueTaskIds.map(function (id) {
+    })).concat(sum.overdueUnsubmittedTaskIds.map(function (id) {
       var t = taskById[id];
       return { label: 'Nghĩa vụ quá hạn: ' + t.title, sub: 'Hạn ' + dateOf(t.dueAt) + ' · ' + (t.contractId || ''),
         href: '#/ws-contractors?c=' + encodeURIComponent(t.contractorId || '') + '&tab=obligations&task=' + encodeURIComponent(t.id) };
@@ -1061,9 +1325,11 @@
       workToday: workToday.length,
       ptwRecorded: ptwAll.length, ptwOpen: ptwOpen.length,
       ptwValid: ptwValid.length, ptwUnknownValidity: ptwUnknownValidity.length,
-      overduePastDueTotal: tasks.filter(function (t) {
-        return t.state !== 'VERIFIED' && t.dueAt && dateOf(t.dueAt) < today;
-      }).length,
+      /* Một định nghĩa quá hạn dùng chung (Engine.isOverdue): kể cả
+         SUBMITTED chờ xác minh; thành phần ghi rõ bên dưới. */
+      overduePastDueTotal: sum.overdueTaskIds.length,
+      overdueUnsubmitted: sum.overdueUnsubmittedTaskIds.length,
+      overdueSubmitted: sum.overdueSubmittedTaskIds.length,
       ccRegistered: (st.criticalControls || []).length,
       ccUnverified: ccUnverified.length,
       unknowns: []
@@ -1078,6 +1344,15 @@
         + '&tab=obligations&task=' + encodeURIComponent(t.id);
     }
     var priority = [];
+    (validity.alerts || []).forEach(function (a) {
+      priority.push({ severity: 1, kind: 'VALIDITY_LOST',
+        label: a.label + ' — P1 mất hiệu lực hiện tại',
+        sub: a.requiredAction + ((a.reasons || []).length
+          ? ' Lý do: ' + a.reasons.slice(0, 2).join(' | ') : ''),
+        href: a.workPlanId
+          ? '#/ws-register?contract=' + encodeURIComponent(a.contractId || '')
+          : '#/ws-ops?coll=ptw&id=' + encodeURIComponent(a.authorizationId || '') });
+    });
     suspensions.forEach(function (s) {
       priority.push({ severity: 1, kind: 'STOP_WORK', label: 'Đình chỉ/Stop Work ' + s.id + ' — ' + s.status,
         sub: (s.zone ? s.zone + ' · ' : '') + s.reason,
@@ -1088,7 +1363,7 @@
         label: r.contract.id + ' · ' + r.contractorName + ' — ' + r.eligibility.status,
         sub: r.eligibility.reason, href: r.href });
     });
-    tasks.filter(function (t) { return Engine.taskStatus(t, nowIso) === 'OVERDUE'; })
+    tasks.filter(function (t) { return Engine.isOverdue(t, nowIso); })
       .sort(function (a, b) { return String(a.dueAt).localeCompare(String(b.dueAt)); })
       .forEach(function (t) {
         priority.push({ severity: (t.blocking && (t.blocking.blocks || []).length) ? 1 : 2,
@@ -1119,7 +1394,15 @@
         sub: 'Phụ trách: ' + (n.owner || n.assignee || 'chưa ghi — UNKNOWN') + ' · Hạn ' + (dateOf(n.dueDate || n.date) || 'chưa ghi — UNKNOWN'),
         href: '#/ws-ops?coll=ncrs&id=' + encodeURIComponent(n.id) + '&contract=' + encodeURIComponent(n.contractId || '') });
     });
-    priority.sort(function (a, b) { return a.severity - b.severity; });
+    /* Thứ tự trong cùng mức: Stop Work/Critical Control không bị gộp
+       mất sau cảnh báo khác — đình chỉ đang mở đứng đầu P1. */
+    var kindRank = { STOP_WORK: 0, VALIDITY_LOST: 1, ELIGIBILITY: 2, CC: 3,
+      OBLIGATION: 4, SIMOPS: 5, NCR: 6, DOC: 7 };
+    priority.sort(function (a, b) {
+      return (a.severity - b.severity)
+        || ((kindRank[a.kind] != null ? kindRank[a.kind] : 9)
+          - (kindRank[b.kind] != null ? kindRank[b.kind] : 9));
+    });
 
     var role = st.currentRole || 'A1';
     var myWork = tasks.filter(function (t) {
@@ -1149,7 +1432,153 @@
         sub: t.contractId || '', href: oblHref(t) });
     });
 
+
+    /* ===== Phase 1.2 P1: MANAGEMENT BY EXCEPTION =====
+       Nhóm ngoại lệ theo nhà thầu/khu vực/nghĩa vụ/rủi ro/người phụ trách;
+       hiển thị số đối tượng + công việc bị ảnh hưởng + hành động quản lý;
+       drill-down mọi bản ghi nguồn. Critical Control/Stop Work nhóm riêng
+       không gộp mất; không mọi quá hạn thành P1; tách ngay/hôm nay/
+       tuần này/theo dõi. */
+    var workByContractZone = {};
+    (st.workPlans || []).forEach(function (w) {
+      var k = w.contractId + '|' + (w.zone || '');
+      workByContractZone[k] = (workByContractZone[k] || 0) + 1;
+    });
+    function affectedWork(contractId, zone) {
+      if (!contractId) return 0;
+      if (zone && workByContractZone[contractId + '|' + zone])
+        return workByContractZone[contractId + '|' + zone];
+      return (st.workPlans || []).filter(function (w) {
+        return w.contractId === contractId;
+      }).length;
+    }
+    var groupMap = {};
+    function addGroup(kind, label, horizon, severity, meta, item) {
+      var key = [kind, meta.contractorId || '', meta.zone || '',
+        meta.domain || '', meta.owner || ''].join('|');
+      var g = groupMap[key] || (groupMap[key] = { key: key, kind: kind,
+        label: label, horizon: horizon, severity: severity,
+        contractorId: meta.contractorId || null,
+        contractorName: meta.contractorId ? nameOf(meta.contractorId) : null,
+        contractId: meta.contractId || null, zone: meta.zone || null,
+        obligationDomain: meta.domain || null, risk: meta.risk || null,
+        owner: meta.owner || null, managementAction: meta.action,
+        count: 0, subjects: {}, affectedWork: 0, items: [] });
+      g.count++;
+      if (meta.subjectId) g.subjects[meta.subjectId] = true;
+      g.affectedWork = Math.max(g.affectedWork,
+        affectedWork(meta.contractId, meta.zone));
+      g.items.push(item);
+      return g;
+    }
+    (validity.alerts || []).forEach(function (a) {
+      var ct = contractById2[a.contractId] || {};
+      addGroup('VALIDITY_LOST', 'EA/PTW mất hiệu lực hiện tại', 'now', 1,
+        { contractorId: ct.contractorId, contractId: a.contractId, zone: a.zone,
+          subjectId: a.workPlanId || a.authorizationId, risk: 'life-critical',
+          owner: 'A1/A2/A4', action: a.requiredAction },
+        { label: a.label, sub: (a.reasons || []).slice(0, 2).join(' | '),
+          href: '#/ws-register?contract=' + encodeURIComponent(a.contractId || '') });
+    });
+    suspensions.forEach(function (x) {
+      var ct = contractById2[x.contractId] || {};
+      addGroup('STOP_WORK', 'Stop Work / đình chỉ đang mở', 'now', 1,
+        { contractorId: ct.contractorId, contractId: x.contractId, zone: x.zone,
+          subjectId: x.id, risk: 'life-critical', owner: 'A1',
+          action: 'Giữ dừng phạm vi, khắc phục + xác minh, gỡ đúng thẩm quyền (A1/ủy quyền).' },
+        { label: x.id + ' — ' + x.status, sub: x.reason,
+          href: '#/ws-ops?coll=stopWorks&id=' + encodeURIComponent(x.id)
+            + '&contract=' + encodeURIComponent(x.contractId || '') });
+    });
+    ccUnverified.forEach(function (x) {
+      var ct = contractById2[x.contractId] || {};
+      var blocking = W && W.isCcBlocking ? W.isCcBlocking(x) : false;
+      addGroup('CRITICAL_CONTROL', 'Critical Control chưa Có hiệu lực',
+        blocking ? 'now' : 'today', blocking ? 1 : 2,
+        { contractorId: ct.contractorId || x.contractorId, contractId: x.contractId,
+          zone: x.zone, subjectId: x.id, risk: 'life-critical', owner: 'A4/B-khu vực',
+          action: blocking
+            ? 'Đưa việc liên quan về trạng thái an toàn, khôi phục/thay thế CC + xác minh bằng chứng.'
+            : 'Xác minh CC kèm mã bằng chứng trước khi bắt đầu việc trong phạm vi.' },
+        { label: x.id + ' · ' + (x.name || x.title || '') + ' — ' + x.status,
+          sub: (x.zone || '') + ' · ' + x.contractId,
+          href: '#/ws-ops?coll=criticalControls&id=' + encodeURIComponent(x.id)
+            + '&contract=' + encodeURIComponent(x.contractId || '') });
+    });
+    eligRows.filter(function (r) {
+      return r.eligibility && r.eligibility.downgrade;
+    }).forEach(function (r) {
+      addGroup('ELIGIBILITY', 'Nhà thầu/hợp đồng bị hạ cấp eligibility', 'today', 1,
+        { contractorId: r.contract.contractorId, contractId: r.contract.id,
+          zone: r.contract.zone, subjectId: r.contract.id, risk: 'high',
+          owner: 'A1/A2', action: 'Quyết định phạm vi được phép/hạn chế huy động theo nguyên nhân hạ cấp.' },
+        { label: r.contract.id + ' · ' + r.contractorName + ' — ' + r.eligibility.status,
+          sub: r.eligibility.reason, href: r.href });
+    });
+    tasks.filter(function (t) { return Engine.isOverdue(t, nowIso); })
+      .forEach(function (t) {
+        var blocking = !!(t.blocking && (t.blocking.blocks || []).length);
+        addGroup('OVERDUE_OBLIGATION',
+          blocking ? 'Nghĩa vụ quá hạn chặn cổng' : 'Nghĩa vụ quá hạn',
+          blocking ? 'today' : 'week', blocking ? 1 : 3,
+          { contractorId: t.contractorId, contractId: t.contractId,
+            domain: t.domain, subjectId: t.subjectId,
+            risk: blocking ? 'high' : 'medium',
+            owner: (t.roles && t.roles.perform) || null,
+            action: blocking
+              ? 'Nộp bằng chứng đúng đối tượng + xác minh trước cổng việc liên quan.'
+              : 'Đôn đốc nộp/xác minh trong tuần; leo thang theo thang escalation của nghĩa vụ.' },
+          { label: t.title + (t.state === 'SUBMITTED' ? ' (chờ xác minh)' : ''),
+            sub: 'Hạn ' + dateOf(t.dueAt) + ' · ' + t.subjectType + ' ' + t.subjectId
+              + ' · Thực hiện: ' + ((t.roles && t.roles.perform) || '—'),
+            href: oblHref(t) });
+      });
+    simopsOpen.forEach(function (x) {
+      addGroup('SIMOPS', 'SIMOPS chưa đóng', 'today', 2,
+        { zone: x.zone, subjectId: x.id, risk: 'high', owner: 'A4',
+          action: 'Ban thi công điều phối tách biệt/dời việc; Ban HSSE quản trị điều kiện an toàn.' },
+        { label: x.id + ' · ' + x.title + ' — ' + x.status,
+          sub: (x.zone || '') + ' · ' + (x.conflict || x.control || ''),
+          href: '#/ws-ops?coll=simops&id=' + encodeURIComponent(x.id) });
+    });
+    docsWaiting.forEach(function (d) {
+      var ct = contractById2[d.contractId] || {};
+      addGroup('DOC_WAITING', 'Hồ sơ chờ kiểm tra', 'week', 3,
+        { contractorId: ct.contractorId, contractId: d.contractId,
+          subjectId: d.id, risk: 'medium', owner: d.reviewer || 'Vai kiểm tra hồ sơ',
+          action: 'Kiểm tra/kết luận hồ sơ theo vai thẩm quyền của mục Document Register.' },
+        { label: d.id + ' (' + (d.catalogueCode || '') + ') — ' + d.status,
+          sub: d.contractId,
+          href: '#/ws-register?contract=' + encodeURIComponent(d.contractId || '')
+            + '&req=' + encodeURIComponent(d.requirementId || '') });
+    });
+    (st.ncrs || []).filter(function (n) { return isOpenStatus(n.status); })
+      .forEach(function (n) {
+        var ct = contractById2[n.contractId] || {};
+        var od = dateOf(n.dueDate || n.date) && dateOf(n.dueDate || n.date) < today;
+        addGroup('NCR', 'NCR đang mở', od ? 'today' : 'watch', od ? 2 : 3,
+          { contractorId: ct.contractorId, contractId: n.contractId, zone: n.zone,
+            subjectId: n.id, risk: 'medium', owner: n.owner || n.assignee || null,
+            action: 'Khắc phục + CAPA đúng hạn; quá hạn leo thang A2/A1.' },
+          { label: 'NCR ' + n.id + ': ' + (n.title || ''),
+            sub: 'Phụ trách: ' + (n.owner || n.assignee || 'chưa ghi — UNKNOWN')
+              + ' · Hạn ' + (dateOf(n.dueDate || n.date) || 'chưa ghi — UNKNOWN'),
+            href: '#/ws-ops?coll=ncrs&id=' + encodeURIComponent(n.id)
+              + '&contract=' + encodeURIComponent(n.contractId || '') });
+      });
+    var horizonRank = { now: 0, today: 1, week: 2, watch: 3 };
+    var exceptionGroups = Object.keys(groupMap).map(function (k) {
+      var g = groupMap[k];
+      g.affectedSubjects = Object.keys(g.subjects).length;
+      delete g.subjects;
+      return g;
+    }).sort(function (a, b) {
+      return (horizonRank[a.horizon] - horizonRank[b.horizon])
+        || (a.severity - b.severity) || (b.count - a.count);
+    });
+
     return { today: today, tomorrow: tomorrow, questions: questions,
+      exceptionGroups: exceptionGroups, validityAlerts: validity.alerts || [],
       obligationSummary: sum, contracts: contracts.length,
       activeWorkers: activeWorkers.length, equipment: equipmentAll.length,
       overview: overview, priority: priority, eligibilityOverview: eligRows,
@@ -1172,7 +1601,87 @@
     var tasks = tasksOf(st, contractorId);
     var obl = Engine.contractor360(tasks, { contractorId: contractorId }, nowIso);
     var subs = (st.relationships || []).filter(function (r) { return cids.indexOf(r.contractId) >= 0; });
+    if (W && W.refreshOperationalEligibility) {
+      try { W.refreshOperationalEligibility(st, { now: nowIso, skipSync: true }); } catch (e) {}
+    }
+    var eaList = (st.executionAuthorizations || []).filter(inScope);
+    /* QA Phase 1.2: chỉ EA đang mở mới tính hiệu lực — EA đã đóng/hạ
+       trạng thái với currentValidity chế tác không là quyền bắt đầu việc. */
+    var eaOpen = eaList.filter(function (a) {
+      return norm(a.status || '') === 'da cho phep bat dau';
+    });
+    var eaValid = eaOpen.filter(function (a) {
+      return a.currentValidity && a.currentValidity.valid === true;
+    });
+    var eaInvalid = eaOpen.filter(function (a) {
+      return a.currentValidity && a.currentValidity.valid === false;
+    });
+    var ptwList = (st.ptw || []).filter(inScope);
+    var ptwOpenList = ptwList.filter(function (x) { return isOpenStatus(x.status); });
+    var ccList = (st.criticalControls || []).filter(inScope);
+    var ccEffective = ccList.filter(function (x) {
+      return W && W.canonicalCcStatus
+        ? W.canonicalCcStatus(x.status) === 'Có hiệu lực' && !x.supersededBy
+        : norm(x.status) === 'co hieu luc';
+    });
+    var plannedWorkersTotal = contracts.reduce(function (a, x) {
+      return a + (Number(x.plannedWorkers) || 0);
+    }, 0);
+    var hseActual = workers.filter(function (w) {
+      return /hse|an toan/.test(norm([w.role, w.position].join(' ')));
+    }).length;
+    var supActual = workers.filter(function (w) {
+      return /giam sat|supervisor/.test(norm([w.role, w.position].join(' ')));
+    }).length;
+    /* Định biên theo phạm vi: tham số tham chiếu 1:50 HSSE / 1:10 giám
+       sát (PENDING APPROVAL — chưa phải định mức); thiếu kế hoạch nhân
+       lực thì nhu cầu UNKNOWN, không bịa số. */
+    var staffing = plannedWorkersTotal ? {
+      basis: 'plannedWorkers=' + plannedWorkersTotal + ' (phạm vi hợp đồng của nhà thầu)',
+      required: Math.ceil(plannedWorkersTotal / 50), actual: hseActual,
+      gap: Math.ceil(plannedWorkersTotal / 50) - hseActual,
+      supervisorRequired: Math.ceil(plannedWorkersTotal / 10),
+      supervisorActual: supActual,
+      supervisorGap: Math.ceil(plannedWorkersTotal / 10) - supActual,
+      status: 'PENDING APPROVAL — tham số cấu hình tham chiếu, chưa phải định mức'
+    } : { basis: 'UNKNOWN — hợp đồng chưa khai plannedWorkers',
+      required: null, actual: hseActual, gap: null,
+      supervisorRequired: null, supervisorActual: supActual, supervisorGap: null,
+      status: 'UNKNOWN nhu cầu; tham số 1:50/1:10 PENDING APPROVAL' };
+    var mobWorkersEligible = 0, mobWorkersTotal = 0;
+    contracts.forEach(function (ct) {
+      var mob = W ? W.mobilizationSummary(st, ct.id, nowIso) : null;
+      if (mob) { mobWorkersEligible += mob.workers.eligible; mobWorkersTotal += mob.workers.total; }
+    });
+    var statusSplit = {
+      legalEntity: { label: (W ? W.effectiveContractorStatus(st, c, nowIso) : c.status) || 'UNKNOWN' },
+      contract: { label: contracts.length ? contracts.map(function (ct) {
+          return ct.id + ': ' + (W ? W.effectiveLifecycleState(st, ct, nowIso) : ct.lifecycleState)
+            + ' · Stage-Gate ' + (W ? W.effectiveStageGateState(st, ct, nowIso) : ct.stageGateState);
+        }).join(' | ') : 'Chưa có hợp đồng' },
+      mobilization: { label: mobWorkersTotal
+        ? 'Lao động đủ điều kiện huy động ' + mobWorkersEligible + '/' + mobWorkersTotal
+        : 'UNKNOWN — chưa có lao động huy động được kiểm chứng' },
+      workStartRight: { label: eaValid.length
+        ? 'Có EA hiệu lực cho phạm vi: ' + eaValid.map(function (a) {
+            return a.workPlanId + ' (' + a.id + ')';
+          }).join(', ') + ' — chỉ phạm vi EA đó, không phải quyền làm việc chung'
+        : (eaInvalid.length
+          ? 'EA đã cấp nhưng mất hiệu lực hiện tại: ' + eaInvalid.map(function (a) {
+              return a.workPlanId + ' (' + a.id + ')';
+            }).join(', ') + ' — chờ khắc phục/kiểm chứng/cho phép tiếp tục'
+          : 'Chưa có quyền bắt đầu việc — G3/eligibility không thay EA từng phạm vi công việc') },
+      ptw: { label: ptwList.length
+        ? ptwOpenList.length + '/' + ptwList.length + ' PTW đang mở (MÔ PHỎNG · PENDING APPROVAL)'
+        : 'Chưa ghi nhận PTW (mô phỏng · PENDING APPROVAL)' },
+      criticalControl: { label: ccList.length
+        ? ccEffective.length + '/' + ccList.length + ' CC Có hiệu lực'
+          + (ccList.length - ccEffective.length
+            ? ' · ' + (ccList.length - ccEffective.length) + ' CC chưa hiệu lực chặn việc trong phạm vi' : '')
+        : 'UNKNOWN — chưa đăng ký Critical Control' }
+    };
     return {
+      statusSplit: statusSplit, staffing: staffing,
       contractor: c, today: today,
       identity: { type: c.type, taxCode: c.taxCode, address: c.address,
         contact: [c.contactName, c.contactEmail, c.contactPhone].filter(Boolean).join(' · '),
@@ -1197,6 +1706,7 @@
         hseStaff: workers.filter(function (w) { return /hse|an toan/.test(norm([w.role, w.position].join(' '))); }),
         supervisors: workers.filter(function (w) { return /giam sat|supervisor/.test(norm([w.role, w.position].join(' '))); }),
         plannedWorkers: contracts.reduce(function (a, x) { return a + (Number(x.plannedWorkers) || 0); }, 0),
+        staffing: staffing,
         ratioNote: '1:50 (HSSE nhà thầu) và 1:10 (giám sát) là tham số cấu hình tham chiếu — chưa phải định mức (PENDING APPROVAL).'
       },
       mobilization: { workers: workers, equipment: equipment,
@@ -1236,7 +1746,8 @@
     ['pending-approval', 'PENDING APPROVAL']
   ];
   function taskPastDue(t, nowIso) {
-    return t.state !== 'VERIFIED' && t.dueAt && String(t.dueAt).slice(0, 10) < todayStr(nowIso);
+    /* Một định nghĩa quá hạn dùng chung (Engine.isOverdue). */
+    return Engine.isOverdue(t, nowIso);
   }
   function filterObligations(tasks, opts, now) {
     opts = opts || {};
@@ -1306,7 +1817,7 @@
       var st2 = Engine.taskStatus(t, nowIso);
       if (t.state !== 'VERIFIED' && ((t.verifyRoleCodes || []).indexOf(role) >= 0
         || (t.performRoleCodes || []).indexOf(role) >= 0)) counts.mine++;
-      if (taskPastDue(t, nowIso) || st2 === 'OVERDUE') counts.overdue++;
+      if (Engine.isOverdue(t, nowIso)) counts.overdue++;
       if (st2 === 'DUE_SOON' || st2 === 'DUE') counts['due-soon']++;
       if (t.state === 'SUBMITTED') counts['awaiting-verify']++;
       if (t.blocking && (t.blocking.blocks || []).length && t.state !== 'VERIFIED') counts.blocking++;
@@ -1322,7 +1833,7 @@
       switch (view) {
         case 'mine': return t.state !== 'VERIFIED'
           && ((t.verifyRoleCodes || []).indexOf(role) >= 0 || (t.performRoleCodes || []).indexOf(role) >= 0);
-        case 'overdue': return taskPastDue(t, nowIso) || s === 'OVERDUE';
+        case 'overdue': return Engine.isOverdue(t, nowIso);
         case 'due-soon': return s === 'DUE_SOON' || s === 'DUE';
         case 'awaiting-verify': return t.state === 'SUBMITTED';
         case 'blocking': return !!(t.blocking && (t.blocking.blocks || []).length) && t.state !== 'VERIFIED';
@@ -1377,6 +1888,17 @@
     return { mode: mode || 'UNKNOWN', issuer: 'PTW tập trung phía chủ đầu tư (mô phỏng — phân cấp PENDING APPROVAL)',
       ownerLabel: 'Người điều phối PTW (mô phỏng)', statusIssued: 'Đã cấp (mô phỏng)' };
   }
+  /* Phase 1.2 P0-3: UI readiness gọi ĐÚNG validator core thống nhất
+     (WsCore.validateWorkAuthorization) — UI không tự suy diễn Đạt từ
+     SWMS phê duyệt/induction/ngày kiểm định. Cache hiển thị khóa theo
+     hash dữ liệu liên quan: đổi dữ liệu cùng ngày là đổi hash, cache
+     cũ vô hiệu hóa ngay. PTW giữ nhãn MÔ PHỎNG — PENDING APPROVAL. */
+  function validateWorkAuthorization(st, W, sel, opts) {
+    if (!W || !W.validateWorkAuthorization)
+      return { ready: false, checks: [], reasons: ['Validator core chưa nạp — UNKNOWN, không mặc định Đạt.'],
+        gateBlockers: [], authorityLabel: 'PTW MÔ PHỎNG — PENDING APPROVAL' };
+    return W.validateWorkAuthorization(st, sel || {}, opts || {});
+  }
   function ptwReadiness(st, W, sel, now) {
     sel = sel || {};
     var today = todayStr(now);
@@ -1384,118 +1906,67 @@
     var contract = (st.contracts || []).find(function (c) { return c.id === sel.contractId; }) || null;
     var wp = (st.workPlans || []).find(function (w) { return w.id === sel.workPlanId; }) || null;
     var zone = sel.zone || (wp && wp.zone) || (contract && contract.zone) || '';
-    var swmsList = (st.swms || []).filter(function (s) { return contract && s.contractId === contract.id; });
-    var swms = swmsList.find(function (s) { return s.id === sel.swmsId; })
-      || swmsList.find(function (s) { return /da phe duyet/.test(norm(s.status)); }) || null;
     var workerIds = sel.workerIds || (wp && wp.workerIds) || [];
     var equipmentIds = sel.equipmentIds || (wp && wp.equipmentIds) || [];
-    var workers = workerIds.map(function (id) {
-      return (st.workers || []).find(function (w) { return w.id === id; });
-    });
-    var equipment = equipmentIds.map(function (id) {
-      return (st.equipment || []).find(function (e) { return e.id === id; });
-    });
-    var ccs = (st.criticalControls || []).filter(function (x) {
-      return contract && x.contractId === contract.id && (!zone || !x.zone || x.zone === zone);
-    });
-    var ccBad = ccs.filter(function (x) {
-      return W && W.canonicalCcStatus ? W.canonicalCcStatus(x.status) !== 'Có hiệu lực' && !x.supersededBy
-        : norm(x.status) !== 'co hieu luc';
-    });
-    var elig = contract && W ? W.operatingEligibility(st, contract, nowIso) : null;
-    /* Cache CHỈ cho hiển thị readiness: khóa gồm số nhiệm vụ + số đã
-       xác minh/chờ xác minh + ngày, đổi bằng chứng là đổi khóa. Cổng
-       cấp/ghi PTW thật trong ws-core vẫn đánh giá tươi, không qua cache. */
-    var gateBlockers = [];
-    if (contract) {
-      var verifiedN = 0, submittedN = 0;
-      (st.obligationTasks || []).forEach(function (t) {
-        if (t.state === 'VERIFIED') verifiedN++;
-        else if (t.state === 'SUBMITTED') submittedN++;
-      });
-      var cacheKey = [contract.id, wp && wp.id, zone, workerIds.join(','),
-        equipmentIds.join(','), (st.obligationTasks || []).length,
-        verifiedN, submittedN, today].join('|');
-      if (ptwReadiness._cache && ptwReadiness._cache.key === cacheKey) {
-        gateBlockers = ptwReadiness._cache.blockers;
-      } else {
-        gateBlockers = obligationGateBlockers(st, 'PTW_ISSUE', contract.id, nowIso,
-          { workPlanId: wp && wp.id, workerIds: workerIds, equipmentIds: equipmentIds, zone: zone });
-        ptwReadiness._cache = { key: cacheKey, blockers: gateBlockers };
-      }
+    var coreSel = { contractId: contract && contract.id, workPlanId: wp && wp.id,
+      zone: zone, swmsId: sel.swmsId || (wp && wp.swmsId) || '',
+      workerIds: workerIds, equipmentIds: equipmentIds,
+      criticalControlIds: sel.criticalControlIds || (wp && wp.criticalControlIds) || [],
+      supervisorId: sel.supervisorId || (wp && wp.supervisorId) || '',
+      noEquipment: sel.noEquipment === true || (wp && wp.noEquipment === true),
+      ptwType: sel.ptwType || sel.type || (wp && wp.workType) || '' };
+    var cacheKey = null, val = null;
+    if (W && W.validationDataHash && contract) {
+      cacheKey = W.validationDataHash(st, coreSel) + '|' + today;
+      if (ptwReadiness._cache && ptwReadiness._cache.key === cacheKey)
+        val = ptwReadiness._cache.val;
     }
-    function step(key, label, state, detail, fixHref, fixLabel) {
-      return { key: key, label: label, state: state, detail: detail || '',
-        fixHref: fixHref || null, fixLabel: fixLabel || null };
+    if (!val) {
+      val = validateWorkAuthorization(st, W, coreSel,
+        { now: nowIso, purpose: 'PTW_ISSUE' });
+      if (cacheKey) ptwReadiness._cache = { key: cacheKey, val: val };
     }
-    var steps = [
-      step('contract', '1 · Hợp đồng', contract ? 'pass' : 'missing',
-        contract ? contract.id + ' · ' + contract.mode + ' · ' + (contract.zone || '')
-          + (elig ? ' · Eligibility: ' + elig.status : '') : 'Chưa chọn hợp đồng',
-        '#/ws-contractors', 'Đăng ký/chọn hợp đồng'),
-      step('work', '2 · Công việc', wp ? 'pass' : 'missing',
-        wp ? wp.id + ' · ' + wp.name + ' — ' + wp.status : 'Chưa chọn kế hoạch công việc',
-        contract ? '#/ws-register?contract=' + encodeURIComponent(contract.id) : '#/ws-contractors',
-        'Mở kế hoạch công việc'),
-      step('zone', '3 · Khu vực', zone ? 'pass' : 'missing',
-        zone || 'UNKNOWN — chưa khai khu vực việc',
-        contract ? '#/ws-register?contract=' + encodeURIComponent(contract.id) : null, 'Bổ sung khu vực'),
-      step('swms', '4 · SWMS', !swms ? 'missing'
-          : (/da phe duyet/.test(norm(swms.status)) ? 'pass' : 'fail'),
-        swms ? swms.id + ' · ' + (swms.title || '') + ' — ' + swms.status
-          : 'Chưa có SWMS đã phê duyệt cho hợp đồng này',
-        '#/ws-ops?coll=swms&contract=' + encodeURIComponent(contract ? contract.id : ''),
-        'Bổ sung/phê duyệt SWMS'),
-      step('crew', '5 · Tổ đội', !workerIds.length ? 'missing'
-          : (workers.some(function (w) { return !w || !w.inductionCompleted; }) ? 'fail' : 'pass'),
-        !workerIds.length ? 'UNKNOWN — chưa khai tổ đội (workerIds) cho công việc'
-          : workers.map(function (w, i) {
-              return w ? w.id + ' induction:' + (w.inductionCompleted ? 'đã xác nhận' : 'CHƯA xác nhận')
-                : workerIds[i] + ' không tìm thấy';
-            }).join(' · '),
-        '#/ws-ops?coll=workers&contract=' + encodeURIComponent(contract ? contract.id : ''),
-        'Bổ sung tổ đội/induction'),
-      step('equipment', '6 · Thiết bị', !equipmentIds.length ? 'missing'
-          : (equipment.some(function (e) {
-              return !e || (e.inspectionExpiry && dateOf(e.inspectionExpiry) < today);
-            }) ? 'fail' : 'pass'),
-        !equipmentIds.length ? 'UNKNOWN — chưa khai thiết bị cho công việc'
-          : equipment.map(function (e, i) {
-              return e ? e.id + ' kiểm định đến ' + (dateOf(e.inspectionExpiry) || 'UNKNOWN')
-                : equipmentIds[i] + ' không tìm thấy';
-            }).join(' · '),
-        '#/ws-ops?coll=equipment&contract=' + encodeURIComponent(contract ? contract.id : ''),
-        'Bổ sung thiết bị/kiểm định'),
-      step('controls', '7 · Điều kiện kiểm soát (Critical Control)',
-        !ccs.length ? 'missing' : (ccBad.length ? 'fail' : 'pass'),
-        !ccs.length ? 'UNKNOWN — chưa đăng ký Critical Control cho hợp đồng/khu vực'
-          : ccBad.length ? ccBad.length + '/' + ccs.length + ' CC chưa Có hiệu lực: '
-              + ccBad.map(function (x) { return x.id + ' ' + x.status; }).join(', ')
-            : ccs.length + ' CC đều Có hiệu lực',
-        '#/ws-ops?coll=criticalControls&contract=' + encodeURIComponent(contract ? contract.id : ''),
-        'Xác minh Critical Control'),
-      step('readiness', '8 · Readiness (cổng nghĩa vụ PTW_ISSUE + eligibility)',
-        !contract ? 'missing'
-          : (gateBlockers.length || (elig && elig.downgrade) ? 'fail' : 'pass'),
-        !contract ? 'Chưa chọn hợp đồng'
-          : (gateBlockers.length ? gateBlockers.length + ' nghĩa vụ chặn cổng PTW_ISSUE chưa tuân thủ'
-              : 'Không nghĩa vụ chặn cổng PTW_ISSUE')
-            + (elig && elig.downgrade ? ' · Eligibility hạ cấp: ' + elig.status : ''),
-        contract ? '#/ws-contractors?c=' + encodeURIComponent(contract.contractorId)
-          + '&tab=obligations&view=blocking' : null, 'Xử lý nghĩa vụ chặn'),
-      step('decision', '9 · Quyết định mô phỏng', 'missing',
-        'PTW là MÔ PHỎNG · PENDING APPROVAL — quyết định mô phỏng không thay cấp phép thật; '
-          + ptwModeLabel(contract).issuer,
-        null, null)
-    ];
-    var ready = steps.slice(0, 8).every(function (s) { return s.state === 'pass'; });
-    steps[8].state = ready ? 'pass' : 'missing';
-    steps[8].detail = (ready
-      ? 'Đủ điều kiện mô phỏng cấp/ghi nhận PTW. '
-      : 'Chưa đủ điều kiện — bổ sung các mục Không đạt/Thiếu ở trên trước. ')
-      + steps[8].detail;
+    var swms = (st.swms || []).find(function (s) {
+      return s.id === (val.selection && val.selection.swmsId);
+    }) || null;
+    function fixFor(key) {
+      var cid = encodeURIComponent(contract ? contract.id : '');
+      var map = {
+        contract: ['#/ws-contractors', 'Đăng ký/chọn hợp đồng'],
+        work: [contract ? '#/ws-register?contract=' + cid : '#/ws-contractors', 'Mở kế hoạch công việc'],
+        zone: [contract ? '#/ws-register?contract=' + cid : null, 'Bổ sung khu vực'],
+        swms: ['#/ws-ops?coll=swms&contract=' + cid, 'Bổ sung/phê duyệt SWMS'],
+        crew: ['#/ws-ops?coll=workers&contract=' + cid, 'Bổ sung tổ đội/induction'],
+        equipment: ['#/ws-ops?coll=equipment&contract=' + cid, 'Bổ sung thiết bị/kiểm định'],
+        controls: ['#/ws-ops?coll=criticalControls&contract=' + cid, 'Xác minh Critical Control'],
+        readiness: [contract ? '#/ws-contractors?c=' + encodeURIComponent(contract.contractorId)
+          + '&tab=obligations&view=blocking' : null, 'Xử lý nghĩa vụ chặn']
+      };
+      return map[key] || [null, null];
+    }
+    var steps = val.checks.map(function (c) {
+      var fix = fixFor(c.key);
+      return { key: c.key, label: c.label, state: c.state,
+        detail: c.state === 'pass' ? c.detail
+          : (c.reasons.length
+            ? c.reasons.slice(0, 3).join(' ')
+              + (c.reasons.length > 3
+                ? ' … và ' + (c.reasons.length - 3) + ' lý do nữa (danh sách đầy đủ ở nghĩa vụ chặn bên dưới).'
+                : '')
+            : c.detail),
+        fixHref: fix[0], fixLabel: fix[1] };
+    });
+    steps.push({ key: 'decision', label: '9 · Quyết định mô phỏng',
+      state: val.ready ? 'pass' : 'missing',
+      detail: (val.ready
+        ? 'Đủ điều kiện mô phỏng cấp/ghi nhận PTW. '
+        : 'Chưa đủ điều kiện — bổ sung các mục Không đạt/Thiếu ở trên trước. ')
+        + 'PTW là MÔ PHỎNG · PENDING APPROVAL — quyết định mô phỏng không thay cấp phép thật; '
+        + ptwModeLabel(contract).issuer,
+      fixHref: null, fixLabel: null });
     return { contract: contract, workPlan: wp, zone: zone, swms: swms,
-      steps: steps, ready: ready, gateBlockers: gateBlockers,
+      steps: steps, ready: val.ready, gateBlockers: val.gateBlockers || [],
+      validation: val, dataHash: val.dataHash,
       modeLabel: ptwModeLabel(contract), today: today };
   }
   function renderPtwWizard(st, W, sel, now) {
@@ -1551,6 +2022,8 @@
   /* ===== Render (dùng class hiện có: panel/grid/stat/chip/table-wrap) ===== */
   function chip(text, cls) { return '<span class="chip ' + (cls || '') + '">' + esc(text) + '</span>'; }
   function taskChip(t, nowIso) {
+    if (Engine.isOverdue(t, nowIso) && t.state === 'SUBMITTED')
+      return chip('Quá hạn · chờ xác minh', 'st-fail');
     var s = Engine.taskStatus(t, nowIso);
     var map = { VERIFIED: ['Đã xác minh', 'st-ok'], SUBMITTED: ['Chờ xác minh', 'st-missing'],
       OVERDUE: ['Quá hạn', 'st-fail'], DUE: ['Tới hạn', 'st-fail'],
@@ -1596,7 +2069,7 @@
     }
     var o = d.overview, sum = d.obligationSummary;
     /* Lớp 1 — Project Operational Overview */
-    var layer1 = '<section class="panel v7-layer" id="dailyLayer1">'
+    var layer1 = '<section class="panel v7-layer exec-kpi" id="dailyLayer1">'
       + layerHead(1, 'Project Operational Overview', 'Tổng quan vận hành dự án hôm nay')
       + '<div class="grid g4 v7-kpis">'
       + kpiCard(o.activeContractors + '/' + o.registeredContractors, 'Nhà thầu đang hoạt động / đã đăng ký',
@@ -1622,15 +2095,66 @@
     /* Lớp 2 — Priority Action Center */
     var sevChip = { 1: chip('P1 — xử lý ngay', 'st-fail'), 2: chip('P2 — hôm nay', 'st-missing'),
       3: chip('P3 — theo dõi', 'st-notyet') };
-    var layer2 = '<section class="panel v7-layer' + (d.priority.some(function (x) { return x.severity === 1; }) ? ' v7-alert' : '')
-      + '" id="dailyLayer2">' + layerHead(2, 'Priority Action Center', 'Việc ưu tiên — bấm tới đúng bản ghi xử lý')
-      + '<p class="progress-note"><b>' + sum.overdueTaskIds.length + ' nghĩa vụ quá hạn chưa nộp</b> (kể cả chờ xác minh: '
-      + o.overduePastDueTotal + ') · '
+    var horizonLabel = { now: 'Ngay', today: 'Hôm nay', week: 'Tuần này', watch: 'Theo dõi' };
+    var groups = d.exceptionGroups || [];
+    /* QA Phase 1.2: nhóm an toàn (Stop Work/Critical Control/mất hiệu
+       lực EA-PTW) không bị giới hạn hiển thị cắt mất bản ghi — drill-down
+       đầy đủ mọi bản ghi nguồn; giới hạn chỉ áp nhóm còn lại. */
+    var SAFETY_GROUP_KINDS = ['STOP_WORK', 'CRITICAL_CONTROL', 'VALIDITY_LOST'];
+    function groupHtml(g) {
+      var safety = SAFETY_GROUP_KINDS.indexOf(g.kind) >= 0;
+      var cap = safety ? g.items.length : Math.min(g.items.length, 20);
+      return '<div class="exc-group"><p><b>' + esc(g.label) + '</b> '
+        + sevChip[g.severity] + ' ' + chip(horizonLabel[g.horizon] || g.horizon, 'st-notyet')
+        + '<br><span class="muted small">'
+        + esc([g.contractorName, g.zone, g.obligationDomain, g.owner ? 'Phụ trách: ' + g.owner : '']
+            .filter(Boolean).join(' · '))
+        + '<br>' + g.count + ' ngoại lệ · ' + g.affectedSubjects + ' đối tượng bị ảnh hưởng · '
+        + g.affectedWork + ' công việc bị ảnh hưởng'
+        + '<br>Hành động quản lý: ' + esc(g.managementAction) + '</span></p>'
+        + '<details><summary>Drill-down ' + g.count + ' bản ghi nguồn</summary>'
+        + itemsHtml(g.items, cap)
+        + (g.items.length > cap
+          ? '<p class="muted small">… và ' + (g.items.length - cap)
+            + ' bản ghi nữa — drill-down đầy đủ tại Obligation Center (lọc theo nhà thầu/khu vực/nghĩa vụ của nhóm).</p>'
+          : '')
+        + '</details></div>';
+    }
+    var safetyGroups = groups.filter(function (g) {
+      return SAFETY_GROUP_KINDS.indexOf(g.kind) >= 0;
+    });
+    var otherGroups = groups.filter(function (g) {
+      return SAFETY_GROUP_KINDS.indexOf(g.kind) < 0;
+    });
+    var layer2 = '<section class="panel v7-layer exec-priority'
+      + (d.priority.some(function (x) { return x.severity === 1; }) ? ' v7-alert' : '')
+      + '" id="dailyLayer2">' + layerHead(2, 'Priority Action Center', 'Ngoại lệ theo nhóm — bấm tới đúng bản ghi xử lý')
+      + '<p class="progress-note"><b>' + sum.overdueTaskIds.length + ' nghĩa vụ quá hạn</b> (chưa nộp '
+      + sum.overdueUnsubmittedTaskIds.length + ' · chờ xác minh '
+      + sum.overdueSubmittedTaskIds.length + '; một định nghĩa quá hạn dùng chung) · '
       + sum.dueSoonTaskIds.length + ' sắp tới hạn · ' + (sum.byStatus.SUBMITTED || 0)
       + ' chờ xác minh · ' + sum.authorityPendingOpen + ' thẩm quyền PENDING APPROVAL đang mở · '
-      + d.suspensions.length + ' đình chỉ/Stop Work.</p>'
+      + d.suspensions.length + ' đình chỉ/Stop Work · '
+      + (d.validityAlerts || []).length + ' cảnh báo mất hiệu lực EA/PTW.</p>'
+      + (groups.length
+        ? safetyGroups.slice(0, 8).concat(otherGroups.slice(0, Math.max(0, 8 - safetyGroups.length)))
+            .map(groupHtml).join('')
+          + (groups.length > 8
+            ? '<details><summary>Xem toàn bộ ' + groups.length + ' nhóm ngoại lệ</summary>'
+              + safetyGroups.slice(8).map(groupHtml).join('')
+              + otherGroups.slice(Math.max(0, 8 - safetyGroups.length),
+                  Math.max(0, 8 - safetyGroups.length) + 100).map(groupHtml).join('')
+              + (otherGroups.length > Math.max(0, 8 - safetyGroups.length) + 100
+                ? '<p class="muted small">… và '
+                  + (otherGroups.length - Math.max(0, 8 - safetyGroups.length) - 100)
+                  + ' nhóm nữa (đã sắp theo ưu tiên) — xem đầy đủ tại Obligation Center; '
+                  + 'nhóm Stop Work/Critical Control/mất hiệu lực luôn hiển thị đầy đủ ở trên.</p>' : '')
+              + '</details>' : '')
+        : '<p class="muted small">Không có ngoại lệ ưu tiên được ghi nhận. '
+          + 'Lưu ý: vắng dữ liệu không đồng nghĩa an toàn — xem mục UNKNOWN ở lớp 1.</p>')
       + (d.priority.length
-        ? '<div class="table-wrap"><table class="v7-exc-table"><thead><tr><th>Mức</th><th>Ngoại lệ</th><th>Chi tiết / phụ trách / hạn</th><th></th></tr></thead><tbody>'
+        ? '<details><summary>Danh sách cảnh báo chi tiết (' + d.priority.length + ')</summary>'
+          + '<div class="table-wrap"><table class="v7-exc-table"><thead><tr><th>Mức</th><th>Ngoại lệ</th><th>Chi tiết / phụ trách / hạn</th><th></th></tr></thead><tbody>'
           + d.priority.slice(0, 12).map(function (x) {
               return '<tr><td>' + sevChip[x.severity] + '</td><td><a href="' + esc(x.href) + '">'
                 + esc(x.label) + '</a></td><td><span class="muted small">' + esc(x.sub) + '</span></td>'
@@ -1639,12 +2163,11 @@
           + '</tbody></table></div>'
           + (d.priority.length > 12
             ? '<p class="muted small">… và ' + (d.priority.length - 12)
-              + ' ngoại lệ nữa — mở Obligation Center / Vận hành để xử lý tiếp.</p>' : '')
-        : '<p class="muted small">Không có ngoại lệ ưu tiên được ghi nhận. '
-          + 'Lưu ý: vắng dữ liệu không đồng nghĩa an toàn — xem mục UNKNOWN ở lớp 1.</p>')
+              + ' cảnh báo nữa trong các nhóm ngoại lệ ở trên (drill-down từng bản ghi nguồn).</p>' : '')
+          + '</details>' : '')
       + '</section>';
     /* Lớp 3 — Contractor Eligibility Overview */
-    var layer3 = '<section class="panel v7-layer" id="dailyLayer3">'
+    var layer3 = '<section class="panel v7-layer exec-eligibility" id="dailyLayer3">'
       + layerHead(3, 'Contractor Eligibility Overview', 'Đủ điều kiện theo hợp đồng')
       + '<div class="table-wrap"><table class="v7-exc-table"><thead><tr><th>Hợp đồng / nhà thầu</th>'
       + '<th>Vòng đời · Stage-Gate</th><th>Eligibility / phạm vi được phép</th><th>Nghĩa vụ</th><th></th></tr></thead><tbody>'
@@ -1654,7 +2177,11 @@
             + esc(r.contractorName) + ' · ' + esc(r.contract.mode) + ' · ' + esc(r.contract.zone || 'UNKNOWN khu vực')
             + '</span></td><td>' + esc(r.lifecycle) + '<br>' + chip(r.stageGate,
               r.stageGate === 'Đủ điều kiện' ? 'st-ok' : 'st-fail')
-            + '</td><td>' + chip(e ? e.status : 'UNKNOWN', e && !e.downgrade ? 'st-ok' : 'st-fail')
+            + '</td><td>' + chip(e
+              ? (e.status === 'Được phép làm việc'
+                ? 'Đủ điều kiện huy động G3 — EA từng phạm vi'
+                : e.status)
+              : 'UNKNOWN', e && !e.downgrade ? 'st-ok' : 'st-fail')
             + (e && e.scope ? '<br><span class="muted small">' + esc(e.scope) + '</span>' : '')
             + '</td><td>' + (r.overdue ? chip(r.overdue + ' quá hạn', 'st-fail') : '0 quá hạn')
             + (r.blocking ? '<br>' + chip(r.blocking + ' chặn cổng', 'st-missing') : '')
@@ -1662,7 +2189,7 @@
         }).join('')
       + '</tbody></table></div></section>';
     /* Lớp 4 — High-risk Work & SIMOPS */
-    var layer4 = '<section class="panel v7-layer" id="dailyLayer4">'
+    var layer4 = '<section class="panel v7-layer exec-zones" id="dailyLayer4">'
       + layerHead(4, 'High-risk Work & SIMOPS', 'Việc rủi ro cao, xung đột đồng thời, Critical Control')
       + '<div class="grid g3">'
       + '<div><h4>Việc rủi ro cao (' + d.highRisk.length + ')</h4>'
@@ -1688,7 +2215,7 @@
         : '<p class="muted small">UNKNOWN — chưa đăng ký Critical Control nào, chưa có dữ liệu để kết luận an toàn.</p>')
       + '</div></div></section>';
     /* Lớp 5 — Lookahead + My Work */
-    var layer5 = '<section class="panel v7-layer" id="dailyLayer5">'
+    var layer5 = '<section class="panel v7-layer exec-lookahead" id="dailyLayer5">'
       + layerHead(5, 'Lookahead + My Work', '7 ngày tới và việc của vai ' + d.role)
       + '<div class="grid g2"><div><h4>Lookahead (ngày mai ' + esc(d.tomorrow) + ' → 7 ngày)</h4>'
       + (d.lookahead.length
@@ -1707,7 +2234,14 @@
       + 'bấm cảnh báo tới đúng bản ghi xử lý (≤3 thao tác). Thiếu dữ liệu hiển thị UNKNOWN — '
       + 'không mặc định an toàn. PTW là mô phỏng/ghi nhận — phân cấp cấp phép PENDING APPROVAL.</p></div>'
       + '<button type="button" class="btn" data-v7-act="sync-obligations">Sinh/cập nhật nhiệm vụ nghĩa vụ</button></div>'
-      + layer1 + layer2 + layer3 + layer4 + layer5 + '</section>';
+      + '<p class="progress-note">Executive Command Center: KPI tổng quan đầu trang · '
+      + 'Priority Action Center bên trái · Contractor Eligibility bên phải · '
+      + 'Khu vực/SIMOPS + Lookahead/My Work bên dưới. Cảnh báo ban đầu giới hạn theo ưu tiên, '
+      + 'xem toàn bộ bằng drill-down từng nhóm.</p>'
+      + layer1
+      + '<div class="exec-main">' + layer2 + layer3 + '</div>'
+      + '<div class="exec-bottom">' + layer4 + layer5 + '</div>'
+      + '</section>';
   }
 
   function renderObligations(st, W, contractorId, now, opts) {
@@ -1748,12 +2282,16 @@
       + '</div>';
     var head = '<h4>Obligation Center — Nghĩa vụ &amp; nhiệm vụ (Obligation Engine V7)</h4>'
       + '<p class="progress-note">Tổng <b>' + sum.total + '</b> nhiệm vụ sinh từ thư viện nghĩa vụ · '
-      + 'Quá hạn chưa nộp <b>' + sum.overdueTaskIds.length + '</b> (tab Quá hạn kể cả chờ xác minh: <b>'
-      + filtered.counts.overdue + '</b>) · Sắp tới hạn <b>' + sum.dueSoonTaskIds.length + '</b> · '
+      + 'Quá hạn <b>' + sum.overdueTaskIds.length + '</b> (chưa nộp '
+      + sum.overdueUnsubmittedTaskIds.length + ' · chờ xác minh '
+      + sum.overdueSubmittedTaskIds.length + '; một định nghĩa quá hạn dùng chung Daily/360/báo cáo) · '
+      + 'Sắp tới hạn <b>' + sum.dueSoonTaskIds.length + '</b> · '
       + 'Đã xác minh <b>' + (sum.byStatus.VERIFIED || 0) + '</b> · Chờ xác minh <b>' + (sum.byStatus.SUBMITTED || 0) + '</b> · '
       + 'Thẩm quyền PENDING APPROVAL đang mở <b>' + sum.authorityPendingOpen + '</b>. '
       + 'Người nộp bằng chứng khác người xác minh; vai mô phỏng hiện tại: <b>' + esc(st.currentRole || 'A1') + '</b>.</p>'
-      + progressBar(sum.byStatus.VERIFIED || 0, sum.total, 'Tiến độ xác minh nghĩa vụ')
+      + progressBar(sum.verified || 0, sum.denominator,
+          'Tiến độ xác minh nghĩa vụ (mẫu số: nhiệm vụ còn áp dụng; không áp dụng '
+          + sum.notApplicable + ' tách riêng)')
       + '<p><button type="button" class="btn btn-sm" data-v7-act="sync-obligations">Sinh/cập nhật nhiệm vụ từ dữ liệu thật</button></p>'
       + tabs + tools;
     if (!allTasks.length) return head + '<div class="empty">Chưa có nhiệm vụ nghĩa vụ — cần hợp đồng có mốc ngày (trao thầu/bắt đầu) để engine sinh nhiệm vụ.</div>';
@@ -1866,7 +2404,10 @@
             + esc(x.packageName || x.contract.name) + ' · ' + esc(x.contract.mode)
             + ' · ' + esc(x.contract.zone || 'UNKNOWN khu vực')
             + ' · Stage-Gate ' + chip(x.stageGate, x.stageGate === 'Đủ điều kiện' ? 'st-ok' : 'st-fail')
-            + '<br>Eligibility: ' + chip(x.eligibility ? x.eligibility.status : 'UNKNOWN',
+            + '<br>Eligibility: ' + chip(x.eligibility
+              ? (x.eligibility.status === 'Được phép làm việc'
+                ? 'Đủ điều kiện huy động G3 — bắt đầu việc theo EA từng phạm vi'
+                : x.eligibility.status) : 'UNKNOWN',
               x.eligibility && !x.eligibility.downgrade ? 'st-ok' : 'st-fail')
             + ' <span class="muted small">Phạm vi được phép: '
             + esc(x.eligibility && x.eligibility.scope ? x.eligibility.scope : 'UNKNOWN — chưa xác định phạm vi')
@@ -1880,11 +2421,36 @@
         }).join('')
         : '<div class="empty">Chưa có hợp đồng — chưa đủ điều kiện làm việc (không mặc định an toàn).</div>')
       + '</div>';
+    /* Tách trạng thái (Phase 1.2 P1): pháp nhân/hợp đồng/huy động/quyền
+       bắt đầu việc/PTW/Critical Control — không nhãn Được phép làm việc
+       chung khi mới G3. */
+    if (m.statusSplit) {
+      var splitRows = [['Pháp nhân', m.statusSplit.legalEntity],
+        ['Hợp đồng / Stage-Gate', m.statusSplit.contract],
+        ['Huy động', m.statusSplit.mobilization],
+        ['Quyền bắt đầu việc (EA từng phạm vi)', m.statusSplit.workStartRight],
+        ['PTW (mô phỏng)', m.statusSplit.ptw],
+        ['Critical Control', m.statusSplit.criticalControl]];
+      html += '<section class="panel v7-layer c360-split"><h3>Trạng thái tách theo lớp</h3>'
+        + '<div class="c360-split-grid">' + splitRows.map(function (r) {
+            return '<div class="c360-split-item"><b>' + esc(r[0]) + '</b><br>'
+              + '<span class="muted small">' + esc(r[1].label) + '</span></div>';
+          }).join('') + '</div>'
+        + '<p class="muted small">Nghĩa vụ: đã xác minh ' + (m.obligations.verified || 0)
+        + '/' + m.obligations.denominator + ' mẫu số còn áp dụng'
+        + ' · quá hạn ' + m.obligations.overdueTaskIds.length
+        + ' (chưa nộp ' + m.obligations.overdueUnsubmittedTaskIds.length
+        + ' · chờ xác minh ' + m.obligations.overdueSubmittedTaskIds.length + ')'
+        + ' · chưa đến hạn ' + m.obligations.notYetDue
+        + ' · không áp dụng ' + m.obligations.notApplicable
+        + ' · chờ phê duyệt thẩm quyền (PENDING APPROVAL) ' + m.obligations.pendingApproval
+        + ' — các nhóm tách khỏi chỉ số tuân thủ, mẫu số ghi rõ.</p></section>';
+    }
     /* KPI strip: compliance overview + nhân lực/thiết bị/định biên */
     var plannedW = m.organization.plannedWorkers || null;
     html += '<div class="grid g4 v7-kpis">'
-      + kpiCard(m.obligations.overdueTaskIds.length, 'Nghĩa vụ quá hạn chưa nộp',
-          'Tổng ' + m.obligations.total + ' · đã xác minh ' + (m.obligations.byStatus.VERIFIED || 0)
+      + kpiCard(m.obligations.overdueTaskIds.length, 'Nghĩa vụ quá hạn',
+          'Mẫu số còn áp dụng ' + m.obligations.denominator + ' · đã xác minh ' + (m.obligations.verified || 0)
             + ' · PENDING APPROVAL ' + m.obligations.authorityPendingOpen,
           '#/ws-contractors?c=' + encodeURIComponent(c.id) + '&tab=obligations&view=overdue',
           m.obligations.overdueTaskIds.length ? 'alert' : 'good')
@@ -1903,8 +2469,8 @@
             + ' · CC chưa hiệu lực: ' + ccBad.length + '/' + m.assurance.criticalControls.length,
           '#/ws-ops?coll=ncrs', (openNcr.length || openStop.length) ? 'warn' : 'good')
       + '</div>'
-      + progressBar(m.obligations.byStatus.VERIFIED || 0, m.obligations.total,
-          'Compliance overview — nghĩa vụ đã xác minh')
+      + progressBar(m.obligations.verified || 0, m.obligations.denominator,
+          'Compliance overview — nghĩa vụ đã xác minh / mẫu số còn áp dụng')
       + m.contracts.map(function (x) {
           return x.register ? progressBar(x.register.mandatorySatisfied, x.register.mandatory,
             'Hồ sơ bắt buộc đạt ' + x.contract.id) : '';
@@ -1957,6 +2523,18 @@
       '<p>Nhân sự chủ chốt: <b>' + m.organization.keyPersonnel.length + '</b> · HSSE nhà thầu: <b>'
       + m.organization.hseStaff.length + '</b> · Giám sát trực tiếp: <b>' + m.organization.supervisors.length
       + '</b> · Lao động kế hoạch: ' + (plannedW || 'UNKNOWN — chưa khai')
+      + (m.organization.staffing
+        ? '<br>Định biên HSSE theo phạm vi: nhu cầu '
+          + (m.organization.staffing.required == null ? 'UNKNOWN' : m.organization.staffing.required)
+          + ' · thực tế ' + m.organization.staffing.actual
+          + ' · chênh lệch ' + (m.organization.staffing.gap == null ? 'UNKNOWN' : m.organization.staffing.gap)
+          + ' · giám sát nhu cầu '
+          + (m.organization.staffing.supervisorRequired == null ? 'UNKNOWN' : m.organization.staffing.supervisorRequired)
+          + ' · thực tế ' + m.organization.staffing.supervisorActual
+          + ' · chênh lệch ' + (m.organization.staffing.supervisorGap == null ? 'UNKNOWN' : m.organization.staffing.supervisorGap)
+          + '<br><span class="muted small">Cơ sở: ' + esc(m.organization.staffing.basis)
+          + ' · ' + esc(m.organization.staffing.status) + '</span>'
+        : '')
       + '<br><span class="muted small">' + esc(m.organization.ratioNote) + '</span></p>'
       + listOrEmpty(m.organization.keyPersonnel.map(function (w) {
           return li(w.id + ' · ' + (w.name || '') + ' — ' + (w.role || ''),
@@ -2008,7 +2586,11 @@
       m.contracts.map(function (x) {
         var sc = x.scorecard;
         return '<p><b>' + esc(x.contract.id) + '</b> · Eligibility: <b>'
-          + esc(x.eligibility ? x.eligibility.status : 'UNKNOWN') + '</b>'
+          + esc(x.eligibility
+            ? (x.eligibility.status === 'Được phép làm việc'
+              ? 'Đủ điều kiện huy động G3 — bắt đầu việc theo EA từng phạm vi'
+              : x.eligibility.status)
+            : 'UNKNOWN') + '</b>'
           + '<br>Scorecard (tách Operational KPI; thang điểm/hệ quả PENDING APPROVAL): '
           + (sc && sc.performanceRating && sc.performanceRating.score != null
             ? sc.performanceRating.score + ' (hạng ' + sc.performanceRating.grade + ')'
@@ -2035,12 +2617,16 @@
     obligationGateBlockers: obligationGateBlockers,
     obligationGateReasons: obligationGateReasons,
     validateEvidenceRecord: validateEvidenceRecord,
+    EVIDENCE_SCOPE_MATRIX: EVIDENCE_SCOPE_MATRIX,
+    evidenceScopeCheck: evidenceScopeCheck,
+    repairEvidenceScope: repairEvidenceScope,
     dailyCommand: dailyCommand, contractor360Model: contractor360Model,
     renderDaily: renderDaily, render360: render360, renderObligations: renderObligations,
     filterObligations: filterObligations, OBLIGATION_VIEWS: OBLIGATION_VIEWS,
     evidenceReuseCandidates: evidenceReuseCandidates,
     applyEvidenceToEquivalents: applyEvidenceToEquivalents,
     ptwReadiness: ptwReadiness, renderPtwWizard: renderPtwWizard, ptwModeLabel: ptwModeLabel,
+    validateWorkAuthorization: validateWorkAuthorization,
     workTypesOf: workTypesOf, todayStr: todayStr
   };
 });

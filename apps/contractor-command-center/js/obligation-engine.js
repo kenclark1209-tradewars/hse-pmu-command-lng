@@ -391,6 +391,17 @@
 
   // ---------- Trạng thái / quá hạn / escalation ----------
   // status: VERIFIED | SUBMITTED | OVERDUE | DUE | DUE_SOON | NOT_DUE | OPEN_NO_DUE
+  /* Phase 1.2 P1: MỘT định nghĩa quá hạn dùng chung Daily/Obligation Center/
+     360/báo cáo — nhiệm vụ chưa xác minh (kể cả SUBMITTED chờ xác minh),
+     còn áp dụng, hạn dueAt đã qua thời điểm xét. Chỉ số con (chưa nộp/
+     chờ xác minh) ghi rõ thành phần, không dùng định nghĩa khác. */
+  function isOverdue(task, now) {
+    if (!task || task.state === 'VERIFIED'
+        || task.lifecycleStatus === 'NOT_APPLICABLE') return false;
+    var t = parseTime(now) != null ? parseTime(now) : Date.now();
+    var due = parseTime(task.dueAt);
+    return due != null && t > due;
+  }
   function taskStatus(task, now) {
     if (task.state === 'VERIFIED') return 'VERIFIED';
     if (task.state === 'SUBMITTED') return 'SUBMITTED';
@@ -524,14 +535,22 @@
 
   // ---------- Tổng hợp cho Daily Command Center / Contractor 360 ----------
   function summarize(tasks, now) {
-    var byStatus = {}, byDomain = {}, overdue = [], dueSoon = [], blocking = [], pendingAuthority = 0;
+    var byStatus = {}, byDomain = {}, overdue = [], overdueUnsubmitted = [],
+      overdueSubmitted = [], dueSoon = [], blocking = [], pendingAuthority = 0,
+      notYetDue = 0, notApplicable = 0, verified = 0, applicable = 0;
     (tasks || []).forEach(function (t) {
       var st = taskStatus(t, now);
       byStatus[st] = (byStatus[st] || 0) + 1;
       byDomain[t.domain] = byDomain[t.domain] || { total: 0, overdue: 0, verified: 0 };
       byDomain[t.domain].total++;
-      if (st === 'OVERDUE') { byDomain[t.domain].overdue++; overdue.push(t.id); }
-      if (st === 'VERIFIED') byDomain[t.domain].verified++;
+      if (t.lifecycleStatus === 'NOT_APPLICABLE') notApplicable++;
+      else applicable++;
+      if (isOverdue(t, now)) {
+        byDomain[t.domain].overdue++; overdue.push(t.id);
+        if (t.state === 'SUBMITTED') overdueSubmitted.push(t.id);
+        else overdueUnsubmitted.push(t.id);
+      } else if (t.state !== 'VERIFIED' && t.lifecycleStatus !== 'NOT_APPLICABLE') notYetDue++;
+      if (st === 'VERIFIED') { byDomain[t.domain].verified++; verified++; }
       if (st === 'DUE_SOON' || st === 'DUE') dueSoon.push(t.id);
       if (t.authorityPending && t.state !== 'VERIFIED') pendingAuthority++;
       (t.blocking && t.blocking.blocks || []).forEach(function (a) {
@@ -540,8 +559,18 @@
     });
     return {
       total: (tasks || []).length, byStatus: byStatus, byDomain: byDomain,
-      overdueTaskIds: overdue, dueSoonTaskIds: dueSoon, blockingNow: blocking,
-      authorityPendingOpen: pendingAuthority
+      overdueTaskIds: overdue, overdueUnsubmittedTaskIds: overdueUnsubmitted,
+      overdueSubmittedTaskIds: overdueSubmitted,
+      dueSoonTaskIds: dueSoon, blockingNow: blocking,
+      authorityPendingOpen: pendingAuthority,
+      /* Mẫu số tuân thủ tách rõ (Phase 1.2 P1 360): denominator = nhiệm vụ
+         còn áp dụng; quá hạn/chưa đến hạn/không áp dụng/chờ phê duyệt tách
+         khỏi chỉ số tuân thủ, không gộp vào mẫu số một cách im lặng. */
+      denominator: applicable, verified: verified,
+      complianceRate: applicable ? verified / applicable : null,
+      notYetDue: notYetDue, notApplicable: notApplicable,
+      pendingApproval: pendingAuthority,
+      overdueDefinition: 'Chưa xác minh (kể cả chờ xác minh), còn áp dụng, dueAt < thời điểm xét'
     };
   }
 
@@ -584,12 +613,18 @@
        theo loại trước vòng lặp — trước đây mỗi đối tượng trong phạm vi quét
        toàn bộ obligationTasks (hàng chục nghìn ở quy mô thật) cho từng
        nghĩa vụ chặn cổng. Chỉ đổi cách tra cứu, không đổi trạng thái/chặn. */
-    var tasksByOblSubject = {};
-    (tasks || []).forEach(function (t) {
-      if (!t) return;
-      var k = t.obligationId + '|' + t.subjectType + '|' + t.subjectId;
-      (tasksByOblSubject[k] = tasksByOblSubject[k] || []).push(t);
-    });
+    /* Phase 1.2 scale: caller refresh nhiều EA/PTW truyền index dùng
+       chung trong một lượt (scope._tasksByOblSubject) — không dựng lại
+       index 66k nhiệm vụ cho từng bản ghi. */
+    var tasksByOblSubject = scope._tasksByOblSubject || null;
+    if (!tasksByOblSubject) {
+      tasksByOblSubject = {};
+      (tasks || []).forEach(function (t) {
+        if (!t) return;
+        var k = t.obligationId + '|' + t.subjectType + '|' + t.subjectId;
+        (tasksByOblSubject[k] = tasksByOblSubject[k] || []).push(t);
+      });
+    }
     var eventsByType = {};
     (context.events || []).forEach(function (ev) {
       (eventsByType[ev.type] = eventsByType[ev.type] || []).push(ev);
@@ -710,6 +745,7 @@
     matchesCondition: matchesCondition,
     generateTasks: generateTasks,
     taskStatus: taskStatus,
+    isOverdue: isOverdue,
     overdueDays: overdueDays,
     escalationLevel: escalationLevel,
     isBlockingNow: isBlockingNow,

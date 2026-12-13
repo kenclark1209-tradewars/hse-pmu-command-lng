@@ -64,6 +64,43 @@ const SEED = `(function(){
   var wp=st.workPlans.find(function(w){return w.id==='WP-V7QA';});
   wp.workerIds=['LD-V7-01','LD-V7-02'];wp.supervisorId='LD-V7-01';
   wp.equipmentIds=['TB-V7-01'];wp.criticalControlIds=['CC-V7-01'];
+  /* Phase 1.2: cổng nghĩa vụ WORK_START/PTW_ISSUE xác minh bằng bằng
+     chứng đúng đối tượng (hồ sơ tập thể có danh sách đối tượng). */
+  function evFor(task){
+    var doc=(st.documents||[]).find(function(d){
+      return (task.drLinks||[]).indexOf(d.catalogueCode)>=0
+        && d.contractId===task.contractId && /Đạt/.test(d.status) && !/Không/.test(d.status)
+        && V7.validateEvidenceRecord(st,task,d.id,NOW).ok;});
+    if(doc)return doc.id;
+    var ev={id:'EVQA-SHOT-'+(++evFor.seq),contractId:task.contractId||null,
+      catalogueCode:(task.drLinks||[])[0]||'EV-QA',status:'Đạt',version:1,
+      expiryDate:'2028-12-31',validFrom:'2026-01-01',validTo:'2028-12-31',
+      subjectType:task.subjectType,subjectId:task.subjectId,
+      coveredSubjectIds:[task.subjectId],zone:'Khu A',
+      submittedByRole:'EPC',reviewer:'A4'};
+    st.documents.push(ev);return ev.id;}
+  evFor.seq=0;
+  function verifyGate(action,scope){
+    for(var round=0;round<6;round++){
+      var blockers=W.obligationGateBlockers(st,action,'HD-V7QA',NOW,scope);
+      if(!blockers.length)return true;
+      var progressed=false;
+      blockers.forEach(function(t){if(t.synthetic)return;
+        var vCode=(t.verifyRoleCodes||[])[0]||'A4';
+        var verifier=(t.evidence&&t.evidence.submittedBy===vCode)
+          ? vCode+' — người xác minh độc lập' : vCode;
+        if(t.state!=='SUBMITTED'){
+          var pCode=(t.performRoleCodes||[]).filter(function(r){return r!==vCode;})[0]
+            || (t.performRoleCodes||[])[0] || 'EPC';
+          var performer=pCode===vCode ? pCode+' — người thực hiện' : pCode;
+          if(!V7.submitTaskEvidence(st,t.id,evFor(t),performer,{now:NOW}).ok)return;}
+        if(V7.verifyTaskEvidence(st,t.id,'approve',verifier,{now:NOW}).ok)progressed=true;});
+      if(!progressed)return false;}
+    return W.obligationGateBlockers(st,action,'HD-V7QA',NOW,scope).length===0;}
+  var gateScope={workPlanId:'WP-V7QA',workerIds:['LD-V7-01','LD-V7-02'],
+    equipmentIds:['TB-V7-01'],zone:'Khu A',swmsId:'SWMS-V7-01'};
+  verifyGate('WORK_START',gateScope);
+  verifyGate('PTW_ISSUE',gateScope);
   var ea=W.authorizeExecution(st,'WP-V7QA',{now:NOW});
   var ptw=W.addOperational(st,'ptw',{code:'PTW-V7-01',contractId:'HD-V7QA',title:'PTW hàn cắt WP-V7QA',zone:'Khu A',swmsId:'SWMS-V7-01',evidenceRef:'PTW-V7-001',status:'Đang thực hiện',workerIds:['LD-V7-01','LD-V7-02'],equipmentIds:['TB-V7-01']},{now:NOW});
   W.addOperational(st,'criticalControls',{code:'CC-V7-02',contractId:'HD-V7QA',name:'Che chắn tia lửa khu vực hàn',zone:'Khu A',status:'Chưa xác minh'});

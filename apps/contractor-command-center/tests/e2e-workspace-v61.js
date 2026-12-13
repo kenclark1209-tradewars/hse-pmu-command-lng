@@ -162,10 +162,18 @@ class CDP {
 
       /* Phase 1.1: cổng nghĩa vụ WORK_START — nộp/xác minh bằng chứng bản ghi
          thật đúng thẩm quyền trước EA (không nới lỏng cổng). */
-      function evFor(task){var doc=(st.documents||[]).find(function(d){return (task.drLinks||[]).indexOf(d.catalogueCode)>=0&&d.contractId===task.contractId&&/Đạt/.test(d.status)&&!/Không/.test(d.status)&&(!d.subjectId||task.subjectType==='contract'||task.subjectType==='project'||d.subjectId===task.subjectId);});
+      function evFor(task){/* Phase 1.2 P0-1: bằng chứng đúng đối tượng */
+        var doc=(st.documents||[]).find(function(d){return (task.drLinks||[]).indexOf(d.catalogueCode)>=0&&d.contractId===task.contractId&&/Đạt/.test(d.status)&&!/Không/.test(d.status)&&CCC.V7Command.validateEvidenceRecord(st,task,d.id,new Date().toISOString()).ok;});
         if(doc)return doc.id;
-        var rec=(st.inspections||[]).find(function(x){return x.contractId===task.contractId;});
-        return rec&&rec.id;}
+        var ct2=(st.contracts||[]).find(function(c){return c.id===task.contractId;});
+        var ev={id:'EVQA-E-'+(++evFor.seq),contractId:task.contractId||null,
+          catalogueCode:(task.drLinks||[])[0]||'EV-QA',status:'Đạt',version:1,
+          expiryDate:'2028-12-31',validFrom:'2026-01-01',validTo:'2028-12-31',
+          subjectType:task.subjectType,subjectId:task.subjectId,
+          coveredSubjectIds:[task.subjectId],zone:ct2?ct2.zone:'',
+          submittedByRole:'EPC',reviewer:'A4'};
+        st.documents.push(ev);return ev.id;}
+      evFor.seq=0;
       function verifyGate(action,scope){var V7=CCC.V7Command;
         for(var round=0;round<6;round++){var blockers=W.obligationGateBlockers(st,action,'${HID}',new Date().toISOString(),scope);
           if(!blockers.length)return true;var progressed=false;
@@ -199,10 +207,18 @@ class CDP {
       W.addOperational(st,'ncrs',{code:'NCR-QA',contractId:'${HID}',title:'Phát hiện QA',level:'Minor'});
       W.addOperational(st,'capas',{code:'CAPA-QA',contractId:'${HID}',title:'Khắc phục QA',linkedTo:'NCR-QA'});
       (function(){var V7=CCC.V7Command;
-        function evFor(task){var doc=(st.documents||[]).find(function(d){return (task.drLinks||[]).indexOf(d.catalogueCode)>=0&&d.contractId===task.contractId&&/Đạt/.test(d.status)&&!/Không/.test(d.status)&&(!d.subjectId||task.subjectType==='contract'||task.subjectType==='project'||d.subjectId===task.subjectId);});
+        function evFor(task){/* Phase 1.2 P0-1: bằng chứng đúng đối tượng */
+          var doc=(st.documents||[]).find(function(d){return (task.drLinks||[]).indexOf(d.catalogueCode)>=0&&d.contractId===task.contractId&&/Đạt/.test(d.status)&&!/Không/.test(d.status)&&CCC.V7Command.validateEvidenceRecord(st,task,d.id,new Date().toISOString()).ok;});
           if(doc)return doc.id;
-          var rec=(st.inspections||[]).find(function(x){return x.contractId===task.contractId;});
-          return rec&&rec.id;}
+          var ct2=(st.contracts||[]).find(function(c){return c.id===task.contractId;});
+          var ev={id:'EVQA-E2-'+(++evFor.seq),contractId:task.contractId||null,
+            catalogueCode:(task.drLinks||[])[0]||'EV-QA',status:'Đạt',version:1,
+            expiryDate:'2028-12-31',validFrom:'2026-01-01',validTo:'2028-12-31',
+            subjectType:task.subjectType,subjectId:task.subjectId,
+            coveredSubjectIds:[task.subjectId],zone:ct2?ct2.zone:'',
+            submittedByRole:'EPC',reviewer:'A4'};
+          st.documents.push(ev);return ev.id;}
+        evFor.seq=0;
         for(var round=0;round<6;round++){var blockers=W.obligationGateBlockers(st,'PTW_ISSUE','${HID}',new Date().toISOString(),{workPlanId:'WP-QA',workerIds:['LD-QA'],equipmentIds:['TB-QA'],zone:'Khu A',swmsId:'SWMS-QA'});
           if(!blockers.length)break;var progressed=false;
           blockers.forEach(function(t){if(t.synthetic)return;
