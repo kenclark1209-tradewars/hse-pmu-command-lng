@@ -32,9 +32,11 @@ C = Consulted, I = Informed. Ô ghi PENDING = chưa xác nhận thẩm quyền.
 ## Authority Matrix trong code (hiện trạng Giai đoạn 1)
 
 - `ACTION_ROLES` / `OPS_ROLES` / `CHECKER_ROLES` (ws-core.js): giữ nguyên
-  deny-by-default của V6.1; Giai đoạn 1 **không tự cấp thêm quyền** theo
-  cấp bậc và không đảo thẩm quyền PTW/SWMS trong code khi phân cấp còn
-  PENDING APPROVAL.
+  deny-by-default của V6.1; Giai đoạn 1 **không tự cấp thêm quyền thật** theo
+  cấp bậc. Đường PTW tập trung gói trực tiếp trong `issuePTW` (rules.js) chỉ
+  là **mô phỏng** với vai mô phỏng A1/A2/A4/B-khu vực và `issuerTier:
+  PENDING APPROVAL` trên từng bản ghi — không phải phân cấp thẩm quyền đã
+  duyệt; Mode 2 vẫn EPC cấp, nhà thầu gói trực tiếp không tự cấp.
 - `GOVERNANCE_V7` (ws-core.js, export): hằng số mô hình V2.0 — mô hình mặc
   định, Mode 2, PTW tập trung PENDING, SWMS hai khóa, SIMOPS, PA1 12 +
   tham số 1:50/1:10 chưa phải định mức, danh sách PENDING APPROVAL.

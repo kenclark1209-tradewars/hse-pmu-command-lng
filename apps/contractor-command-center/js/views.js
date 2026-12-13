@@ -1399,6 +1399,9 @@
             swmsId: data.swmsId, jsaEvidenceRef: data.jsaEvidenceRef, ptwPlanEvidenceRef: data.ptwPlanEvidenceRef,
             crewEvidenceRef: data.crewEvidenceRef, equipmentEvidenceRef: data.equipmentEvidenceRef,
             workerIds: String(data.workerIds || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean),
+          supervisorId: String(data.supervisorId || '').trim(),
+          equipmentIds: String(data.equipmentIds || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean),
+          criticalControlIds: String(data.criticalControlIds || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean),
             noEquipment: data.noEquipment === true,
             compensatingMeasureDoc: data.compensatingMeasureDoc,
             compensatingVerifiedBy: data.compensatingMeasureDoc ? currentRole() : null
@@ -1467,7 +1470,7 @@
       });
       var expiryDefault = new Date(now().getTime() + 12 * 3600000);
       var expiryLocal = new Date(expiryDefault.getTime() + 7 * 3600000).toISOString().slice(0, 16);
-      openForm('Ghi nhận PTW do EPC cấp — A4 kiểm chứng SIMOPS (Mode 2)', [
+      openForm('Cấp PTW mô phỏng — Mode 2: EPC cấp; gói trực tiếp: PTW tập trung (phân cấp PENDING APPROVAL)', [
         { name: 'id', label: 'Mã PTW (VD: PTW-1050)', required: true },
         { name: 'contractId', label: 'Hợp đồng', type: 'select', full: true,
           options: contracts.map(function (c) { return { value: c.id, label: c.id + ' · ' + (c.zone || '') + ' · ' + effLife(c) }; }) },
@@ -1480,6 +1483,9 @@
         { name: 'jsaEvidenceRef', label: 'Mã bằng chứng JSA/START (VD: JSA-BB-001) *', full: true },
         { name: 'crewEvidenceRef', label: 'Mã bằng chứng tổ đội/chứng chỉ (VD: CREW-BB-001) *', full: true },
         { name: 'workerIds', label: 'Mã lao động tổ đội, cách nhau dấu phẩy *', full: true },
+        { name: 'supervisorId', label: 'Mã giám sát trực tiếp thuộc tổ đội (bắt buộc gói trực tiếp)', full: true },
+        { name: 'equipmentIds', label: 'Mã thiết bị, cách nhau dấu phẩy', full: true },
+        { name: 'criticalControlIds', label: 'Mã Critical Control kèm bằng chứng (bắt buộc gói trực tiếp)', full: true },
         { name: 'equipmentEvidenceRef', label: 'Mã bằng chứng kiểm tra thiết bị (VD: EQ-BB-001) *', full: true },
         { name: 'noEquipment', label: 'Khai tường minh không dùng thiết bị', type: 'checkbox', full: true },
         { name: 'compensatingMeasureDoc', label: 'Mã văn bản biện pháp bù (chỉ khi khu vực có kiểm soát suy giảm)', full: true },

@@ -309,6 +309,98 @@
       'Danh mục SWMS life-critical và cấp ký hai khóa theo rủi ro', 'Ma trận SIMOPS/custody chi tiết',
       'Thang điểm Scorecard và hệ quả hợp đồng', 'Định mức nhân sự HSSE/giám sát (1:50, 1:10)']
   };
+
+  /* PTW trong workspace luôn là ghi nhận/mô phỏng: phân cấp cấp phép tập
+     trung chưa duyệt (PENDING APPROVAL), không phải giấy phép thật. Mọi
+     đường tạo/nạp PTW ghi đè authorityStatus về chuẩn này hoặc dạng
+     PENDING APPROVAL tương đương — không giữ trạng thái tự phong. */
+  var PTW_AUTHORITY_PENDING = 'PENDING APPROVAL — ghi nhận/mô phỏng PTW, không phải giấy phép thật; phân cấp cấp phép chờ phê duyệt (OWNER DECISION V2.0)';
+  function swmsTwoLockOk(sw) {
+    return !!sw && String(sw.constructionLockBy || '').trim() !== ''
+      && String(sw.hsseLockBy || '').trim() !== ''
+      && statusKey(sw.constructionLockBy) !== statusKey(sw.hsseLockBy);
+  }
+  function swmsApprovedOk(sw) {
+    return !!sw && (sw.approved === true || /da phe duyet|^da duyet$/.test(norm(sw.status || '')));
+  }
+  /* ===== CỔNG NGHĨA VỤ (QA Acceptance Gate vòng 1, lỗ 4) =====
+     blockingFor của Obligation Engine nay nối vào cổng thật:
+     authorizeExecution (WORK_START), issuePTW + addOperational('ptw')
+     (PTW_ISSUE). Quy tắc chặn (không chặn oan, không nới):
+     - Chỉ xét nhiệm vụ ĐÃ SINH trong st.obligationTasks. Workspace chưa
+       sinh nhiệm vụ (mảng rỗng) thì cổng nghĩa vụ không chặn — gate hồ
+       sơ G4/tổ đội/SWMS/CC vẫn chặn như cũ; sinh nhiệm vụ là bước vận
+       hành khi đã có hợp đồng thật (syncObligationTasks), không bịa
+       nhiệm vụ tại cổng.
+     - Nhiệm vụ thuộc phạm vi: đúng hợp đồng, hoặc cấp project, hoặc
+       không gắn phạm vi (fail-closed — bản ghi chế tác thiếu contractId
+       không lọt cổng). Nhiệm vụ của hợp đồng khác không chặn oan.
+     - blocking.blocks chứa hành động cổng, state chưa VERIFIED
+       (OPEN/SUBMITTED/REJECTED đều chưa xác minh), và đã tới hạn
+       (dueAt <= thời điểm cổng) hoặc không có hạn cứng (nghĩa vụ theo
+       sự kiện). Nhiệm vụ kỳ tương lai chưa tới hạn không chặn việc hôm
+       nay; tới hạn mà chưa xác minh thì chặn kèm danh sách. */
+  function obligationGateBlockers(st, action, contractId, now) {
+    var tasks = (st && st.obligationTasks) || [];
+    if (!tasks.length) return [];
+    var nowMs = now ? new Date(now).getTime() : Date.now();
+    if (isNaN(nowMs)) nowMs = Date.now();
+    return tasks.filter(function (t) {
+      if (!t || t.state === 'VERIFIED') return false;
+      if (!t.blocking || (t.blocking.blocks || []).indexOf(action) < 0) return false;
+      var inScope = !contractId || t.contractId === contractId
+        || t.subjectType === 'project' || (!t.contractId && !t.subjectType);
+      if (!inScope) return false;
+      var dueMs = t.dueAt ? new Date(t.dueAt).getTime() : NaN;
+      return isNaN(dueMs) || dueMs <= nowMs;
+    });
+  }
+  function obligationGateReasons(st, action, contractId, now) {
+    return obligationGateBlockers(st, action, contractId, now).map(function (t) {
+      return 'Nghĩa vụ chặn cổng ' + action + ' chưa xác minh: ' + t.id
+        + (t.title ? ' · ' + t.title : '') + ' (trạng thái ' + (t.state || 'OPEN')
+        + (t.dueAt ? ', hạn ' + String(t.dueAt).slice(0, 10) : ', không hạn cứng — theo sự kiện')
+        + ') — nộp bằng chứng có cấu trúc và xác minh (người xác minh khác người nộp) trước khi qua cổng.';
+    });
+  }
+  /* ===== NĂNG LỰC GIÁM SÁT TRỰC TIẾP (QA vòng 1, lỗ 3) =====
+     Tiêu chí tạm thời bám dữ liệu hiện có, KHÔNG bịa định mức:
+     (1) chức danh/vai trò giám sát-quản lý tuyến (line management):
+         giám sát/supervisor/quản lý/manager/đội trưởng/tổ trưởng/
+         foreman/chỉ huy/trưởng nhóm/team lead/superintendent; và
+     (2) căn cứ bổ nhiệm/năng lực kiểm chứng được: yêu cầu MOB-W-SUP
+         (quyết định bổ nhiệm + CV giám sát) đã đạt trong checklist huy
+         động, HOẶC mã quyết định bổ nhiệm có cấu trúc
+         (appointmentRef/supervisorEvidenceRef), HOẶC chứng chỉ đào tạo
+         giám sát còn hiệu lực đã xác minh.
+     Cờ tự khai (isSupervisor) hoặc đủ compliance lao động phổ thông
+     không thay hai căn cứ trên. Chuẩn năng lực chi tiết theo loại
+     việc/rủi ro, kinh nghiệm tối thiểu và tỉ lệ giám sát 1:10 vẫn
+     PENDING APPROVAL — chưa áp như định mức. */
+  var SUPERVISOR_TITLE_RE = /giam sat|supervisor|quan ly|manager|doi truong|to truong|foreman|chi huy|truong nhom|team lead|superintendent|line management/;
+  function supervisorCompetence(st, worker, now) {
+    var reasons = [];
+    if (!worker) return { ok: false, reasons: ['không tìm thấy bản ghi giám sát trong danh sách huy động'] };
+    var title = norm([worker.role, worker.workType, worker.position, worker.jobTitle].join(' '));
+    if (!SUPERVISOR_TITLE_RE.test(title))
+      reasons.push('chức danh/vai trò "' + (worker.role || worker.workType || '(chưa khai)')
+        + '" không phải vai giám sát/quản lý tuyến (line management)');
+    var supReq = subjectRequirements(st, 'worker', worker.id)
+      .find(function (r) { return r.catalogueCode === 'MOB-W-SUP'; });
+    var appointmentOk = evidenceStructured(worker.appointmentRef || worker.supervisorEvidenceRef
+      || worker.appointmentEvidenceRef || '');
+    var trainingOk = (st.trainingRecords || []).some(function (t) {
+      return t.workerId === worker.id && t.verificationStatus !== 'pending'
+        && SUPERVISOR_TITLE_RE.test(norm([t.title, t.course, t.type].join(' ')))
+        && (!t.expiryDate || (isDateStr(t.expiryDate) && t.expiryDate >= today(now)));
+    });
+    if (!(supReq && requirementStatus(st, supReq, now).satisfied) && !appointmentOk && !trainingOk)
+      reasons.push('chưa có căn cứ bổ nhiệm/năng lực giám sát kiểm chứng được '
+        + '(MOB-W-SUP quyết định bổ nhiệm + CV đã đạt, hoặc mã quyết định bổ nhiệm, '
+        + 'hoặc chứng chỉ đào tạo giám sát còn hiệu lực đã xác minh)');
+    return { ok: reasons.length === 0, reasons: reasons,
+      criterion: 'Chức danh giám sát/quản lý tuyến + căn cứ bổ nhiệm/năng lực (MOB-W-SUP/mã bổ nhiệm/chứng chỉ giám sát); chuẩn chi tiết + tỉ lệ 1:10 PENDING APPROVAL' };
+  }
   function actorRoleOf(v) {
     var t = String(v == null ? '' : v).trim();
     if (!t) return '';
@@ -1231,7 +1323,7 @@
     var stage = effectiveStageGateState(st, c, now);
     var stageOk = stage === 'Đủ điều kiện' || stage === 'Đạt có điều kiện';
     if (lc === 'Đang thi công') {
-      var authorized = (st.executionAuthorizations || []).some(function (x) { return x.contractId === c.id; });
+      var authorized = (st.executionAuthorizations || []).some(function (x) { return x.contractId === c.id && x.status === 'Đã cho phép bắt đầu'; });
       if (stageOk && authorized) return 'Đang thi công';
       return stageOk ? 'Đang huy động' : 'Đã trao thầu';
     }
@@ -1738,6 +1830,13 @@
       reasons.push('Chưa khai giám sát trực tiếp (supervisorId) của tổ đội — nhà thầu phải cử giám sát line management cho việc này.');
     else if (crewIds.indexOf(w.supervisorId) < 0)
       reasons.push('Giám sát trực tiếp ' + w.supervisorId + ' không nằm trong tổ đội đã khai — giám sát phải thuộc tổ đội thực thi.');
+    else {
+      var supWorker = (st.workers || []).find(function (x) { return x.id === w.supervisorId; });
+      var supComp = supervisorCompetence(st, supWorker, opts.now);
+      if (!supComp.ok)
+        reasons.push('Giám sát trực tiếp ' + w.supervisorId + ' thiếu căn cứ năng lực giám sát: '
+          + supComp.reasons.join('; ') + '. Tiêu chí: ' + supComp.criterion + '.');
+    }
     /* Thiết bị: khai danh sách, hoặc khai tường minh không dùng thiết bị. */
     var equipIds = Array.isArray(w.equipmentIds) ? w.equipmentIds : [];
     if (!equipIds.length && w.noEquipment !== true)
@@ -1790,6 +1889,10 @@
         && (!ccIds.length || ccIds.indexOf(x.id) >= 0
           || !x.zone || !workZoneA || statusKey(x.zone) === statusKey(workZoneA));
     });
+    /* Cổng nghĩa vụ WORK_START: nhiệm vụ đã sinh, đúng phạm vi, tới hạn/
+       không hạn cứng mà chưa xác minh thì chặn kèm danh sách (lỗ 4). */
+    obligationGateReasons(st, 'WORK_START', w.contractId, opts.now)
+      .forEach(function (r) { reasons.push(r); });
     ccWorkBlockers(st, ccScope).forEach(function (x) {
       reasons.push('Kiểm soát trọng yếu bắt buộc ' + x.id + ' đang ' + x.status + ' — chặn bắt đầu việc trong phạm vi tới khi xác minh/khôi phục hoặc có biện pháp bù đã xác minh.');
     });
@@ -1815,6 +1918,8 @@
       gateStatus: 'Đủ điều kiện', status: 'Đã cho phép bắt đầu', issuedBy: actorRoleOf(opts.actor || '') || st.currentRole,
       issuedAt: new Date().toISOString(), scope: w.scope };
     st.executionAuthorizations.push(ea); w.executionAuthorizationId = ea.id; w.status = 'Đã cho phép bắt đầu';
+    var g4rec = (st.gates || []).find(function (x) { return x.contractId === w.contractId && x.gateCode === 'G4'; });
+    if (g4rec) g4rec.status = 'Đủ điều kiện';
     var c = find(st.contracts, w.contractId); if (c && c.lifecycleState === 'Đang huy động') c.lifecycleState = 'Đang thi công';
     log(st, 'execution-authorized', w.id + ' được phép bắt đầu phạm vi (EA/G4) bởi ' + ea.issuedBy + '. EA là điều kiện sẵn sàng phạm vi — PTW việc cụ thể vẫn phải cấp/ghi nhận riêng theo thẩm quyền (Mode 2: EPC cấp; trực tiếp: PTW tập trung, phân cấp PENDING APPROVAL).');
     return { ok: true, authorization: ea, workPlan: w };
@@ -2239,6 +2344,10 @@
       if (!ev.ready) return { ok: false, blocked: true,
         error: 'Chặn cấp/ghi PTW: hợp đồng chưa đủ hồ sơ bắt buộc tới G4.',
         reasons: ev.blockers.map(function (b) { return b.reason; }) };
+      var oblReasons = obligationGateReasons(st, 'PTW_ISSUE', data.contractId, opts.now);
+      if (oblReasons.length) return { ok: false, blocked: true,
+        error: 'Chặn cấp/ghi PTW: còn nghĩa vụ chặn cổng PTW_ISSUE chưa xác minh.',
+        reasons: oblReasons };
       if (contract.mode === 'Mode 2' && effRoleC !== 'EPC' && opts.recordOnly !== true)
         return { ok: false, blocked: true, error: 'Mode 2: EPC cấp PTW, chủ đầu tư không cấp thay EPC. Ghi nhận PTW do EPC cấp bằng tùy chọn "ghi nhận" (recordOnly).' };
       if (!String(data.zone || '').trim())
@@ -2291,11 +2400,17 @@
          Có hiệu lực đã bị giới hạn A1/A2/B ở trên. */
       rec.verificationEvidenceRef = String(data.verificationEvidenceRef || data.evidenceRef).trim();
     }
+    if (collection === 'swms') {
+      /* Cờ approved suy ra từ trạng thái + hai khóa (gói trực tiếp), không
+         nhận cờ tự khai — issuePTW/g4JobCheck đọc cùng một nguồn. */
+      rec.approved = swmsApprovedOk(data)
+        && (!contract || contract.mode === 'Mode 2' || swmsTwoLockOk(data));
+    }
     if (collection === 'ptw') {
       rec.swmsApproved = true; /* suy ra từ SWMS thật đã kiểm ở trên */
       rec.evidenceRef = evidenceRefOf(opts, data);
       rec.simulation = true;
-      rec.authorityStatus = 'PENDING APPROVAL — ghi nhận/mô phỏng PTW, không phải giấy phép thật; phân cấp cấp phép chờ phê duyệt (OWNER DECISION V2.0)';
+      rec.authorityStatus = PTW_AUTHORITY_PENDING;
       rec.recordedByRole = effRoleC;
     }
     var opsWarning = '';
@@ -3283,6 +3398,18 @@
         cc.status = canonCc;
       }
     });
+    /* QA vòng 1 (kiểm toán mảng tự phong): CC Có hiệu lực không mã bằng
+       chứng xác minh có cấu trúc là trạng thái tự phong — hạ Chưa xác
+       minh khi nạp file (EA/PTW vốn đã chặn CC thiếu bằng chứng). */
+    st.criticalControls.forEach(function (cc) {
+      if (!cc || typeof cc !== 'object') return;
+      if (canonicalCcStatus(cc.status) === 'Có hiệu lực'
+          && !evidenceStructured(cc.verificationEvidenceRef || cc.evidenceRef || cc.evidence || '')) {
+        repairs.push('Kiểm soát trọng yếu ' + (cc.id || '')
+          + ': hạ Có hiệu lực tự phong về Chưa xác minh (thiếu mã bằng chứng xác minh có cấu trúc).');
+        cc.status = 'Chưa xác minh';
+      }
+    });
     /* K1: marker đã-thay-thế chỉ giữ khi CC thay thế thật, Có hiệu lực, cùng
        phạm vi; marker chế tác bị gỡ để CC Hết/Mất chặn lại (fail-closed). */
     st.criticalControls.forEach(function (cc) {
@@ -3354,6 +3481,14 @@
             repairs.push('Hợp đồng ' + contract.id + ': đồng bộ trạng thái cổng G3 về "' + contract.stageGateState + '".');
             rec.status = contract.stageGateState;
           }
+        } else if (g === 'G4') {
+          var g4Status = gateEvaluation(st, contract.id, 'G4').blockers.length === 0
+            ? 'Đủ điều kiện' : 'Chưa đủ điều kiện';
+          if (rec.status !== g4Status) {
+            repairs.push('Hợp đồng ' + contract.id + ': đồng bộ trạng thái cổng G4 về "'
+              + g4Status + '" theo hồ sơ bắt buộc thật.');
+            rec.status = g4Status;
+          }
         } else if ((rec.status === 'Đủ điều kiện' || rec.status === 'Đạt có điều kiện')
             && gateEvaluation(st, contract.id, g).blockers.length > 0) {
           repairs.push('Hợp đồng ' + contract.id + ': hạ trạng thái cổng ' + g + ' về Chưa đủ điều kiện.');
@@ -3376,23 +3511,198 @@
       if (ct.archived === true) ct.status = 'Đã lưu trữ';
       else if (ct.status === 'Đã lưu trữ') ct.archived = true;
     });
-    /* --- 7) V7 P0-C: PTW nạp từ file — swmsApproved tự phong không có
-       SWMS thật đúng hợp đồng + đã phê duyệt thì hạ cờ; mọi PTW ghi nhận
-       đều là mô phỏng PENDING APPROVAL, không phải giấy phép thật. --- */
+    /* --- 7) QA Acceptance Gate vòng 1: kiểm toán mọi mảng trạng thái tự
+       phong khi nạp file (restore/import/đọc lại bộ nhớ cùng một đường).
+       Nguyên tắc: trạng thái kết luận chỉ giữ khi điều kiện thật kiểm
+       chứng được ngay trong dữ liệu nạp; còn lại loại/hạ + ghi repair. --- */
+    ['workPlans','swms','workers','equipment','criticalControls','delegations',
+     'trainingRecords','obligationTasks'].forEach(function (k) {
+      if (!Array.isArray(st[k])) st[k] = [];
+    });
+    /* 7a) SWMS: cờ approved/trạng thái Đã phê duyệt của gói trực tiếp phải
+       đủ hai khóa thi công + HSSE khác nhau; cờ tự khai không đứng một mình. */
+    st.swms.forEach(function (sw) {
+      if (!sw || typeof sw !== 'object') return;
+      var swContract = contractIds[sw.contractId];
+      var direct = !swContract || swContract.mode !== 'Mode 2';
+      if (swmsApprovedOk(sw) && direct && !swmsTwoLockOk(sw)) {
+        repairs.push('SWMS ' + (sw.id || '') + ': hạ phê duyệt tự phong về Dự thảo '
+          + '(gói quản lý trực tiếp chưa đủ hai khóa Ban thi công + Ban HSSE).');
+        sw.status = 'Dự thảo'; sw.approved = false;
+      } else {
+        var approvedNow = swmsApprovedOk(sw) && (!direct || swmsTwoLockOk(sw));
+        if (sw.approved !== approvedNow) {
+          repairs.push('SWMS ' + (sw.id || '') + ': đồng bộ cờ approved=' + approvedNow
+            + ' theo trạng thái phê duyệt + hai khóa thật.');
+          sw.approved = approvedNow;
+        }
+      }
+    });
+    /* 7b) Nhiệm vụ nghĩa vụ: VERIFIED phải có bằng chứng có cấu trúc +
+       người xác minh khác người nộp; SUBMITTED bằng chứng rác hạ OPEN. */
+    st.obligationTasks.forEach(function (t) {
+      if (!t || typeof t !== 'object') return;
+      if (['OPEN','SUBMITTED','VERIFIED','REJECTED'].indexOf(t.state) < 0) {
+        repairs.push('Nhiệm vụ nghĩa vụ ' + (t.id || '') + ': trạng thái lạ "'
+          + (t.state || '(thiếu)') + '" hạ về OPEN.');
+        t.state = 'OPEN';
+      }
+      var evRef = t.evidence && t.evidence.ref;
+      if (t.state === 'VERIFIED' && (!evidenceStructured(evRef || '')
+          || !t.verifiedBy || (t.evidence && t.evidence.submittedBy === t.verifiedBy))) {
+        repairs.push('Nhiệm vụ nghĩa vụ ' + (t.id || '') + ': hạ VERIFIED tự phong về OPEN '
+          + '(bằng chứng thiếu/không có cấu trúc hoặc người xác minh trùng người nộp).');
+        t.state = 'OPEN'; t.verifiedBy = ''; t.verifiedAt = ''; t.verificationAuthority = '';
+      } else if (t.state === 'SUBMITTED' && !evidenceStructured(evRef || '')) {
+        repairs.push('Nhiệm vụ nghĩa vụ ' + (t.id || '') + ': hạ SUBMITTED về OPEN '
+          + '(mã bằng chứng không có cấu trúc).');
+        t.state = 'OPEN'; t.evidence = null;
+      }
+    });
+    /* 7c) Ủy quyền + cờ xác minh đào tạo/thiết bị tự phong không bằng chứng. */
+    st.delegations.forEach(function (d) {
+      if (!d || typeof d !== 'object') return;
+      if (norm(d.status) === 'co hieu luc'
+          && !evidenceStructured(d.evidenceRef || d.documentRef || d.delegationRef || '')) {
+        repairs.push('Ủy quyền ' + (d.id || '') + ': hạ Có hiệu lực tự phong về Chờ xác minh '
+          + '(thiếu mã văn bản ủy quyền có cấu trúc).');
+        d.status = 'Chờ xác minh';
+      }
+    });
+    st.trainingRecords.forEach(function (t) {
+      if (!t || typeof t !== 'object') return;
+      if (t.verificationStatus === 'verified'
+          && (!evidenceStructured(t.verificationEvidenceRef || '') || !t.verifiedBy)) {
+        repairs.push('Hồ sơ đào tạo ' + (t.id || '') + ': hạ verified tự phong về chờ xác minh '
+          + '(thiếu mã bằng chứng/người xác minh).');
+        if (t.expiryDate) { t.claimedExpiryDate = t.expiryDate; t.expiryDate = ''; }
+        t.verificationStatus = 'pending'; t.status = 'Chờ xác minh';
+      }
+    });
+    st.equipment.forEach(function (eq) {
+      if (!eq || typeof eq !== 'object') return;
+      if (eq.inspectionVerificationStatus === 'verified'
+          && (!evidenceStructured(eq.inspectionEvidenceRef || '') || !eq.inspectionVerifiedBy)) {
+        repairs.push('Thiết bị ' + (eq.id || '') + ': hạ verified kiểm định tự phong về chờ xác minh '
+          + '(thiếu mã bằng chứng/người xác minh).');
+        if (eq.inspectionExpiry) { eq.claimedInspectionExpiry = eq.inspectionExpiry; eq.inspectionExpiry = ''; }
+        if (eq.calibrationExpiry) { eq.claimedCalibrationExpiry = eq.calibrationExpiry; eq.calibrationExpiry = ''; }
+        eq.inspectionVerificationStatus = 'pending'; eq.status = 'Chờ xác minh kiểm định';
+      }
+    });
+    /* 7d) PTW nạp từ file (lỗ 2): authorityStatus ghi đè về PENDING
+       APPROVAL/mô phỏng bất kể giá trị tự phong (kể cả "CHÍNH THỨC"),
+       simulation luôn true; swmsApproved chỉ giữ khi SWMS thật đúng hợp
+       đồng/khu vực/đã phê duyệt (+ hai khóa gói trực tiếp); PTW đang
+       cấp/thực hiện mà SWMS/bằng chứng không thật thì hạ trạng thái. */
     ['ptw', 'ptwClosed'].forEach(function (k) {
       if (!Array.isArray(st[k])) st[k] = [];
       st[k].forEach(function (pt) {
         if (!pt || typeof pt !== 'object') return;
         var sw = (st.swms || []).find(function (x) { return x.id === pt.swmsId; });
-        var valid = !!sw && sw.contractId === pt.contractId && /da phe duyet/.test(norm(sw.status));
+        var ptContract = contractIds[pt.contractId];
+        var zoneOk = !sw || !sw.zone || !pt.zone || statusKey(sw.zone) === statusKey(pt.zone)
+          || (zoneCodeOf(sw.zone) && zoneCodeOf(sw.zone) === zoneCodeOf(pt.zone));
+        var valid = !!sw && sw.contractId === pt.contractId && swmsApprovedOk(sw) && zoneOk
+          && (!ptContract || ptContract.mode === 'Mode 2' || swmsTwoLockOk(sw));
         if (pt.swmsApproved === true && !valid) {
           pt.swmsApproved = false;
-          repairs.push('PTW ' + (pt.id || '') + ': hạ swmsApproved tự phong khi nạp file (không có SWMS thật đúng hợp đồng/đã phê duyệt).');
+          repairs.push('PTW ' + (pt.id || '') + ': hạ swmsApproved tự phong khi nạp file (không có SWMS thật đúng hợp đồng/khu vực/đã phê duyệt/hai khóa).');
         }
-        pt.simulation = true;
-        if (!pt.authorityStatus)
-          pt.authorityStatus = 'PENDING APPROVAL — ghi nhận/mô phỏng PTW, không phải giấy phép thật';
+        var evidenceOkPtw = evidenceStructured(pt.evidenceRef || '')
+          || (evidenceStructured(pt.jsaEvidenceRef || '')
+            && evidenceStructured(pt.crewEvidenceRef || '')
+            && evidenceStructured(pt.equipmentEvidenceRef || ''));
+        if (/da cap|dang thuc hien/.test(norm(pt.status || '')) && (!valid || !evidenceOkPtw || !ptContract)) {
+          repairs.push('PTW ' + (pt.id || '') + ': hạ trạng thái "' + pt.status
+            + '" tự phong về Chưa xác minh khi nạp file (SWMS/bằng chứng/hợp đồng không kiểm chứng được).');
+          pt.status = 'Chưa xác minh — chờ kiểm chứng khi nạp file';
+          pt.swmsApproved = false;
+        }
+        if (pt.simulation !== true) {
+          repairs.push('PTW ' + (pt.id || '') + ': đặt simulation=true khi nạp file (PTW workspace chỉ mô phỏng/ghi nhận).');
+          pt.simulation = true;
+        }
+        var authOk = /^PENDING APPROVAL/.test(String(pt.authorityStatus || ''))
+          && /không phải giấy phép thật/.test(String(pt.authorityStatus || ''));
+        if (!authOk) {
+          repairs.push('PTW ' + (pt.id || '') + ': ghi đè authorityStatus "'
+            + (pt.authorityStatus || '(thiếu)') + '" về PENDING APPROVAL/mô phỏng khi nạp file.');
+          pt.authorityStatus = PTW_AUTHORITY_PENDING;
+        }
       });
+    });
+    /* 7e) EA + kế hoạch công việc (lỗ 1): EA chỉ giữ khi kế hoạch/hợp
+       đồng thật, đúng phạm vi, người cấp đúng thẩm quyền và điều kiện
+       cấp tại thời điểm issuedAt kiểm chứng lại được bằng chính
+       authorizeExecution trên bản sao (tổ đội/giám sát năng lực/thiết
+       bị/CC bằng chứng/SWMS hai khóa/gate G4/nghĩa vụ WORK_START).
+       Suy giảm SAU khi cấp (Stop Work mở, CC đổi trạng thái) không xóa
+       EA lịch sử — các cổng eligibility/Stop Work xử lý hiện trạng.
+       EA ma/thiếu điều kiện bị loại + repair; kế hoạch tự phong trạng
+       thái đã cho phép mà không có EA hợp lệ bị hạ về Đã lên kế hoạch. */
+    var validEaByWp = {}, seenEaId = {};
+    st.executionAuthorizations = st.executionAuthorizations.filter(function (ea) {
+      function dropEa(why) {
+        repairs.push('EA ' + ((ea && ea.id) || '(thiếu mã)') + ': loại khi nạp file — ' + why + '.');
+        return false;
+      }
+      if (!ea || typeof ea !== 'object' || !ea.id) return dropEa('bản ghi EA hỏng/thiếu mã');
+      if (seenEaId[ea.id]) return dropEa('trùng mã EA');
+      seenEaId[ea.id] = true;
+      var wp = (st.workPlans || []).find(function (w) { return w.id === ea.workPlanId; });
+      if (!wp) return dropEa('kế hoạch công việc ' + (ea.workPlanId || '(thiếu)') + ' không tồn tại (EA ma)');
+      if (validEaByWp[wp.id]) return dropEa('kế hoạch ' + wp.id + ' đã có EA hợp lệ khác');
+      if (ea.contractId !== wp.contractId || !contractIds[ea.contractId])
+        return dropEa('hợp đồng EA (' + (ea.contractId || '(thiếu)') + ') không khớp kế hoạch/hợp đồng thật');
+      if (ea.status !== 'Đã cho phép bắt đầu')
+        return dropEa('trạng thái EA "' + (ea.status || '(thiếu)') + '" không phải trạng thái cấp chuẩn');
+      if (ea.gateCode && ea.gateCode !== 'G4') return dropEa('gateCode EA không phải G4');
+      if (ea.scope && wp.scope && ea.scope !== wp.scope)
+        return dropEa('phạm vi EA không khớp phạm vi kế hoạch công việc');
+      if (['A1','A2','A4'].indexOf(ea.issuedBy) < 0)
+        return dropEa('người cấp EA "' + (ea.issuedBy || '(thiếu)') + '" ngoài thẩm quyền A1/A2/A4');
+      var issuedMs = ea.issuedAt ? new Date(ea.issuedAt).getTime() : NaN;
+      if (isNaN(issuedMs) || issuedMs > Date.now() + 5 * 60000)
+        return dropEa('thời điểm cấp EA không hợp lệ/ở tương lai');
+      var cloneSt = clone(st);
+      var cloneWp = cloneSt.workPlans.find(function (w) { return w.id === wp.id; });
+      cloneWp.status = 'Đã lên kế hoạch'; cloneWp.executionAuthorizationId = '';
+      cloneSt.executionAuthorizations = [];
+      cloneSt.currentRole = ea.issuedBy;
+      cloneSt.stopWorks = []; /* Stop Work mở sau khi cấp không xóa EA lịch sử */
+      var cloneContract = cloneSt.contracts.find(function (c) { return c.id === wp.contractId; });
+      if (cloneContract) {
+        if (cloneContract.lifecycleState === 'Đang thi công') cloneContract.lifecycleState = 'Đang huy động';
+        cloneContract.incidentHold = null;
+      }
+      cloneSt.criticalControls.forEach(function (cc) {
+        if (cc.contractId === wp.contractId
+            && evidenceStructured(cc.verificationEvidenceRef || cc.evidenceRef || cc.evidence || ''))
+          cc.status = 'Có hiệu lực'; /* suy giảm sau cấp xử lý ở cổng hiện trạng */
+      });
+      var reval = authorizeExecution(cloneSt, wp.id, { actor: ea.issuedBy, now: ea.issuedAt });
+      if (!reval.ok)
+        return dropEa('điều kiện cấp không kiểm chứng được tại thời điểm cấp: '
+          + (reval.reasons || [reval.error || '']).slice(0, 3).join('; '));
+      validEaByWp[wp.id] = ea;
+      return true;
+    });
+    st.workPlans.forEach(function (wp) {
+      if (!wp || typeof wp !== 'object') return;
+      var ea = validEaByWp[wp.id];
+      if (ea) {
+        if (wp.executionAuthorizationId !== ea.id
+            || !/da cho phep bat dau|dang thuc hien/.test(norm(wp.status || ''))) {
+          repairs.push('Kế hoạch ' + wp.id + ': đồng bộ trạng thái Đã cho phép bắt đầu theo EA hợp lệ ' + ea.id + '.');
+          wp.executionAuthorizationId = ea.id; wp.status = 'Đã cho phép bắt đầu';
+        }
+      } else if (wp.executionAuthorizationId
+          || /da cho phep bat dau|dang thuc hien/.test(norm(wp.status || ''))) {
+        repairs.push('Kế hoạch ' + wp.id + ': hạ trạng thái "' + (wp.status || '')
+          + '" tự phong về Đã lên kế hoạch (không có EA hợp lệ).');
+        wp.executionAuthorizationId = ''; wp.status = 'Đã lên kế hoạch';
+      }
     });
     return { state: st, repairs: repairs };
   }
@@ -4080,6 +4390,9 @@
     assertActor: assertActor, actorRoleOf: actorRoleOf, docEffectiveState: docEffectiveState,
     ACTION_ROLES: ACTION_ROLES, OPS_ROLES: OPS_ROLES, CHECKER_ROLES: CHECKER_ROLES,
     GOVERNANCE_V7: GOVERNANCE_V7, evidenceStructured: evidenceStructured,
+    PTW_AUTHORITY_PENDING: PTW_AUTHORITY_PENDING,
+    obligationGateBlockers: obligationGateBlockers, obligationGateReasons: obligationGateReasons,
+    supervisorCompetence: supervisorCompetence, swmsTwoLockOk: swmsTwoLockOk, swmsApprovedOk: swmsApprovedOk,
     B_ZONE_RESPONSIBILITY: B_ZONE_RESPONSIBILITY, zoneCodeOf: zoneCodeOf, ccZoneGuard: ccZoneGuard,
     EXTERNAL_CONFIRMATION: EXTERNAL_CONFIRMATION, ADMIN_ONLY_CODES: ADMIN_ONLY_CODES,
     checkerRolesFor: checkerRolesFor, externalConfirmationFor: externalConfirmationFor,

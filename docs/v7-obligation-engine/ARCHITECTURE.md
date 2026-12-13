@@ -1,11 +1,11 @@
 # Requirement & Obligation Engine — Kiến trúc (CCC V7, Giai đoạn 1, phần B)
 
-**Trạng thái:** DRAFT, file mới hoàn toàn — chưa merge/deploy, chưa nối vào
-`index.html`/template, không sửa `ws-core.js`/`rules.js`/`ws-views.js` (luồng A).
+**Trạng thái:** Giai đoạn 1, đã nối vào CCC (Daily/360 + cổng nghĩa vụ
+EA/PTW), chưa merge main/deploy, dừng Acceptance Gate.
 **Baseline:** OWNER DECISION V2.0 Direct Contractor Governance (anh Thắng, 13/12/2026);
 gap analysis 13/12/2026 + Phụ lục 01 (59 tài liệu/JGCS) + Phụ lục 02 (36 giả định Mode 2).
 **File:** `apps/contractor-command-center/js/obligation-library.js` (dữ liệu),
-`js/obligation-engine.js` (engine thuần), `tests/test-obligation-engine.js` (74 test).
+`js/obligation-engine.js` (engine thuần), `tests/test-obligation-engine.js` (76 test).
 
 ## 1. Mô hình dữ liệu
 
@@ -61,6 +61,15 @@ SUBMITTED ──verifyTask(approve, người ≠ người nộp)──► VERIFI
 
 - Tách người nộp bằng chứng / người xác minh là rule cứng của engine
   (`SELF_VERIFY_FORBIDDEN`), giữ nguyên nguyên tắc checker không tự kết luận.
+- **Cổng thật (QA vòng 1):** `blockingFor` nối vào `authorizeExecution`
+  (`WORK_START`), `issuePTW`/`reissuePTW` + `addOperational('ptw')`
+  (`PTW_ISSUE`) qua `WsCore.obligationGateReasons`. Chỉ nhiệm vụ **đã sinh**,
+  đúng phạm vi hợp đồng/project (hoặc không gắn phạm vi — fail-closed),
+  `blocking.blocks` chứa hành động, chưa `VERIFIED`, đã tới hạn hoặc không
+  hạn cứng mới chặn kèm danh sách; nhiệm vụ kỳ tương lai chưa tới hạn không
+  chặn oan, workspace chưa sinh nhiệm vụ không bị cổng nghĩa vụ chặn (gate
+  hồ sơ/tổ đội/SWMS/CC vẫn chặn). Evidence nộp phải là mã có cấu trúc như
+  chuẩn P0 (`evidenceStructured`), ref `x` bị chặn khi nộp và khi xác minh.
 - Nhiệm vụ thuộc nghĩa vụ PENDING APPROVAL vẫn sinh + vẫn chặn an toàn, nhưng
   xác minh ghi `verificationAuthority = "PENDING APPROVAL (P…)"` — engine không
   biến thẩm quyền chưa duyệt thành quy định.
@@ -135,9 +144,9 @@ MATERIAL_EXIT, DEMOBILIZATION_CLOSE, STARTUP`.
   chủ trì họp (P16), viết mới 7 tài liệu (P18), buộc rời dự án (P19),
   khen thưởng (P20). P17 (tái ban hành LNG-0250 bắt buộc hợp đồng) là điều
   kiện nền ghi ở metadata tài liệu, không gắn một nghĩa vụ riêng.
-- Engine chưa nối UI/workspace (chờ luồng tích hợp), chưa có phân quyền thật
+- Engine đã nối UI/workspace (Daily/360, cổng EA/PTW) ở Giai đoạn 1; chưa có phân quyền thật
   theo pháp nhân (C-07/C-08 Phụ lục 02), chưa đọc Document Register trực tiếp
   (caller truyền `registerCodes` + phát sự kiện hết hạn).
-- Test: `node tests/test-obligation-engine.js` → **74 PASS / 0 FAIL** (13/12/2026),
+- Test: `node tests/test-obligation-engine.js` → **76 PASS / 0 FAIL** (13/12/2026),
   gồm điều kiện áp dụng, định kỳ, sự kiện, quá hạn/escalation/chặn, không trùng,
   liên kết DR tồn tại trong 127 mục, tách người nộp/xác minh.

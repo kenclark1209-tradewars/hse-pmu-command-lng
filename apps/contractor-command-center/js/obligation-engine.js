@@ -321,9 +321,18 @@
 
   // ---------- Vòng đời bằng chứng → xác minh ----------
   // Tách người thực hiện / người xác minh: verify actor phải khác submit actor.
+  // Bằng chứng phải là mã biên bản có cấu trúc như chuẩn P0
+  // (WsCore.evidenceStructured / Rules.evidenceOk): ref 'x'/chuỗi tự do
+  // không thay bằng chứng (QA Acceptance Gate vòng 1, lỗ 4).
+  function evidenceStructured(v) {
+    var t = String(v == null ? '' : v).trim();
+    return t.length >= 5 && /^[A-Za-z0-9][A-Za-z0-9\-_\/.]*$/.test(t) && /[0-9]/.test(t) && /[-_\/]/.test(t);
+  }
   function submitEvidence(task, evidence, actor, at) {
     if (task.state === 'VERIFIED') return { ok: false, code: 'ALREADY_VERIFIED', reason: 'Nhiệm vụ đã xác minh đạt.' };
     if (!evidence || !evidence.ref) return { ok: false, code: 'EVIDENCE_REQUIRED', reason: 'Thiếu tham chiếu bằng chứng (file/bản ghi).' };
+    if (!evidenceStructured(evidence.ref))
+      return { ok: false, code: 'EVIDENCE_UNSTRUCTURED', reason: 'Mã bằng chứng nghĩa vụ phải có cấu trúc (VD: BB-OBL-001) — ref "' + evidence.ref + '" không thay bằng chứng.' };
     task.state = 'SUBMITTED';
     task.evidence = { ref: evidence.ref, note: evidence.note || '', drCode: evidence.drCode || null, submittedBy: actor, submittedAt: at || iso(Date.now()) };
     task.history.push({ action: 'SUBMIT', actor: actor, at: task.evidence.submittedAt });
@@ -332,6 +341,8 @@
 
   function verifyTask(task, decision, actor, at, note) {
     if (task.state !== 'SUBMITTED') return { ok: false, code: 'NOT_SUBMITTED', reason: 'Chưa có bằng chứng chờ xác minh.' };
+    if (decision === 'approve' && !evidenceStructured(task.evidence && task.evidence.ref))
+      return { ok: false, code: 'EVIDENCE_UNSTRUCTURED', reason: 'Không xác minh đạt khi mã bằng chứng không có cấu trúc — nộp lại mã biên bản (VD: BB-OBL-001).' };
     if (task.evidence && task.evidence.submittedBy === actor) {
       return { ok: false, code: 'SELF_VERIFY_FORBIDDEN', reason: 'Người xác minh phải khác người nộp bằng chứng.' };
     }
@@ -410,6 +421,7 @@
     escalationLevel: escalationLevel,
     isBlockingNow: isBlockingNow,
     blockingFor: blockingFor,
+    evidenceStructured: evidenceStructured,
     submitEvidence: submitEvidence,
     verifyTask: verifyTask,
     reopenTask: reopenTask,

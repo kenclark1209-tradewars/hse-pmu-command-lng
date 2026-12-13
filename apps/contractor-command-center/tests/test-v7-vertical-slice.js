@@ -16,6 +16,7 @@ function loadJs(rel) { eval.call(null, fs.readFileSync(path.join(__dirname, '..'
  'js/obligation-engine.js', 'js/ws-core.js', 'js/v7-command.js', 'js/store.js',
  'js/kpi.js', 'js/rules.js'].forEach(loadJs);
 const W = window.CCC.WsCore, V7 = window.CCC.V7Command, Engine = window.CCC.ObligationEngine;
+const Rules = window.CCC.Rules;
 
 let pass = 0, fail = 0;
 function check(name, cond, detail) {
@@ -156,17 +157,47 @@ check('VS24 người nộp không tự xác minh được',
 check('VS25 người xác minh khác xác minh đạt',
   V7.verifyTaskEvidence(st, task0.id, 'approve', 'A6').ok && task0.state === 'VERIFIED');
 
+/* Cổng nghĩa vụ nối thật (QA vòng 1): nhiệm vụ chặn cổng tới hạn chưa
+   xác minh phải chặn EA/PTW; xác minh đủ (bằng chứng có cấu trúc, người
+   xác minh khác người nộp) mới qua cổng. */
+function verifyBlocking(action) {
+  let n = 0;
+  W.obligationGateBlockers(st, action, 'HD-V7QA', NOW).forEach(t => {
+    if (t.state !== 'SUBMITTED') V7.submitTaskEvidence(st, t.id, 'BB-V7-OBL-001', 'EPC');
+    if (V7.verifyTaskEvidence(st, t.id, 'approve', 'A6').ok) n++;
+  });
+  return n;
+}
+const openTask = st.obligationTasks.find(t => t.state === 'OPEN');
+check('VS49 evidence nghĩa vụ ref không có cấu trúc bị chặn',
+  V7.submitTaskEvidence(st, openTask.id, 'x', 'EPC').ok === false && openTask.state === 'OPEN');
+
 /* 5. EA đạt khi đủ điều kiện phạm vi */
 acceptGate(st, 'HD-V7QA', 'G4');
 const wp = st.workPlans.find(w => w.id === 'WP-V7QA');
 wp.workerIds = ['LD-V7-01', 'LD-V7-02']; wp.supervisorId = 'LD-V7-01';
 wp.equipmentIds = ['TB-V7-01']; wp.criticalControlIds = ['CC-V7-01'];
+const eaOblBlocked = W.authorizeExecution(st, 'WP-V7QA', { now: NOW });
+check('VS47 nghĩa vụ WORK_START tới hạn chưa xác minh chặn EA kèm danh sách',
+  eaOblBlocked.ok === false
+  && (eaOblBlocked.reasons || []).some(r => /Nghĩa vụ chặn cổng WORK_START/.test(r)),
+  JSON.stringify((eaOblBlocked.reasons || []).slice(0, 2)));
+verifyBlocking('WORK_START');
 const ea = W.authorizeExecution(st, 'WP-V7QA', { now: NOW });
 check('VS26 EA phạm vi được cấp khi đủ điều kiện', ea.ok === true,
   JSON.stringify(ea.reasons || ea.error || ''));
 check('VS27 EA không cấp lặp', W.authorizeExecution(st, 'WP-V7QA', { now: NOW }).ok === false);
 
 /* 6. PTW mô phỏng: ghi nhận đúng chuẩn, cờ simulation + PENDING rõ */
+const ptwOblBlocked = W.addOperational(st, 'ptw',
+  { code: 'PTW-V7-BLOCKED', contractId: 'HD-V7QA', title: 'PTW bị nghĩa vụ chặn', zone: 'Khu A',
+    swmsId: 'SWMS-V7-01', evidenceRef: 'PTW-V7-000', status: 'Đang thực hiện',
+    workerIds: ['LD-V7-01', 'LD-V7-02'], equipmentIds: ['TB-V7-01'] }, { now: NOW });
+check('VS48 nghĩa vụ PTW_ISSUE tới hạn chưa xác minh chặn ghi PTW kèm danh sách',
+  ptwOblBlocked.ok === false
+  && (ptwOblBlocked.reasons || []).some(r => /Nghĩa vụ chặn cổng PTW_ISSUE/.test(r)),
+  ptwOblBlocked.error || '');
+verifyBlocking('PTW_ISSUE');
 const ptw = W.addOperational(st, 'ptw',
   { code: 'PTW-V7-01', contractId: 'HD-V7QA', title: 'PTW hàn cắt WP-V7QA', zone: 'Khu A',
     swmsId: 'SWMS-V7-01', evidenceRef: 'PTW-V7-001', status: 'Đang thực hiện',
@@ -176,6 +207,19 @@ check('VS28 PTW mô phỏng ghi nhận được khi đủ SWMS hai khóa + bằn
 const ptwRec = st.ptw.find(p => p.id === 'PTW-V7-01');
 check('VS29 PTW mang simulation:true + PENDING APPROVAL rõ ràng',
   !!ptwRec && ptwRec.simulation === true && /PENDING APPROVAL/.test(ptwRec.authorityStatus || ''));
+
+st.currentRole = 'A4';
+const ptwDirect = Rules.issuePTW(st, 'A4',
+  { id: 'PTW-V7-DIRECT', contractId: 'HD-V7QA', zone: 'Khu A', type: 'Hàn cắt',
+    swmsId: 'SWMS-V7-01', workerIds: ['LD-V7-01', 'LD-V7-02'], supervisorId: 'LD-V7-01',
+    equipmentIds: ['TB-V7-01'], criticalControlIds: ['CC-V7-01'], workPlanId: 'WP-V7QA',
+    jsaEvidenceRef: 'JSA-BB-V7-001', crewEvidenceRef: 'CREW-BB-V7-001',
+    equipmentEvidenceRef: 'EQ-BB-V7-001' }, { now: NOW });
+st.currentRole = 'A1';
+check('VS50 PTW tập trung MÔ PHỎNG gói trực tiếp cấp qua issuePTW (PENDING APPROVAL phân cấp)',
+  ptwDirect.ok === true && ptwDirect.ptw.simulation === true
+  && /PENDING APPROVAL/.test(ptwDirect.ptw.authorityStatus)
+  && /PENDING APPROVAL/.test(ptwDirect.ptw.issuerTier), ptwDirect.reason);
 
 /* 7. Kiểm tra hiện trường → NCR/CAPA */
 check('VS30 inspection hiện trường phát hiện không đạt',

@@ -149,7 +149,12 @@ check('Nhiệm vụ chưa tới hạn không chặn ở chế độ thường',
 // ---------- 7. Vòng đời bằng chứng → xác minh ----------
 const t1 = JSON.parse(JSON.stringify(indW1));
 eq('Nộp bằng chứng thiếu ref bị chặn', Engine.submitEvidence(t1, {}, 'NT-01/HSE').ok, false);
-check('Nộp bằng chứng ok', Engine.submitEvidence(t1, { ref: 'file://induction-w01.pdf', drCode: 'DR-07-01' }, 'NT-01/HSE', NOW).ok);
+eq("Nộp bằng chứng ref 'x' không có cấu trúc bị chặn (chuẩn P0)",
+  Engine.submitEvidence(t1, { ref: 'x' }, 'NT-01/HSE').code, 'EVIDENCE_UNSTRUCTURED');
+check('Xác minh đạt bị chặn khi bằng chứng đã nộp không có cấu trúc',
+  Engine.verifyTask({ state: 'SUBMITTED', evidence: { ref: 'x', submittedBy: 'NT-01/HSE' }, history: [] },
+    'approve', 'A9', NOW).code === 'EVIDENCE_UNSTRUCTURED');
+check('Nộp bằng chứng ok', Engine.submitEvidence(t1, { ref: 'BB-INDUCTION-W01-001', drCode: 'DR-07-01' }, 'NT-01/HSE', NOW).ok);
 eq('Trạng thái SUBMITTED sau nộp', Engine.taskStatus(t1, NOW), 'SUBMITTED');
 eq('Tự xác minh bị cấm (tách người nộp/xác minh)',
   Engine.verifyTask(t1, 'approve', 'NT-01/HSE', NOW).code, 'SELF_VERIFY_FORBIDDEN');

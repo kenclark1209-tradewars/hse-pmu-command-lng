@@ -41,9 +41,35 @@ không tự mặc định thẩm quyền mới, không mặc định A1 ký mọ
   quan hệ hợp đồng của từng người/thiết bị/CC, SWMS đúng phạm vi, bằng chứng
   Critical Control Có hiệu lực. Thiếu bất kỳ điều kiện bắt buộc nào: chặn kèm
   lý do cụ thể (`authorizeExecution`, ws-core.js).
+  - Giám sát trực tiếp phải có **căn cứ năng lực giám sát** (`supervisorCompetence`):
+    chức danh/vai trò giám sát-quản lý tuyến **và** căn cứ bổ nhiệm/năng lực
+    kiểm chứng được (MOB-W-SUP quyết định bổ nhiệm + CV đã đạt, hoặc mã quyết
+    định bổ nhiệm có cấu trúc, hoặc chứng chỉ đào tạo giám sát còn hiệu lực
+    đã xác minh). Đủ compliance lao động phổ thông không thay căn cứ này.
+    Chuẩn năng lực chi tiết theo loại việc/rủi ro + tỉ lệ 1:10: PENDING APPROVAL.
+  - **Cổng nghĩa vụ**: nhiệm vụ nghĩa vụ đã sinh, đúng phạm vi hợp đồng/project,
+    chặn `WORK_START`, đã tới hạn hoặc không hạn cứng mà chưa xác minh thì
+    chặn EA kèm danh sách; tương tự `PTW_ISSUE` chặn `issuePTW` +
+    `addOperational('ptw')`. Workspace chưa sinh nhiệm vụ thì cổng nghĩa vụ
+    không chặn (gate hồ sơ/tổ đội/SWMS/CC vẫn chặn) — không bịa nhiệm vụ tại
+    cổng. Bằng chứng nộp nghĩa vụ phải là mã có cấu trúc như chuẩn P0.
 - **PTW** = kiểm soát **việc cụ thể** theo ca/việc, tập trung một cơ quan cấp
   phép cho mỗi khu vực/giai đoạn. EA không thay PTW, PTW không phê duyệt
   trùng lặp điều kiện phạm vi của EA.
+  - Gói trực tiếp: `issuePTW` (rules.js) là đường cấp PTW tập trung **mô
+    phỏng** phía chủ đầu tư kiêm tổng thầu (vai mô phỏng A1/A2/A4/B-khu vực;
+    nhà thầu/EPC là phía nhận việc, không tự cấp). Bản ghi mang
+    `simulation: true`, `authorityStatus: PENDING APPROVAL…` và
+    `issuerTier: PENDING APPROVAL…` — phân cấp issuer chưa duyệt, không phải
+    giấy phép thật, không mặc định A1 ký mọi thứ như thẩm quyền thật.
+    Điều kiện: SWMS hai khóa, tổ đội + giám sát đủ năng lực, thiết bị, CC Có
+    hiệu lực kèm bằng chứng, mã bằng chứng JSA/tổ đội/thiết bị, cổng nghĩa
+    vụ `PTW_ISSUE`, Stop Work/SIMOPS/ERW/gate như P0.
+  - Mode 2 giữ nguyên: EPC cấp PTW, chủ đầu tư không cấp thay.
+  - Restore/import: `authorityStatus` PTW tự phong (kể cả "CHÍNH THỨC") bị
+    ghi đè về PENDING APPROVAL/mô phỏng; EA ma/thiếu điều kiện thật bị loại
+    kèm repair; SWMS/CC/nghĩa vụ/ủy quyền/cờ xác minh tự phong bị hạ trạng
+    thái (`normalizeWorkspaceState`, ws-core.js).
 - **SWMS hai khóa**: Ban thi công + Ban HSSE (hai khóa khác nhau) cho gói
   quản lý trực tiếp; người lập khác người phê duyệt. Mode 2 giữ EPC phê duyệt.
 - **SIMOPS**: Ban thi công điều phối giao diện; Ban HSSE quản trị điều kiện
@@ -94,11 +120,11 @@ không tự mặc định thẩm quyền mới, không mặc định A1 ký mọ
 
 | Mâu thuẫn cũ | Xử lý |
 |---|---|
-| Rule chỉ EPC cấp PTW, Ban HSSE bị chặn cấp thay (mọi gói) | Mode 2 giữ cho EPC độc lập; gói trực tiếp: PTW tập trung Ban HSSE nhưng phân cấp PENDING APPROVAL, app chỉ mô phỏng/ghi nhận, ghi rõ trên từng bản ghi |
+| Rule chỉ EPC cấp PTW, Ban HSSE bị chặn cấp thay (mọi gói) | Mode 2 giữ cho EPC độc lập; gói trực tiếp: `issuePTW` cấp PTW tập trung **mô phỏng** phía CĐT kiêm tổng thầu, phân cấp PENDING APPROVAL ghi trên từng bản ghi (`issuerTier`), nhà thầu không tự cấp |
 | EPC tự phê duyệt SWMS, CĐT chỉ kiểm tra | Gói trực tiếp: SWMS hai khóa thi công + HSSE, thiếu khóa chặn EA/PTW; Mode 2 giữ nguyên |
 | EA và PTW chồng lấn điều kiện | EA = sẵn sàng phạm vi, PTW = việc cụ thể; G4-3 đạt bằng PTW thật hoặc mã kế hoạch PTW |
 | Checkbox/PTW ID thay bằng chứng G4 | Loại bỏ ở g4JobCheck/issuePTW/reissue/EA + form nhập; bằng chứng mã có cấu trúc + bản ghi thật |
-| Ghi nhận PTW bằng checkbox swmsApproved | swmsApproved chỉ suy ra từ SWMS thật; restore hạ cờ tự phong + ghi repair |
+| Ghi nhận PTW bằng checkbox swmsApproved | swmsApproved chỉ suy ra từ SWMS thật; restore hạ cờ/trạng thái tự phong, ghi đè authorityStatus về PENDING APPROVAL, loại EA ma/thiếu điều kiện + ghi repair |
 | A1 mặc định ký/kết luận mọi thứ | Authority Matrix giữ deny-by-default theo hành động; phân cấp mới PENDING, không tự cấp quyền theo cấp bậc |
 | Scorecard chấm bằng % kiểm chứng của CĐT (assurance) | Tách Scorecard khỏi Operational KPI (mục 6); trọng số/hệ quả PENDING APPROVAL |
 | Định biên suy từ lớp EPC 1:50 | PA1 12 nòng cốt + linh hoạt; 1:50/1:10 chỉ là tham số tham chiếu |
