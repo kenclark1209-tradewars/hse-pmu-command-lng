@@ -1387,15 +1387,22 @@
           { name: 'workPlanId', label: 'Gói việc chưa có EA', type: 'select', full: true,
             options: wpsNoEA.map(function (w) { return { value: w.id, label: w.id + ' — ' + (w.name || '') + ' (' + (w.zone || '') + ')' }; }) },
           { name: 'swmsId', label: 'SWMS thuộc hợp đồng (điều kiện G4-1)', type: 'select', full: true, options: swmsOpts },
-          { name: 'jsaStartConfirmed', label: 'G4-2: JSA/START đã thực hiện với tổ thi công', type: 'checkbox', full: true },
-          { name: 'ptwConfirmed', label: 'G4-3: Kế hoạch PTW do EPC cấp đã xác nhận', type: 'checkbox', full: true },
-          { name: 'crewCertifiedConfirmed', label: 'G4-5: Tổ thi công đã induction + chứng chỉ còn hiệu lực', type: 'checkbox', full: true },
-          { name: 'equipmentConfirmed', label: 'G4-6: Thiết bị đã đăng ký + kiểm định còn hiệu lực', type: 'checkbox', full: true },
+          { name: 'jsaEvidenceRef', label: 'G4-2: Mã bằng chứng JSA/START (VD: JSA-BB-001) *', full: true },
+          { name: 'ptwPlanEvidenceRef', label: 'G4-3: Mã kế hoạch PTW (VD: PTWPLAN-BB-001) *', full: true },
+          { name: 'crewEvidenceRef', label: 'G4-5: Mã bằng chứng tổ đội/chứng chỉ (VD: CREW-BB-001) *', full: true },
+          { name: 'workerIds', label: 'G4-5: Mã lao động tổ đội, cách nhau dấu phẩy *', full: true },
+          { name: 'equipmentEvidenceRef', label: 'G4-6: Mã bằng chứng kiểm tra thiết bị (VD: EQ-BB-001) *', full: true },
+          { name: 'noEquipment', label: 'G4-6: Khai tường minh không dùng thiết bị', type: 'checkbox', full: true },
           { name: 'compensatingMeasureDoc', label: 'Mã văn bản biện pháp bù (chỉ khi khu vực có kiểm soát suy giảm)', full: true }
         ], function (data) {
           var res = callRules('requestExecutionAuthorization', [S(), currentRole(), data.workPlanId, {
-            swmsId: data.swmsId, jsaStartConfirmed: data.jsaStartConfirmed, ptwConfirmed: data.ptwConfirmed,
-            crewCertifiedConfirmed: data.crewCertifiedConfirmed, equipmentConfirmed: data.equipmentConfirmed,
+            swmsId: data.swmsId, jsaEvidenceRef: data.jsaEvidenceRef, ptwPlanEvidenceRef: data.ptwPlanEvidenceRef,
+            crewEvidenceRef: data.crewEvidenceRef, equipmentEvidenceRef: data.equipmentEvidenceRef,
+            workerIds: String(data.workerIds || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean),
+          supervisorId: String(data.supervisorId || '').trim(),
+          equipmentIds: String(data.equipmentIds || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean),
+          criticalControlIds: String(data.criticalControlIds || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean),
+            noEquipment: data.noEquipment === true,
             compensatingMeasureDoc: data.compensatingMeasureDoc,
             compensatingVerifiedBy: data.compensatingMeasureDoc ? currentRole() : null
           }]);
@@ -1463,7 +1470,7 @@
       });
       var expiryDefault = new Date(now().getTime() + 12 * 3600000);
       var expiryLocal = new Date(expiryDefault.getTime() + 7 * 3600000).toISOString().slice(0, 16);
-      openForm('Ghi nhận PTW do EPC cấp — A4 kiểm chứng SIMOPS (Mode 2)', [
+      openForm('Cấp PTW mô phỏng — Mode 2: EPC cấp; gói trực tiếp: PTW tập trung (phân cấp PENDING APPROVAL)', [
         { name: 'id', label: 'Mã PTW (VD: PTW-1050)', required: true },
         { name: 'contractId', label: 'Hợp đồng', type: 'select', full: true,
           options: contracts.map(function (c) { return { value: c.id, label: c.id + ' · ' + (c.zone || '') + ' · ' + effLife(c) }; }) },
@@ -1473,9 +1480,14 @@
         { name: 'shift', label: 'Ca', type: 'select', options: [{ value: 'day', label: 'Ca ngày' }, { value: 'night', label: 'Ca đêm' }] },
         { name: 'swmsId', label: 'SWMS (phải đúng hợp đồng + khu vực, đã duyệt, còn hiệu lực)', type: 'select', full: true, options: swmsOpts },
         { name: 'expiry', label: 'Hết hạn (tối đa 24 giờ)', type: 'datetime-local', value: expiryLocal },
-        { name: 'jsaStartConfirmed', label: 'JSA/START đã thực hiện với tổ thi công', type: 'checkbox', full: true },
-        { name: 'crewCertifiedConfirmed', label: 'Tổ thi công đã induction + chứng chỉ còn hiệu lực', type: 'checkbox', full: true },
-        { name: 'equipmentConfirmed', label: 'Thiết bị đã đăng ký + kiểm định còn hiệu lực', type: 'checkbox', full: true },
+        { name: 'jsaEvidenceRef', label: 'Mã bằng chứng JSA/START (VD: JSA-BB-001) *', full: true },
+        { name: 'crewEvidenceRef', label: 'Mã bằng chứng tổ đội/chứng chỉ (VD: CREW-BB-001) *', full: true },
+        { name: 'workerIds', label: 'Mã lao động tổ đội, cách nhau dấu phẩy *', full: true },
+        { name: 'supervisorId', label: 'Mã giám sát trực tiếp thuộc tổ đội (bắt buộc gói trực tiếp)', full: true },
+        { name: 'equipmentIds', label: 'Mã thiết bị, cách nhau dấu phẩy', full: true },
+        { name: 'criticalControlIds', label: 'Mã Critical Control kèm bằng chứng (bắt buộc gói trực tiếp)', full: true },
+        { name: 'equipmentEvidenceRef', label: 'Mã bằng chứng kiểm tra thiết bị (VD: EQ-BB-001) *', full: true },
+        { name: 'noEquipment', label: 'Khai tường minh không dùng thiết bị', type: 'checkbox', full: true },
         { name: 'compensatingMeasureDoc', label: 'Mã văn bản biện pháp bù (chỉ khi khu vực có kiểm soát suy giảm)', full: true },
         { name: 'simopsSeparationDoc', label: 'Mã văn bản tách biệt SIMOPS (chỉ khi xung đột loại việc)', full: true },
         { name: 'a4Verified', label: 'A4 đã xác nhận tách biệt SIMOPS', type: 'checkbox', full: true }
@@ -1483,8 +1495,9 @@
         var res = callRules('issuePTW', [S(), currentRole(), {
           id: data.id, contractId: data.contractId, zone: data.zone, type: data.type, shift: data.shift,
           swmsId: data.swmsId, expiry: data.expiry ? new Date(data.expiry + ':00+07:00').toISOString() : null,
-          jsaStartConfirmed: data.jsaStartConfirmed, crewCertifiedConfirmed: data.crewCertifiedConfirmed,
-          equipmentConfirmed: data.equipmentConfirmed
+          jsaEvidenceRef: data.jsaEvidenceRef, crewEvidenceRef: data.crewEvidenceRef,
+          equipmentEvidenceRef: data.equipmentEvidenceRef, noEquipment: data.noEquipment === true,
+          workerIds: String(data.workerIds || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean)
         }, {
           compensatingMeasureDoc: data.compensatingMeasureDoc,
           compensatingVerifiedBy: data.compensatingMeasureDoc ? currentRole() : null,
@@ -1926,13 +1939,13 @@
           .map(function (w) { return { value: w.id, label: w.id + ' · ' + (w.zone || '') + (w.approved ? ' · đã duyệt' : ' · CHƯA duyệt') }; });
         openForm('Gỡ Stop Work ' + s.id + ' — xác nhận trước khi chạy 4 bước', [
           { name: 'swmsId', label: 'SWMS cho PTW cấp lại (thuộc ' + (s.contractId || 'hợp đồng') + ', đúng khu vực, đã duyệt)', type: 'select', full: true, options: swmsOpts },
-          { name: 'jsaStartConfirmed', label: 'JSA/START đã thực hiện lại với tổ thi công', type: 'checkbox', full: true },
-          { name: 'lotoConfirmed', label: 'Cô lập năng lượng (LOTO) đã xác nhận', type: 'checkbox', full: true },
+          { name: 'jsaEvidenceRef', label: 'Mã bằng chứng JSA/START thực hiện lại (VD: JSA-BB-001) *', full: true },
+          { name: 'lotoEvidenceRef', label: 'Mã bằng chứng cô lập năng lượng LOTO (VD: LOTO-BB-001) *', full: true },
           { name: 'confirm', label: 'Tôi xác nhận gỡ ' + s.id + ' và cho thực hiện lại theo PTW cấp lại của EPC', type: 'checkbox', full: true }
         ], function (data) {
           if (!data.confirm) return 'Chưa xác nhận gỡ Stop Work — tích ô xác nhận để tiếp tục.';
           var res = callRules('liftStopWorkFlow', [S(), role, s.id, {
-            swmsId: data.swmsId, jsaStartConfirmed: data.jsaStartConfirmed, lotoConfirmed: data.lotoConfirmed
+            swmsId: data.swmsId, jsaEvidenceRef: data.jsaEvidenceRef, lotoEvidenceRef: data.lotoEvidenceRef
           }]);
           if (!res.ok) return 'Bị chặn: ' + (res.reason || 'Không rõ lý do.');
           saveOnly();
@@ -1992,7 +2005,7 @@
               + '<td>' + esc(outLabel(r.sc && r.sc.criticalControlStatus)) + '</td><td>' + esc(outLabel(r.sc && r.sc.operatingEligibility)) + '</td><td>' + esc(outLabel(r.sc && r.sc.contractualStatus)) + '</td>'
               + '<td><a href="#/contractors?c=' + encodeURIComponent(r.c.contractorId) + '">Passport →</a></td></tr>';
           }).join('') + '</tbody></table></div>'
-        + '<p class="progress-note">Xếp hạng theo điểm kỳ (giữ lịch sử sự kiện trong kỳ); cột "Hiện tại" chỉ hiện khi khác điểm kỳ, VD sau khi khôi phục kiểm soát trọng yếu. Trọng số 30/25/15/15/15' + decisionTag('DEMO PARAMETER') + '.</p>'
+        + '<p class="progress-note">Xếp hạng theo điểm kỳ (giữ lịch sử sự kiện trong kỳ); cột "Hiện tại" chỉ hiện khi khác điểm kỳ, VD sau khi khôi phục kiểm soát trọng yếu. Trọng số nhà thầu 30/15/15/15 (Assurance tách Operational KPI)' + decisionTag('DEMO PARAMETER') + '.</p>'
         : empty('Chưa có hợp đồng nào có điểm Performance Rating.'))
       + (withoutScore.length ? '<p class="progress-note">Chưa đủ dữ liệu — Insufficient Data (' + withoutScore.length + ', không sinh điểm giả): ' + withoutScore.slice(0, 12).map(function (r) { return '<a href="#/evaluation?c=' + encodeURIComponent(r.c.id) + '">' + esc(r.c.id) + '</a>'; }).join(', ') + (withoutScore.length > 12 ? '…' : '') + '</p>' : '');
     var trends = null;
@@ -2115,7 +2128,7 @@
       + (sc ? '<div class="grid g5">'
         + outCard('1 · Performance Rating (kỳ)', periodTxt,
             'Hiện tại: <b>' + esc(currentTxt) + '</b>. Khôi phục kiểm soát chỉ đổi điểm hiện tại, không xóa dấu vết kỳ.',
-            'Trọng số 30/25/15/15/15' + decisionTag('DEMO PARAMETER') + ' · hạng A ≥90, B ≥75, C ≥60, D &lt;60.')
+            'Trọng số nhà thầu 30/15/15/15 (Assurance tách Operational KPI)' + decisionTag('DEMO PARAMETER') + ' · hạng A ≥90, B ≥75, C ≥60, D &lt;60.')
         + outCard('2 · Critical Control Status', outLabel(sc.criticalControlStatus),
             esc('Có hiệu lực ' + (sc.criticalControlStatus.effective || 0) + ' · suy giảm ' + (sc.criticalControlStatus.degraded || 0)
               + ' · mất hiệu lực ' + ((sc.criticalControlStatus.ineffective || []).join(', ') || '0')

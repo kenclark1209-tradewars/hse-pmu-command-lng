@@ -46,6 +46,23 @@ function freshContract(code) {
   W.addContract(st, { code: 'HD-' + code, contractorId: 'NT-' + code, mode: 'Mode 2', zone: 'Z1' });
   return st;
 }
+/* V7 P0-A: fixture đủ thật gồm tổ đội/giám sát/thiết bị/CC bằng chứng. */
+function makeCrewReady(st, cid, code) {
+  W.addOperational(st, 'workers', { code: 'LD-CREW-' + code, contractId: cid, name: 'Giám sát ' + code,
+    role: 'Giám sát thi công', zone: 'Z1', inductionDate: '2026-12-01', inductionCompleted: true,
+    insuranceCovered: true, healthExpiry: '2028-12-31', certExpiry: '2028-12-31' });
+  st.requirements.filter(r => r.subjectType === 'worker' && r.subjectId === 'LD-CREW-' + code)
+    .forEach(r => acceptReq(st, r));
+  W.addOperational(st, 'equipment', { code: 'TB-CREW-' + code, contractId: cid, name: 'Thiết bị ' + code,
+    type: 'Máy đào', zone: 'Z1', inspectionExpiry: '2028-12-31', evidenceRef: 'KD-' + code + '-001' });
+  st.requirements.filter(r => r.subjectType === 'equipment' && r.subjectId === 'TB-CREW-' + code)
+    .forEach(r => acceptReq(st, r));
+  W.addOperational(st, 'criticalControls', { code: 'CC-CREW-' + code, contractId: cid,
+    name: 'CC ' + code, zone: 'Z1', status: 'Có hiệu lực', verificationEvidenceRef: 'CC-BB-' + code + '-001' });
+  return { workerIds: ['LD-CREW-' + code], equipmentIds: ['TB-CREW-' + code],
+    criticalControlIds: ['CC-CREW-' + code], supervisorId: 'LD-CREW-' + code,
+    scope: 'Phạm vi việc ' + code + ' khu Z1', zone: 'Z1' };
+}
 function readyContract(code) {
   const st = freshContract(code);
   W.gateEvaluation(st, 'HD-' + code, 'G4').blockers
@@ -53,7 +70,8 @@ function readyContract(code) {
   W.confirmReadiness(st, 'HD-' + code, { actor: 'A2' });
   W.addOperational(st, 'swms', { code: 'SWMS-' + code, contractId: 'HD-' + code,
     title: 'SWMS', status: 'Đã phê duyệt', zone: 'Z1' });
-  W.createWorkPlan(st, { code: 'WP-' + code, contractId: 'HD-' + code, name: 'Việc', zone: 'Z1' });
+  W.createWorkPlan(st, Object.assign({ code: 'WP-' + code, contractId: 'HD-' + code, name: 'Việc' },
+    makeCrewReady(st, 'HD-' + code, code)));
   return st;
 }
 
@@ -72,7 +90,9 @@ function readyContract(code) {
     check('Vai thường khai actor A1 = spoof bị chặn',
       W.confirmReadiness(st, 'HD-G1', { actor: 'A1' }).code === 'ACTOR_SPOOF');
     st.currentRole = 'A2';
-    const wp2 = W.createWorkPlan(st, { code: 'WP-G1B', contractId: 'HD-G1', name: 'Việc 2', zone: 'Z1' });
+    const wp2 = W.createWorkPlan(st, { code: 'WP-G1B', contractId: 'HD-G1', name: 'Việc 2', zone: 'Z1',
+      scope: 'Phạm vi việc 2 khu Z1', workerIds: ['LD-CREW-G1'], equipmentIds: ['TB-CREW-G1'],
+      criticalControlIds: ['CC-CREW-G1'], supervisorId: 'LD-CREW-G1' });
     check('Thiếu actor không mặc định: A2 authorize được bằng vai hiện tại',
       W.authorizeExecution(st, wp2.workPlan.id, {}).ok === true);
     check('Authorize lặp bị chặn',
@@ -313,7 +333,7 @@ function readyContract(code) {
     const auth = W.authorizeExecution(st, 'WP-S1', { actor: 'A2' });
     check('Simultaneous blockers hiển thị đầy đủ, không chỉ blocker đầu tiên',
       elig.blockers.length >= 3 && auth.ok === false && auth.reasons.length >= 3,
-      elig.blockers.join(' | '));
+      elig.blockers.join(' | ') + ' || auth: ' + JSON.stringify(auth.reasons || auth.error));
   }
 
   const pass = results.filter(r => r.pass).length;

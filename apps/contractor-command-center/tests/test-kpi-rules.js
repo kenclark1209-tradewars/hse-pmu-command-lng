@@ -64,21 +64,21 @@ function fresh() { return Seed.baseSeed(); }
 (function () {
   const s = fresh();
   const sc = KPI.scorecard(s, 'HĐ-EPC-02-2026', NOW);
-  check('c', 'EPC-02 Performance Rating = 62,5', sc.performanceRating.score === 62.5, 'score=' + sc.performanceRating.score);
-  check('c', 'EPC-02 hạng C', sc.performanceRating.grade === 'C', 'grade=' + sc.performanceRating.grade);
+  check('c', 'EPC-02 Performance Rating = 50 (Phase 1.1: bỏ Assurance 25% khỏi điểm nhà thầu)', sc.performanceRating.score === 50, 'score=' + sc.performanceRating.score);
+  check('c', 'EPC-02 hạng D (Phase 1.1 A4)', sc.performanceRating.grade === 'D', 'grade=' + sc.performanceRating.grade);
   const g = sc.performanceRating.groups;
-  check('c', 'Nhóm CC 0 / Assurance 100 / CoW 75 / NCR-CAPA 75 / Competency 100',
-    g.cc.bandScore === 0 && g.assurance.bandScore === 100 && g.cow.bandScore === 75 && g.ncrcapa.bandScore === 75 && g.competency.bandScore === 100,
-    JSON.stringify({ cc: g.cc.bandScore, assurance: g.assurance.bandScore, cow: g.cow.bandScore, ncrcapa: g.ncrcapa.bandScore, competency: g.competency.bandScore }));
+  check('c', 'Nhóm nhà thầu CC 0 / CoW 75 / NCR-CAPA 75 / Competency 100; Assurance tách Operational KPI',
+    g.cc.bandScore === 0 && !g.assurance && sc.operationalKpi.assurance.bandScore === 100 && g.cow.bandScore === 75 && g.ncrcapa.bandScore === 75 && g.competency.bandScore === 100,
+    JSON.stringify({ cc: g.cc.bandScore, assurance: sc.operationalKpi.assurance.bandScore, cow: g.cow.bandScore, ncrcapa: g.ncrcapa.bandScore, competency: g.competency.bandScore }));
   check('c', 'CoW tính theo thời gian thực: 21/25 = 84% (vẫn band B)', g.cow.numerator === 21 && g.cow.denominator === 25 && g.cow.pct === 84, g.cow.numerator + '/' + g.cow.denominator + ' = ' + g.cow.pct + '%');
-  check('c', 'Assurance 23/25 = 92% band A; Competency 49/52 ≈ 94,23% band A',
-    g.assurance.numerator === 23 && g.assurance.denominator === 25 && g.competency.numerator === 49 && g.competency.denominator === 52, '');
+  check('c', 'Operational KPI Assurance 23/25 = 92% band A; Competency 49/52 ≈ 94,23% band A',
+    sc.operationalKpi.assurance.numerator === 23 && sc.operationalKpi.assurance.denominator === 25 && g.competency.numerator === 49 && g.competency.denominator === 52, '');
   check('c', '4 đầu ra độc lập đều có mặt', !!sc.performanceRating && !!sc.criticalControlStatus && !!sc.operatingEligibility && !!sc.contractualStatus, '');
   check('c', 'CC Status: 01 mất hiệu lực (CC-07) / 04 hiệu lực / 00 suy giảm',
     eq(sc.criticalControlStatus.ineffective, ['CC-07']) && sc.criticalControlStatus.effective === 4 && sc.criticalControlStatus.degraded === 0, JSON.stringify(sc.criticalControlStatus));
   check('c', 'Eligibility: Tạm dừng có điều kiện (điện tạm Z2)', sc.operatingEligibility.status === 'Tạm dừng có điều kiện' && /Z2/.test(sc.operatingEligibility.scope || ''), sc.operatingEligibility.status + ' / ' + sc.operatingEligibility.scope);
   check('c', 'Contractual: Bình thường + yêu cầu HSEIP (không tự đình chỉ dù CC mất hiệu lực)',
-    sc.contractualStatus.status === 'Bình thường' && sc.contractualStatus.hseipRequired === true, JSON.stringify(sc.contractualStatus));
+    sc.contractualStatus.status === 'Bình thường' && sc.contractualStatus.hseipRequired === false && sc.contractualStatus.hseipProposed === true, JSON.stringify(sc.contractualStatus));
   check('c', 'TRIR 0,34 / LTIR 0,17 / 1.176.471 giờ (hiển thị riêng, không chấm hạng)',
     sc.trir === 0.34 && sc.ltir === 0.17 && sc.hours === 1176471, 'trir=' + sc.trir + ' ltir=' + sc.ltir + ' hours=' + sc.hours);
   // N/A: hợp đồng mỏng dữ liệu không được cho 100đ, không công bố hạng khi ≥2 nhóm N/A.
@@ -111,7 +111,7 @@ function fresh() { return Seed.baseSeed(); }
   const r = Rules.restoreCriticalControl(s, 'CC-07', { verifiedBy: 'A1', evidence: 'CVR-CC-07-RESTORE-2026-12-11', now: NOW });
   check('d', 'Khôi phục CC-07 thành công (có người xác minh + bằng chứng)', r.ok === true && r.changed === true, r.reason);
   // HSE-001: không hard-code swmsApproved — chọn SWMS thật + xác nhận JSA/START + LOTO.
-  const flow = Rules.liftStopWorkFlow(s, 'A1', 'SW-014', { now: NOW, swmsId: 'SWMS-EPC02-118', jsaStartConfirmed: true, lotoConfirmed: true });
+  const flow = Rules.liftStopWorkFlow(s, 'A1', 'SW-014', { now: NOW, swmsId: 'SWMS-EPC02-118', jsaEvidenceRef: 'JSA-BB-200', lotoEvidenceRef: 'LOTO-BB-200' });
   check('d', 'A1 gỡ SW-014 qua đủ 4 bước sau xác minh', flow.ok === true && flow.steps.length === 4 && flow.steps.every(x => x.ok), JSON.stringify(flow.steps.map(x => x.step + ':' + x.ok)));
   const sw = s.stopWorks.find(x => x.id === 'SW-014');
   check('d', 'SW-014 trạng thái Đã gỡ, có PTW cấp lại, đã cho thực hiện lại',
@@ -139,8 +139,8 @@ function fresh() { return Seed.baseSeed(); }
   // HSE-005: EA còn cần đủ 7 điều kiện G4 — khôi phục CC-07 + gỡ SW-014 trước,
   // rồi xin EA kèm SWMS thật + xác nhận JSA/PTW/tổ thi công/thiết bị.
   Rules.restoreCriticalControl(s4, 'CC-07', { verifiedBy: 'A1', evidence: 'CVR-CC-07-2026-12-11', now: NOW });
-  Rules.liftStopWorkFlow(s4, 'A1', 'SW-014', { now: NOW, swmsId: 'SWMS-EPC02-118', jsaStartConfirmed: true, lotoConfirmed: true });
-  const eaOk = Rules.requestExecutionAuthorization(s4, 'A1', 'WP-TEST-02', { now: NOW, swmsId: 'SWMS-EPC02-118', jsaStartConfirmed: true, ptwConfirmed: true, crewCertifiedConfirmed: true, equipmentConfirmed: true });
+  Rules.liftStopWorkFlow(s4, 'A1', 'SW-014', { now: NOW, swmsId: 'SWMS-EPC02-118', jsaEvidenceRef: 'JSA-BB-200', lotoEvidenceRef: 'LOTO-BB-200' });
+  const eaOk = Rules.requestExecutionAuthorization(s4, 'A1', 'WP-TEST-02', { now: NOW, swmsId: 'SWMS-EPC02-118', jsaEvidenceRef: 'JSA-BB-300', ptwPlanEvidenceRef: 'PTWPLAN-BB-300', crewEvidenceRef: 'CREW-BB-300', equipmentEvidenceRef: 'EQ-BB-300', noEquipment: true, workerIds: s4.workers.filter(w => w.contractId === 'HĐ-EPC-02-2026').map(w => w.id) });
   check('d', 'G3 Đạt có điều kiện: A1 cấp ExecutionAuthorization được', eaOk.ok === true, eaOk.reason);
 })();
 
@@ -168,7 +168,7 @@ function fresh() { return Seed.baseSeed(); }
   const dnu31 = Rules.classifyDoNotUse(s, 'NTP-31', NOW);
   const dnu02 = Rules.classifyDoNotUse(s, 'EPC-02', NOW);
   check('e', 'NTP-31: Do Not Use CHÍNH THỨC (đã có quyết định trong hồ sơ)', dnu31.stage === 'formal', dnu31.stage);
-  check('e', 'EPC-02: không Do Not Use dù CC mất hiệu lực + hạng C', dnu02.stage === 'none', dnu02.stage + ' | ' + dnu02.note);
+  check('e', 'EPC-02: không Do Not Use dù CC mất hiệu lực + hạng D (không chế tài tự động)', dnu02.stage === 'proposed-restriction', dnu02.stage + ' | ' + dnu02.note);
   const decideBlocked = Rules.decideDoNotUse(s, 'A1', 'EPC-02', 'approve', {});
   check('e', 'A1 KHÔNG được quyết Do Not Use (chỉ cấp có thẩm quyền hợp đồng/GĐDA)', decideBlocked.ok === false, 'code=' + decideBlocked.code);
   // HSE-007/QA-006: quyết cần đề xuất đang chờ + ý kiến A1 + căn cứ văn bản.
@@ -265,7 +265,7 @@ const Clock = window.CCC.Clock;
   // HSE-001/004: EPC cấp PTW (A4/A1 không ký thay), SWMS phải đúng hợp đồng/khu vực,
   // đủ xác nhận G4 (JSA/START, tổ thi công, thiết bị).
   const okSwms = s.swms.find(w => w.approved && w.contractId === 'HĐ-EPC-05-2026');
-  const CONF = { jsaStartConfirmed: true, crewCertifiedConfirmed: true, equipmentConfirmed: true };
+  const CONF = { jsaEvidenceRef: 'JSA-BB-100', crewEvidenceRef: 'CREW-BB-100', equipmentEvidenceRef: 'EQ-BB-100', noEquipment: true, workerIds: s.workers.filter(w => w.contractId === 'HĐ-EPC-05-2026').map(w => w.id) }; /* V7 P0-B: bằng chứng thật thay checkbox */
   check('T-03', 'PTW trùng mã bị chặn DUPLICATE', Rules.issuePTW(s, 'EPC', { id: 'PTW-1042', contractId: 'HĐ-EPC-05-2026', zone: 'Z5', swmsId: okSwms.id, ...CONF }).code === 'DUPLICATE', '');
   check('T-03', 'SWMS không tồn tại bị chặn', Rules.issuePTW(s, 'EPC', { id: 'PTW-T03A', contractId: 'HĐ-EPC-05-2026', zone: 'Z5', swmsId: 'SWMS-KHONG-CO', ...CONF }).code === 'SWMS_NOT_FOUND', '');
   const pend = s.swms.find(w => !w.approved);
@@ -281,17 +281,17 @@ const Clock = window.CCC.Clock;
   const s = fresh();
   s.stopWorks.push({ id: 'SW-TEST-02', contractor: 'EPC-02', contractId: 'HĐ-EPC-02-2026', zone: 'Z2', status: 'Đang dừng', reason: 'Lệnh dừng thử nghiệm thứ hai cùng khu vực', relatedCriticalControlId: 'CC-07', relatedNcrId: 'NCR-118' });
   Rules.restoreCriticalControl(s, 'CC-07', { verifiedBy: 'A1', evidence: 'CVR-T04' });
-  const r = Rules.liftStopWorkFlow(s, 'A1', 'SW-014', { swmsId: 'SWMS-EPC02-118', jsaStartConfirmed: true, lotoConfirmed: true });
+  const r = Rules.liftStopWorkFlow(s, 'A1', 'SW-014', { swmsId: 'SWMS-EPC02-118', jsaEvidenceRef: 'JSA-BB-200', lotoEvidenceRef: 'LOTO-BB-200' });
   check('T-04', 'Còn SW-TEST-02 cùng Z2 → gỡ SW-014 bị chặn OTHER_STOPWORK_ACTIVE', r.ok === false && r.code === 'OTHER_STOPWORK_ACTIVE', JSON.stringify(r).slice(0, 160));
   check('T-04', 'SW-014 vẫn Đang dừng sau lần thử bị chặn', s.stopWorks.find(x => x.id === 'SW-014').status === 'Đang dừng', '');
 })();
 // T-05 Nút gỡ Stop Work: status đổi thật + audit; chặn thì không ghi log gỡ.
 (function () {
   const s = fresh();
-  const blocked = Rules.liftStopWorkFlow(s, 'A1', 'SW-014', { swmsId: 'SWMS-EPC02-118', jsaStartConfirmed: true, lotoConfirmed: true });
+  const blocked = Rules.liftStopWorkFlow(s, 'A1', 'SW-014', { swmsId: 'SWMS-EPC02-118', jsaEvidenceRef: 'JSA-BB-200', lotoEvidenceRef: 'LOTO-BB-200' });
   check('T-05', 'Chưa khôi phục CC-07 → gỡ bị chặn, SW-014 vẫn Đang dừng', blocked.ok === false && s.stopWorks.find(x => x.id === 'SW-014').status === 'Đang dừng', blocked.code);
   Rules.restoreCriticalControl(s, 'CC-07', { verifiedBy: 'A1', evidence: 'CVR-T05' });
-  const ok = Rules.liftStopWorkFlow(s, 'A1', 'SW-014', { swmsId: 'SWMS-EPC02-118', jsaStartConfirmed: true, lotoConfirmed: true });
+  const ok = Rules.liftStopWorkFlow(s, 'A1', 'SW-014', { swmsId: 'SWMS-EPC02-118', jsaEvidenceRef: 'JSA-BB-200', lotoEvidenceRef: 'LOTO-BB-200' });
   const sw = s.stopWorks.find(x => x.id === 'SW-014');
   check('T-05', 'Đủ điều kiện → SW-014 Đã gỡ + PTW cấp lại', ok.ok === true && sw.status === 'Đã gỡ' && !!sw.reissuedPtwId, sw.reissuedPtwId);
   const newEntries = s.auditLog.filter(e => e.machineTs);
@@ -353,7 +353,7 @@ const Clock = window.CCC.Clock;
 (function () {
   const s = fresh();
   const okSwms = s.swms.find(w => w.approved && w.contractId === 'HĐ-EPC-05-2026');
-  const CONF = { jsaStartConfirmed: true, crewCertifiedConfirmed: true, equipmentConfirmed: true };
+  const CONF = { jsaEvidenceRef: 'JSA-BB-100', crewEvidenceRef: 'CREW-BB-100', equipmentEvidenceRef: 'EQ-BB-100', noEquipment: true, workerIds: s.workers.filter(w => w.contractId === 'HĐ-EPC-05-2026').map(w => w.id) }; /* V7 P0-B: bằng chứng thật thay checkbox */
   const a = Rules.issuePTW(s, 'EPC', { id: 'PTW-T12', contractId: 'HĐ-EPC-05-2026', zone: 'Z5', swmsId: okSwms.id, ...CONF });
   const b = Rules.issuePTW(s, 'EPC', { id: 'PTW-T12', contractId: 'HĐ-EPC-05-2026', zone: 'Z5', swmsId: okSwms.id, ...CONF });
   check('T-12', 'Cấp PTW hai lần cùng mã → lần 2 DUPLICATE, chỉ 1 bản ghi', a.ok && !b.ok && s.ptw.filter(p => p.id === 'PTW-T12').length === 1, '');
@@ -389,13 +389,13 @@ const Clock = window.CCC.Clock;
   const g3 = s.gates.find(g => g.contractId === 'HĐ-EPC-02-2026' && g.gateCode === 'G3');
   g3.validUntil = '2026-12-01';
   Rules.restoreCriticalControl(s, 'CC-07', { verifiedBy: 'A1', evidence: 'CVR-T16' });
-  const r = Rules.liftStopWorkFlow(s, 'A1', 'SW-014', { swmsId: 'SWMS-EPC02-118', jsaStartConfirmed: true, lotoConfirmed: true });
+  const r = Rules.liftStopWorkFlow(s, 'A1', 'SW-014', { swmsId: 'SWMS-EPC02-118', jsaEvidenceRef: 'JSA-BB-200', lotoEvidenceRef: 'LOTO-BB-200' });
   check('T-16', 'G3 hết hạn (validUntil 01/12) chặn gỡ/cấp lại PTW', r.ok === false && /G3/.test(r.reason || ''), JSON.stringify(r).slice(0, 160));
   const s2 = fresh();
   const g4 = s2.gates.find(g => g.contractId === 'HĐ-EPC-02-2026' && g.gateCode === 'G4');
   g4.status = 'Chưa đạt';
   Rules.restoreCriticalControl(s2, 'CC-07', { verifiedBy: 'A1', evidence: 'CVR-T16' });
-  const r2 = Rules.liftStopWorkFlow(s2, 'A1', 'SW-014', { swmsId: 'SWMS-EPC02-118', jsaStartConfirmed: true, lotoConfirmed: true });
+  const r2 = Rules.liftStopWorkFlow(s2, 'A1', 'SW-014', { swmsId: 'SWMS-EPC02-118', jsaEvidenceRef: 'JSA-BB-200', lotoEvidenceRef: 'LOTO-BB-200' });
   check('T-16', 'G4 Chưa đạt chặn gỡ/cấp lại PTW', r2.ok === false && /G4/.test(r2.reason || ''), JSON.stringify(r2).slice(0, 160));
 })();
 // T-17 SIMOPS xung đột được gắn cờ.
@@ -413,7 +413,7 @@ const Clock = window.CCC.Clock;
   const cons = s.contracts.filter(c => c.contractorId === 'NTP-02' || c.contractor === 'NTP-02');
   check('T-18', 'NTP-02 có 2 hợp đồng', cons.length === 2, cons.map(c => c.id).join(','));
   const scores = cons.map(c => KPI.scorecard(s, c.id).performanceRating.score);
-  check('T-18', 'Scorecard tính riêng từng hợp đồng (không gộp pháp nhân)', scores[0] === 78.75 && scores[1] !== 78.75, scores.join('/'));
+  check('T-18', 'Scorecard tính riêng từng hợp đồng (không gộp pháp nhân)', scores[0] === 80 && scores[1] !== 80, scores.join('/'));
 })();
 // T-19 Đóng NCR không bằng chứng / CAPA chưa xác minh bị chặn; đủ luồng thì đóng được.
 (function () {
@@ -463,7 +463,7 @@ const Clock = window.CCC.Clock;
 
 // ---------- (R) Hồi quy vòng sửa sau review 3 vai (HSE/QA/UX) ----------
 (function () {
-  const CONF = { jsaStartConfirmed: true, crewCertifiedConfirmed: true, equipmentConfirmed: true };
+  const CONF = { jsaEvidenceRef: 'JSA-BB-100', crewEvidenceRef: 'CREW-BB-100', equipmentEvidenceRef: 'EQ-BB-100', noEquipment: true, workerIds: fresh().workers.filter(w => w.contractId === 'HĐ-EPC-05-2026').map(w => w.id) }; /* V7 P0-B: bằng chứng thật thay checkbox */
   const clone = o => JSON.parse(JSON.stringify(o));
 
   // HSE-001: A4/A1 không cấp PTW thay EPC; EPC cấp được; reissue ghi EPC cấp.
@@ -534,7 +534,7 @@ const Clock = window.CCC.Clock;
     const swmsE2 = s3.swms.find(w => w.approved && w.contractId === 'HĐ-EPC-02-2026');
     const simBlock = Rules.issuePTW(s3, 'EPC', { id: 'PTW-R13', contractId: 'HĐ-EPC-02-2026', zone: 'Z2', type: 'Hàn cắt', swmsId: swmsE2.id, ...CONF });
     check('R', 'HSE-004 xung đột SIMOPS chặn TRƯỚC khi cấp', simBlock.code === 'SIMOPS_CONFLICT', simBlock.reason);
-    const simOk = Rules.issuePTW(s3, 'EPC', { id: 'PTW-R13', contractId: 'HĐ-EPC-02-2026', zone: 'Z2', type: 'Hàn cắt', swmsId: swmsE2.id, ...CONF },
+    const simOk = Rules.issuePTW(s3, 'EPC', { id: 'PTW-R13', contractId: 'HĐ-EPC-02-2026', zone: 'Z2', type: 'Hàn cắt', swmsId: swmsE2.id, ...CONF, workerIds: s3.workers.filter(w => w.contractId === 'HĐ-EPC-02-2026').map(w => w.id) },
       { simopsSeparationDoc: 'SIMOPS-SEP-001', a4VerifiedBy: 'A4' });
     check('R', 'HSE-004 SIMOPS có văn bản tách biệt + A4 xác nhận thì cấp được', simOk.ok === true, simOk.reason);
   }
@@ -602,8 +602,8 @@ const Clock = window.CCC.Clock;
     check('R', 'HSE-008 TRIR kèm kỳ/số ca/chất lượng dữ liệu', !!sc.dataQuality && sc.dataQuality.recordableCases > 0 && !!sc.dataQuality.period, JSON.stringify(sc.dataQuality));
     Rules.restoreCriticalControl(s, 'CC-07', { verifiedBy: 'A1', evidence: 'CVR-CC-07-2026-12-11', now: NOW });
     const sc2 = KPI.scorecard(s, 'HĐ-EPC-02-2026', NOW);
-    check('R', 'HSE-008 điểm kỳ giữ 62,5, hiện tại 92,5 sau khôi phục CC',
-      sc2.performanceRating.score === 62.5 && sc2.performanceRating.currentScore === 92.5,
+    check('R', 'HSE-008 điểm kỳ giữ 50, hiện tại 90 sau khôi phục CC (Phase 1.1 A4)',
+      sc2.performanceRating.score === 50 && sc2.performanceRating.currentScore === 90,
       sc2.performanceRating.score + '/' + sc2.performanceRating.currentScore);
     const s3 = fresh();
     s3.criticalControls.forEach(c => { if (c.contractId === 'HĐ-EPC-02-2026') c.status = 'Chưa xác minh'; });
@@ -674,7 +674,7 @@ const Clock = window.CCC.Clock;
     const s = fresh();
     Rules.restoreCriticalControl(s, 'CC-07', { verifiedBy: 'A1', evidence: 'CVR-CC-07-2026-12-11', now: NOW });
     s.stopWorks.push({ id: 'SW-R99', contractor: 'NTP-01', contractId: 'HĐ-NTP-01-2026', zone: 'Z2', reason: 'Kiểm thử', issuedBy: 'B1', status: 'Đang dừng', linkedCriticalControlIds: [], steps: [], resumed: false });
-    const r = Rules.liftStopWorkFlow(s, 'A1', 'SW-014', { swmsId: 'SWMS-EPC02-118', jsaStartConfirmed: true, lotoConfirmed: true, now: NOW });
+    const r = Rules.liftStopWorkFlow(s, 'A1', 'SW-014', { swmsId: 'SWMS-EPC02-118', jsaEvidenceRef: 'JSA-BB-200', lotoEvidenceRef: 'LOTO-BB-200', now: NOW });
     check('R', 'QA-005 Stop Work khác hợp đồng cùng Z2 chặn gỡ SW-014', r.ok === false && r.code === 'OTHER_STOPWORK_ACTIVE', r.reason);
   }
   // QA-009: import validation.
@@ -708,7 +708,7 @@ const Clock = window.CCC.Clock;
       Rules.returnToSafeState(s2, s2.stopWorks[0].id, { actor: 'A1' }).ok === false, '');
     const s3 = fresh();
     Rules.restoreCriticalControl(s3, 'CC-07', { verifiedBy: 'A1', evidence: 'CVR-CC-07-2026-12-11', now: NOW });
-    const liftOpts = { swmsId: 'SWMS-EPC02-118', jsaStartConfirmed: true, lotoConfirmed: true, now: NOW };
+    const liftOpts = { swmsId: 'SWMS-EPC02-118', jsaEvidenceRef: 'JSA-BB-200', lotoEvidenceRef: 'LOTO-BB-200', now: NOW };
     const flow = Rules.liftStopWorkFlow(s3, 'A1', 'SW-014', liftOpts);
     const ptwCount = s3.ptw.length;
     const re2 = Rules.reissuePTW(s3, 'A1', 'SW-014', liftOpts);
