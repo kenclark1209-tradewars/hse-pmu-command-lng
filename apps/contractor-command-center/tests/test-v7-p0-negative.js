@@ -32,7 +32,8 @@ function acceptReq(st, req) {
 function readyState(mode) {
   const st = W.emptyWorkspace();
   W.addContractor(st, { code: 'NT-V7', name: 'NT V7', taxCode: 'TAX-V7' });
-  W.addContract(st, { code: 'HD-V7', contractorId: 'NT-V7', mode: mode || 'Mode 2', zone: 'Z1', scope: 'Thi công móng Z1' });
+  W.addContract(st, { code: 'HD-V7', contractorId: 'NT-V7', mode: mode || 'Mode 2', zone: 'Z1', scope: 'Thi công móng Z1',
+    awardedDate: '2026-11-01', startDate: '2026-12-01', mobilizationDate: '2026-12-01' });
   W.addContract(st, { code: 'HD-V7B', contractorId: 'NT-V7', mode: 'Mode 2', zone: 'Z9', scope: 'Việc khác' });
   W.gateEvaluation(st, 'HD-V7', 'G4').blockers.forEach(b => acceptReq(st, st.requirements.find(r => r.id === b.requirementId)));
   W.evaluatePrequalification(st, 'HD-V7', 'Đạt', { actor: 'A6', score: 85, validUntil: '2028-12-31' });
@@ -57,15 +58,57 @@ function readyState(mode) {
 }
 function workPlan(st, over) {
   const data = Object.assign({ code: 'WP-V7', contractId: 'HD-V7', name: 'Đào móng', scope: 'Đào móng Z1 theo SWMS-V7',
+    plannedStartDate: '2026-12-13', plannedEndDate: '2026-12-20',
     zone: 'Z1', workerIds: ['LD-V7'], equipmentIds: ['TB-V7'], criticalControlIds: ['CC-V7'], supervisorId: 'LD-V7' }, over || {});
   const r = W.createWorkPlan(st, data);
   return r.workPlan || data;
+}
+/* Phase 1.1: ca dương phải đủ nghĩa vụ thật — nộp bằng chứng liên kết bản
+   ghi thật (hồ sơ DR Đạt/SWMS/CC) bởi vai thực hiện, xác minh bởi vai
+   xác minh của từng nghĩa vụ. Không dùng mã bằng chứng bịa. */
+function evidenceRecordFor(st, task) {
+  const doc = (st.documents || []).find(d => (task.drLinks || []).includes(d.catalogueCode)
+    && d.contractId === task.contractId && /Đạt/.test(d.status) && !/Không/.test(d.status)
+    && (!d.subjectId || ['contract','project'].includes(task.subjectType)
+      || d.subjectId === task.subjectId));
+  if (doc) return doc.id;
+  const rec = (st.swms || []).find(x => x.contractId === task.contractId)
+    || (st.criticalControls || []).find(x => x.contractId === task.contractId)
+    || (st.inspections || []).find(x => x.contractId === task.contractId);
+  return rec && rec.id;
+}
+function verifyObligations(st, action, contractId, now, scope) {
+  for (let round = 0; round < 6; round++) {
+    const blockers = W.obligationGateBlockers(st, action, contractId, now, scope || {});
+    if (!blockers.length) return true;
+    let progressed = false;
+    blockers.forEach(t => {
+      if (t.synthetic) return;
+      const vCode = (t.verifyRoleCodes || [])[0] || 'A4';
+      const verifier = (t.evidence && t.evidence.submittedBy === vCode)
+        ? vCode + ' — người xác minh độc lập' : vCode;
+      if (t.state !== 'SUBMITTED') {
+        const pCode = (t.performRoleCodes || []).find(r => r !== vCode)
+          || (t.performRoleCodes || [])[0] || 'EPC';
+        const performer = pCode === vCode ? pCode + ' — người thực hiện' : pCode;
+        const sub = V7.submitTaskEvidence(st, t.id, evidenceRecordFor(st, t), performer, { now });
+        if (!sub.ok) { if (process.env.DEBUG_OBL) console.log('SUBMIT-FAIL', t.id, performer, sub.error); return; }
+      }
+      const vr = V7.verifyTaskEvidence(st, t.id, 'approve', verifier, { now });
+      if (vr.ok) progressed = true;
+      else if (process.env.DEBUG_OBL) console.log('VERIFY-FAIL', t.id, verifier, vr.error);
+    });
+    if (!progressed) return false;
+  }
+  return W.obligationGateBlockers(st, action, contractId, now, scope || {}).length === 0;
 }
 const blockedWith = (res, re) => res && res.ok === false && (res.reasons || [res.error || res.reason || '']).some(x => re.test(x));
 
 /* ---------- P0-A: authorizeExecution ---------- */
 {
   const st = readyState(); const wp = workPlan(st);
+  verifyObligations(st, 'WORK_START', 'HD-V7', null,
+    { workPlanId: wp.id, workerIds: ['LD-V7'], equipmentIds: ['TB-V7'], zone: 'Z1' });
   const okRes = W.authorizeExecution(st, wp.id, { actor: 'A2' });
   check('P0-A', 'Dương: đủ tổ đội/thiết bị/CC/phạm vi/giám sát + SWMS → EA được cấp (phạm vi, không thay PTW)',
     okRes.ok === true, JSON.stringify(okRes.reasons || okRes.error || ''));
@@ -189,6 +232,7 @@ function seedJob() {
 }
 {
   const st = readyState();
+  verifyObligations(st, 'PTW_ISSUE', 'HD-V7', null, { zone: 'Z1', swmsId: 'SWMS-V7' });
   const res = W.addOperational(st, 'ptw', { code: 'PTW-GHI-2', contractId: 'HD-V7', title: 'Việc ghi nhận', zone: 'Z1',
     status: 'Đã cấp (EPC)', swmsId: 'SWMS-V7', evidenceRef: 'PTW-EPC-001',
     date: '2026-12-13', expiryDate: '2026-12-14' }, { recordOnly: true });
@@ -220,7 +264,9 @@ function obligationTask(action, over) {
   return Object.assign({ id: 'OBL-QA-' + action + '@contract:HD-V7#once', obligationId: 'OBL-QA',
     title: 'Nghĩa vụ QA chặn ' + action, subjectType: 'contract', subjectId: 'HD-V7',
     contractId: 'HD-V7', contractorId: 'NT-V7', dueAt: '2026-12-01T00:00:00.000Z',
-    blocking: { blocks: [action], hard: true }, state: 'OPEN', evidence: null, history: [] }, over || {});
+    blocking: { blocks: [action], hard: true }, state: 'OPEN', evidence: null, history: [],
+    roles: { perform: 'EPC', verify: 'A6' }, performRoleCodes: ['EPC'],
+    verifyRoleCodes: ['A6'], drLinks: [] }, over || {});
 }
 {
   const st = readyState(); const wp = workPlan(st);
@@ -246,6 +292,8 @@ function obligationTask(action, over) {
 }
 {
   const st = readyState(); const wp = workPlan(st);
+  verifyObligations(st, 'WORK_START', 'HD-V7', null,
+    { workPlanId: wp.id, workerIds: ['LD-V7'], equipmentIds: ['TB-V7'], zone: 'Z1' });
   const ea = W.authorizeExecution(st, wp.id, { actor: 'A2' });
   const rs = W.restoreBackup(clone(W.makeBackup(st, [])));
   check('QA-1', 'Dương: EA cấp hợp lệ qua restore giữ nguyên (không hạ oan)',
@@ -274,6 +322,7 @@ function obligationTask(action, over) {
 }
 {
   const st = readyState();
+  verifyObligations(st, 'PTW_ISSUE', 'HD-V7', null, { zone: 'Z1', swmsId: 'SWMS-V7' });
   W.addOperational(st, 'ptw', { code: 'PTW-AUTH-1', contractId: 'HD-V7', title: 'PTW ghi nhận', zone: 'Z1',
     status: 'Đã cấp (EPC)', swmsId: 'SWMS-V7', evidenceRef: 'PTW-EPC-009' }, { recordOnly: true });
   const p0 = st.ptw.find(p => p.id === 'PTW-AUTH-1');
@@ -301,8 +350,10 @@ function obligationTask(action, over) {
   const blocked = W.authorizeExecution(st, wp.id, { actor: 'A2' });
   check('QA-4', '[lỗ] Nghĩa vụ WORK_START tới hạn chưa xác minh → chặn EA kèm danh sách nhiệm vụ',
     blockedWith(blocked, /OBL-QA-WORK_START/), JSON.stringify(blocked.reasons || blocked.error || ''));
-  const sub = V7.submitTaskEvidence(st, 'OBL-QA-WORK_START@contract:HD-V7#once', 'BB-QA-OBL-001', 'EPC');
+  const sub = V7.submitTaskEvidence(st, 'OBL-QA-WORK_START@contract:HD-V7#once', 'SWMS-V7', 'EPC');
   const ver = V7.verifyTaskEvidence(st, 'OBL-QA-WORK_START@contract:HD-V7#once', 'approve', 'A6');
+  verifyObligations(st, 'WORK_START', 'HD-V7', null,
+    { workPlanId: wp.id, workerIds: ['LD-V7'], equipmentIds: ['TB-V7'], zone: 'Z1' });
   check('QA-4', 'Dương: nghĩa vụ chặn đã nộp bằng chứng có cấu trúc + xác minh khác người → EA cấp được',
     sub.ok && ver.ok && W.authorizeExecution(st, wp.id, { actor: 'A2' }).ok === true,
     JSON.stringify({ sub: sub.error || sub.reason, ver: ver.error || ver.reason }));
@@ -333,6 +384,8 @@ function directPtw(st, over) {
 }
 {
   const st = readyState('Mode 1'); st.currentRole = 'A4';
+  verifyObligations(st, 'PTW_ISSUE', 'HD-V7', null,
+    { workerIds: ['LD-V7'], equipmentIds: ['TB-V7'], zone: 'Z1', swmsId: 'SWMS-V7' });
   const res = directPtw(st);
   check('QA-5', '[lỗ] Gói trực tiếp: issuePTW tập trung MÔ PHỎNG cấp được khi đủ SWMS hai khóa/tổ đội/giám sát/thiết bị/CC/bằng chứng',
     res.ok === true && res.ptw && res.ptw.simulation === true
@@ -350,6 +403,8 @@ function directPtw(st, over) {
 }
 {
   const st = readyState('Mode 1'); st.currentRole = 'A4';
+  verifyObligations(st, 'PTW_ISSUE', 'HD-V7', null,
+    { workerIds: ['LD-V7'], equipmentIds: ['TB-V7'], zone: 'Z1', swmsId: 'SWMS-V7' });
   delete st.swms.find(s => s.id === 'SWMS-V7').hsseLockBy;
   const res = directPtw(st, { id: 'PTW-DIRECT-NOLOCK' });
   check('QA-5', '[lỗ] PTW trực tiếp SWMS thiếu khóa HSSE → chặn, không tạo PTW',
@@ -357,6 +412,8 @@ function directPtw(st, over) {
 }
 {
   const st = readyState('Mode 1'); st.currentRole = 'A4';
+  verifyObligations(st, 'PTW_ISSUE', 'HD-V7', null,
+    { workerIds: ['LD-V7'], equipmentIds: ['TB-V7'], zone: 'Z1', swmsId: 'SWMS-V7' });
   const res = directPtw(st, { id: 'PTW-DIRECT-NOCC', criticalControlIds: ['CC-KHONG-CO'] });
   check('QA-5', '[lỗ] PTW trực tiếp CC khai báo không tồn tại/không bằng chứng → chặn',
     res.ok === false && /Critical Control|kiểm soát trọng yếu/.test(res.reason), res.reason);

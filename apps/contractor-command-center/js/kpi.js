@@ -1,6 +1,11 @@
 // CCC.KPI — hàm THUẦN nhận (state, now). Không đọc Date.now(), không mutate state.
-// Nguồn: file 09 §3.2–§3.6 (scorecard 4 đầu ra, band điểm, trọng số DEMO PARAMETER
-// 30/25/15/15/15 theo OWNER DECISION V1.1 (b)); TRIR/LTIR NSRP-0001 §12.2.
+// Nguồn: file 09 §3.2–§3.6 (scorecard 4 đầu ra, band điểm); TRIR/LTIR NSRP-0001 §12.2.
+// Phase 1.1 A4 (OWNER REVIEW 13/12): Contractor Performance Scorecard TÁCH
+// khỏi Project HSSE Operational KPI — nhóm Assurance 25% của V1.1 (hoạt
+// động kiểm chứng của Ban HSSE, không phải trách nhiệm nhà thầu) bỏ khỏi
+// điểm nhà thầu, chuyển sang operationalKpi riêng. Trọng số còn lại
+// 30/15/15/15 chuẩn hóa theo Σ trọng số có dữ liệu; công thức chưa duyệt
+// = PROPOSED / DEMO PARAMETER, không chế tài tự động từ điểm.
 // now truyền vào được để test (mặc định: state.snapshot).
 // Quy tắc N/A (quyết định (b)): thành phần không có dữ liệu thì KHÔNG cho 100 điểm —
 // hiển thị "N/A — không đủ dữ liệu", loại khỏi điểm tổng, chuẩn hóa lại trọng số.
@@ -8,8 +13,8 @@
 (function () {
   'use strict';
 
-  var WEIGHTS = { cc: 30, assurance: 25, cow: 15, ncrcapa: 15, competency: 15 };
-  var FORMULA_VERSION = 'Scorecard v1.1 — band scoring MVP (OWNER DECISION V1.1 (b))';
+  var WEIGHTS = { cc: 30, cow: 15, ncrcapa: 15, competency: 15 };
+  var FORMULA_VERSION = 'Contractor Performance Scorecard Phase 1.1 — PROPOSED / DEMO PARAMETER (chưa phê duyệt thang điểm; Assurance tách sang Project HSSE Operational KPI)';
   var SNAPSHOT_DEFAULT = '2026-12-11T07:00:00+07:00';
   var PTW_OVERDUE_RATE_THRESHOLD = 0.05; // file 09 R-04: 5% — PROPOSED
   var DNU_TRIR_THRESHOLD = 0.50; // file 09 §3.4 NGUONG_DNU_TRIR — PROPOSED
@@ -369,14 +374,17 @@
     var gCC = ccGroup(periodIneff, periodDeg, '');
     var gCCCurrent = ccGroup(ineff, deg, ' (hiện tại)');
 
-    // Nhóm 2 — Verification, Monitoring & Assurance (25): % Verification hoàn thành.
+    // Project HSSE Operational KPI (KHÔNG vào điểm nhà thầu — Phase 1.1 A4):
+    // Verification/Monitoring/Assurance là hoạt động của Ban HSSE chủ đầu tư,
+    // đo vận hành dự án, không đo trách nhiệm nhà thầu.
     var verifs = byContract(state.verificationChecks, contractId)
       .filter(function (r) { return norm(r.checkType) === 'verification'; });
     var verDone = verifs.filter(function (r) { return norm(r.status) === 'da hoan thanh'; });
-    var gAs = groupFromPct('assurance', 'Verification, Monitoring & Assurance', WEIGHTS.assurance,
+    var gAs = groupFromPct('assurance', 'Verification, Monitoring & Assurance (Operational KPI)', 0,
       verDone.length, verifs.length,
-      '% Verification hoàn thành theo kế hoạch = số check Verification đã hoàn thành / tổng số check Verification theo kế hoạch.',
+      '% Verification hoàn thành theo kế hoạch của Ban HSSE = số check Verification đã hoàn thành / tổng số check Verification theo kế hoạch. Chỉ số vận hành dự án — không chấm vào Contractor Performance Scorecard.',
       'verificationChecks (checkType = Verification)');
+    gAs.weight = null; gAs.contribution = null;
 
     // Nhóm 3 — Control of Work & SIMOPS (15): % PTW tuân thủ (thời gian thực).
     var ptwOpen = byContract(state.ptw, contractId).filter(isPtwOpen);
@@ -408,8 +416,10 @@
       '% chứng chỉ còn hiệu lực = số TrainingRecord Còn hiệu lực / tổng số TrainingRecord của hợp đồng.',
       'trainingRecords');
 
-    var groups = { cc: gCC, assurance: gAs, cow: gCow, ncrcapa: gNcr, competency: gCom };
-    var groupsCurrent = { cc: gCCCurrent, assurance: gAs, cow: gCow, ncrcapa: gNcr, competency: gCom };
+    var groups = { cc: gCC, cow: gCow, ncrcapa: gNcr, competency: gCom };
+    var groupsCurrent = { cc: gCCCurrent, cow: gCow, ncrcapa: gNcr, competency: gCom };
+    var operationalKpi = { assurance: gAs,
+      note: 'Project HSSE Operational KPI — vận hành Ban HSSE/dự án, tách khỏi Contractor Performance Scorecard (Phase 1.1 A4). Không dùng để chấm/chế tài nhà thầu.' };
     var withData = Object.keys(groups).filter(function (k) { return groups[k].status === 'ok'; });
     var naGroups = Object.keys(groups).filter(function (k) { return groups[k].status === 'na'; });
     var totalWeight = withData.reduce(function (s, k) { return s + groups[k].weight; }, 0);
@@ -484,10 +494,13 @@
       contractual.doNotUseStage = 'proposed';
       contractual.note = 'Đủ điều kiện đề xuất Do Not Use (§3.4: FAT, hoặc TRIR > 0,50 kèm NCR Major quá hạn). Quyết định cuối thuộc cấp có thẩm quyền hợp đồng/GĐDA (Q3).';
     } else {
-      contractual.hseipRequired = (grade === 'C' || grade === 'D');
+      /* Phase 1.1 A4: điểm/hạng không tự động chế tài — HSEIP/hạn chế
+         xét thầu chỉ là ĐỀ XUẤT (PROPOSED) chờ cấp có thẩm quyền quyết. */
+      contractual.hseipRequired = false;
+      contractual.hseipProposed = (grade === 'C' || grade === 'D');
       contractual.note = grade === 'C'
-        ? 'Hạng C 1 kỳ → yêu cầu HSEIP có deadline trước khi xét thầu tiếp (trạng thái vẫn Bình thường).'
-        : (grade === 'D' ? 'Hạng D → yêu cầu HSEIP + không được xét thầu mới cho tới khi khắc phục + tái đánh giá đạt tối thiểu C.'
+        ? 'Hạng C: ĐỀ XUẤT HSEIP có deadline (PROPOSED — chờ cấp có thẩm quyền phê duyệt, scorecard không tự áp chế tài; trạng thái vẫn Bình thường).'
+        : (grade === 'D' ? 'Hạng D: ĐỀ XUẤT HSEIP + xem xét hạn chế xét thầu mới (PROPOSED — chờ cấp có thẩm quyền phê duyệt, scorecard không tự áp chế tài).'
         : 'Chưa đủ điều kiện đề xuất Do Not Use.');
     }
 
@@ -512,6 +525,7 @@
       contractId: contractId, contractorId: contract.contractorId,
       period: 'lăn 12 tháng tới 11/12/2026',
       asOf: now.toISOString(), formulaVersion: FORMULA_VERSION, weights: clone(WEIGHTS),
+      operationalKpi: operationalKpi,
       performanceRating: {
         score: totalScore, grade: grade, status: ratingStatus,
         periodScore: totalScore, periodGrade: grade,
@@ -520,7 +534,7 @@
         totalWeightUsed: totalWeight,
         note: ratingStatus === 'insufficient-data'
           ? ('Không công bố hạng: ' + naGroups.length + ' thành phần N/A (' + naGroups.join(', ') + '). Chỉ công bố 3 đầu ra còn lại + TRIR/LTIR.')
-          : 'Điểm KỲ đánh giá (chốt, giữ lịch sử CC mất hiệu lực trong kỳ) = Σ(điểm band × trọng số) / Σ(trọng số có dữ liệu). Trạng thái hiện tại tính lại riêng — khôi phục CC chỉ đổi trạng thái hiện tại, không xóa dấu vết kỳ. Trọng số 30/25/15/15/15 là DEMO PARAMETER.'
+          : 'Điểm KỲ đánh giá nhà thầu (chốt, giữ lịch sử CC mất hiệu lực trong kỳ) = Σ(điểm band × trọng số) / Σ(trọng số có dữ liệu), trọng số PROPOSED/DEMO PARAMETER 30/15/15/15 (CC/CoW/NCR-CAPA/Competency — chỉ đo trách nhiệm nhà thầu; Assurance thuộc Project HSSE Operational KPI riêng). Trạng thái hiện tại tính lại riêng — khôi phục CC chỉ đổi trạng thái hiện tại, không xóa dấu vết kỳ. Điểm không tự động chế tài.'
       },
       criticalControlStatus: ccStatus,
       operatingEligibility: eligObj,

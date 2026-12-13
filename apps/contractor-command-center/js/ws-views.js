@@ -6,7 +6,9 @@
     reqId: '', detailReqId: '', regLimit: 25,
     importKind: 'contractors', importPlan: null, importHeaders: [], importRows: [], importPaste: '', importMapping: {},
     reportKind: 'head', opsCollection: 'workers', opsEdit: null, msg: '', msgOk: true, msgRoute: '', currentRoute: '',
-    resetStep: 0, tab: 'overview' };
+    resetStep: 0, tab: 'overview',
+    obl: { view: 'all', q: '', sort: 'priority', page: 1, pageSize: 25, focusTaskId: null },
+    ptwSel: { contractId: '', workPlanId: '', zone: '' } };
   function S() { return CCC.Store.get(); }
   function W() { return CCC.WsCore; }
   /* Chip Stage-Gate theo từng hợp đồng (màu như views.js): trạng thái hiệu lực
@@ -180,6 +182,8 @@
     var st = S();
     if (params && params.c) UI.contractorId = params.c;
     if (params && params.tab) UI.tab = params.tab;
+    if (params && params.view) { UI.obl.view = params.view; UI.obl.page = 1; }
+    if (params && params.task) UI.obl.focusTaskId = params.task;
     trackRecent('ws-contractors', 'Đăng ký nhà thầu');
     var list = W().searchContractors(st, UI.q, { includeArchived: true });
     var sel = st.contractors.find(function (c) { return c.id === UI.contractorId; }) || null;
@@ -376,7 +380,7 @@
         if (_sync2.created) save();
         html += tab === 'command360'
           ? CCC.V7Command.render360(st, W(), c.id)
-          : CCC.V7Command.renderObligations(st, W(), c.id);
+          : CCC.V7Command.renderObligations(st, W(), c.id, null, UI.obl);
       } else {
         html += '<div class="empty">Present Mode dùng fixture trình diễn tách biệt — '
           + 'Điều hành 360°/nghĩa vụ chỉ tính từ workspace thật.</div>';
@@ -747,11 +751,11 @@
       date: 'Ngày kiểm chứng', expiry: null, owner: 'Người kiểm chứng', note: 'Kết quả kiểm chứng',
       status: ['Chưa hoàn thành','Đang thực hiện','Đã hoàn thành','Quá hạn'] },
     swms: { code: 'Mã SWMS (để trống tự sinh)', title: 'Tên công việc / SWMS', zone: true,
-      date: 'Ngày phê duyệt', expiry: 'Ngày hết hiệu lực SWMS', owner: 'Người phê duyệt (EPC ở Mode 2)', note: 'Ghi chú',
+      date: 'Ngày phê duyệt', expiry: 'Ngày hết hiệu lực SWMS', owner: 'Người phê duyệt SWMS (theo Mode của hợp đồng)', note: 'Ghi chú',
       status: ['Dự thảo','Đang xem xét','Đã phê duyệt','Yêu cầu sửa đổi','Hết hiệu lực'] },
     ptw: { code: 'Mã PTW (để trống tự sinh)', title: 'Công việc được cấp phép', zone: true,
-      date: 'Ngày cấp PTW', expiry: 'Ngày hết hạn PTW', owner: 'PTW Coordinator phía EPC', note: 'Ghi chú', swms: true,
-      status: ['Đã cấp (EPC)','Đang thực hiện','Tạm dừng','Đã đóng','Hết hạn'] },
+      date: 'Ngày cấp PTW', expiry: 'Ngày hết hạn PTW', owner: 'Người điều phối PTW (nhãn theo Mode — xem luồng readiness)', note: 'Ghi chú', swms: true,
+      status: ['Đã cấp (mô phỏng)','Đã cấp (EPC)','Đang thực hiện','Tạm dừng','Đã đóng','Hết hạn'] },
     incidents: { code: 'Mã sự cố (để trống tự sinh)', title: 'Tên sự cố', zone: true,
       date: 'Ngày xảy ra', expiry: null, owner: 'Người điều tra', note: 'Mô tả sự cố',
       type: (window.CCC && CCC.WsCore && CCC.WsCore.INCIDENT_TYPES) || ['FAT','LTI','MTC','RWDC','FirstAid','Near Miss','Môi trường','Giao thông'],
@@ -778,7 +782,12 @@
   function renderOps(el, params) {
     var st = S(); var contractId = pickContract(params);
     trackRecent('ws-ops', 'Vận hành hiện trường');
+    if (params && params.coll && OPS_LABELS[params.coll]) UI.opsCollection = params.coll;
     var coll = UI.opsCollection;
+    var focusId = params && params.id ? params.id : null;
+    var selContract = st.contracts.find(function (c) { return c.id === contractId; }) || null;
+    var ptwLabel = (window.CCC && CCC.V7Command && CCC.V7Command.ptwModeLabel)
+      ? CCC.V7Command.ptwModeLabel(selContract) : null;
     var cfg = OPS_FORM[coll] || OPS_FORM.workers;
     /* K1: sửa bản ghi lao động/CC ngay trên form vận hành (đường khôi phục). */
     var ed = UI.opsEdit && UI.opsEdit.collection === coll
@@ -816,8 +825,18 @@
       + '<button type="button" class="btn btn-primary" id="btnAddOps" data-ws-act="add-ops">'
       + (ed ? 'Lưu cập nhật ' + esc(ed.id) : 'Tạo bản ghi ' + esc(OPS_LABELS[coll])) + '</button> '
       + (ed ? '<button type="button" class="btn" data-ws-act="cancel-edit-ops">Hủy sửa</button> ' : '')
-      + (coll === 'ptw' ? '<span class="muted small">PTW Mode 2 do EPC cấp — nút này ghi nhận PTW EPC đã cấp; hợp đồng chưa đủ hồ sơ G4 sẽ bị chặn kèm lý do.</span>' : '')
+      + (coll === 'ptw' && ptwLabel ? '<span class="muted small">' + esc(ptwLabel.issuer)
+          + ' — PTW MÔ PHỎNG · PENDING APPROVAL; hợp đồng chưa đủ điều kiện sẽ bị chặn kèm lý do.</span>' : '')
       + '</section>'
+      + (coll === 'ptw' && window.CCC && CCC.V7Command && CCC.V7Command.renderPtwWizard
+          && !(CCC.Store.isPresent && CCC.Store.isPresent())
+          ? CCC.V7Command.renderPtwWizard(st, W(),
+              { contractId: UI.ptwSel.contractId || contractId,
+                workPlanId: UI.ptwSel.workPlanId || ((st.workPlans || []).find(function (w) {
+                  return w.contractId === (UI.ptwSel.contractId || contractId);
+                }) || {}).id || '',
+                zone: UI.ptwSel.zone })
+          : '')
       + '<section class="panel"><h3>Tiền kiểm · SIMOPS</h3><div class="ws-form">'
       + '<label class="ws-field"><span>Hợp đồng tiền kiểm</span><select id="pqContract">' + contractOptions(contractId) + '</select></label>'
       + selectField('Kết luận tiền kiểm', 'pqVerdict', ['Đang đánh giá','Đạt','Đạt có điều kiện (HSEIP)','Không đạt','Hết hạn'], 'Đang đánh giá')
@@ -826,11 +845,21 @@
       + '</div><button type="button" class="btn" data-ws-act="eval-prequal">Ghi kết luận tiền kiểm</button> '
       + '<button type="button" class="btn" data-ws-act="add-simops">Tạo kịch bản SIMOPS</button>'
       + (st.prequalifications.length ? '<p class="progress-note">Tiền kiểm: ' + st.prequalifications.map(function (p) { return esc(p.contractId + ': ' + W().effectivePrequalStatus(st, p)); }).join(' | ') + '</p>' : '')
+      + ((st.simops && st.simops.scenarios.length)
+          ? '<div class="table-wrap"><table><thead><tr><th>SIMOPS</th><th>Khu vực</th><th>Xung đột / kiểm soát</th><th>Trạng thái</th></tr></thead><tbody>'
+            + st.simops.scenarios.map(function (sc) {
+                return '<tr' + (focusId === sc.id ? ' class="v7-focus-row" id="v7FocusRecord"' : '')
+                  + '><td><b>' + esc(sc.id) + '</b><br>' + esc(sc.title || '') + '</td><td>' + esc(sc.zone || '')
+                  + '</td><td>' + esc(sc.conflict || sc.control || '') + '</td><td>' + esc(sc.status || '') + '</td></tr>';
+              }).join('') + '</tbody></table></div>'
+          : '<p class="muted small">Chưa ghi nhận kịch bản SIMOPS nào — UNKNOWN xung đột đồng thời.</p>')
       + '</section>'
       + '<section class="panel"><h3>Bản ghi gần nhất — ' + esc(OPS_LABELS[coll]) + '</h3>'
       + ((st[coll] || []).length ? '<div class="table-wrap"><table><thead><tr><th>Mã</th><th>Hợp đồng</th><th>Tên/tiêu đề</th><th>Trạng thái</th>'
         + ((coll === 'workers' || coll === 'criticalControls') ? '<th>Thao tác</th>' : '') + '</tr></thead><tbody>'
-        + (st[coll] || []).slice(-30).map(function (r) { return '<tr><td><b>' + esc(r.id) + '</b></td><td>' + esc(r.contractId || '') + '</td><td>'
+        + (st[coll] || []).slice(-30).map(function (r) { return '<tr'
+          + (focusId === r.id ? ' class="v7-focus-row" id="v7FocusRecord"' : '')
+          + '><td><b>' + esc(r.id) + '</b></td><td>' + esc(r.contractId || '') + '</td><td>'
           + esc(r.title || r.name || r.reason || r.description || '') + '</td><td>' + esc(r.status || '')
           + (r.supersededBy ? ' (đã thay thế bởi ' + esc(r.supersededBy) + ')' : '')
           + (coll === 'ptw' ? ' <span class="chip st-missing">MÔ PHỎNG · PENDING APPROVAL</span>'
@@ -947,12 +976,62 @@
           var evEl = document.getElementById(btn.getAttribute('data-ev'));
           done(CCC.V7Command.submitTaskEvidence(st, id, evEl ? evEl.value : ''),
             'Đã nộp bằng chứng — chờ người xác minh khác người nộp.');
+        } else if (a === 'submit-evidence-reuse') {
+          var evEl2 = document.getElementById(btn.getAttribute('data-ev'));
+          var ref = evEl2 ? evEl2.value.trim() : '';
+          var cand = CCC.V7Command.evidenceReuseCandidates(st, id, ref);
+          if (!cand.ok) { done(cand, ''); return; }
+          var r2 = CCC.V7Command.applyEvidenceToEquivalents(st, id, ref, cand.taskIds);
+          done({ ok: r2.applied.length > 0,
+            error: r2.rejected.map(function (x) { return x.taskId + ': ' + x.error; }).join(' | ') },
+            'Đã nộp bằng chứng cho ' + r2.applied.length + ' nghĩa vụ tương đương cùng phạm vi/tiêu chí'
+            + (r2.rejected.length ? '; ' + r2.rejected.length + ' mục bị chặn riêng (xem lý do)' : '')
+            + ' — chờ người xác minh khác người nộp.');
         } else if (a === 'verify-task' || a === 'reject-task') {
           done(CCC.V7Command.verifyTaskEvidence(st, id, a === 'verify-task' ? 'approve' : 'reject'),
             a === 'verify-task' ? 'Đã xác minh đạt nhiệm vụ nghĩa vụ.' : 'Đã kết luận không đạt — nhà thầu bổ sung bằng chứng.');
         }
       });
     });
+    /* Phase 1.1 B3: Obligation Center tabs/pager/search/sort */
+    el.querySelectorAll('[data-v7-view]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        UI.obl.view = btn.getAttribute('data-v7-view'); UI.obl.page = 1; rerender();
+      });
+    });
+    el.querySelectorAll('[data-v7-page]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        UI.obl.page = Number(btn.getAttribute('data-v7-page')) || 1; rerender();
+      });
+    });
+    var oblQ = document.getElementById('v7OblQ');
+    if (oblQ) oblQ.addEventListener('change', function () {
+      UI.obl.q = oblQ.value.trim(); UI.obl.page = 1; rerender();
+    });
+    var oblSort = document.getElementById('v7OblSort');
+    if (oblSort) oblSort.addEventListener('change', function () {
+      UI.obl.sort = oblSort.value; UI.obl.page = 1; rerender();
+    });
+    var oblPs = document.getElementById('v7OblPageSize');
+    if (oblPs) oblPs.addEventListener('change', function () {
+      UI.obl.pageSize = Number(oblPs.value) || 25; UI.obl.page = 1; rerender();
+    });
+    /* Phase 1.1 B4: PTW wizard chọn hợp đồng/công việc/khu vực */
+    var ptwC = document.getElementById('ptwContract');
+    if (ptwC) ptwC.addEventListener('change', function () {
+      UI.ptwSel.contractId = ptwC.value; UI.ptwSel.workPlanId = ''; UI.ptwSel.zone = '';
+      UI.contractId = ptwC.value || UI.contractId; rerender();
+    });
+    var ptwW = document.getElementById('ptwWorkPlan');
+    if (ptwW) ptwW.addEventListener('change', function () {
+      UI.ptwSel.workPlanId = ptwW.value; rerender();
+    });
+    var ptwZ = document.getElementById('ptwZone');
+    if (ptwZ) ptwZ.addEventListener('change', function () {
+      UI.ptwSel.zone = ptwZ.value.trim(); rerender();
+    });
+    if (document.getElementById('v7FocusTask')) scrollToId('v7FocusTask');
+    if (document.getElementById('v7FocusRecord')) scrollToId('v7FocusRecord');
     var impKindEl = document.getElementById('impKind');
     if (impKindEl) impKindEl.addEventListener('change', function () {
       var pasteEl = document.getElementById('impPaste');

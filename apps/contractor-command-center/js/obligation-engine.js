@@ -36,6 +36,36 @@
   function iso(t) { return t == null ? null : new Date(t).toISOString(); }
   function clone(x) { return JSON.parse(JSON.stringify(x)); }
 
+  /* ===== Mã vai có cấu trúc từ mô tả vai của nghĩa vụ (Phase 1.1 A3) =====
+     roles.perform/verify trong thư viện là văn bản truy vết; thẩm quyền
+     vận hành suy ra mã vai chuẩn (A1..A10/B1..B3/SEC/EPC) từ chính văn
+     bản đó, không nới thẩm quyền: 'B trưởng khu' = B1/B2/B3 (trưởng khu
+     theo PA1), phía nhà thầu (Chỉ huy trưởng/HSE/giám sát/tổ đội nhà
+     thầu) = EPC, 'Issuer PTW' chưa phân cấp duyệt = không mã (PENDING
+     APPROVAL — xác minh vận hành ghi rõ, không tự phong issuer). */
+  function roleCodesFor(text) {
+    var t = String(text || '');
+    var codes = [];
+    function add(c) { if (codes.indexOf(c) < 0) codes.push(c); }
+    var m = t.match(/\bA(10|[1-9])\b/g) || [];
+    m.forEach(add);
+    (t.match(/\bB[123]\b/g) || []).forEach(add);
+    if (/B trưởng khu|B\/A|trưởng khu/.test(t)) ['B1','B2','B3'].forEach(add);
+    if (/Giám sát HSE/.test(t)) ['B1','B2','B3'].forEach(add); // xác minh hiện trường theo khu vực PA1
+    if (/\bSEC\b/.test(t)) add('SEC');
+    if (/nhà thầu|Chỉ huy trưởng|HSE Manager|Giám sát nhà thầu|Tổ đội|người lao động|nhà thầu phụ/i.test(t)
+        && !/Ban HSSE|Ban thi công/.test(t.split(/nhà thầu/i)[0].slice(-12))) add('EPC');
+    if (/HSE Manager nhà thầu|HSE nhà thầu|Chỉ huy trưởng nhà thầu|Giám sát nhà thầu/.test(t)) add('EPC');
+    return codes;
+  }
+  function actorRoleCode(actor) {
+    var t = String(actor == null ? '' : actor).trim();
+    var m = /^(A10|A[1-9]|B[123]|SEC|EPC|GUEST|GĐDA|contract-authority)(\b|\s|—|-|·|:)/.exec(t + ' ');
+    if (m) return m[1];
+    if (/^(NT|GS-NT|HSE-NT)(-|\/|\s|$)/.test(t)) return 'EPC'; // phía nhà thầu khai danh
+    return '';
+  }
+
   // ---------- Kiểm tra tính hợp lệ của thư viện ----------
   // registerCodes (tuỳ chọn): mảng mã DR-xx-xx đọc từ register-catalogue.js.
   // Nếu truyền vào, mọi drLinks phải tồn tại trong 127 mục hiện có — nghĩa vụ
@@ -143,12 +173,55 @@
     return true;
   }
 
+  /* Đánh giá điều kiện áp dụng 3 trị: 'applies' | 'not-applicable' |
+     'insufficient-data' (thiếu trường để xác định — KHÔNG mặc định
+     không áp dụng, Phase 1.1 A1). */
+  function conditionState(o, entity, contract) {
+    var c = (o.appliesTo && o.appliesTo.condition) || {};
+    var ctx = contract || entity || {};
+    entity = entity || {};
+    if (isArr(c.phases) && c.phases.length) {
+      if (!ctx.phase) return 'insufficient-data';
+      if (c.phases.indexOf(ctx.phase) < 0) return 'not-applicable';
+    }
+    if (isArr(c.scopes) && c.scopes.length) {
+      if (!ctx.scope) return 'insufficient-data';
+      if (c.scopes.indexOf(ctx.scope) < 0) return 'not-applicable';
+    }
+    if (isArr(c.workTypesAny) && c.workTypesAny.length) {
+      var wt = entity.workTypes || ctx.workTypes;
+      if (!isArr(wt) || !wt.length) return 'insufficient-data';
+      if (!c.workTypesAny.some(function (w) { return wt.indexOf(w) >= 0; })) return 'not-applicable';
+    }
+    if (isArr(c.rolesAny) && c.rolesAny.length) {
+      if (!isArr(entity.roles)) return 'insufficient-data';
+      if (!c.rolesAny.some(function (r) { return entity.roles.indexOf(r) >= 0; })) return 'not-applicable';
+    }
+    if (isArr(c.equipmentTypesAny) && c.equipmentTypesAny.length) {
+      if (!entity.equipmentType) return 'insufficient-data';
+      if (c.equipmentTypesAny.indexOf(entity.equipmentType) < 0) return 'not-applicable';
+    }
+    if (c.riskMin) {
+      var order = { low: 1, medium: 2, high: 3, 'life-critical': 4 };
+      var have = order[entity.riskLevel || ctx.riskLevel] || 0;
+      if (!have) return 'insufficient-data';
+      if (have < (order[c.riskMin] || 0)) return 'not-applicable';
+    }
+    if (c.requiresFlag && entity[c.requiresFlag] === undefined && ctx[c.requiresFlag] === undefined)
+      return 'insufficient-data';
+    if (c.requiresFlag && !entity[c.requiresFlag] && !ctx[c.requiresFlag]) return 'not-applicable';
+    return 'applies';
+  }
+
   function subjectsFor(o, context) {
     var t = o.appliesTo.subjectType, out = [];
     var contractsById = {};
     (context.contracts || []).forEach(function (ct) { contractsById[ct.id] = ct; });
     function push(entity, contract) {
-      if (entity && entity.id && matchesCondition(o, entity, contract)) out.push({ entity: entity, contract: contract || null });
+      if (!entity || !entity.id) return;
+      var cs = conditionState(o, entity, contract);
+      if (cs !== 'not-applicable')
+        out.push({ entity: entity, contract: contract || null, conditionState: cs });
     }
     if (t === 'project') push(context.project || { id: 'PROJECT' }, null);
     else if (t === 'contract') (context.contracts || []).forEach(function (ct) { push(ct, ct); });
@@ -165,8 +238,33 @@
     return parseTime(v);
   }
 
+  /* Cache mã vai theo đối tượng nghĩa vụ (Phase 1.1-D scale): makeTask chạy
+     hàng chục nghìn lần ở quy mô 30 nhà thầu/3.000 lao động, regex vai trò
+     không được tính lại cho từng nhiệm vụ. WeakMap không ghi vào thư viện. */
+  var roleCodeCache = (typeof WeakMap !== 'undefined') ? new WeakMap() : null;
+  function roleCodesCached(o) {
+    if (roleCodeCache && o && typeof o === 'object') {
+      var hit = roleCodeCache.get(o);
+      if (hit) return hit;
+      var made = { perform: roleCodesFor(o.roles && o.roles.perform),
+        verify: roleCodesFor(o.roles && o.roles.verify) };
+      roleCodeCache.set(o, made);
+      return made;
+    }
+    return { perform: roleCodesFor(o.roles && o.roles.perform),
+      verify: roleCodesFor(o.roles && o.roles.verify) };
+  }
+  function shallowCopy(obj) {
+    var out = {};
+    if (obj) Object.keys(obj).forEach(function (k) {
+      out[k] = Array.isArray(obj[k]) ? obj[k].slice() : obj[k];
+    });
+    return out;
+  }
+
   function makeTask(o, subject, occurrenceKey, dueT, extra) {
     var entity = subject.entity;
+    var codes = roleCodesCached(o);
     var task = {
       id: o.id + '@' + o.appliesTo.subjectType + ':' + entity.id + '#' + occurrenceKey,
       obligationId: o.id,
@@ -180,16 +278,19 @@
       occurrenceKey: occurrenceKey,
       dueAt: iso(dueT),
       leadDays: o.trigger.leadDays != null ? o.trigger.leadDays : 3,
-      roles: clone(o.roles),
+      roles: shallowCopy(o.roles),
+      performRoleCodes: codes.perform.slice(),
+      verifyRoleCodes: codes.verify.slice(),
+      obligationVersion: o.version || null,
       evidenceRequired: o.evidence.required,
       evidenceAcceptance: o.evidence.acceptance,
       drLinks: (o.evidence.drLinks || []).slice(),
-      blocking: clone(o.nonCompliance && o.nonCompliance.blocking ? o.nonCompliance.blocking : { blocks: [], hard: false }),
+      blocking: shallowCopy(o.nonCompliance && o.nonCompliance.blocking ? o.nonCompliance.blocking : { blocks: [], hard: false }),
       nonComplianceLevel: o.nonCompliance ? o.nonCompliance.level : null,
-      escalation: clone((o.nonCompliance && o.nonCompliance.escalation) || []),
+      escalation: ((o.nonCompliance && o.nonCompliance.escalation) || []).map(shallowCopy),
       authorityPending: o.authorityStatus === 'PENDING APPROVAL',
       pendingRef: o.pendingRef || null,
-      source: clone(o.source),
+      source: shallowCopy(o.source),
       state: 'OPEN',           // OPEN | SUBMITTED | VERIFIED | REJECTED
       evidence: null,
       history: []
@@ -210,20 +311,40 @@
     var horizon = now + (options.horizonDays != null ? options.horizonDays : 90) * DAY_MS;
     var existing = {};
     (options.existingTasks || []).forEach(function (t) { existing[t.id] = true; });
-    var created = [], skippedExisting = 0, skippedNoAnchor = [];
+    var created = [], skippedExisting = 0, skippedNoAnchor = [], skippedInsufficient = [];
 
     function emit(task) {
+      if (!task.obligationVersion && library.meta && library.meta.version)
+        task.obligationVersion = library.meta.version;
       if (existing[task.id]) { skippedExisting++; return; }
       existing[task.id] = true;
       created.push(task);
     }
 
     library.obligations.forEach(function (o) {
-      var subjects = subjectsFor(o, context);
+      var subjects = subjectsFor(o, context).filter(function (s) {
+        if (s.conditionState === 'insufficient-data') {
+          skippedInsufficient.push(o.id + '@' + s.entity.id); return false;
+        }
+        return true;
+      });
       if (o.trigger.type === 'event') {
+        /* Phase 1.1-D scale: sự kiện gắn đối tượng cụ thể chỉ xét đúng đối
+           tượng đó (index theo entity id) thay vì quét events × subjects
+           (3.000 lao động × hàng trăm sự kiện hết hạn). Nghĩa vụ project
+           vẫn phản ứng mọi sự kiện cùng loại như trước. */
+        var subjectsByEntityId = null;
+        if (o.appliesTo.subjectType !== 'project') {
+          subjectsByEntityId = {};
+          subjects.forEach(function (s) {
+            (subjectsByEntityId[s.entity.id] = subjectsByEntityId[s.entity.id] || []).push(s);
+          });
+        }
         (context.events || []).forEach(function (ev) {
           if (ev.type !== o.trigger.event) return;
-          subjects.forEach(function (s) {
+          var candidates = (subjectsByEntityId && ev.subjectId)
+            ? (subjectsByEntityId[ev.subjectId] || []) : subjects;
+          candidates.forEach(function (s) {
             // Sự kiện gắn đối tượng cụ thể thì chỉ sinh cho đối tượng đó;
             // ngoại lệ: nghĩa vụ cấp project (vd issuer PTW) phản ứng với mọi
             // sự kiện cùng loại bất kể đối tượng gắn kèm.
@@ -264,7 +385,8 @@
         }
       });
     });
-    return { created: created, skippedExisting: skippedExisting, skippedNoAnchor: skippedNoAnchor };
+    return { created: created, skippedExisting: skippedExisting,
+      skippedNoAnchor: skippedNoAnchor, skippedInsufficientData: skippedInsufficient };
   }
 
   // ---------- Trạng thái / quá hạn / escalation ----------
@@ -330,11 +452,25 @@
   }
   function submitEvidence(task, evidence, actor, at) {
     if (task.state === 'VERIFIED') return { ok: false, code: 'ALREADY_VERIFIED', reason: 'Nhiệm vụ đã xác minh đạt.' };
+    if (task.lifecycleStatus === 'NOT_APPLICABLE')
+      return { ok: false, code: 'NOT_APPLICABLE', reason: 'Nghĩa vụ không còn áp dụng cho đối tượng này — giữ lịch sử, không nộp tiếp.' };
+    var performCodes = task.performRoleCodes || roleCodesFor(task.roles && task.roles.perform);
+    var actorCode = actorRoleCode(actor);
+    if (!actorCode || actorCode === 'GUEST')
+      return { ok: false, code: 'ROLE_NOT_AUTHORIZED', reason: 'Người nộp bằng chứng phải khai mã vai chuẩn (vd EPC, A6) — GUEST/chuỗi tự do không nộp được.' };
+    if (performCodes.length && performCodes.indexOf(actorCode) < 0)
+      return { ok: false, code: 'ROLE_NOT_AUTHORIZED',
+        reason: 'Vai ' + actorCode + ' không phải vai thực hiện của nghĩa vụ ' + task.obligationId
+          + ' (thực hiện: ' + (task.roles.perform || performCodes.join('/')) + ' — mã vai ' + performCodes.join('/') + ').' };
     if (!evidence || !evidence.ref) return { ok: false, code: 'EVIDENCE_REQUIRED', reason: 'Thiếu tham chiếu bằng chứng (file/bản ghi).' };
     if (!evidenceStructured(evidence.ref))
       return { ok: false, code: 'EVIDENCE_UNSTRUCTURED', reason: 'Mã bằng chứng nghĩa vụ phải có cấu trúc (VD: BB-OBL-001) — ref "' + evidence.ref + '" không thay bằng chứng.' };
     task.state = 'SUBMITTED';
-    task.evidence = { ref: evidence.ref, note: evidence.note || '', drCode: evidence.drCode || null, submittedBy: actor, submittedAt: at || iso(Date.now()) };
+    task.evidence = { ref: evidence.ref, recordId: evidence.recordId || null,
+      recordType: evidence.recordType || null, drCode: evidence.drCode || null,
+      version: evidence.version != null ? evidence.version : null,
+      expiryDate: evidence.expiryDate || null,
+      note: evidence.note || '', submittedBy: actor, submittedAt: at || iso(Date.now()) };
     task.history.push({ action: 'SUBMIT', actor: actor, at: task.evidence.submittedAt });
     return { ok: true, task: task };
   }
@@ -346,6 +482,22 @@
     if (task.evidence && task.evidence.submittedBy === actor) {
       return { ok: false, code: 'SELF_VERIFY_FORBIDDEN', reason: 'Người xác minh phải khác người nộp bằng chứng.' };
     }
+    var verifyCodes = task.verifyRoleCodes || roleCodesFor(task.roles && task.roles.verify);
+    var verifierCode = actorRoleCode(actor);
+    if (!verifierCode || verifierCode === 'GUEST')
+      return { ok: false, code: 'ROLE_NOT_AUTHORIZED', reason: 'Người xác minh phải khai mã vai chuẩn — GUEST/chuỗi tự do không xác minh được.' };
+    if (verifyCodes.length && verifyCodes.indexOf(verifierCode) < 0)
+      return { ok: false, code: 'ROLE_NOT_AUTHORIZED',
+        reason: 'Vai ' + verifierCode + ' không có thẩm quyền xác minh nghĩa vụ ' + task.obligationId
+          + ' (xác minh: ' + (task.roles.verify || verifyCodes.join('/')) + ' — mã vai ' + verifyCodes.join('/') + ').' };
+    if (!verifyCodes.length && task.authorityPending
+        && ['A1','A2','A3','A4','B1','B2','B3'].indexOf(verifierCode) < 0)
+      return { ok: false, code: 'ROLE_NOT_AUTHORIZED',
+        reason: 'Thẩm quyền xác minh nghĩa vụ ' + task.obligationId + ' còn PENDING APPROVAL ('
+          + (task.pendingRef || '') + ') — chỉ vai CĐT A1/A2/A3/A4/B-khu vực ghi nhận xác minh vận hành, nhà thầu không tự xác minh.' };
+    if (!verifyCodes.length && !task.authorityPending)
+      return { ok: false, code: 'AUTHORITY_UNDEFINED',
+        reason: 'Nghĩa vụ ' + task.obligationId + ' chưa xác định được vai xác minh chuẩn — không tự phong thẩm quyền.' };
     var when = at || iso(Date.now());
     if (decision === 'approve') {
       task.state = 'VERIFIED';
@@ -409,8 +561,149 @@
     return s;
   }
 
+  /* ===== Cổng nghĩa vụ 7 trạng thái (Phase 1.1 A1) =====
+     Xác định nghĩa vụ áp dụng NGAY tại cổng từ thư viện + ngữ cảnh hiện
+     tại, đối chiếu nhiệm vụ đã sinh: chưa sinh ≠ tuân thủ. Trạng thái:
+     NOT_APPLICABLE | INSUFFICIENT_DATA | NOT_GENERATED | NOT_DUE |
+     NON_COMPLIANT | VERIFIED | AUTHORITY_PENDING (đã xác minh vận hành
+     nhưng thẩm quyền phê duyệt còn PENDING — không phải phê duyệt
+     chính thức, không chặn cổng mô phỏng nhưng giữ nhãn).
+     scope: { contractId, workPlanId, workerIds, equipmentIds, zone } —
+     khi khai phạm vi người/thiết bị/gói việc thì chỉ nghĩa vụ thuộc
+     phạm vi đó + cấp hợp đồng/project mới chặn; nghĩa vụ không liên
+     quan không chặn oan toàn hợp đồng. Nghĩa vụ kích hoạt PTW_REQUESTED
+     không chặn EA/WORK_START (chặn đúng bước cấp PTW/bắt đầu việc). */
+  var GATE_STATES = ['NOT_APPLICABLE','INSUFFICIENT_DATA','NOT_GENERATED','NOT_DUE',
+    'NON_COMPLIANT','VERIFIED','AUTHORITY_PENDING'];
+  function evaluateGate(library, context, tasks, action, scope, now) {
+    scope = scope || {}; context = context || {};
+    var nowMs = parseTime(now) != null ? parseTime(now) : Date.now();
+    var byState = {}; GATE_STATES.forEach(function (k) { byState[k] = []; });
+    var entries = [];
+    /* Phase 1.1-D scale: index nhiệm vụ theo nghĩa vụ+đối tượng và sự kiện
+       theo loại trước vòng lặp — trước đây mỗi đối tượng trong phạm vi quét
+       toàn bộ obligationTasks (hàng chục nghìn ở quy mô thật) cho từng
+       nghĩa vụ chặn cổng. Chỉ đổi cách tra cứu, không đổi trạng thái/chặn. */
+    var tasksByOblSubject = {};
+    (tasks || []).forEach(function (t) {
+      if (!t) return;
+      var k = t.obligationId + '|' + t.subjectType + '|' + t.subjectId;
+      (tasksByOblSubject[k] = tasksByOblSubject[k] || []).push(t);
+    });
+    var eventsByType = {};
+    (context.events || []).forEach(function (ev) {
+      (eventsByType[ev.type] = eventsByType[ev.type] || []).push(ev);
+    });
+    function inScope(o, subject) {
+      var t = o.appliesTo.subjectType, id = subject.entity.id;
+      var cid = subject.contract ? subject.contract.id : (subject.entity.contractId || null);
+      if (scope.contractId && cid && cid !== scope.contractId) return false;
+      if (t === 'worker' && isArr(scope.workerIds) && scope.workerIds.indexOf(id) < 0) return false;
+      if (t === 'equipment' && isArr(scope.equipmentIds) && scope.equipmentIds.indexOf(id) < 0) return false;
+      if (t === 'workPackage' && scope.workPlanId && id !== scope.workPlanId) return false;
+      return true;
+    }
+    (library.obligations || []).forEach(function (o) {
+      if (!o.nonCompliance || !o.nonCompliance.blocking
+          || (o.nonCompliance.blocking.blocks || []).indexOf(action) < 0) return;
+      subjectsFor(o, context).forEach(function (subject) {
+        if (!inScope(o, subject)) return;
+        var base = { obligationId: o.id, title: o.title,
+          subjectType: o.appliesTo.subjectType, subjectId: subject.entity.id,
+          contractId: subject.contract ? subject.contract.id : (subject.entity.contractId || null),
+          authorityPending: o.authorityStatus === 'PENDING APPROVAL',
+          pendingRef: o.pendingRef || null, action: action };
+        function put(state, task, reason, blocking) {
+          var e = clone(base); e.state = state; e.taskId = task ? task.id : null;
+          e.reason = reason || ''; e.blocking = !!blocking;
+          e.task = task || null;
+          entries.push(e); byState[state].push(e); return e;
+        }
+        if (subject.conditionState === 'insufficient-data')
+          return put('INSUFFICIENT_DATA', null,
+            'Chưa đủ dữ liệu xác định nghĩa vụ có áp dụng hay không (thiếu phân loại phạm vi/loại việc/loại thiết bị/vai) — bổ sung dữ liệu, không mặc định không áp dụng.', true);
+        if (o.trigger.type === 'event' && o.trigger.event === 'PTW_REQUESTED' && action === 'WORK_START')
+          return put('NOT_DUE', null,
+            'Nghĩa vụ kiểm tra tại yêu cầu PTW — chặn ở bước cấp PTW/bắt đầu việc cụ thể, không chặn EA sẵn sàng phạm vi.', false);
+        var mine = (tasksByOblSubject[o.id + '|' + o.appliesTo.subjectType + '|' + subject.entity.id] || [])
+          .filter(function (t) {
+            return !scope.contractId || !t.contractId || t.contractId === scope.contractId
+              || t.subjectType === 'project';
+          });
+        var applicable = mine.filter(function (t) { return t.lifecycleStatus !== 'NOT_APPLICABLE'; });
+        if (!applicable.length) {
+          if (o.trigger.type === 'event') {
+            var evs = (eventsByType[o.trigger.event] || []).filter(function (ev) {
+              return (!ev.subjectId || o.appliesTo.subjectType === 'project' || ev.subjectId === subject.entity.id)
+                && (!ev.contractId || !base.contractId || ev.contractId === base.contractId);
+            });
+            if (!evs.length)
+              return put('NOT_DUE', null, 'Sự kiện kích hoạt ' + o.trigger.event + ' chưa xảy ra trong phạm vi này.', false);
+            return put('NOT_GENERATED', null,
+              'Sự kiện ' + o.trigger.event + ' đã xảy ra nhưng nhiệm vụ nghĩa vụ chưa được sinh/đồng bộ — chưa sinh không phải tuân thủ.', true);
+          }
+          var anchor = anchorTime(o, subject.entity, subject.contract);
+          if (anchor == null)
+            return put('INSUFFICIENT_DATA', null,
+              'Thiếu mốc ngày ' + o.trigger.anchor + ' để xác định hạn nghĩa vụ — bổ sung dữ liệu kế hoạch/huy động.', true);
+          var dueMs = anchor + (o.trigger.dueOffsetDays || 0) * DAY_MS;
+          if (dueMs > nowMs)
+            return put('NOT_DUE', null, 'Nghĩa vụ chưa tới hạn (' + iso(dueMs).slice(0, 10) + ') và chưa sinh nhiệm vụ.', false);
+          return put('NOT_GENERATED', null,
+            'Nghĩa vụ đã tới hạn nhưng nhiệm vụ chưa được sinh/đồng bộ — chưa sinh không phải tuân thủ.', true);
+        }
+        applicable.forEach(function (t) {
+          var due = parseTime(t.dueAt);
+          if (t.state === 'VERIFIED')
+            return put(t.authorityPending ? 'AUTHORITY_PENDING' : 'VERIFIED', t,
+              t.authorityPending
+                ? 'Đã xác minh vận hành; thẩm quyền phê duyệt còn PENDING APPROVAL (' + (t.pendingRef || '') + ') — không phải phê duyệt chính thức.'
+                : 'Đã xác minh đạt.', false);
+          if (due != null && due > nowMs && t.state !== 'REJECTED')
+            return put('NOT_DUE', t, 'Nhiệm vụ chưa tới hạn (' + String(t.dueAt).slice(0, 10) + ').', false);
+          return put('NON_COMPLIANT', t,
+            'Nhiệm vụ đã tới hạn/theo sự kiện nhưng chưa xác minh (trạng thái ' + t.state + ').', true);
+        });
+      });
+    });
+    /* Nhiệm vụ đã sinh ngoài thư viện hiện hành (legacy/chế tác/thủ công)
+       vẫn chặn cổng theo phạm vi — không lọt vì không có trong library. */
+    var entered = {};
+    entries.forEach(function (e) { if (e.taskId) entered[e.taskId] = true; });
+    (tasks || []).forEach(function (t) {
+      if (!t || entered[t.id] || t.state === 'VERIFIED'
+          || t.lifecycleStatus === 'NOT_APPLICABLE') return;
+      if (!t.blocking || (t.blocking.blocks || []).indexOf(action) < 0) return;
+      if (t.eventType === 'PTW_REQUESTED' && action === 'WORK_START') return;
+      if (scope.contractId && t.contractId && t.contractId !== scope.contractId
+          && t.subjectType !== 'project') return;
+      if (t.subjectType === 'worker' && isArr(scope.workerIds)
+          && scope.workerIds.indexOf(t.subjectId) < 0) return;
+      if (t.subjectType === 'equipment' && isArr(scope.equipmentIds)
+          && scope.equipmentIds.indexOf(t.subjectId) < 0) return;
+      if (t.subjectType === 'workPackage' && scope.workPlanId
+          && t.subjectId !== scope.workPlanId) return;
+      var due = parseTime(t.dueAt);
+      var e = { obligationId: t.obligationId, title: t.title,
+        subjectType: t.subjectType, subjectId: t.subjectId,
+        contractId: t.contractId || null, authorityPending: !!t.authorityPending,
+        pendingRef: t.pendingRef || null, action: action, taskId: t.id, task: t,
+        state: (due != null && due > nowMs && t.state !== 'REJECTED') ? 'NOT_DUE' : 'NON_COMPLIANT',
+        reason: 'Nhiệm vụ nghĩa vụ đã sinh chưa xác minh (trạng thái ' + t.state + ').' };
+      e.blocking = e.state === 'NON_COMPLIANT';
+      entries.push(e); byState[e.state].push(e);
+    });
+    return { action: action, entries: entries, byState: byState,
+      blockers: entries.filter(function (e) { return e.blocking; }) };
+  }
+
   return {
     CLASSIFICATIONS: CLASSIFICATIONS,
+    GATE_STATES: GATE_STATES,
+    roleCodesFor: roleCodesFor,
+    actorRoleCode: actorRoleCode,
+    conditionState: conditionState,
+    evaluateGate: evaluateGate,
     SUBJECT_TYPES: SUBJECT_TYPES,
     validateLibrary: validateLibrary,
     coverage: coverage,

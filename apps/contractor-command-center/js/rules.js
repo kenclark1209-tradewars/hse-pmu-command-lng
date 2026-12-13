@@ -286,15 +286,16 @@
     if (contract.incidentHold) return { blocked: true, code: 'INCIDENT_HOLD', reason: 'Hợp đồng ' + contract.id + ' đang bị giữ phạm vi do sự cố nghiêm trọng — chờ quyết định A1.' };
     return { blocked: false };
   }
-  /* Cổng nghĩa vụ PTW_ISSUE (QA vòng 1, lỗ 4): một nguồn quy tắc ở
-     WsCore.obligationGateReasons; fallback cùng ngữ nghĩa khi Rules
-     chạy độc lập. Chưa sinh nhiệm vụ thì không chặn oan. */
-  function obligationGate(state, action, contractId, opts) {
+  /* Cổng nghĩa vụ PTW_ISSUE (Phase 1.1 A1/A2): một nguồn quy tắc ở
+     WsCore.obligationGateReasons — xác định nghĩa vụ áp dụng ngay tại
+     cổng theo phạm vi việc, chưa sinh nhiệm vụ không phải tuân thủ.
+     Fallback khi Rules chạy độc lập không có WsCore/V7: lọc nhiệm vụ
+     đã sinh (giới hạn đã ghi trong báo cáo Phase 1.1). */
+  function obligationGate(state, action, contractId, opts, scope) {
     var core = wsCore();
     if (core && core.obligationGateReasons)
-      return core.obligationGateReasons(state, action, contractId, opts && opts.now);
+      return core.obligationGateReasons(state, action, contractId, opts && opts.now, scope || {});
     var tasks = state.obligationTasks || [];
-    if (!tasks.length) return [];
     var nowMs = nowOf(opts, state).getTime();
     return tasks.filter(function (t) {
       if (!t || t.state === 'VERIFIED') return false;
@@ -666,7 +667,8 @@
     if (cb.blocked) return { ok: false, code: cb.code, reason: cb.reason };
     var gateChk = gateBlocking(state, sw.contractId, opts);
     if (gateChk.blocked) return { ok: false, code: gateChk.code, reason: gateChk.reason };
-    var oblRe = obligationGate(state, 'PTW_ISSUE', sw.contractId, opts);
+    var oblRe = obligationGate(state, 'PTW_ISSUE', sw.contractId, opts,
+      { zone: sw.zone, swmsId: opts.swmsId });
     if (oblRe.length) return { ok: false, code: 'OBLIGATION_BLOCKING', reasons: oblRe,
       reason: 'Không cấp lại PTW: còn nghĩa vụ chặn cổng PTW_ISSUE chưa xác minh. ' + oblRe.join(' ') };
     // HSE-001: không hard-code SWMS đã duyệt — chọn SWMS thật trong sổ, đúng
@@ -875,7 +877,9 @@
     }
     var cb = contractBlock(state, contract);
     if (cb.blocked) return { ok: false, code: cb.code, reason: cb.reason };
-    var oblReasons = obligationGate(state, 'PTW_ISSUE', ptw.contractId, opts);
+    var oblReasons = obligationGate(state, 'PTW_ISSUE', ptw.contractId, opts,
+      { workPlanId: ptw.workPlanId || null, workerIds: ptw.workerIds,
+        equipmentIds: ptw.equipmentIds, zone: ptw.zone, swmsId: ptw.swmsId });
     if (oblReasons.length) return { ok: false, code: 'OBLIGATION_BLOCKING', reasons: oblReasons,
       reason: 'Chặn cấp PTW: còn nghĩa vụ chặn cổng PTW_ISSUE chưa xác minh. ' + oblReasons.join(' ') };
     if (!ptw.zone) return { ok: false, code: 'INVALID', reason: 'PTW cần khu vực (zone).' };
@@ -1025,7 +1029,7 @@
       var sc = kpi.scorecard(state, c.id, now || SNAPSHOT_DEFAULT);
       if (sc && sc.performanceRating && sc.performanceRating.grade === 'D') gradesD.push(c.id);
     });
-    if (gradesD.length) triggers.push('Hạng D 1 kỳ (' + gradesD.join(', ') + ') — hạn chế xét thầu tạm thời, chưa đủ đề xuất Do Not Use nếu chỉ 1 kỳ');
+    if (gradesD.length) triggers.push('Hạng D 1 kỳ (' + gradesD.join(', ') + ') — đề xuất hạn chế xét thầu/HSEIP chờ phê duyệt, chưa đủ đề xuất Do Not Use nếu chỉ 1 kỳ');
     var prequalExpired = (state.prequalifications || []).some(function (p) {
       return p.contractorId === contractorId && norm(p.status) === 'het han';
     });
@@ -1035,8 +1039,12 @@
     if (hasFAT || (trir != null && trir > 0.50 && majorOverdue > 0)) {
       return { contractorId: contractorId, stage: 'proposed', label: 'Đề xuất Do Not Use', triggers: triggers, decidedBy: null, note: 'Đủ điều kiện ĐỀ XUẤT (§3.4). Quyết định cuối thuộc cấp có thẩm quyền hợp đồng/GĐDA, sau khi A6 đánh giá + A1 đưa ý kiến HSE — scorecard không tự quyết.' };
     }
-    if (gradesD.length || prequalExpired) {
-      return { contractorId: contractorId, stage: 'temporary-restriction', label: 'Hạn chế xét thầu tạm thời', triggers: triggers, decidedBy: null, note: 'Chưa phải Do Not Use: chỉ hạn chế xét thầu mới / huy động mới tạm thời (hạng D 1 kỳ, hoặc tiền kiểm hết hạn — Q-KT7).' };
+    if (prequalExpired) {
+      return { contractorId: contractorId, stage: 'temporary-restriction', label: 'Hạn chế xét thầu tạm thời', triggers: triggers, decidedBy: null, note: 'Tiền kiểm hết hạn (Q-KT7) — chưa đủ điều kiện mời thầu mới tới khi tiền kiểm lại; đây là điều kiện hồ sơ, không phải chế tài từ điểm.' };
+    }
+    if (gradesD.length) {
+      /* Phase 1.1 A4: hạng D không tự động chế tài — chỉ đề xuất. */
+      return { contractorId: contractorId, stage: 'proposed-restriction', label: 'Đề xuất hạn chế xét thầu (PROPOSED)', triggers: triggers, decidedBy: null, note: 'Hạng D 1 kỳ: ĐỀ XUẤT hạn chế xét thầu mới/HSEIP (PROPOSED — chờ cấp có thẩm quyền phê duyệt; scorecard không tự áp chế tài, chưa phải Do Not Use).' };
     }
     return { contractorId: contractorId, stage: 'none', label: 'Không có hạn chế', triggers: triggers, decidedBy: null, note: 'Chưa đủ điều kiện đề xuất Do Not Use; scorecard không tự đình chỉ hợp đồng.' };
   }

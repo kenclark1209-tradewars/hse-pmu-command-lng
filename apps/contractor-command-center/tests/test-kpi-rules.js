@@ -64,21 +64,21 @@ function fresh() { return Seed.baseSeed(); }
 (function () {
   const s = fresh();
   const sc = KPI.scorecard(s, 'HĐ-EPC-02-2026', NOW);
-  check('c', 'EPC-02 Performance Rating = 62,5', sc.performanceRating.score === 62.5, 'score=' + sc.performanceRating.score);
-  check('c', 'EPC-02 hạng C', sc.performanceRating.grade === 'C', 'grade=' + sc.performanceRating.grade);
+  check('c', 'EPC-02 Performance Rating = 50 (Phase 1.1: bỏ Assurance 25% khỏi điểm nhà thầu)', sc.performanceRating.score === 50, 'score=' + sc.performanceRating.score);
+  check('c', 'EPC-02 hạng D (Phase 1.1 A4)', sc.performanceRating.grade === 'D', 'grade=' + sc.performanceRating.grade);
   const g = sc.performanceRating.groups;
-  check('c', 'Nhóm CC 0 / Assurance 100 / CoW 75 / NCR-CAPA 75 / Competency 100',
-    g.cc.bandScore === 0 && g.assurance.bandScore === 100 && g.cow.bandScore === 75 && g.ncrcapa.bandScore === 75 && g.competency.bandScore === 100,
-    JSON.stringify({ cc: g.cc.bandScore, assurance: g.assurance.bandScore, cow: g.cow.bandScore, ncrcapa: g.ncrcapa.bandScore, competency: g.competency.bandScore }));
+  check('c', 'Nhóm nhà thầu CC 0 / CoW 75 / NCR-CAPA 75 / Competency 100; Assurance tách Operational KPI',
+    g.cc.bandScore === 0 && !g.assurance && sc.operationalKpi.assurance.bandScore === 100 && g.cow.bandScore === 75 && g.ncrcapa.bandScore === 75 && g.competency.bandScore === 100,
+    JSON.stringify({ cc: g.cc.bandScore, assurance: sc.operationalKpi.assurance.bandScore, cow: g.cow.bandScore, ncrcapa: g.ncrcapa.bandScore, competency: g.competency.bandScore }));
   check('c', 'CoW tính theo thời gian thực: 21/25 = 84% (vẫn band B)', g.cow.numerator === 21 && g.cow.denominator === 25 && g.cow.pct === 84, g.cow.numerator + '/' + g.cow.denominator + ' = ' + g.cow.pct + '%');
-  check('c', 'Assurance 23/25 = 92% band A; Competency 49/52 ≈ 94,23% band A',
-    g.assurance.numerator === 23 && g.assurance.denominator === 25 && g.competency.numerator === 49 && g.competency.denominator === 52, '');
+  check('c', 'Operational KPI Assurance 23/25 = 92% band A; Competency 49/52 ≈ 94,23% band A',
+    sc.operationalKpi.assurance.numerator === 23 && sc.operationalKpi.assurance.denominator === 25 && g.competency.numerator === 49 && g.competency.denominator === 52, '');
   check('c', '4 đầu ra độc lập đều có mặt', !!sc.performanceRating && !!sc.criticalControlStatus && !!sc.operatingEligibility && !!sc.contractualStatus, '');
   check('c', 'CC Status: 01 mất hiệu lực (CC-07) / 04 hiệu lực / 00 suy giảm',
     eq(sc.criticalControlStatus.ineffective, ['CC-07']) && sc.criticalControlStatus.effective === 4 && sc.criticalControlStatus.degraded === 0, JSON.stringify(sc.criticalControlStatus));
   check('c', 'Eligibility: Tạm dừng có điều kiện (điện tạm Z2)', sc.operatingEligibility.status === 'Tạm dừng có điều kiện' && /Z2/.test(sc.operatingEligibility.scope || ''), sc.operatingEligibility.status + ' / ' + sc.operatingEligibility.scope);
   check('c', 'Contractual: Bình thường + yêu cầu HSEIP (không tự đình chỉ dù CC mất hiệu lực)',
-    sc.contractualStatus.status === 'Bình thường' && sc.contractualStatus.hseipRequired === true, JSON.stringify(sc.contractualStatus));
+    sc.contractualStatus.status === 'Bình thường' && sc.contractualStatus.hseipRequired === false && sc.contractualStatus.hseipProposed === true, JSON.stringify(sc.contractualStatus));
   check('c', 'TRIR 0,34 / LTIR 0,17 / 1.176.471 giờ (hiển thị riêng, không chấm hạng)',
     sc.trir === 0.34 && sc.ltir === 0.17 && sc.hours === 1176471, 'trir=' + sc.trir + ' ltir=' + sc.ltir + ' hours=' + sc.hours);
   // N/A: hợp đồng mỏng dữ liệu không được cho 100đ, không công bố hạng khi ≥2 nhóm N/A.
@@ -168,7 +168,7 @@ function fresh() { return Seed.baseSeed(); }
   const dnu31 = Rules.classifyDoNotUse(s, 'NTP-31', NOW);
   const dnu02 = Rules.classifyDoNotUse(s, 'EPC-02', NOW);
   check('e', 'NTP-31: Do Not Use CHÍNH THỨC (đã có quyết định trong hồ sơ)', dnu31.stage === 'formal', dnu31.stage);
-  check('e', 'EPC-02: không Do Not Use dù CC mất hiệu lực + hạng C', dnu02.stage === 'none', dnu02.stage + ' | ' + dnu02.note);
+  check('e', 'EPC-02: không Do Not Use dù CC mất hiệu lực + hạng D (không chế tài tự động)', dnu02.stage === 'proposed-restriction', dnu02.stage + ' | ' + dnu02.note);
   const decideBlocked = Rules.decideDoNotUse(s, 'A1', 'EPC-02', 'approve', {});
   check('e', 'A1 KHÔNG được quyết Do Not Use (chỉ cấp có thẩm quyền hợp đồng/GĐDA)', decideBlocked.ok === false, 'code=' + decideBlocked.code);
   // HSE-007/QA-006: quyết cần đề xuất đang chờ + ý kiến A1 + căn cứ văn bản.
@@ -413,7 +413,7 @@ const Clock = window.CCC.Clock;
   const cons = s.contracts.filter(c => c.contractorId === 'NTP-02' || c.contractor === 'NTP-02');
   check('T-18', 'NTP-02 có 2 hợp đồng', cons.length === 2, cons.map(c => c.id).join(','));
   const scores = cons.map(c => KPI.scorecard(s, c.id).performanceRating.score);
-  check('T-18', 'Scorecard tính riêng từng hợp đồng (không gộp pháp nhân)', scores[0] === 78.75 && scores[1] !== 78.75, scores.join('/'));
+  check('T-18', 'Scorecard tính riêng từng hợp đồng (không gộp pháp nhân)', scores[0] === 80 && scores[1] !== 80, scores.join('/'));
 })();
 // T-19 Đóng NCR không bằng chứng / CAPA chưa xác minh bị chặn; đủ luồng thì đóng được.
 (function () {
@@ -602,8 +602,8 @@ const Clock = window.CCC.Clock;
     check('R', 'HSE-008 TRIR kèm kỳ/số ca/chất lượng dữ liệu', !!sc.dataQuality && sc.dataQuality.recordableCases > 0 && !!sc.dataQuality.period, JSON.stringify(sc.dataQuality));
     Rules.restoreCriticalControl(s, 'CC-07', { verifiedBy: 'A1', evidence: 'CVR-CC-07-2026-12-11', now: NOW });
     const sc2 = KPI.scorecard(s, 'HĐ-EPC-02-2026', NOW);
-    check('R', 'HSE-008 điểm kỳ giữ 62,5, hiện tại 92,5 sau khôi phục CC',
-      sc2.performanceRating.score === 62.5 && sc2.performanceRating.currentScore === 92.5,
+    check('R', 'HSE-008 điểm kỳ giữ 50, hiện tại 90 sau khôi phục CC (Phase 1.1 A4)',
+      sc2.performanceRating.score === 50 && sc2.performanceRating.currentScore === 90,
       sc2.performanceRating.score + '/' + sc2.performanceRating.currentScore);
     const s3 = fresh();
     s3.criticalControls.forEach(c => { if (c.contractId === 'HĐ-EPC-02-2026') c.status = 'Chưa xác minh'; });

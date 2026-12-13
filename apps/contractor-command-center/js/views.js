@@ -2005,7 +2005,7 @@
               + '<td>' + esc(outLabel(r.sc && r.sc.criticalControlStatus)) + '</td><td>' + esc(outLabel(r.sc && r.sc.operatingEligibility)) + '</td><td>' + esc(outLabel(r.sc && r.sc.contractualStatus)) + '</td>'
               + '<td><a href="#/contractors?c=' + encodeURIComponent(r.c.contractorId) + '">Passport →</a></td></tr>';
           }).join('') + '</tbody></table></div>'
-        + '<p class="progress-note">Xếp hạng theo điểm kỳ (giữ lịch sử sự kiện trong kỳ); cột "Hiện tại" chỉ hiện khi khác điểm kỳ, VD sau khi khôi phục kiểm soát trọng yếu. Trọng số 30/25/15/15/15' + decisionTag('DEMO PARAMETER') + '.</p>'
+        + '<p class="progress-note">Xếp hạng theo điểm kỳ (giữ lịch sử sự kiện trong kỳ); cột "Hiện tại" chỉ hiện khi khác điểm kỳ, VD sau khi khôi phục kiểm soát trọng yếu. Trọng số nhà thầu 30/15/15/15 (Assurance tách Operational KPI)' + decisionTag('DEMO PARAMETER') + '.</p>'
         : empty('Chưa có hợp đồng nào có điểm Performance Rating.'))
       + (withoutScore.length ? '<p class="progress-note">Chưa đủ dữ liệu — Insufficient Data (' + withoutScore.length + ', không sinh điểm giả): ' + withoutScore.slice(0, 12).map(function (r) { return '<a href="#/evaluation?c=' + encodeURIComponent(r.c.id) + '">' + esc(r.c.id) + '</a>'; }).join(', ') + (withoutScore.length > 12 ? '…' : '') + '</p>' : '');
     var trends = null;
@@ -2128,7 +2128,7 @@
       + (sc ? '<div class="grid g5">'
         + outCard('1 · Performance Rating (kỳ)', periodTxt,
             'Hiện tại: <b>' + esc(currentTxt) + '</b>. Khôi phục kiểm soát chỉ đổi điểm hiện tại, không xóa dấu vết kỳ.',
-            'Trọng số 30/25/15/15/15' + decisionTag('DEMO PARAMETER') + ' · hạng A ≥90, B ≥75, C ≥60, D &lt;60.')
+            'Trọng số nhà thầu 30/15/15/15 (Assurance tách Operational KPI)' + decisionTag('DEMO PARAMETER') + ' · hạng A ≥90, B ≥75, C ≥60, D &lt;60.')
         + outCard('2 · Critical Control Status', outLabel(sc.criticalControlStatus),
             esc('Có hiệu lực ' + (sc.criticalControlStatus.effective || 0) + ' · suy giảm ' + (sc.criticalControlStatus.degraded || 0)
               + ' · mất hiệu lực ' + ((sc.criticalControlStatus.ineffective || []).join(', ') || '0')

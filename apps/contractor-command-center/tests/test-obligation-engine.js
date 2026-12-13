@@ -27,16 +27,19 @@ check('validateLibrary ok (mọi DR link tồn tại trong 127 mục)', v.ok, v.
 eq('Không cảnh báo PENDING thiếu pendingRef', v.warnings.length, 0);
 
 const cov = Engine.coverage(Library);
-eq('Truy vết 57/59 tài liệu', cov.documentsTraced, 57);
-eq('Chưa truy vết đúng LNG-0170 + LNG-0305', cov.documentsUntraced.sort().join(','), 'LNG-0170,LNG-0305');
+eq('Truy vết 58/59 tài liệu (Phase 1.1-C: LNG-0305 có OBL-GOV-13)', cov.documentsTraced, 58);
+eq('Chưa truy vết đúng LNG-0170 (bối cảnh camp, không nghĩa vụ vận hành)', cov.documentsUntraced.sort().join(','), 'LNG-0170');
 check('Có tài liệu truy vết tới điều khoản kiểm chứng', cov.documentsClauseVerified >= 10, 'got ' + cov.documentsClauseVerified);
 check('Liên kết DR phân biệt >=60 mã (tái sử dụng, không nhân bản)', cov.drLinksDistinct >= 60, 'got ' + cov.drLinksDistinct);
 check('Có nghĩa vụ PENDING APPROVAL giữ cờ', cov.authorityPending > 0, 'got ' + cov.authorityPending);
 ['LAW', 'CONTRACT', 'PROJECT STANDARD', 'PROPOSED'].forEach(c =>
   check('Có phân loại ' + c, (cov.byClassification[c] || 0) > 0));
-// Không bịa trang: mọi nghĩa vụ ghi rõ chưa xác định trang
+// Không bịa trang: trang chỉ ghi khi mục lục tài liệu ghi số trang (Phase 1.1-C),
+// còn lại ghi rõ chưa xác định trang.
 check('Mọi nghĩa vụ ghi rõ tình trạng trang (không bịa số trang)',
-  Library.obligations.every(o => o.source.page === 'chưa xác định trang'));
+  Library.obligations.every(o => o.source.page === 'chưa xác định trang' || /^tr\./.test(o.source.page)));
+check('Có nghĩa vụ truy vết tới trang mục lục (Phase 1.1-C)',
+  Library.obligations.filter(o => /^tr\./.test(o.source.page)).length >= 25);
 // Vertical slice domains đều có nghĩa vụ
 ['Tiền kiểm & trao thầu', 'Huy động & readiness', 'Induction & năng lực', 'SWMS/JSA/START',
  'PTW & SIMOPS', 'Critical Control & kiểm tra', 'Sự cố & ứng cứu', 'An ninh & ra vào',

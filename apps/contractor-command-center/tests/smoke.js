@@ -170,7 +170,7 @@ async function main() {
       ['readiness', 'S05', ['G0', 'G7', '46']],
       ['field', 'S06', ['PTW-1042', 'CC-10', 'Mất hiệu lực']],
       ['remediation', 'S07', ['NCR-118', 'SW-014', 'CC-07']],
-      ['evaluation', 'S08', ['62,5', 'TRIR', '0,25']], // UX-018: số vi-VN
+      ['evaluation', 'S08', ['50', 'TRIR', '0,25']], // UX-018: số vi-VN
     ];
     for (const [route, id, needles] of routeChecks) {
       await go(route);
@@ -259,12 +259,12 @@ async function main() {
       'blockedNight=' + blockedNight + ' restored=' + restored + ' CC-07=' + cc07Now
       + ' CC-10=' + cc10Now + ' SW sau khôi phục=' + swStillOpen + ' SW sau 4 bước=' + swAfter + ' PTW cấp lại=' + ptwRe);
 
-    // S16: Bước 6 — scorecard tính lại sau thay đổi (62,5 C → 92,5 A).
+    // S16: Bước 6 — scorecard tính lại sau thay đổi (50 D → 90 A, Phase 1.1 bỏ Assurance khỏi điểm nhà thầu).
     await cdp.eval('CCC.Present.goTo(5)');
     await sleep(400);
     let t6 = await cdp.eval('document.querySelector(".present-inner").innerText');
-    check('S16', 'Present bước 6: điểm kỳ 62,5 C giữ dấu vết, hiện tại 92,5 A sau khôi phục (HSE-008/015)',
-      t6.includes('92,5') && t6.includes('62,5') && t6.includes('Capability') || (t6.includes('92,5') && t6.includes('62,5') && t6.includes('Đánh giá năng lực')), '');
+    check('S16', 'Present bước 6: điểm kỳ 50 D giữ dấu vết, hiện tại 90 A sau khôi phục (HSE-008/015)',
+      t6.includes('90') && t6.includes('50') && t6.includes('Capability') || (t6.includes('90') && t6.includes('50') && t6.includes('Đánh giá năng lực')), '');
 
     // S17: Nút Reset trong present (Bắt đầu từ dữ liệu gốc) + localStorage save/load.
     await cdp.eval('document.getElementById("btnPresentResetSeed").click()');

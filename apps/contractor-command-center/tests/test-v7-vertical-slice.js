@@ -149,24 +149,62 @@ check('VS21 sinh thêm nhiệm vụ cho lao động/thiết bị/gói việc th�
 
 /* Nộp → xác minh nghĩa vụ: tách người nộp/xác minh, GUEST bị chặn */
 const task0 = st.obligationTasks.find(t => t.state === 'OPEN');
+const task0Performer = (task0.performRoleCodes || ['EPC'])[0];
+const task0Verifier = (task0.verifyRoleCodes || ['A6']).find(r => r !== task0Performer) || 'A6';
 check('VS22 GUEST không nộp được bằng chứng nghĩa vụ',
-  V7.submitTaskEvidence(st, task0.id, 'BB-V7-001', 'GUEST').ok === false);
-check('VS23 nộp bằng chứng nghĩa vụ', V7.submitTaskEvidence(st, task0.id, 'BB-V7-001', 'EPC').ok);
+  V7.submitTaskEvidence(st, task0.id, evidenceRecordFor(st, task0), 'GUEST').ok === false);
+check('VS23 nộp bằng chứng nghĩa vụ liên kết bản ghi thật đúng vai thực hiện',
+  V7.submitTaskEvidence(st, task0.id, evidenceRecordFor(st, task0), task0Performer).ok);
 check('VS24 người nộp không tự xác minh được',
-  V7.verifyTaskEvidence(st, task0.id, 'approve', 'EPC').ok === false);
-check('VS25 người xác minh khác xác minh đạt',
-  V7.verifyTaskEvidence(st, task0.id, 'approve', 'A6').ok && task0.state === 'VERIFIED');
+  V7.verifyTaskEvidence(st, task0.id, 'approve', task0Performer).ok === false);
+check('VS25 người xác minh đúng thẩm quyền nghĩa vụ xác minh đạt',
+  V7.verifyTaskEvidence(st, task0.id, 'approve', task0Verifier).ok && task0.state === 'VERIFIED');
 
 /* Cổng nghĩa vụ nối thật (QA vòng 1): nhiệm vụ chặn cổng tới hạn chưa
    xác minh phải chặn EA/PTW; xác minh đủ (bằng chứng có cấu trúc, người
    xác minh khác người nộp) mới qua cổng. */
+/* Phase 1.1: ca dương phải đủ nghĩa vụ thật — nộp bằng chứng liên kết bản
+   ghi thật (hồ sơ DR Đạt/SWMS/CC) bởi vai thực hiện, xác minh bởi vai
+   xác minh của từng nghĩa vụ. Không dùng mã bằng chứng bịa. */
+function evidenceRecordFor(st, task) {
+  const doc = (st.documents || []).find(d => (task.drLinks || []).includes(d.catalogueCode)
+    && d.contractId === task.contractId && /Đạt/.test(d.status) && !/Không/.test(d.status)
+    && (!d.subjectId || ['contract','project'].includes(task.subjectType)
+      || d.subjectId === task.subjectId));
+  if (doc) return doc.id;
+  const rec = (st.swms || []).find(x => x.contractId === task.contractId)
+    || (st.criticalControls || []).find(x => x.contractId === task.contractId)
+    || (st.inspections || []).find(x => x.contractId === task.contractId);
+  return rec && rec.id;
+}
+function verifyObligationsVS(st, action, contractId, now, scope) {
+  for (let round = 0; round < 6; round++) {
+    const blockers = W.obligationGateBlockers(st, action, contractId, now, scope || {});
+    if (!blockers.length) return true;
+    let progressed = false;
+    blockers.forEach(t => {
+      if (t.synthetic) return;
+      const vCode = (t.verifyRoleCodes || [])[0] || 'A4';
+      const verifier = (t.evidence && t.evidence.submittedBy === vCode)
+        ? vCode + ' — người xác minh độc lập' : vCode;
+      if (t.state !== 'SUBMITTED') {
+        const pCode = (t.performRoleCodes || []).find(r => r !== vCode)
+          || (t.performRoleCodes || [])[0] || 'EPC';
+        const performer = pCode === vCode ? pCode + ' — người thực hiện' : pCode;
+        const sub = V7.submitTaskEvidence(st, t.id, evidenceRecordFor(st, t), performer, { now });
+        if (!sub.ok) { if (process.env.DEBUG_OBL) console.log('SUBMIT-FAIL', t.id, performer, sub.error); return; }
+      }
+      const vr = V7.verifyTaskEvidence(st, t.id, 'approve', verifier, { now });
+      if (vr.ok) progressed = true;
+      else if (process.env.DEBUG_OBL) console.log('VERIFY-FAIL', t.id, verifier, vr.error);
+    });
+    if (!progressed) return false;
+  }
+  return W.obligationGateBlockers(st, action, contractId, now, scope || {}).length === 0;
+}
+
 function verifyBlocking(action) {
-  let n = 0;
-  W.obligationGateBlockers(st, action, 'HD-V7QA', NOW).forEach(t => {
-    if (t.state !== 'SUBMITTED') V7.submitTaskEvidence(st, t.id, 'BB-V7-OBL-001', 'EPC');
-    if (V7.verifyTaskEvidence(st, t.id, 'approve', 'A6').ok) n++;
-  });
-  return n;
+  return verifyObligationsVS(st, action, 'HD-V7QA', NOW, {}) ? 1 : 0;
 }
 const openTask = st.obligationTasks.find(t => t.state === 'OPEN');
 check('VS49 evidence nghĩa vụ ref không có cấu trúc bị chặn',
