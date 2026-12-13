@@ -249,7 +249,7 @@ async function main() {
     const cc10Now = await cdp.eval('CCC.Store.get().criticalControls.find(c=>c.id==="CC-10").status');
     const swStillOpen = await cdp.eval('CCC.Store.get().stopWorks.find(s=>s.id==="SW-014").status');
     // HSE-001: người trình diễn tự chọn SWMS thật + xác nhận JSA/LOTO (không hard-code).
-    await cdp.eval('document.getElementById("presentSwmsSel").value = "SWMS-EPC02-118"; document.getElementById("presentJsa").checked = true; document.getElementById("presentLoto").checked = true;');
+    await cdp.eval('document.getElementById("presentSwmsSel").value = "SWMS-EPC02-118"; document.getElementById("presentJsa").value = "JSA-BB-001"; document.getElementById("presentLoto").value = "LOTO-BB-001";');
     await cdp.eval('document.querySelector(\'[data-act="lift-flow"]\').click()'); await sleep(400);
     const swAfter = await cdp.eval('CCC.Store.get().stopWorks.find(s=>s.id==="SW-014").status');
     const ptwRe = await cdp.eval('(CCC.Store.get().ptw||[]).map(p=>p.id).filter(id=>id.indexOf("PTW-SW-014-RE")===0).join(",")');

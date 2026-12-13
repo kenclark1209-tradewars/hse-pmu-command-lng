@@ -171,7 +171,8 @@
       schemaRev: 2,
       contractors: [], packages: [], participations: [], contracts: [], contractAddenda: [], relationships: [],
       prequalifications: [], scorecardCompany: [], gates: [], gateAssessments: [], gateItems: [],
-      workPlans: [], executionAuthorizations: [], tasks: [], shifts: [], workerAssignments: [],
+      workPlans: [], executionAuthorizations: [], tasks: [], obligationTasks: [],
+      shifts: [], workerAssignments: [],
       ptw: [], ptwClosed: [], ptwOtherSamples: [], criticalControls: [], controlVerifications: [],
       verificationChecks: [], inspections: [], ncrs: [], ncrsClosed: [], capas: [], incidents: [],
       stopWorks: [], mocs: [], documents: [], requirements: [], requirementVersions: [],
@@ -281,6 +282,33 @@
     return String(opts.evidenceRef || opts.evidence || data.evidenceRef || data.evidence
       || data.inspectionEvidenceRef || data.verificationEvidenceRef || '').trim();
   }
+  /* V7 P0: bằng chứng phải là mã biên bản có cấu trúc (khớp rules.evidenceOk),
+     checkbox/chuỗi tự do không thay bằng chứng. */
+  function evidenceStructured(v) {
+    var t = String(v == null ? '' : v).trim();
+    return t.length >= 5 && /^[A-Za-z0-9][A-Za-z0-9\-_\/.]*$/.test(t) && /[0-9]/.test(t) && /[-_\/]/.test(t);
+  }
+  /* OWNER DECISION V2.0 (13/12/2026) — Giai đoạn 1: gói quản lý trực tiếp mặc
+     định Chủ đầu tư kiêm Tổng thầu, một hệ HSSE thống nhất; Mode 2 giữ cho gói
+     EPC độc lập, không tự chuyển dữ liệu cũ. Phân cấp ký PTW/SWMS theo năng
+     lực/loại việc/rủi ro/khu vực/ca/custody chưa duyệt = PENDING APPROVAL,
+     không mặc định A1 ký mọi thứ. 1:50 (HSSE nhà thầu) và 1:10 (giám sát) là
+     tham số cấu hình tham chiếu, chưa phải định mức. Scorecard (đánh giá nhà
+     thầu theo kỳ) tách khỏi Operational KPI (vận hành hằng ngày). */
+  var GOVERNANCE_V7 = {
+    decision: 'OWNER DECISION V2.0 — 13/12/2026, Giai đoạn 1',
+    defaultModel: 'Chủ đầu tư kiêm Tổng thầu — quản lý trực tiếp nhà thầu, một hệ HSSE thống nhất',
+    mode2: 'Giữ cho gói EPC độc lập; không tự chuyển dữ liệu cũ sang mô hình trực tiếp',
+    ptw: 'PTW tập trung; EA = điều kiện sẵn sàng phạm vi, PTW = kiểm soát việc cụ thể, không phê duyệt trùng lặp; phân cấp cấp phép PENDING APPROVAL',
+    swms: 'SWMS hai khóa Ban thi công + Ban HSSE (gói trực tiếp); người lập khác người phê duyệt',
+    simops: 'Ban thi công điều phối giao diện; Ban HSSE quản trị điều kiện an toàn; custody theo đơn vị được ủy quyền',
+    staffing: { corePA1: 12, flexibleResources: true,
+      contractorHseRatioRef: '1:50', supervisorRatioRef: '1:10',
+      ratioStatus: 'Tham số cấu hình tham chiếu — chưa phải định mức, PENDING APPROVAL khi áp dụng' },
+    pendingApproval: ['Phân cấp issuer PTW theo loại việc/rủi ro/khu vực/ca + trực đêm/cuối tuần',
+      'Danh mục SWMS life-critical và cấp ký hai khóa theo rủi ro', 'Ma trận SIMOPS/custody chi tiết',
+      'Thang điểm Scorecard và hệ quả hợp đồng', 'Định mức nhân sự HSSE/giám sát (1:50, 1:10)']
+  };
   function actorRoleOf(v) {
     var t = String(v == null ? '' : v).trim();
     if (!t) return '';
@@ -1613,8 +1641,8 @@
       readyToWork: !!(elig && elig.status === 'Được phép làm việc'),
       gateReadyByDocuments: ev.ready,
       executionReady: ev.ready && st.workPlans.some(function (w) { return w.contractId === contractId && /da phe duyet|dang thuc hien/.test(norm(w.status)); }),
-      ptwAuthority: !c ? '—' : (c.mode === 'Mode 2' ? 'EPC cấp PTW (Mode 2) — chủ đầu tư assurance, không cấp thay EPC'
-        : c.mode === 'Mode 1' ? 'Theo HSE-MS chủ đầu tư/vận hành (Mode 1)' : 'Mode 3 — theo phạm vi đã đánh giá, xác nhận quyền cấp PTW trong hợp đồng'),
+      ptwAuthority: !c ? '—' : (c.mode === 'Mode 2' ? 'EPC cấp PTW (Mode 2 — gói EPC độc lập) — chủ đầu tư kiểm chứng, không cấp thay EPC'
+        : 'PTW tập trung Ban HSSE (quản lý trực tiếp) — phân cấp cấp phép PENDING APPROVAL, hiện chỉ mô phỏng/ghi nhận, không phát hành giấy phép thật'),
       blockers: ev.blockers, warnings: ev.warnings, disabledRequirements: ev.disabled };
   }
   function createWorkPlan(st, data) {
@@ -1631,6 +1659,7 @@
       workType: data.workType || '', workerIds: Array.isArray(data.workerIds) ? data.workerIds : [],
       equipmentIds: Array.isArray(data.equipmentIds) ? data.equipmentIds : [],
       criticalControlIds: Array.isArray(data.criticalControlIds) ? data.criticalControlIds : [],
+      noEquipment: data.noEquipment === true,
       plannedStartDate: data.plannedStartDate || '', plannedEndDate: data.plannedEndDate || '',
       actualStartDate: '', actualEndDate: '', supervisorId: data.supervisorId || '', executionAuthorizationId: '' };
     st.workPlans.push(w); log(st, 'workplan-created', w.id + ' · ' + c.id + ' (lập kế hoạch được kể cả khi gate chưa đạt)');
@@ -1652,38 +1681,117 @@
     }
     if (w.executionAuthorizationId || /da cho phep bat dau|dang thuc hien/.test(norm(w.status || '')))
       reasons.push('Kế hoạch công việc ' + w.id + ' đã được cho phép bắt đầu/đang thực hiện — không authorize lặp.');
-    var swmsOk = st.swms.some(function (s) {
-      return s.contractId === w.contractId && /da phe duyet/.test(norm(s.status))
-        && (!s.workPlanId || s.workPlanId === w.id)
-        && (!s.zone || !w.zone || statusKey(s.zone) === statusKey(w.zone))
-        && (!s.expiryDate || (isDateStr(s.expiryDate) && s.expiryDate >= today(opts.now)));
+    /* V7 P0-A: EA là điều kiện sẵn sàng PHẠM VI — bắt buộc kiểm đầy đủ
+       phạm vi/khu vực, tổ đội + giám sát trực tiếp (workerCompliance đầy đủ,
+       không chỉ induction), thiết bị (equipmentCompliance đầy đủ), quan hệ
+       hợp đồng của từng người/thiết bị/CC, SWMS (gói trực tiếp: hai khóa
+       thi công + HSSE) và bằng chứng Critical Control. Thiếu bất kỳ điều
+       kiện bắt buộc nào cũng chặn kèm lý do cụ thể; checkbox không thay
+       bằng chứng. PTW việc cụ thể kiểm riêng ở rules.g4JobCheck/issuePTW —
+       EA không phê duyệt trùng PTW. */
+    var contractA = find(st.contracts, w.contractId);
+    if (!contractA) reasons.push('Không tìm thấy hợp đồng ' + w.contractId + ' của kế hoạch công việc — không cho phép bắt đầu.');
+    if (!String(w.scope || '').trim())
+      reasons.push('Chưa khai phạm vi công việc (scope) của kế hoạch ' + w.id + ' — EA chỉ cấp cho phạm vi xác định.');
+    var workZoneA = String(w.zone || (contractA && contractA.zone) || '').trim();
+    if (!workZoneA) reasons.push('Chưa xác định khu vực công việc — không cấp EA không khu vực.');
+    else if (contractA && contractA.zone && statusKey(workZoneA) !== statusKey(contractA.zone)
+        && !(zoneCodeOf(workZoneA) && zoneCodeOf(workZoneA) === zoneCodeOf(contractA.zone)))
+      reasons.push('Khu vực công việc ' + workZoneA + ' ngoài phạm vi hợp đồng ' + contractA.id
+        + ' (' + contractA.zone + ') — sửa phạm vi/khu vực hoặc phụ lục hợp đồng trước khi xin EA.');
+    var directMode = !contractA || contractA.mode !== 'Mode 2';
+    var swmsMatch = (st.swms || []).filter(function (x) {
+      return x.contractId === w.contractId && /da phe duyet/.test(norm(x.status))
+        && (!x.workPlanId || x.workPlanId === w.id)
+        && (!x.zone || !workZoneA || statusKey(x.zone) === statusKey(workZoneA)
+          || (zoneCodeOf(x.zone) && zoneCodeOf(x.zone) === zoneCodeOf(workZoneA)))
+        && (!x.expiryDate || (isDateStr(x.expiryDate) && x.expiryDate >= today(opts.now)));
     });
-    if (!swmsOk) reasons.push('Chưa có SWMS đã phê duyệt đúng công việc/khu vực và còn hiệu lực (G4-1, Q11: EPC phê duyệt Mode 2).');
-    var ccScope = st.criticalControls.filter(function (x) {
-      return x.contractId === w.contractId
-        && (!(w.criticalControlIds || []).length || w.criticalControlIds.indexOf(x.id) >= 0
-          || !x.zone || !w.zone || statusKey(x.zone) === statusKey(w.zone));
-    });
-    var ccBad = ccWorkBlockers(st, ccScope);
-    ccBad.forEach(function (x) { reasons.push('Kiểm soát trọng yếu bắt buộc ' + x.id + ' đang ' + x.status + ' — chặn bắt đầu việc trong phạm vi tới khi xác minh/khôi phục hoặc có biện pháp bù đã xác minh.'); });
-    (st.equipment || []).filter(function (x) {
-        return x.contractId === w.contractId
-          && (!(w.equipmentIds || []).length || w.equipmentIds.indexOf(x.id) >= 0)
-          && x.inspectionExpiry && x.inspectionExpiry < today(opts.now);
-      })
-      .forEach(function (x) { reasons.push('Thiết bị ' + x.id + ' hết hạn kiểm định ' + x.inspectionExpiry + ' — chặn dùng thiết bị này, không override (X3).'); });
-    (st.equipment || []).filter(function (x) {
-        return x.contractId === w.contractId
-          && (!(w.equipmentIds || []).length || w.equipmentIds.indexOf(x.id) >= 0)
-          && x.inspectionVerificationStatus === 'pending';
-      })
-      .forEach(function (x) { reasons.push('Thiết bị ' + x.id + ' đang chờ xác minh kiểm định/hiệu chuẩn'
-        + (x.claimedInspectionExpiry ? ' (hạn khai báo ' + x.claimedInspectionExpiry + ' chưa có hiệu lực)' : '')
-        + ' — B-khu vực/A1/A2 xác minh kèm bằng chứng mới được dùng (QA-N2).'); });
-    (w.workerIds || []).forEach(function (wid) {
+    if (!swmsMatch.length)
+      reasons.push('Chưa có SWMS đã phê duyệt đúng hợp đồng/công việc/khu vực và còn hiệu lực (G4-1).');
+    else if (directMode && !swmsMatch.some(function (x) {
+        return String(x.constructionLockBy || '').trim() && String(x.hsseLockBy || '').trim()
+          && statusKey(x.constructionLockBy) !== statusKey(x.hsseLockBy);
+      }))
+      reasons.push('SWMS gói quản lý trực tiếp chưa đủ hai khóa Ban thi công + Ban HSSE (hai người/khóa khác nhau) — khóa HSSE/khóa thi công còn thiếu, chưa cấp EA.');
+    /* Tổ đội + giám sát trực tiếp: nhà thầu giữ line management, Ban HSSE
+       kiểm chứng điều kiện — từng người phải thuộc đúng hợp đồng và đạt
+       workerCompliance đầy đủ. */
+    var crewIds = Array.isArray(w.workerIds) ? w.workerIds : [];
+    if (!crewIds.length)
+      reasons.push('Chưa khai tổ đội (workerIds) cho kế hoạch ' + w.id + ' — EA không cấp cho việc không tổ đội xác định.');
+    crewIds.forEach(function (wid) {
       var wk = (st.workers || []).find(function (x) { return x.id === wid; });
-      if (!wk) reasons.push('Lao động phân công ' + wid + ' không tồn tại trong danh sách huy động.');
-      else if (!workerInducted(wk, opts.now)) reasons.push('Lao động ' + wid + ' chưa xác nhận induction — không phân công việc.');
+      if (!wk) { reasons.push('Lao động phân công ' + wid + ' không tồn tại trong danh sách huy động.'); return; }
+      if (wk.contractId !== w.contractId) {
+        reasons.push('Lao động ' + wid + ' thuộc hợp đồng ' + (wk.contractId || '(chưa gắn)')
+          + ', không thuộc hợp đồng ' + w.contractId + ' — không phân công chéo hợp đồng khi chưa có quan hệ hợp đồng/phụ lục.');
+        return;
+      }
+      var comp = workerCompliance(st, wk, opts.now);
+      if (!comp.eligible)
+        reasons.push('Lao động ' + wid + ' chưa đủ điều kiện (workerCompliance): '
+          + (comp.missing.length ? comp.missing.map(function (m) { return m.title + ' — ' + m.label; }).join('; ')
+            : 'chưa có checklist huy động để kiểm chứng') + '.');
+    });
+    if (!String(w.supervisorId || '').trim())
+      reasons.push('Chưa khai giám sát trực tiếp (supervisorId) của tổ đội — nhà thầu phải cử giám sát line management cho việc này.');
+    else if (crewIds.indexOf(w.supervisorId) < 0)
+      reasons.push('Giám sát trực tiếp ' + w.supervisorId + ' không nằm trong tổ đội đã khai — giám sát phải thuộc tổ đội thực thi.');
+    /* Thiết bị: khai danh sách, hoặc khai tường minh không dùng thiết bị. */
+    var equipIds = Array.isArray(w.equipmentIds) ? w.equipmentIds : [];
+    if (!equipIds.length && w.noEquipment !== true)
+      reasons.push('Chưa khai thiết bị (equipmentIds) và chưa khai tường minh không dùng thiết bị (noEquipment) — không mặc định bỏ qua kiểm tra thiết bị.');
+    equipIds.forEach(function (eid) {
+      var eq = (st.equipment || []).find(function (x) { return x.id === eid; });
+      if (!eq) { reasons.push('Thiết bị phân công ' + eid + ' không tồn tại trong danh sách thiết bị.'); return; }
+      if (eq.contractId !== w.contractId) {
+        reasons.push('Thiết bị ' + eid + ' thuộc hợp đồng ' + (eq.contractId || '(chưa gắn)')
+          + ', không thuộc hợp đồng ' + w.contractId + ' — không dùng chéo hợp đồng khi chưa có quan hệ hợp đồng/phụ lục.');
+        return;
+      }
+      var ecomp = equipmentCompliance(st, eq, opts.now);
+      if (!ecomp.eligible)
+        reasons.push('Thiết bị ' + eid + ' chưa đủ điều kiện (equipmentCompliance): '
+          + (ecomp.missing.length ? ecomp.missing.map(function (m) { return m.title + ' — ' + m.label; }).join('; ')
+            : 'chưa có checklist thiết bị để kiểm chứng') + '.');
+    });
+    /* Critical Control: khai mã thì từng CC phải đúng hợp đồng, Có hiệu lực
+       và có mã bằng chứng xác minh; không khai thì phải có CC trong phạm vi
+       hợp đồng + khu vực đạt cùng chuẩn. CC chặn việc trong phạm vi vẫn
+       chặn như trước (ccWorkBlockers). */
+    var ccIds = Array.isArray(w.criticalControlIds) ? w.criticalControlIds : [];
+    function ccEvidenceOk(x) {
+      return evidenceStructured(x.verificationEvidenceRef || x.evidenceRef || x.evidence || '');
+    }
+    if (ccIds.length) {
+      ccIds.forEach(function (cid) {
+        var cc = (st.criticalControls || []).find(function (x) { return x.id === cid; });
+        if (!cc) { reasons.push('Critical Control khai báo ' + cid + ' không tồn tại.'); return; }
+        if (cc.contractId !== w.contractId)
+          reasons.push('Critical Control ' + cid + ' thuộc hợp đồng ' + (cc.contractId || '(chưa gắn)')
+            + ', không thuộc hợp đồng ' + w.contractId + '.');
+        else if (canonicalCcStatus(cc.status) !== 'Có hiệu lực')
+          reasons.push('Critical Control bắt buộc ' + cid + ' đang ' + cc.status + ' — chưa Có hiệu lực, chặn bắt đầu việc trong phạm vi.');
+        else if (!ccEvidenceOk(cc))
+          reasons.push('Critical Control ' + cid + ' Có hiệu lực nhưng thiếu mã bằng chứng xác minh (verificationEvidenceRef) — trạng thái tự khai không thay bằng chứng.');
+      });
+    } else {
+      var ccInScope = (st.criticalControls || []).filter(function (x) {
+        return x.contractId === w.contractId
+          && (!x.zone || !workZoneA || statusKey(x.zone) === statusKey(workZoneA)
+            || (zoneCodeOf(x.zone) && zoneCodeOf(x.zone) === zoneCodeOf(workZoneA)));
+      });
+      if (!ccInScope.some(function (x) { return canonicalCcStatus(x.status) === 'Có hiệu lực' && ccEvidenceOk(x); }))
+        reasons.push('Chưa có bằng chứng Critical Control Có hiệu lực trong phạm vi hợp đồng/khu vực (kèm mã bằng chứng xác minh) — khai criticalControlIds hoặc đăng ký CC đã xác minh trước khi xin EA.');
+    }
+    var ccScope = (st.criticalControls || []).filter(function (x) {
+      return x.contractId === w.contractId
+        && (!ccIds.length || ccIds.indexOf(x.id) >= 0
+          || !x.zone || !workZoneA || statusKey(x.zone) === statusKey(workZoneA));
+    });
+    ccWorkBlockers(st, ccScope).forEach(function (x) {
+      reasons.push('Kiểm soát trọng yếu bắt buộc ' + x.id + ' đang ' + x.status + ' — chặn bắt đầu việc trong phạm vi tới khi xác minh/khôi phục hoặc có biện pháp bù đã xác minh.');
     });
     var contract0 = find(st.contracts, w.contractId);
     var workZone = w.zone || (contract0 && contract0.zone) || '';
@@ -1708,7 +1816,7 @@
       issuedAt: new Date().toISOString(), scope: w.scope };
     st.executionAuthorizations.push(ea); w.executionAuthorizationId = ea.id; w.status = 'Đã cho phép bắt đầu';
     var c = find(st.contracts, w.contractId); if (c && c.lifecycleState === 'Đang huy động') c.lifecycleState = 'Đang thi công';
-    log(st, 'execution-authorized', w.id + ' được phép bắt đầu (G4) bởi ' + ea.issuedBy + '. Quyền cấp PTW vẫn thuộc EPC (Mode 2).');
+    log(st, 'execution-authorized', w.id + ' được phép bắt đầu phạm vi (EA/G4) bởi ' + ea.issuedBy + '. EA là điều kiện sẵn sàng phạm vi — PTW việc cụ thể vẫn phải cấp/ghi nhận riêng theo thẩm quyền (Mode 2: EPC cấp; trực tiếp: PTW tập trung, phân cấp PENDING APPROVAL).');
     return { ok: true, authorization: ea, workPlan: w };
   }
 
@@ -2084,12 +2192,21 @@
         && ['A1','A6'].indexOf(effRoleC) < 0)
       return { ok: false, blocked: true, code: 'ROLE_NOT_AUTHORIZED',
         error: 'Tạo NCR/CAPA ở trạng thái đã đóng chỉ A1/A6 (xác minh độc lập) — vai ' + effRoleC + ' tạo ở trạng thái mở.' };
+    if (collection === 'swms' && /da phe duyet/.test(norm(data.status || ''))) {
+      var swContract = data.contractId ? find(st.contracts, data.contractId) : null;
+      if (swContract && swContract.mode !== 'Mode 2'
+          && !(String(data.constructionLockBy || '').trim() && String(data.hsseLockBy || '').trim()
+            && statusKey(data.constructionLockBy) !== statusKey(data.hsseLockBy)))
+        return { ok: false, blocked: true, code: 'SWMS_TWO_LOCK_REQUIRED',
+          error: 'SWMS gói quản lý trực tiếp ở trạng thái Đã phê duyệt phải đủ hai khóa Ban thi công (constructionLockBy) + Ban HSSE (hsseLockBy), hai khóa khác nhau.' };
+    }
     if (collection === 'stopWorks' && data.status === 'Đã gỡ' && effRoleC !== 'A1')
       return { ok: false, blocked: true, code: 'ROLE_NOT_AUTHORIZED',
         error: 'Tạo Stop Work ở trạng thái Đã gỡ chỉ A1 — gỡ lệnh dừng đi qua workflow 4 bước, không tạo bản ghi đã gỡ sẵn.' };
     if (collection === 'workers' && effRoleC === 'EPC' && data.inductionCompleted === true)
       return { ok: false, blocked: true, code: 'ROLE_NOT_AUTHORIZED',
         error: 'EPC khai danh sách lao động nhưng không tự xác nhận induction — A9 xác nhận induction mới tính đủ điều kiện.' };
+    var reasonsPtw = [];
     var bad = reqFields(data, spec.required); if (bad) return bad;
     var contract = data.contractId ? find(st.contracts, data.contractId) : null;
     if (data.contractId && !contract) return { ok: false, error: 'Không tìm thấy hợp đồng ' + data.contractId };
@@ -2113,12 +2230,54 @@
         return { ok: false, error: 'Số giờ công phải là số lớn hơn 0 (nhận: ' + data.hoursWorked + '). Giờ công âm/0 làm sai mẫu số TRIR/LTIR.' };
     }
     if (collection === 'ptw') {
+      /* V7 P0-C: mọi đường ghi PTW qua cùng validation — checkbox
+         swmsApproved tự khai không có giá trị; swmsApproved chỉ suy ra từ
+         SWMS thật đã phê duyệt đúng hợp đồng/khu vực/còn hiệu lực, kèm mã
+         bằng chứng PTW. Ghi nhận là mô phỏng (phân cấp PTW tập trung
+         PENDING APPROVAL), không phát hành giấy phép thật. */
       var ev = gateEvaluation(st, data.contractId, 'G4', opts.now);
       if (!ev.ready) return { ok: false, blocked: true,
         error: 'Chặn cấp/ghi PTW: hợp đồng chưa đủ hồ sơ bắt buộc tới G4.',
         reasons: ev.blockers.map(function (b) { return b.reason; }) };
       if (contract.mode === 'Mode 2' && effRoleC !== 'EPC' && opts.recordOnly !== true)
         return { ok: false, blocked: true, error: 'Mode 2: EPC cấp PTW, chủ đầu tư không cấp thay EPC. Ghi nhận PTW do EPC cấp bằng tùy chọn "ghi nhận" (recordOnly).' };
+      if (!String(data.zone || '').trim())
+        return { ok: false, blocked: true, error: 'PTW bắt buộc khai khu vực (zone).' };
+      if (contract.zone && statusKey(data.zone) !== statusKey(contract.zone)
+          && !(zoneCodeOf(data.zone) && zoneCodeOf(data.zone) === zoneCodeOf(contract.zone)))
+        return { ok: false, blocked: true, error: 'Khu vực PTW ' + data.zone + ' ngoài phạm vi hợp đồng '
+          + contract.id + ' (' + contract.zone + ') — không ghi PTW ngoài phạm vi.' };
+      var ptwSwms = (st.swms || []).find(function (x) { return x.id === data.swmsId; });
+      if (!data.swmsId || !ptwSwms)
+        return { ok: false, blocked: true, error: 'PTW bắt buộc gắn SWMS thật trong sổ đăng ký (swmsId) — checkbox "SWMS đã phê duyệt" không thay SWMS.' };
+      if (ptwSwms.contractId !== data.contractId)
+        return { ok: false, blocked: true, error: 'SWMS ' + ptwSwms.id + ' thuộc hợp đồng ' + ptwSwms.contractId
+          + ', không dùng cho PTW của ' + data.contractId + '.' };
+      if (!/da phe duyet/.test(norm(ptwSwms.status)))
+        return { ok: false, blocked: true, error: 'SWMS ' + ptwSwms.id + ' đang "' + ptwSwms.status + '" — chưa phê duyệt, không ghi PTW.' };
+      if (ptwSwms.zone && statusKey(ptwSwms.zone) !== statusKey(data.zone)
+          && !(zoneCodeOf(ptwSwms.zone) && zoneCodeOf(ptwSwms.zone) === zoneCodeOf(data.zone)))
+        return { ok: false, blocked: true, error: 'SWMS ' + ptwSwms.id + ' áp dụng khu vực ' + ptwSwms.zone
+          + ', PTW khai khu vực ' + data.zone + ' — không khớp phạm vi.' };
+      if (ptwSwms.expiryDate && isDateStr(ptwSwms.expiryDate) && ptwSwms.expiryDate < today(opts.now))
+        return { ok: false, blocked: true, error: 'SWMS ' + ptwSwms.id + ' đã hết hiệu lực ' + ptwSwms.expiryDate + ' — không ghi PTW.' };
+      if (contract.mode !== 'Mode 2'
+          && !(String(ptwSwms.constructionLockBy || '').trim() && String(ptwSwms.hsseLockBy || '').trim()
+            && statusKey(ptwSwms.constructionLockBy) !== statusKey(ptwSwms.hsseLockBy)))
+        return { ok: false, blocked: true, error: 'SWMS gói quản lý trực tiếp chưa đủ hai khóa Ban thi công + Ban HSSE — không ghi PTW.' };
+      if (!evidenceStructured(evidenceRefOf(opts, data)))
+        return { ok: false, blocked: true, error: 'Ghi nhận PTW phải kèm mã bằng chứng PTW (evidenceRef — số/mã giấy phép gốc), không ghi PTW không bằng chứng.' };
+      var ptwStatuses = ['Đã cấp (EPC)', 'Đã cấp', 'Đang thực hiện', 'Tạm dừng', 'Đã đóng', 'Hết hạn'];
+      if (data.status && ptwStatuses.indexOf(data.status) < 0)
+        return { ok: false, blocked: true, error: 'Trạng thái PTW phải theo danh mục chuẩn (' + ptwStatuses.join(' · ') + ').' };
+      ['workerIds', 'equipmentIds'].forEach(function (k) {
+        (Array.isArray(data[k]) ? data[k] : []).forEach(function (id) {
+          var rec2 = (st[k === 'workerIds' ? 'workers' : 'equipment'] || []).find(function (x) { return x.id === id; });
+          if (!rec2 || rec2.contractId !== data.contractId)
+            reasonsPtw.push((k === 'workerIds' ? 'Lao động ' : 'Thiết bị ') + id + ' không thuộc hợp đồng ' + data.contractId + '.');
+        });
+      });
+      if (reasonsPtw.length) return { ok: false, blocked: true, error: reasonsPtw.join(' '), reasons: reasonsPtw };
     }
     var rec = clone(data);
     /* Không nhận cờ xác minh tự khai khi tạo — hệ thống tự ghi theo đường
@@ -2127,6 +2286,18 @@
     delete rec.inspectionVerifiedAt; delete rec.inspectionEvidenceRef;
     delete rec.verificationStatus; delete rec.verifiedBy; delete rec.verifiedAt;
     delete rec.verificationEvidenceRef;
+    if (collection === 'criticalControls' && evidenceStructured(data.verificationEvidenceRef || data.evidenceRef || '')) {
+      /* Mã bằng chứng xác minh CC được giữ khi có cấu trúc; vai tạo CC
+         Có hiệu lực đã bị giới hạn A1/A2/B ở trên. */
+      rec.verificationEvidenceRef = String(data.verificationEvidenceRef || data.evidenceRef).trim();
+    }
+    if (collection === 'ptw') {
+      rec.swmsApproved = true; /* suy ra từ SWMS thật đã kiểm ở trên */
+      rec.evidenceRef = evidenceRefOf(opts, data);
+      rec.simulation = true;
+      rec.authorityStatus = 'PENDING APPROVAL — ghi nhận/mô phỏng PTW, không phải giấy phép thật; phân cấp cấp phép chờ phê duyệt (OWNER DECISION V2.0)';
+      rec.recordedByRole = effRoleC;
+    }
     var opsWarning = '';
     /* J1+K2: lao động ghi induction thật — ngày induction (ô UI 'Ngày induction'
        gửi inductionDate; dữ liệu cũ chỉ có date cũng nhận) + inductionCompleted
@@ -2875,7 +3046,8 @@
     if (!st || typeof st !== 'object') return { state: st, repairs: repairs };
     st.schemaRev = 2;
     ['contractors','contracts','requirements','documents','gates','prequalifications',
-     'executionAuthorizations','auditLog','stopWorks','participations','attachments'].forEach(function (k) {
+     'executionAuthorizations','auditLog','stopWorks','participations','attachments',
+     'obligationTasks'].forEach(function (k) {
       if (!Array.isArray(st[k])) st[k] = [];
     });
     // Pháp nhân/hợp đồng trùng mã trong file: giữ bản đầu, bỏ bản trùng.
@@ -3203,6 +3375,24 @@
       }
       if (ct.archived === true) ct.status = 'Đã lưu trữ';
       else if (ct.status === 'Đã lưu trữ') ct.archived = true;
+    });
+    /* --- 7) V7 P0-C: PTW nạp từ file — swmsApproved tự phong không có
+       SWMS thật đúng hợp đồng + đã phê duyệt thì hạ cờ; mọi PTW ghi nhận
+       đều là mô phỏng PENDING APPROVAL, không phải giấy phép thật. --- */
+    ['ptw', 'ptwClosed'].forEach(function (k) {
+      if (!Array.isArray(st[k])) st[k] = [];
+      st[k].forEach(function (pt) {
+        if (!pt || typeof pt !== 'object') return;
+        var sw = (st.swms || []).find(function (x) { return x.id === pt.swmsId; });
+        var valid = !!sw && sw.contractId === pt.contractId && /da phe duyet/.test(norm(sw.status));
+        if (pt.swmsApproved === true && !valid) {
+          pt.swmsApproved = false;
+          repairs.push('PTW ' + (pt.id || '') + ': hạ swmsApproved tự phong khi nạp file (không có SWMS thật đúng hợp đồng/đã phê duyệt).');
+        }
+        pt.simulation = true;
+        if (!pt.authorityStatus)
+          pt.authorityStatus = 'PENDING APPROVAL — ghi nhận/mô phỏng PTW, không phải giấy phép thật';
+      });
     });
     return { state: st, repairs: repairs };
   }
@@ -3889,6 +4079,7 @@
     detectLegacy: detectLegacy, searchWorkspace: searchWorkspace, contractorName: contractorName,
     assertActor: assertActor, actorRoleOf: actorRoleOf, docEffectiveState: docEffectiveState,
     ACTION_ROLES: ACTION_ROLES, OPS_ROLES: OPS_ROLES, CHECKER_ROLES: CHECKER_ROLES,
+    GOVERNANCE_V7: GOVERNANCE_V7, evidenceStructured: evidenceStructured,
     B_ZONE_RESPONSIBILITY: B_ZONE_RESPONSIBILITY, zoneCodeOf: zoneCodeOf, ccZoneGuard: ccZoneGuard,
     EXTERNAL_CONFIRMATION: EXTERNAL_CONFIRMATION, ADMIN_ONLY_CODES: ADMIN_ONLY_CODES,
     checkerRolesFor: checkerRolesFor, externalConfirmationFor: externalConfirmationFor,

@@ -347,8 +347,8 @@
       + '<option value="">— Chọn SWMS thuộc HĐ-EPC-02-2026 —</option>'
       + swmsOpts.map(function (w) { return '<option value="' + esc(w.id) + '">' + esc(w.id) + ' · ' + esc(w.zone || '') + (w.approved ? ' · đã duyệt' : ' · CHƯA duyệt') + '</option>'; }).join('')
       + '</select></label> '
-      + '<label><input type="checkbox" id="presentJsa" class="big-check"> JSA/START đã thực hiện lại</label> '
-      + '<label><input type="checkbox" id="presentLoto" class="big-check"> Cô lập năng lượng (LOTO) đã xác nhận</label></div>'
+      + '<label>Mã bằng chứng JSA/START <input type="text" id="presentJsa" value="JSA-BB-001"></label> '
+      + '<label>Mã bằng chứng LOTO <input type="text" id="presentLoto" value="LOTO-BB-001"></label></div>'
       + '<div class="present-actions">'
       + '<button type="button" class="btn" data-act="block-night">1 · B1 ca đêm thử gỡ SW-014</button> '
       + '<button type="button" class="btn" data-act="try-lift">2 · A1 thử gỡ (kiểm tra xác minh)</button> '
@@ -645,8 +645,8 @@
       var lotoEl = document.getElementById('presentLoto');
       r = CCC.Rules.liftStopWorkFlow(st, curRole, 'SW-014', {
         swmsId: swmsSel ? swmsSel.value : '',
-        jsaStartConfirmed: !!(jsaEl && jsaEl.checked),
-        lotoConfirmed: !!(lotoEl && lotoEl.checked),
+        jsaEvidenceRef: jsaEl ? jsaEl.value : '',
+        lotoEvidenceRef: lotoEl ? lotoEl.value : '',
         now: nowStr()
       });
       if (r.ok) save(); // quy tắc đã ghi nhật ký từng bước — không ghi trùng

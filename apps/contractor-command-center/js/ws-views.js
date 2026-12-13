@@ -154,8 +154,18 @@
       + 'Bắt đầu bằng đăng ký nhà thầu đầu tiên, hoặc nhập hàng loạt từ CSV/Excel.'
       + '<br><a class="btn btn-primary" href="#/ws-contractors">Đăng ký nhà thầu</a> '
       + '<a class="btn" href="#/ws-import">Nhập hàng loạt</a></div></section>';
+    /* V7 phần C: Daily Command Center ở đầu ws-home khi đã có hợp đồng thật;
+       nhiệm vụ nghĩa vụ tự sinh/cập nhật idempotent từ dữ liệu workspace
+       (workspace trống không sinh gì; Present fixture không qua đường này). */
+    var dailyHtml = '';
+    if (!isEmpty && window.CCC && CCC.V7Command && !(CCC.Store.isPresent && CCC.Store.isPresent())) {
+      var _sync = CCC.V7Command.syncObligationTasks(st);
+      if (_sync.created) save();
+      dailyHtml = CCC.V7Command.renderDaily(st, W());
+    }
     el.innerHTML = head('Không gian làm việc cá nhân', 'Vào để bắt đầu từ trống và nhập dữ liệu thật của dự án theo 5 bước. DEMO chỉ còn ở Present Mode.')
       + storageWarning()
+      + dailyHtml
       + (isEmpty ? nextHtml + setupHtml + emptyHtml : kpiHtml + nextHtml + setupHtml)
       + continueHtml;
     bind(el);
@@ -349,7 +359,8 @@
   function passportHtml(st, c) {
     var contracts = st.contracts.filter(function (x) { return x.contractorId === c.id; });
     var tab = UI.tab || 'overview';
-    var tabs = [['overview','Tổng quan'],['legal','Hồ sơ pháp nhân'],['org','Tổ chức và nhân sự'],
+    var tabs = [['overview','Tổng quan'],['command360','Điều hành 360°'],['obligations','Nghĩa vụ & nhiệm vụ'],
+      ['legal','Hồ sơ pháp nhân'],['org','Tổ chức và nhân sự'],
       ['training','Đào tạo, chứng chỉ, sức khỏe và bảo hiểm'],['equipment','Thiết bị'],
       ['method','Biện pháp thi công'],['emergency','Ứng cứu, môi trường và an ninh'],
       ['readiness','Đánh giá readiness']];
@@ -358,7 +369,19 @@
       + '<div class="ws-tabs" role="tablist">' + tabs.map(function (t) {
           return '<a class="btn btn-sm' + (tab === t[0] ? ' btn-primary' : '') + '" href="#/ws-contractors?c=' + encodeURIComponent(c.id) + '&tab=' + t[0] + '">' + t[1] + '</a>';
         }).join(' ') + '</div>';
-    if (tab !== 'overview') {
+    if (tab === 'command360' || tab === 'obligations') {
+      /* V7 phần C: Contractor 360 điều hành + nghĩa vụ trong Passport hiện có. */
+      if (window.CCC && CCC.V7Command && !(CCC.Store.isPresent && CCC.Store.isPresent())) {
+        var _sync2 = CCC.V7Command.syncObligationTasks(st);
+        if (_sync2.created) save();
+        html += tab === 'command360'
+          ? CCC.V7Command.render360(st, W(), c.id)
+          : CCC.V7Command.renderObligations(st, W(), c.id);
+      } else {
+        html += '<div class="empty">Present Mode dùng fixture trình diễn tách biệt — '
+          + 'Điều hành 360°/nghĩa vụ chỉ tính từ workspace thật.</div>';
+      }
+    } else if (tab !== 'overview') {
       html += mobilizationTabHtml(st, c, tab);
     } else {
       html += '<div class="ws-form">'
@@ -485,7 +508,13 @@
       + '<button type="button" class="btn" data-ws-act="confirm-conditional">Đạt có điều kiện (A1)</button> '
       + '<span class="muted small">Vai hiện tại: ' + esc(st.currentRole) + ' · Stage-Gate: ' + stageChip(W().effectiveStageGateState(st, c)) + '</span>'
       + '<h4 style="margin-top:14px">Kế hoạch công việc & cho phép bắt đầu (G4)</h4><div class="ws-form">'
-      + field('Mã kế hoạch việc', 'wpCode', '') + field('Tên công việc', 'wpName', '') + field('Phạm vi/khu vực', 'wpScope', c.zone || '')
+      + field('Mã kế hoạch việc', 'wpCode', '') + field('Tên công việc', 'wpName', '')
+      + field('Phạm vi công việc *', 'wpScope', '') + field('Khu vực *', 'wpZone', c.zone || '')
+      + field('Mã lao động tổ đội, cách nhau dấu phẩy *', 'wpWorkers', '')
+      + field('Mã giám sát trực tiếp (thuộc tổ đội) *', 'wpSupervisor', '')
+      + field('Mã thiết bị, cách nhau dấu phẩy', 'wpEquipment', '')
+      + field('Mã Critical Control, cách nhau dấu phẩy', 'wpCC', '')
+      + '<label class="ws-field"><span>Khai tường minh không dùng thiết bị</span><input type="checkbox" id="wpNoEquipment"></label>'
       + '</div><button type="button" class="btn" data-ws-act="add-workplan">Tạo kế hoạch việc</button> '
       + st.workPlans.filter(function (w) { return w.contractId === contractId; }).map(function (w) {
           return '<button type="button" class="btn btn-sm" data-ws-act="authorize" data-id="' + esc(w.id) + '">Cho phép bắt đầu ' + esc(w.id) + ' (' + esc(w.status) + ')</button>';
@@ -689,7 +718,7 @@
   /* ================= VẬN HÀNH ================= */
   var OPS_LABELS = { workers:'Lao động/nhân sự', trainingRecords:'Đào tạo', equipment:'Thiết bị',
     criticalControls:'Kiểm soát trọng yếu (Critical Control)', audits:'Audit', inspections:'Inspection/kiểm tra',
-    verificationChecks:'Kiểm chứng', swms:'SWMS', ptw:'PTW (ghi nhận EPC cấp)', incidents:'Sự cố',
+    verificationChecks:'Kiểm chứng', swms:'SWMS', ptw:'PTW (ghi nhận/mô phỏng — PENDING APPROVAL)', incidents:'Sự cố',
     ncrs:'NCR', capas:'CAPA', stopWorks:'Stop Work', workHoursRecords:'Giờ công', tasks:'Nhiệm vụ/giao việc',
     evaluations:'Đánh giá nhà thầu' };
   /* M4 vòng sửa UX: mỗi loại bản ghi chỉ hiện trường liên quan; Trạng thái là select theo workflow
@@ -777,7 +806,8 @@
       + (cfg.owner ? field(cfg.owner, 'opsOwner', ed ? (ed.owner || ed.assignee || '') : '') : '')
       + (cfg.hours ? '<label class="ws-field"><span>Số giờ công *</span><input type="number" id="opsHours" min="0" step="0.5" inputmode="decimal"></label>' : '')
       + (cfg.note ? field(cfg.note, 'opsNote', ed ? (ed.note || '') : '') : '')
-      + (cfg.swms ? '<label class="ws-field"><span>SWMS đã phê duyệt (chỉ tick khi có bằng chứng EPC)</span><input type="checkbox" id="opsSwms"></label>' : '')
+      + (cfg.swms ? field('Mã SWMS thật đã phê duyệt (swmsId) *', 'opsSwmsId', '')
+          + field('Mã bằng chứng PTW gốc (evidenceRef) *', 'opsEvidenceRef', '') : '')
       + '</div>'
       + (ed ? '<div class="callout yellow"><p>Đang sửa bản ghi <b>' + esc(ed.id) + '</b> — lưu sẽ ghi lịch sử thay đổi (audit). '
         + 'Ghi lại cùng mã lao động/CC cũng là cập nhật bản ghi.</p></div>' : '')
@@ -803,6 +833,9 @@
         + (st[coll] || []).slice(-30).map(function (r) { return '<tr><td><b>' + esc(r.id) + '</b></td><td>' + esc(r.contractId || '') + '</td><td>'
           + esc(r.title || r.name || r.reason || r.description || '') + '</td><td>' + esc(r.status || '')
           + (r.supersededBy ? ' (đã thay thế bởi ' + esc(r.supersededBy) + ')' : '')
+          + (coll === 'ptw' ? ' <span class="chip st-missing">MÔ PHỎNG · PENDING APPROVAL</span>'
+            + (r.swmsId ? '<br><span class="muted small">SWMS ' + esc(r.swmsId)
+              + ' · bằng chứng ' + esc(r.evidenceRef || '—') + '</span>' : '') : '')
           + (coll === 'workers' ? ' · induction: ' + (r.inductionCompleted === true ? 'đã xác nhận' : 'chưa xác nhận')
             + (r.inductionDate ? ' (' + esc(r.inductionDate) + ')' : '') : '')
           + '</td>'
@@ -897,6 +930,28 @@
   function bind(el) {
     el.querySelectorAll('[data-ws-act]').forEach(function (btn) {
       btn.addEventListener('click', function () { act(btn.getAttribute('data-ws-act'), btn); });
+    });
+    /* V7 phần C: hành động nghĩa vụ (sinh nhiệm vụ / nộp / xác minh bằng chứng). */
+    el.querySelectorAll('[data-v7-act]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var st = S(), a = btn.getAttribute('data-v7-act'), id = btn.getAttribute('data-id');
+        if (!window.CCC || !CCC.V7Command) return;
+        if (a === 'sync-obligations') {
+          var r = CCC.V7Command.syncObligationTasks(st);
+          done(r.ok ? { ok: true } : r, r.ok
+            ? 'Đã sinh/cập nhật nhiệm vụ nghĩa vụ: +' + r.created + ' mới, tổng ' + r.total
+              + (r.skippedNoAnchor && r.skippedNoAnchor.length
+                ? '; chưa sinh ' + r.skippedNoAnchor.length + ' mục do thiếu mốc ngày (bổ sung ngày trao thầu/bắt đầu/huy động)' : '') + '.'
+            : '');
+        } else if (a === 'submit-evidence') {
+          var evEl = document.getElementById(btn.getAttribute('data-ev'));
+          done(CCC.V7Command.submitTaskEvidence(st, id, evEl ? evEl.value : ''),
+            'Đã nộp bằng chứng — chờ người xác minh khác người nộp.');
+        } else if (a === 'verify-task' || a === 'reject-task') {
+          done(CCC.V7Command.verifyTaskEvidence(st, id, a === 'verify-task' ? 'approve' : 'reject'),
+            a === 'verify-task' ? 'Đã xác minh đạt nhiệm vụ nghĩa vụ.' : 'Đã kết luận không đạt — nhà thầu bổ sung bằng chứng.');
+        }
+      });
     });
     var impKindEl = document.getElementById('impKind');
     if (impKindEl) impKindEl.addEventListener('change', function () {
@@ -1176,11 +1231,17 @@
           conditionalPlan: val('condPlan'), conditionalScope: val('condScope'), conditionalDeadline: val('condDeadline') }),
           'Đã xác nhận Đạt có điều kiện (A1) kèm kế hoạch đóng.'); break;
       case 'add-workplan':
-        done(Wc.createWorkPlan(st, { code: val('wpCode'), contractId: UI.contractId, name: val('wpName'), scope: val('wpScope') }),
+        done(Wc.createWorkPlan(st, { code: val('wpCode'), contractId: UI.contractId, name: val('wpName'),
+          scope: val('wpScope'), zone: val('wpZone'),
+          workerIds: val('wpWorkers').split(',').map(function (x) { return x.trim(); }).filter(Boolean),
+          supervisorId: val('wpSupervisor'),
+          equipmentIds: val('wpEquipment').split(',').map(function (x) { return x.trim(); }).filter(Boolean),
+          criticalControlIds: val('wpCC').split(',').map(function (x) { return x.trim(); }).filter(Boolean),
+          noEquipment: !!(document.getElementById('wpNoEquipment') && document.getElementById('wpNoEquipment').checked) }),
           'Đã tạo kế hoạch công việc (lập kế hoạch được kể cả khi gate chưa đạt; bắt đầu việc vẫn bị chặn G4 nếu thiếu điều kiện).'); break;
       case 'authorize':
         done(Wc.authorizeExecution(st, id, { actor: st.currentRole }),
-          'Đã cho phép bắt đầu công việc (G4). Quyền cấp PTW vẫn thuộc EPC ở Mode 2.'); break;
+          'Đã cho phép bắt đầu phạm vi (EA/G4). PTW việc cụ thể cấp/ghi nhận riêng theo thẩm quyền (Mode 2: EPC cấp; trực tiếp: PTW tập trung PENDING APPROVAL).'); break;
       case 'add-custom-req':
         done(Wc.addCustomRequirement(st, { contractId: UI.contractId, code: val('cuCode'), title: val('cuTitle'),
           group: val('cuGroup'), gate: val('cuGate'), obligation: val('cuObligation'),
@@ -1248,7 +1309,10 @@
           inductionDate: coll === 'workers' ? val('opsDate') : undefined,
           inductionCompleted: coll === 'workers' ? !!val('opsDate') : undefined,
           type: coll === 'incidents' ? (val('opsType') || undefined) : undefined,
-          swmsApproved: coll === 'ptw' ? !!(document.getElementById('opsSwms') && document.getElementById('opsSwms').checked) : undefined };
+          /* V7 P0-C: không checkbox swmsApproved — gửi SWMS thật + mã bằng
+             chứng, ws-core kiểm chứng và tự suy ra swmsApproved. */
+          swmsId: coll === 'ptw' ? val('opsSwmsId') : undefined,
+          evidenceRef: coll === 'ptw' ? val('opsEvidenceRef') : undefined };
         if (coll === 'workHoursRecords' && !(Number(val('opsHours')) > 0)) {
           setMsg('Thiếu trường bắt buộc: Số giờ công (phải lớn hơn 0).', false); rerender(); break;
         }

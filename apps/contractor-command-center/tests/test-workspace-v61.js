@@ -33,6 +33,26 @@ function acceptReq(st, req) {
   W.transitionDocument(st, r.document.id, 'startReview', { reviewer: rev });
   return W.transitionDocument(st, r.document.id, 'accept', { reviewer: rev, expiryDate: '2028-12-31', externalConfirmationRef: 'VB-QA-EXT-001' });
 }
+/* V7 P0-A: fixture "đủ thật" nay phải có tổ đội/giám sát/thiết bị/CC đủ
+   bằng chứng thật — EA không cấp cho kế hoạch trống tổ đội/phạm vi nữa.
+   Expected cũ (EA cấp khi chỉ đủ hồ sơ G4 + SWMS) đã sai theo OWNER
+   DECISION V2.0 nên fixture được bổ sung, rule không nới. */
+function makeCrewReady(st, cid, code, zone) {
+  zone = zone || 'Z1';
+  W.addOperational(st, 'workers', { code: 'LD-CREW-' + code, contractId: cid, name: 'Giám sát ' + code,
+    role: 'Giám sát thi công', zone: zone, inductionDate: '2026-12-01', inductionCompleted: true,
+    insuranceCovered: true, healthExpiry: '2028-12-31', certExpiry: '2028-12-31' });
+  st.requirements.filter(r => r.subjectType === 'worker' && r.subjectId === 'LD-CREW-' + code)
+    .forEach(r => acceptReq(st, r));
+  W.addOperational(st, 'equipment', { code: 'TB-CREW-' + code, contractId: cid, name: 'Thiết bị ' + code,
+    type: 'Máy đào', zone: zone, inspectionExpiry: '2028-12-31', evidenceRef: 'KD-' + code + '-001' });
+  st.requirements.filter(r => r.subjectType === 'equipment' && r.subjectId === 'TB-CREW-' + code)
+    .forEach(r => acceptReq(st, r));
+  W.addOperational(st, 'criticalControls', { code: 'CC-CREW-' + code, contractId: cid,
+    name: 'CC ' + code, zone: zone, status: 'Có hiệu lực', verificationEvidenceRef: 'CC-BB-' + code + '-001' });
+  return { workerIds: ['LD-CREW-' + code], equipmentIds: ['TB-CREW-' + code],
+    criticalControlIds: ['CC-CREW-' + code], supervisorId: 'LD-CREW-' + code, scope: 'Phạm vi việc ' + code + ' khu ' + zone, zone: zone };
+}
 (async function () {
   // (a) Trống + KPI N/A + catalogue chính thức
   const st = W.emptyWorkspace();
@@ -116,14 +136,15 @@ function acceptReq(st, req) {
   check('c', 'Đủ hồ sơ bắt buộc G3 → xác nhận readiness được',
     W.confirmReadiness(st, 'HD-QA1', { actor: 'A2' }).ok === true
     && st.contracts[0].stageGateState === 'Đủ điều kiện');
-  const wp = W.createWorkPlan(st, { code: 'WP-QA', contractId: 'HD-QA1', name: 'Việc QA' });
+  const wp = W.createWorkPlan(st, Object.assign({ code: 'WP-QA', contractId: 'HD-QA1', name: 'Việc QA' },
+    makeCrewReady(st, 'HD-QA1', 'QA', 'Z-QA')));
   const auth0 = W.authorizeExecution(st, wp.workPlan.id, {});
   check('c', 'G3 đạt không tự mở G4 khi thiếu SWMS/hồ sơ G4', auth0.ok === false && auth0.reasons.length > 0);
   W.gateEvaluation(st, 'HD-QA1', 'G4').blockers.forEach(b => {
     acceptReq(st, st.requirements.find(r => r.id === b.requirementId));
   });
-  W.addOperational(st, 'swms', { code: 'SWMS-QA', contractId: 'HD-QA1', title: 'SWMS QA', status: 'Đã phê duyệt' });
-  check('c', 'Đủ G4 + SWMS → cho phép bắt đầu; PTW vẫn của EPC',
+  W.addOperational(st, 'swms', { code: 'SWMS-QA', contractId: 'HD-QA1', title: 'SWMS QA', status: 'Đã phê duyệt', zone: 'Z-QA' });
+  check('c', 'Đủ G4 + SWMS + tổ đội/thiết bị/CC bằng chứng → EA phạm vi; PTW Mode 2 vẫn của EPC',
     W.authorizeExecution(st, wp.workPlan.id, {}).ok === true
     && /EPC cấp PTW/.test(W.readinessDistinction(st, 'HD-QA1').ptwAuthority));
 
@@ -639,8 +660,9 @@ function acceptReq(st, req) {
     acceptBlockersI(x, 'HD-' + code, gate || 'G4');
     W.evaluatePrequalification(x, 'HD-' + code, 'Đạt', { actor: 'A6', score: 85, validUntil: '2028-12-31' });
     W.confirmReadiness(x, 'HD-' + code, { actor: 'A2' });
-    W.addOperational(x, 'swms', { contractId: 'HD-' + code, title: 'SWMS J', status: 'Đã phê duyệt' });
-    W.createWorkPlan(x, { code: 'WP-' + code, contractId: 'HD-' + code, name: 'Việc J' });
+    W.addOperational(x, 'swms', { contractId: 'HD-' + code, title: 'SWMS J', status: 'Đã phê duyệt', zone: 'Z1' });
+    W.createWorkPlan(x, Object.assign({ code: 'WP-' + code, contractId: 'HD-' + code, name: 'Việc J' },
+      makeCrewReady(x, 'HD-' + code, code)));
     return x;
   }
   function surfacesJ(x, cid) {
@@ -762,7 +784,7 @@ function acceptReq(st, req) {
       x.workers.push({ id: 'LD-K1X', contractId: 'HD-K1', name: 'LD', inductionCompleted: v });
       const rs = W.restoreBackup(cloneH(W.makeBackup(x, [])));
       const sf = surfacesJ(rs.state, 'HD-K1');
-      const kept = rs.state.workers[0].inductionCompleted;
+      const kept = rs.state.workers.find(w => w.id === 'LD-K1X').inductionCompleted;
       out['backup:' + String(v)] = kept + '/' + sf.kpi + '/canStart=' + sf.canStart;
       if (v === true) { if (!(kept === true && sf.kpi === 'Được phép làm việc')) allOk = false; }
       else if (!(kept === false && sf.kpi === 'Tạm dừng có điều kiện' && !sf.canStart)) allOk = false;
@@ -772,7 +794,7 @@ function acceptReq(st, req) {
     const r3 = W.operatingEligibility(x3, x3.contracts[0]).reason;
     const r1 = W.operatingEligibility(x1, x1.contracts[0]).reason;
     out.reason = r3.slice(0, 60) + ' || ' + r1.slice(0, 60);
-    if (!(/chưa có lao động nào/.test(r3) && !/100% (lao động|induction)/.test(r1 + r3))) allOk = false;
+    if (!(/100% lao động đã nhập \(1\) đã xác nhận induction/.test(r3) && !/100% lao động đã nhập/.test(r1))) allOk = false; /* V7: fixture có tổ đội thật, 100% là đúng sự thật; ca hạ cấp không ghi 100% */
     check('k', 'J1 induction đường UI ghi thật + fail-closed mọi biến thể qua backup, reason không ghi 100% sai',
       allOk, JSON.stringify(out));
   }
@@ -900,7 +922,7 @@ function acceptReq(st, req) {
     const del = W.deleteOperational(x, 'workers', 'LD-L1',
       { confirm: true, reason: 'Bản ghi nhập nhầm', actor: 'A2' });
     out.delete = delNo.ok + '/' + delInc.ok + '/' + del.ok;
-    if (!(!delNo.ok && !delInc.ok && del.ok && x.workers.length === 0
+    if (!(!delNo.ok && !delInc.ok && del.ok && x.workers.length === 1 /* còn giám sát tổ đội fixture V7 */
       && x.auditLog.some(a => a.action === 'ops-deleted'))) allOk = false;
     check('l', 'K1 lao động: sửa/ghi lại cùng mã/import cập nhật bổ sung induction → Được phép; rút quân/ngừng việc không hạ oan; xoá có confirm+lý do+audit, sự cố không xoá',
       allOk, JSON.stringify(out));
@@ -930,9 +952,9 @@ function acceptReq(st, req) {
     x.criticalControls.push({ id: 'CC-L2F', contractId: 'HD-L2', name: 'CC', status: 'Hết hiệu lực',
       zone: 'Z1', supersededBy: 'CC-KHONG-CO' });
     const rs = W.restoreBackup(cloneH(W.makeBackup(x, [])));
-    out.forged = (rs.state.criticalControls[0].supersededBy || '(gỡ)') + '/'
+    out.forged = (rs.state.criticalControls.find(c => c.id === 'CC-L2F').supersededBy || '(gỡ)') + '/'
       + surfacesJ(rs.state, 'HD-L2').kpi;
-    if (!(rs.state.criticalControls[0].supersededBy === ''
+    if (!(rs.state.criticalControls.find(c => c.id === 'CC-L2F').supersededBy === ''
       && surfacesJ(rs.state, 'HD-L2').kpi === 'Tạm dừng có điều kiện')) allOk = false;
     const y = readyJ('L2');
     W.addOperational(y, 'criticalControls', { code: 'CC-L2', contractId: 'HD-L2', name: 'Đầu dò khí gas', status: 'Hết hiệu lực', zone: 'Z1' });
@@ -961,18 +983,18 @@ function acceptReq(st, req) {
       const direct = surfacesJ(z, 'HD-L3');
       const rs = W.restoreBackup(cloneH(W.makeBackup(z, [])));
       const loaded = surfacesJ(rs.state, 'HD-L3');
-      out[label] = 'direct=' + direct.kpi + '/backup=' + rs.state.workers[0].inductionCompleted + '/' + loaded.kpi;
+      out[label] = 'direct=' + direct.kpi + '/backup=' + rs.state.workers.find(w => w.id === 'LD-L3').inductionCompleted + '/' + loaded.kpi;
       if (!(direct.kpi === 'Tạm dừng có điều kiện' && !direct.canStart
-        && rs.state.workers[0].inductionCompleted === false
+        && rs.state.workers.find(w => w.id === 'LD-L3').inductionCompleted === false
         && loaded.kpi === 'Tạm dừng có điều kiện')) allOk = false;
     }
     const y = readyJ('L3');
     const parsed = W.parseCSV('code,contractId,name,inductionDate\nLD-L3,HD-L3,LD,2099-01-01\n');
     const plan = W.planImport(y, 'workers', parsed.rows, W.suggestMapping('workers', parsed.headers), parsed.headers);
     const cm = W.commitImport(y, plan);
-    out.importFuture = 'added=' + cm.added + '/' + y.workers[0].inductionCompleted + '/'
+    out.importFuture = 'added=' + cm.added + '/' + y.workers.find(w => w.id === 'LD-L3').inductionCompleted + '/'
       + surfacesJ(y, 'HD-L3').kpi + '/warn=' + plan.warnings.length;
-    if (!(cm.added === 1 && y.workers[0].inductionCompleted === false
+    if (!(cm.added === 1 && y.workers.find(w => w.id === 'LD-L3').inductionCompleted === false
       && surfacesJ(y, 'HD-L3').kpi === 'Tạm dừng có điều kiện'
       && plan.warnings.some(t => /tương lai/.test(t)))) allOk = false;
     check('l', 'K2 ngày induction tương lai/hỏng/rác + true fail-closed ở UI-data/API/import/backup/tiêm trực tiếp',

@@ -827,3 +827,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
 }
 @media (max-width:640px){.badge-demo{flex:1 1 168px}.role-switch{flex:1 1 128px}}
 @media (max-width:1600px){body.ccc-standalone .creator{display:none!important}}
+
+/* V7 Giai đoạn 1 (phần C): Daily Command Center + Contractor 360.
+   Dùng lại panel/grid/chip hiện có; chỉ thêm danh sách mục + nhấn cảnh báo. */
+.v7-items{margin:6px 0 0;padding-left:18px}
+.v7-items li{margin-bottom:7px;line-height:1.35}
+.v7-q h3{font-size:14.5px;line-height:1.35}
+.v7-qn{display:inline-block;min-width:22px;text-align:center;border-radius:999px;
+  background:var(--panel2);border:1px solid var(--border);padding:1px 6px;margin-right:4px}
+.v7-alert{border-color:var(--red)}

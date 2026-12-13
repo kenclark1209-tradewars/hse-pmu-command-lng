@@ -142,11 +142,23 @@ class CDP {
         var prev=st.currentRole;st.currentRole='EPC';var r=W.submitDocument(st,{requirementId:req.id,expiryDate:'2028-12-31'});st.currentRole=prev;
         var rev=(W.checkerRolesFor(req).filter(function(x){return x!=='A1'&&x!=='A2';})[0]||'A1'); /* AUD-E01: checker cấu trúc, không regex reviewer */
         if(r.ok){W.transitionDocument(st,r.document.id,'startReview',{reviewer:rev});W.transitionDocument(st,r.document.id,'accept',{reviewer:rev,expiryDate:'2028-12-31',externalConfirmationRef:'VB-QA-EXT-001'});}});
-      W.addOperational(st,'swms',{code:'SWMS-QA',contractId:'${HID}',title:'SWMS QA',status:'Đã phê duyệt'});
+      W.addOperational(st,'swms',{code:'SWMS-QA',contractId:'${HID}',title:'SWMS QA',status:'Đã phê duyệt',zone:'Khu A'});
+      function accSub(type,id){st.requirements.filter(r=>r.subjectType===type&&r.subjectId===id).forEach(req=>{
+        var prev=st.currentRole;st.currentRole='EPC';var r=W.submitDocument(st,{requirementId:req.id,expiryDate:'2028-12-31'});st.currentRole=prev;
+        var rev=(W.checkerRolesFor(req).filter(function(x){return x!=='A1'&&x!=='A2';})[0]||'A1');
+        if(r.ok){W.transitionDocument(st,r.document.id,'startReview',{reviewer:rev});W.transitionDocument(st,r.document.id,'accept',{reviewer:rev,expiryDate:'2028-12-31',externalConfirmationRef:'VB-QA-EXT-001'});}});}
+      W.addOperational(st,'workers',{code:'LD-QA',contractId:'${HID}',name:'Giám sát QA',role:'Giám sát thi công',zone:'Khu A',inductionDate:'2026-12-01',inductionCompleted:true,insuranceCovered:true,healthExpiry:'2028-12-31',certExpiry:'2028-12-31'});
+      accSub('worker','LD-QA');
+      W.addOperational(st,'equipment',{code:'TB-QA',contractId:'${HID}',name:'Thiết bị QA',type:'Máy đào',zone:'Khu A',inspectionExpiry:'2028-12-31',evidenceRef:'KD-QA-001'});
+      accSub('equipment','TB-QA');
+      W.addOperational(st,'criticalControls',{code:'CC-QA-EA',contractId:'${HID}',name:'CC QA',zone:'Khu A',status:'Có hiệu lực',verificationEvidenceRef:'CC-BB-QA-001'});
+      var wp=st.workPlans.find(w=>w.id==='WP-QA');
+      wp.scope='Phạm vi việc QA Khu A';wp.zone='Khu A';wp.workerIds=['LD-QA'];wp.supervisorId='LD-QA';
+      wp.equipmentIds=['TB-QA'];wp.criticalControlIds=['CC-QA-EA'];
       CCC.Store.save();})()`);
     await go('ws-register?contract=' + HID);
     await click('[data-ws-act="authorize"]');
-    check('E16', 'Đủ G4 → cho phép bắt đầu việc', (await view()).includes('Đã cho phép bắt đầu'));
+    check('E16', 'Đủ G4 + tổ đội/thiết bị/CC bằng chứng → EA phạm vi', (await view()).includes('Đã cho phép bắt đầu'));
     // Vận hành: lao động/giờ công/kiểm soát/phát hiện/NCR-CAPA qua API+UI ops
     await go('ws-ops');
     await cdp.eval('document.getElementById("opsColl").value="workers"');
@@ -157,7 +169,7 @@ class CDP {
       W.addOperational(st,'inspections',{code:'INS-QA',contractId:'${HID}',title:'Kiểm tra hiện trường QA',completedDate:'2026-12-10'});
       W.addOperational(st,'ncrs',{code:'NCR-QA',contractId:'${HID}',title:'Phát hiện QA',level:'Minor'});
       W.addOperational(st,'capas',{code:'CAPA-QA',contractId:'${HID}',title:'Khắc phục QA',linkedTo:'NCR-QA'});
-      W.addOperational(st,'ptw',{code:'PTW-QA',contractId:'${HID}',title:'PTW do EPC cấp'}, {recordOnly:true});
+      W.addOperational(st,'ptw',{code:'PTW-QA',contractId:'${HID}',title:'PTW do EPC cấp',zone:'Khu A',swmsId:'SWMS-QA',evidenceRef:'PTW-EPC-QA-001'}, {recordOnly:true});
       CCC.Store.save();var k=W.kpiSummary(st);return {workers:st.workers.length,hours:k.hours,trir:k.trir,ncr:st.ncrs.length,ptw:st.ptw.length};})()`);
     check('E17', 'Vận hành + KPI từ dữ liệu thật (giờ công/TRIR/NCR/PTW)',
       ops.workers >= 1 && ops.hours === 5000 && ops.trir === 0 && ops.ncr === 1 && ops.ptw === 1, JSON.stringify(ops));
