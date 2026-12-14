@@ -1,0 +1,31 @@
+{
+ "sourceId": "ND62",
+ "code": "NĐ 62/2025/NĐ-CP",
+ "title": "Bảo vệ công trình điện lực và an toàn trong lĩnh vực điện lực",
+ "tier": "A",
+ "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+ "crossCheckSources": "thangbinh.thanhhoa.gov.vn, dautu.gxd.vn, hungyen.gov.vn",
+ "effectiveAndAmendmentNote": "Ban hành, hiệu lực 04/3/2025; đính chính 305/QĐ-BCT 12/02/2026 đọc kèm.",
+ "officialUrl": "https://vanban.chinhphu.vn/?classid=1&docid=213050&orggroupid=2&pageid=27160",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Điều 3 khoản 1-2",
+   "title": "Bảo vệ công trình điện lực",
+   "verbatim": "Các cơ quan, tổ chức, cá nhân có trách nhiệm thông báo kịp thời cho cơ quan quản lý nhà nước, đơn vị điện lực khi phát hiện hành vi trộm cắp hoặc tháo gỡ dây néo, dây tiếp địa, trang thiết bị của lưới điện, trèo lên cột điện, vào trạm điện hoặc khu vực bảo vệ an toàn công trình điện khi không có nhiệm vụ. Không sử dụng công trình điện lực vào những mục đích khác khi chưa được sự thỏa thuận của đơn vị quản lý công trình điện lực.",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Bảo vệ hành lang, trạm điện LNG/nhà máy điện.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 17; Điều 20; Điều 23",
+   "title": "An toàn điện; báo cáo sự cố; huấn luyện, thẻ",
+   "verbatim": "Chủ đầu tư công trình điện lực, đơn vị quản lý vận hành, xây dựng, sửa chữa, cải tạo và sử dụng điện sản xuất tuân thủ an toàn điện, thống kê, báo cáo sự cố, tai nạn điện theo Điều 20. Người làm xây dựng, sửa chữa, cải tạo, quản lý, vận hành hệ thống điện, công trình điện lực, kiểm định, thí nghiệm, xây lắp, sửa chữa đường dây, thiết bị điện phải được huấn luyện, sát hạch và cấp thẻ an toàn điện; người sử dụng lao động tổ chức hoặc thuê đơn vị đủ năng lực huấn luyện, sát hạch, cấp thẻ. [trích đủ ý; có Quyết định đính chính 305/QĐ-BCT ngày 12/02/2026 cần đọc kèm]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Thẻ an toàn điện và báo cáo tai nạn điện.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "sourceId": "NFPA59A",
+ "code": "NFPA 59A:2026",
+ "title": "Production, Storage and Handling of LNG",
+ "tier": "C",
+ "verificationStatus": "chưa kiểm chứng nguyên văn — cần đối chiếu bản chính thức",
+ "crossCheckSources": "nfpa.org trang phát triển tiêu chuẩn, ấn bản hiện hành 2026",
+ "effectiveAndAmendmentNote": "Bản quyền, chưa truy cập bản chính thức; chưa kiểm chứng nguyên văn điều khoản.",
+ "officialUrl": "https://www.nfpa.org/codes-and-standards/nfpa-59-a-standard-development/59a",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Scope 1.1 (ấn bản 2026)",
+   "title": "Production, Storage and Handling of LNG",
+   "verbatim": "",
+   "citationType": "chưa kiểm chứng nguyên văn — cần đối chiếu bản chính thức",
+   "hseReason": "NFPA xác nhận ấn bản hiện hành 2026, yêu cầu tối thiểu phòng cháy, an toàn về vị trí, thiết kế, xây dựng, an ninh, vận hành, bảo trì nhà máy LNG; nội dung điều khoản chi tiết thuộc bản quyền, chưa truy cập bản chính thức.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

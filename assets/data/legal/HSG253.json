@@ -1,0 +1,22 @@
+{
+ "sourceId": "HSG253",
+ "code": "UK HSE HSG253",
+ "title": "The safe isolation of plant and equipment",
+ "tier": "B",
+ "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+ "crossCheckSources": "UK HSE HSG253 ấn bản 2, 2006 qua bản web công khai",
+ "effectiveAndAmendmentNote": "Hướng dẫn UK, không phải luật VN.",
+ "officialUrl": "https://www.hse.gov.uk/pubns/books/hsg253.htm",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Scope; key stages (2006)",
+   "title": "Safe isolation of plant and equipment",
+   "verbatim": "Tóm tắt: hướng dẫn cô lập an toàn nhà máy, thiết bị cho công việc xâm nhập như bảo trì, lấy mẫu, giảm nguy cơ phát thải chất nguy hiểm; giai đoạn gồm nhận diện mối nguy, đánh giá rủi ro chọn sơ đồ cô lập, lập kế hoạch, lắp đặt cô lập, xả, thông hơi, thổi, rửa, thử, giám sát hiệu quả, khôi phục nhà máy; phân loại cô lập dương, cô lập chứng minh, cô lập không chứng minh.",
+   "citationType": "tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+   "hseReason": "Thiết kế PTW, LOTO, cô lập quá trình LNG.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

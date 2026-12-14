@@ -1,3 +1,9 @@
+## Pháp lý & Quy chuẩn phương án C — 2026-12-14 (nhánh feature/legal-clauses-viewer, chưa merge)
+- Danh sách 35 văn bản gọn bên trái (mã + tiêu đề + chip lĩnh vực/số điều/trạng thái), bấm mở panel phải; bấm từng điều trong 84 mục điều/khoản HSE mở accordion nguyên văn + lý do liên quan + quy trình LNG + link nguồn chính thức.
+- Trạng thái kiểm chứng hiện rõ: A đã đối chiếu 12 · A-partial một phần 9 · B trích ngắn/tóm tắt 12 · C chưa kiểm chứng 2 (NFPA 59A, GIIGNL Rollover không hiện nguyên văn suy đoán); cảnh báo hiệu lực/sửa đổi ở panel văn bản.
+- Nguyên văn tải lười `assets/data/legal/<sourceId>.json`, index nhẹ `legalLibrary` trong content.json; mở file ngoại tuyến báo lỗi trung thực. Tìm bỏ dấu khớp văn bản + điều khoản, tìm trong văn bản, lọc lĩnh vực/loại/trạng thái không xoá lọc khác.
+- Kiểm chứng: test_app + orgchart + workflow/forms PASS, CCC smoke 39/39, render/bấm thật 1440/1180/820/390. Chi tiết: `docs/legal-clauses-option-c.md`.
+
 ## V6.1 — 2026-12-11 (Personal Workspace nhập liệu thật + hoàn thiện UX)
 - CCC khởi tạo trống, không nạp dữ liệu giả lập; KPI thiếu mẫu số = N/A; thiết lập dự án người dùng nhập; Presentation Mode cô lập fixture.
 - Đăng ký nhà thầu/gói thầu/hợp đồng đầy đủ; Document Register 127 yêu cầu/14 nhóm; workflow hồ sơ + nhập Excel/CSV + đính kèm IndexedDB; liên kết Gate/Scorecard một nguồn dữ liệu; 8 báo cáo + backup/restore checksum.

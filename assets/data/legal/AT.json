@@ -1,0 +1,100 @@
+{
+ "sourceId": "AT",
+ "code": "Luật 84/2015/QH13",
+ "title": "Luật An toàn, vệ sinh lao động",
+ "tier": "A-partial",
+ "verificationStatus": "đã đối chiếu nguyên văn một phần — xem giới hạn sửa đổi/phạm vi chưa trích",
+ "crossCheckSources": "luatvietnam.vn toàn văn; thuvienphapluat.vn tham chiếu bản sửa đổi",
+ "effectiveAndAmendmentNote": "Đã sửa đổi một phần, gồm sửa đổi liên quan Luật Bảo hiểm xã hội 2024 theo nguồn tham chiếu. Khoản bị ẩn ở nguồn đối chiếu không trích; cần bản hợp nhất hiện hành trước khi viện dẫn chi tiết.",
+ "officialUrl": "https://vbpl.moj.gov.vn/vanphongchinhphu/Pages/vbpq-toanvan.aspx?ItemID=70811",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Điều 14 khoản 2; Điều 15",
+   "title": "Huấn luyện; nội quy, quy trình",
+   "verbatim": "Người sử dụng lao động tổ chức huấn luyện, cấp thẻ an toàn trước khi bố trí làm việc có yêu cầu nghiêm ngặt về an toàn, vệ sinh lao động; xây dựng, ban hành và tổ chức thực hiện nội quy, quy trình an toàn, vệ sinh lao động. [trích đủ ý; một số khoản Điều 14 bị ẩn ở nguồn đối chiếu, không trích]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Huấn luyện, thẻ an toàn, quy trình làm việc.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 16",
+   "title": "Trách nhiệm người sử dụng lao động tại nơi làm việc",
+   "verbatim": "Kiểm soát yếu tố nguy hiểm, có hại; an toàn máy, thiết bị, chất; cấp phương tiện bảo vệ cá nhân; kiểm tra, đánh giá hằng năm; bảo dưỡng; biển cảnh báo bằng tiếng Việt và ngôn ngữ phổ biến; huấn luyện; kế hoạch xử lý sự cố, ứng cứu. [trích đủ ý khoản 1-8]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Nghĩa vụ nơi làm việc của người sử dụng lao động.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 18 khoản 1",
+   "title": "Đánh giá, kiểm soát yếu tố nguy hiểm, có hại",
+   "verbatim": "Người sử dụng lao động phải tổ chức đánh giá, kiểm soát yếu tố nguy hiểm, yếu tố có hại tại nơi làm việc để đề ra các biện pháp kỹ thuật an toàn, vệ sinh lao động, chăm sóc sức khỏe cho người lao động; thực hiện các biện pháp khử độc, khử trùng… [trích đoạn đã đối chiếu]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Đánh giá rủi ro nơi làm việc — nền HAZID/JSA.",
+   "existingClauseIds": [
+    "AT18"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P0-09",
+     "taskTitle": "Đề xuất HSE Organization & Resource Plan theo rủi ro",
+     "expectedProof": "Risk assessment / JSA / toolbox evidence"
+    },
+    {
+     "taskId": "P1-03",
+     "taskTitle": "Đánh giá năng lực HSE nhà thầu tiền sơ tuyển",
+     "expectedProof": "Risk assessment / JSA / toolbox evidence"
+    },
+    {
+     "taskId": "P2-02",
+     "taskTitle": "Đánh giá Project HSE Plan và Bridging của EPC",
+     "expectedProof": "Risk assessment / JSA / toolbox evidence"
+    },
+    {
+     "taskId": "P2-07",
+     "taskTitle": "Assurance huấn luyện, sức khỏe, thiết bị và nhà thầu phụ",
+     "expectedProof": "Risk assessment / JSA / toolbox evidence"
+    },
+    {
+     "taskId": "P2-09",
+     "taskTitle": "Quản lý sự cố nghiêm trọng và điều tra theo thẩm quyền",
+     "expectedProof": "Risk assessment / JSA / toolbox evidence"
+    },
+    {
+     "taskId": "P3-05",
+     "taskTitle": "Quản lý SIMOPS xây lắp – chạy thử – vận hành tạm",
+     "expectedProof": "Risk assessment / JSA / toolbox evidence"
+    }
+   ]
+  },
+  {
+   "ref": "Điều 18 khoản 2-4; Điều 19",
+   "title": "Quan trắc; phương án sự cố",
+   "verbatim": "Quan trắc yếu tố có hại ít nhất 1 lần/năm; kiểm soát yếu tố nguy hiểm thường xuyên, kiểm tra, đánh giá ít nhất 1 lần/năm; công khai, cung cấp thông tin, khắc phục. Lập phương án xử lý sự cố nghiêm trọng, ứng cứu, diễn tập; ngừng máy, hoạt động có nguy cơ; không buộc người lao động trở lại làm việc khi nguy cơ chưa khắc phục. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Quan trắc môi trường lao động và ứng cứu.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 30 khoản 1, 3; Điều 31 khoản 1",
+   "title": "Máy, thiết bị nghiêm ngặt; kiểm định",
+   "verbatim": "Máy, thiết bị, vật tư có yêu cầu nghiêm ngặt phải rõ nguồn gốc, thời hạn, chất lượng và được kiểm định; định kỳ kiểm tra, bảo dưỡng, lưu hồ sơ kỹ thuật an toàn. Kiểm định trước khi đưa vào sử dụng và định kỳ bởi tổ chức kiểm định. [trích đủ ý; khoản bị ẩn ở nguồn không trích]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Kiểm định thiết bị áp lực, nâng, điện.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 34 khoản 1 điểm a, c; Điều 38",
+   "title": "Khai báo tai nạn lao động; trách nhiệm khi tai nạn",
+   "verbatim": "Người lao động báo ngay cho người phụ trách, người sử dụng lao động; lĩnh vực dầu khí, phóng xạ, vận tải, vũ trang khai báo theo luật chuyên ngành. Người sử dụng lao động chịu trách nhiệm sơ cứu, chi phí, tiền lương, bồi thường, trợ cấp và hồ sơ bảo hiểm. [trích đủ ý phần đã đối chiếu]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Khai báo, điều tra tai nạn và bồi thường.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

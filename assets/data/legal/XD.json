@@ -1,0 +1,132 @@
+{
+ "sourceId": "XD",
+ "code": "Luật 135/2025/QH15",
+ "title": "Luật Xây dựng",
+ "tier": "A",
+ "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+ "crossCheckSources": "vanban.chinhphu.vn (siêu dữ liệu, PDF luật135-2025.pdf không trích xuất được); toàn văn legalzone.vn; đối chiếu pbgdpl.camau.gov.vn",
+ "effectiveAndAmendmentNote": "Hiệu lực 01/07/2026. Trang thứ cấp có metadata sai, đã dùng metadata chính thức.",
+ "officialUrl": "https://vanban.chinhphu.vn/?classid=1&docid=216514&pageid=27160&typegroupid=3",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Điều 50 khoản 2",
+   "title": "Yêu cầu trong thi công xây dựng",
+   "verbatim": "Bảo đảm an toàn, vệ sinh lao động; an toàn cho công trình xây dựng, người, thiết bị thi công, công trình ngầm và các công trình liền kề; có biện pháp cần thiết hạn chế thiệt hại về người và tài sản khi xảy ra sự cố gây mất an toàn trong quá trình thi công xây dựng.",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Trách nhiệm an toàn thi công cốt lõi của chủ đầu tư/nhà thầu.",
+   "existingClauseIds": [
+    "XD50"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P0-02",
+     "taskTitle": "Thiết lập Project HSE Management Framework",
+     "expectedProof": "Risk register và design/constructability review"
+    },
+    {
+     "taskId": "P0-06",
+     "taskTitle": "Quản lý rủi ro mặt bằng, khảo sát, dân cư và giao thông",
+     "expectedProof": "Risk register và design/constructability review"
+    }
+   ]
+  },
+  {
+   "ref": "Điều 50 khoản 3",
+   "title": "Yêu cầu trong thi công xây dựng",
+   "verbatim": "Thực hiện các biện pháp kỹ thuật an toàn riêng đối với những hạng mục công trình, công việc có yêu cầu nghiêm ngặt về an toàn lao động, phòng cháy và chữa cháy.",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Hạng mục nghiêm ngặt (bồn LNG, cần xuất nhập, thiết bị áp lực) phải có biện pháp riêng.",
+   "existingClauseIds": [
+    "XD50"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P0-02",
+     "taskTitle": "Thiết lập Project HSE Management Framework",
+     "expectedProof": "Risk register và design/constructability review"
+    },
+    {
+     "taskId": "P0-06",
+     "taskTitle": "Quản lý rủi ro mặt bằng, khảo sát, dân cư và giao thông",
+     "expectedProof": "Risk register và design/constructability review"
+    }
+   ]
+  },
+  {
+   "ref": "Điều 51 khoản 1-2",
+   "title": "An toàn trong thi công xây dựng",
+   "verbatim": "Nhà thầu thi công bảo đảm an toàn, vệ sinh lao động; an toàn công trình, tài sản, thiết bị, phương tiện; bảo vệ môi trường; phòng cháy và chữa cháy. Chủ đầu tư giám sát an toàn của nhà thầu; tạm dừng, đình chỉ thi công khi có dấu hiệu vi phạm hoặc sự cố; phối hợp xử lý sự cố, tai nạn lao động; thông báo cơ quan nhà nước khi sự cố, tai nạn lao động chết người. [trích đủ ý khoản 1-2]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Quyền dừng việc và nghĩa vụ báo cáo sự cố của chủ đầu tư.",
+   "existingClauseIds": [
+    "XD51"
+   ],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 51 khoản 3-5",
+   "title": "An toàn trong thi công xây dựng",
+   "verbatim": "Nhà thầu xác định vùng nguy hiểm, lập trình chủ đầu tư chấp thuận biện pháp bảo đảm an toàn, rà soát định kỳ và đột xuất. Vùng nguy hiểm ngoài công trường: chủ đầu tư báo cáo cơ quan chuyên môn về xây dựng biện pháp đã chấp thuận. Khoản 5: “Máy, thiết bị, vật tư phục vụ thi công xây dựng có yêu cầu nghiêm ngặt về an toàn phải được kiểm định trước khi đưa vào sử dụng.”",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Vùng nguy hiểm, phê duyệt biện pháp an toàn, kiểm định thiết bị nghiêm ngặt.",
+   "existingClauseIds": [
+    "XD51"
+   ],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 49 khoản 3; Điều 52",
+   "title": "Công trường; bảo vệ môi trường thi công",
+   "verbatim": "Nhà thầu có biện pháp an toàn, vệ sinh lao động, an toàn cho người và phương tiện ra vào công trường, tập kết và xử lý chất thải xây dựng; lập và thực hiện biện pháp bảo vệ môi trường về không khí, nước, chất thải rắn, tiếng ồn và bồi thường thiệt hại do ô nhiễm. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Quản lý công trường và môi trường thi công.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 55; Điều 56 khoản 1",
+   "title": "Sự cố; giám sát thi công",
+   "verbatim": "Khi xảy ra sự cố: dừng thi công, vận hành, thực hiện biện pháp an toàn, bảo vệ hiện trường; chỉ tiếp tục khi cơ quan có thẩm quyền cho phép. Giám sát thi công bao gồm chất lượng, khối lượng, tiến độ, an toàn lao động và bảo vệ môi trường. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Ứng phó sự cố và phạm vi giám sát của chủ đầu tư.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 58 khoản 1, 3",
+   "title": "Bàn giao công trình",
+   "verbatim": "Bàn giao phải bảo đảm an toàn trong vận hành, khai thác công trình; nhà thầu giao bản vẽ hoàn công, quy trình vận hành, bảo trì, danh mục thiết bị và phụ tùng. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Điều kiện bàn giao an toàn sang vận hành LNG.",
+   "existingClauseIds": [
+    "XD58"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P4-01",
+     "taskTitle": "HSE Handover Dossier từ EPC sang O&M",
+     "expectedProof": "Acceptance / handover / O&M readiness dossier"
+    }
+   ]
+  },
+  {
+   "ref": "Điều 59; Điều 61; Điều 63",
+   "title": "Trách nhiệm chủ đầu tư, nhà thầu thi công, nhà thầu giám sát",
+   "verbatim": "Chủ đầu tư chấp thuận biện pháp thi công, an toàn, vệ sinh môi trường, dừng thi công yêu cầu khắc phục. Nhà thầu thi công dừng thi công khi có nguy cơ mất an toàn, lập biện pháp, thi công đúng thiết kế và quy chuẩn bảo đảm an toàn, môi trường, quản lý lao động. Nhà thầu giám sát tạm dừng khi nguy cơ mất an toàn hoặc sai thiết kế, giám sát an toàn và môi trường. [trích đủ ý các khoản liên quan]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Phân định trách nhiệm ba bên và quyền dừng việc.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 65 khoản 1, 4",
+   "title": "Bảo trì công trình",
+   "verbatim": "Bảo trì bảo đảm an toàn cho người, tài sản và công trình; công trình quy mô lớn, kỹ thuật phức tạp, ảnh hưởng an toàn cộng đồng phải đánh giá định kỳ an toàn công trình. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Bảo trì và đánh giá an toàn định kỳ kho LNG.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

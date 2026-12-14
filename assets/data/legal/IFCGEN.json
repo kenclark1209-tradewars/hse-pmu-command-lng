@@ -1,0 +1,22 @@
+{
+ "sourceId": "IFCGEN",
+ "code": "IFC General EHS",
+ "title": "General Environmental, Health and Safety Guidelines",
+ "tier": "B",
+ "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+ "crossCheckSources": "ifc.org General EHS Guidelines",
+ "effectiveAndAmendmentNote": "Hướng dẫn GIIP, dùng cùng hướng dẫn ngành.",
+ "officialUrl": "https://www.ifc.org/en/insights-reports/general-environmental-health-and-safety-guidelines",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Mục 2, 3.7, 4",
+   "title": "OHS; Emergency; Construction",
+   "verbatim": "Tóm tắt: người sử dụng lao động thực hiện biện pháp phòng ngừa hợp lý bảo vệ sức khỏe, an toàn người lao động; cấu trúc gồm thiết kế, vận hành cơ sở, truyền thông, đào tạo, nguy cơ vật lý, hóa học, PPE, môi trường nguy hiểm đặc biệt, giám sát, an toàn cộng đồng, chuẩn bị, ứng phó khẩn cấp, xây dựng, tháo dỡ.",
+   "citationType": "tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+   "hseReason": "Khung HSE chung cho EPC và vận hành; áp dụng theo hợp đồng, tài trợ.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

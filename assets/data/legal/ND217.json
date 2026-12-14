@@ -1,0 +1,31 @@
+{
+ "sourceId": "ND217",
+ "code": "NĐ 217/2026/NĐ-CP",
+ "title": "Quản lý hoạt động xây dựng",
+ "tier": "A",
+ "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+ "crossCheckSources": "justepslegal.com toàn văn ghi nguồn vbpl.vn; thuvienphapluat.vn, baohaiphong.vn đối chiếu",
+ "effectiveAndAmendmentNote": "Ban hành 19/6/2026, hiệu lực 01/07/2026. App note nhắc VBHN 91/2026/VBHN-NĐ-BXD, chưa đối chiếu bản hợp nhất.",
+ "officialUrl": "https://vanban.chinhphu.vn/?docid=218509&pageid=27160",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Điều 16; Điều 25",
+   "title": "Thiết kế xây dựng; quản lý thiết kế",
+   "verbatim": "Thiết kế xây dựng gồm các loại tại khoản 2 Điều 19 Luật Xây dựng 2025, nội dung từng bước đáp ứng pháp luật xây dựng, mục đích, nhiệm vụ thiết kế, bước sau phù hợp nội dung, thông số kỹ thuật chủ yếu bước trước. Nhà thầu tư vấn thiết kế chịu trách nhiệm chất lượng thiết kế mình thực hiện; thẩm tra, thẩm định, phê duyệt không thay thế, không giảm trách nhiệm nhà thầu tư vấn; công trình lớn, phức tạp được đề xuất thí nghiệm, thử nghiệm mô phỏng kiểm tra khả năng làm việc, bảo đảm kỹ thuật, an toàn công trình. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Trách nhiệm thiết kế an toàn, không giảm qua thẩm định.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều kiện cấp giấy phép xây dựng (Điều 26 liên quan)",
+   "title": "An toàn cấp phép",
+   "verbatim": "Thiết kế bảo đảm an toàn kết cấu chịu lực công trình, công trình lân cận, bảo vệ môi trường, phòng cháy và chữa cháy, an toàn hạ tầng kỹ thuật, hành lang bảo vệ, khoảng cách an toàn đến công trình dễ cháy, nổ, độc hại; công trình ảnh hưởng lớn an toàn, lợi ích cộng đồng, quy mô lớn, kỹ thuật phức tạp thẩm tra thiết kế về an toàn công trình, tuân thủ quy chuẩn, tiêu chuẩn; công trình thuộc diện thẩm định phòng cháy và chữa cháy thẩm tra bảo đảm yêu cầu thiết kế phòng cháy và chữa cháy. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Cổng giấy phép xây dựng và thẩm tra an toàn.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "sourceId": "Q06",
+ "code": "QCVN 06:2022/BXD + SĐ 1:2023",
+ "title": "An toàn cháy cho nhà và công trình",
+ "tier": "A-partial",
+ "verificationStatus": "đã đối chiếu nguyên văn một phần — xem giới hạn sửa đổi/phạm vi chưa trích",
+ "crossCheckSources": "thuvienphapluat.vn Sửa đổi 1:2023, Thông tư 09/2023/TT-BXD",
+ "effectiveAndAmendmentNote": "TT 06/2022/TT-BXD hiệu lực 16/01/2023 thay QCVN 06:2021/BXD; SĐ1 hiệu lực 01/12/2023. Chưa trích bảng kỹ thuật, mục 3-6 chi tiết.",
+ "officialUrl": "https://vbpl.moj.gov.vn/boxaydung/Pages/vbpq-toanvan.aspx?ItemID=159422",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Mục 1.1.2 (Sửa đổi 1:2023)",
+   "title": "Phạm vi áp dụng",
+   "verbatim": "Quy chuẩn áp dụng, trong các trường hợp quy định, cho nhà ở, nhà công cộng, nhà sản xuất, nhà kho, nhà hạ tầng kỹ thuật và giao thông với giới hạn chiều cao phòng cháy chữa cháy, tầng hầm cụ thể; nhà sản xuất, nhà kho có chiều cao PCCC đến 50 m và không quá 1 tầng hầm. [trích đủ ý Sửa đổi 1:2023 ban hành kèm Thông tư 09/2023/TT-BXD, hiệu lực 01/12/2023]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Xác định tòa nhà, nhà kho phụ trợ LNG thuộc QCVN 06; không thay đánh giá rủi ro quá trình LNG.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Mục 1.1.4, 1.1.7 (Sửa đổi 1:2023)",
+   "title": "Áp dụng khi cải tạo; tài liệu nước ngoài",
+   "verbatim": "Quy chuẩn áp dụng khi xây dựng mới nhà thuộc phạm vi, hoặc bộ phận, khu vực trực tiếp cải tạo, sửa chữa trong trường hợp thay đổi công năng, giảm thoát nạn, tăng hạng nguy hiểm cháy, cháy nổ, tăng quy mô. Cho phép sử dụng tài liệu chuẩn của nước ngoài trên cơ sở nguyên tắc tại 1.5, pháp luật Việt Nam về phòng cháy, chữa cháy và quy định áp dụng tiêu chuẩn nước ngoài trong xây dựng. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Cải tạo và dùng NFPA/tài liệu nước ngoài có điều kiện.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

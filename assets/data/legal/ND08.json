@@ -1,0 +1,22 @@
+{
+ "sourceId": "ND08",
+ "code": "NĐ 08/2022/NĐ-CP",
+ "title": "Quy định chi tiết Luật Bảo vệ môi trường",
+ "tier": "A-partial",
+ "verificationStatus": "đã đối chiếu nguyên văn một phần — xem giới hạn sửa đổi/phạm vi chưa trích",
+ "crossCheckSources": "vieca.vinacontrol.com.vn bản gốc 2022",
+ "effectiveAndAmendmentNote": "Đã sửa bởi NĐ 05/2025/NĐ-CP, NĐ 48/2026/NĐ-CP; đọc bản hợp nhất 49/VBHN-BNNMT theo nguồn phân tích.",
+ "officialUrl": "https://vanban.chinhphu.vn/?classid=1&docid=205092&orggroupid=2&pageid=27160",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Điều 31 khoản 1-2",
+   "title": "Vận hành thử công trình xử lý chất thải",
+   "verbatim": "Công trình không phải vận hành thử gồm hồ lắng khoáng sản, hồ sự cố, thoát bụi, khí không yêu cầu xử lý, xử lý tại chỗ, nước làm mát có Clo, hóa chất, mở rộng không đổi giấy phép môi trường, cấp điều chỉnh, cấp lại không đổi. Chủ dự án không thuộc ĐTM nhưng phải có giấy phép môi trường, công trình không thuộc khoản 1 phải vận hành thử đồng thời toàn dự án, phân kỳ, hạng mục độc lập sau xây dựng theo giấy phép môi trường, hồ sơ hoàn thành. [bản gốc 2022; đã sửa bởi NĐ 05/2025/NĐ-CP và NĐ 48/2026/NĐ-CP, không viện dẫn nguyên trạng]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Phạm vi vận hành thử môi trường.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

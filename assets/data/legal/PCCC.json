@@ -1,0 +1,58 @@
+{
+ "sourceId": "PCCC",
+ "code": "Luật 55/2024/QH15",
+ "title": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+ "tier": "A-partial",
+ "verificationStatus": "đã đối chiếu nguyên văn một phần — xem giới hạn sửa đổi/phạm vi chưa trích",
+ "crossCheckSources": "qlda.gxd.vn toàn văn bản gốc; pbgdpl.laocai.gov.vn đối chiếu",
+ "effectiveAndAmendmentNote": "Hiệu lực 01/07/2025; sửa bởi Luật 118/2025/QH15, Luật 135/2025/QH15; dùng VBHN 58/VBHN-VPQH.",
+ "officialUrl": "https://vanban.chinhphu.vn/?classid=1&docid=212483&pageid=27160&typegroupid=3",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Điều 16 khoản 1",
+   "title": "Thiết kế phòng cháy và chữa cháy",
+   "verbatim": "Khi lập, điều chỉnh dự án, thiết kế, cải tạo, thay đổi công năng, công trình tạm phải có giải pháp, thiết kế phòng cháy và chữa cháy phù hợp công năng, đặc điểm và bảo đảm: khoảng cách phòng cháy và chữa cháy; đường, bãi, khoảng trống phòng cháy, chữa cháy, cứu nạn, cứu hộ; thoát nạn; bậc chịu lửa, ngăn cháy, chống cháy lan; chống khói; điện phòng cháy và chữa cháy; phương tiện, hệ thống phòng cháy và chữa cháy. [trích đủ ý điểm a-g; bản gốc 2024, đã sửa bởi Luật 118/2025/QH15 và Luật 135/2025/QH15]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Thiết kế PCCC kho LNG, nhà máy điện.",
+   "existingClauseIds": [
+    "PCCC16"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P0-05",
+     "taskTitle": "Xây lộ trình nghĩa vụ PCCC/CNCH theo từng hạng mục",
+     "expectedProof": "Fire design compliance review, thẩm định/đánh giá phù hợp"
+    },
+    {
+     "taskId": "P1-05",
+     "taskTitle": "Bảo đảm các cam kết ĐTM/PCCC chuyển thành yêu cầu hợp đồng",
+     "expectedProof": "Fire design compliance review, thẩm định/đánh giá phù hợp"
+    },
+    {
+     "taskId": "P3-04",
+     "taskTitle": "Kiểm chứng phương án ứng cứu LNG và phối hợp đa bên",
+     "expectedProof": "Fire design compliance review, thẩm định/đánh giá phù hợp"
+    }
+   ]
+  },
+  {
+   "ref": "Điều 17 khoản 3; Điều 18 khoản 1, 4",
+   "title": "Thẩm định, nghiệm thu PCCC",
+   "verbatim": "Chỉ thi công, cải tạo khi có văn bản thẩm định phòng cháy và chữa cháy của cơ quan quản lý chuyên ngành, trừ công trình tạm. Chủ đầu tư, chủ sở hữu tổ chức thi công, nghiệm thu theo thiết kế đã thẩm định, bảo đảm an toàn phòng cháy và chữa cháy suốt thi công; chỉ đưa vào khai thác, sử dụng sau khi cơ quan chuyên ngành chấp thuận kết quả nghiệm thu phòng cháy và chữa cháy. [trích đủ ý bản gốc; kiểm tra nghiệm thu đã thay đổi bởi NĐ 347/2026/NĐ-CP và nghị quyết tạm dừng liên quan — đối chiếu bản hợp nhất]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Cổng thẩm định, nghiệm thu PCCC.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 19 khoản 1-2",
+   "title": "Điều kiện an toàn PCCC khi thi công",
+   "verbatim": "Công trình thi công phải có nội quy, biển cấm, biển báo, biển chỉ dẫn, phương tiện, hệ thống phòng cháy và chữa cháy phù hợp, phân công người thực hiện phòng cháy, chữa cháy, cứu nạn, cứu hộ; chủ đầu tư, chủ sở hữu, đơn vị thi công thực hiện, duy trì. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "An toàn cháy trong thi công.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "sourceId": "ND105",
+ "code": "NĐ 105/2025/NĐ-CP",
+ "title": "Quy định chi tiết Luật PCCC và CNCH",
+ "tier": "A",
+ "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+ "crossCheckSources": "luatvietnam.vn; Công báo 717+718 ngày 31-5-2025 qua g7.cdnchinhphu.vn; pccc.vn",
+ "effectiveAndAmendmentNote": "Điểm đ Điều 12 khoản 1 bản gốc đã sửa bởi NĐ 347/2026/NĐ-CP từ 15/9/2026.",
+ "officialUrl": "https://vanban.chinhphu.vn/?classid=0&docid=213702&pageid=27160",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Điều 8 khoản 1",
+   "title": "Thẩm định thiết kế, nghiệm thu PCCC của chủ đầu tư",
+   "verbatim": "Người quyết định đầu tư, chủ đầu tư, chủ sở hữu công trình tự thẩm định thiết kế về phòng cháy và chữa cháy theo quy định tại điểm a và điểm đ khoản 1 Điều 17 Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ đối với dự án đầu tư xây dựng công trình, công trình quy định tại Phụ lục III kèm theo Nghị định này không thuộc thẩm quyền thẩm định của cơ quan chuyên môn về xây dựng. Trường hợp điều chỉnh thiết kế trong quá trình thi công xây dựng, chủ đầu tư, chủ sở hữu công trình phải lập hồ sơ thiết kế điều chỉnh và tổ chức thẩm định thiết kế điều chỉnh trước khi tiếp tục thi công.",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Tự thẩm định PCCC và quản lý thay đổi thiết kế.",
+   "existingClauseIds": [
+    "ND105_8"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P0-03",
+     "taskTitle": "Lập và kiểm soát Legal Compliance Register",
+     "expectedProof": "Phụ lục phân loại công trình, danh mục hồ sơ thẩm định"
+    },
+    {
+     "taskId": "P0-05",
+     "taskTitle": "Xây lộ trình nghĩa vụ PCCC/CNCH theo từng hạng mục",
+     "expectedProof": "Phụ lục phân loại công trình, danh mục hồ sơ thẩm định"
+    }
+   ]
+  },
+  {
+   "ref": "Điều 12 khoản 1 điểm a-d, e",
+   "title": "Trách nhiệm chủ đầu tư, chủ sở hữu",
+   "verbatim": "Lập, điều chỉnh dự án, thiết kế, cải tạo, thay đổi công năng bảo đảm Điều 16 khoản 1 Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ, quy hoạch, pháp luật xây dựng, tiêu chuẩn, quy chuẩn; thẩm định thiết kế phòng cháy và chữa cháy theo quy định; thi công, giám sát đúng thiết kế đã thẩm định; thực hiện, duy trì điều kiện an toàn phòng cháy và chữa cháy Điều 19 khoản 1 Luật; cung cấp hồ sơ thiết kế đã thẩm định, hồ sơ nghiệm thu cho đơn vị quản lý, vận hành khi đưa vào sử dụng. [điểm đ bản gốc: tổ chức nghiệm thu, phối hợp cơ quan chuyên ngành kiểm tra nghiệm thu — đã sửa bởi NĐ 347/2026/NĐ-CP, xem nguồn ND347]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Trách nhiệm PCCC chủ đầu tư từ thiết kế tới bàn giao.",
+   "existingClauseIds": [
+    "ND105_12"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P0-05",
+     "taskTitle": "Xây lộ trình nghĩa vụ PCCC/CNCH theo từng hạng mục",
+     "expectedProof": "Bản đối chiếu ND105/2025 + ND347/2026, nghiệm thu theo phân cấp"
+    },
+    {
+     "taskId": "P1-05",
+     "taskTitle": "Bảo đảm các cam kết ĐTM/PCCC chuyển thành yêu cầu hợp đồng",
+     "expectedProof": "Bản đối chiếu ND105/2025 + ND347/2026, nghiệm thu theo phân cấp"
+    },
+    {
+     "taskId": "P3-03",
+     "taskTitle": "Điều phối PSSR trước first gas / startup",
+     "expectedProof": "Bản đối chiếu ND105/2025 + ND347/2026, nghiệm thu theo phân cấp"
+    }
+   ]
+  },
+  {
+   "ref": "Điều 12 khoản 4-6",
+   "title": "Trách nhiệm tư vấn, giám sát, thi công PCCC",
+   "verbatim": "Tư vấn thiết kế bảo đảm tiêu chuẩn, quy chuẩn phòng cháy và chữa cháy, chịu trách nhiệm chất lượng, giám sát tác giả; giám sát thi công đúng thiết kế phòng cháy và chữa cháy, chịu trách nhiệm, tham gia nghiệm thu; đơn vị thi công thi công đúng thiết kế, biện pháp an toàn phòng cháy và chữa cháy trong phạm vi thi công, hồ sơ hoàn công, nghiệm thu. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Trách nhiệm chuỗi thiết kế, giám sát, thi công PCCC.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

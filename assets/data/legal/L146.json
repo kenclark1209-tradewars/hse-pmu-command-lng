@@ -1,0 +1,40 @@
+{
+ "sourceId": "L146",
+ "code": "Luật 146/2025/QH15",
+ "title": "Sửa đổi một số điều của các luật trong lĩnh vực nông nghiệp và môi trường",
+ "tier": "A",
+ "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+ "crossCheckSources": "vplsdms.vn toàn văn; thuvienphapluat.vn",
+ "effectiveAndAmendmentNote": "Ban hành 11/12/2025, hiệu lực 01/01/2026.",
+ "officialUrl": "https://vbpl.moj.gov.vn/botainguyen/Pages/vbpq-toanvan.aspx?ItemID=186269",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Điều 1 khoản 4 (sửa Luật BVMT Điều 30 khoản 2)",
+   "title": "Không phải ĐTM",
+   "verbatim": "2. Đối tượng quy định tại khoản 1 Điều này không phải thực hiện đánh giá tác động môi trường khi thuộc một trong các trường hợp sau đây: a) Dự án đầu tư công khẩn cấp theo quy định của pháp luật về đầu tư công; b) Dự án đầu tư không phải thực hiện đánh giá tác động môi trường theo quy định của luật, nghị quyết của Quốc hội.",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Ngoại lệ ĐTM từ 01/01/2026.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 1 khoản 5 (sửa Luật BVMT Điều 31)",
+   "title": "Thực hiện ĐTM",
+   "verbatim": "Điều 31. Thực hiện đánh giá tác động môi trường — 1. Đánh giá tác động môi trường do chủ dự án đầu tư tổ chức thực hiện. Đánh giá tác động môi trường được thực hiện đồng thời với quá trình lập báo cáo nghiên cứu khả thi hoặc tài liệu tương đương với báo cáo nghiên cứu khả thi của dự án đầu tư, dự án thành phần hoặc phân kỳ đầu tư của dự án. Kết quả đánh giá tác động môi trường được thể hiện bằng báo cáo đánh giá tác động môi trường. 2. Mỗi dự án đầu tư lập một báo cáo đánh giá tác động môi trường. Chính phủ quy định chi tiết việc thực hiện đánh giá tác động môi trường đối với dự án thành phần hoặc phân kỳ đầu tư của dự án được cơ quan có thẩm quyền quyết định.",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Chủ dự án tổ chức ĐTM, dự án thành phần.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 16 khoản 1",
+   "title": "Hiệu lực",
+   "verbatim": "Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026, trừ trường hợp quy định tại khoản 2, khoản 3 Điều này và các quy định có liên quan tại Điều 17 của Luật này.",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Mốc áp dụng sửa đổi môi trường.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

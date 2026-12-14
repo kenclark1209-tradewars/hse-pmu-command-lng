@@ -1,0 +1,31 @@
+{
+ "sourceId": "ND212",
+ "code": "NĐ 212/2026/NĐ-CP",
+ "title": "Điều kiện năng lực hoạt động xây dựng và dữ liệu hoạt động xây dựng",
+ "tier": "A",
+ "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+ "crossCheckSources": "justepslegal.com toàn văn; Công báo 358 ngày 30-06-2026 qua g7.cdnchinhphu.vn",
+ "effectiveAndAmendmentNote": "Ban hành 17/6/2026, hiệu lực 01/07/2026.",
+ "officialUrl": "https://vanban.chinhphu.vn/?classid=0&docid=218489&pageid=27160",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Điều 1 khoản 1 điểm b",
+   "title": "Phạm vi — năng lực hoạt động xây dựng",
+   "verbatim": "Điều kiện năng lực, kinh nghiệm của cá nhân tham gia hoạt động xây dựng; thẩm quyền, trình tự, thủ tục cấp, thu hồi chứng chỉ hành nghề hoạt động xây dựng; điều kiện, thẩm quyền, trình tự, thủ tục cấp, thu hồi giấy phép hoạt động xây dựng đối với nhà thầu là tổ chức, cá nhân nước ngoài; công khai thông tin năng lực tổ chức, đăng tải kinh nghiệm cá nhân trên Hệ thống thông tin, Cơ sở dữ liệu quốc gia về hoạt động xây dựng.",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Kiểm tra năng lực cá nhân, nhà thầu nước ngoài EPC.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 33",
+   "title": "Điều kiện chung cấp chứng chỉ hành nghề",
+   "verbatim": "Có đủ năng lực hành vi dân sự, giấy tờ cư trú hoặc giấy phép lao động tại Việt Nam đối với người nước ngoài, người Việt Nam định cư nước ngoài; trình độ chuyên môn phù hợp Phụ lục I; kinh nghiệm nghề nghiệp phù hợp hạng, lĩnh vực trong 10 năm gần nhất; hạng I đại học phù hợp, kinh nghiệm từ 07 năm, hạng II từ 04 năm, hạng III từ 02 năm đại học hoặc 03 năm cao đẳng. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Năng lực chủ trì, giám sát, chỉ huy trưởng.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "sourceId": "TC8611",
+ "code": "TCVN 8611:2023",
+ "title": "LNG – Thiết kế công trình trên bờ",
+ "tier": "B",
+ "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+ "crossCheckSources": "thuvienphapluat.vn, atld.vn phạm vi; tieuchuan.vsqi.gov.vn trong app",
+ "effectiveAndAmendmentNote": "Thay TCVN 8611:2010. Chi tiết kỹ thuật chưa kiểm chứng nguyên văn.",
+ "officialUrl": "https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+8611%3A2023",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Mục 1",
+   "title": "Phạm vi áp dụng",
+   "verbatim": "Tóm tắt phạm vi đã đối chiếu: thiết kế, lắp đặt, vận hành kho LNG trên bờ sức chứa trên 200 tấn, gồm hóa lỏng, tồn chứa, hóa khí, giao nhận, xử lý LNG, khí thiên nhiên; kho nổi FPSO, FSRU, SRV ngoài phạm vi; thay thế TCVN 8611:2010, tham khảo BS EN 1473:2021. Điều khoản kỹ thuật chi tiết chưa kiểm chứng nguyên văn.",
+   "citationType": "tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+   "hseReason": "Thiết kế kho LNG trên bờ; không tự áp cho FSRU.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

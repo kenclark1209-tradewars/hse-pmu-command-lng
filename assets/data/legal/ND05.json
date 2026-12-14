@@ -1,0 +1,31 @@
+{
+ "sourceId": "ND05",
+ "code": "NĐ 05/2025/NĐ-CP",
+ "title": "Sửa đổi NĐ 08/2022 về bảo vệ môi trường",
+ "tier": "A",
+ "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+ "crossCheckSources": "vplsdms.vn, dautu.gxd.vn toàn văn; vanban.chinhphu.vn trong app",
+ "effectiveAndAmendmentNote": "Hiệu lực 06/01/2025; Điều 26a tiếp tục sửa bởi NĐ 48/2026/NĐ-CP.",
+ "officialUrl": "https://vanban.chinhphu.vn/?docid=212284&pageid=27160",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Điều 1 khoản 7 (bổ sung Điều 26a)",
+   "title": "Phân cấp thẩm định ĐTM, cấp giấy phép môi trường",
+   "verbatim": "Bổ sung Điều 26a vào trước Điều 26 như sau: “Điều 26a. Phân cấp Ủy ban nhân dân cấp tỉnh thẩm định báo cáo đánh giá tác động môi trường, cấp giấy phép môi trường thuộc thẩm quyền của Bộ Tài nguyên và Môi trường” — phân cấp cho Ủy ban nhân dân cấp tỉnh đối với dự án thuộc thẩm quyền Bộ, trừ dự án trên từ 02 đơn vị hành chính cấp tỉnh, vùng biển chưa xác định trách nhiệm quản lý, nguồn tiếp nhận nước thải liên tỉnh đã công bố. [trích đủ ý; Điều 26a tiếp tục sửa bởi NĐ 48/2026/NĐ-CP]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Xác định đúng cơ quan thẩm định ĐTM/cấp phép.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 1 khoản 1, 8",
+   "title": "Sửa Điều 3; chia tách dự án thành phần",
+   "verbatim": "Bổ sung định nghĩa nước thải phải xử lý, hoạt động sản xuất, kinh doanh, dịch vụ, dự án có sử dụng đất, báo cáo ĐTM đã phê duyệt; dự án chia tách thành phần, chủ dự án thành phần thực hiện yêu cầu bảo vệ môi trường theo quyết định phê duyệt cho dự án thành phần, quyết định phê duyệt là căn cứ cấp giấy phép môi trường cho từng dự án thành phần trừ Điều 26a. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Dự án thành phần LNG/cảng/điện.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

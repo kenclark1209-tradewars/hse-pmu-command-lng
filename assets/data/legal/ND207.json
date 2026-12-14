@@ -1,0 +1,359 @@
+{
+ "sourceId": "ND207",
+ "code": "NĐ 207/2026/NĐ-CP",
+ "title": "Quản lý chất lượng, thi công và bảo trì công trình",
+ "tier": "A",
+ "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+ "crossCheckSources": "vanban.chinhphu.vn (siêu dữ liệu, PDF ký số không trích xuất được); toàn văn luatvietnam.vn, legalzone.vn",
+ "effectiveAndAmendmentNote": "Hiệu lực 01/07/2026. Điều 5 khoản 7, Điều 30 khoản 3-5 chưa đối chiếu trọn.",
+ "officialUrl": "https://vanban.chinhphu.vn/?docid=218450&pageid=27160&typegroupid=4",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Điều 2 khoản 17-19",
+   "title": "Giải thích từ ngữ — an toàn thi công",
+   "verbatim": "An toàn thi công, biện pháp bảo đảm an toàn (gồm an toàn, vệ sinh lao động; môi trường; phòng cháy chữa cháy; an toàn công trình, tài sản, thiết bị, khu vực lân cận) và quản lý an toàn thi công được định nghĩa tại khoản 17, 18, 19. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Định nghĩa nền cho hệ thống quản lý an toàn thi công.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 4 khoản 3",
+   "title": "Nguyên tắc chung",
+   "verbatim": "Nhà thầu chịu trách nhiệm trực tiếp, toàn diện về chất lượng và an toàn phần việc mình thực hiện; nhà thầu chính chịu trách nhiệm về nhà thầu phụ; nghiệm thu của chủ đầu tư không thay thế, không làm giảm trách nhiệm của nhà thầu. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Không chuyển giao trách nhiệm an toàn qua nghiệm thu.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 5 khoản 1-2",
+   "title": "Hình thức quản lý dự án",
+   "verbatim": "Chủ đầu tư giao Ban quản lý dự án thực hiện nhiệm vụ bằng văn bản, chỉ đạo, kiểm tra và chịu trách nhiệm; Ban quản lý dự án chịu trách nhiệm phần được giao. Giao tư vấn quản lý dự án, giám sát qua hợp đồng; chủ đầu tư giám sát hợp đồng, xử lý quan hệ giữa các nhà thầu và với chính quyền; đơn vị tư vấn chịu trách nhiệm công việc được giao theo hợp đồng và pháp luật. [trích đủ ý điểm a, b]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Ranh giới trách nhiệm BQLDA/PMC/giám sát.",
+   "existingClauseIds": [
+    "ND5_1",
+    "ND5_2"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P0-01",
+     "taskTitle": "Xác định pháp nhân, vai trò BQLDA và ranh giới dự án",
+     "expectedProof": "Quyết định thành lập BQLDA, văn bản phân quyền, sơ đồ tổ chức"
+    },
+    {
+     "taskId": "P0-02",
+     "taskTitle": "Thiết lập Project HSE Management Framework",
+     "expectedProof": "Quyết định thành lập BQLDA, văn bản phân quyền, sơ đồ tổ chức"
+    },
+    {
+     "taskId": "P0-03",
+     "taskTitle": "Lập và kiểm soát Legal Compliance Register",
+     "expectedProof": "Quyết định thành lập BQLDA, văn bản phân quyền, sơ đồ tổ chức"
+    },
+    {
+     "taskId": "P0-08",
+     "taskTitle": "Khởi tạo Design HSE Review / HAZID và quy trình đóng khuyến nghị",
+     "expectedProof": "Quyết định thành lập BQLDA, văn bản phân quyền, sơ đồ tổ chức"
+    },
+    {
+     "taskId": "P0-09",
+     "taskTitle": "Đề xuất HSE Organization & Resource Plan theo rủi ro",
+     "expectedProof": "Quyết định thành lập BQLDA, văn bản phân quyền, sơ đồ tổ chức"
+    },
+    {
+     "taskId": "P1-02",
+     "taskTitle": "Xác lập Contract HSE Mode & Bridging Strategy",
+     "expectedProof": "Quyết định thành lập BQLDA, văn bản phân quyền, sơ đồ tổ chức"
+    },
+    {
+     "taskId": "P2-10",
+     "taskTitle": "Điều hành weekly HSE management review cấp BQLDA",
+     "expectedProof": "Quyết định thành lập BQLDA, văn bản phân quyền, sơ đồ tổ chức"
+    },
+    {
+     "taskId": "P1-01",
+     "taskTitle": "Soạn Employer HSE Requirements đưa vào HSMT",
+     "expectedProof": "Hợp đồng PMC/EPC, responsibility matrix, interface matrix"
+    },
+    {
+     "taskId": "P2-04",
+     "taskTitle": "Quản trị PTW và SIMOPS giữa các EPC",
+     "expectedProof": "Hợp đồng PMC/EPC, responsibility matrix, interface matrix"
+    },
+    {
+     "taskId": "P4-02",
+     "taskTitle": "HSE close-out, bài học và đóng nghĩa vụ hợp đồng",
+     "expectedProof": "Hợp đồng PMC/EPC, responsibility matrix, interface matrix"
+    }
+   ]
+  },
+  {
+   "ref": "Điều 12 khoản 1",
+   "title": "Điều kiện khởi công xây dựng công trình",
+   "verbatim": "Việc khởi công xây dựng công trình phải bảo đảm các điều kiện quy định tại khoản 1 Điều 48 Luật Xây dựng số 135/2025/QH15, trừ các công trình quy định tại khoản 2, khoản 3 Điều 48 Luật Xây dựng số 135/2025/QH15.",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Cổng khởi công — không khởi công khi chưa đủ điều kiện.",
+   "existingClauseIds": [
+    "ND12"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P2-01",
+     "taskTitle": "Pre-mobilization HSE Readiness Review cho EPC",
+     "expectedProof": "Hồ sơ đủ điều kiện khởi công và văn bản/thông báo có liên quan"
+    }
+   ]
+  },
+  {
+   "ref": "Điều 15 khoản 2, 3, 5",
+   "title": "Trách nhiệm nhà thầu thi công",
+   "verbatim": "Nhà thầu lập hệ thống quản lý thi công, sơ đồ và trách nhiệm cá nhân gồm quản lý chất lượng, an toàn; trình chấp thuận biện pháp kiểm tra, kiểm soát chất lượng và biện pháp thi công trong đó cụ thể biện pháp bảo đảm an toàn, trường hợp Điều 50 khoản 3, Điều 51 khoản 3 Luật 135/2025/QH15 có thể lập riêng biện pháp an toàn trình chấp thuận trước thi công; bố trí nhân lực, thiết bị, tổ chức biện pháp an toàn phần việc mình làm, người quản lý an toàn của nhà thầu phải được đào tạo chuyên ngành an toàn lao động hoặc kỹ thuật xây dựng và đáp ứng pháp luật an toàn, vệ sinh lao động. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Hệ thống an toàn nhà thầu và năng lực người quản lý an toàn.",
+   "existingClauseIds": [
+    "ND15"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P1-01",
+     "taskTitle": "Soạn Employer HSE Requirements đưa vào HSMT",
+     "expectedProof": "HSE Plan, biện pháp thi công, bổ nhiệm chỉ huy/đầu mối an toàn"
+    },
+    {
+     "taskId": "P1-03",
+     "taskTitle": "Đánh giá năng lực HSE nhà thầu tiền sơ tuyển",
+     "expectedProof": "HSE Plan, biện pháp thi công, bổ nhiệm chỉ huy/đầu mối an toàn"
+    },
+    {
+     "taskId": "P2-01",
+     "taskTitle": "Pre-mobilization HSE Readiness Review cho EPC",
+     "expectedProof": "HSE Plan, biện pháp thi công, bổ nhiệm chỉ huy/đầu mối an toàn"
+    },
+    {
+     "taskId": "P2-02",
+     "taskTitle": "Đánh giá Project HSE Plan và Bridging của EPC",
+     "expectedProof": "HSE Plan, biện pháp thi công, bổ nhiệm chỉ huy/đầu mối an toàn"
+    },
+    {
+     "taskId": "P2-04",
+     "taskTitle": "Quản trị PTW và SIMOPS giữa các EPC",
+     "expectedProof": "HSE Plan, biện pháp thi công, bổ nhiệm chỉ huy/đầu mối an toàn"
+    },
+    {
+     "taskId": "P2-07",
+     "taskTitle": "Assurance huấn luyện, sức khỏe, thiết bị và nhà thầu phụ",
+     "expectedProof": "HSE Plan, biện pháp thi công, bổ nhiệm chỉ huy/đầu mối an toàn"
+    },
+    {
+     "taskId": "P2-08",
+     "taskTitle": "Audit EPC, NCR, CAPA và escalation",
+     "expectedProof": "HSE Plan, biện pháp thi công, bổ nhiệm chỉ huy/đầu mối an toàn"
+    },
+    {
+     "taskId": "P2-09",
+     "taskTitle": "Quản lý sự cố nghiêm trọng và điều tra theo thẩm quyền",
+     "expectedProof": "HSE Plan, biện pháp thi công, bổ nhiệm chỉ huy/đầu mối an toàn"
+    }
+   ]
+  },
+  {
+   "ref": "Điều 15 khoản 9, 12, 15, 18",
+   "title": "Trách nhiệm nhà thầu thi công",
+   "verbatim": "Dừng thi công khi sai sót, sự cố, nguy cơ tai nạn lao động, sự cố mất an toàn lao động và khắc phục trước khi tiếp tục; sử dụng chi phí an toàn đúng mục đích; báo cáo tiến độ, chất lượng, khối lượng, an toàn; bộ phận, người quản lý an toàn triển khai, rà soát biện pháp, hướng dẫn nhận diện nguy hiểm, phương tiện bảo vệ cá nhân, kiểm tra tuân thủ, quản lý số lao động, xử lý vi phạm, quyết định tạm dừng, đình chỉ lao động không tuân thủ, tham gia ứng cứu, khắc phục. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Quyền dừng việc cấp nhà thầu và nhiệm vụ an toàn hiện trường.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 16 khoản 2-3",
+   "title": "Trách nhiệm chủ đầu tư",
+   "verbatim": "Chủ đầu tư tổ chức giám sát theo Điều 20 khoản 1; thiết lập hệ thống quản lý thi công, thông báo nhiệm vụ, quyền hạn, bố trí đủ nhân lực giám sát, quản lý an toàn; người quản lý an toàn của chủ đầu tư được đào tạo chuyên ngành an toàn lao động hoặc kỹ thuật xây dựng và đáp ứng pháp luật an toàn, vệ sinh lao động. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Năng lực giám sát an toàn phía chủ đầu tư.",
+   "existingClauseIds": [
+    "ND16_3"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P0-01",
+     "taskTitle": "Xác định pháp nhân, vai trò BQLDA và ranh giới dự án",
+     "expectedProof": "Organization chart, quyết định giao việc, assurance plan"
+    },
+    {
+     "taskId": "P0-02",
+     "taskTitle": "Thiết lập Project HSE Management Framework",
+     "expectedProof": "Organization chart, quyết định giao việc, assurance plan"
+    },
+    {
+     "taskId": "P0-09",
+     "taskTitle": "Đề xuất HSE Organization & Resource Plan theo rủi ro",
+     "expectedProof": "Organization chart, quyết định giao việc, assurance plan"
+    },
+    {
+     "taskId": "P1-01",
+     "taskTitle": "Soạn Employer HSE Requirements đưa vào HSMT",
+     "expectedProof": "Organization chart, quyết định giao việc, assurance plan"
+    },
+    {
+     "taskId": "P1-06",
+     "taskTitle": "Thiết lập KPI, cơ chế báo cáo và kế hoạch HSE assurance",
+     "expectedProof": "Organization chart, quyết định giao việc, assurance plan"
+    },
+    {
+     "taskId": "P2-01",
+     "taskTitle": "Pre-mobilization HSE Readiness Review cho EPC",
+     "expectedProof": "Organization chart, quyết định giao việc, assurance plan"
+    },
+    {
+     "taskId": "P2-02",
+     "taskTitle": "Đánh giá Project HSE Plan và Bridging của EPC",
+     "expectedProof": "Organization chart, quyết định giao việc, assurance plan"
+    },
+    {
+     "taskId": "P2-06",
+     "taskTitle": "Assurance các cam kết ĐTM và quản lý phát thải thi công",
+     "expectedProof": "Organization chart, quyết định giao việc, assurance plan"
+    },
+    {
+     "taskId": "P2-10",
+     "taskTitle": "Điều hành weekly HSE management review cấp BQLDA",
+     "expectedProof": "Organization chart, quyết định giao việc, assurance plan"
+    }
+   ]
+  },
+  {
+   "ref": "Điều 16 khoản 8, 12-14, 20",
+   "title": "Trách nhiệm chủ đầu tư",
+   "verbatim": "Báo cáo vùng nguy hiểm ngoài công trường tới Ban quản lý khu công nghiệp, khu chế xuất, khu công nghệ cao, khu kinh tế hoặc cơ quan chuyên môn về xây dựng cấp xã; tạm dừng, đình chỉ nhà thầu khi chất lượng, biện pháp không bảo đảm an toàn, vi phạm quản lý an toàn gây hoặc có nguy cơ tai nạn lao động, sự cố; chủ trì phối hợp khai báo, xử lý, khắc phục sự cố công trình, mất an toàn lao động, phối hợp điều tra sự cố máy, thiết bị; tổ chức bảo vệ môi trường thi công. Người quản lý an toàn của chủ đầu tư giám sát quy định an toàn của nhà thầu, phối hợp quản lý an toàn, tạm dừng, đình chỉ khi có dấu hiệu vi phạm an toàn. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Quyền đình chỉ, khai báo sự cố, vai trò an toàn chủ đầu tư.",
+   "existingClauseIds": [
+    "ND16_20"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P1-02",
+     "taskTitle": "Xác lập Contract HSE Mode & Bridging Strategy",
+     "expectedProof": "Delegation/Stop Work Authority, nhật ký giám sát, biên bản xử lý giao diện"
+    },
+    {
+     "taskId": "P1-06",
+     "taskTitle": "Thiết lập KPI, cơ chế báo cáo và kế hoạch HSE assurance",
+     "expectedProof": "Delegation/Stop Work Authority, nhật ký giám sát, biên bản xử lý giao diện"
+    },
+    {
+     "taskId": "P2-03",
+     "taskTitle": "Thiết kế chiến lược kiểm chứng Critical Controls",
+     "expectedProof": "Delegation/Stop Work Authority, nhật ký giám sát, biên bản xử lý giao diện"
+    },
+    {
+     "taskId": "P2-04",
+     "taskTitle": "Quản trị PTW và SIMOPS giữa các EPC",
+     "expectedProof": "Delegation/Stop Work Authority, nhật ký giám sát, biên bản xử lý giao diện"
+    },
+    {
+     "taskId": "P2-05",
+     "taskTitle": "Kiểm soát các ca nâng hạ nặng và lắp đặt thiết bị",
+     "expectedProof": "Delegation/Stop Work Authority, nhật ký giám sát, biên bản xử lý giao diện"
+    },
+    {
+     "taskId": "P2-08",
+     "taskTitle": "Audit EPC, NCR, CAPA và escalation",
+     "expectedProof": "Delegation/Stop Work Authority, nhật ký giám sát, biên bản xử lý giao diện"
+    },
+    {
+     "taskId": "P2-09",
+     "taskTitle": "Quản lý sự cố nghiêm trọng và điều tra theo thẩm quyền",
+     "expectedProof": "Delegation/Stop Work Authority, nhật ký giám sát, biên bản xử lý giao diện"
+    },
+    {
+     "taskId": "P2-10",
+     "taskTitle": "Điều hành weekly HSE management review cấp BQLDA",
+     "expectedProof": "Delegation/Stop Work Authority, nhật ký giám sát, biên bản xử lý giao diện"
+    },
+    {
+     "taskId": "P3-05",
+     "taskTitle": "Quản lý SIMOPS xây lắp – chạy thử – vận hành tạm",
+     "expectedProof": "Delegation/Stop Work Authority, nhật ký giám sát, biên bản xử lý giao diện"
+    }
+   ]
+  },
+  {
+   "ref": "Điều 17",
+   "title": "Trách nhiệm người lao động",
+   "verbatim": "Người lao động tuân thủ nội quy, quy trình; báo cáo nguy cơ; từ chối công việc không bảo đảm an toàn, vệ sinh lao động, thiếu phương tiện bảo vệ cá nhân; chỉ làm việc có yêu cầu nghiêm ngặt sau huấn luyện, cấp thẻ; tham gia ứng cứu, khắc phục. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Quyền từ chối việc nguy hiểm và thẻ an toàn.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 20 khoản 1, 2, 4",
+   "title": "Giám sát thi công xây dựng",
+   "verbatim": "Kiểm tra năng lực nhà thầu về nhân lực, thiết bị, hệ thống quản lý chất lượng; chấp thuận nội dung Điều 15 khoản 3; kiểm tra tổ chức thi công so với biện pháp thi công, an toàn đã chấp thuận; giám sát quản lý an toàn, biện pháp đối với công trình lân cận, quan trắc; yêu cầu tạm dừng khi chất lượng, biện pháp an toàn không bảo đảm, vi phạm gây hoặc có nguy cơ tai nạn lao động, sự cố. Tổ chức giám sát xây dựng hệ thống quản lý chất lượng, quản lý an toàn, bố trí đủ nhân sự. EPC, chìa khóa trao tay tự giám sát và thi công phải có bộ phận giám sát độc lập với bộ phận thi công. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Giám sát độc lập trong EPC LNG.",
+   "existingClauseIds": [
+    "ND20"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P1-03",
+     "taskTitle": "Đánh giá năng lực HSE nhà thầu tiền sơ tuyển",
+     "expectedProof": "Biên bản giám sát, kế hoạch audit, tài liệu chứng nhận và witness"
+    },
+    {
+     "taskId": "P1-06",
+     "taskTitle": "Thiết lập KPI, cơ chế báo cáo và kế hoạch HSE assurance",
+     "expectedProof": "Biên bản giám sát, kế hoạch audit, tài liệu chứng nhận và witness"
+    },
+    {
+     "taskId": "P2-01",
+     "taskTitle": "Pre-mobilization HSE Readiness Review cho EPC",
+     "expectedProof": "Biên bản giám sát, kế hoạch audit, tài liệu chứng nhận và witness"
+    },
+    {
+     "taskId": "P2-03",
+     "taskTitle": "Thiết kế chiến lược kiểm chứng Critical Controls",
+     "expectedProof": "Biên bản giám sát, kế hoạch audit, tài liệu chứng nhận và witness"
+    },
+    {
+     "taskId": "P2-07",
+     "taskTitle": "Assurance huấn luyện, sức khỏe, thiết bị và nhà thầu phụ",
+     "expectedProof": "Biên bản giám sát, kế hoạch audit, tài liệu chứng nhận và witness"
+    },
+    {
+     "taskId": "P2-08",
+     "taskTitle": "Audit EPC, NCR, CAPA và escalation",
+     "expectedProof": "Biên bản giám sát, kế hoạch audit, tài liệu chứng nhận và witness"
+    }
+   ]
+  },
+  {
+   "ref": "Điều 30 khoản 1-2",
+   "title": "Bàn giao hạng mục, công trình",
+   "verbatim": "Việc bàn giao hạng mục công trình, công trình xây dựng được thực hiện theo quy định tại Điều 58 Luật Xây dựng số 135/2025/QH15. Trước khi bàn giao công trình xây dựng, nhà thầu thi công xây dựng phải thực hiện các công việc theo quy định của điều này. [khoản 2 trích phần đầu đã đối chiếu; chi tiết khoản 2-5 cần đối chiếu thêm bản chính thức]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Cổng bàn giao sang vận hành.",
+   "existingClauseIds": [
+    "ND30"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P4-01",
+     "taskTitle": "HSE Handover Dossier từ EPC sang O&M",
+     "expectedProof": "Handover index, dossier, punchlist, acceptance certificates"
+    },
+    {
+     "taskId": "P4-02",
+     "taskTitle": "HSE close-out, bài học và đóng nghĩa vụ hợp đồng",
+     "expectedProof": "Handover index, dossier, punchlist, acceptance certificates"
+    }
+   ]
+  }
+ ]
+}

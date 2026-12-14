@@ -1,0 +1,22 @@
+{
+ "sourceId": "IFCPOWER",
+ "code": "IFC EHS Thermal Power (2008)",
+ "title": "Hướng dẫn EHS nhà máy nhiệt điện",
+ "tier": "B",
+ "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+ "crossCheckSources": "Bản EHS Thermal Power Plants 19/12/2008 qua nguồn công khai; ifc.org trong app",
+ "effectiveAndAmendmentNote": "Hướng dẫn GIIP 2008, kiểm tra bản cập nhật, điều kiện tài trợ.",
+ "officialUrl": "https://www.ifc.org/en/insights-reports/general-environmental-health-and-safety-guidelines/ehs-guidelines-power",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Applicability (2008)",
+   "title": "Thermal Power Plants",
+   "verbatim": "Tóm tắt: áp dụng quá trình đốt nhiên liệu khí, lỏng, rắn, sinh khối tạo điện, cơ, hơi, nhiệt, tổng công suất nhiệt đầu vào trên 50 MWth, lò hơi, động cơ, tuabin đốt cơ sở mới, hiện hữu; dùng cùng General EHS Guidelines; nguy cơ nghề nghiệp gồm điện, cháy, nổ, hóa chất, nhiệt, ồn, không gian kín, bụi.",
+   "citationType": "tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+   "hseReason": "Tham chiếu nhà máy điện khí LNG; không phải luật VN.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

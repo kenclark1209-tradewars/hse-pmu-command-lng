@@ -1,0 +1,22 @@
+{
+ "sourceId": "IFCLNG",
+ "code": "IFC EHS LNG (2017)",
+ "title": "EHS Guidelines for Liquefied Natural Gas Facilities",
+ "tier": "B",
+ "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+ "crossCheckSources": "ifc.org bản 11/04/2017",
+ "effectiveAndAmendmentNote": "Hướng dẫn GIIP, không mặc nhiên là luật VN.",
+ "officialUrl": "https://www.ifc.org/en/insights-reports/2017/publications-policy-ehs-lng",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Mục 1.2 (2017)",
+   "title": "Occupational Health and Safety — LNG",
+   "verbatim": "Tóm tắt: nguy cơ nghề nghiệp LNG gồm cháy, nổ, roll-over, tiếp xúc bề mặt lạnh, hóa chất, không gian kín; cần kế hoạch ứng phó cháy, đào tạo, kiểm soát nguồn gây cháy, cô lập năng lượng. Phạm vi gồm hóa lỏng, vận chuyển biển, đất, tồn chứa, tái hóa khí kể cả FSRU, peak shaving, cấp nhiên liệu LNG.",
+   "citationType": "tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+   "hseReason": "Tham chiếu GIIP cho HAZID, PSM, ứng cứu LNG; không phải luật VN.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}
