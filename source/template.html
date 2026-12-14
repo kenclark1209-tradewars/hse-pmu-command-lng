@@ -428,7 +428,7 @@ details.dense-fold p{margin:6px 0 0}
 .lg-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 12px}
 .lg-tools .field{min-height:44px}
 .lg-tools #sourceSearch{flex:1 1 240px}
-.lg-tools select.field{flex:0 1 210px;width:auto}
+.lg-tools select.field{flex:0 1 210px;width:auto;min-width:0}
 .lg-split{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:16px;align-items:start}
 .lg-list{border:1px solid var(--line);border-radius:12px;overflow:hidden;max-height:78vh;overflow-y:auto;position:sticky;top:84px}
 .lg-item{display:block;width:100%;min-height:56px;text-align:left;background:var(--panel2);border:0;border-bottom:1px solid var(--line);color:var(--text);padding:11px 14px;cursor:pointer;font:inherit}
@@ -473,7 +473,7 @@ details.dense-fold p{margin:6px 0 0}
  .lg-list{position:static;max-height:46vh}
  .lg-panel{padding:15px 13px}
  .lg-back{display:inline-flex;min-height:44px;margin-bottom:10px}
- .lg-tools select.field{flex:1 1 160px}
+ .lg-tools select.field{flex:1 1 160px;min-width:0}
 }
 @media(max-width:700px){.lg-item,.lg-clause-head{min-height:60px}}
 @media(max-width:760px){.lg-panel{scroll-margin-top:160px}}
@@ -2704,8 +2704,8 @@ function raci(){let roleKeys=['owner','hse','legal','design','epc'],cols=['work'
    từ assets/data/legal/<sourceId>.json khi mở panel. Mở file ngoại tuyến
    (file://) hoặc tải lỗi thì báo trung thực, không bịa nguyên văn. */
 const LG_TIER={
- A:{label:'A · Đã đối chiếu nguyên văn',short:'A · Đã đối chiếu',cls:'teal',desc:'Nguyên văn điều/khoản HSE đã đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức. Vẫn kiểm tra bản hợp nhất/sửa đổi mới nhất trước khi viện dẫn chính thức.'},
- 'A-partial':{label:'A-partial · Nguyên văn một phần',short:'A-partial · Một phần',cls:'blue',desc:'Một phần nguyên văn đã đối chiếu; còn giới hạn sửa đổi/phạm vi chưa trích (xem cảnh báo hiệu lực/sửa đổi). Cần bản hợp nhất hiện hành trước khi viện dẫn chi tiết.'},
+ A:{label:'A · Đã đối chiếu (nguyên văn hoặc trích đủ ý)',short:'A · Đã đối chiếu',cls:'teal',desc:'Điều/khoản HSE đã đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức; từng mục ghi rõ là nguyên văn đầy đủ hay trích đủ ý (rút gọn, không phải nguyên văn đầy đủ). Vẫn kiểm tra bản hợp nhất/sửa đổi mới nhất trước khi viện dẫn chính thức.'},
+ 'A-partial':{label:'A-partial · Đối chiếu một phần (nguyên văn/trích đủ ý)',short:'A-partial · Một phần',cls:'blue',desc:'Một phần nội dung đã đối chiếu (nguyên văn hoặc trích đủ ý rút gọn — từng mục ghi rõ, trích đủ ý không phải nguyên văn đầy đủ); còn giới hạn sửa đổi/phạm vi chưa trích (xem cảnh báo hiệu lực/sửa đổi). Cần bản hợp nhất hiện hành trước khi viện dẫn chi tiết.'},
  B:{label:'B · Trích ngắn/tóm tắt — chưa kiểm chứng nguyên văn chi tiết',short:'B · Chưa kiểm chứng chi tiết',cls:'orange',desc:'Nội dung dưới đây là trích ngắn hoặc tóm tắt có nguồn, KHÔNG phải nguyên văn đầy đủ của điều khoản. Đối chiếu bản chính thức trước khi dùng làm căn cứ.'},
  C:{label:'C · Chưa kiểm chứng — cần đối chiếu bản chính thức',short:'C · Chưa kiểm chứng',cls:'red',desc:'Chưa truy cập/đối chiếu được bản chính thức nên KHÔNG hiển thị nguyên văn suy đoán. Chỉ ghi nhận phạm vi liên quan và link nguồn chính thức để đối chiếu.'}};
 let legalCache={},legalLoading={};
@@ -2740,7 +2740,9 @@ function lgClauseBody(s,meta,i){
   }else if(meta.tier==='B'){
    head='<p class="lg-body-label">Trích ngắn / tóm tắt có nguồn — không phải nguyên văn đầy đủ</p><div class="lg-verbatim warn">'+lgMark(c.verbatim,ui.legalClauseQuery||ui.sourceQuery)+'</div><p class="caption">Loại trích dẫn: '+esc(c.citationType||'')+'</p>';
   }else{
-   head='<p class="lg-body-label">Nguyên văn điều/khoản HSE'+(meta.tier==='A-partial'?' (phần đã đối chiếu)':'')+'</p><div class="lg-verbatim">'+lgMark(c.verbatim,ui.legalClauseQuery||ui.sourceQuery)+'</div><p class="caption">Loại trích dẫn: '+esc(c.citationType||'')+'</p>';
+   let reduced=/\[[^\]]*(trích|tóm tắt)/.test(c.verbatim)||/tóm tắt/.test(c.citationType||'');
+   let cite=reduced?'trích đủ ý (rút gọn) đã đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức — không phải nguyên văn đầy đủ':(c.citationType||'');
+   head='<p class="lg-body-label">'+(reduced?'Nội dung điều/khoản HSE — trích đủ ý đã đối chiếu (không phải nguyên văn đầy đủ)':'Nguyên văn điều/khoản HSE'+(meta.tier==='A-partial'?' (phần đã đối chiếu)':''))+'</p><div class="lg-verbatim">'+lgMark(c.verbatim,ui.legalClauseQuery||ui.sourceQuery)+'</div><p class="caption">Loại trích dẫn: '+esc(cite)+'</p>';
   }
   let procs=(c.lngProcesses||[]);
   head+='<p class="lg-body-label">Lý do liên quan HSE</p><p class="lg-reason">'+esc(c.hseReason||idx.reason||'')+'</p>';

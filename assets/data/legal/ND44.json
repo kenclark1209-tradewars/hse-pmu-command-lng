@@ -4,8 +4,8 @@
  "title": "Kiểm định an toàn, huấn luyện ATVSLĐ, quan trắc môi trường lao động",
  "tier": "A-partial",
  "verificationStatus": "đã đối chiếu nguyên văn một phần — xem giới hạn sửa đổi/phạm vi chưa trích",
- "crossCheckSources": "legalzone.vn bản gốc 2016; đối chiếu sửa đổi NĐ 140/2018/NĐ-CP qua nguồn thứ cấp",
- "effectiveAndAmendmentNote": "Bản gốc đã sửa Điều 4,5,8,17,19 và các sửa đổi sau; không dùng bản gốc đơn lẻ cho nghĩa vụ hiện tại.",
+ "crossCheckSources": "legalzone.vn bản gốc 2016; đối chiếu sửa đổi NĐ 140/2018/NĐ-CP qua nguồn thứ cấp; khoản 2 Điều 16 đối chiếu NĐ 04/2023/NĐ-CP (Công báo số 555+556 ngày 24/02/2023); bản hợp nhất 2279/VBHN-BLĐTBXH ngày 21/06/2023",
+ "effectiveAndAmendmentNote": "Đã sửa đổi, bổ sung bởi NĐ 140/2018/NĐ-CP và NĐ 04/2023/NĐ-CP (khoản 2 Điều 16); dùng bản hợp nhất 2279/VBHN-BLĐTBXH ngày 21/06/2023, không dùng bản gốc 2016 đơn lẻ cho nghĩa vụ hiện tại.",
  "officialUrl": "https://vbpl.moj.gov.vn/hoabinh/Pages/vbpq-toanvan.aspx?ItemID=117760",
  "generatedAt": "2026-12-14",
  "clauses": [
@@ -21,7 +21,7 @@
   {
    "ref": "Điều 16",
    "title": "Trách nhiệm cơ sở sử dụng đối tượng kiểm định",
-   "verbatim": "Chọn tổ chức kiểm định lần đầu, định kỳ, chỉ đưa vào sử dụng thiết bị kiểm định đạt; khai báo Sở Lao động - Thương binh và Xã hội trong 30 ngày trước, sau khi đưa vào sử dụng trừ luật chuyên ngành; lưu hồ sơ kỹ thuật an toàn, bàn giao khi chuyển nhượng, cho thuê; thực hiện kiến nghị, không tiếp tục dùng đối tượng không đạt, quá hạn. [trích đủ ý bản gốc 2016]",
+   "verbatim": "Chọn tổ chức kiểm định lần đầu, định kỳ, chỉ đưa vào sử dụng thiết bị kiểm định đạt; khai báo đến Sở Nội vụ tại địa phương (trước đây là Sở Lao động - Thương binh và Xã hội) trong khoảng thời gian 30 ngày kể từ ngày đưa vào sử dụng, nộp trực tiếp tại Bộ phận Một cửa hoặc qua dịch vụ bưu chính hoặc trực tuyến tại Cổng Dịch vụ công quốc gia/Cổng dịch vụ công cấp tỉnh, trừ pháp luật chuyên ngành có quy định khác (khoản 2 Điều 16 sửa bởi NĐ 04/2023/NĐ-CP); lưu hồ sơ kỹ thuật an toàn, bàn giao khi chuyển nhượng, cho thuê; thực hiện kiến nghị, không tiếp tục dùng đối tượng không đạt, quá hạn. [trích đủ ý; khoản 2 theo NĐ 04/2023/NĐ-CP]",
    "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
    "hseReason": "Quản lý vòng đời thiết bị kiểm định.",
    "existingClauseIds": [],
