@@ -87,6 +87,34 @@ assert all(len(task.get("legalPins",[])) >= 2 and all(p["clauseId"] in clause_id
 assert len(O.get("trungNamPractice", [])) == 4
 print("PASS legal references:",len(clause_ids),"clauses and Trung Nam reference cards")
 
+# Pháp lý & Quy chuẩn phương án C (14/12/2026): index legalLibrary + nguyên văn lười
+_ll = D["legalLibrary"]; _ls = _ll["sources"]
+assert set(_ls) == source_ids, "legalLibrary must cover exactly the 35 sources"
+assert _ll["counts"]["sources"] == 35 and _ll["counts"]["clausesExtracted"] == 84
+_tiers = {}
+for _sid, _m in _ls.items():
+    assert _m["tier"] in ("A", "A-partial", "B", "C"), (_sid, _m["tier"])
+    _tiers[_m["tier"]] = _tiers.get(_m["tier"], 0) + 1
+    assert _m["clauseCount"] == len(_m["clauses"]) >= 1, _sid
+    assert _m["amendmentNote"] and _m["verificationStatus"], _sid
+    assert all(c["ref"] and c["reason"] for c in _m["clauses"]), _sid
+    _f = Path(__file__).resolve().parent.parent / "assets" / "data" / "legal" / (_sid + ".json")
+    assert _f.is_file(), f"missing lazy legal file {_f}"
+    _doc = json.loads(_f.read_text(encoding="utf-8"))
+    assert _doc["sourceId"] == _sid and _doc["tier"] == _m["tier"], _sid
+    assert len(_doc["clauses"]) == _m["clauseCount"], _sid
+    assert _doc["officialUrl"].startswith("https://"), _sid
+    for _c in _doc["clauses"]:
+        assert _c["ref"] and _c["citationType"] and _c["hseReason"], (_sid, _c["ref"])
+        assert all(pr["taskId"] in task_ids for pr in _c["lngProcesses"]), (_sid, _c["ref"])
+        if _m["tier"] == "C":
+            assert _c["verbatim"] == "", (_sid, "tier C must not carry unverified verbatim")
+        else:
+            assert _c["verbatim"], (_sid, _c["ref"], "non-C clause needs verbatim/summary text")
+assert _tiers == {"A": 12, "A-partial": 9, "B": 12, "C": 2}, _tiers
+assert sum(m["clauseCount"] for m in _ls.values()) == 84
+print("PASS legal library option C: 35 sources, 84 clauses, tiers A12/A-partial9/B12/C2, lazy verbatim files, tier C carries no fabricated verbatim")
+
 # v4.1: project-specific research, with conditional assessments
 assert O["projectLegal"]["asOf"] == "25/11/2026"
 assert len(O["projectLegal"]["links"]) >= 2
