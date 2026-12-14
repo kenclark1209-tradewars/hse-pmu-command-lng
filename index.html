@@ -369,7 +369,7 @@ body{font-size:14px;line-height:1.62}h1,h2,h3,h4{letter-spacing:-.018em}h1{font-
 .fx-item-main{flex:1;min-width:0}
 .fx-item-main b{display:block;font-size:14px;line-height:1.42;overflow-wrap:break-word}
 .fx-item-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
-.fx-preview{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.fx-preview{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:128px}
 .fx-prev-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-bottom:10px}
 .fx-prev-head h4{margin:0;font-size:16px;line-height:1.4;flex:1 1 240px;overflow-wrap:break-word}
 .fx-prev-actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -418,6 +418,7 @@ details.dense-fold p{margin:6px 0 0}
  .fx-strip .btn{margin-left:0;width:100%}
  .fx-tools .btn{flex:1 1 auto}
 }
+@media(max-width:760px){.fx-preview{scroll-margin-top:160px}}
 @media print{.fx-list,.fx-tools,.fx-strip{display:none}.fx-split{grid-template-columns:1fr}}
 
 
@@ -1422,6 +1423,9 @@ function formPaperHtml(f){
    (gộp hai danh sách trùng 59/63), panel xem trước đúng định dạng bên phải ngay
    khi chọn mẫu; mặc định chọn mẫu đầu tiên. Ghi chú dài vào mục gập. */
 function nsrpFormsHtml(x,pmuForms){
+ /* QA fix 14/12: từ khóa tìm kiếm thuộc về từng tài liệu — đổi tài liệu thì
+    reset, tránh rò sang tài liệu ≤4 mẫu (không có ô tìm để xóa). */
+ if(ui.formQueryDoc!==x.id){ui.formQuery='';ui.formQueryDoc=x.id}
  let list=(DATA.nsrpStandaloneForms||{})[x.id]||[],st=nsrpStandaloneStats(),created=list.filter(f=>f.status==='created').length;
  let linkRec=(DATA.nsrpFormLinks||{})[x.id]||null;
  let formsAnchor=linkRec&&linkRec.forms&&linkRec.forms.length?linkRec.forms[0].anchor:'bieu-mau';
@@ -1441,7 +1445,7 @@ function nsrpFormsHtml(x,pmuForms){
  formHtmlKickFor(sel);
  let lm=formLinkMeta(x.id,sel),anchor=lm?lm.anchor||'':'';
  let note=formStatusNote(sel);
- let tools=`<div class="fx-tools">${list.length>4?`<input class="field small" id="formSelSearch" type="search" placeholder="Tìm biểu mẫu trong ${list.length} mẫu…" value="${esc(ui.formQuery||'')}" aria-label="Tìm biểu mẫu của tài liệu này">`:''}${q?`<span class="tag">${shown.length}/${list.length} mẫu</span>`:''}${list.length>1?`<button type="button" class="btn small" data-action="form-download-all" data-doc="${esc(x.id)}">Tải tất cả (Word) ↓</button>`:''}</div>`;
+ let tools=`<div class="fx-tools">${(list.length>4||q)?`<input class="field small" id="formSelSearch" type="search" placeholder="Tìm biểu mẫu trong ${list.length} mẫu…" value="${esc(ui.formQuery||'')}" aria-label="Tìm biểu mẫu của tài liệu này">`:''}${q?`<span class="tag">${shown.length}/${list.length} mẫu</span>`:''}${list.length>1?`<button type="button" class="btn small" data-action="form-download-all" data-doc="${esc(x.id)}">Tải tất cả (Word) ↓</button>`:''}</div>`;
  let items=shown.length?shown.map(f=>`<button type="button" class="fx-item${f===sel?' sel':''}" data-action="form-select" data-doc="${esc(x.id)}" data-form="${esc(f.formId)}" aria-pressed="${f===sel}"><span class="fx-ic" aria-hidden="true">▤</span><span class="fx-item-main"><b>${esc(f.name)}</b><span class="fx-item-meta"><span class="tag">${esc(f.plRef||f.formId)}</span>${nsrpFormStatusTag(f.status)}</span></span></button>`).join('')
   :`<p class="caption" style="padding:14px">Không có biểu mẫu khớp “${esc(ui.formQuery||'')}”. Xóa từ khóa để xem đủ ${list.length} mẫu.</p>`;
  let preview=`<div class="fx-preview" aria-live="polite"><div class="fx-prev-head"><h4>${esc(sel.name)}</h4><div class="fx-prev-actions"><button type="button" class="btn small primary" data-action="form-view" data-doc="${esc(x.id)}" data-form="${esc(sel.formId)}">Xem toàn màn hình</button><a class="btn small" href="${esc(sel.file)}" download>${esc(formDownloadLabel(sel))}</a>${anchor?`<button type="button" class="btn small" data-action="nsrp-reader" data-anchor="${esc(anchor)}">Xem trong quy trình →</button>`:''}</div></div>`
@@ -2787,6 +2791,15 @@ function v61Restore(){try{if(typeof location!=='undefined'&&location.hash&&locat
 function v61FocusToggle(){let bar=document.getElementById('v61FocusBar');const on=document.body.classList.toggle('focus-reading');document.querySelectorAll('[data-action="v61-focus"]').forEach(b=>b.setAttribute('aria-pressed',String(on)));if(!on){if(bar){bar.hidden=true;bar.innerHTML=''}return}if(!bar){bar=document.createElement('div');bar.id='v61FocusBar';const app=document.getElementById('app');if(app&&app.parentNode)app.parentNode.insertBefore(bar,app)}const heads=[...document.querySelectorAll('#app h1,#app h2,#app h3')].filter(h=>h.textContent.trim()).slice(0,40);heads.forEach((h,i)=>{if(!h.id)h.id='v61-toc-'+i});const curFont=parseInt(document.documentElement.style.getPropertyValue('--v61-focus-font'))||17;document.documentElement.style.setProperty('--v61-focus-font',curFont+'px');bar.hidden=false;bar.innerHTML='<div class="v61-focusbar" role="region" aria-label="Đọc tập trung"><b>Đọc tập trung</b><input id="v61Find" class="field" placeholder="Tìm trong tài liệu…" aria-label="Tìm trong tài liệu"><button type="button" class="btn small" data-action="v61-find">Tìm trong tài liệu</button><span>Cỡ chữ <button type="button" class="btn small" data-action="v61-font" data-dir="-1" aria-label="Giảm cỡ chữ">A−</button> <b id="v61FontSize">'+curFont+'px</b> <button type="button" class="btn small" data-action="v61-font" data-dir="1" aria-label="Tăng cỡ chữ">A+</button></span><button type="button" class="btn small" data-action="v61-focus">Thoát đọc tập trung</button><nav class="v61-toc" aria-label="Mục lục"><span class="v61-toc-label">Mục lục</span>'+(heads.length?heads.map(h=>'<button type="button" class="btn small" data-action="v61-toc" data-target="'+h.id+'">'+esc((h.innerText||h.textContent).trim().replace(/\s+/g,' ').slice(0,70))+'</button>').join(''):'<span class="muted small">Trang này không có tiêu đề mục.</span>')+'</nav><span id="v61FindOut" class="muted small" role="status"></span></div>';bar.scrollIntoView({behavior:'smooth',block:'start'})} function v6Track(){try{let r=v6Get('recent',[]).filter(x=>x!==ui.view);r.unshift(ui.view);v6Set('recent',r.slice(0,8));v6Set('lastView',ui.view);const key=v61DetailKey();let items=v61Get('recentItems',[]).filter(x=>x.key!==key);items.unshift({key,label:v61DetailLabel(),view:ui.view,detail:ui.nsrpDetail||ui.selected||ui.template||ui.riskId||'',tab:ui.v6tab||''});v61Set('recentItems',items.slice(0,10));v61Persist()}catch(e){}}
 function render(){updateViewMode();try{document.body?.classList?.toggle('deck-open',!!ui.deck)}catch{}try{document.body?.classList?.toggle('mobile-nav-open',!!ui.mobileMenu)}catch{}navrender();let app=$('#app');if(!app)return;const selectors=['.tasklist','.owner-scroll','.scroll-catalog','.template-catalog'];const offsets=lastRenderedView===ui.view?selectors.map(s=>app.querySelector?.(s)?.scrollTop||0):[];let fn={dashboard,ownerstart,ownerplan,ownerlegal,criticalrisk,playbooks,nsrplibrary,orgchart,training,gates,raci,legal,templates,scenarios,glossary,ccc}[ui.view]||dashboard;let html=fn();if(ui.view==='dashboard'){const cut=html.indexOf('<section class="dashboard-section lifecycle');html=cut>0?html.slice(0,cut)+v6Home()+html.slice(cut):html+v6Home()}html=v61DetailBar()+html;if(ui.hashNotice)html='<div class="v6-notice" role="alert"><span>'+esc(ui.hashNotice)+'</span><button class="btn small" data-action="v6-dismiss-notice">Đóng</button></div>'+html;if(V6_TABS[v6TabKey()])html=v6TabBar()+html;app.innerHTML=html+wfDrawerHtml()+formViewerHtml();try{app.dataset.v6view=ui.view;app.dataset.v6tab=ui.v6tab||'';app.dataset.v6detail=(ui.view==='nsrplibrary'&&ui.nsrpDetail)?'1':'0';document.body?.classList?.toggle('ccc-mode',ui.view==='ccc')}catch(e){}v6Track();offsets.forEach((v,i)=>{let list=app.querySelector?.(selectors[i]);if(list)list.scrollTop=v});lastRenderedView=ui.view;try{fitMindmap()}catch(e){}try{org2ApplyView();org2Bind()}catch(e){}try{wfApplyView();wfBind()}catch(e){}}
 function revealDetail(selector){const el=$('#app')?.querySelector?.(selector);if(!el)return;const rect=el.getBoundingClientRect?.();if(window.matchMedia?.('(max-width:760px)')?.matches||(rect&&rect.top<75))el.scrollIntoView({behavior:'auto',block:'start'})}
+/* QA fix 14/12: mọi nút "xem trong trình đọc" phải chuyển tab Toàn văn,
+   mở mục trình đọc rồi cuộn tới đúng section (id mod-nsrp-reader) với neo
+   phụ lục của mẫu; trước đây chỉ đặt neo + cuộn tới #nsrp-reader không tồn tại. */
+function openNsrpReader(anchor){ui.nsrpAnchor=anchor||'';ui.v6tab='full';if(ui.sections)ui.sections['mod-nsrp-reader']=true;render();
+ let doScroll=beh=>{try{let n=$('#mod-nsrp-reader');if(n&&n.getBoundingClientRect){let off=(typeof window!=='undefined'&&window.innerWidth<=760)?160:128;window.scrollTo({top:Math.max(0,n.getBoundingClientRect().top+(window.scrollY||0)-off),behavior:beh})}}catch(e){}};
+ setTimeout(()=>doScroll('smooth'),60);
+ /* Iframe tải xong neo phụ lục sẽ tự cuộn trang cha tới iframe, che tiêu đề
+    mục — cuộn lại đúng vị trí sau khi iframe load. */
+ try{let ifr=$('#mod-nsrp-reader')?.querySelector?.('iframe.proc-frame');if(ifr&&ifr.addEventListener)ifr.addEventListener('load',()=>setTimeout(()=>doScroll('instant'),50),{once:true})}catch(e){}}
 function v6HashFor(view){return view==='nsrplibrary'&&ui.nsrpDetail&&nsrpItem(ui.nsrpDetail)?'#/nsrplibrary/'+encodeURIComponent(ui.nsrpDetail):'#/'+view}
 function goto(view,keepNotice){closeGlobalSearch();ui.v6tab='';if(!keepNotice)ui.hashNotice='';try{if(typeof location!=='undefined'&&location.hash!==v6HashFor(view))location.hash=v6HashFor(view)}catch(e){}ui.roleDetail=null;ui.ppt=null;if(view!=='training'){ui.deck='';ui.slide=0;ui.deckQuiz={}}ui.view=view;render();window.scrollTo({top:0,behavior:'instant'})}
 function v6ApplyHash(initial){
@@ -2847,12 +2860,12 @@ let action=el.dataset.action;
  if(action==='wf-zoom-in'||action==='wf-zoom-out'){let vp=document.querySelector('.wf-viewport');wfZoomAt(action==='wf-zoom-in'?1.25:0.8,vp?vp.clientWidth/2:0,vp?vp.clientHeight/2:0);return}
  if(action==='wf-zoom-fit'){let v=wfView();v.mode='fit';wfApplyView();return}
  if(action==='wf-zoom-100'){let v=wfView();let vp=document.querySelector('.wf-viewport');let cw=vp?Number(vp.dataset.chartW):660;v.mode='manual';v.scale=1;v.x=vp?(vp.clientWidth-cw)/2:0;v.y=10;wfApplyView();return}
- if(action==='form-select'){ui.formSel={doc:el.dataset.doc,formId:el.dataset.form};let _f=((DATA.nsrpStandaloneForms||{})[el.dataset.doc]||[]).find(x=>x.formId===el.dataset.form);formHtmlKickFor(_f);render();if(typeof window!=='undefined'&&window.innerWidth<=980)setTimeout(()=>{try{document.querySelector('.fx-preview')?.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},60);return}
+ if(action==='form-select'){ui.formSel={doc:el.dataset.doc,formId:el.dataset.form};let _f=((DATA.nsrpStandaloneForms||{})[el.dataset.doc]||[]).find(x=>x.formId===el.dataset.form);formHtmlKickFor(_f);render();if(typeof window!=='undefined'&&window.innerWidth<=980){let fxScroll=()=>{try{document.querySelector('.fx-preview')?.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}};setTimeout(fxScroll,60);setTimeout(()=>{try{let p=document.querySelector('.fx-preview');let off=window.innerWidth<=760?160:128;if(p&&p.getBoundingClientRect().top>off+60)fxScroll()}catch(e){}},550)}return}
  if(action==='form-download-all'){let _list=(DATA.nsrpStandaloneForms||{})[el.dataset.doc]||[];_list.forEach((f,i)=>setTimeout(()=>{try{let a=document.createElement('a');a.href=f.file;a.download='';document.body.appendChild(a);a.click();a.remove()}catch(e){}},i*450));return}
  if(action==='form-view'){ui.formView={doc:el.dataset.doc,formId:el.dataset.form};formHtmlKick();render();return}
  if(action==='form-close'){if(el.classList&&el.classList.contains('wf-modal-wrap')&&e.target!==el)return;ui.formView=null;ui.formHtml=null;render();return}
  if(action==='form-prev'||action==='form-next'){if(ui.formView){let list=(DATA.nsrpStandaloneForms||{})[ui.formView.doc]||[];let i=list.findIndex(f=>f.formId===ui.formView.formId);let n=i+(action==='form-next'?1:-1);if(list[n]){ui.formView={doc:ui.formView.doc,formId:list[n].formId};formHtmlKick();render()}}return}
- if(action==='form-reader'){ui.formView=null;ui.nsrpDetail=el.dataset.doc;ui.nsrpAnchor=el.dataset.anchor||'';ui.v6tab='full';if(ui.sections)ui.sections['mod-nsrp-reader']=true;goto('nsrplibrary');render();setTimeout(()=>{try{$('#nsrp-reader')?.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},60);return}
+ if(action==='form-reader'){ui.formView=null;ui.nsrpDetail=el.dataset.doc;goto('nsrplibrary');openNsrpReader(el.dataset.anchor||'');return}
  if(ui.org2SuppressClick){ui.org2SuppressClick=false;if(el.dataset.orgNode||el.dataset.orgEpc)return}
  if(el.dataset.orgNode&&!action){let plan=ui.orgPlan==='p2'?'p2':'p1';ui.org2Sel=(ui.org2Sel&&ui.org2Sel.plan===plan&&ui.org2Sel.code===el.dataset.orgNode)?null:{plan:plan,code:el.dataset.orgNode};ui.org2View={mode:'fit',scale:1,x:0,y:0};render();return}
  if(el.dataset.nodeDetail&&!action){ui.roleDetail=el.dataset.nodeDetail;render();return}
@@ -2868,7 +2881,7 @@ if(action==='case-hide'){ui.revealCase='';render();return}
 if(action?.startsWith('raci-')){let k=action.slice(5);if(['all','owner','hse','legal','design','epc'].includes(k)){ui.raciFocus=k;render()}return}
 if(action?.startsWith('source-kind-')){let k=action.slice(12);let kinds=[...new Set(DATA.sources.map(s=>s.kind))];ui.sourceKind=k==='all'?'all':kinds[Number(k)]||'all';ui.sourceDomain='all';ui.sourceQuery='';render();return}
 if(action?.startsWith('glossary-letter-')){let l=action.slice(16);ui.glossaryLetter=l==='all'?'all':l;render();return}
-if(action==='nsrp-reader'){ui.nsrpAnchor=el.dataset.anchor||'';render();$('#nsrp-reader')?.scrollIntoView({behavior:'smooth',block:'start'});return}
+if(action==='nsrp-reader'){openNsrpReader(el.dataset.anchor||'');return}
 if(action==='nsrp-back'){ui.nsrpDetail='';ui.nsrpAnchor='';ui.wfSel=null;ui.formView=null;goto('nsrplibrary');return}
 if(action==='orgmind-toggle'){let k=el.dataset.node;if(k){let st=ui.orgMindmap||(ui.orgMindmap={});st[k]=!st[k];render()}return}
 if(action==='v6-dismiss-notice'){ui.hashNotice='';render();return}
