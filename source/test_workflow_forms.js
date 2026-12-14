@@ -197,6 +197,36 @@ assert.strictEqual((appHtml().match(/data-action="form-select"/g) || []).length,
 handlers.input({ target: { id: 'formSelSearch', value: '', selectionStart: 0 } });
 assert.strictEqual((appHtml().match(/data-action="form-select"/g) || []).length, 12, 'clearing search restores 12 forms');
 
+// --- QA fix 14/12 (1): từ khóa tìm kiếm không rò sang tài liệu khác ---
+handlers.input({ target: { id: 'formSelSearch', value: 'zzzqq', selectionStart: 5 } });
+assert.strictEqual((appHtml().match(/data-action="form-select"/g) || []).length, 0, 'no-match query filters 0120 to 0');
+click({ nsrpdetail: 'NSRP-0300' });
+assert.strictEqual((appHtml().match(/data-action="form-select"/g) || []).length, 4,
+  'switching to 4-form doc resets leaked query, all 4 forms listed');
+assert(!appHtml().includes('Không có biểu mẫu khớp'), 'no trapped empty-list message on 4-form doc');
+click({ nsrpdetail: 'NSRP-0120' });
+assert.strictEqual((appHtml().match(/data-action="form-select"/g) || []).length, 12, 'returning to 0120 query cleared, 12 forms');
+
+// --- QA fix 14/12 (2): "Xem trong quy trình" chuyển tab Toàn văn đúng neo ---
+click({ nsrpdetail: 'NSRP-0300' });
+click({ action: 'form-select', doc: 'NSRP-0300', form: 'Form-04' });
+click({ action: 'nsrp-reader', anchor: 'bieu-mau-6' });
+assert.strictEqual(elements['#app'].dataset.v6tab, 'full', 'nsrp-reader switches to full-text tab');
+assert(appHtml().includes('#bieu-mau-6'), 'reader iframe anchored at Form-04 appendix');
+assert(appHtml().includes('Đang mở tại phụ lục'), 'appendix chip shown in reader');
+click({ action: 'nsrp-reader', anchor: '' });
+assert.strictEqual(elements['#app'].dataset.v6tab, 'full', 'Xem toàn văn stays on full-text tab');
+assert(!appHtml().includes('#bieu-mau-6'), 'Xem toàn văn clears appendix anchor');
+// Nút trong modal biểu mẫu (form-reader) cũng phải tới tab Toàn văn.
+click({ action: 'form-view', doc: 'NSRP-0300', form: 'Form-04' });
+click({ action: 'form-reader', doc: 'NSRP-0300', anchor: 'bieu-mau-6' });
+assert.strictEqual(elements['#app'].dataset.v6tab, 'full', 'form-reader (modal) switches to full-text tab');
+assert(appHtml().includes('#bieu-mau-6'), 'form-reader anchored at appendix');
+
+// --- QA fix 14/12 (3): panel xem trước không bị header dính che khi tự cuộn ---
+assert(html.includes('.fx-preview{') && /scroll-margin-top:128px/.test(html), 'fx-preview scroll-margin desktop/iPad');
+assert(/@media\(max-width:760px\)\{\.fx-preview\{scroll-margin-top:160px\}\}/.test(html), 'fx-preview scroll-margin mobile');
+
 // Sau khi fetch xong, modal chứa đúng fragment biểu mẫu (bảng/ô) — không phải metadata.
 (async () => {
   await new Promise(r => setImmediate(r));

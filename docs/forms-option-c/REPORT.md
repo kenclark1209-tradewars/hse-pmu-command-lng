@@ -89,3 +89,32 @@ Chỉ sửa `source/template.html` (+ test), build lại `index.html`; `content.
 - Panel xem trước cần mạng/hosted để fetch `assets/forms-html/`; mở file:// ngoại
   tuyến hiện thông báo lỗi trung thực + vẫn tải Word được (như modal v2).
 - Chưa merge main, chưa deploy. Dừng chờ anh nghiệm thu trực quan.
+
+## Sửa 3 lỗi QA độc lập (14/12/2026, sau HEAD d4734604)
+
+1. **Rò từ khóa tìm kiếm chéo tài liệu:** `nsrpFormsHtml` reset `ui.formQuery`
+   khi tài liệu chi tiết thay đổi (`ui.formQueryDoc`); thêm phòng thủ: ô tìm
+   kiếm hiện cả khi tài liệu ≤4 mẫu mà đang có từ khóa, không bao giờ kẹt
+   danh sách 0 mẫu không có ô để xóa.
+2. **"Xem trong quy trình →" không thấy gì:** helper `openNsrpReader(anchor)`
+   chuyển tab Toàn văn (`v6tab='full'`), mở mục trình đọc, cuộn tới đúng
+   section `mod-nsrp-reader` (trước đây cuộn tới `#nsrp-reader` không tồn
+   tại), neo phụ lục đúng mẫu; cuộn lại sau khi iframe load (iframe tự cuộn
+   trang cha che tiêu đề mục). Áp cho cả nút panel, nút trong gập "Mở panel
+   biểu mẫu trong trình đọc", nút ở mục Lưu đồ, nút "Xem toàn văn" và nút
+   "Mở phụ lục trong trình đọc" trong modal (trước đây `goto()` xóa tab vừa đặt).
+3. **Panel bị header dính che (iPad dọc/mobile):** `.fx-preview`
+   `scroll-margin-top:128px` (≤760px: `160px`, khớp đáy header dính đo thật
+   113px/145px); chọn mẫu cuộn lại nếu render tải biểu mẫu hủy cuộn mượt.
+
+Kiểm chứng: tái hiện lỗi 1 trước sửa (0 mẫu, không ô tìm); sau sửa 3 kịch bản
+bấm/gõ/chạm thật headless đều ĐẠT (chuyển 0120→0300 đủ 4 mẫu; Form-04 mở tab
+Toàn văn tại Phụ lục 6 `#bieu-mau-6`, mục ở top=128px; nút gập `#bieu-mau-2`,
+nút lưu đồ `#luu-do`; iPad dọc panel top=120px dưới đáy header 113px, mobile
+top=155px dưới 145px; 0 lỗi JS). `test_app`/`test_orgchart`/
+`test_workflow_forms` (thêm assert hồi quy 3 lỗi) PASS; regression CCC:
+workspace 99/99, KPI 212/212, mobilization 41/41, authority 61/61 PASS;
+smoke 38/39 — S21 IndexedDB "database connection is closing" trong CCC
+store.js, chạy CCC độc lập, không liên quan thay đổi này (lặp lại 2 lần).
+Ảnh sau sửa: `hse-forms-option-c-qafix-screenshots-2026-12-14.zip`.
+Chưa merge, chưa deploy — chờ anh nghiệm thu.
