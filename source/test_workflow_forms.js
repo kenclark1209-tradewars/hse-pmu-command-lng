@@ -33,7 +33,9 @@ const context = {
   alert() {}, confirm() { return true; }, console, Date, Math, JSON, Object, Array, String, Number,
   Blob, URL: { createObjectURL() { return 'blob:dummy'; }, revokeObjectURL() {} },
   setTimeout() {}, clearTimeout() {},
+  fetch(url) { fetchUrls.push(url); return Promise.resolve({ ok: true, text: () => Promise.resolve('<div class="fx-page"><table class="fx-table"><tr><td>Ô mẫu</td></tr></table></div>') }); },
 };
+const fetchUrls = [];
 context.window.window = context.window;
 vm.createContext(context);
 vm.runInContext(scripts.map(x => x[1]).join('\n'), context, { timeout: 15000 });
@@ -61,6 +63,13 @@ for (const item of data.nsrpLibrary.items) {
   click({ nsrpdetail: item.id });
   const out = appHtml();
   assert(out.includes('wf-viewport'), item.id + ' renders workflow viewport');
+  assert(out.includes('BẮT ĐẦU') && out.includes('KẾT THÚC'), item.id + ' start/end terminals');
+  assert(out.includes('wf-tap-hint') && out.includes('Bấm vào một bước bất kỳ'), item.id + ' tap hint banner');
+  assert(out.includes('wf-overview'), item.id + ' read-fast overview');
+  assert(out.includes('Xem chi tiết ›'), item.id + ' node detail affordance');
+  if (rec.steps.some(s => !s.responsible || s.responsible.startsWith('['))) {
+    assert(out.includes('tài liệu chưa ghi'), item.id + ' missing-role chip honest');
+  }
   assert(out.includes('data-action="wf-zoom-fit"') && out.includes('Vừa khung'), item.id + ' fit control');
   assert(out.includes('data-action="wf-zoom-in"') && out.includes('data-action="wf-zoom-out"')
     && out.includes('data-action="wf-zoom-100"'), item.id + ' zoom controls');
@@ -109,6 +118,11 @@ for (const item of data.nsrpLibrary.items) {
     if (roles.some(r => !r || r.startsWith('['))) {
       assert(drawer.includes('cần bổ sung theo hồ sơ dự án'), item.id + ' drawer honest role note step ' + s.n);
     }
+    assert(drawer.includes('Toàn văn bước'), item.id + ' drawer full-text section step ' + s.n);
+    assert(drawer.includes('Đầu vào / đầu ra'), item.id + ' drawer io section step ' + s.n);
+    assert(drawer.includes('Biểu mẫu'), item.id + ' drawer forms section step ' + s.n);
+    if (idx > 0) assert(drawer.includes(esc(rec.steps[idx - 1].title)), item.id + ' drawer prev title step ' + s.n);
+    if (idx < rec.steps.length - 1) assert(drawer.includes(esc(rec.steps[idx + 1].title)), item.id + ' drawer next title step ' + s.n);
     drawerChecked++;
   });
 }
@@ -135,8 +149,12 @@ for (const [docId, list] of Object.entries(data.nsrpStandaloneForms)) {
     assert(modal.includes('wf-modal'), docId + ' form modal opens ' + f.formId);
     assert(modal.includes(esc(f.name)), docId + ' modal form name ' + f.formId);
     assert(modal.includes('href="' + f.file + '"'), docId + ' modal download original ' + f.formId);
-    assert(modal.includes('Giới hạn xem trực tiếp'), docId + ' modal honest limit ' + f.formId);
-    assert(modal.includes('.docx'), docId + ' modal format ' + f.formId);
+    assert(!modal.includes('Giới hạn xem trực tiếp'), docId + ' modal no longer metadata-only ' + f.formId);
+    assert(modal.includes('Đang tải biểu mẫu đúng định dạng') || modal.includes('fx-page'),
+      docId + ' modal loads true-format form ' + f.formId);
+    assert(fetchUrls.includes(f.file.replace('assets/forms/', 'assets/forms-html/').replace(/\.docx$/, '.html')),
+      docId + ' lazy fetch forms-html ' + f.formId);
+    assert(modal.includes('.docx'), docId + ' modal word filename ' + f.formId);
     formChecked++;
   }
 }
@@ -148,4 +166,15 @@ assert.strictEqual((index.match(/data-action="form-view"/g) || []).length, 63, '
 assert.strictEqual((index.match(/download>Tải ↓/g) || []).length, 63, 'form index keeps 63 download links');
 assert(index.includes('63 mẫu riêng'), 'form index total label');
 
-console.log('PASS workflow/forms: 55 diagrams / 428 nodes / 24 diamonds / 48 branches, drawer+text list keep full text for 428 steps, 4 no-flowchart reasons kept, 63/63 form viewers with metadata + original Word download');
+// Sau khi fetch xong, modal chứa đúng fragment biểu mẫu (bảng/ô) — không phải metadata.
+(async () => {
+  await new Promise(r => setImmediate(r));
+  await new Promise(r => setImmediate(r));
+  const firstDoc = Object.keys(data.nsrpStandaloneForms)[0];
+  const firstForm = data.nsrpStandaloneForms[firstDoc][0];
+  click({ action: 'form-view', doc: firstDoc, form: firstForm.formId });
+  assert(appHtml().includes('fx-page') && appHtml().includes('fx-table'),
+    'form modal renders true-format fragment after lazy load');
+  assert.strictEqual(new Set(fetchUrls).size, 63, '63 distinct forms-html urls fetched lazily');
+  console.log('PASS workflow/forms: 55 diagrams / 428 nodes / 24 diamonds / 48 branches, drawer+text list keep full text for 428 steps, 4 no-flowchart reasons kept, 63/63 form viewers lazy-load true-format HTML + original Word download');
+})().catch(e => { console.error(e); process.exit(1); });
