@@ -166,6 +166,67 @@ assert.strictEqual((index.match(/data-action="form-view"/g) || []).length, 63, '
 assert.strictEqual((index.match(/download>Tải ↓/g) || []).length, 63, 'form index keeps 63 download links');
 assert(index.includes('63 mẫu riêng'), 'form index total label');
 
+// --- Phương án C: một danh sách trái + xem trước phải, không trùng hai danh sách ---
+for (const [docId, list] of Object.entries(data.nsrpStandaloneForms)) {
+  click({ nsrpdetail: docId });
+  const det = appHtml();
+  assert.strictEqual((det.match(/data-action="form-select"/g) || []).length, list.length,
+    docId + ' option C single list has every form once');
+  assert(det.includes('fx-split') && det.includes('fx-preview'), docId + ' option C split+preview');
+  assert(!det.includes('Biểu mẫu trong tài liệu nguồn') && !det.includes('Biểu mẫu riêng tách từ tài liệu'),
+    docId + ' duplicate form lists gone');
+  assert(det.includes('Ghi chú về biểu mẫu'), docId + ' long notes folded');
+  assert(det.includes(esc(list[0].name)), docId + ' first form preselected in preview');
+  assert(det.includes('href="' + list[0].file + '"'), docId + ' preview Word download for preselected form');
+  if (list.length > 1) assert(det.includes('Tải tất cả (Word)'), docId + ' download-all present');
+  if (list.length > 4) assert(det.includes('id="formSelSearch"'), docId + ' in-section search for many forms');
+}
+// Chọn mẫu khác -> panel xem trước đổi đúng mẫu; trạng thái chưa xác minh ô ký hiện rõ.
+click({ nsrpdetail: 'NSRP-0300' });
+assert(appHtml().includes('Chưa xác minh ô ký'), 'unverified signature status explicit in list');
+click({ action: 'form-select', doc: 'NSRP-0300', form: 'Form-04' });
+assert(appHtml().includes('Yêu cầu chở hàng + xác nhận của lái xe'), 'preview switches to selected form');
+assert(appHtml().includes('Chưa xác minh ô ký — cần đối chiếu bản PDF gốc trang 31'), 'unverified note visible in preview');
+assert(appHtml().includes('Xem trong quy trình'), 'preview keeps view-in-procedure');
+assert(appHtml().includes('Mẫu Ban QLDA liên quan'), 'PMU strip kept');
+// Tìm kiếm trong mục 01 (12 mẫu) lọc danh sách, xem trước theo mẫu khớp đầu tiên.
+click({ nsrpdetail: 'NSRP-0120' });
+handlers.input({ target: { id: 'formSelSearch', value: 'lời khai', selectionStart: 8 } });
+assert(appHtml().includes('Mẫu biên bản lấy lời khai'), 'in-section search finds form');
+assert.strictEqual((appHtml().match(/data-action="form-select"/g) || []).length, 1, 'in-section search filters list');
+handlers.input({ target: { id: 'formSelSearch', value: '', selectionStart: 0 } });
+assert.strictEqual((appHtml().match(/data-action="form-select"/g) || []).length, 12, 'clearing search restores 12 forms');
+
+// --- QA fix 14/12 (1): từ khóa tìm kiếm không rò sang tài liệu khác ---
+handlers.input({ target: { id: 'formSelSearch', value: 'zzzqq', selectionStart: 5 } });
+assert.strictEqual((appHtml().match(/data-action="form-select"/g) || []).length, 0, 'no-match query filters 0120 to 0');
+click({ nsrpdetail: 'NSRP-0300' });
+assert.strictEqual((appHtml().match(/data-action="form-select"/g) || []).length, 4,
+  'switching to 4-form doc resets leaked query, all 4 forms listed');
+assert(!appHtml().includes('Không có biểu mẫu khớp'), 'no trapped empty-list message on 4-form doc');
+click({ nsrpdetail: 'NSRP-0120' });
+assert.strictEqual((appHtml().match(/data-action="form-select"/g) || []).length, 12, 'returning to 0120 query cleared, 12 forms');
+
+// --- QA fix 14/12 (2): "Xem trong quy trình" chuyển tab Toàn văn đúng neo ---
+click({ nsrpdetail: 'NSRP-0300' });
+click({ action: 'form-select', doc: 'NSRP-0300', form: 'Form-04' });
+click({ action: 'nsrp-reader', anchor: 'bieu-mau-6' });
+assert.strictEqual(elements['#app'].dataset.v6tab, 'full', 'nsrp-reader switches to full-text tab');
+assert(appHtml().includes('#bieu-mau-6'), 'reader iframe anchored at Form-04 appendix');
+assert(appHtml().includes('Đang mở tại phụ lục'), 'appendix chip shown in reader');
+click({ action: 'nsrp-reader', anchor: '' });
+assert.strictEqual(elements['#app'].dataset.v6tab, 'full', 'Xem toàn văn stays on full-text tab');
+assert(!appHtml().includes('#bieu-mau-6'), 'Xem toàn văn clears appendix anchor');
+// Nút trong modal biểu mẫu (form-reader) cũng phải tới tab Toàn văn.
+click({ action: 'form-view', doc: 'NSRP-0300', form: 'Form-04' });
+click({ action: 'form-reader', doc: 'NSRP-0300', anchor: 'bieu-mau-6' });
+assert.strictEqual(elements['#app'].dataset.v6tab, 'full', 'form-reader (modal) switches to full-text tab');
+assert(appHtml().includes('#bieu-mau-6'), 'form-reader anchored at appendix');
+
+// --- QA fix 14/12 (3): panel xem trước không bị header dính che khi tự cuộn ---
+assert(html.includes('.fx-preview{') && /scroll-margin-top:128px/.test(html), 'fx-preview scroll-margin desktop/iPad');
+assert(/@media\(max-width:760px\)\{\.fx-preview\{scroll-margin-top:160px\}\}/.test(html), 'fx-preview scroll-margin mobile');
+
 // Sau khi fetch xong, modal chứa đúng fragment biểu mẫu (bảng/ô) — không phải metadata.
 (async () => {
   await new Promise(r => setImmediate(r));

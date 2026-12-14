@@ -352,6 +352,75 @@ body{font-size:14px;line-height:1.62}h1,h2,h3,h4{letter-spacing:-.018em}h1{font-
 .fx-state{border:1px dashed color-mix(in srgb,var(--amber) 60%,var(--line));background:color-mix(in srgb,var(--amber) 8%,transparent);border-radius:12px;padding:18px;font-size:14.5px;line-height:1.65}
 @media(max-width:700px){.wf-viewport{height:clamp(460px,70svh,720px)}.wf-meta{grid-template-columns:118px 1fr}.wf-drawer{width:100vw}.fx-scroll{padding:8px;max-height:58vh}.fx-page{padding:22px 16px}.wf-modal{padding:0 14px 18px}}
 @media print{.wf-toolbar,.wf-viewport,.wf-tap-hint{display:none}.wf-textlist{border:none}}
+/* ===== Phương án C biểu mẫu + tối ưu chữ dày (14/12/2026, anh Thắng chọn) =====
+   Một danh sách mẫu duy nhất bên trái, xem trước đúng định dạng bên phải;
+   ghi chú dài thu vào mục gập; hàng gọn cho liên kết/tra cứu. */
+.fx-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.fx-tools .field{flex:1 1 200px;min-height:42px}
+.fx-tools .btn{min-height:42px}
+.fx-split{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.fx-list{border:1px solid var(--line);border-radius:12px;overflow:hidden;max-height:76vh;overflow-y:auto}
+.fx-item{display:flex;gap:11px;align-items:flex-start;width:100%;min-height:56px;text-align:left;background:var(--panel2);border:0;border-bottom:1px solid var(--line);color:var(--text);padding:12px 14px;cursor:pointer;font:inherit}
+.fx-item:last-child{border-bottom:0}
+.fx-item:hover{background:var(--panel3)}
+.fx-item.sel{background:var(--panel3);box-shadow:inset 3px 0 0 var(--amber)}
+.fx-item:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}
+.fx-ic{flex:none;width:32px;height:32px;border-radius:9px;background:color-mix(in srgb,var(--cyan) 14%,transparent);border:1px solid color-mix(in srgb,var(--cyan) 40%,transparent);color:var(--cyan);display:grid;place-items:center;font-size:15px}
+.fx-item-main{flex:1;min-width:0}
+.fx-item-main b{display:block;font-size:14px;line-height:1.42;overflow-wrap:break-word}
+.fx-item-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.fx-preview{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:128px}
+.fx-prev-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-bottom:10px}
+.fx-prev-head h4{margin:0;font-size:16px;line-height:1.4;flex:1 1 240px;overflow-wrap:break-word}
+.fx-prev-actions{display:flex;gap:8px;flex-wrap:wrap}
+.fx-prev-actions .btn{min-height:42px}
+.fx-preview .fx-scroll{max-height:72vh}
+.fx-strip{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:14px;padding:12px 16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:13.5px;line-height:1.55}
+.fx-strip b{color:var(--text)}
+.fx-strip .btn{margin-left:auto;min-height:42px}
+details.dense-fold{margin-top:12px}
+details.dense-fold>summary{cursor:pointer;color:var(--faint);font-size:13px;font-weight:720;padding:6px 0;min-height:32px}
+details.dense-fold>summary:hover{color:var(--text)}
+details.dense-fold p,details.dense-fold li{color:var(--muted);font-size:13px;line-height:1.62}
+details.dense-fold p{margin:6px 0 0}
+.wf-purpose-fold{margin:0 0 10px}
+.wf-purpose-fold>summary{color:var(--text);font-size:14.5px;font-weight:600}
+.wf-purpose-clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wf-overview{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:8px 0}
+.wf-ov{padding:8px 12px}
+.wf-ov b{font-size:17px}
+.wf-tap-hint{padding:9px 14px;font-size:14px;margin-bottom:8px}
+.wf-legend-fold{margin:2px 0 8px}
+.link-rows{display:grid;gap:0}
+.link-row{display:flex;gap:10px 16px;align-items:flex-start;flex-wrap:wrap;padding:11px 2px;border-bottom:1px solid var(--line)}
+.link-row:last-child{border-bottom:0}
+.link-row>h4{margin:4px 0 0;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);flex:0 0 210px}
+.link-row .btnrow{flex:1;min-width:220px}
+.link-row .btn{min-height:40px}
+.train-meta{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.lib-table td{padding:7px 10px;vertical-align:top}
+.lib-table .btn.small{min-height:34px;padding:5px 10px}
+.lib-actions br{display:none}
+.lib-note{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.lib-rel{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.lib-rel .btn{min-height:30px;padding:3px 9px;font-size:12px}
+@media(max-width:980px){
+ .fx-split{grid-template-columns:1fr}
+ .fx-list{max-height:46vh}
+ .fx-preview{padding:14px 12px}
+ .fx-preview .fx-scroll{max-height:64vh}
+ .link-row>h4{flex:1 1 100%}
+}
+@media(max-width:700px){
+ .fx-item{min-height:60px;padding:13px 12px}
+ .fx-prev-actions{width:100%}
+ .fx-prev-actions .btn{flex:1 1 auto}
+ .fx-strip .btn{margin-left:0;width:100%}
+ .fx-tools .btn{flex:1 1 auto}
+}
+@media(max-width:760px){.fx-preview{scroll-margin-top:160px}}
+@media print{.fx-list,.fx-tools,.fx-strip{display:none}.fx-split{grid-template-columns:1fr}}
+
 
 
 
@@ -1075,7 +1144,7 @@ function lngLinks(s){return esc(s).replace(/LNG-(\d{4}(?:-\d{4})?)/g,(m,d)=>{let
 const storageKey='hse_owner_pmu_playbook_v1';
 function load(){try{let x=JSON.parse(localStorage.getItem(storageKey)||'{}');return x&&typeof x==='object'?x:{}}catch(e){return {}}}
 let saved=load();if(!saved.tasks||typeof saved.tasks!=='object')saved.tasks={};if(!saved.cases)saved.cases={};if(!saved.context)saved.context={};if(!saved.templateChecks||typeof saved.templateChecks!=='object')saved.templateChecks={};if(!saved.ownerMilestones||typeof saved.ownerMilestones!=='object')saved.ownerMilestones={};if(!saved.riskPractice||typeof saved.riskPractice!=='object'||Array.isArray(saved.riskPractice))saved.riskPractice={};
-let ui={view:'dashboard',phase:'all',area:'all',query:'',sourceDomain:'all',sourceQuery:'',selected:DATA.tasks[0].id,template:DATA.templates[0].id,case:DATA.scenarios[0].id,casePhase:'all',caseDifficulty:'all',caseUntried:'all',caseQuery:'',glossaryQuery:'',ownerDecision:0,ownerStage:0,ownerLegal:0,riskPhase:'all',riskGroup:'all',riskSystem:'all',riskQuery:'',nsrpGroup:'all',nsrpQuery:'',nsrpDetail:'',nsrpAnchor:'',nsrpFormQuery:'',nsrpFormDoc:'all',trDocQuery:'',trCommonQuery:'',trDeckQuery:'',trMatrixQuery:'',hashNotice:'',orgMindmap:{A2:true},orgPlan:'p1',org2Sel:null,org2Collapsed:{},org2View:{mode:'fit',scale:1,x:0,y:0},riskId:DATA.criticalRisks[0].id,executive:true,searchOpen:false,mobileMenu:false,globalQuery:'',raciFocus:'all',raciWork:8,sourceKind:'all',glossaryLetter:'all',revealCase:'',techSelected:'',deck:'',slide:0,deckQuiz:{},roleDetail:null,ppt:null,sections:{'mod-dash-lifecycle':false,'mod-dash-focus':false,'mod-dash-assurance':false,'mod-dash-scope':false,'mod-org-assumptions':false,'mod-org-argument':false,'mod-org-budget':false,'mod-org-roadmap':false,'mod-org-sources':false,'mod-tr-intro':false,'mod-tr-modules':false,'mod-tr-records':false,'mod-tr-nd44':false,'mod-tr-plan-0':false,'mod-tr-plan-1':false,'mod-tr-plan-2':false,'mod-nsrp-forms':false,'mod-nsrp-training':false,'mod-nsrp-reader':false,'mod-nsrp-flow':false,'mod-nsrp-links':false,'mod-plan-rhythm':false,'mod-owner-facts':false,'mod-owner-priorities':false}};
+let ui={view:'dashboard',phase:'all',area:'all',query:'',sourceDomain:'all',sourceQuery:'',selected:DATA.tasks[0].id,template:DATA.templates[0].id,case:DATA.scenarios[0].id,casePhase:'all',caseDifficulty:'all',caseUntried:'all',caseQuery:'',glossaryQuery:'',ownerDecision:0,ownerStage:0,ownerLegal:0,riskPhase:'all',riskGroup:'all',riskSystem:'all',riskQuery:'',nsrpGroup:'all',nsrpQuery:'',nsrpDetail:'',nsrpAnchor:'',nsrpFormQuery:'',nsrpFormDoc:'all',formSel:null,formQuery:'',trDocQuery:'',trCommonQuery:'',trDeckQuery:'',trMatrixQuery:'',hashNotice:'',orgMindmap:{A2:true},orgPlan:'p1',org2Sel:null,org2Collapsed:{},org2View:{mode:'fit',scale:1,x:0,y:0},riskId:DATA.criticalRisks[0].id,executive:true,searchOpen:false,mobileMenu:false,globalQuery:'',raciFocus:'all',raciWork:8,sourceKind:'all',glossaryLetter:'all',revealCase:'',techSelected:'',deck:'',slide:0,deckQuiz:{},roleDetail:null,ppt:null,sections:{'mod-dash-lifecycle':false,'mod-dash-focus':false,'mod-dash-assurance':false,'mod-dash-scope':false,'mod-org-assumptions':false,'mod-org-argument':false,'mod-org-budget':false,'mod-org-roadmap':false,'mod-org-sources':false,'mod-tr-intro':false,'mod-tr-modules':false,'mod-tr-records':false,'mod-tr-nd44':false,'mod-tr-plan-0':false,'mod-tr-plan-1':false,'mod-tr-plan-2':false,'mod-nsrp-forms':false,'mod-nsrp-training':false,'mod-nsrp-reader':false,'mod-nsrp-flow':false,'mod-nsrp-links':false,'mod-plan-rhythm':false,'mod-owner-facts':false,'mod-owner-priorities':false}};
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(saved));return true}catch(e){alert('Trình duyệt không cho phép lưu trên thiết bị này. Hãy Xuất tiến độ ra JSON trước khi đóng.');return false}}
 function getprogress(id){return saved.tasks[id]||{status:'not_started',note:'',evidence:'',owner:'',due:''}}
 function statuselem(st){let s=STATUS[st]||STATUS.not_started;return `<span class="tag ${s[1]}">${esc(s[0])}</span>`}
@@ -1338,11 +1407,54 @@ function nsrpFlowFrame(){return `<figure class="nsrpFlow" aria-label="Khung lưu
 /* V5.8: biểu mẫu riêng tách từ tài liệu, lưu đồ theo quy trình, tra cứu biểu mẫu, mindmap tổ chức. */
 const MM_PLACEHOLDER='[cần bổ sung theo hồ sơ dự án]';
 function nsrpStandaloneStats(){let m=DATA.nsrpStandaloneForms||{};return {docs:Object.keys(m).length,total:Object.values(m).reduce((n,v)=>n+v.length,0),created:Object.values(m).reduce((n,v)=>n+v.filter(f=>f.status==='created').length,0)}}
-function nsrpFormStatusTag(s){return s==='ok'?'<span class="tag teal">Đã kiểm tra</span>':s==='unverified'?'<span class="tag orange">Chưa xác minh</span>':s==='created'?'<span class="tag violet">Mẫu tạo mới</span>':'<span class="tag blue">Bảng tham chiếu</span>'}
-function nsrpStandaloneFormsHtml(x){
+function nsrpFormStatusTag(s){return s==='ok'?'<span class="tag teal">Đã kiểm tra</span>':s==='unverified'?'<span class="tag orange">Chưa xác minh ô ký</span>':s==='created'?'<span class="tag violet">Mẫu tạo mới</span>':'<span class="tag blue">Bảng tham chiếu</span>'}
+function formStatusText(s){return s==='ok'?'Đã kiểm tra':s==='unverified'?'Chưa xác minh ô ký':s==='created'?'Mẫu tạo mới':'Bảng tham chiếu'}
+function formDownloadLabel(f){return f.status==='ok'?'Tải bản gốc Word ↓':f.status==='created'?'Tải mẫu Word ↓':f.status==='unverified'?'Tải file Word (chưa xác minh) ↓':'Tải bảng tham chiếu Word ↓'}
+function formStatusNote(f){return f.status==='ok'?'':f.status==='created'?'Đây là mẫu tạo mới từ nội dung tối thiểu trong tài liệu, không phải mẫu gốc tách từ phụ lục (tài liệu không có mẫu gốc của biểu mẫu này).':f.status==='unverified'?'Mẫu này chưa được xác minh ô ký — đối chiếu phụ lục/bản PDF gốc trước khi dùng.':'Đây là bảng tham chiếu để tra cứu, không phải mẫu điền.'}
+function formLinkMeta(docId,f){let link=((DATA.nsrpFormLinks||{})[docId]||{}).forms||[];return link.find(x=>(x.file||x.docx)===f.file)||null}
+function formPaperHtml(f){
+ const url=formHtmlUrl(f);
+ const fh=(ui.formHtml&&ui.formHtml.url===url)?ui.formHtml:null;
+ if(fh&&fh.status==='ok')return '<div class="fx-scroll" aria-label="Nội dung biểu mẫu đúng định dạng bản Word">'+fh.html+'</div>';
+ if(fh&&fh.status==='error')return '<div class="fx-state" role="alert"><b>Không tải được bản xem biểu mẫu.</b> Có thể do mất mạng hoặc đang mở file ngoại tuyến (file://). Biểu mẫu vẫn xem/điền được bằng file Word tải về'+(formLinkMeta(ui.nsrpDetail,f)?' hoặc mở đúng phụ lục trong trình đọc toàn văn của tài liệu':'')+'.</div>';
+ return '<div class="fx-state" role="status">Đang tải biểu mẫu đúng định dạng…</div>';
+}
+/* Phương án C (anh Thắng chọn 14/12/2026): MỘT danh sách mẫu duy nhất bên trái
+   (gộp hai danh sách trùng 59/63), panel xem trước đúng định dạng bên phải ngay
+   khi chọn mẫu; mặc định chọn mẫu đầu tiên. Ghi chú dài vào mục gập. */
+function nsrpFormsHtml(x,pmuForms){
+ /* QA fix 14/12: từ khóa tìm kiếm thuộc về từng tài liệu — đổi tài liệu thì
+    reset, tránh rò sang tài liệu ≤4 mẫu (không có ô tìm để xóa). */
+ if(ui.formQueryDoc!==x.id){ui.formQuery='';ui.formQueryDoc=x.id}
  let list=(DATA.nsrpStandaloneForms||{})[x.id]||[],st=nsrpStandaloneStats(),created=list.filter(f=>f.status==='created').length;
- if(!list.length)return `<p>Tài liệu này không có biểu mẫu riêng.</p><p class="caption">${st.total} biểu mẫu riêng của ${st.docs}/59 tài liệu — xem toàn bộ tại mục “Tra cứu biểu mẫu toàn thư viện”.</p>`;
- return `<p>${list.length} biểu mẫu riêng của tài liệu này (file Word tại assets/forms/).${created?` Trong đó ${created} mẫu là mẫu trống được tạo mới từ nội dung tối thiểu nêu trong tài liệu — không phải mẫu gốc tách từ phụ lục; xem ghi chú của mẫu.`:` Các mẫu được tách riêng từ phụ lục, không sửa nội dung gốc.`} “Tải file Word” tải đúng file .docx của mẫu đó.</p><ul class="bullets">${list.map(f=>`<li><b>${esc(f.name)}</b> ${nsrpFormStatusTag(f.status)} <span class="caption">${esc(f.plRef||'')}</span>${f.note?`<br><span class="caption">${esc(f.note)}</span>`:''}<div class="btnrow" style="margin-top:6px"><button type="button" class="btn small" data-action="form-view" data-doc="${esc(x.id)}" data-form="${esc(f.formId)}">Xem biểu mẫu</button><a class="btn small" href="${esc(f.file)}" download>Tải file Word ↓</a></div></li>`).join('')}</ul>`;
+ let linkRec=(DATA.nsrpFormLinks||{})[x.id]||null;
+ let formsAnchor=linkRec&&linkRec.forms&&linkRec.forms.length?linkRec.forms[0].anchor:'bieu-mau';
+ let pmuStrip=pmuForms.length?`<div class="fx-strip"><span><b>Mẫu Ban QLDA liên quan:</b> ${pmuForms.map(f=>esc(f.code)+' · '+esc(f.title)).join(' &nbsp;·&nbsp; ')}</span><a class="btn small" href="https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip" download>Tải trọn bộ mẫu Ban QLDA ↓</a></div>`:'';
+ let fold=`<details class="dense-fold"><summary>Ghi chú về biểu mẫu</summary>`
+  +`<p>Chọn mẫu ở danh sách bên trái để xem trước đúng định dạng ngay tại đây; “Xem toàn màn hình” mở bản lớn kèm thông tin mẫu. “Tải Word” tải đúng file .docx riêng của mẫu đó, không phải toàn bộ quy trình. “Xem trong quy trình” nhảy tới đúng phụ lục biểu mẫu trong trình đọc toàn văn. Bản xem chuyển đổi trung thực từ file Word của biểu mẫu (bảng, ô điền, chữ ký, mã mẫu giữ nguyên như file gốc; ảnh chụp mẫu trong file gốc được nén nhẹ để tải nhanh) — khi điền/in chính thức, tải file Word.</p>`
+  +(list.length?(created?`<p>${list.length} biểu mẫu của tài liệu này (file Word tại assets/forms/). Trong đó ${created} mẫu là mẫu trống được tạo mới từ nội dung tối thiểu nêu trong tài liệu — không phải mẫu gốc tách từ phụ lục; xem ghi chú của mẫu.</p>`:`<p>${list.length} biểu mẫu của tài liệu này (file Word tại assets/forms/), tách riêng từ phụ lục, không sửa nội dung gốc.</p>`):`<p>${st.total} biểu mẫu riêng của ${st.docs}/59 tài liệu — xem toàn bộ tại mục “Tra cứu biểu mẫu toàn thư viện”.</p>`)
+  +(linkRec&&linkRec.note?`<p>${esc(linkRec.note)}</p>`:'')
+  +`<p>49 mẫu Word + 1 file Excel (HSSE-PMU-Registers.xlsx). Mẫu Ban QLDA tự soạn, dùng kèm chứ không thay biểu mẫu gốc trong tài liệu.</p>`
+  +`<div class="btnrow" style="margin-top:10px"><button class="btn small" data-action="nsrp-reader" data-anchor="${esc(formsAnchor)}">Mở panel biểu mẫu trong trình đọc →</button></div></details>`;
+ if(!list.length)return `<p>Tài liệu này không có biểu mẫu riêng.</p>`+pmuStrip+fold;
+ let q=norm(ui.formQuery||'');
+ let shown=q?list.filter(f=>norm(f.formId+' '+f.name+' '+(f.plRef||'')).includes(q)):list;
+ let sel=(ui.formSel&&ui.formSel.doc===x.id)?list.find(f=>f.formId===ui.formSel.formId):null;
+ if(!sel||(q&&shown.length&&!shown.includes(sel)))sel=shown[0]||list[0];
+ ui.formSel={doc:x.id,formId:sel.formId};
+ formHtmlKickFor(sel);
+ let lm=formLinkMeta(x.id,sel),anchor=lm?lm.anchor||'':'';
+ let note=formStatusNote(sel);
+ let tools=`<div class="fx-tools">${(list.length>4||q)?`<input class="field small" id="formSelSearch" type="search" placeholder="Tìm biểu mẫu trong ${list.length} mẫu…" value="${esc(ui.formQuery||'')}" aria-label="Tìm biểu mẫu của tài liệu này">`:''}${q?`<span class="tag">${shown.length}/${list.length} mẫu</span>`:''}${list.length>1?`<button type="button" class="btn small" data-action="form-download-all" data-doc="${esc(x.id)}">Tải tất cả (Word) ↓</button>`:''}</div>`;
+ let items=shown.length?shown.map(f=>`<button type="button" class="fx-item${f===sel?' sel':''}" data-action="form-select" data-doc="${esc(x.id)}" data-form="${esc(f.formId)}" aria-pressed="${f===sel}"><span class="fx-ic" aria-hidden="true">▤</span><span class="fx-item-main"><b>${esc(f.name)}</b><span class="fx-item-meta"><span class="tag">${esc(f.plRef||f.formId)}</span>${nsrpFormStatusTag(f.status)}</span></span></button>`).join('')
+  :`<p class="caption" style="padding:14px">Không có biểu mẫu khớp “${esc(ui.formQuery||'')}”. Xóa từ khóa để xem đủ ${list.length} mẫu.</p>`;
+ let preview=`<div class="fx-preview" aria-live="polite"><div class="fx-prev-head"><h4>${esc(sel.name)}</h4><div class="fx-prev-actions"><button type="button" class="btn small primary" data-action="form-view" data-doc="${esc(x.id)}" data-form="${esc(sel.formId)}">Xem toàn màn hình</button><a class="btn small" href="${esc(sel.file)}" download>${esc(formDownloadLabel(sel))}</a>${anchor?`<button type="button" class="btn small" data-action="nsrp-reader" data-anchor="${esc(anchor)}">Xem trong quy trình →</button>`:''}</div></div>`
+  +`<div class="fx-item-meta" style="margin:0 0 10px"><span class="tag">${esc(sel.plRef||sel.formId)}</span>${nsrpFormStatusTag(sel.status)}${lm?`<span class="caption">Trong tài liệu: ${esc(lm.name)} · ${esc(lm.pages||'')}</span>`:''}</div>`
+  +(sel.note?`<div class="wf-limit" style="margin:0 0 12px">${esc(sel.note)}</div>`:'')
+  +(note&&!sel.note?`<div class="wf-limit" style="margin:0 0 12px">${esc(note)}</div>`:'')
+  +formPaperHtml(sel)
+  +`<p class="caption" style="margin-top:10px">Bản xem trước đúng định dạng mẫu; điền/in chính thức bằng file Word tải về.</p></div>`;
+ return tools+`<div class="fx-split"><div class="fx-list" role="listbox" aria-label="Danh sách biểu mẫu của tài liệu">${items}</div>${preview}</div>`+pmuStrip+fold;
 }
 function nsrpFlowRoles(s){
  let rows=[['Chịu trách nhiệm',s.responsible],['Yêu cầu',s.requestedBy],['Phê duyệt',s.approvedBy]].filter(([,v])=>v&&v!==MM_PLACEHOLDER);
@@ -1475,7 +1587,7 @@ function nsrpFlowchartHtml(x){
   +'<div class="wf-ov wf-ov-roles"><b>'+(roles.length?esc(roles.join(' · ')):'Tài liệu chưa ghi vai trò chịu trách nhiệm')+'</b><span>vai trò chịu trách nhiệm ghi trong tài liệu'+(missingRole?' · '+missingRole+'/'+fd.steps.length+' bước chưa ghi vai trò':'')+'</span></div>'
   +'</div>';
  return overview
-  +'<div class="wf-tap-hint"><span class="wf-tap-ico" aria-hidden="true">☞</span><span>Bấm vào một bước bất kỳ trên sơ đồ để xem chi tiết đầy đủ của bước đó (toàn văn, vai trò, biểu mẫu liên quan).</span></div>'
+  +'<div class="wf-tap-hint"><span class="wf-tap-ico" aria-hidden="true">☞</span><span>Bấm vào một bước bất kỳ để xem toàn văn, vai trò, biểu mẫu.</span></div>'
   +'<div class="wf-toolbar" role="group" aria-label="Điều khiển sơ đồ workflow">'
   +'<button type="button" class="btn small" data-action="wf-zoom-out" aria-label="Thu nhỏ sơ đồ">−</button>'
   +'<span class="wf-scale" aria-live="polite">100%</span>'
@@ -1483,10 +1595,9 @@ function nsrpFlowchartHtml(x){
   +'<button type="button" class="btn small" data-action="wf-zoom-100">100%</button>'
   +'<button type="button" class="btn small" data-action="wf-zoom-fit">Vừa khung</button>'
   +'<span class="caption">'+fd.steps.length+' bước'+(decCount?' · '+decCount+' điểm quyết định':'')+'</span></div>'
-  +'<div class="wf-legend"><span class="wf-leg-term"><i></i>Bắt đầu / Kết thúc</span><span class="wf-leg-step"><i></i>Bước thực hiện</span>'+(decCount?'<span class="wf-leg-dec"><i></i>Điểm quyết định</span><span class="wf-leg-go"><i></i>Nhánh đi tiếp</span><span class="wf-leg-stop"><i></i>Nhánh dừng / khắc phục (đường đứt quay lại)</span>':'')+'</div>'
+  +'<details class="dense-fold wf-legend-fold"><summary>Chú giải màu &amp; cách thao tác</summary><div class="wf-legend"><span class="wf-leg-term"><i></i>Bắt đầu / Kết thúc</span><span class="wf-leg-step"><i></i>Bước thực hiện</span>'+(decCount?'<span class="wf-leg-dec"><i></i>Điểm quyết định</span><span class="wf-leg-go"><i></i>Nhánh đi tiếp</span><span class="wf-leg-stop"><i></i>Nhánh dừng / khắc phục (đường đứt quay lại)</span>':'')+'</div><p>Kéo để di chuyển sơ đồ · chụm hai ngón (pinch) hoặc Ctrl + cuộn chuột để phóng to/thu nhỏ. Chip dưới tiêu đề là vai trò chịu trách nhiệm ghi trong tài liệu; bước ghi “tài liệu chưa ghi” là bước tài liệu không nêu vai trò — cần bổ sung theo hồ sơ dự án, không tự suy diễn.</p></details>'
   +'<div class="wf-viewport" data-wf-doc="'+esc(x.id)+'" data-chart-w="'+lay.W+'" data-chart-h="'+lay.H+'" aria-label="Sơ đồ workflow — bấm vào bước để xem chi tiết; kéo để di chuyển, chụm hai ngón hoặc Ctrl + cuộn để phóng to thu nhỏ"><div class="wf-stage" style="width:'+lay.W+'px;height:'+lay.H+'px">'+wfEdgesHtml(lay)+nodes+'</div></div>'
-  +'<p class="caption wf-hint">Kéo để di chuyển sơ đồ · chụm hai ngón (pinch) hoặc Ctrl + cuộn chuột để phóng to/thu nhỏ. Chip dưới tiêu đề là vai trò chịu trách nhiệm ghi trong tài liệu; bước ghi “tài liệu chưa ghi” là bước tài liệu không nêu vai trò — cần bổ sung theo hồ sơ dự án, không tự suy diễn.</p>'
-  +'<details class="wf-textlist"><summary>Toàn văn các bước dạng chữ ('+fd.steps.length+' bước) — đối chiếu, in ấn</summary>'+nsrpFlowTextHtml(x)+'</details>';
+    +'<details class="wf-textlist"><summary>Toàn văn các bước dạng chữ ('+fd.steps.length+' bước) — đối chiếu, in ấn</summary>'+nsrpFlowTextHtml(x)+'</details>';
 }
 function wfView(){return ui.wfView||(ui.wfView={doc:'',mode:'fit',scale:1,x:0,y:0})}
 function wfApplyView(){
@@ -1589,10 +1700,8 @@ function wfDrawerHtml(){
   +'</aside></div>';
 }
 function formHtmlUrl(f){return String(f.file||'').replace('assets/forms/','assets/forms-html/').replace(/\.docx$/i,'.html')}
-function formHtmlKick(){
- const fv=ui.formView;if(!fv)return;
- const list=(DATA.nsrpStandaloneForms||{})[fv.doc]||[];
- const f=list.find(x=>x.formId===fv.formId);if(!f)return;
+function formHtmlKickFor(f){
+ if(!f)return;
  const url=formHtmlUrl(f);
  ui.formHtmlCache=ui.formHtmlCache||{};
  if(ui.formHtmlCache[url]){ui.formHtml={url:url,status:'ok',html:ui.formHtmlCache[url]};return}
@@ -1601,8 +1710,15 @@ function formHtmlKick(){
  if(typeof fetch!=='function'){ui.formHtml={url:url,status:'error',html:''};return}
  fetch(url).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()})
   .then(html=>{ui.formHtmlCache[url]=html;
-   if(ui.formView&&ui.formHtml&&ui.formHtml.url===url){ui.formHtml={url:url,status:'ok',html:html};render()}})
-  .catch(()=>{if(ui.formView&&ui.formHtml&&ui.formHtml.url===url){ui.formHtml={url:url,status:'error',html:''};render()}});
+   const curView=ui.formView?(DATA.nsrpStandaloneForms[ui.formView.doc]||[]).find(x=>x.formId===ui.formView.formId):null;
+   const curSel=ui.formSel?(DATA.nsrpStandaloneForms[ui.formSel.doc]||[]).find(x=>x.formId===ui.formSel.formId):null;
+   if((curView&&formHtmlUrl(curView)===url)||(curSel&&formHtmlUrl(curSel)===url)){ui.formHtml={url:url,status:'ok',html:html};render()}})
+  .catch(()=>{if(ui.formHtml&&ui.formHtml.url===url){ui.formHtml={url:url,status:'error',html:''};render()}});
+}
+function formHtmlKick(){
+ const fv=ui.formView;if(!fv)return;
+ const list=(DATA.nsrpStandaloneForms||{})[fv.doc]||[];
+ formHtmlKickFor(list.find(x=>x.formId===fv.formId));
 }
 function formViewerHtml(){
  const fv=ui.formView;if(!fv)return '';
@@ -1613,29 +1729,14 @@ function formViewerHtml(){
  const fileName=String(f.file||'').split('/').pop();
  const link=((DATA.nsrpFormLinks||{})[fv.doc]||{}).forms||[];
  const anchor=(link.find(x=>x.file===f.file)||{}).anchor||'';
- const statusText=f.status==='ok'?'Đã kiểm tra':f.status==='unverified'?'Chưa xác minh':f.status==='created'?'Mẫu tạo mới':'Bảng tham chiếu';
+ const statusText=formStatusText(f.status);
  /* Chữ theo status: chỉ mẫu 'ok' mới gọi là bản gốc. Mẫu 'created' không có
     mẫu gốc trong tài liệu; 'reference' là bảng tra cứu, không phải mẫu điền;
     'unverified' chưa xác minh — cả ba không được gọi file tải là bản gốc. */
- const downloadLabel=f.status==='ok'?'Tải bản gốc Word ↓'
-  :f.status==='created'?'Tải mẫu Word ↓'
-  :f.status==='unverified'?'Tải file Word (chưa xác minh) ↓'
-  :'Tải bảng tham chiếu Word ↓';
- const statusNote=f.status==='ok'?''
-  :f.status==='created'?'Đây là mẫu tạo mới từ nội dung tối thiểu trong tài liệu, không phải mẫu gốc tách từ phụ lục (tài liệu không có mẫu gốc của biểu mẫu này).'
-  :f.status==='unverified'?'Mẫu này chưa được xác minh (xem ghi chú) — đối chiếu phụ lục/bản PDF gốc trước khi dùng.'
-  :'Đây là bảng tham chiếu để tra cứu, không phải mẫu điền.';
- const url=formHtmlUrl(f);
- const fh=(ui.formHtml&&ui.formHtml.url===url)?ui.formHtml:null;
- let paper;
- if(fh&&fh.status==='ok'){
-  paper='<div class="fx-scroll" aria-label="Nội dung biểu mẫu đúng định dạng bản Word">'+fh.html+'</div>'
-   +'<p class="caption" style="margin-top:10px">Bản xem trên chuyển đổi trung thực từ file Word của biểu mẫu (bảng, ô điền, chữ ký, mã mẫu giữ nguyên như file gốc; ảnh chụp mẫu trong file gốc được nén nhẹ để tải nhanh). Khi điền/in chính thức, tải file Word bên dưới.</p>';
- }else if(fh&&fh.status==='error'){
-  paper='<div class="fx-state" role="alert"><b>Không tải được bản xem biểu mẫu.</b> Có thể do mất mạng hoặc đang mở file ngoại tuyến (file://). Biểu mẫu vẫn xem/điền được bằng file Word tải về bên dưới'+(anchor?' hoặc mở đúng phụ lục trong trình đọc toàn văn của tài liệu':'')+'.</div>';
- }else{
-  paper='<div class="fx-state" role="status">Đang tải biểu mẫu đúng định dạng…</div>';
- }
+ const downloadLabel=formDownloadLabel(f);
+ const statusNote=formStatusNote(f);
+ let paper=formPaperHtml(f)
+  +'<p class="caption" style="margin-top:10px">Bản xem trên chuyển đổi trung thực từ file Word của biểu mẫu (bảng, ô điền, chữ ký, mã mẫu giữ nguyên như file gốc; ảnh chụp mẫu trong file gốc được nén nhẹ để tải nhanh). Khi điền/in chính thức, tải file Word bên dưới.</p>';
  return '<div class="wf-modal-wrap" data-action="form-close"><div class="wf-modal" role="dialog" aria-modal="true" aria-label="Xem biểu mẫu '+esc(f.name)+'">'
   +'<div class="wf-drawer-head"><span class="tag blue">Biểu mẫu · '+(idx+1)+'/'+list.length+' của tài liệu</span><button type="button" class="btn small" data-action="form-close" aria-label="Đóng xem biểu mẫu">✕ Đóng</button></div>'
   +'<h3>'+esc(f.name)+'</h3>'
@@ -1671,7 +1772,7 @@ function nsrpFormsIndexHtml(){
   if(!q)return true;
   return norm(item.title+' '+item.docCode+' '+libCode(item.id)+' '+form.formId+' '+form.name+' '+(form.plRef||'')).includes(q);
  });
- return `<section class="module-panel" id="mod-nsrp-forms-index"><div class="sectionrow"><h3>Tra cứu biểu mẫu toàn thư viện — ${st.total} mẫu riêng</h3><span class="caption">${st.docs} tài liệu có biểu mẫu riêng · ${DATA.nsrpLibrary.items.length-st.docs} tài liệu không có</span></div><p class="muted">Biểu mẫu Word tách riêng từ phụ lục của ${st.docs} tài liệu (không sửa nội dung gốc)${st.created?`, trong đó ${st.created} mẫu là mẫu trống được tạo mới từ nội dung tối thiểu trong tài liệu (xem ghi chú của mẫu)`:''}. Lọc theo tài liệu hoặc tìm theo mã/tên biểu mẫu; bấm “Xem” để xem biểu mẫu đúng định dạng bản Word ngay trong trang, “Tải” để tải file Word của mẫu đó, bấm mã tài liệu để mở trang chi tiết.</p><div class="filterarea"><select id="nsrpFormDoc" class="field small" aria-label="Lọc theo tài liệu"><option value="all">Tất cả ${st.docs} tài liệu có mẫu</option>${docs.map(x=>`<option value="${esc(x.id)}" ${ui.nsrpFormDoc===x.id?'selected':''}>${esc(libCode(x.id))} · ${esc(x.title)}</option>`).join('')}</select><input class="field small" id="nsrpFormSearch" type="search" placeholder="Tìm mã/tên biểu mẫu, ví dụ: JSA..." value="${esc(ui.nsrpFormQuery)}" aria-label="Tìm biểu mẫu"><span class="tag">${rows.length} kết quả</span></div>${rows.length?`<div class="tablewrap"><table class="datatable"><thead><tr><th>Tài liệu</th><th>Biểu mẫu</th><th>Phụ lục</th><th>Trạng thái</th><th>Xem / Tải</th></tr></thead><tbody>${rows.map(({item,form})=>`<tr><td><button class="btn small" data-nsrpdetail="${esc(item.id)}">${esc(libCode(item.id))} ↗</button><br><span class="caption">${esc(item.title)}</span></td><td><b>${esc(form.name)}</b>${form.note?`<br><span class="caption">${esc(form.note)}</span>`:''}</td><td class="mono">${esc(form.plRef||'—')}</td><td>${nsrpFormStatusTag(form.status)}</td><td><div class="btnrow"><button type="button" class="btn small" data-action="form-view" data-doc="${esc(item.id)}" data-form="${esc(form.formId)}">Xem</button><a class="btn small" href="${esc(form.file)}" download>Tải ↓</a></div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Không có biểu mẫu phù hợp. Đổi bộ lọc hoặc từ khóa.</div>'}</section>`;
+ return `<section class="module-panel" id="mod-nsrp-forms-index"><div class="sectionrow"><h3>Tra cứu biểu mẫu toàn thư viện — ${st.total} mẫu riêng</h3><span class="caption">${st.docs} tài liệu có biểu mẫu riêng · ${DATA.nsrpLibrary.items.length-st.docs} tài liệu không có</span></div><details class="dense-fold" style="margin:0 0 10px"><summary>Ghi chú tra cứu biểu mẫu</summary><p>Biểu mẫu Word tách riêng từ phụ lục của ${st.docs} tài liệu (không sửa nội dung gốc)${st.created?`, trong đó ${st.created} mẫu là mẫu trống được tạo mới từ nội dung tối thiểu trong tài liệu (xem ghi chú của mẫu)`:''}. Lọc theo tài liệu hoặc tìm theo mã/tên biểu mẫu; bấm “Xem” để xem biểu mẫu đúng định dạng bản Word ngay trong trang, “Tải” để tải file Word của mẫu đó, bấm mã tài liệu để mở trang chi tiết.</p></details><div class="filterarea"><select id="nsrpFormDoc" class="field small" aria-label="Lọc theo tài liệu"><option value="all">Tất cả ${st.docs} tài liệu có mẫu</option>${docs.map(x=>`<option value="${esc(x.id)}" ${ui.nsrpFormDoc===x.id?'selected':''}>${esc(libCode(x.id))} · ${esc(x.title)}</option>`).join('')}</select><input class="field small" id="nsrpFormSearch" type="search" placeholder="Tìm mã/tên biểu mẫu, ví dụ: JSA..." value="${esc(ui.nsrpFormQuery)}" aria-label="Tìm biểu mẫu"><span class="tag">${rows.length} kết quả</span></div>${rows.length?`<div class="tablewrap"><table class="datatable lib-table"><thead><tr><th>Tài liệu</th><th>Biểu mẫu</th><th>Phụ lục</th><th>Trạng thái</th><th>Xem / Tải</th></tr></thead><tbody>${rows.map(({item,form})=>`<tr><td><button class="btn small" data-nsrpdetail="${esc(item.id)}">${esc(libCode(item.id))} ↗</button><span class="caption lib-note" title="${esc(item.title)}">${esc(item.title)}</span></td><td><b>${esc(form.name)}</b>${form.note?`<span class="caption lib-note" title="${esc(form.note)}">${esc(form.note)}</span>`:''}</td><td class="mono">${esc(form.plRef||'—')}</td><td>${nsrpFormStatusTag(form.status)}</td><td><div class="btnrow"><button type="button" class="btn small" data-action="form-view" data-doc="${esc(item.id)}" data-form="${esc(form.formId)}">Xem</button><a class="btn small" href="${esc(form.file)}" download>Tải ↓</a></div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Không có biểu mẫu phù hợp. Đổi bộ lọc hoặc từ khóa.</div>'}</section>`;
 }
 function orgMindmapNodeKeys(){
  let plan=ui.orgPlan==='p2'?'p2':'p1';
@@ -1724,51 +1825,45 @@ function nsrpDetailView(x){
  let risks=DATA.criticalRisks.filter(r=>(r.nsrpLinks||[]).includes(x.id));
  let cases=DATA.scenarios.filter(s=>s.nsrpLink===x.id);
  let techs=DATA.lngTechnical.notes.filter(n=>(n.nsrpLinks||[]).includes(x.id));
- let formsHtml='';
- if(forms&&forms.forms){
-  formsHtml=`<p>“Xem” nhảy tới đúng phụ lục biểu mẫu trong trình đọc; “Tải file Word” tải đúng file .docx của riêng mẫu đó (biểu mẫu Word đã tách riêng, không phải toàn bộ quy trình).</p><ul class="bullets">${forms.forms.map(f=>`<li><b>${esc(f.name)}</b> <span class="caption">${esc(f.pages)}</span><div class="btnrow" style="margin-top:6px"><button class="btn small" data-action="nsrp-reader" data-anchor="${esc(f.anchor||'')}">Xem trong quy trình →</button><a class="btn small" href="${esc(f.file||f.docx)}" download>Tải file Word ↓</a></div></li>`).join('')}</ul>`;
- }else if(forms&&forms.note){
-  formsHtml=`<p>${esc(forms.note)}</p>`;
- }else{
-  formsHtml=`<p>Quy trình này không có biểu mẫu riêng trong bản tham chiếu.</p>`;
- }
  let fd=(DATA.nsrpFlowchartData||{})[x.id]||null;
  let flowHtml='';
- if(fd&&fd.purpose)flowHtml+=`<p><b>Mục đích:</b> ${esc(fd.purpose)}</p>`;
+ if(fd&&fd.purpose)flowHtml+=fd.purpose.length>180?`<details class="dense-fold wf-purpose-fold"><summary><span class="wf-purpose-clamp"><b>Mục đích:</b> ${esc(fd.purpose)}</span></summary><p>${esc(fd.purpose)}</p></details>`:`<p><b>Mục đích:</b> ${esc(fd.purpose)}</p>`;
  if(flow){
-  flowHtml+=`<figure style="margin:0 0 10px"><img class="proc-flow-img" src="${esc(flow.image)}" alt="${esc(flow.caption)}"><figcaption class="caption" style="margin-top:6px">${esc(flow.caption)}</figcaption></figure><p>${esc(flow.note)}</p>${flow.english?`<p class="caption">Ảnh lưu đồ gốc bằng tiếng Anh — nội dung tiếng Việt nằm trong thân tài liệu (xem trình đọc).</p>`:''}${flow.page?`<div class="btnrow"><button class="btn small" data-action="nsrp-reader" data-anchor="${esc(flow.anchor||'')}">Mở tại lưu đồ${flow.page?` (trang gốc ${flow.page})`:``} trong trình đọc →</button></div>`:''}`;
-  if(fd&&fd.steps&&fd.steps.length)flowHtml+=`<h4 style="margin-top:16px">Lưu đồ theo quy trình — trích từ nội dung tài liệu</h4><p class="caption">Các bước dưới đây trích từ nội dung tài liệu (không phải ảnh lưu đồ gốc ở trên); bấm vào từng nút trên sơ đồ để xem toàn văn bước; vai trò chưa ghi trong tài liệu được ghi rõ là cần bổ sung theo hồ sơ dự án.</p>${nsrpFlowchartHtml(x)}`;
+  flowHtml+=`<figure style="margin:0 0 10px"><img class="proc-flow-img" src="${esc(flow.image)}" alt="${esc(flow.caption)}"><figcaption class="caption" style="margin-top:6px">${esc(flow.caption)}</figcaption></figure><details class="dense-fold"><summary>Ghi chú ảnh lưu đồ gốc</summary><p>${esc(flow.note)}</p>${flow.english?`<p>Ảnh lưu đồ gốc bằng tiếng Anh — nội dung tiếng Việt nằm trong thân tài liệu (xem trình đọc).</p>`:''}</details>${flow.page?`<div class="btnrow"><button class="btn small" data-action="nsrp-reader" data-anchor="${esc(flow.anchor||'')}">Mở tại lưu đồ${flow.page?` (trang gốc ${flow.page})`:``} trong trình đọc →</button></div>`:''}`;
+  if(fd&&fd.steps&&fd.steps.length)flowHtml+=`<h4 style="margin-top:16px">Lưu đồ theo quy trình — trích từ nội dung tài liệu</h4><details class="dense-fold"><summary>Ghi chú lưu đồ</summary><p>Các bước dưới đây trích từ nội dung tài liệu (không phải ảnh lưu đồ gốc ở trên); bấm vào từng nút trên sơ đồ để xem toàn văn bước; vai trò chưa ghi trong tài liệu được ghi rõ là cần bổ sung theo hồ sơ dự án.</p></details>${nsrpFlowchartHtml(x)}`;
   else if(fd&&fd.reason)flowHtml+=`<p><b>Lý do không vẽ được lưu đồ theo quy trình:</b> ${esc(fd.reason)}</p>`;
  }else if(fd&&fd.steps&&fd.steps.length){
-  flowHtml+=`<h4>Lưu đồ theo quy trình — trích từ nội dung tài liệu</h4><p class="caption">Các bước dưới đây trích từ nội dung tài liệu; bấm vào từng nút trên sơ đồ để xem toàn văn bước; vai trò chưa ghi trong tài liệu được ghi rõ là cần bổ sung theo hồ sơ dự án.</p>${nsrpFlowchartHtml(x)}`;
+  flowHtml+=`<h4>Lưu đồ theo quy trình — trích từ nội dung tài liệu</h4><details class="dense-fold"><summary>Ghi chú lưu đồ</summary><p>Các bước dưới đây trích từ nội dung tài liệu; bấm vào từng nút trên sơ đồ để xem toàn văn bước; vai trò chưa ghi trong tài liệu được ghi rõ là cần bổ sung theo hồ sơ dự án.</p></details>${nsrpFlowchartHtml(x)}`;
  }else{
   flowHtml+=`${nsrpFlowFrame()}<p><b>Khung lưu đồ quản lý đề xuất — không phải lưu đồ gốc trong tài liệu.</b> Tài liệu này không có lưu đồ trích được từ bản gốc; khung trên chỉ tóm tắt nhịp quản lý chung (khởi động → kiểm chứng → quyết định). Đối chiếu toàn văn trong trình đọc.</p>${fd&&fd.reason?`<p><b>Lý do không vẽ được lưu đồ theo quy trình:</b> ${esc(fd.reason)}</p>`:''}<div class="btnrow"><button class="btn small" data-action="nsrp-reader" data-anchor="">Mở trình đọc toàn văn →</button></div>`;
  }
- let linksHtml='';
- linksHtml+=`<div class="detailsection"><h3>Quy trình BQLDA liên quan</h3>${(x.relatedTasks||[]).length?`<div class="btnrow">${(x.relatedTasks||[]).map(t=>`<button class="btn small" data-task="${esc(t)}">${esc(t)} · ${esc(task(t)?.title||'')}</button>`).join('')}</div>`:'<p class="caption">Chưa có quy trình BQLDA liên quan được gắn cho tài liệu này trong dữ liệu tham chiếu.</p>'}</div>`;
- linksHtml+=`<div class="detailsection"><h3>Rủi ro liên quan</h3>${risks.length?`<div class="btnrow">${risks.map(r=>`<button class="btn small" data-jump="risk:${esc(r.id)}">${esc(r.id)} · ${esc(r.title)}</button>`).join('')}</div>`:'<p class="caption">Chưa có Critical Risk liên quan được gắn cho tài liệu này trong dữ liệu tham chiếu.</p>'}</div>`;
- linksHtml+=`<div class="detailsection"><h3>Tình huống liên quan</h3>${cases.length?`<div class="btnrow">${cases.map(s=>`<button class="btn small" data-jump="case:${esc(s.id)}">${esc(s.id)} · ${esc(s.title)}</button>`).join('')}</div>`:'<p class="caption">Chưa có tình huống huấn luyện liên quan được gắn cho tài liệu này trong dữ liệu tham chiếu.</p>'}</div>`;
- linksHtml+=`<div class="detailsection"><h3>Ghi chú kỹ thuật LNG liên quan</h3>${techs.length?`<div class="btnrow">${techs.map(n=>`<button class="btn small" data-jump="tech:${esc(n.id)}">${esc(n.id)} · ${esc(n.title)}</button>`).join('')}</div>`:'<p class="caption">Chưa có ghi chú kỹ thuật LNG liên quan được gắn cho tài liệu này trong dữ liệu tham chiếu.</p>'}</div>`;
- linksHtml+=`<div class="detailsection"><h3>Biểu mẫu &amp; tài liệu nguồn</h3><div class="btnrow"><button class="btn small" data-scroll="mod-nsrp-forms">Xem mục Biểu mẫu ↑</button>${x.docx?`<a class="btn small" href="${esc(x.docx)}" download>Tải file Word ↓</a>`:''}<a class="btn small" href="https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip" download>Tải trọn bộ mẫu Ban QLDA ↓</a><a class="btn small" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Mở file HTML nội bộ ↗</a></div></div>`;
+ let linksHtml='<div class="link-rows">';
+ const linkRow=(title,inner)=>`<div class="link-row"><h4>${title}</h4><div class="btnrow">${inner||'<span class="caption">Chưa có liên kết được gắn trong dữ liệu tham chiếu.</span>'}</div></div>`;
+ linksHtml+=linkRow('Quy trình BQLDA liên quan',(x.relatedTasks||[]).map(t=>`<button class="btn small" data-task="${esc(t)}">${esc(t)} · ${esc(task(t)?.title||'')}</button>`).join(''));
+ linksHtml+=linkRow('Rủi ro liên quan',risks.map(r=>`<button class="btn small" data-jump="risk:${esc(r.id)}">${esc(r.id)} · ${esc(r.title)}</button>`).join(''));
+ linksHtml+=linkRow('Tình huống liên quan',cases.map(c=>`<button class="btn small" data-jump="case:${esc(c.id)}">${esc(c.id)} · ${esc(c.title)}</button>`).join(''));
+ linksHtml+=linkRow('Ghi chú kỹ thuật LNG',techs.map(n=>`<button class="btn small" data-jump="tech:${esc(n.id)}">${esc(n.id)} · ${esc(n.title)}</button>`).join(''));
+ linksHtml+=linkRow('Biểu mẫu &amp; tài liệu nguồn',`<button class="btn small" data-scroll="mod-nsrp-forms">Xem mục Biểu mẫu ↑</button>${x.docx?`<a class="btn small" href="${esc(x.docx)}" download>Tải file Word ↓</a>`:''}<a class="btn small" href="https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip" download>Tải trọn bộ mẫu Ban QLDA ↓</a><a class="btn small" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Mở file HTML nội bộ ↗</a>`);
+ linksHtml+='</div>';
  let td=trainingDocById(x.id);
  let ds=nsrpDeckSlide(x.id);
  let trainHtml='';
  let trainHead='02 · Bài giảng đào tạo';
  if(td){
   trainHead='02 · Bài giảng đào tạo — Tài liệu riêng của quy trình này';
-  trainHtml=`<div class="detailsection" style="margin-top:0"><p><b>${esc(td.code)} · ${esc(td.title)}</b> — ${td.slides.length} slide · Đối tượng: ${esc(td.audience)} · Thời lượng: ${esc(td.duration)} · Hình thức: ${esc(td.format)} · Ôn tập: ${esc(td.refresher)}</p><div class="btnrow"><button class="btn primary" data-deck="tdoc:${esc(td.id)}">Mở bài giảng →</button>${td.pptx?`<button class="btn" data-ppt="${esc(td.pptx)}" data-ppt-title="${esc(td.title)}" data-ppt-slides="${td.pptxSlides||''}">Xem PowerPoint ↗</button><a class="btn" href="${esc(td.pptx)}" download>Tải PowerPoint ↓ (${fmtBytes(td.pptxBytes)})</a>`:''}</div><p class="caption">Nội dung bám đúng quy trình này; xem toàn văn ở mục Trình đọc bên dưới.</p></div>`;
+  trainHtml=`<div class="detailsection" style="margin-top:0"><p style="margin:0"><b>${esc(td.code)} · ${esc(td.title)}</b></p><div class="train-meta"><span class="tag blue">${td.slides.length} slide</span><span class="tag">Đối tượng: ${esc(td.audience)}</span><span class="tag">Thời lượng: ${esc(td.duration)}</span><span class="tag">Hình thức: ${esc(td.format)}</span><span class="tag">Ôn tập: ${esc(td.refresher)}</span></div><div class="btnrow"><button class="btn primary" data-deck="tdoc:${esc(td.id)}">Mở bài giảng →</button>${td.pptx?`<button class="btn" data-ppt="${esc(td.pptx)}" data-ppt-title="${esc(td.title)}" data-ppt-slides="${td.pptxSlides||''}">Xem PowerPoint ↗</button><a class="btn" href="${esc(td.pptx)}" download>Tải PowerPoint ↓ (${fmtBytes(td.pptxBytes)})</a>`:''}</div><details class="dense-fold"><summary>Ghi chú bài giảng</summary><p>Nội dung bám đúng quy trình này; xem toàn văn ở mục Trình đọc bên dưới.</p></details></div>`;
  }else if(ds){
   let sl=ds.deck.slides[ds.slide];
-  trainHtml=`<div class="detailsection" style="margin-top:0"><p>Tài liệu này thuộc <b>${esc(ds.deck.module)} · ${esc(ds.deck.group)}</b> — bộ “${esc(ds.deck.title)}” (${ds.deck.slides.length} slide).</p><div class="detailsection"><h3>Slide của tài liệu này</h3><p><b>${esc(sl.title)}</b></p><p>${esc(sl.purpose||'')}</p></div><div class="btnrow"><button class="btn primary" data-deck="${esc(ds.deck.id)}" data-slide="${ds.slide}">Mở bài giảng →</button>${ds.deck.pptx?`<a class="btn" href="${esc(ds.deck.pptx)}" download>Tải file PowerPoint (.pptx) ↓ (${fmtBytes(ds.deck.pptxBytes)})</a>`:''}</div><p class="caption">File PowerPoint mở trực tiếp trong PowerPoint / LibreOffice; nội dung bám đúng bộ bài giảng trong site, kèm ảnh minh họa.</p></div>`;
+  trainHtml=`<div class="detailsection" style="margin-top:0"><div class="train-meta" style="margin-top:0"><span class="tag blue">${esc(ds.deck.module)} · ${esc(ds.deck.group)}</span><span class="tag">Bộ “${esc(ds.deck.title)}” · ${ds.deck.slides.length} slide</span></div><p style="margin:0"><b>Slide của tài liệu này: ${esc(sl.title)}</b></p>${sl.purpose?`<details class="dense-fold"><summary>Mục đích slide</summary><p>${esc(sl.purpose)}</p></details>`:''}<div class="btnrow" style="margin-top:12px"><button class="btn primary" data-deck="${esc(ds.deck.id)}" data-slide="${ds.slide}">Mở bài giảng →</button>${ds.deck.pptx?`<a class="btn" href="${esc(ds.deck.pptx)}" download>Tải file PowerPoint (.pptx) ↓ (${fmtBytes(ds.deck.pptxBytes)})</a>`:''}</div><details class="dense-fold"><summary>Ghi chú bài giảng</summary><p>File PowerPoint mở trực tiếp trong PowerPoint / LibreOffice; nội dung bám đúng bộ bài giảng trong site, kèm ảnh minh họa.</p></details></div>`;
  }else{
   trainHtml=`<div class="detailsection" style="margin-top:0"><p class="caption">—</p></div>`;
  }
 
  return header('Thư viện quy trình thi công',x.title,x.group+' · '+libCode(x.id)+' · '+x.docCode+' · '+x.pages+' trang gốc',`<button class="btn" data-action="nsrp-back">← Quay lại danh mục</button>`)+
  `<div id="nsrp-detail"><section class="module-panel"><div class="detailsection" style="margin-top:0"><div class="softcard metagrid"><div><span>Mã hiển thị</span><b>${esc(libCode(x.id))}</b></div><div><span>Mã gốc</span><b>${esc(x.docCode)}</b></div><div><span>Nhóm</span><b>${esc(x.group)}</b></div><div><span>Trang gốc</span><b>${x.pages}</b></div><div><span>Trạng thái</span><b>${esc(L.status)}</b></div><div><span>Người soạn</span><b>${esc(L.author)} · ${esc(L.updated)}</b></div></div>${x.note?`<p class="caption" style="margin-top:10px">${esc(x.note)}</p>`:''}</div>${x.docx?`<div class="btnrow" style="margin-top:10px"><a class="btn small" href="${esc(x.docx)}" download>Tải file Word ↓</a></div>`:''}</section>`+
- `<section class="module-panel${secOpen('mod-nsrp-forms')?'':' sec-collapsed'}" id="mod-nsrp-forms"><div class="sectionrow sec-head"><h3>01 · Biểu mẫu</h3><button class="btn small" data-action="section-toggle" data-section="mod-nsrp-forms" aria-expanded="${secOpen('mod-nsrp-forms')}">${secOpen('mod-nsrp-forms')?'Thu gọn −':'Mở +'}</button></div><div class="detailsection" style="margin-top:0"><h4>Biểu mẫu trong tài liệu nguồn</h4>${formsHtml}<div class="btnrow" style="margin-top:10px"><button class="btn small" data-action="nsrp-reader" data-anchor="${esc(formsAnchor)}">Mở panel biểu mẫu trong trình đọc →</button></div><h4 style="margin-top:16px">Biểu mẫu riêng tách từ tài liệu (Word)</h4>${nsrpStandaloneFormsHtml(x)}<h4 style="margin-top:16px">Mẫu Ban QLDA liên quan</h4>${pmuForms.length?`<ul class="bullets">${pmuForms.map(f=>`<li><b>${esc(f.code)}</b> · ${esc(f.title)} <span class="caption">${esc(f.group)}</span></li>`).join('')}</ul>`:'<p class="caption">—</p>'}<div class="btnrow" style="margin-top:10px"><a class="btn" href="https://raw.githubusercontent.com/kenclark1209-tradewars/hse-pmu-lng-site/main/docs/assets/HSSE-PMU-Toolkit.zip" download>Tải trọn bộ mẫu Ban QLDA (Word + Excel, 1,75 MB) ↓</a></div><p class="caption">49 mẫu Word + 1 file Excel (HSSE-PMU-Registers.xlsx). Mẫu Ban QLDA tự soạn, dùng kèm chứ không thay biểu mẫu gốc trong tài liệu.</p></div></section>`+
+ `<section class="module-panel${secOpen('mod-nsrp-forms')?'':' sec-collapsed'}" id="mod-nsrp-forms"><div class="sectionrow sec-head"><h3>01 · Biểu mẫu${((DATA.nsrpStandaloneForms||{})[x.id]||[]).length?` <span class="tag blue">${((DATA.nsrpStandaloneForms||{})[x.id]||[]).length} mẫu</span>`:''}</h3><button class="btn small" data-action="section-toggle" data-section="mod-nsrp-forms" aria-expanded="${secOpen('mod-nsrp-forms')}">${secOpen('mod-nsrp-forms')?'Thu gọn −':'Mở +'}</button></div><div class="detailsection" style="margin-top:0">${nsrpFormsHtml(x,pmuForms)}</div></section>`+
  `<section class="module-panel${secOpen('mod-nsrp-training')?'':' sec-collapsed'}" id="mod-nsrp-training"><div class="sectionrow sec-head"><h3>${esc(trainHead)}</h3><button class="btn small" data-action="section-toggle" data-section="mod-nsrp-training" aria-expanded="${secOpen('mod-nsrp-training')}">${secOpen('mod-nsrp-training')?'Thu gọn −':'Mở +'}</button></div>${trainHtml}</section>`+
- `<section class="module-panel${secOpen('mod-nsrp-reader')?'':' sec-collapsed'}" id="mod-nsrp-reader"><div class="sectionrow sec-head"><h3>03 · Nội dung toàn văn</h3><button class="btn small" data-action="section-toggle" data-section="mod-nsrp-reader" aria-expanded="${secOpen('mod-nsrp-reader')}">${secOpen('mod-nsrp-reader')?'Thu gọn −':'Mở +'}</button></div><div class="proc-inline"><div class="proc-inline-head"><div><p>Đọc cuộn ngay trong trang, không cần rời site. Trình đọc nhúng file HTML chuyển từ tài liệu Word, neo #bieu-mau để nhảy tới phụ lục biểu mẫu, neo #luu-do để nhảy tới lưu đồ.</p></div><div class="proc-inline-tools">${sib.length>1?`<label class="proc-version">Phiên bản đang mở<select id="nsrpVersionSelect" aria-label="Chọn phiên bản tài liệu">${sib.map(y=>`<option value="${esc(y.id)}" ${y.id===x.id?'selected':''}>${esc(y.title)}</option>`).join('')}</select></label>`:''}<a class="proc-detach" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Mở riêng ↗</a></div></div><div class="btnrow" style="margin-bottom:10px"><button class="btn small ${!anchor?'primary':''}" data-action="nsrp-reader" data-anchor="">Xem toàn văn</button><button class="btn small ${anchor===formsAnchor?'primary':''}" data-action="nsrp-reader" data-anchor="${esc(formsAnchor)}">Xem biểu mẫu trong trình đọc</button></div><iframe class="proc-frame" src="${esc(nsrpReaderUrl(x,anchor))}" referrerpolicy="no-referrer" title="Nội dung tiếng Việt · ${esc(x.title)}"></iframe><p class="proc-fallback">Không thấy nội dung? <a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Mở tài liệu trong thẻ riêng</a>.</p></div></section>`+
+ `<section class="module-panel${secOpen('mod-nsrp-reader')?'':' sec-collapsed'}" id="mod-nsrp-reader"><div class="sectionrow sec-head"><h3>03 · Nội dung toàn văn</h3><button class="btn small" data-action="section-toggle" data-section="mod-nsrp-reader" aria-expanded="${secOpen('mod-nsrp-reader')}">${secOpen('mod-nsrp-reader')?'Thu gọn −':'Mở +'}</button></div><div class="proc-inline"><div class="proc-inline-head"><div>${anchor?`<span class="tag blue">Đang mở tại phụ lục</span> <button class="btn small" data-action="nsrp-reader" data-anchor="">Xem toàn văn</button>`:''}<details class="dense-fold" style="margin-top:0"><summary>Hướng dẫn trình đọc</summary><p>Đọc cuộn ngay trong trang, không cần rời site. Trình đọc nhúng file HTML chuyển từ tài liệu Word, neo #bieu-mau để nhảy tới phụ lục biểu mẫu, neo #luu-do để nhảy tới lưu đồ. Xem biểu mẫu tại mục 01 · Biểu mẫu ở trên.</p></details></div><div class="proc-inline-tools">${sib.length>1?`<label class="proc-version">Phiên bản đang mở<select id="nsrpVersionSelect" aria-label="Chọn phiên bản tài liệu">${sib.map(y=>`<option value="${esc(y.id)}" ${y.id===x.id?'selected':''}>${esc(y.title)}</option>`).join('')}</select></label>`:''}<a class="proc-detach" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Mở riêng ↗</a></div></div><iframe class="proc-frame" src="${esc(nsrpReaderUrl(x,anchor))}" referrerpolicy="no-referrer" title="Nội dung tiếng Việt · ${esc(x.title)}"></iframe><p class="proc-fallback">Không thấy nội dung? <a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Mở tài liệu trong thẻ riêng</a>.</p></div></section>`+
  `<section class="module-panel${secOpen('mod-nsrp-flow')?'':' sec-collapsed'}" id="mod-nsrp-flow"><div class="sectionrow sec-head"><h3>04 · Lưu đồ</h3><button class="btn small" data-action="section-toggle" data-section="mod-nsrp-flow" aria-expanded="${secOpen('mod-nsrp-flow')}">${secOpen('mod-nsrp-flow')?'Thu gọn −':'Mở +'}</button></div><div class="detailsection" style="margin-top:0">${flowHtml}</div></section>`+
  `<section class="module-panel${secOpen('mod-nsrp-links')?'':' sec-collapsed'}" id="mod-nsrp-links"><div class="sectionrow sec-head"><h3>05 · Liên kết</h3><button class="btn small" data-action="section-toggle" data-section="mod-nsrp-links" aria-expanded="${secOpen('mod-nsrp-links')}">${secOpen('mod-nsrp-links')?'Thu gọn −':'Mở +'}</button></div><div class="detailsection" style="margin-top:0">${linksHtml}</div></section></div>`+deckOverlayHtml()+pptOverlayHtml();
 }
@@ -1777,7 +1872,7 @@ function nsrplibrary(){
  let detail=ui.nsrpDetail?nsrpItem(ui.nsrpDetail):null;
  if(detail)return nsrpDetailView(detail);
  if(ui.nsrpDetail)ui.nsrpDetail='';
- let filtered=L.items.filter(x=>(ui.nsrpGroup==='all'||x.group===ui.nsrpGroup)&&(!ui.nsrpQuery||(x.title+' '+x.id+' '+libCode(x.id)+' '+x.code+' '+x.docCode+' '+x.group).toLocaleLowerCase('vi').includes(ui.nsrpQuery.toLocaleLowerCase('vi'))));return header('Thư viện tham chiếu','Thư viện quy trình thi công — 59 tài liệu LNG','Quy trình an toàn thi công, sức khỏe, môi trường và xã hội do Nguyễn Bá Thắng soạn thảo riêng cho Dự án LNG Nghi Sơn. Mục riêng, tách khỏi 35 quy trình BQLDA. Bấm “Xem” ở mỗi tài liệu để đọc toàn văn, biểu mẫu và lưu đồ ngay trong site.')+`<section class="module-panel" id="mod-nsrp-intro"><div class="callout"><strong>Trạng thái: ${esc(L.status)} · Người soạn: ${esc(L.author)} · ${esc(L.updated)}</strong><p>${esc(L.intro)}</p></div><div class="detailsection"><h3>Ghi chú áp dụng</h3><ul class="bullets">${L.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></section><section class="module-panel" id="mod-nsrp-index"><div class="sectionrow"><h3>Danh mục tài liệu</h3><span class="caption">${filtered.length}/${L.items.length} tài liệu · ${L.items.reduce((n,x)=>n+x.pages,0)} trang gốc</span></div><div class="filterarea"><input class="field small" id="nsrpSearch" type="search" placeholder="Tìm tên, mã tài liệu..." value="${esc(ui.nsrpQuery)}" aria-label="Tìm quy trình thi công"><select id="nsrpGroup" class="field small" aria-label="Lọc nhóm">${['all',...groups].map(g=>`<option value="${esc(g)}" ${ui.nsrpGroup===g?'selected':''}>${g==='all'?'Tất cả 6 nhóm':esc(g)}</option>`).join('')}</select><span class="tag">${filtered.length} kết quả</span></div>${groups.filter(g=>ui.nsrpGroup==='all'||ui.nsrpGroup===g).map(g=>{let rows=filtered.filter(x=>x.group===g);if(!rows.length)return '';return `<h3 style="margin-top:18px">${esc(g)} · ${rows.length} tài liệu</h3><div class="tablewrap"><table class="datatable"><thead><tr><th>Mã QT</th><th>Tên tiếng Việt</th><th>Mã gốc</th><th>Trang</th><th>Toàn văn</th><th>Quy trình BQLDA liên quan</th><th>Chi tiết</th></tr></thead><tbody>${rows.map(x=>`<tr><td class="mono">${esc(libCode(x.id))}</td><td>${esc(x.title)}${x.note?`<br><span class="caption">${esc(x.note)}</span>`:''}</td><td class="mono">${esc(x.docCode)}</td><td>${x.pages}</td><td><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Đọc HTML ↗</a></td><td>${(x.relatedTasks||[]).map(t=>`<button class="btn small" data-task="${esc(t)}">${esc(t)}</button>`).join(' ')||'<span class="caption">—</span>'}</td><td><button class="btn small" data-nsrpdetail="${esc(x.id)}">Xem →</button>${nsrpDeckTag(x)}</td></tr>`).join('')}</tbody></table></div>`}).join('')||'<div class="empty">Không có tài liệu phù hợp. Đổi bộ lọc hoặc từ khóa.</div>'}</section>${nsrpFormsIndexHtml()}<div class="callout" style="margin-top:18px"><strong>Quay lại quy trình BQLDA:</strong> 35 quy trình của chủ đầu tư giữ nguyên tại mục riêng — <button class="btn small" data-view="playbooks">Mở Quy trình BQLDA (35) →</button></div>`}
+ let filtered=L.items.filter(x=>(ui.nsrpGroup==='all'||x.group===ui.nsrpGroup)&&(!ui.nsrpQuery||(x.title+' '+x.id+' '+libCode(x.id)+' '+x.code+' '+x.docCode+' '+x.group).toLocaleLowerCase('vi').includes(ui.nsrpQuery.toLocaleLowerCase('vi'))));return header('Thư viện tham chiếu','Thư viện quy trình thi công — 59 tài liệu LNG','Quy trình an toàn thi công, sức khỏe, môi trường và xã hội do Nguyễn Bá Thắng soạn thảo riêng cho Dự án LNG Nghi Sơn. Mục riêng, tách khỏi 35 quy trình BQLDA. Bấm “Xem” ở mỗi tài liệu để đọc toàn văn, biểu mẫu và lưu đồ ngay trong site.')+`<section class="module-panel" id="mod-nsrp-intro"><details class="dense-fold" style="margin-top:0"><summary>Giới thiệu &amp; ghi chú áp dụng · Trạng thái: ${esc(L.status)} · Người soạn: ${esc(L.author)} · ${esc(L.updated)}</summary><p>${esc(L.intro)}</p><ul class="bullets">${L.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details></section><section class="module-panel" id="mod-nsrp-index"><div class="sectionrow"><h3>Danh mục tài liệu</h3><span class="caption">${filtered.length}/${L.items.length} tài liệu · ${L.items.reduce((n,x)=>n+x.pages,0)} trang gốc</span></div><div class="filterarea"><input class="field small" id="nsrpSearch" type="search" placeholder="Tìm tên, mã tài liệu..." value="${esc(ui.nsrpQuery)}" aria-label="Tìm quy trình thi công"><select id="nsrpGroup" class="field small" aria-label="Lọc nhóm">${['all',...groups].map(g=>`<option value="${esc(g)}" ${ui.nsrpGroup===g?'selected':''}>${g==='all'?'Tất cả 6 nhóm':esc(g)}</option>`).join('')}</select><span class="tag">${filtered.length} kết quả</span></div>${groups.filter(g=>ui.nsrpGroup==='all'||ui.nsrpGroup===g).map(g=>{let rows=filtered.filter(x=>x.group===g);if(!rows.length)return '';return `<h3 style="margin-top:18px">${esc(g)} · ${rows.length} tài liệu</h3><div class="tablewrap"><table class="datatable lib-table"><thead><tr><th>Mã QT</th><th>Tên tiếng Việt</th><th>Mã gốc</th><th>Trang</th><th>Chi tiết</th></tr></thead><tbody>${rows.map(x=>`<tr><td class="mono">${esc(libCode(x.id))}</td><td><b>${esc(x.title)}</b>${x.note?`<span class="caption lib-note" title="${esc(x.note)}">${esc(x.note)}</span>`:''}${(x.relatedTasks||[]).length?`<span class="lib-rel">${(x.relatedTasks||[]).map(t=>`<button class="btn small" data-task="${esc(t)}" title="Quy trình BQLDA liên quan">${esc(t)}</button>`).join('')}</span>`:''}</td><td class="mono">${esc(x.docCode)}</td><td>${x.pages}</td><td><div class="btnrow lib-actions"><button class="btn small primary" data-nsrpdetail="${esc(x.id)}">Xem →</button><a class="btn small" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Đọc HTML ↗</a>${nsrpDeckTag(x)}</div></td></tr>`).join('')}</tbody></table></div>`}).join('')||'<div class="empty">Không có tài liệu phù hợp. Đổi bộ lọc hoặc từ khóa.</div>'}</section>${nsrpFormsIndexHtml()}<div class="callout" style="margin-top:18px"><strong>Quay lại quy trình BQLDA:</strong> 35 quy trình của chủ đầu tư giữ nguyên tại mục riêng — <button class="btn small" data-view="playbooks">Mở Quy trình BQLDA (35) →</button></div>`}
 /* V5.11: cây ngang tĩnh tái dùng component mindmap (.mm-node) cho Sơ đồ B. V5.11.1: Sơ đồ A dùng cây tương tác mmNodeFor (key 'a-'); Sơ đồ B vẫn tĩnh. */
 function mmStaticNode(n){
  let kids=(n.children||[]).map(mmStaticNode).join('');
@@ -2376,8 +2471,8 @@ function trainingDocSlideImages(doc,s){
 }
 function trainingDocCard(doc){
  const modColor={'M1':'#60A5FA','M2':'#22D3EE','M3':'#FF5C5C','M4':'#FFB020','M5':'#34D399','M6':'#A78BFA','IND':'#A78BFA'}[doc.module]||'#A78BFA';
- const more=[doc.format?`<p><b>Hình thức:</b> ${esc(doc.format)}</p>`:'',doc.assessment?`<p><b>Kiểm tra:</b> ${esc(doc.assessment)}</p>`:'',doc.refresher?`<p><b>Ôn tập:</b> ${esc(doc.refresher)}</p>`:''].filter(Boolean).join('');
- return `<article class="card deck-card" style="--gc:${modColor}"><div class="tagline"><span class="deck-ic">${uiIcon('gradcap',19)}</span><span class="tag blue">${esc(doc.code)}</span><span class="tag">${esc(doc.module)} · ${esc(doc.group)}</span></div><h3>${esc(doc.title)}</h3><p><b>${doc.slides.length} slide · Đối tượng: ${esc(doc.audience)} · Thời lượng: ${esc(doc.duration)}</b></p>${more?`<details class="deck-more"><summary>Xem thêm ⌄</summary>${more}</details>`:''}<div class="btnrow"><button class="btn primary" data-deck="tdoc:${esc(doc.id)}">Mở bài giảng →</button>${doc.pptx?`<button class="btn" data-ppt="${esc(doc.pptx)}" data-ppt-title="${esc(doc.title)}" data-ppt-slides="${doc.pptxSlides||''}">Xem PowerPoint ↗</button><a class="btn" href="${esc(doc.pptx)}" download>Tải PowerPoint ↓ (${fmtBytes(doc.pptxBytes)})</a>`:''}</div></article>`;
+ const more=[doc.audience?`<p><b>Đối tượng:</b> ${esc(doc.audience)}</p>`:'',doc.format?`<p><b>Hình thức:</b> ${esc(doc.format)}</p>`:'',doc.assessment?`<p><b>Kiểm tra:</b> ${esc(doc.assessment)}</p>`:'',doc.refresher?`<p><b>Ôn tập:</b> ${esc(doc.refresher)}</p>`:''].filter(Boolean).join('');
+ return `<article class="card deck-card" style="--gc:${modColor}"><div class="tagline"><span class="deck-ic">${uiIcon('gradcap',19)}</span><span class="tag blue">${esc(doc.code)}</span><span class="tag">${esc(doc.module)} · ${esc(doc.group)}</span></div><h3>${esc(doc.title)}</h3><div class="train-meta"><span class="tag blue">${doc.slides.length} slide</span><span class="tag">${esc(doc.duration)}</span></div>${more?`<details class="deck-more"><summary>Xem thêm ⌄</summary>${more}</details>`:''}<div class="btnrow"><button class="btn primary" data-deck="tdoc:${esc(doc.id)}">Mở bài giảng →</button>${doc.pptx?`<button class="btn" data-ppt="${esc(doc.pptx)}" data-ppt-title="${esc(doc.title)}" data-ppt-slides="${doc.pptxSlides||''}">Xem PowerPoint ↗</button><a class="btn" href="${esc(doc.pptx)}" download>Tải PowerPoint ↓ (${fmtBytes(doc.pptxBytes)})</a>`:''}</div></article>`;
 }
 function v6Norm(t){return String(t||'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
 function v6Match(q,text){q=v6Norm(q).trim();return !q||v6Norm(text).includes(q)}
@@ -2696,6 +2791,15 @@ function v61Restore(){try{if(typeof location!=='undefined'&&location.hash&&locat
 function v61FocusToggle(){let bar=document.getElementById('v61FocusBar');const on=document.body.classList.toggle('focus-reading');document.querySelectorAll('[data-action="v61-focus"]').forEach(b=>b.setAttribute('aria-pressed',String(on)));if(!on){if(bar){bar.hidden=true;bar.innerHTML=''}return}if(!bar){bar=document.createElement('div');bar.id='v61FocusBar';const app=document.getElementById('app');if(app&&app.parentNode)app.parentNode.insertBefore(bar,app)}const heads=[...document.querySelectorAll('#app h1,#app h2,#app h3')].filter(h=>h.textContent.trim()).slice(0,40);heads.forEach((h,i)=>{if(!h.id)h.id='v61-toc-'+i});const curFont=parseInt(document.documentElement.style.getPropertyValue('--v61-focus-font'))||17;document.documentElement.style.setProperty('--v61-focus-font',curFont+'px');bar.hidden=false;bar.innerHTML='<div class="v61-focusbar" role="region" aria-label="Đọc tập trung"><b>Đọc tập trung</b><input id="v61Find" class="field" placeholder="Tìm trong tài liệu…" aria-label="Tìm trong tài liệu"><button type="button" class="btn small" data-action="v61-find">Tìm trong tài liệu</button><span>Cỡ chữ <button type="button" class="btn small" data-action="v61-font" data-dir="-1" aria-label="Giảm cỡ chữ">A−</button> <b id="v61FontSize">'+curFont+'px</b> <button type="button" class="btn small" data-action="v61-font" data-dir="1" aria-label="Tăng cỡ chữ">A+</button></span><button type="button" class="btn small" data-action="v61-focus">Thoát đọc tập trung</button><nav class="v61-toc" aria-label="Mục lục"><span class="v61-toc-label">Mục lục</span>'+(heads.length?heads.map(h=>'<button type="button" class="btn small" data-action="v61-toc" data-target="'+h.id+'">'+esc((h.innerText||h.textContent).trim().replace(/\s+/g,' ').slice(0,70))+'</button>').join(''):'<span class="muted small">Trang này không có tiêu đề mục.</span>')+'</nav><span id="v61FindOut" class="muted small" role="status"></span></div>';bar.scrollIntoView({behavior:'smooth',block:'start'})} function v6Track(){try{let r=v6Get('recent',[]).filter(x=>x!==ui.view);r.unshift(ui.view);v6Set('recent',r.slice(0,8));v6Set('lastView',ui.view);const key=v61DetailKey();let items=v61Get('recentItems',[]).filter(x=>x.key!==key);items.unshift({key,label:v61DetailLabel(),view:ui.view,detail:ui.nsrpDetail||ui.selected||ui.template||ui.riskId||'',tab:ui.v6tab||''});v61Set('recentItems',items.slice(0,10));v61Persist()}catch(e){}}
 function render(){updateViewMode();try{document.body?.classList?.toggle('deck-open',!!ui.deck)}catch{}try{document.body?.classList?.toggle('mobile-nav-open',!!ui.mobileMenu)}catch{}navrender();let app=$('#app');if(!app)return;const selectors=['.tasklist','.owner-scroll','.scroll-catalog','.template-catalog'];const offsets=lastRenderedView===ui.view?selectors.map(s=>app.querySelector?.(s)?.scrollTop||0):[];let fn={dashboard,ownerstart,ownerplan,ownerlegal,criticalrisk,playbooks,nsrplibrary,orgchart,training,gates,raci,legal,templates,scenarios,glossary,ccc}[ui.view]||dashboard;let html=fn();if(ui.view==='dashboard'){const cut=html.indexOf('<section class="dashboard-section lifecycle');html=cut>0?html.slice(0,cut)+v6Home()+html.slice(cut):html+v6Home()}html=v61DetailBar()+html;if(ui.hashNotice)html='<div class="v6-notice" role="alert"><span>'+esc(ui.hashNotice)+'</span><button class="btn small" data-action="v6-dismiss-notice">Đóng</button></div>'+html;if(V6_TABS[v6TabKey()])html=v6TabBar()+html;app.innerHTML=html+wfDrawerHtml()+formViewerHtml();try{app.dataset.v6view=ui.view;app.dataset.v6tab=ui.v6tab||'';app.dataset.v6detail=(ui.view==='nsrplibrary'&&ui.nsrpDetail)?'1':'0';document.body?.classList?.toggle('ccc-mode',ui.view==='ccc')}catch(e){}v6Track();offsets.forEach((v,i)=>{let list=app.querySelector?.(selectors[i]);if(list)list.scrollTop=v});lastRenderedView=ui.view;try{fitMindmap()}catch(e){}try{org2ApplyView();org2Bind()}catch(e){}try{wfApplyView();wfBind()}catch(e){}}
 function revealDetail(selector){const el=$('#app')?.querySelector?.(selector);if(!el)return;const rect=el.getBoundingClientRect?.();if(window.matchMedia?.('(max-width:760px)')?.matches||(rect&&rect.top<75))el.scrollIntoView({behavior:'auto',block:'start'})}
+/* QA fix 14/12: mọi nút "xem trong trình đọc" phải chuyển tab Toàn văn,
+   mở mục trình đọc rồi cuộn tới đúng section (id mod-nsrp-reader) với neo
+   phụ lục của mẫu; trước đây chỉ đặt neo + cuộn tới #nsrp-reader không tồn tại. */
+function openNsrpReader(anchor){ui.nsrpAnchor=anchor||'';ui.v6tab='full';if(ui.sections)ui.sections['mod-nsrp-reader']=true;render();
+ let doScroll=beh=>{try{let n=$('#mod-nsrp-reader');if(n&&n.getBoundingClientRect){let off=(typeof window!=='undefined'&&window.innerWidth<=760)?160:128;window.scrollTo({top:Math.max(0,n.getBoundingClientRect().top+(window.scrollY||0)-off),behavior:beh})}}catch(e){}};
+ setTimeout(()=>doScroll('smooth'),60);
+ /* Iframe tải xong neo phụ lục sẽ tự cuộn trang cha tới iframe, che tiêu đề
+    mục — cuộn lại đúng vị trí sau khi iframe load. */
+ try{let ifr=$('#mod-nsrp-reader')?.querySelector?.('iframe.proc-frame');if(ifr&&ifr.addEventListener)ifr.addEventListener('load',()=>setTimeout(()=>doScroll('instant'),50),{once:true})}catch(e){}}
 function v6HashFor(view){return view==='nsrplibrary'&&ui.nsrpDetail&&nsrpItem(ui.nsrpDetail)?'#/nsrplibrary/'+encodeURIComponent(ui.nsrpDetail):'#/'+view}
 function goto(view,keepNotice){closeGlobalSearch();ui.v6tab='';if(!keepNotice)ui.hashNotice='';try{if(typeof location!=='undefined'&&location.hash!==v6HashFor(view))location.hash=v6HashFor(view)}catch(e){}ui.roleDetail=null;ui.ppt=null;if(view!=='training'){ui.deck='';ui.slide=0;ui.deckQuiz={}}ui.view=view;render();window.scrollTo({top:0,behavior:'instant'})}
 function v6ApplyHash(initial){
@@ -2756,10 +2860,12 @@ let action=el.dataset.action;
  if(action==='wf-zoom-in'||action==='wf-zoom-out'){let vp=document.querySelector('.wf-viewport');wfZoomAt(action==='wf-zoom-in'?1.25:0.8,vp?vp.clientWidth/2:0,vp?vp.clientHeight/2:0);return}
  if(action==='wf-zoom-fit'){let v=wfView();v.mode='fit';wfApplyView();return}
  if(action==='wf-zoom-100'){let v=wfView();let vp=document.querySelector('.wf-viewport');let cw=vp?Number(vp.dataset.chartW):660;v.mode='manual';v.scale=1;v.x=vp?(vp.clientWidth-cw)/2:0;v.y=10;wfApplyView();return}
+ if(action==='form-select'){ui.formSel={doc:el.dataset.doc,formId:el.dataset.form};let _f=((DATA.nsrpStandaloneForms||{})[el.dataset.doc]||[]).find(x=>x.formId===el.dataset.form);formHtmlKickFor(_f);render();if(typeof window!=='undefined'&&window.innerWidth<=980){let fxScroll=()=>{try{document.querySelector('.fx-preview')?.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}};setTimeout(fxScroll,60);setTimeout(()=>{try{let p=document.querySelector('.fx-preview');let off=window.innerWidth<=760?160:128;if(p&&p.getBoundingClientRect().top>off+60)fxScroll()}catch(e){}},550)}return}
+ if(action==='form-download-all'){let _list=(DATA.nsrpStandaloneForms||{})[el.dataset.doc]||[];_list.forEach((f,i)=>setTimeout(()=>{try{let a=document.createElement('a');a.href=f.file;a.download='';document.body.appendChild(a);a.click();a.remove()}catch(e){}},i*450));return}
  if(action==='form-view'){ui.formView={doc:el.dataset.doc,formId:el.dataset.form};formHtmlKick();render();return}
  if(action==='form-close'){if(el.classList&&el.classList.contains('wf-modal-wrap')&&e.target!==el)return;ui.formView=null;ui.formHtml=null;render();return}
  if(action==='form-prev'||action==='form-next'){if(ui.formView){let list=(DATA.nsrpStandaloneForms||{})[ui.formView.doc]||[];let i=list.findIndex(f=>f.formId===ui.formView.formId);let n=i+(action==='form-next'?1:-1);if(list[n]){ui.formView={doc:ui.formView.doc,formId:list[n].formId};formHtmlKick();render()}}return}
- if(action==='form-reader'){ui.formView=null;ui.nsrpDetail=el.dataset.doc;ui.nsrpAnchor=el.dataset.anchor||'';ui.v6tab='full';if(ui.sections)ui.sections['mod-nsrp-reader']=true;goto('nsrplibrary');render();setTimeout(()=>{try{$('#nsrp-reader')?.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},60);return}
+ if(action==='form-reader'){ui.formView=null;ui.nsrpDetail=el.dataset.doc;goto('nsrplibrary');openNsrpReader(el.dataset.anchor||'');return}
  if(ui.org2SuppressClick){ui.org2SuppressClick=false;if(el.dataset.orgNode||el.dataset.orgEpc)return}
  if(el.dataset.orgNode&&!action){let plan=ui.orgPlan==='p2'?'p2':'p1';ui.org2Sel=(ui.org2Sel&&ui.org2Sel.plan===plan&&ui.org2Sel.code===el.dataset.orgNode)?null:{plan:plan,code:el.dataset.orgNode};ui.org2View={mode:'fit',scale:1,x:0,y:0};render();return}
  if(el.dataset.nodeDetail&&!action){ui.roleDetail=el.dataset.nodeDetail;render();return}
@@ -2775,7 +2881,7 @@ if(action==='case-hide'){ui.revealCase='';render();return}
 if(action?.startsWith('raci-')){let k=action.slice(5);if(['all','owner','hse','legal','design','epc'].includes(k)){ui.raciFocus=k;render()}return}
 if(action?.startsWith('source-kind-')){let k=action.slice(12);let kinds=[...new Set(DATA.sources.map(s=>s.kind))];ui.sourceKind=k==='all'?'all':kinds[Number(k)]||'all';ui.sourceDomain='all';ui.sourceQuery='';render();return}
 if(action?.startsWith('glossary-letter-')){let l=action.slice(16);ui.glossaryLetter=l==='all'?'all':l;render();return}
-if(action==='nsrp-reader'){ui.nsrpAnchor=el.dataset.anchor||'';render();$('#nsrp-reader')?.scrollIntoView({behavior:'smooth',block:'start'});return}
+if(action==='nsrp-reader'){openNsrpReader(el.dataset.anchor||'');return}
 if(action==='nsrp-back'){ui.nsrpDetail='';ui.nsrpAnchor='';ui.wfSel=null;ui.formView=null;goto('nsrplibrary');return}
 if(action==='orgmind-toggle'){let k=el.dataset.node;if(k){let st=ui.orgMindmap||(ui.orgMindmap={});st[k]=!st[k];render()}return}
 if(action==='v6-dismiss-notice'){ui.hashNotice='';render();return}
@@ -2827,7 +2933,7 @@ document.addEventListener('click',handleClick);
 let mmResizeT=null;if(typeof window!=='undefined'&&typeof window.addEventListener==='function')window.addEventListener('resize',()=>{clearTimeout(mmResizeT);mmResizeT=setTimeout(()=>{try{fitMindmap()}catch(e){}try{org2ApplyView()}catch(e){}try{let c=wfCompact();if(ui.wfCompactLast!==undefined&&ui.wfCompactLast!==c&&document.querySelector('.wf-viewport')){ui.wfCompactLast=c;render()}else{ui.wfCompactLast=c;wfApplyView()}}catch(e){}},120)});
 document.addEventListener('change',e=>{let id=e.target.id;if(id==='visualRaciWork'){const i=Number(e.target.value);if(Number.isInteger(i)&&DATA.raci[i]){ui.raciWork=i;render();$('#visualRaciWork')?.focus()}return}if(id==='nsrpVersionSelect'){ui.nsrpDetail=e.target.value;ui.nsrpAnchor='';goto('nsrplibrary');return}
 let filters={riskPhase:'riskPhase',riskGroup:'riskGroup',riskSystem:'riskSystem',taskPhase:'phase',taskArea:'area',sourceDomain:'sourceDomain',casePhase:'casePhase',caseDifficulty:'caseDifficulty',caseUntried:'caseUntried',nsrpGroup:'nsrpGroup',nsrpFormDoc:'nsrpFormDoc'};if(filters[id]){ui[filters[id]]=e.target.value;if(id==='riskSystem'&&ui.riskSystem!=='all'){ui.riskPhase='P5';ui.riskGroup='all'}if(id==='riskPhase'&&ui.riskPhase!=='P5')ui.riskSystem='all';if(id==='riskGroup')ui.riskSystem='all';render()}});
-document.addEventListener('input',e=>{let id=e.target.id;if(id==='globalSearchInput'){ui.globalQuery=e.target.value;renderGlobalResults();return}let keys={riskSearch:'riskQuery',taskSearch:'query',sourceSearch:'sourceQuery',glossarySearch:'glossaryQuery',caseSearch:'caseQuery',nsrpSearch:'nsrpQuery',nsrpFormSearch:'nsrpFormQuery',trDocSearch:'trDocQuery',trCommonSearch:'trCommonQuery',trDeckSearch:'trDeckQuery',trMatrixSearch:'trMatrixQuery'};if(keys[id]){ui[keys[id]]=e.target.value;let position=e.target.selectionStart;render();let x=$('#'+id);if(x){x.focus();try{x.setSelectionRange(position,position)}catch{}}}});
+document.addEventListener('input',e=>{let id=e.target.id;if(id==='globalSearchInput'){ui.globalQuery=e.target.value;renderGlobalResults();return}let keys={riskSearch:'riskQuery',taskSearch:'query',sourceSearch:'sourceQuery',glossarySearch:'glossaryQuery',caseSearch:'caseQuery',nsrpSearch:'nsrpQuery',nsrpFormSearch:'nsrpFormQuery',formSelSearch:'formQuery',trDocSearch:'trDocQuery',trCommonSearch:'trCommonQuery',trDeckSearch:'trDeckQuery',trMatrixSearch:'trMatrixQuery'};if(keys[id]){ui[keys[id]]=e.target.value;let position=e.target.selectionStart;render();let x=$('#'+id);if(x){x.focus();try{x.setSelectionRange(position,position)}catch{}}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(ui.formView||ui.wfSel)){e.preventDefault();ui.formView=null;ui.wfSel=null;render();return}if(e.key==='Escape'&&chatbotOpen){e.preventDefault();chatbotClose();return}else if(e.key==='Enter'&&e.target?.id==='chatbotInput'){e.preventDefault();chatbotSend();return}else if(e.key==='Escape'&&ui.searchOpen){e.preventDefault();closeGlobalSearch(true)}else if(e.key==='Escape'&&ui.mobileMenu){if(e&&e.preventDefault)e.preventDefault();ui.mobileMenu=false;render();return}else if((e.key==='Enter'||e.key===' ')&&e.target?.dataset?.orgNode){e.preventDefault();let plan=ui.orgPlan==='p2'?'p2':'p1';ui.org2Sel={plan:plan,code:e.target.dataset.orgNode};ui.org2View={mode:'fit',scale:1,x:0,y:0};render();return}else if(e.key==='Escape'&&ui.roleDetail){if(e&&e.preventDefault)e.preventDefault();ui.roleDetail=null;render();return}else if(e.key==='Escape'&&ui.ppt){if(e&&e.preventDefault)e.preventDefault();ui.ppt=null;render();return}else if(ui.deck){let d=deckById(ui.deck);if(!d)return;let tag=e.target?.tagName||'',inField=/^(INPUT|TEXTAREA|SELECT)$/.test(tag)||e.target?.isContentEditable;if(e.key==='Escape'){e.preventDefault();ui.deck='';ui.slide=0;ui.deckQuiz={};render()}else if((e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' ')&&!inField&&tag!=='BUTTON'){e.preventDefault();if(ui.slide<d.slides.length-1){ui.slide++;render()}}else if((e.key==='ArrowLeft'||e.key==='ArrowUp')&&!inField){e.preventDefault();if(ui.slide>0){ui.slide--;render()}}}else if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||'')&&!e.target?.isContentEditable){e.preventDefault();openGlobalSearch()}});
 try{ui.executive=localStorage.getItem('hse_view_mode')!=='work'}catch{}
 try{v61Restore()}catch(e){}try{v6ApplyHash(true)}catch(e){try{render()}catch(_){}}

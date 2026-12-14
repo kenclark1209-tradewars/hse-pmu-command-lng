@@ -261,7 +261,7 @@ assert(elements['#app'].innerHTML.includes('proc-frame'));
 // V5.11: bài giảng tích hợp vào trang chi tiết — biểu mẫu 01, bài giảng 02, trình đọc 03.
 assert(elements['#app'].innerHTML.indexOf('id="mod-nsrp-forms"')<elements['#app'].innerHTML.indexOf('id="mod-nsrp-training"'),'forms before training on detail page');
 assert(elements['#app'].innerHTML.indexOf('id="mod-nsrp-training"')<elements['#app'].innerHTML.indexOf('id="mod-nsrp-reader"'),'training before reader on detail page');
-assert(elements['#app'].innerHTML.includes('<h3>01 · Biểu mẫu</h3>'),'forms is section 01');
+assert(elements['#app'].innerHTML.includes('<h3>01 · Biểu mẫu'),'forms is section 01 (option C: count tag in head)');
 assert(elements['#app'].innerHTML.includes('<h3>02 · Bài giảng đào tạo'),'training is section 02');
 assert(elements['#app'].innerHTML.includes('<h3>03 · Nội dung toàn văn</h3>'),'reader is section 03');
 assert(elements['#app'].innerHTML.includes('assets/decks/')&&elements['#app'].innerHTML.includes('.pptx'),'detail training section links a deck pptx (per-procedure deck when trainingDocs embedded)');
@@ -270,7 +270,7 @@ assert(elements['#app'].innerHTML.includes('docs/procedures/S-000-1654-0100V_A_0
 assert(elements['#app'].innerHTML.includes('Mở tài liệu trong thẻ riêng'));
 assert(elements['#app'].innerHTML.includes('Tải file Word'));
 // v5.11 fix: nút "Tải file Word" ở mục "Biểu mẫu trong tài liệu nguồn" tải đúng file Word riêng của mẫu đó, không tải cả quy trình.
-assert((elements['#app'].innerHTML.match(/S-000-1654-0100-Form-01-mau-bieu-jsa\.docx/g)||[]).length===2,'source-form download links the standalone form file (also listed in the standalone section)');
+assert((elements['#app'].innerHTML.match(/S-000-1654-0100-Form-01-mau-bieu-jsa\.docx/g)||[]).length===1,'option C: one merged list, preview download links the standalone form file once');
 assert(elements['#app'].innerHTML.includes('không phải toàn bộ quy trình'),'source-forms intro says the download is the form file only');
 assert(!elements['#app'].innerHTML.includes('tải đúng file .docx gốc của tài liệu này'),'old full-document download wording is gone');
 assert(elements['#app'].innerHTML.includes('assets/documents/S-000-1654-0100V_A_0010.docx'));
@@ -285,7 +285,7 @@ assert(elements['#app'].innerHTML.includes('docs/procedures/S-000-1654-0100V_A_0
 click({action:'nsrp-back'});
 assert(elements['#app'].innerHTML.includes('S-000-1654-0530'));
 click({nsrpdetail:'NSRP-0001'});
-assert(elements['#app'].innerHTML.includes('không có biểu mẫu riêng trong bản tham chiếu'));
+assert(elements['#app'].innerHTML.includes('Tài liệu này không có biểu mẫu riêng.'));
 assert(elements['#app'].innerHTML.includes('Tải file Word'),'Word download offered even for a doc with no own forms');
 assert(elements['#app'].innerHTML.includes('assets/documents/S-000-1654-0001V_0_0010.docx'),'NSRP-0001 Word href');
 assert(elements['#app'].innerHTML.includes('Cấp đơn xin Giấy phép làm việc'),'0001 now shows the §11.1 PTW flowchart, not the generic frame');
@@ -338,7 +338,8 @@ assert(elements['#app'].innerHTML.includes('Phiếu xác định các yếu tố
 assert(!elements['#app'].innerHTML.includes('Mẫu biểu JSA'),'form doc dropdown hides other docs');
 change('nsrpFormDoc','all');
 click({nsrpdetail:'NSRP-0100'});
-assert(elements['#app'].innerHTML.includes('Biểu mẫu riêng tách từ tài liệu'));
+assert(elements['#app'].innerHTML.includes('fx-split')&&elements['#app'].innerHTML.includes('Ghi chú về biểu mẫu'),'option C split list+preview with folded notes');
+assert(!elements['#app'].innerHTML.includes('Biểu mẫu trong tài liệu nguồn')&&!elements['#app'].innerHTML.includes('Biểu mẫu riêng tách từ tài liệu'),'option C: duplicate form lists merged into one');
 assert(elements['#app'].innerHTML.includes('assets/forms/S-000-1654-0100-Form-01-mau-bieu-jsa.docx'),'standalone form Word download link');
 assert(elements['#app'].innerHTML.includes('Lưu đồ theo quy trình'),'real-image doc also shows procedure flowchart below');
 assert(elements['#app'].innerHTML.includes('Mục đích:'));
@@ -1204,14 +1205,14 @@ assert(dashHtml().includes('sec-collapsed'),'v2 dashboard sections start collaps
 click({view:'training'});
 assert(dashHtml().includes('pageintro')&&dashHtml().includes('Giới thiệu ▸'),'v2 module lede sits behind a Giới thiệu label');
 assert(!dashHtml().includes('scope-details" open'),'v2 roadmap periods start collapsed (no period open by default)');
-assert(dashHtml().includes('8 slide · Đối tượng:'),'v2 training card shows one meta line');
+assert(dashHtml().includes('8 slide</span>')&&dashHtml().includes('Đối tượng:'),'training card compact meta chips, audience behind Xem thêm');
 assert(dashHtml().includes('Xem thêm ⌄'),'v2 training card hides details behind Xem thêm');
 assert(dashHtml().includes('Hình thức:'),'v2 training card keeps the format line behind Xem thêm');
 click({nsrpdetail:'NSRP-0400'});
 let det=dashHtml();
 let formsTag=det.slice(Math.max(0,det.indexOf('id="mod-nsrp-forms"')-90),det.indexOf('id="mod-nsrp-forms"'));
 assert(formsTag.includes('sec-collapsed'),'v2 detail forms section starts collapsed');
-assert(det.includes('<h3>01 · Biểu mẫu</h3>')&&det.includes('02 · Bài giảng đào tạo — Tài liệu riêng của quy trình này')&&det.includes('<h3>03 · Nội dung toàn văn</h3>'),'v2 detail section headings are preserved in the section heads');
+assert(det.includes('<h3>01 · Biểu mẫu')&&det.includes('02 · Bài giảng đào tạo — Tài liệu riêng của quy trình này')&&det.includes('<h3>03 · Nội dung toàn văn</h3>'),'detail section headings preserved (01 carries form-count tag)');
 click({nsrpdetail:'NSRP-0400',scroll:'mod-nsrp-forms'});
 det=dashHtml();
 formsTag=det.slice(Math.max(0,det.indexOf('id="mod-nsrp-forms"')-90),det.indexOf('id="mod-nsrp-forms"'));
