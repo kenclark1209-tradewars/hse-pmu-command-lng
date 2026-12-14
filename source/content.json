@@ -24137,5 +24137,755 @@
    "pptx": "assets/decks/M6-lao-dong-va-cong-dong.pptx",
    "pptxBytes": 710192
   }
- ]
+ ],
+ "legalLibrary": {
+  "generatedAt": "2026-12-14",
+  "method": "Siêu dữ liệu chính thức vanban.chinhphu.vn/Công báo/cơ quan ban hành đối chiếu toàn văn HTML thứ cấp; PDF chính thức một số văn bản không trích xuất được qua công cụ nên không ghi là đã đọc trực tiếp bản chính thức. Văn bản quốc tế/TCVN có bản quyền chỉ trích ngắn hoặc tóm tắt.",
+  "counts": {
+   "sources": 35,
+   "tierA_verbatimCrossChecked": 12,
+   "tierApartial_verbatimPartial": 9,
+   "tierB_summaryOrShortQuote": 12,
+   "tierC_unverifiedVerbatim": 2,
+   "clausesExtracted": 84,
+   "existingLegalClausesInApp": 36
+  },
+  "sources": {
+   "XD": {
+    "tier": "A",
+    "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+    "amendmentNote": "Hiệu lực 01/07/2026. Trang thứ cấp có metadata sai, đã dùng metadata chính thức.",
+    "crossCheckSources": "vanban.chinhphu.vn (siêu dữ liệu, PDF luật135-2025.pdf không trích xuất được); toàn văn legalzone.vn; đối chiếu pbgdpl.camau.gov.vn",
+    "clauseCount": 9,
+    "clauses": [
+     {
+      "ref": "Điều 50 khoản 2",
+      "title": "Yêu cầu trong thi công xây dựng",
+      "reason": "Trách nhiệm an toàn thi công cốt lõi của chủ đầu tư/nhà thầu."
+     },
+     {
+      "ref": "Điều 50 khoản 3",
+      "title": "Yêu cầu trong thi công xây dựng",
+      "reason": "Hạng mục nghiêm ngặt (bồn LNG, cần xuất nhập, thiết bị áp lực) phải có biện pháp riêng."
+     },
+     {
+      "ref": "Điều 51 khoản 1-2",
+      "title": "An toàn trong thi công xây dựng",
+      "reason": "Quyền dừng việc và nghĩa vụ báo cáo sự cố của chủ đầu tư."
+     },
+     {
+      "ref": "Điều 51 khoản 3-5",
+      "title": "An toàn trong thi công xây dựng",
+      "reason": "Vùng nguy hiểm, phê duyệt biện pháp an toàn, kiểm định thiết bị nghiêm ngặt."
+     },
+     {
+      "ref": "Điều 49 khoản 3; Điều 52",
+      "title": "Công trường; bảo vệ môi trường thi công",
+      "reason": "Quản lý công trường và môi trường thi công."
+     },
+     {
+      "ref": "Điều 55; Điều 56 khoản 1",
+      "title": "Sự cố; giám sát thi công",
+      "reason": "Ứng phó sự cố và phạm vi giám sát của chủ đầu tư."
+     },
+     {
+      "ref": "Điều 58 khoản 1, 3",
+      "title": "Bàn giao công trình",
+      "reason": "Điều kiện bàn giao an toàn sang vận hành LNG."
+     },
+     {
+      "ref": "Điều 59; Điều 61; Điều 63",
+      "title": "Trách nhiệm chủ đầu tư, nhà thầu thi công, nhà thầu giám sát",
+      "reason": "Phân định trách nhiệm ba bên và quyền dừng việc."
+     },
+     {
+      "ref": "Điều 65 khoản 1, 4",
+      "title": "Bảo trì công trình",
+      "reason": "Bảo trì và đánh giá an toàn định kỳ kho LNG."
+     }
+    ]
+   },
+   "ND207": {
+    "tier": "A",
+    "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+    "amendmentNote": "Hiệu lực 01/07/2026. Điều 5 khoản 7, Điều 30 khoản 3-5 chưa đối chiếu trọn.",
+    "crossCheckSources": "vanban.chinhphu.vn (siêu dữ liệu, PDF ký số không trích xuất được); toàn văn luatvietnam.vn, legalzone.vn",
+    "clauseCount": 11,
+    "clauses": [
+     {
+      "ref": "Điều 2 khoản 17-19",
+      "title": "Giải thích từ ngữ — an toàn thi công",
+      "reason": "Định nghĩa nền cho hệ thống quản lý an toàn thi công."
+     },
+     {
+      "ref": "Điều 4 khoản 3",
+      "title": "Nguyên tắc chung",
+      "reason": "Không chuyển giao trách nhiệm an toàn qua nghiệm thu."
+     },
+     {
+      "ref": "Điều 5 khoản 1-2",
+      "title": "Hình thức quản lý dự án",
+      "reason": "Ranh giới trách nhiệm BQLDA/PMC/giám sát."
+     },
+     {
+      "ref": "Điều 12 khoản 1",
+      "title": "Điều kiện khởi công xây dựng công trình",
+      "reason": "Cổng khởi công — không khởi công khi chưa đủ điều kiện."
+     },
+     {
+      "ref": "Điều 15 khoản 2, 3, 5",
+      "title": "Trách nhiệm nhà thầu thi công",
+      "reason": "Hệ thống an toàn nhà thầu và năng lực người quản lý an toàn."
+     },
+     {
+      "ref": "Điều 15 khoản 9, 12, 15, 18",
+      "title": "Trách nhiệm nhà thầu thi công",
+      "reason": "Quyền dừng việc cấp nhà thầu và nhiệm vụ an toàn hiện trường."
+     },
+     {
+      "ref": "Điều 16 khoản 2-3",
+      "title": "Trách nhiệm chủ đầu tư",
+      "reason": "Năng lực giám sát an toàn phía chủ đầu tư."
+     },
+     {
+      "ref": "Điều 16 khoản 8, 12-14, 20",
+      "title": "Trách nhiệm chủ đầu tư",
+      "reason": "Quyền đình chỉ, khai báo sự cố, vai trò an toàn chủ đầu tư."
+     },
+     {
+      "ref": "Điều 17",
+      "title": "Trách nhiệm người lao động",
+      "reason": "Quyền từ chối việc nguy hiểm và thẻ an toàn."
+     },
+     {
+      "ref": "Điều 20 khoản 1, 2, 4",
+      "title": "Giám sát thi công xây dựng",
+      "reason": "Giám sát độc lập trong EPC LNG."
+     },
+     {
+      "ref": "Điều 30 khoản 1-2",
+      "title": "Bàn giao hạng mục, công trình",
+      "reason": "Cổng bàn giao sang vận hành."
+     }
+    ]
+   },
+   "Q18": {
+    "tier": "A-partial",
+    "verificationStatus": "đã đối chiếu nguyên văn một phần — xem giới hạn sửa đổi/phạm vi chưa trích",
+    "amendmentNote": "TT 16/2021/TT-BXD, hiệu lực 20/06/2022, thay QCVN 18:2014/BXD. Mục 2.4.1.9.1-2.4.1.9.4, 2.1, 2.7, 2.16, 2.18, 2.19, phần 3-4 chưa trích nguyên văn trong lượt này.",
+    "crossCheckSources": "luatvietnam.vn toàn văn; tcvn.gov.vn; vbpl.moj.gov.vn trong app không mở được qua công cụ",
+    "clauseCount": 2,
+    "clauses": [
+     {
+      "ref": "Mục 1.1.1",
+      "title": "Phạm vi điều chỉnh",
+      "reason": "Phạm vi bắt buộc an toàn thi công."
+     },
+     {
+      "ref": "Mục 2.4.1.7",
+      "title": "Thiết bị nâng",
+      "reason": "Nền, neo giằng cần trục nâng bồn/thiết bị LNG."
+     }
+    ]
+   },
+   "AT": {
+    "tier": "A-partial",
+    "verificationStatus": "đã đối chiếu nguyên văn một phần — xem giới hạn sửa đổi/phạm vi chưa trích",
+    "amendmentNote": "Đã sửa đổi một phần, gồm sửa đổi liên quan Luật Bảo hiểm xã hội 2024 theo nguồn tham chiếu. Khoản bị ẩn ở nguồn đối chiếu không trích; cần bản hợp nhất hiện hành trước khi viện dẫn chi tiết.",
+    "crossCheckSources": "luatvietnam.vn toàn văn; thuvienphapluat.vn tham chiếu bản sửa đổi",
+    "clauseCount": 6,
+    "clauses": [
+     {
+      "ref": "Điều 14 khoản 2; Điều 15",
+      "title": "Huấn luyện; nội quy, quy trình",
+      "reason": "Huấn luyện, thẻ an toàn, quy trình làm việc."
+     },
+     {
+      "ref": "Điều 16",
+      "title": "Trách nhiệm người sử dụng lao động tại nơi làm việc",
+      "reason": "Nghĩa vụ nơi làm việc của người sử dụng lao động."
+     },
+     {
+      "ref": "Điều 18 khoản 1",
+      "title": "Đánh giá, kiểm soát yếu tố nguy hiểm, có hại",
+      "reason": "Đánh giá rủi ro nơi làm việc — nền HAZID/JSA."
+     },
+     {
+      "ref": "Điều 18 khoản 2-4; Điều 19",
+      "title": "Quan trắc; phương án sự cố",
+      "reason": "Quan trắc môi trường lao động và ứng cứu."
+     },
+     {
+      "ref": "Điều 30 khoản 1, 3; Điều 31 khoản 1",
+      "title": "Máy, thiết bị nghiêm ngặt; kiểm định",
+      "reason": "Kiểm định thiết bị áp lực, nâng, điện."
+     },
+     {
+      "ref": "Điều 34 khoản 1 điểm a, c; Điều 38",
+      "title": "Khai báo tai nạn lao động; trách nhiệm khi tai nạn",
+      "reason": "Khai báo, điều tra tai nạn và bồi thường."
+     }
+    ]
+   },
+   "ND44": {
+    "tier": "A-partial",
+    "verificationStatus": "đã đối chiếu nguyên văn một phần — xem giới hạn sửa đổi/phạm vi chưa trích",
+    "amendmentNote": "Bản gốc đã sửa Điều 4,5,8,17,19 và các sửa đổi sau; không dùng bản gốc đơn lẻ cho nghĩa vụ hiện tại.",
+    "crossCheckSources": "legalzone.vn bản gốc 2016; đối chiếu sửa đổi NĐ 140/2018/NĐ-CP qua nguồn thứ cấp",
+    "clauseCount": 3,
+    "clauses": [
+     {
+      "ref": "Điều 15",
+      "title": "Tổ chức kiểm định",
+      "reason": "Kết quả kiểm định thiết bị nghiêm ngặt."
+     },
+     {
+      "ref": "Điều 16",
+      "title": "Trách nhiệm cơ sở sử dụng đối tượng kiểm định",
+      "reason": "Quản lý vòng đời thiết bị kiểm định."
+     },
+     {
+      "ref": "Điều 18; Điều 21",
+      "title": "Nội dung, chu kỳ huấn luyện",
+      "reason": "Huấn luyện an toàn theo nhóm và cập nhật."
+     }
+    ]
+   },
+   "MT": {
+    "tier": "A-partial",
+    "verificationStatus": "đã đối chiếu nguyên văn một phần — xem giới hạn sửa đổi/phạm vi chưa trích",
+    "amendmentNote": "Đã sửa bởi Luật 146/2025/QH15 từ 01/01/2026 và các sửa đổi khác; điều trích là bản gốc trừ ghi chú.",
+    "crossCheckSources": "dauthau.asia toàn văn bản gốc 2020; L146 đối chiếu riêng",
+    "clauseCount": 5,
+    "clauses": [
+     {
+      "ref": "Điều 30 khoản 1; Điều 31 khoản 1-2",
+      "title": "Đối tượng, thực hiện ĐTM",
+      "reason": "Cổng ĐTM dự án LNG."
+     },
+     {
+      "ref": "Điều 32 khoản 1",
+      "title": "Nội dung báo cáo ĐTM",
+      "reason": "Nội dung ĐTM gồm sự cố môi trường."
+     },
+     {
+      "ref": "Điều 37 khoản 1, 2, 4",
+      "title": "Trách nhiệm sau phê duyệt ĐTM",
+      "reason": "Quản lý thay đổi sau ĐTM (MOC môi trường)."
+     },
+     {
+      "ref": "Điều 39 khoản 1; Điều 42 khoản 2",
+      "title": "Giấy phép môi trường",
+      "reason": "Giấy phép môi trường trước vận hành thử."
+     },
+     {
+      "ref": "Điều 46 khoản 2-3; Điều 47 khoản 2",
+      "title": "Vận hành thử; trách nhiệm giấy phép",
+      "reason": "Vận hành thử và tuân thủ giấy phép."
+     }
+    ]
+   },
+   "ND08": {
+    "tier": "A-partial",
+    "verificationStatus": "đã đối chiếu nguyên văn một phần — xem giới hạn sửa đổi/phạm vi chưa trích",
+    "amendmentNote": "Đã sửa bởi NĐ 05/2025/NĐ-CP, NĐ 48/2026/NĐ-CP; đọc bản hợp nhất 49/VBHN-BNNMT theo nguồn phân tích.",
+    "crossCheckSources": "vieca.vinacontrol.com.vn bản gốc 2022",
+    "clauseCount": 1,
+    "clauses": [
+     {
+      "ref": "Điều 31 khoản 1-2",
+      "title": "Vận hành thử công trình xử lý chất thải",
+      "reason": "Phạm vi vận hành thử môi trường."
+     }
+    ]
+   },
+   "ND05": {
+    "tier": "A",
+    "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+    "amendmentNote": "Hiệu lực 06/01/2025; Điều 26a tiếp tục sửa bởi NĐ 48/2026/NĐ-CP.",
+    "crossCheckSources": "vplsdms.vn, dautu.gxd.vn toàn văn; vanban.chinhphu.vn trong app",
+    "clauseCount": 2,
+    "clauses": [
+     {
+      "ref": "Điều 1 khoản 7 (bổ sung Điều 26a)",
+      "title": "Phân cấp thẩm định ĐTM, cấp giấy phép môi trường",
+      "reason": "Xác định đúng cơ quan thẩm định ĐTM/cấp phép."
+     },
+     {
+      "ref": "Điều 1 khoản 1, 8",
+      "title": "Sửa Điều 3; chia tách dự án thành phần",
+      "reason": "Dự án thành phần LNG/cảng/điện."
+     }
+    ]
+   },
+   "ND48": {
+    "tier": "B",
+    "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+    "amendmentNote": "Hiệu lực 29/01/2026. Chưa đối chiếu toàn văn từng khoản.",
+    "crossCheckSources": "baovephapluat.vn, hungyen.gov.vn, phân tích pháp lý; vanban.chinhphu.vn trong app",
+    "clauseCount": 1,
+    "clauses": [
+     {
+      "ref": "Điều 7; Điều 30 (sửa NĐ 08/2022)",
+      "title": "Phân cấp; điều chỉnh giấy phép môi trường",
+      "reason": "Thẩm quyền cấp phép và điều chỉnh giấy phép sau 29/01/2026."
+     }
+    ]
+   },
+   "PCCC": {
+    "tier": "A-partial",
+    "verificationStatus": "đã đối chiếu nguyên văn một phần — xem giới hạn sửa đổi/phạm vi chưa trích",
+    "amendmentNote": "Hiệu lực 01/07/2025; sửa bởi Luật 118/2025/QH15, Luật 135/2025/QH15; dùng VBHN 58/VBHN-VPQH.",
+    "crossCheckSources": "qlda.gxd.vn toàn văn bản gốc; pbgdpl.laocai.gov.vn đối chiếu",
+    "clauseCount": 3,
+    "clauses": [
+     {
+      "ref": "Điều 16 khoản 1",
+      "title": "Thiết kế phòng cháy và chữa cháy",
+      "reason": "Thiết kế PCCC kho LNG, nhà máy điện."
+     },
+     {
+      "ref": "Điều 17 khoản 3; Điều 18 khoản 1, 4",
+      "title": "Thẩm định, nghiệm thu PCCC",
+      "reason": "Cổng thẩm định, nghiệm thu PCCC."
+     },
+     {
+      "ref": "Điều 19 khoản 1-2",
+      "title": "Điều kiện an toàn PCCC khi thi công",
+      "reason": "An toàn cháy trong thi công."
+     }
+    ]
+   },
+   "ND105": {
+    "tier": "A",
+    "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+    "amendmentNote": "Điểm đ Điều 12 khoản 1 bản gốc đã sửa bởi NĐ 347/2026/NĐ-CP từ 15/9/2026.",
+    "crossCheckSources": "luatvietnam.vn; Công báo 717+718 ngày 31-5-2025 qua g7.cdnchinhphu.vn; pccc.vn",
+    "clauseCount": 3,
+    "clauses": [
+     {
+      "ref": "Điều 8 khoản 1",
+      "title": "Thẩm định thiết kế, nghiệm thu PCCC của chủ đầu tư",
+      "reason": "Tự thẩm định PCCC và quản lý thay đổi thiết kế."
+     },
+     {
+      "ref": "Điều 12 khoản 1 điểm a-d, e",
+      "title": "Trách nhiệm chủ đầu tư, chủ sở hữu",
+      "reason": "Trách nhiệm PCCC chủ đầu tư từ thiết kế tới bàn giao."
+     },
+     {
+      "ref": "Điều 12 khoản 4-6",
+      "title": "Trách nhiệm tư vấn, giám sát, thi công PCCC",
+      "reason": "Trách nhiệm chuỗi thiết kế, giám sát, thi công PCCC."
+     }
+    ]
+   },
+   "Q06": {
+    "tier": "A-partial",
+    "verificationStatus": "đã đối chiếu nguyên văn một phần — xem giới hạn sửa đổi/phạm vi chưa trích",
+    "amendmentNote": "TT 06/2022/TT-BXD hiệu lực 16/01/2023 thay QCVN 06:2021/BXD; SĐ1 hiệu lực 01/12/2023. Chưa trích bảng kỹ thuật, mục 3-6 chi tiết.",
+    "crossCheckSources": "thuvienphapluat.vn Sửa đổi 1:2023, Thông tư 09/2023/TT-BXD",
+    "clauseCount": 2,
+    "clauses": [
+     {
+      "ref": "Mục 1.1.2 (Sửa đổi 1:2023)",
+      "title": "Phạm vi áp dụng",
+      "reason": "Xác định tòa nhà, nhà kho phụ trợ LNG thuộc QCVN 06; không thay đánh giá rủi ro quá trình LNG."
+     },
+     {
+      "ref": "Mục 1.1.4, 1.1.7 (Sửa đổi 1:2023)",
+      "title": "Áp dụng khi cải tạo; tài liệu nước ngoài",
+      "reason": "Cải tạo và dùng NFPA/tài liệu nước ngoài có điều kiện."
+     }
+    ]
+   },
+   "IFCLNG": {
+    "tier": "B",
+    "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+    "amendmentNote": "Hướng dẫn GIIP, không mặc nhiên là luật VN.",
+    "crossCheckSources": "ifc.org bản 11/04/2017",
+    "clauseCount": 1,
+    "clauses": [
+     {
+      "ref": "Mục 1.2 (2017)",
+      "title": "Occupational Health and Safety — LNG",
+      "reason": "Tham chiếu GIIP cho HAZID, PSM, ứng cứu LNG; không phải luật VN."
+     }
+    ]
+   },
+   "IFCGEN": {
+    "tier": "B",
+    "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+    "amendmentNote": "Hướng dẫn GIIP, dùng cùng hướng dẫn ngành.",
+    "crossCheckSources": "ifc.org General EHS Guidelines",
+    "clauseCount": 1,
+    "clauses": [
+     {
+      "ref": "Mục 2, 3.7, 4",
+      "title": "OHS; Emergency; Construction",
+      "reason": "Khung HSE chung cho EPC và vận hành; áp dụng theo hợp đồng, tài trợ."
+     }
+    ]
+   },
+   "IOGP": {
+    "tier": "B",
+    "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+    "amendmentNote": "Hướng dẫn ngành, áp dụng theo hợp đồng.",
+    "crossCheckSources": "idms.iogp.org/Documents/485; bản Report 423 tháng 4/2017",
+    "clauseCount": 1,
+    "clauses": [
+     {
+      "ref": "Scope (Report 423, 2017)",
+      "title": "HSE management in contract environment",
+      "reason": "Quản lý nhà thầu EPC, bridging HSE plan."
+     }
+    ]
+   },
+   "NFPA59A": {
+    "tier": "C",
+    "verificationStatus": "chưa kiểm chứng nguyên văn — cần đối chiếu bản chính thức",
+    "amendmentNote": "Bản quyền, chưa truy cập bản chính thức; chưa kiểm chứng nguyên văn điều khoản.",
+    "crossCheckSources": "nfpa.org trang phát triển tiêu chuẩn, ấn bản hiện hành 2026",
+    "clauseCount": 1,
+    "clauses": [
+     {
+      "ref": "Scope 1.1 (ấn bản 2026)",
+      "title": "Production, Storage and Handling of LNG",
+      "reason": "NFPA xác nhận ấn bản hiện hành 2026, yêu cầu tối thiểu phòng cháy, an toàn về vị trí, thiết kế, xây dựng, an ninh, vận hành, bảo trì nhà máy LNG; nội dung điều khoản chi tiết thuộc bản quyền, chưa truy cập bản chính thức."
+     }
+    ]
+   },
+   "Q19": {
+    "tier": "A",
+    "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+    "amendmentNote": "Hiệu lực 01/7/2023; chỉ kho LNG cố định trên bờ trên 200 tấn, không tự đồng nhất FSRU.",
+    "crossCheckSources": "luatvietnam.vn toàn văn; TT 40/2022/TT-BCT, Công báo 33+34 ngày 18-01-2023",
+    "clauseCount": 6,
+    "clauses": [
+     {
+      "ref": "Phần I mục 1-2",
+      "title": "Phạm vi, đối tượng",
+      "reason": "Phạm vi bắt buộc kho LNG trên bờ."
+     },
+     {
+      "ref": "Phần II mục 2.1-2.2",
+      "title": "Địa điểm, bố trí",
+      "reason": "Đánh giá địa điểm và mối nguy ngoài hàng rào."
+     },
+     {
+      "ref": "Phần II mục 2.3.1-2.3.2",
+      "title": "Bố trí mặt bằng, khoảng cách",
+      "reason": "Layout, QRA, khoảng cách an toàn."
+     },
+     {
+      "ref": "Phần II mục 11.3-11.6",
+      "title": "Giao nhận tàu, kho; ESD, ERS",
+      "reason": "Giao nhận LNG và ngắt khẩn cấp cần xuất nhập."
+     },
+     {
+      "ref": "Phần II mục 12.1-12.3",
+      "title": "Quản lý chất lượng, chạy thử, nghiệm thu",
+      "reason": "Cổng chạy thử, đưa hydrocacbon vào hệ thống."
+     },
+     {
+      "ref": "Phần II mục 13.1",
+      "title": "Vận hành, bảo dưỡng, đào tạo",
+      "reason": "Hệ thống vận hành an toàn kho LNG."
+     }
+    ]
+   },
+   "TC8611": {
+    "tier": "B",
+    "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+    "amendmentNote": "Thay TCVN 8611:2010. Chi tiết kỹ thuật chưa kiểm chứng nguyên văn.",
+    "crossCheckSources": "thuvienphapluat.vn, atld.vn phạm vi; tieuchuan.vsqi.gov.vn trong app",
+    "clauseCount": 1,
+    "clauses": [
+     {
+      "ref": "Mục 1",
+      "title": "Phạm vi áp dụng",
+      "reason": "Thiết kế kho LNG trên bờ; không tự áp cho FSRU."
+     }
+    ]
+   },
+   "TC8612": {
+    "tier": "B",
+    "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+    "amendmentNote": "Thay TCVN 8612:2010, tương đương ISO 16904:2016. Chi tiết chưa kiểm chứng nguyên văn.",
+    "crossCheckSources": "thuvienphapluat.vn phạm vi; tieuchuan.vsqi.gov.vn trong app",
+    "clauseCount": 1,
+    "clauses": [
+     {
+      "ref": "Mục 1",
+      "title": "Phạm vi áp dụng",
+      "reason": "Cần xuất nhập, ESD/ERS."
+     }
+    ]
+   },
+   "TC8613": {
+    "tier": "B",
+    "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+    "amendmentNote": "Thay TCVN 8613:2010. Số ISO viện dẫn ghi không nhất quán ở nguồn thứ cấp. Chi tiết chưa kiểm chứng nguyên văn.",
+    "crossCheckSources": "thuvienphapluat.vn phạm vi; tieuchuan.vsqi.gov.vn trong app",
+    "clauseCount": 1,
+    "clauses": [
+     {
+      "ref": "Mục 1",
+      "title": "Phạm vi áp dụng",
+      "reason": "Vận hành cảng, giao nhận tàu, bờ."
+     }
+    ]
+   },
+   "ND87": {
+    "tier": "A-partial",
+    "verificationStatus": "đã đối chiếu nguyên văn một phần — xem giới hạn sửa đổi/phạm vi chưa trích",
+    "amendmentNote": "Hiệu lực 01/08/2018 theo app; cần kiểm tra sửa đổi sau 2018 trước khi kết luận hiện hành.",
+    "crossCheckSources": "luatminhkhue.vn, vietnamtradeportal.gov.vn bản 2018",
+    "clauseCount": 2,
+    "clauses": [
+     {
+      "ref": "Điều 6 khoản 1-2",
+      "title": "Điều kiện thương nhân xuất, nhập khẩu khí",
+      "reason": "Điều kiện kinh doanh, nhập khẩu LNG."
+     },
+     {
+      "ref": "Điều 7 khoản 1-2",
+      "title": "Điều kiện sản xuất, chế biến khí",
+      "reason": "Kiểm định thiết bị và PCCC cơ sở khí."
+     }
+    ]
+   },
+   "ND217": {
+    "tier": "A",
+    "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+    "amendmentNote": "Ban hành 19/6/2026, hiệu lực 01/07/2026. App note nhắc VBHN 91/2026/VBHN-NĐ-BXD, chưa đối chiếu bản hợp nhất.",
+    "crossCheckSources": "justepslegal.com toàn văn ghi nguồn vbpl.vn; thuvienphapluat.vn, baohaiphong.vn đối chiếu",
+    "clauseCount": 2,
+    "clauses": [
+     {
+      "ref": "Điều 16; Điều 25",
+      "title": "Thiết kế xây dựng; quản lý thiết kế",
+      "reason": "Trách nhiệm thiết kế an toàn, không giảm qua thẩm định."
+     },
+     {
+      "ref": "Điều kiện cấp giấy phép xây dựng (Điều 26 liên quan)",
+      "title": "An toàn cấp phép",
+      "reason": "Cổng giấy phép xây dựng và thẩm tra an toàn."
+     }
+    ]
+   },
+   "ND210": {
+    "tier": "A",
+    "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+    "amendmentNote": "Ban hành 15/6/2026, hiệu lực 01/07/2026.",
+    "crossCheckSources": "justepslegal.com, legalzone.vn, wallaw.vitalys.vn toàn văn",
+    "clauseCount": 1,
+    "clauses": [
+     {
+      "ref": "Điều 4 khoản 2 điểm d",
+      "title": "Quản lý thực hiện hợp đồng xây dựng",
+      "reason": "HSE là nội dung quản lý hợp đồng bắt buộc xét."
+     }
+    ]
+   },
+   "ND212": {
+    "tier": "A",
+    "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+    "amendmentNote": "Ban hành 17/6/2026, hiệu lực 01/07/2026.",
+    "crossCheckSources": "justepslegal.com toàn văn; Công báo 358 ngày 30-06-2026 qua g7.cdnchinhphu.vn",
+    "clauseCount": 2,
+    "clauses": [
+     {
+      "ref": "Điều 1 khoản 1 điểm b",
+      "title": "Phạm vi — năng lực hoạt động xây dựng",
+      "reason": "Kiểm tra năng lực cá nhân, nhà thầu nước ngoài EPC."
+     },
+     {
+      "ref": "Điều 33",
+      "title": "Điều kiện chung cấp chứng chỉ hành nghề",
+      "reason": "Năng lực chủ trì, giám sát, chỉ huy trưởng."
+     }
+    ]
+   },
+   "TT32": {
+    "tier": "A",
+    "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+    "amendmentNote": "Ban hành 22/6/2026, hiệu lực 01/7/2026.",
+    "crossCheckSources": "thuvienphapluat.vn, vnlawfirm.vn toàn văn",
+    "clauseCount": 2,
+    "clauses": [
+     {
+      "ref": "Điều 3 khoản 1",
+      "title": "Quan trắc thi công",
+      "reason": "Quan trắc lún, biến dạng bồn, kết cấu."
+     },
+     {
+      "ref": "Điều 4 khoản 1",
+      "title": "Kiểm định xây dựng",
+      "reason": "Kiểm định sau hư hỏng, sự cố."
+     }
+    ]
+   },
+   "ND347": {
+    "tier": "A-partial",
+    "verificationStatus": "đã đối chiếu nguyên văn một phần — xem giới hạn sửa đổi/phạm vi chưa trích",
+    "amendmentNote": "Ban hành 08/9/2026, hiệu lực 15/9/2026. Các điều sửa khác ngoài Điều 16 chưa trích trọn.",
+    "crossCheckSources": "thuvienphapluat.vn, vov.gov.vn đối chiếu Điều 16",
+    "clauseCount": 2,
+    "clauses": [
+     {
+      "ref": "Điều 16 khoản 1 (sửa NĐ 105/2025 Điều 12 khoản 1 điểm đ)",
+      "title": "Nghiệm thu PCCC chủ đầu tư",
+      "reason": "Trách nhiệm nghiệm thu PCCC chuyển rõ sang chủ đầu tư, khai báo dữ liệu trước vận hành."
+     },
+     {
+      "ref": "Hiệu lực; phạm vi sửa đổi",
+      "title": "Sửa đổi NĐ 105/2025",
+      "reason": "Không dùng quy trình kiểm tra nghiệm thu cũ sau 15/9/2026."
+     }
+    ]
+   },
+   "L146": {
+    "tier": "A",
+    "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+    "amendmentNote": "Ban hành 11/12/2025, hiệu lực 01/01/2026.",
+    "crossCheckSources": "vplsdms.vn toàn văn; thuvienphapluat.vn",
+    "clauseCount": 3,
+    "clauses": [
+     {
+      "ref": "Điều 1 khoản 4 (sửa Luật BVMT Điều 30 khoản 2)",
+      "title": "Không phải ĐTM",
+      "reason": "Ngoại lệ ĐTM từ 01/01/2026."
+     },
+     {
+      "ref": "Điều 1 khoản 5 (sửa Luật BVMT Điều 31)",
+      "title": "Thực hiện ĐTM",
+      "reason": "Chủ dự án tổ chức ĐTM, dự án thành phần."
+     },
+     {
+      "ref": "Điều 16 khoản 1",
+      "title": "Hiệu lực",
+      "reason": "Mốc áp dụng sửa đổi môi trường."
+     }
+    ]
+   },
+   "PCCCVBHN26": {
+    "tier": "B",
+    "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+    "amendmentNote": "Hợp nhất 23/03/2026. Điều sửa đổi cụ thể chưa đối chiếu toàn văn hợp nhất.",
+    "crossCheckSources": "thuvienphapluat.vn VBHN 58/VBHN-VPQH; PDF chính thức trong app chưa trích xuất",
+    "clauseCount": 1,
+    "clauses": [
+     {
+      "ref": "Thông tin hợp nhất; Điều 1-2",
+      "title": "VBHN 58/VBHN-VPQH",
+      "reason": "Bản nên viện dẫn thay Luật 55/2024 gốc."
+     }
+    ]
+   },
+   "Q25": {
+    "tier": "A",
+    "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+    "amendmentNote": "Hiệu lực 08/8/2025, thay QCVN 01:2020/BCT, TT 39/2020/TT-BCT.",
+    "crossCheckSources": "dulieuphapluat.vn toàn văn TT 41/2025/TT-BCT",
+    "clauseCount": 1,
+    "clauses": [
+     {
+      "ref": "Phần I mục 1-2",
+      "title": "Phạm vi, đối tượng an toàn điện",
+      "reason": "An toàn điện thi công, vận hành, bảo trì."
+     }
+    ]
+   },
+   "ND62": {
+    "tier": "A",
+    "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+    "amendmentNote": "Ban hành, hiệu lực 04/3/2025; đính chính 305/QĐ-BCT 12/02/2026 đọc kèm.",
+    "crossCheckSources": "thangbinh.thanhhoa.gov.vn, dautu.gxd.vn, hungyen.gov.vn",
+    "clauseCount": 2,
+    "clauses": [
+     {
+      "ref": "Điều 3 khoản 1-2",
+      "title": "Bảo vệ công trình điện lực",
+      "reason": "Bảo vệ hành lang, trạm điện LNG/nhà máy điện."
+     },
+     {
+      "ref": "Điều 17; Điều 20; Điều 23",
+      "title": "An toàn điện; báo cáo sự cố; huấn luyện, thẻ",
+      "reason": "Thẻ an toàn điện và báo cáo tai nạn điện."
+     }
+    ]
+   },
+   "IFCPOWER": {
+    "tier": "B",
+    "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+    "amendmentNote": "Hướng dẫn GIIP 2008, kiểm tra bản cập nhật, điều kiện tài trợ.",
+    "crossCheckSources": "Bản EHS Thermal Power Plants 19/12/2008 qua nguồn công khai; ifc.org trong app",
+    "clauseCount": 1,
+    "clauses": [
+     {
+      "ref": "Applicability (2008)",
+      "title": "Thermal Power Plants",
+      "reason": "Tham chiếu nhà máy điện khí LNG; không phải luật VN."
+     }
+    ]
+   },
+   "IOGPPSF": {
+    "tier": "B",
+    "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+    "amendmentNote": "Nguyên tắc hành vi, áp dụng theo hệ thống quản lý dự án.",
+    "crossCheckSources": "iogp.org Process Safety Fundamentals",
+    "clauseCount": 1,
+    "clauses": [
+     {
+      "ref": "Ten Fundamentals (Report 638)",
+      "title": "Process Safety Fundamentals",
+      "reason": "Hành vi an toàn quá trình vận hành, bảo trì LNG."
+     }
+    ]
+   },
+   "GIIGNLROLL": {
+    "tier": "C",
+    "verificationStatus": "chưa kiểm chứng nguyên văn — cần đối chiếu bản chính thức",
+    "amendmentNote": "Chưa truy cập trực tiếp; chưa kiểm chứng nguyên văn.",
+    "crossCheckSources": "giignl.org trong app; IFC 2017 dẫn GIIGNL 2015",
+    "clauseCount": 1,
+    "clauses": [
+     {
+      "ref": "Rollover in LNG Storage Tanks",
+      "title": "",
+      "reason": "Chưa truy cập trực tiếp bản GIIGNL. Nguồn thứ cấp IFC 2017 dẫn GIIGNL 2015 và tóm tắt cơ chế phân lớp mật độ, giám sát áp suất, mật độ, nhiệt độ cột lỏng, tuần hoàn, nhiều điểm nạp; không trích như nguyên văn GIIGNL."
+     }
+    ]
+   },
+   "HSG253": {
+    "tier": "B",
+    "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+    "amendmentNote": "Hướng dẫn UK, không phải luật VN.",
+    "crossCheckSources": "UK HSE HSG253 ấn bản 2, 2006 qua bản web công khai",
+    "clauseCount": 1,
+    "clauses": [
+     {
+      "ref": "Scope; key stages (2006)",
+      "title": "Safe isolation of plant and equipment",
+      "reason": "Thiết kế PTW, LOTO, cô lập quá trình LNG."
+     }
+    ]
+   },
+   "HSEHAND": {
+    "tier": "B",
+    "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+    "amendmentNote": "Hướng dẫn UK HSE, không phải luật VN.",
+    "crossCheckSources": "hse.gov.uk/humanfactors/topics/shift-handover.htm",
+    "clauseCount": 1,
+    "clauses": [
+     {
+      "ref": "Key principles",
+      "title": "Shift handover",
+      "reason": "Giao ca vận hành LNG, bảo trì qua ca."
+     }
+    ]
+   }
+  }
+ }
 }
