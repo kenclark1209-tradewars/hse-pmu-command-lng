@@ -1285,7 +1285,9 @@ function nsrpFlowRoles(s){
 /* Workflow trực quan (14/12/2026): sơ đồ nút/đường nối từ nsrpFlowchartData,
    thoi quyết định + nhánh theo dữ liệu, drawer toàn văn bước, zoom/pan/pinch/fit.
    Modal xem biểu mẫu: 63/63 biểu mẫu là file Word .docx (không có bản HTML/PDF/ảnh
-   trong dữ liệu) nên hiển thị metadata trung thực + tải bản gốc, không giả lập nội dung. */
+   trong dữ liệu) nên hiển thị metadata trung thực + tải file Word (chỉ mẫu
+   'ok' mới gọi là bản gốc; created/reference/unverified ghi đúng trạng thái),
+   không giả lập nội dung. */
 function wfCompact(){return typeof window!=='undefined'&&window.innerWidth<=700}
 function wfBranchH(b,w){let cpl=Math.max(18,Math.floor((w-28)/7.4));return 34+Math.ceil(String(b.label||'').length/cpl)*18+Math.ceil(String(b.text||'').length/cpl)*18}
 function wfLayout(fd,compact){
@@ -1482,6 +1484,24 @@ function formViewerHtml(){
  const link=((DATA.nsrpFormLinks||{})[fv.doc]||{}).forms||[];
  const anchor=(link.find(x=>x.file===f.file)||{}).anchor||'';
  const statusText=f.status==='ok'?'Đã kiểm tra':f.status==='unverified'?'Chưa xác minh':f.status==='created'?'Mẫu tạo mới':'Bảng tham chiếu';
+ /* Chữ theo status: chỉ mẫu 'ok' mới gọi là bản gốc. Mẫu 'created' không có
+    mẫu gốc trong tài liệu; 'reference' là bảng tra cứu, không phải mẫu điền;
+    'unverified' chưa xác minh — cả ba không được gọi file tải là bản gốc. */
+ const formatText=f.status==='ok'?'Microsoft Word (.docx) — file gốc tách từ phụ lục tài liệu'
+  :f.status==='created'?'Microsoft Word (.docx) — mẫu tạo mới từ nội dung tối thiểu trong tài liệu, không có mẫu gốc để tách'
+  :f.status==='unverified'?'Microsoft Word (.docx) — file tách từ phụ lục tài liệu, chưa xác minh'
+  :'Microsoft Word (.docx) — bảng tham chiếu tách từ phụ lục tài liệu, không phải mẫu điền';
+ const limitText=f.status==='ok'
+  ?'biểu mẫu này chỉ có bản Word (.docx) trong dữ liệu — webapp chưa có bản HTML/PDF/ảnh của mẫu nên không hiển thị nội dung điền mẫu tại đây để tránh giả lập sai bản gốc. Tải file Word để xem và điền đúng mẫu; '
+  :f.status==='created'
+  ?'mẫu này chỉ có bản Word (.docx) trong dữ liệu — webapp chưa có bản HTML/PDF/ảnh của mẫu nên không hiển thị nội dung điền mẫu tại đây. Đây là mẫu tạo mới, không phải mẫu gốc tách từ phụ lục (tài liệu không có mẫu gốc của biểu mẫu này). Tải mẫu Word để xem và điền; '
+  :f.status==='unverified'
+  ?'biểu mẫu này chỉ có bản Word (.docx) trong dữ liệu — webapp chưa có bản HTML/PDF/ảnh của mẫu nên không hiển thị nội dung điền mẫu tại đây để tránh giả lập sai nội dung. Mẫu này chưa được xác minh (xem ghi chú ở trên) — tải file Word và đối chiếu phụ lục/bản PDF gốc trước khi dùng; '
+  :'bảng này chỉ có bản Word (.docx) trong dữ liệu — webapp chưa có bản HTML/PDF/ảnh nên không hiển thị nội dung tại đây để tránh giả lập sai nội dung gốc. Đây là bảng tham chiếu để tra cứu, không phải mẫu điền. Tải file Word để xem đúng bảng tham chiếu; ';
+ const downloadLabel=f.status==='ok'?'Tải bản gốc Word ↓'
+  :f.status==='created'?'Tải mẫu Word ↓'
+  :f.status==='unverified'?'Tải file Word (chưa xác minh) ↓'
+  :'Tải bảng tham chiếu Word ↓';
  return '<div class="wf-modal-wrap" data-action="form-close"><div class="wf-modal" role="dialog" aria-modal="true" aria-label="Xem biểu mẫu '+esc(f.name)+'">'
   +'<div class="wf-drawer-head"><span class="tag blue">Biểu mẫu · '+(idx+1)+'/'+list.length+' của tài liệu</span><button type="button" class="btn small" data-action="form-close" aria-label="Đóng xem biểu mẫu">✕ Đóng</button></div>'
   +'<h3>'+esc(f.name)+'</h3>'
@@ -1492,11 +1512,11 @@ function formViewerHtml(){
   +'<dt>Phụ lục</dt><dd>'+esc(f.plRef||'—')+'</dd>'
   +'<dt>Trạng thái</dt><dd>'+esc(statusText)+'</dd>'
   +(f.note?'<dt>Ghi chú</dt><dd>'+esc(f.note)+'</dd>':'')
-  +'<dt>Định dạng</dt><dd>Microsoft Word (.docx) — file gốc tách từ phụ lục tài liệu</dd>'
+  +'<dt>Định dạng</dt><dd>'+esc(formatText)+'</dd>'
   +'<dt>Tên file</dt><dd class="mono">'+esc(fileName)+'</dd>'
   +'</dl>'
-  +'<div class="wf-limit"><b>Giới hạn xem trực tiếp:</b> biểu mẫu này chỉ có bản Word (.docx) trong dữ liệu — webapp chưa có bản HTML/PDF/ảnh của mẫu nên không hiển thị nội dung điền mẫu tại đây để tránh giả lập sai bản gốc. Tải file Word để xem và điền đúng mẫu; '+(anchor?'hoặc mở đúng phụ lục biểu mẫu trong trình đọc toàn văn của tài liệu.':'đối chiếu phụ lục tương ứng trong trình đọc toàn văn của tài liệu.')+'</div>'
-  +'<div class="btnrow" style="margin-top:16px"><a class="btn primary" href="'+esc(f.file)+'" download>Tải bản gốc Word ↓</a>'
+  +'<div class="wf-limit"><b>Giới hạn xem trực tiếp:</b> '+esc(limitText)+(anchor?'hoặc mở đúng phụ lục biểu mẫu trong trình đọc toàn văn của tài liệu.':'đối chiếu phụ lục tương ứng trong trình đọc toàn văn của tài liệu.')+'</div>'
+  +'<div class="btnrow" style="margin-top:16px"><a class="btn primary" href="'+esc(f.file)+'" download>'+esc(downloadLabel)+'</a>'
   +(anchor?'<button type="button" class="btn" data-action="form-reader" data-doc="'+esc(fv.doc)+'" data-anchor="'+esc(anchor)+'">Mở phụ lục trong trình đọc →</button>':'')
   +(item?'<button type="button" class="btn" data-nsrpdetail="'+esc(item.id)+'">Mở trang tài liệu '+esc(libCode(item.id))+' →</button>':'')
   +'</div>'
