@@ -1,0 +1,151 @@
+// Workflow trực quan + xem biểu mẫu (14/12/2026): kiểm chứng không mất nội dung.
+// 55 tài liệu có lưu đồ / 428 bước / 24 điểm quyết định; 63 biểu mẫu / 23 tài liệu.
+const vm = require('vm'), fs = require('fs'), assert = require('assert');
+const html = fs.readFileSync(__dirname + '/../index.html', 'utf8');
+const m = html.match(/<script id="app-data" type="application\/json">([\s\S]*?)<\/script>/);
+assert(m, 'Embedded source JSON missing');
+const data = JSON.parse(m[1]);
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+assert(scripts.length);
+const elements = {};
+function mk(id) {
+  return elements[id] || (elements[id] = {
+    innerHTML: '', textContent: '', value: '', dataset: {}, checked: false,
+    addEventListener: (name, fn) => { elements[id][name] = fn; },
+    focus() {}, setSelectionRange() {}, scrollIntoView() {}, click() {}, style: {},
+    classList: { toggle() {}, contains() { return false; }, add() {}, remove() {} },
+  });
+}
+const handlers = {}; let store = {};
+const document = {
+  getElementById(id) { if (id === 'app-data') return { textContent: m[1] }; return mk('#' + id); },
+  querySelector(q) { return mk(q); },
+  querySelectorAll() { return []; },
+  addEventListener(k, fn) { handlers[k] = fn; },
+  documentElement: { setAttribute() {}, getAttribute() { return 'dark'; }, dataset: {}, style: { setProperty() {}, getPropertyValue() { return ''; } } },
+  createElement() { return { href: '', download: '', style: {}, click() {}, remove() {} }; },
+  body: { appendChild() {}, classList: { toggle() {}, add() {}, remove() {} } },
+};
+const context = {
+  document,
+  window: { scrollTo() {}, print() {}, innerWidth: 1440, innerHeight: 1000, addEventListener() {} },
+  localStorage: { getItem(k) { return store[k] || null; }, setItem(k, v) { store[k] = v; } },
+  alert() {}, confirm() { return true; }, console, Date, Math, JSON, Object, Array, String, Number,
+  Blob, URL: { createObjectURL() { return 'blob:dummy'; }, revokeObjectURL() {} },
+  setTimeout() {}, clearTimeout() {},
+};
+context.window.window = context.window;
+vm.createContext(context);
+vm.runInContext(scripts.map(x => x[1]).join('\n'), context, { timeout: 15000 });
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function click(dataset) { handlers.click({ target: { closest() { return { dataset }; } } }); }
+const appHtml = () => elements['#app'].innerHTML;
+
+// --- Số liệu gốc không đổi ---
+const fd = data.nsrpFlowchartData;
+assert.strictEqual(Object.keys(fd).length, 59, '59 flowchart records');
+assert.strictEqual(Object.values(fd).filter(v => v.steps.length).length, 55, '55 docs with flowchart steps');
+assert.strictEqual(Object.values(fd).filter(v => !v.steps.length).length, 4, '4 docs without steps');
+assert.strictEqual(Object.values(fd).reduce((n, v) => n + v.steps.length, 0), 428, '428 steps');
+assert.strictEqual(Object.values(fd).reduce((n, v) => n + v.steps.filter(s => s.kind === 'decision').length, 0), 24, '24 decision points');
+assert.strictEqual(Object.values(data.nsrpStandaloneForms).reduce((n, v) => n + v.length, 0), 63, '63 standalone forms');
+assert.strictEqual(Object.keys(data.nsrpStandaloneForms).length, 23, '23 docs with forms');
+assert(Object.values(data.nsrpStandaloneForms).every(list => list.every(f => f.file.endsWith('.docx'))),
+  'all 63 forms are Word .docx (no HTML/PDF/image in data)');
+
+// --- Sơ đồ workflow cho cả 55 tài liệu: đủ nút, thoi, nhánh ---
+let totalNodes = 0, totalDec = 0, totalBranches = 0;
+for (const item of data.nsrpLibrary.items) {
+  const rec = fd[item.id];
+  if (!rec || !rec.steps.length) continue;
+  click({ nsrpdetail: item.id });
+  const out = appHtml();
+  assert(out.includes('wf-viewport'), item.id + ' renders workflow viewport');
+  assert(out.includes('data-action="wf-zoom-fit"') && out.includes('Vừa khung'), item.id + ' fit control');
+  assert(out.includes('data-action="wf-zoom-in"') && out.includes('data-action="wf-zoom-out"')
+    && out.includes('data-action="wf-zoom-100"'), item.id + ' zoom controls');
+  const nodes = (out.match(/class="wf-node[ "]/g) || []).length;
+  const decs = (out.match(/wf-node wf-dec/g) || []).length;
+  const branches = (out.match(/class="wf-branch /g) || []).length;
+  assert.strictEqual(nodes, rec.steps.length, item.id + ' node count = step count');
+  assert.strictEqual(decs, rec.steps.filter(s => s.kind === 'decision').length, item.id + ' diamond count');
+  assert.strictEqual(branches,
+    rec.steps.reduce((n, s) => n + ((s.branches || []).length), 0), item.id + ' branch count');
+  totalNodes += nodes; totalDec += decs; totalBranches += branches;
+  // Tiêu đề + chip vai trò (khi có) hiện trên nút; không bịa vai trò khi placeholder.
+  for (const s of rec.steps) {
+    assert(out.includes(esc(s.title)), item.id + ' step title on diagram: ' + s.title);
+    if (s.responsible && !s.responsible.startsWith('[')) {
+      assert(out.includes(esc(s.responsible)), item.id + ' role chip: ' + s.responsible);
+    }
+  }
+}
+assert.strictEqual(totalNodes, 428, '428 workflow nodes rendered');
+assert.strictEqual(totalDec, 24, '24 decision diamonds rendered');
+assert.strictEqual(totalBranches, 48, '48 decision branches rendered');
+
+// --- Không mất chữ: bản chữ toàn văn + drawer từng bước chứa đủ detail/nhánh/vai trò ---
+let drawerChecked = 0;
+for (const item of data.nsrpLibrary.items) {
+  const rec = fd[item.id];
+  if (!rec || !rec.steps.length) continue;
+  click({ nsrpdetail: item.id });
+  const text = appHtml();
+  rec.steps.forEach((s, idx) => {
+    assert(text.includes(esc(s.detail)), item.id + ' step ' + s.n + ' detail in text list');
+    for (const b of s.branches || []) {
+      assert(text.includes(esc(b.label)), item.id + ' branch label kept');
+      assert(text.includes(esc(b.text)), item.id + ' branch text kept');
+    }
+    click({ action: 'wf-step', doc: item.id, idx: String(idx) });
+    const drawer = appHtml();
+    assert(drawer.includes('wf-drawer'), item.id + ' drawer opens step ' + s.n);
+    assert(drawer.includes(esc(s.title)), item.id + ' drawer title step ' + s.n);
+    assert(drawer.includes(esc(s.detail)), item.id + ' drawer detail step ' + s.n);
+    for (const b of s.branches || []) {
+      assert(drawer.includes(esc(b.text)), item.id + ' drawer branch text step ' + s.n);
+    }
+    const roles = [s.responsible, s.requestedBy, s.approvedBy];
+    if (roles.some(r => !r || r.startsWith('['))) {
+      assert(drawer.includes('cần bổ sung theo hồ sơ dự án'), item.id + ' drawer honest role note step ' + s.n);
+    }
+    drawerChecked++;
+  });
+}
+assert.strictEqual(drawerChecked, 428, 'drawer verified for all 428 steps');
+click({ action: 'wf-close' });
+
+// --- 4 tài liệu không lưu đồ giữ lý do trung thực ---
+for (const item of data.nsrpLibrary.items) {
+  const rec = fd[item.id];
+  if (rec && !rec.steps.length) {
+    assert(rec.reason && rec.reason.length > 20, item.id + ' keeps honest no-flowchart reason');
+    click({ nsrpdetail: item.id });
+    assert(!appHtml().includes('wf-viewport'), item.id + ' no fake workflow diagram');
+    assert(appHtml().includes(esc(rec.reason)), item.id + ' reason shown in detail');
+  }
+}
+
+// --- Biểu mẫu: modal xem đủ 63, metadata + tải bản gốc + giới hạn trung thực ---
+let formChecked = 0;
+for (const [docId, list] of Object.entries(data.nsrpStandaloneForms)) {
+  for (const f of list) {
+    click({ action: 'form-view', doc: docId, form: f.formId });
+    const modal = appHtml();
+    assert(modal.includes('wf-modal'), docId + ' form modal opens ' + f.formId);
+    assert(modal.includes(esc(f.name)), docId + ' modal form name ' + f.formId);
+    assert(modal.includes('href="' + f.file + '"'), docId + ' modal download original ' + f.formId);
+    assert(modal.includes('Giới hạn xem trực tiếp'), docId + ' modal honest limit ' + f.formId);
+    assert(modal.includes('.docx'), docId + ' modal format ' + f.formId);
+    formChecked++;
+  }
+}
+assert.strictEqual(formChecked, 63, 'form viewer verified for all 63 forms');
+click({ action: 'form-close' });
+click({ view: 'nsrplibrary' });
+const index = appHtml();
+assert.strictEqual((index.match(/data-action="form-view"/g) || []).length, 63, 'form index has 63 view buttons');
+assert.strictEqual((index.match(/download>Tải ↓/g) || []).length, 63, 'form index keeps 63 download links');
+assert(index.includes('63 mẫu riêng'), 'form index total label');
+
+console.log('PASS workflow/forms: 55 diagrams / 428 nodes / 24 diamonds / 48 branches, drawer+text list keep full text for 428 steps, 4 no-flowchart reasons kept, 63/63 form viewers with metadata + original Word download');
