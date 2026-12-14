@@ -166,6 +166,37 @@ assert.strictEqual((index.match(/data-action="form-view"/g) || []).length, 63, '
 assert.strictEqual((index.match(/download>Tải ↓/g) || []).length, 63, 'form index keeps 63 download links');
 assert(index.includes('63 mẫu riêng'), 'form index total label');
 
+// --- Phương án C: một danh sách trái + xem trước phải, không trùng hai danh sách ---
+for (const [docId, list] of Object.entries(data.nsrpStandaloneForms)) {
+  click({ nsrpdetail: docId });
+  const det = appHtml();
+  assert.strictEqual((det.match(/data-action="form-select"/g) || []).length, list.length,
+    docId + ' option C single list has every form once');
+  assert(det.includes('fx-split') && det.includes('fx-preview'), docId + ' option C split+preview');
+  assert(!det.includes('Biểu mẫu trong tài liệu nguồn') && !det.includes('Biểu mẫu riêng tách từ tài liệu'),
+    docId + ' duplicate form lists gone');
+  assert(det.includes('Ghi chú về biểu mẫu'), docId + ' long notes folded');
+  assert(det.includes(esc(list[0].name)), docId + ' first form preselected in preview');
+  assert(det.includes('href="' + list[0].file + '"'), docId + ' preview Word download for preselected form');
+  if (list.length > 1) assert(det.includes('Tải tất cả (Word)'), docId + ' download-all present');
+  if (list.length > 4) assert(det.includes('id="formSelSearch"'), docId + ' in-section search for many forms');
+}
+// Chọn mẫu khác -> panel xem trước đổi đúng mẫu; trạng thái chưa xác minh ô ký hiện rõ.
+click({ nsrpdetail: 'NSRP-0300' });
+assert(appHtml().includes('Chưa xác minh ô ký'), 'unverified signature status explicit in list');
+click({ action: 'form-select', doc: 'NSRP-0300', form: 'Form-04' });
+assert(appHtml().includes('Yêu cầu chở hàng + xác nhận của lái xe'), 'preview switches to selected form');
+assert(appHtml().includes('Chưa xác minh ô ký — cần đối chiếu bản PDF gốc trang 31'), 'unverified note visible in preview');
+assert(appHtml().includes('Xem trong quy trình'), 'preview keeps view-in-procedure');
+assert(appHtml().includes('Mẫu Ban QLDA liên quan'), 'PMU strip kept');
+// Tìm kiếm trong mục 01 (12 mẫu) lọc danh sách, xem trước theo mẫu khớp đầu tiên.
+click({ nsrpdetail: 'NSRP-0120' });
+handlers.input({ target: { id: 'formSelSearch', value: 'lời khai', selectionStart: 8 } });
+assert(appHtml().includes('Mẫu biên bản lấy lời khai'), 'in-section search finds form');
+assert.strictEqual((appHtml().match(/data-action="form-select"/g) || []).length, 1, 'in-section search filters list');
+handlers.input({ target: { id: 'formSelSearch', value: '', selectionStart: 0 } });
+assert.strictEqual((appHtml().match(/data-action="form-select"/g) || []).length, 12, 'clearing search restores 12 forms');
+
 // Sau khi fetch xong, modal chứa đúng fragment biểu mẫu (bảng/ô) — không phải metadata.
 (async () => {
   await new Promise(r => setImmediate(r));
