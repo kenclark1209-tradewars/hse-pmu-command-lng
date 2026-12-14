@@ -1,0 +1,22 @@
+{
+ "sourceId": "HSEHAND",
+ "code": "UK HSE – Shift handover",
+ "title": "Giao ca an toàn",
+ "tier": "B",
+ "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+ "crossCheckSources": "hse.gov.uk/humanfactors/topics/shift-handover.htm",
+ "effectiveAndAmendmentNote": "Hướng dẫn UK HSE, không phải luật VN.",
+ "officialUrl": "https://www.hse.gov.uk/humanfactors/topics/shift-handover.htm",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Key principles",
+   "title": "Shift handover",
+   "verbatim": "Tóm tắt nguyên tắc UK HSE: giao ca mặt đối mặt, hai chiều, trách nhiệm chung, kết hợp nói và viết, dựa trên nhu cầu thông tin ca nhận, đủ thời gian, nguồn lực; chuẩn bị, trao đổi, kiểm tra chéo khi nhận trách nhiệm; nhận diện giao ca rủi ro cao, có quy trình, phát triển kỹ năng truyền thông.",
+   "citationType": "tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+   "hseReason": "Giao ca vận hành LNG, bảo trì qua ca.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

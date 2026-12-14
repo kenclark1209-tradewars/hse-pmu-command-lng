@@ -1,0 +1,44 @@
+{
+ "sourceId": "Q18",
+ "code": "QCVN 18:2021/BXD",
+ "title": "An toàn trong thi công xây dựng",
+ "tier": "A-partial",
+ "verificationStatus": "đã đối chiếu nguyên văn một phần — xem giới hạn sửa đổi/phạm vi chưa trích",
+ "crossCheckSources": "luatvietnam.vn toàn văn; tcvn.gov.vn; vbpl.moj.gov.vn trong app không mở được qua công cụ",
+ "effectiveAndAmendmentNote": "TT 16/2021/TT-BXD, hiệu lực 20/06/2022, thay QCVN 18:2014/BXD. Mục 2.4.1.9.1-2.4.1.9.4, 2.1, 2.7, 2.16, 2.18, 2.19, phần 3-4 chưa trích nguyên văn trong lượt này.",
+ "officialUrl": "https://vbpl.moj.gov.vn/boxaydung/Pages/vbpq-toanvan.aspx?ItemID=152388",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Mục 1.1.1",
+   "title": "Phạm vi điều chỉnh",
+   "verbatim": "Quy chuẩn này quy định các yêu cầu về kỹ thuật và trách nhiệm của các tổ chức, cá nhân liên quan đến việc đảm bảo an toàn trong thi công xây dựng công trình cho người ở công trường xây dựng và khu vực lân cận công trường xây dựng.",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Phạm vi bắt buộc an toàn thi công.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Mục 2.4.1.7",
+   "title": "Thiết bị nâng",
+   "verbatim": "Thiết bị nâng phải được chống đỡ, neo, giằng, giữ chắc chắn. Khả năng chịu tải của nền đất nơi đặt thiết bị nâng (hoặc móng đỡ, kết cấu đỡ thiết bị nâng) phải được khảo sát, tính toán, thiết kế và thực hiện các biện pháp cần thiết để ĐBAT theo yêu cầu quy định tại chỉ dẫn của nhà sản xuất và yêu cầu thực tế. Kết cấu sử dụng để chống đỡ, neo, giữ, giằng cho thiết bị nâng, liên kết thiết bị nâng với công trình phải được kiểm tra, thực hiện theo quy định như đối với KCCĐT nêu tại 2.3.",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Nền, neo giằng cần trục nâng bồn/thiết bị LNG.",
+   "existingClauseIds": [
+    "Q18_2417"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P2-03",
+     "taskTitle": "Thiết kế chiến lược kiểm chứng Critical Controls",
+     "expectedProof": "Ground bearing check, lifting plan, crane setup inspection"
+    },
+    {
+     "taskId": "P2-05",
+     "taskTitle": "Kiểm soát các ca nâng hạ nặng và lắp đặt thiết bị",
+     "expectedProof": "Ground bearing check, lifting plan, crane setup inspection"
+    }
+   ]
+  }
+ ]
+}

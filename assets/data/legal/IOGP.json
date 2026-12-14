@@ -1,0 +1,22 @@
+{
+ "sourceId": "IOGP",
+ "code": "IOGP Report 423",
+ "title": "HSE management guidelines in a contract environment",
+ "tier": "B",
+ "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+ "crossCheckSources": "idms.iogp.org/Documents/485; bản Report 423 tháng 4/2017",
+ "effectiveAndAmendmentNote": "Hướng dẫn ngành, áp dụng theo hợp đồng.",
+ "officialUrl": "https://idms.iogp.org/Documents/485",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Scope (Report 423, 2017)",
+   "title": "HSE management in contract environment",
+   "verbatim": "Trích ngắn phạm vi: quy trình chọn nhà thầu phù hợp, đặt kỳ vọng, yêu cầu, trao hợp đồng, quản lý mọi giai đoạn hợp đồng nhằm cải thiện quản lý rủi ro HSE hoạt động thuê ngoài; tám giai đoạn từ lập kế hoạch tới đánh giá cuối, đóng hợp đồng, chuyển bài học.",
+   "citationType": "trích ngắn có nguồn (bản quyền) + tóm tắt",
+   "hseReason": "Quản lý nhà thầu EPC, bridging HSE plan.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

@@ -1300,3 +1300,50 @@ assert(html.includes('HSE PMU Command • V6.1 · 11/12/2026 • Created by:'),'
 {const css=fs.readFileSync(__dirname+'/../apps/contractor-command-center/css/app.css','utf8');
  assert(css.includes('.table-wrap .q7-table{min-width:0;width:100%}'),'V6 fix2: q7 table min-width specificity fix (mobile overflow root cause)');}
 console.log('PASS V6 fix2: CCC exitbar responsive rules, AI pill button, single CREATED BY, q7 mobile overflow CSS');
+
+// Pháp lý & Quy chuẩn phương án C (14/12/2026): danh sách gọn + panel điều khoản
+{const ll=data.legalLibrary;assert(ll&&Object.keys(ll.sources).length===35,'legalLibrary covers 35 sources');
+ assert.strictEqual(Object.values(ll.sources).reduce((n,m)=>n+m.clauseCount,0),84,'84 legal clauses indexed');
+ const tiers={};Object.values(ll.sources).forEach(m=>tiers[m.tier]=(tiers[m.tier]||0)+1);
+ assert.deepStrictEqual(tiers,{A:12,'A-partial':9,B:12,C:2},'tier counts A/A-partial/B/C');
+ click({view:'legal'});let h=elements['#app'].innerHTML;
+ assert.strictEqual((h.match(/data-action="legal-select"/g)||[]).length,35,'35 compact source rows');
+ assert(h.includes('lg-split')&&h.includes('id="legalPanel"'),'option C split + panel');
+ assert(h.includes('A · Đã đối chiếu')&&h.includes('C · Chưa kiểm chứng'),'tier chips visible in list');
+ assert(h.includes('11 điều khoản'),'ND207 clause count chip');
+ // chọn văn bản C: cảnh báo rõ, không nguyên văn bịa (offline: fetch không có trong harness)
+ click({action:'legal-select',id:'NFPA59A'});h=elements['#app'].innerHTML;
+ assert(h.includes('C · Chưa kiểm chứng — cần đối chiếu bản chính thức'),'tier C banner');
+ assert(h.includes('Hiệu lực / sửa đổi:'),'amendment warning in panel');
+ click({action:'legal-clause',idx:'0'});h=elements['#app'].innerHTML;
+ assert(h.includes('Chưa tải được nội dung điều khoản')||h.includes('Chưa có nguyên văn đã kiểm chứng')||h.includes('Đang tải nội dung điều khoản'),'offline/C honest state, no fabricated verbatim');
+ assert(h.includes('Mở nguồn chính thức'),'official source link in clause body');
+ // tìm kiếm bỏ dấu khớp điều khoản
+ handlers.input({target:{id:'sourceSearch',value:'phong chay',selectionStart:10}});h=elements['#app'].innerHTML;
+ assert(h.includes('Luật 55/2024/QH15'),'diacritic-free search matches PCCC law');
+ assert((h.match(/data-action="legal-select"/g)||[]).length<35,'search narrows list');
+ // lọc loại không xoá từ khoá/lọc khác
+ click({action:'source-kind-0'});h=elements['#app'].innerHTML;
+ assert(h.includes('value="phong chay"'),'kind filter keeps search query');
+ click({action:'source-kind-all'});
+ handlers.input({target:{id:'sourceSearch',value:'',selectionStart:0}});
+ // lọc trạng thái C còn đúng 2 văn bản
+ change('legalTier','C');h=elements['#app'].innerHTML;
+ assert.strictEqual((h.match(/data-action="legal-select"/g)||[]).length,2,'tier C filter = 2 sources');
+ assert(h.includes('NFPA 59A:2026')&&h.includes('GIIGNL'),'tier C sources listed');
+ change('legalTier','all');
+ // lọc lĩnh vực PCCC gộp nhãn PCCC & CNCH
+ change('sourceDomain','PCCC');h=elements['#app'].innerHTML;
+ assert.strictEqual((h.match(/data-action="legal-select"/g)||[]).length,5,'PCCC domain merges PCCC & CNCH (4+1)');
+ change('sourceDomain','all');
+ // mở điều khoản + tìm trong văn bản
+ click({action:'legal-select',id:'ND207'});click({action:'legal-clause',idx:'0'});h=elements['#app'].innerHTML;
+ assert(h.includes('lg-clause-body')&&h.includes('Lý do liên quan HSE'),'clause accordion opens with HSE reason');
+ handlers.input({target:{id:'legalClauseSearch',value:'nghiem thu',selectionStart:10}});h=elements['#app'].innerHTML;
+ assert(/\/11 điều khớp/.test(h)&&!h.includes('11/11 điều khớp'),'in-document search filters clauses');
+ click({action:'legal-clear-clause-q'});h=elements['#app'].innerHTML;
+ assert(h.includes('11/11 điều khớp'),'clear in-document search restores clauses');
+ // jumpTo source mở thẳng panel
+ click({jump:'source:Q19'});h=elements['#app'].innerHTML;
+ assert(h.includes('QCVN 19:2022/BCT')&&h.includes('id="legalPanel"'),'jumpTo source opens its panel');
+ console.log('PASS legal option C: 35 rows, 84 clauses, tiers A12/A-partial9/B12/C2, diacritic-free + in-doc search, filters keep each other, tier C honest offline state');}

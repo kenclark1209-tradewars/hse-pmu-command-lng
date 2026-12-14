@@ -1,0 +1,22 @@
+{
+ "sourceId": "TC8613",
+ "code": "TCVN 8613:2023",
+ "title": "LNG – Quy trình giao nhận sản phẩm và vận hành cảng",
+ "tier": "B",
+ "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+ "crossCheckSources": "thuvienphapluat.vn phạm vi; tieuchuan.vsqi.gov.vn trong app",
+ "effectiveAndAmendmentNote": "Thay TCVN 8613:2010. Số ISO viện dẫn ghi không nhất quán ở nguồn thứ cấp. Chi tiết chưa kiểm chứng nguyên văn.",
+ "officialUrl": "https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+8613%3A2023",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Mục 1",
+   "title": "Phạm vi áp dụng",
+   "verbatim": "Tóm tắt phạm vi đã đối chiếu: yêu cầu đối với đơn vị dịch vụ tàu, kho cảng, bến cảng bảo đảm di chuyển an toàn tàu LNG qua khu vực cảng và giao nhận LNG an toàn, hiệu quả; hoa tiêu, VTS, lai dắt, neo đậu, vận hành kho cảng, tàu; chỉ kho cảng LNG trên bờ thông thường, thương mại quốc tế, có thể hướng dẫn ngoài khơi, ven bờ; thay thế TCVN 8613:2010. Lưu ý nguồn thứ cấp ghi không nhất quán số ISO viện dẫn, cần đối chiếu bản chính thức. Điều khoản chi tiết chưa kiểm chứng nguyên văn.",
+   "citationType": "tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+   "hseReason": "Vận hành cảng, giao nhận tàu, bờ.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

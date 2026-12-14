@@ -1,0 +1,22 @@
+{
+ "sourceId": "TC8612",
+ "code": "TCVN 8612:2023",
+ "title": "LNG – Thiết kế và thử nghiệm cần xuất nhập LNG cho kho cảng trên bờ",
+ "tier": "B",
+ "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+ "crossCheckSources": "thuvienphapluat.vn phạm vi; tieuchuan.vsqi.gov.vn trong app",
+ "effectiveAndAmendmentNote": "Thay TCVN 8612:2010, tương đương ISO 16904:2016. Chi tiết chưa kiểm chứng nguyên văn.",
+ "officialUrl": "https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+8612%3A2023",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Mục 1",
+   "title": "Phạm vi áp dụng",
+   "verbatim": "Tóm tắt phạm vi đã đối chiếu: thiết kế, yêu cầu tối thiểu an toàn, kiểm tra thử nghiệm cần xuất nhập LNG kho cảng trên bờ, yêu cầu tối thiểu an toàn giao nhận tàu, cảng; áp dụng đồng thời tiêu chuẩn hiện hành, bổ sung TCVN 8613; thay thế TCVN 8612:2010, tương đương ISO 16904:2016. Điều khoản chi tiết chưa kiểm chứng nguyên văn.",
+   "citationType": "tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+   "hseReason": "Cần xuất nhập, ESD/ERS.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

@@ -1,0 +1,234 @@
+{
+ "sourceId": "Q19",
+ "code": "QCVN 19:2022/BCT",
+ "title": "Quy chuẩn an toàn kho chứa LNG trên bờ (TT 40/2022/TT-BCT)",
+ "tier": "A",
+ "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+ "crossCheckSources": "luatvietnam.vn toàn văn; TT 40/2022/TT-BCT, Công báo 33+34 ngày 18-01-2023",
+ "effectiveAndAmendmentNote": "Hiệu lực 01/7/2023; chỉ kho LNG cố định trên bờ trên 200 tấn, không tự đồng nhất FSRU.",
+ "officialUrl": "https://vanban.chinhphu.vn/?docid=207203&pageid=27160",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Phần I mục 1-2",
+   "title": "Phạm vi, đối tượng",
+   "verbatim": "Quy định an toàn thiết kế, vận hành, bảo dưỡng kho chứa khí thiên nhiên hóa lỏng cố định trên bờ, giới hạn đầu vào LNG lỏng và đầu ra lỏng, khí; áp dụng sức chứa trên 200 tấn. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Phạm vi bắt buộc kho LNG trên bờ.",
+   "existingClauseIds": [
+    "Q19_1"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P0-07",
+     "taskTitle": "Lập Project Major Accident Hazard Register (MAH)",
+     "expectedProof": "Battery limits, design scope, tank storage capacity"
+    },
+    {
+     "taskId": "P0-10",
+     "taskTitle": "Rà soát tuân thủ QCVN 19:2022/BCT đối với kho LNG trên bờ",
+     "expectedProof": "Battery limits, design scope, tank storage capacity"
+    },
+    {
+     "taskId": "P1-07",
+     "taskTitle": "Đặt yêu cầu HSE cho thiết kế kho – cảng – giao nhận LNG",
+     "expectedProof": "Battery limits, design scope, tank storage capacity"
+    }
+   ]
+  },
+  {
+   "ref": "Phần II mục 2.1-2.2",
+   "title": "Địa điểm, bố trí",
+   "verbatim": "Lựa chọn địa điểm, bố trí dựa trên đánh giá chi tiết mối nguy đối với an toàn người, môi trường, gồm phòng tránh, giảm thiểu; khảo sát tối thiểu địa kỹ thuật, nước ngầm, động đất, địa hình thoát tràn, rò, dòng điện rò, biển, cảng, giao thông thủy, nước biển, thủy triều, khí tượng thủy văn, gió, ngập, sóng thần, ảnh hưởng hai chiều công trình xung quanh, trường học, bệnh viện, giao thông, khu công nghiệp, khoảng cách an toàn. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Đánh giá địa điểm và mối nguy ngoài hàng rào.",
+   "existingClauseIds": [
+    "Q19_21"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P0-06",
+     "taskTitle": "Quản lý rủi ro mặt bằng, khảo sát, dân cư và giao thông",
+     "expectedProof": "Hazard studies, site screening, khảo sát và wind rose"
+    },
+    {
+     "taskId": "P0-07",
+     "taskTitle": "Lập Project Major Accident Hazard Register (MAH)",
+     "expectedProof": "Hazard studies, site screening, khảo sát và wind rose"
+    },
+    {
+     "taskId": "P0-08",
+     "taskTitle": "Khởi tạo Design HSE Review / HAZID và quy trình đóng khuyến nghị",
+     "expectedProof": "Hazard studies, site screening, khảo sát và wind rose"
+    },
+    {
+     "taskId": "P0-10",
+     "taskTitle": "Rà soát tuân thủ QCVN 19:2022/BCT đối với kho LNG trên bờ",
+     "expectedProof": "Hazard studies, site screening, khảo sát và wind rose"
+    }
+   ]
+  },
+  {
+   "ref": "Phần II mục 2.3.1-2.3.2",
+   "title": "Bố trí mặt bằng, khoảng cách",
+   "verbatim": "Bố trí đủ vận hành, giám sát an ninh, an toàn, bảo dưỡng, xử lý sự cố, xét hướng gió, nguồn tia lửa, vị trí mối nguy, dịch vụ khẩn cấp, cảng; khoảng cách bồn theo Bảng 1, đến đối tượng bảo vệ khác theo đánh giá định lượng rủi ro; nguồn nhiệt, tia lửa cách khu ngăn tràn, xuất nhập tối thiểu 15 m; thiết bị công nghệ LNG, chất làm lạnh, dễ cháy, khí cháy cách nguồn tia lửa, đối tượng bảo vệ tối thiểu 15 m. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Layout, QRA, khoảng cách an toàn.",
+   "existingClauseIds": [
+    "Q19_23"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P0-07",
+     "taskTitle": "Lập Project Major Accident Hazard Register (MAH)",
+     "expectedProof": "Plot plan, QRA, layout design review, spacing calculations"
+    },
+    {
+     "taskId": "P0-08",
+     "taskTitle": "Khởi tạo Design HSE Review / HAZID và quy trình đóng khuyến nghị",
+     "expectedProof": "Plot plan, QRA, layout design review, spacing calculations"
+    },
+    {
+     "taskId": "P0-10",
+     "taskTitle": "Rà soát tuân thủ QCVN 19:2022/BCT đối với kho LNG trên bờ",
+     "expectedProof": "Plot plan, QRA, layout design review, spacing calculations"
+    },
+    {
+     "taskId": "P1-04",
+     "taskTitle": "Giám sát HAZOP/QRA/Fire & Gas study với chuyên gia",
+     "expectedProof": "Plot plan, QRA, layout design review, spacing calculations"
+    },
+    {
+     "taskId": "P1-07",
+     "taskTitle": "Đặt yêu cầu HSE cho thiết kế kho – cảng – giao nhận LNG",
+     "expectedProof": "Plot plan, QRA, layout design review, spacing calculations"
+    }
+   ]
+  },
+  {
+   "ref": "Phần II mục 11.3-11.6",
+   "title": "Giao nhận tàu, kho; ESD, ERS",
+   "verbatim": "Đường hồi hơi kiểm soát áp suất, chỉ giao nhận khi đã nối đường hơi, thông hơi, xả chỉ khi khẩn cấp; quy trình giao nhận lập, phê duyệt bởi cơ quan quản lý và chủ đầu tư, nhân viên tuyệt đối tuân thủ; quy trình tàu, kho gồm làm lạnh giữ ứng suất nhiệt, giám sát liên tục, điều kiện ngắt kết nối; ESD, ERS theo TCVN 8612:2010 được viện dẫn, ERS đóng van cô lập rồi ngắt khẩn cấp, thu cần về vị trí an toàn, khóa thủy lực, bảo trì theo nhà sản xuất bởi nhân sự đào tạo phù hợp. [trích đủ ý; lưu ý viện dẫn bản 2010]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Giao nhận LNG và ngắt khẩn cấp cần xuất nhập.",
+   "existingClauseIds": [
+    "Q19_113",
+    "Q19_115",
+    "Q19_116"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P3-06",
+     "taskTitle": "Assurance tiếp nhận tàu LNG và giao nhận đầu tiên (nếu có cảng)",
+     "expectedProof": "Vapor return line test, marine unloading procedure"
+    },
+    {
+     "taskId": "P1-07",
+     "taskTitle": "Đặt yêu cầu HSE cho thiết kế kho – cảng – giao nhận LNG",
+     "expectedProof": "Unloading procedure, cooldown checklist, interface agreement"
+    },
+    {
+     "taskId": "P1-04",
+     "taskTitle": "Giám sát HAZOP/QRA/Fire & Gas study với chuyên gia",
+     "expectedProof": "ESD/ERS FDS, SAT, cause-effect, marine interface test"
+    },
+    {
+     "taskId": "P3-01",
+     "taskTitle": "Xây dựng/kiểm chứng hàng rào Process Safety và chuẩn bị commissioning",
+     "expectedProof": "ESD/ERS FDS, SAT, cause-effect, marine interface test"
+    }
+   ]
+  },
+  {
+   "ref": "Phần II mục 12.1-12.3",
+   "title": "Quản lý chất lượng, chạy thử, nghiệm thu",
+   "verbatim": "Chủ đầu tư, nhà thầu áp dụng quản lý chất lượng nghiêm ngặt mọi khâu, chương trình kiểm soát gồm kiểm tra, thử nghiệm, bảo đảm chất lượng thiết kế, chế tạo, thi công, lắp đặt, chạy thử, nghiệm thu; trước chạy thử, nghiệm thu kiểm tra hồ sơ ứng cứu khẩn cấp, biện pháp kiểm tra, thử nghiệm, phối hợp, phân công an toàn, biên bản hoàn thành, nghiệm thu từng phần, phòng cháy chữa cháy, đăng kiểm, kiểm định chất lượng, môi trường, kiểm tra hiện trường, sẵn sàng thiết bị an toàn; kế hoạch chạy thử, thử đường ống áp lực, bồn, bình áp lực, thiết bị đốt, trước hydrocacbon, lạnh sâu làm khô phê duyệt, khí trơ oxy tối đa 2% thể tích, điểm sương ống -20°C, bồn chính -10°C ở áp suất khí quyển. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Cổng chạy thử, đưa hydrocacbon vào hệ thống.",
+   "existingClauseIds": [
+    "Q19_121",
+    "Q19_122",
+    "Q19_123"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P1-01",
+     "taskTitle": "Soạn Employer HSE Requirements đưa vào HSMT",
+     "expectedProof": "ITP, FAT/SAT, NCR, certification dossier"
+    },
+    {
+     "taskId": "P1-05",
+     "taskTitle": "Bảo đảm các cam kết ĐTM/PCCC chuyển thành yêu cầu hợp đồng",
+     "expectedProof": "ITP, FAT/SAT, NCR, certification dossier"
+    },
+    {
+     "taskId": "P4-02",
+     "taskTitle": "HSE close-out, bài học và đóng nghĩa vụ hợp đồng",
+     "expectedProof": "ITP, FAT/SAT, NCR, certification dossier"
+    },
+    {
+     "taskId": "P1-04",
+     "taskTitle": "Giám sát HAZOP/QRA/Fire & Gas study với chuyên gia",
+     "expectedProof": "PSSR / safety readiness report, action closure, acceptance dossiers"
+    },
+    {
+     "taskId": "P3-01",
+     "taskTitle": "Xây dựng/kiểm chứng hàng rào Process Safety và chuẩn bị commissioning",
+     "expectedProof": "PSSR / safety readiness report, action closure, acceptance dossiers"
+    },
+    {
+     "taskId": "P3-03",
+     "taskTitle": "Điều phối PSSR trước first gas / startup",
+     "expectedProof": "PSSR / safety readiness report, action closure, acceptance dossiers"
+    },
+    {
+     "taskId": "P3-04",
+     "taskTitle": "Kiểm chứng phương án ứng cứu LNG và phối hợp đa bên",
+     "expectedProof": "PSSR / safety readiness report, action closure, acceptance dossiers"
+    },
+    {
+     "taskId": "P3-05",
+     "taskTitle": "Quản lý SIMOPS xây lắp – chạy thử – vận hành tạm",
+     "expectedProof": "PSSR / safety readiness report, action closure, acceptance dossiers"
+    },
+    {
+     "taskId": "P3-02",
+     "taskTitle": "Giám sát Management of Change (MOC) giai đoạn chạy thử",
+     "expectedProof": "Commissioning plan, test packs, drying, inerting and acceptance"
+    },
+    {
+     "taskId": "P3-06",
+     "taskTitle": "Assurance tiếp nhận tàu LNG và giao nhận đầu tiên (nếu có cảng)",
+     "expectedProof": "Commissioning plan, test packs, drying, inerting and acceptance"
+    }
+   ]
+  },
+  {
+   "ref": "Phần II mục 13.1",
+   "title": "Vận hành, bảo dưỡng, đào tạo",
+   "verbatim": "Đơn vị vận hành xây dựng quy trình văn bản vận hành, bảo dưỡng, đào tạo; ban hành quy trình, kế hoạch vận hành, bảo dưỡng, đào tạo, an ninh; cập nhật hồ sơ, bản vẽ; sửa quy trình khi thay đổi, bài học sự cố; kế hoạch ứng cứu văn bản; liên lạc chính quyền, cảnh sát, phòng cháy chữa cháy, y tế; phân tích, lưu hồ sơ sự cố an toàn tìm nguyên nhân, ngăn tái diễn. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Hệ thống vận hành an toàn kho LNG.",
+   "existingClauseIds": [
+    "Q19_131"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P3-02",
+     "taskTitle": "Giám sát Management of Change (MOC) giai đoạn chạy thử",
+     "expectedProof": "Operating manual, ERP, training matrix, as-built dossier"
+    },
+    {
+     "taskId": "P3-04",
+     "taskTitle": "Kiểm chứng phương án ứng cứu LNG và phối hợp đa bên",
+     "expectedProof": "Operating manual, ERP, training matrix, as-built dossier"
+    },
+    {
+     "taskId": "P4-01",
+     "taskTitle": "HSE Handover Dossier từ EPC sang O&M",
+     "expectedProof": "Operating manual, ERP, training matrix, as-built dossier"
+    }
+   ]
+  }
+ ]
+}

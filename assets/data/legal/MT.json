@@ -1,0 +1,141 @@
+{
+ "sourceId": "MT",
+ "code": "Luật 72/2020/QH14",
+ "title": "Luật Bảo vệ môi trường",
+ "tier": "A-partial",
+ "verificationStatus": "đã đối chiếu nguyên văn một phần — xem giới hạn sửa đổi/phạm vi chưa trích",
+ "crossCheckSources": "dauthau.asia toàn văn bản gốc 2020; L146 đối chiếu riêng",
+ "effectiveAndAmendmentNote": "Đã sửa bởi Luật 146/2025/QH15 từ 01/01/2026 và các sửa đổi khác; điều trích là bản gốc trừ ghi chú.",
+ "officialUrl": "https://vanban.chinhphu.vn/?classid=1&docid=202613&pageid=27160&typ=",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Điều 30 khoản 1; Điều 31 khoản 1-2",
+   "title": "Đối tượng, thực hiện ĐTM",
+   "verbatim": "Dự án nhóm I và một số dự án nhóm II thuộc đối tượng đánh giá tác động môi trường; chủ dự án tự hoặc qua tư vấn đủ điều kiện thực hiện đồng thời lập báo cáo nghiên cứu khả thi, kết quả thể hiện bằng báo cáo đánh giá tác động môi trường, mỗi dự án một báo cáo. [bản gốc 2020; Điều 30 khoản 2, Điều 31 đã sửa bởi Luật 146/2025/QH15 — xem nguồn L146]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Cổng ĐTM dự án LNG.",
+   "existingClauseIds": [
+    "MT30",
+    "MT31"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P0-03",
+     "taskTitle": "Lập và kiểm soát Legal Compliance Register",
+     "expectedProof": "Phân loại môi trường, quyết định dự án, scope register"
+    },
+    {
+     "taskId": "P0-04",
+     "taskTitle": "Điều phối hồ sơ ĐTM và điều kiện môi trường",
+     "expectedProof": "Phân loại môi trường, quyết định dự án, scope register"
+    }
+   ]
+  },
+  {
+   "ref": "Điều 32 khoản 1",
+   "title": "Nội dung báo cáo ĐTM",
+   "verbatim": "Báo cáo gồm xuất xứ, căn cứ; phù hợp quy hoạch; công nghệ, hạng mục tác động xấu; điều kiện tự nhiên, xã hội, đa dạng sinh học, hiện trạng, đối tượng tác động; nhận dạng, dự báo tác động, chất thải, sự cố; công trình, biện pháp thu gom, lưu giữ, xử lý; giảm thiểu, phòng ngừa, ứng phó sự cố; quản lý, giám sát môi trường; tham vấn; cam kết. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Nội dung ĐTM gồm sự cố môi trường.",
+   "existingClauseIds": [
+    "MT32"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P0-04",
+     "taskTitle": "Điều phối hồ sơ ĐTM và điều kiện môi trường",
+     "expectedProof": "ĐTM và danh mục đầu vào/phạm vi công trình"
+    },
+    {
+     "taskId": "P0-06",
+     "taskTitle": "Quản lý rủi ro mặt bằng, khảo sát, dân cư và giao thông",
+     "expectedProof": "ĐTM và danh mục đầu vào/phạm vi công trình"
+    }
+   ]
+  },
+  {
+   "ref": "Điều 37 khoản 1, 2, 4",
+   "title": "Trách nhiệm sau phê duyệt ĐTM",
+   "verbatim": "Điều chỉnh dự án, báo cáo theo quyết định phê duyệt; thực hiện đầy đủ quyết định; thay đổi trước vận hành: tăng quy mô, công suất, công nghệ, tác động xấu thì đánh giá lại, thay đổi công nghệ, xử lý, vị trí xả, bổ sung ngành nghề báo cáo chấp thuận khi cấp giấy phép môi trường, thay đổi khác tự đánh giá, chịu trách nhiệm. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Quản lý thay đổi sau ĐTM (MOC môi trường).",
+   "existingClauseIds": [
+    "MT37"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P0-04",
+     "taskTitle": "Điều phối hồ sơ ĐTM và điều kiện môi trường",
+     "expectedProof": "EIA decision, commitment tracker, change log"
+    },
+    {
+     "taskId": "P1-05",
+     "taskTitle": "Bảo đảm các cam kết ĐTM/PCCC chuyển thành yêu cầu hợp đồng",
+     "expectedProof": "EIA decision, commitment tracker, change log"
+    },
+    {
+     "taskId": "P2-06",
+     "taskTitle": "Assurance các cam kết ĐTM và quản lý phát thải thi công",
+     "expectedProof": "EIA decision, commitment tracker, change log"
+    },
+    {
+     "taskId": "P3-02",
+     "taskTitle": "Giám sát Management of Change (MOC) giai đoạn chạy thử",
+     "expectedProof": "EIA decision, commitment tracker, change log"
+    },
+    {
+     "taskId": "P4-02",
+     "taskTitle": "HSE close-out, bài học và đóng nghĩa vụ hợp đồng",
+     "expectedProof": "EIA decision, commitment tracker, change log"
+    }
+   ]
+  },
+  {
+   "ref": "Điều 39 khoản 1; Điều 42 khoản 2",
+   "title": "Giấy phép môi trường",
+   "verbatim": "Dự án nhóm I, II, III có nước thải, bụi, khí thải phải xử lý hoặc chất thải nguy hại phải quản lý khi vận hành chính thức phải có giấy phép môi trường; dự án thuộc ĐTM phải có giấy phép trước vận hành thử nghiệm công trình xử lý chất thải, dự án không thuộc ĐTM phải có giấy phép trước các văn bản, giấy phép xây dựng theo quy định. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Giấy phép môi trường trước vận hành thử.",
+   "existingClauseIds": [
+    "MT39",
+    "MT42"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P0-03",
+     "taskTitle": "Lập và kiểm soát Legal Compliance Register",
+     "expectedProof": "Permit applicability matrix, dự báo nguồn thải"
+    },
+    {
+     "taskId": "P2-06",
+     "taskTitle": "Assurance các cam kết ĐTM và quản lý phát thải thi công",
+     "expectedProof": "Permit applicability matrix, dự báo nguồn thải"
+    }
+   ]
+  },
+  {
+   "ref": "Điều 46 khoản 2-3; Điều 47 khoản 2",
+   "title": "Vận hành thử; trách nhiệm giấy phép",
+   "verbatim": "Chủ dự án có công trình xử lý chất thải, sau giấy phép môi trường phải vận hành thử nghiệm đồng thời toàn dự án, phân kỳ, hạng mục độc lập để đánh giá phù hợp quy chuẩn, tuân thủ giấy phép và pháp luật trong vận hành thử; thực hiện đúng, đầy đủ yêu cầu giấy phép, thay đổi báo cáo cơ quan cấp phép, công khai giấy phép, cung cấp thông tin kiểm tra, thanh tra. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Vận hành thử và tuân thủ giấy phép.",
+   "existingClauseIds": [
+    "MT46",
+    "MT47"
+   ],
+   "lngProcesses": [
+    {
+     "taskId": "P2-06",
+     "taskTitle": "Assurance các cam kết ĐTM và quản lý phát thải thi công",
+     "expectedProof": "Environmental permit, điều kiện, monitoring and reporting handover"
+    },
+    {
+     "taskId": "P4-01",
+     "taskTitle": "HSE Handover Dossier từ EPC sang O&M",
+     "expectedProof": "Environmental permit, điều kiện, monitoring and reporting handover"
+    }
+   ]
+  }
+ ]
+}

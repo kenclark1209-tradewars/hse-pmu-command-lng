@@ -1,0 +1,40 @@
+{
+ "sourceId": "ND44",
+ "code": "NĐ 44/2016/NĐ-CP",
+ "title": "Kiểm định an toàn, huấn luyện ATVSLĐ, quan trắc môi trường lao động",
+ "tier": "A-partial",
+ "verificationStatus": "đã đối chiếu nguyên văn một phần — xem giới hạn sửa đổi/phạm vi chưa trích",
+ "crossCheckSources": "legalzone.vn bản gốc 2016; đối chiếu sửa đổi NĐ 140/2018/NĐ-CP qua nguồn thứ cấp",
+ "effectiveAndAmendmentNote": "Bản gốc đã sửa Điều 4,5,8,17,19 và các sửa đổi sau; không dùng bản gốc đơn lẻ cho nghĩa vụ hiện tại.",
+ "officialUrl": "https://vbpl.moj.gov.vn/hoabinh/Pages/vbpq-toanvan.aspx?ItemID=117760",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Điều 15",
+   "title": "Tổ chức kiểm định",
+   "verbatim": "Tổ chức kiểm định công bố biên bản, cấp tem, giấy chứng nhận trong 05 ngày làm việc nếu đạt; không đạt, có nguy cơ sự cố, tai nạn lao động thì không cấp và thông báo khắc phục; bảo đảm độc lập, khách quan. [trích đủ ý bản gốc 2016]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Kết quả kiểm định thiết bị nghiêm ngặt.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 16",
+   "title": "Trách nhiệm cơ sở sử dụng đối tượng kiểm định",
+   "verbatim": "Chọn tổ chức kiểm định lần đầu, định kỳ, chỉ đưa vào sử dụng thiết bị kiểm định đạt; khai báo Sở Lao động - Thương binh và Xã hội trong 30 ngày trước, sau khi đưa vào sử dụng trừ luật chuyên ngành; lưu hồ sơ kỹ thuật an toàn, bàn giao khi chuyển nhượng, cho thuê; thực hiện kiến nghị, không tiếp tục dùng đối tượng không đạt, quá hạn. [trích đủ ý bản gốc 2016]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Quản lý vòng đời thiết bị kiểm định.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 18; Điều 21",
+   "title": "Nội dung, chu kỳ huấn luyện",
+   "verbatim": "Nội dung huấn luyện theo nhóm, nhóm 2 gồm đánh giá rủi ro, ứng cứu, điều tra tai nạn lao động, kiểm định, huấn luyện, quan trắc, quản lý thiết bị nghiêm ngặt. Huấn luyện cập nhật ít nhất 2 năm/lần, thời lượng ít nhất 50% lần đầu; nhóm 4 định kỳ mỗi năm ít nhất 50%; thay đổi công việc, thiết bị, công nghệ phải huấn luyện trước khi giao việc. [trích đủ ý bản gốc 2016; Điều 17, 19 đã bị sửa bởi NĐ 140/2018/NĐ-CP, không kết luận từ bản gốc]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Huấn luyện an toàn theo nhóm và cập nhật.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

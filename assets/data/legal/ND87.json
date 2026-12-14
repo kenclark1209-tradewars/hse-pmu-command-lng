@@ -1,0 +1,31 @@
+{
+ "sourceId": "ND87",
+ "code": "NĐ 87/2018/NĐ-CP",
+ "title": "Điều kiện kinh doanh khí",
+ "tier": "A-partial",
+ "verificationStatus": "đã đối chiếu nguyên văn một phần — xem giới hạn sửa đổi/phạm vi chưa trích",
+ "crossCheckSources": "luatminhkhue.vn, vietnamtradeportal.gov.vn bản 2018",
+ "effectiveAndAmendmentNote": "Hiệu lực 01/08/2018 theo app; cần kiểm tra sửa đổi sau 2018 trước khi kết luận hiện hành.",
+ "officialUrl": "https://vanban.chinhphu.vn/default.aspx?docid=193966&pageid=27160",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Điều 6 khoản 1-2",
+   "title": "Điều kiện thương nhân xuất, nhập khẩu khí",
+   "verbatim": "Điều kiện gồm doanh nghiệp thành lập theo pháp luật; cầu cảng hoặc hợp đồng thuê tối thiểu 05 năm cầu cảng thuộc hệ thống cảng Việt Nam được phép sử dụng; bồn chứa khí hoặc hợp đồng thuê bồn chứa khí đáp ứng quy định về an toàn; đáp ứng điều kiện phòng cháy và chữa cháy theo pháp luật. Kinh doanh khí qua đường ống phải có đường ống vận chuyển khí và trạm cấp khí đáp ứng đầy đủ điều kiện an toàn, phòng cháy và chữa cháy. [trích đủ ý bản 2018; kiểm tra sửa đổi sau trước khi kết luận điều kiện hiện hành]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Điều kiện kinh doanh, nhập khẩu LNG.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  },
+  {
+   "ref": "Điều 7 khoản 1-2",
+   "title": "Điều kiện sản xuất, chế biến khí",
+   "verbatim": "Cơ sở được cấp có thẩm quyền phê duyệt cho phép đầu tư xây dựng; dây chuyền, máy, thiết bị đã được kiểm định theo quy định; đáp ứng điều kiện phòng cháy và chữa cháy. Sản xuất, chế biến LNG phải có hệ thống bơm, nạp LNG vận chuyển hoặc hệ thống thiết bị hóa khí cung cấp khách hàng. [trích đủ ý]",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "Kiểm định thiết bị và PCCC cơ sở khí.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

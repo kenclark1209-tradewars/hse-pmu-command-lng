@@ -1,0 +1,22 @@
+{
+ "sourceId": "IOGPPSF",
+ "code": "IOGP Process Safety Fundamentals (Report 638)",
+ "title": "Nguyên tắc an toàn quá trình trong vận hành và bảo trì",
+ "tier": "B",
+ "verificationStatus": "trích ngắn/tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+ "crossCheckSources": "iogp.org Process Safety Fundamentals",
+ "effectiveAndAmendmentNote": "Nguyên tắc hành vi, áp dụng theo hệ thống quản lý dự án.",
+ "officialUrl": "https://www.iogp.org/workstreams/safety/safety/process-safety/fundamentals/",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Ten Fundamentals (Report 638)",
+   "title": "Process Safety Fundamentals",
+   "verbatim": "Tóm tắt mười nguyên tắc: tôn trọng mối nguy; áp dụng quy trình; duy trì hàng rào; trong giới hạn vận hành; duy trì cô lập an toàn; đi kiểm tra tuyến; kiểm soát nguồn gây cháy; nhận diện thay đổi; dừng khi bất ngờ; chú ý tín hiệu yếu.",
+   "citationType": "tóm tắt có nguồn — chưa kiểm chứng nguyên văn điều khoản chi tiết",
+   "hseReason": "Hành vi an toàn quá trình vận hành, bảo trì LNG.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

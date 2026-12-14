@@ -1,0 +1,22 @@
+{
+ "sourceId": "Q25",
+ "code": "QCVN 25:2025/BCT",
+ "title": "An toàn điện (TT 41/2025/TT-BCT)",
+ "tier": "A",
+ "verificationStatus": "đã đối chiếu nguyên văn (toàn văn thứ cấp + siêu dữ liệu chính thức)",
+ "crossCheckSources": "dulieuphapluat.vn toàn văn TT 41/2025/TT-BCT",
+ "effectiveAndAmendmentNote": "Hiệu lực 08/8/2025, thay QCVN 01:2020/BCT, TT 39/2020/TT-BCT.",
+ "officialUrl": "https://vanban.chinhphu.vn/?classid=1&docid=214163&orggroupid=4&pageid=27160",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Phần I mục 1-2",
+   "title": "Phạm vi, đối tượng an toàn điện",
+   "verbatim": "Quy chuẩn này quy định về các biện pháp đảm bảo an toàn khi thực hiện các công việc xây dựng, vận hành, kinh doanh, thí nghiệm, kiểm định, sửa chữa đường dây dẫn điện, thiết bị điện và các công việc khác theo quy định của pháp luật. Áp dụng cho tất cả tổ chức, cá nhân tham gia xây dựng, vận hành, kinh doanh, thí nghiệm, kiểm định, sửa chữa đường dây dẫn điện, thiết bị điện và công việc khác liên quan an toàn điện trên lãnh thổ Việt Nam. Ban hành kèm Thông tư 41/2025/TT-BCT, hiệu lực 08/8/2025, thay thế QCVN 01:2020/BCT.",
+   "citationType": "nguyên văn đối chiếu toàn văn thứ cấp + siêu dữ liệu chính thức",
+   "hseReason": "An toàn điện thi công, vận hành, bảo trì.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}

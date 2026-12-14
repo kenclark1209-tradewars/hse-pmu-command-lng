@@ -1,0 +1,22 @@
+{
+ "sourceId": "GIIGNLROLL",
+ "code": "GIIGNL – Rollover in LNG Storage Tanks",
+ "title": "Quản lý nguy cơ phân lớp LNG và rollover",
+ "tier": "C",
+ "verificationStatus": "chưa kiểm chứng nguyên văn — cần đối chiếu bản chính thức",
+ "crossCheckSources": "giignl.org trong app; IFC 2017 dẫn GIIGNL 2015",
+ "effectiveAndAmendmentNote": "Chưa truy cập trực tiếp; chưa kiểm chứng nguyên văn.",
+ "officialUrl": "https://www.giignl.org/resources/rollover-in-lng-storage-tanks",
+ "generatedAt": "2026-12-14",
+ "clauses": [
+  {
+   "ref": "Rollover in LNG Storage Tanks",
+   "title": "",
+   "verbatim": "",
+   "citationType": "chưa kiểm chứng nguyên văn — cần đối chiếu bản chính thức",
+   "hseReason": "Chưa truy cập trực tiếp bản GIIGNL. Nguồn thứ cấp IFC 2017 dẫn GIIGNL 2015 và tóm tắt cơ chế phân lớp mật độ, giám sát áp suất, mật độ, nhiệt độ cột lỏng, tuần hoàn, nhiều điểm nạp; không trích như nguyên văn GIIGNL.",
+   "existingClauseIds": [],
+   "lngProcesses": []
+  }
+ ]
+}
