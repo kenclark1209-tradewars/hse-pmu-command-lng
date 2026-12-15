@@ -3710,7 +3710,8 @@ function chatbotActionBtn(a){
 }
 function chatbotRenderAnswer(a){
  let h='<p>'+esc(a.text)+'</p>';
- if(a.kind==='answer')h+=a.source==='ai'?'<p class="caption">Nguồn: Trả lời bởi AI (Gemini) — đối chiếu lại với tài liệu trước khi áp dụng.</p>':'<p class="caption">Nguồn: Trả lời từ tài liệu</p>';
+ if(a.kind==='answer')h+=a.source==='ai'?'<p class="caption">Nguồn: Trợ lý RAG tra cứu 59 quy trình + pháp lý (Gemini) — đối chiếu lại với tài liệu trước khi áp dụng.</p>':'<p class="caption">Nguồn: Trả lời từ tài liệu</p>';
+ if(a.citations&&a.citations.length){h+='<div class="chatbot-cites"><p class="caption"><b>Trích dẫn nguồn</b> — bấm để mở tài liệu:</p>'+a.citations.slice(0,10).map(c=>c.id?'<button type="button" class="btn small" data-nsrpdetail="'+esc(c.id)+'">'+esc(c.code)+' §'+esc(String(c.section||'').slice(0,42))+' ↗</button>':'<span class="tag">'+esc(c.code)+' '+esc(String(c.section||'').slice(0,42))+'</span>').join(' ')+'</div>';}
  if(a.kind==='ai')h+='<p class="caption chatbot-ai-caption">Đang hỏi AI (Gemini) — trả lời theo tài liệu dự án + kiến thức HSE · tối đa 30 lượt/ngày · không cần đăng nhập</p>';
  for(let r of a.results||[]){
   h+='<div class="chatbot-result"><b>'+esc(r.title)+'</b>';
@@ -3789,17 +3790,17 @@ async function chatbotAskAI(q){
  if(typeof fetch!=='function'){chatbotAiFallback(q,'Lớp AI chưa dùng được trên trình duyệt này.');return}
  let used=0;try{used=chatbotAiToday()}catch(e){used=0}
  if(used>=30){chatbotAiFallback(q,'Lớp AI đã hết 30 lượt hôm nay (giới hạn miễn phí). Hỏi lại vào ngày mai.');return}
- chatbotAddMsg('bot','<p class="chatbot-ai-loading">Đang hỏi AI (Gemini)…</p>');
+ chatbotAddMsg('bot','<p class="chatbot-ai-loading">Đang tra cứu 59 quy trình + pháp lý và soạn câu trả lời kèm trích dẫn…</p>');
  let ctx=[];try{ctx=chatbotRagContext(q)}catch(e){ctx=[]}
  try{let full=await chatbotRagContextFull(q,ctx);if(full&&full.length)ctx=full;}catch(e){}
  try{
-  let sig;try{sig=(typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function')?AbortSignal.timeout(20000):undefined}catch(e){sig=undefined}
+  let sig;try{sig=(typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function')?AbortSignal.timeout(55000):undefined}catch(e){sig=undefined}
   let resp=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,context:ctx,sessionId:chatbotSessionId()}),signal:sig});
   let data=null;try{data=await resp.json()}catch(e){}
   chatbotAiClearLoading();
-  if(data&&data.ok&&data.answer){chatbotAiBump();chatbotAddMsg('bot',chatbotRenderAnswer({kind:'answer',source:'ai',text:String(data.answer),results:[]}))}
+  if(data&&data.ok&&data.answer){chatbotAiBump();chatbotAddMsg('bot',chatbotRenderAnswer({kind:'answer',source:'ai',text:String(data.answer),results:[],citations:data.citations||[]}))}
   else{let why=data&&data.reason==='limit'?'Lớp AI đã hết 30 lượt hôm nay.':data&&data.reason==='no_key'?'Lớp AI chưa được bật (chưa có key trên máy chủ).':'Lớp AI tạm hết lượt hoặc gặp lỗi.';chatbotAiFallback(q,why)}
- }catch(e){chatbotAiClearLoading();let slow=e&&e.name==='TimeoutError';chatbotAiFallback(q,slow?'Lớp AI phản hồi chậm quá 20 giây, chưa kịp trả lời. Hỏi lại sau ít phút.':'Lớp AI tạm không gọi được (mất mạng hoặc máy chủ chưa bật).')}
+ }catch(e){chatbotAiClearLoading();let slow=e&&e.name==='TimeoutError';chatbotAiFallback(q,slow?'Lớp AI phản hồi chậm quá 55 giây, chưa kịp trả lời. Hỏi lại sau ít phút.':'Lớp AI tạm không gọi được (mất mạng hoặc máy chủ chưa bật).')}
 }
 window.HSE_CHATBOT={search:chatbotSearch,answer:chatbotAnswer,askAI:chatbotAskAI,ragContext:chatbotRagContext,ragContextFull:chatbotRagContextFull,keywordWindows:chatbotKeywordWindows,offlineList:chatbotOfflineList,aiToday:chatbotAiToday,aiBump:chatbotAiBump,sessionId:chatbotSessionId,aiClearLoading:chatbotAiClearLoading,version:'V5.14.1-pilot'};
 window.HSE_TRAINING={setDocs:function(d){trainingDocsCache=d;chatbotIndex=null;},setImages:function(f,a){trainingImgCache[f]=a;},docs:trainingDocsAll,version:'V5.14.1-pilot'};

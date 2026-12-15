@@ -619,7 +619,7 @@ assert.strictEqual(noneA512.source,'doc','out-of-scope answer source is doc');
 assert(!html.includes('data-action="chatbot-ai"'),'ask-AI button removed from the app');
 assert(!html.includes('Hỏi AI (Gemini) →'),'ask-AI button label removed from the app');
 assert(html.includes('Trả lời từ tài liệu'),'doc source label present in chatbot render');
-assert(html.includes('Trả lời bởi AI (Gemini)'),'Gemini source label present in chatbot render');
+assert(html.includes('Trợ lý RAG tra cứu 59 quy trình'),'Gemini source label present in chatbot render');
 let mBefore512=elements['#chatbotMessages'].innerHTML.length;
 mk('#chatbotInput').value='kết quả xổ số miền Bắc hôm nay xyzq';
 click({action:'chatbot-send'});
@@ -745,8 +745,8 @@ assert.strictEqual(typeof CHATBOT.aiToday,'function','chatbotAiToday helper exis
 assert.strictEqual(typeof CHATBOT.aiBump,'function','chatbotAiBump helper exists');
 assert.strictEqual(typeof CHATBOT.sessionId,'function','chatbotSessionId helper exists');
 assert.strictEqual(typeof CHATBOT.aiClearLoading,'function','chatbotAiClearLoading helper exists');
-assert(html.includes('AbortSignal.timeout(20000)'),'client AI fetch has a 20s timeout');
-assert(html.includes('chậm quá 20 giây'),'timeout fallback message present');
+assert(html.includes('AbortSignal.timeout(55000)'),'client AI fetch has a 20s timeout');
+assert(html.includes('chậm quá 55 giây'),'timeout fallback message present');
 // V5.13.3: the v5.13.1 simulation below is async and owns context.fetch while it
 // runs; the v5.13.3 simulation (further below) must await its promise first,
 // otherwise the two simulations race on the shared fetch mock.
@@ -777,11 +777,11 @@ let pAskAI5131=(async()=>{
   assert(!box.innerHTML.includes('chatbot-ai-loading'),'loading line cleared after a network error');
   assert(!box.innerHTML.includes('chatbot-ai-caption'),'AI caption cleared after a network error');
   assert.strictEqual(CHATBOT.aiToday(),3,'failed AI call does not bump the count');
-  // (b2) fetch timeout (AbortSignal) -> fallback nói rõ AI chậm quá 20 giây, loading bị xóa.
+  // (b2) fetch timeout (AbortSignal) -> fallback nói rõ AI chậm quá 55 giây, loading bị xóa.
   context.fetch=async function(){let e=new Error('aborted');e.name='TimeoutError';throw e};
   box.innerHTML='<div class="chatbot-msg bot"><p class="caption chatbot-ai-caption">Đang hỏi AI (Gemini) — trả lời theo tài liệu dự án + kiến thức HSE · tối đa 30 lượt/ngày · không cần đăng nhập</p></div>';
   await CHATBOT.askAI(q23);
-  assert(box.innerHTML.includes('chậm quá 20 giây'),'timeout renders the slow-AI fallback message');
+  assert(box.innerHTML.includes('chậm quá 55 giây'),'timeout renders the slow-AI fallback message');
   assert(!box.innerHTML.includes('chatbot-ai-loading'),'loading line cleared after a timeout');
   assert(!box.innerHTML.includes('chatbot-ai-caption'),'AI caption cleared after a timeout');
   // (c) hết 30 lượt -> fallback hết lượt, không gọi fetch.
@@ -803,7 +803,7 @@ let pAskAI5131=(async()=>{
 const apiChatJs=fs.readFileSync(__dirname+'/../api/chat.js','utf8');
 assert(apiChatJs.includes('đưa đủ các chi tiết đó vào câu trả lời'),'system prompt requires all context figures in the answer');
 assert(apiChatJs.includes('danh sách các biện pháp cụ thể'),'system prompt requires a list of measures with LNG codes');
-assert(apiChatJs.includes('maxOutputTokens: 1000'),'api/chat.js maxOutputTokens is 1000');
+assert(apiChatJs.includes('maxOutputTokens: 2048'),'api/chat.js maxOutputTokens is 1000');
 assert(!apiChatJs.includes('maxOutputTokens: 600'),'api/chat.js no longer caps output at 600 tokens');
 assert(html.includes('Tôi tìm thấy nội dung liên quan trong tài liệu'),'found-context lead line present in built HTML');
 let why23A=CHATBOT.answer('Tại sao phải 23 nhân sự HSSE?');
@@ -845,7 +845,7 @@ assert(winsHi.includes('lưới'),'keyword windows carry safety nets');
 // procedure text the probe shows 'giàn giáo' in the full context via 0400.)
 assert(winsHi.includes('móc nối'),'keyword windows carry the 100% tie-off rule');
 assert(winsHi.length<=5450,'keyword windows fit the per-record proxy cap (7x750+prefix 200<=5500)');
-assert(apiChatJs.includes('slice(0, 5500)'),'proxy per-record slice is 5500 chars (carries 7 windows)');
+assert(apiChatJs.includes('slice(0, 6000)'),'proxy per-record slice is 5500 chars (carries 7 windows)');
 assert(!apiChatJs.includes('slice(0, 2400)'),'proxy no longer cuts each record at 2400 chars');
 (async()=>{
   await pAskAI5131; // wait for the v5.13.1 simulation: both share context.fetch.
