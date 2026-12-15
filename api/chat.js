@@ -110,6 +110,64 @@ const SYSTEM_PROMPT =
   "Không chuyển đổi số lao động thành tỉ lệ HSE hay bất kỳ tỉ lệ nào khác; chỉ trích số liệu đúng như trong ngữ cảnh. " +
   "Khi câu hỏi về tỉ lệ nhân sự và ngữ cảnh có cả hai lớp (chủ đầu tư + EPC/nhà thầu), tính và nêu cả tỉ lệ tổng hợp hai lớp.";
 
+
+// Cầu nối NotebookLM (không chính thức, tuỳ chọn): khi có NOTEBOOKLM_BRIDGE_URL +
+// NOTEBOOKLM_BRIDGE_KEY, câu hỏi được gửi sang sổ 59 quy trình qua cầu nối chạy
+// máy chủ riêng (tài khoản Google riêng). NotebookLM trả lời ~1 phút nên dùng
+// việc nền: POST tạo việc -> trả jobId ngay; client hỏi thăm GET /api/chat?job=
+// định kỳ. Cầu nối lỗi/timeout/hết hạn mức -> rơi về Gemini bên dưới, không vỡ
+// chat. Client gửi {prefer:"gemini"} để bỏ qua cầu nối (dùng khi việc nền thất bại).
+// TUYỆT ĐỐI không đặt cookie/master token NotebookLM vào env Vercel — chỉ đặt
+// URL cầu nối + khóa API của cầu nối.
+const BRIDGE_URL = String(process.env.NOTEBOOKLM_BRIDGE_URL || "").replace(/\/+$/, "");
+const BRIDGE_KEY = process.env.NOTEBOOKLM_BRIDGE_KEY || "";
+const BRIDGE_CREATE_TIMEOUT_MS = 8000;
+const BRIDGE_POLL_TIMEOUT_MS = 8000;
+
+function bridgeConfigured() {
+  return (/^https:\/\//.test(BRIDGE_URL) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BRIDGE_URL)) && BRIDGE_KEY.length >= 16;
+}
+
+async function bridgeCreateJob(question) {
+  const res = await fetch(BRIDGE_URL + "/ask", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + BRIDGE_KEY },
+    body: JSON.stringify({ question }),
+    signal: AbortSignal.timeout(BRIDGE_CREATE_TIMEOUT_MS),
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !data || !data.ok) {
+    const err = new Error("bridge http " + res.status);
+    err.status = res.status;
+    throw err;
+  }
+  return data; // {status:'done', answer, citations, cached} hoặc {job_id, status:'queued'}
+}
+
+async function bridgePollJob(jobId) {
+  const res = await fetch(BRIDGE_URL + "/jobs/" + encodeURIComponent(jobId), {
+    headers: { Authorization: "Bearer " + BRIDGE_KEY },
+    signal: AbortSignal.timeout(BRIDGE_POLL_TIMEOUT_MS),
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !data || !data.ok) {
+    const err = new Error("bridge poll http " + res.status);
+    err.status = res.status;
+    throw err;
+  }
+  return data; // {status:'queued|running|done|error', answer, citations, error}
+}
+
+function bridgeAnswerPayload(data) {
+  return {
+    ok: true,
+    answer: String(data.answer || ""),
+    citations: Array.isArray(data.citations) ? data.citations.slice(0, 20) : [],
+    source: "notebooklm",
+    cached: !!data.cached,
+  };
+}
+
 const usage = new Map(); // key -> {date, count, minute, minuteCount}
 const cache = new Map(); // sha256(prompt) -> {date, answer, model}
 
@@ -332,12 +390,30 @@ function send(res, status, obj) {
 }
 
 async function handler(req, res) {
-  if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
-    return send(res, 405, { ok: false, reason: "method" });
-  }
   if (!originAllowed(req)) {
     return send(res, 403, { ok: false, reason: "origin" });
+  }
+  // Hỏi thăm việc nền NotebookLM: GET /api/chat?job=<uuid>
+  if (req.method === "GET") {
+    let jobId = "";
+    try {
+      jobId = new URL(req.url || "", "https://thanghse.vercel.app").searchParams.get("job") || "";
+    } catch (e) {}
+    if (!bridgeConfigured() || !/^[0-9a-f-]{36}$/.test(jobId)) {
+      return send(res, 200, { ok: false, reason: "bridge_unavailable" });
+    }
+    try {
+      const data = await bridgePollJob(jobId);
+      if (data.status === "done" && data.answer) return send(res, 200, bridgeAnswerPayload(data));
+      if (data.status === "error") return send(res, 200, { ok: false, reason: "bridge_error" });
+      return send(res, 200, { ok: true, pending: true, source: "notebooklm" });
+    } catch (e) {
+      return send(res, 200, { ok: false, reason: "bridge_error" });
+    }
+  }
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "GET, POST");
+    return send(res, 405, { ok: false, reason: "method" });
   }
   const body = readBody(req);
   const rawQuestion = String(body.question || "").trim();
@@ -346,6 +422,27 @@ async function handler(req, res) {
     return send(res, 413, { ok: false, reason: "too_long" });
   }
   const question = rawQuestion.slice(0, MAX_QUESTION_CHARS);
+
+  // Ưu tiên cầu nối NotebookLM khi đã cấu hình (trừ khi client xin Gemini).
+  let limitCounted = false;
+  if (bridgeConfigured() && body.prefer !== "gemini") {
+    limitCounted = true;
+    if (overLimit(clientIp(req), sanitizeSessionId(body.sessionId))) {
+      try {
+        res.setHeader("Retry-After", "60");
+      } catch (e) {}
+      return send(res, 429, { ok: false, reason: "limit" });
+    }
+    try {
+      const data = await bridgeCreateJob(question);
+      if (data.status === "done" && data.answer) return send(res, 200, bridgeAnswerPayload(data));
+      if (data.job_id) {
+        return send(res, 200, { ok: true, pending: true, jobId: data.job_id, source: "notebooklm" });
+      }
+    } catch (e) {
+      // Cầu nối lỗi/hết hạn mức/timeout -> rơi xuống Gemini bên dưới.
+    }
+  }
 
   const key = process.env.GEMINI_API_KEY || "";
   if (!key) return send(res, 200, { ok: false, reason: "no_key" });
@@ -360,7 +457,7 @@ async function handler(req, res) {
     return send(res, 200, { ok: true, answer: hit.answer, model: hit.model, cached: true });
   }
 
-  if (overLimit(clientIp(req), sanitizeSessionId(body.sessionId))) {
+  if (!limitCounted && overLimit(clientIp(req), sanitizeSessionId(body.sessionId))) {
     try {
       res.setHeader("Retry-After", "60");
     } catch (e) {}
