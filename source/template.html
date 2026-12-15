@@ -738,9 +738,12 @@ body.ccc-mode .ccc-frame{flex:1;min-height:0;height:auto;border:0;border-radius:
 @media(max-width:860px){.ccc-exitbar .ccc-about{display:none}}
 /* V6 fix2 minor: CREATED BY chỉ 1 chỗ trong viewport — desktop giữ ở sidebar, ẩn bản topbar (761-960 sidebar ẩn nên topbar là bản duy nhất; footer giữ nguyên) */
 @media(min-width:961px){.topbar .compact-credit{display:none}}
-.topactions .chatbot-fab-label{cursor:pointer;font:inherit}
-.chatbot-widget{position:static}.chatbot-panel{top:76px;bottom:auto;right:18px}
-.topactions .chatbot-fab{width:40px;height:40px;flex:none}.topactions .chatbot-fab-label{box-shadow:none}
+/* 15/12/2026 anh Thắng: trợ lý dạng popup nút nổi góc màn hình, KHÔNG để trên thanh công cụ */
+.chatbot-widget{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px}
+.chatbot-fab-label{cursor:pointer;font:inherit}
+.chatbot-fab{width:56px;height:56px;flex:none}
+.chatbot-panel{position:fixed;top:auto;bottom:88px;right:18px;width:min(400px,calc(100vw - 24px));height:min(600px,calc(100dvh - 112px));z-index:60}
+@media(max-width:760px){.chatbot-widget{right:12px;bottom:calc(76px + env(safe-area-inset-bottom))}.chatbot-panel{right:12px;bottom:calc(144px + env(safe-area-inset-bottom));width:calc(100vw - 24px);height:min(560px,calc(100dvh - 168px))}.chatbot-fab-label{display:block}}
 #app[data-v6view="training"][data-v6tab="home"] :is(#mod-tr-docs,#mod-tr-matrix,#mod-tr-plan,#mod-tr-modules,#mod-tr-records,#mod-tr-nd44){display:none}
 #app[data-v6view="training"][data-v6tab="docs"] :is(#mod-tr-intro,#mod-tr-common,#mod-tr-decks,#mod-tr-matrix,#mod-tr-plan,#mod-tr-modules,#mod-tr-records,#mod-tr-nd44){display:none}
 #app[data-v6view="training"][data-v6tab="decks"] :is(#mod-tr-intro,#mod-tr-common,#mod-tr-docs,#mod-tr-matrix,#mod-tr-plan,#mod-tr-modules,#mod-tr-records,#mod-tr-nd44){display:none}
@@ -768,7 +771,7 @@ body.ccc-mode .ccc-frame{flex:1;min-height:0;height:auto;border:0;border-radius:
  .v6-bottomnav button{flex:1;min-height:52px;background:none;border:0;color:#a9c3d1;font-weight:700;font-size:11px;cursor:pointer;border-radius:10px}
  .v6-bottomnav button.active{color:var(--accent);background:#46d4c619}
  body{padding-bottom:68px}body.ccc-mode{padding-bottom:0}
- .topactions .chatbot-fab-label{display:none}.chatbot-panel{top:64px;right:8px}}
+}
 /* V6 fix round (QA/UX): tab-scoped content, iPad labels/topbar, notice, filters */
 .v6-notice{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--amber);background:#f4b63a1f;color:var(--text);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:13.5px}
 .v6-filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
@@ -793,7 +796,6 @@ body.ccc-mode .ccc-frame{flex:1;min-height:0;height:auto;border:0;border-radius:
  .topbar [data-action="fullscreen"]{display:none}
  .search-trigger span{white-space:nowrap}
  .topactions{gap:7px;flex:none}
- .topactions .chatbot-fab-label{display:none}
  .mode-toggle span{white-space:nowrap}
 }
 
@@ -3016,7 +3018,7 @@ function csvdownload(t){let rows=[t.columns,t.row];let csv='\ufeff'+rows.map(r=>
 function downloadChecklist(t){let columns=['ID','Tiêu chí review','Mức','Cách xác minh','Bằng chứng mong đợi','Trạng thái','Bằng chứng thực tế','Ghi chú / N/A reason'];let rows=t.checklist.map(c=>{let a=getReview(t,c.id);return [c.id,c.question,c.critical?'Trọng yếu':'Thông thường',c.how,c.evidence,a.status||'pending',a.evidence||'',a.note||'']});let csv='\ufeff'+[columns,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),'HSE_PMU_CHECKLIST_'+t.id+'.csv')}
 function downloadBlob(blob,name){let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 function exportProgress(){let payload={app:'HSE PMU Command',version:4,exportedAt:new Date().toISOString(),project:saved.context,tasks:saved.tasks,cases:saved.cases,templateChecks:saved.templateChecks,ownerMilestones:saved.ownerMilestones,riskPractice:saved.riskPractice};downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'HSE_PMU_Progress_'+new Date().toISOString().slice(0,10)+'.json')}
-function handleClick(e){const el=e.target.closest('[data-view],[data-task],[data-go-phase],[data-action],[data-template],[data-download-template],[data-download-checklist],[data-case],[data-choice],[data-next-case],[data-owner-decision],[data-owner-stage],[data-owner-legal],[data-risk],[data-nsrpdetail],[data-jump],[data-scroll],[data-deck],[data-deck-quiz],[data-node-detail],[data-ppt],[data-org-node]');if(!el)return;
+function handleClick(e){try{if(typeof chatbotOpen!=='undefined'&&chatbotOpen&&e.target&&e.target.closest&&!e.target.closest('#chatbotWidget'))chatbotClose()}catch(_){}const el=e.target.closest('[data-view],[data-task],[data-go-phase],[data-action],[data-template],[data-download-template],[data-download-checklist],[data-case],[data-choice],[data-next-case],[data-owner-decision],[data-owner-stage],[data-owner-legal],[data-risk],[data-nsrpdetail],[data-jump],[data-scroll],[data-deck],[data-deck-quiz],[data-node-detail],[data-ppt],[data-org-node]');if(!el)return;
 if(el.dataset.ppt){ui.ppt={url:el.dataset.ppt,title:el.dataset.pptTitle||'PowerPoint',slides:el.dataset.pptSlides||''};render();return}
 if(el.dataset.deck){chatbotClose();let d=deckById(el.dataset.deck);if(d){let s=Number(el.dataset.slide);ui.deck=d.id;ui.slide=Number.isInteger(s)?Math.min(Math.max(s,0),d.slides.length-1):0;ui.deckQuiz={};render()}else if(String(el.dataset.deck).indexOf('tdoc:')===0){ui.deck=el.dataset.deck;ui.slide=0;ui.deckQuiz={};trainingDocsKick();render()}return}
 if(el.dataset.deckQuiz!==undefined){let parts=String(el.dataset.deckQuiz).split(':');let qi=Number(parts[0]),oi=Number(parts[1]);if(Number.isInteger(qi)&&Number.isInteger(oi)&&ui.deckQuiz[qi]===undefined){ui.deckQuiz[qi]=oi;render()}return}
@@ -3128,7 +3130,7 @@ try{v61Restore()}catch(e){}try{v6ApplyHash(true)}catch(e){try{render()}catch(_){
 try{if(window.__v61ScrollY>0)setTimeout(()=>window.scrollTo(0,window.__v61ScrollY),350);
 let __v61st=null;window.addEventListener('scroll',()=>{clearTimeout(__v61st);__v61st=setTimeout(v61Persist,400)},{passive:true});}catch(e){}
 try{window.addEventListener&&window.addEventListener('hashchange',()=>v6ApplyHash(false))}catch(e){}
-try{let ta=document.querySelector('.topactions'),fab=document.querySelector('#chatbotFab'),lab=document.querySelector('.chatbot-fab-label');if(ta&&fab&&ta.appendChild){if(lab)ta.appendChild(lab);ta.appendChild(fab)}}catch(e){}
+/* trợ lý popup nút nổi: không chuyển nút lên thanh công cụ */
 $('#themeToggle').addEventListener('click',()=>{let isLight=document.documentElement.getAttribute('data-theme')==='light';document.documentElement.setAttribute('data-theme',isLight?'dark':'light');try{localStorage.setItem('hse_theme',isLight?'dark':'light')}catch{}});
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('hse_theme')||'dark')}catch{}
 $('#importFile').addEventListener('change',async e=>{let f=e.target.files?.[0];if(!f)return;try{let data=JSON.parse(await f.text());if(data.app!=='HSE PMU Command'||!data.tasks||typeof data.tasks!=='object')throw Error('Không đúng định dạng file tiến độ HSE PMU.');if(!confirm('Nhập file này sẽ ghi đè ghi chú/tiến độ hiện tại trong trình duyệt. Tiếp tục?'))return;saved.tasks={};for(let [id,v] of Object.entries(data.tasks)){if(task(id)&&v&&typeof v==='object'&&STATUS[v.status])saved.tasks[id]={status:v.status,note:String(v.note||'').slice(0,12000),evidence:String(v.evidence||'').slice(0,1200),owner:String(v.owner||'').slice(0,150),due:String(v.due||'').slice(0,10)}}saved.cases={};for(let [id,v] of Object.entries(data.cases||{})){let s=DATA.scenarios.find(x=>x.id===id);if(s&&Number.isInteger(v)&&v>=0&&v<s.choices.length)saved.cases[id]=v}saved.templateChecks={};for(let [tid,items] of Object.entries(data.templateChecks||{})){let t=DATA.templates.find(x=>x.id===tid);if(!t||!items||typeof items!=='object')continue;let out={};for(let c of t.checklist){let a=items[c.id];if(!a||typeof a!=='object')continue;let status=['pending','pass','fail','na'].includes(a.status)?a.status:'pending';out[c.id]={status,evidence:String(a.evidence||'').slice(0,500),note:String(a.note||'').slice(0,800)}}saved.templateChecks[tid]=out}
