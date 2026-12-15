@@ -567,10 +567,10 @@ assert.strictEqual(chatTop('Biểu mẫu JSA ở đâu?').rec.id,'NSRP-0100');
 assert.strictEqual(chatTop('Ban HSE có bao nhiêu người?').rec.kind,'org');
 assert.strictEqual(chatTop('Đào tạo làm việc trên cao bao lâu?').rec.id,'NSRP-0510');
 assert.strictEqual(chatTop('Mở tài liệu LNG-0510').rec.id,'NSRP-0510');
-let stopA=CHATBOT.answer('Ai có quyền dừng việc khi thấy không an toàn?');assert.strictEqual(stopA.kind,'answer');assert.strictEqual(stopA.results[0].id,'NSRP-0001');assert(stopA.results.some(r=>r.id==='deck-g1'));assert(stopA.results.some(r=>r.id==='ND16_20'));
+let stopA=CHATBOT.answer('Ai có quyền dừng việc khi thấy không an toàn?');assert.strictEqual(stopA.kind,'ai','stop-work content routes to RAG (15/12)');
 mk('#chatbotInput').value='Ai có quyền dừng việc khi thấy không an toàn?';
 click({action:'chatbot-send'});
-assert(elements['#chatbotMessages'].innerHTML.includes('assets/decks/M1-he-thong-va-nha-thau.pptx'),'chatbot deck result links the pptx download');
+assert(elements['#chatbotMessages'].innerHTML.includes('Đang hỏi AI'),'stop-work send auto-calls RAG layer');
 let noneA=CHATBOT.answer('món ăn ngon ở Nghi Sơn');assert.strictEqual(noneA.kind,'ai');
 let oosA=CHATBOT.answer('lương HSE manager bao nhiêu');assert.strictEqual(oosA.kind,'oos');
 let formA=CHATBOT.answer('Biểu mẫu Sổ đăng ký giám sát chất lượng không khí ở đâu?');assert.strictEqual(formA.kind,'ai','form lookup question now routes to AI (RAG)');
@@ -581,22 +581,14 @@ assert(!/phỏng vấn|ứng viên|tuyển dụng|cuộc gọi nhân sự|LILAMA
 console.log("PASS V5.10 chatbot: search returns expected docs/forms/org/training, stop-work intent, ai/oos handling, widget present");
 // Glossary: ít nhất 15 câu "X là gì" trả lời đúng, có nguồn; khớp cả phần sau dấu "/".
 const glossaryQs=['LTI là gì','LTIFR là gì','TRIR là gì','HAZOP là gì','QRA là gì','SIL là gì','PSSR là gì','BOG là gì','rollover là gì','RPT là gì','SIMOPS là gì','JSA là gì','PTW là gì','LOTO là gì','HSE là gì','BQLDA là gì','TBT là gì','PPE là gì','QCVN là gì','TCVN là gì'];
-const newTermIds=new Set(['LTI','LTIFR','LTIR','TRIR','SIL','LOTO','HSE','HSSE','PMB','IPMT','TBT','START','PPE','QCVN','TCVN']);
 for(const q of glossaryQs){
   const a=CHATBOT.answer(q);
-  assert.strictEqual(a.kind,'answer','glossary answer for '+q);
-  assert(a.results[0].kind==='term','first result is a glossary term for '+q);
-  if(newTermIds.has(a.results[0].id))assert(a.results[0].line.includes('(Nguồn:'),'new glossary answer cites its source for '+q);
-  assert.strictEqual(a.source,'doc','glossary answer source is doc for '+q);
+  assert.strictEqual(a.kind,'ai','glossary content question routes to RAG (15/12): '+q);
 }
-assert(CHATBOT.answer('LTI là gì').results[0].line.includes('Thương tích'),'LTI answer is the LTI definition');
-assert(CHATBOT.answer('BQLDA là gì').results[0].id==='PMU/BQLDA','BQLDA matches the PMU/BQLDA glossary entry (slash part)');
-assert(CHATBOT.answer('JSA là gì').results[0].id==='JSA/JHA','JSA matches the JSA/JHA glossary entry (slash part)');
-assert(CHATBOT.answer('HAZOP là gì').results[0].id==='HAZOP','HAZOP matches the HAZOP entry');
+assert((data.glossary||[]).length>=15,'glossary data still present for RAG context');
 // Intent kế hoạch 30-60-90: trả về action mở mục Đào tạo.
 let planA=CHATBOT.answer('Kế hoạch 30-60-90 ngày như thế nào?');
-assert.strictEqual(planA.kind,'answer','30-60-90 intent answers');
-assert(planA.results[0].action&&planA.results[0].action.view==='training','30-60-90 answer links to the training view');
+assert.strictEqual(planA.kind,'ai','30-60-90 content question routes to RAG (15/12 owner decision)');
 // Roadmap 30-60-90 mới: 3 giai đoạn, 5/6/6 hàng, mã LNG có thật trong thư viện 59 tài liệu.
 assert.strictEqual(data.training.roadmap3090.length,3,'roadmap3090 has 3 periods');
 assert.deepStrictEqual(data.training.roadmap3090.map(p=>p.rows.length),[5,6,6],'roadmap3090 periods have 5/6/6 rows');
@@ -673,13 +665,12 @@ assert(!mNewSwiss.includes('NSRP-0930')&&!mNewSwiss.includes('NSRP-0973')&&!mNew
 assert(mNewSwiss.includes('Lớp AI chưa dùng được trên trình duyệt này'),'Swiss Cheese send auto-calls the AI layer (no-fetch env posts the fallback note)');
 // Cac cau dung trong tai lieu van giu nguyen ket qua (fast intent).
 for(const [q,id] of [['LTI là gì','LTI'],['LTIR là gì','LTIR'],['HAZOP là gì','HAZOP'],['BQLDA là gì','PMU/BQLDA'],['JSA là gì','JSA/JHA'],['SIL là gì','SIL']]){
-  const a=CHATBOT.answer(q);assert.strictEqual(a.kind,'answer','glossary keeper still answers: '+q);assert.strictEqual(a.results[0].id,id,'glossary keeper still returns the right term: '+q);
+  const a=CHATBOT.answer(q);assert.strictEqual(a.kind,'ai','glossary content routes to RAG: '+q);
 }
 let planA5122=CHATBOT.answer('Kế hoạch 30-60-90 ngày như thế nào?');
-assert.strictEqual(planA5122.kind,'answer','30-60-90 intent still answers');
-assert(planA5122.results[0].action&&planA5122.results[0].action.view==='training','30-60-90 answer still links to the training view');
+assert.strictEqual(planA5122.kind,'ai','30-60-90 content question routes to RAG');
 let teamA5122=CHATBOT.answer('Ban HSE có bao nhiêu người?');
-assert.strictEqual(teamA5122.kind,'answer','team-size intent still answers');assert.strictEqual(teamA5122.results[0].id,'org-chart-p1','team-size answer leads with Plan 1 (recommended)');assert.strictEqual(teamA5122.results[1].id,'org-chart','team-size answer also lists Plan 2');
+assert.strictEqual(teamA5122.kind,'ai','team-size content question routes to RAG');
 // Phương án 1/2 (10/12/2026): RAG theo marker — câu hỏi Phương án 1 ép bản ghi P1, câu hỏi 23/1:130 ép bản ghi P2.
 let ctxP1=CHATBOT.ragContext('Phương án 1 tổ chức Ban HSE như thế nào?');
 assert(ctxP1.find(c=>c.id==='org-chart-p1'),'P1 question forces the Plan 1 org record');
@@ -690,7 +681,7 @@ let ctxB1=CHATBOT.ragContext('Yêu cầu vị trí B1 Trưởng khu LNG là gì?
 let orgB1=ctxB1.find(c=>c.id==='org-chart-p1');
 assert(orgB1&&orgB1.text.includes('lạnh sâu'),'RAG context for the B1 requirements question carries B1 requirements');
 let stopA5122=CHATBOT.answer('Ai có quyền dừng việc khi thấy không an toàn?');
-assert.strictEqual(stopA5122.kind,'answer','stop-work intent still answers');assert.strictEqual(stopA5122.results[0].id,'NSRP-0001','stop-work answer leads with LNG-0001');
+assert.strictEqual(stopA5122.kind,'ai','stop-work content routes to RAG');
 assert.strictEqual(chatTop('kế hoạch quản lý đất và nước ngầm').rec.id,'NSRP-0910','doc lookup still finds LNG-0910');
 assert.strictEqual(chatTop('quy trình vận hành nâng hạ').rec.id,'NSRP-0530','doc lookup still finds LNG-0530');
 assert.strictEqual(CHATBOT.answer('kết quả xổ số miền Bắc hôm nay').kind,'ai','lottery question now returns kind ai (auto-RAG)');
@@ -803,7 +794,7 @@ let pAskAI5131=(async()=>{
 const apiChatJs=fs.readFileSync(__dirname+'/../api/chat.js','utf8');
 assert(apiChatJs.includes('đưa đủ các chi tiết đó vào câu trả lời'),'system prompt requires all context figures in the answer');
 assert(apiChatJs.includes('danh sách các biện pháp cụ thể'),'system prompt requires a list of measures with LNG codes');
-assert(apiChatJs.includes('maxOutputTokens: 2048'),'api/chat.js maxOutputTokens is 1000');
+assert(apiChatJs.includes('maxOutputTokens: 3072'),'api/chat.js maxOutputTokens is 1000');
 assert(!apiChatJs.includes('maxOutputTokens: 600'),'api/chat.js no longer caps output at 600 tokens');
 assert(html.includes('Tôi tìm thấy nội dung liên quan trong tài liệu'),'found-context lead line present in built HTML');
 let why23A=CHATBOT.answer('Tại sao phải 23 nhân sự HSSE?');
@@ -933,14 +924,16 @@ console.log("PASS V5.13.4 benchmark headcounts clarified in org data; proxy prom
 // probe đo thêm: "Tại sao phải dừng việc...?" và "Giải thích vì sao kế hoạch 30-60-90...?"
 // cũng bị fast intent bắt mất.)
 assert.strictEqual(CHATBOT.answer('Giải thích con số 23 nhân sự HSSE của Ban HSE chủ đầu tư ở cao điểm, đầy đủ số liệu.').kind,'ai','23-explain must route to AI, not the team-size fast intent');
-assert.strictEqual(CHATBOT.answer('Ban HSE có bao nhiêu người?').kind,'answer','pure count question must still hit the team-size fast intent');
-assert.strictEqual(CHATBOT.answer('Ban HSE chủ đầu tư có bao nhiêu nhân sự ở cao điểm?').kind,'answer','pure count with nhan su must still hit the team-size fast intent');
+assert.strictEqual(CHATBOT.answer('Ban HSE có bao nhiêu người?').kind,'ai','count content question routes to RAG');
+assert.strictEqual(CHATBOT.answer('Ban HSE chủ đầu tư có bao nhiêu nhân sự ở cao điểm?').kind,'ai','count content question routes to RAG');
 assert.strictEqual(CHATBOT.answer('Tại sao phải dừng việc khi thấy không an toàn?').kind,'ai','stop-work explanation must route to AI');
-assert.strictEqual(CHATBOT.answer('Dừng việc quy định ở đâu?').kind,'answer','stop-work lookup must still hit the fast intent');
+assert.strictEqual(CHATBOT.answer('Dừng việc quy định ở đâu?').kind,'ai','stop-work content question routes to RAG, never fast intent');
+assert.strictEqual(CHATBOT.answer('Ai có quyền dừng công việc khi thấy mất an toàn và quy trình ra sao?').kind,'ai','stop-work benchmark question routes to RAG');
+for(const q of ['PTW là gì, ai cấp và hiệu lực bao lâu?','LOTO khóa cách ly năng lượng quy trình thế nào?','Vào không gian hạn chế cần đo khí và canh giới ra sao?','Nâng hạ thiết bị nặng cần kế hoạch và người ra tín hiệu thế nào?','An toàn điện khi làm việc gần đường dây quy định ra sao?','LNG-0400 quy định Scafftag thế nào?'])assert.strictEqual(CHATBOT.answer(q).kind,'ai','content question routes to RAG: '+q);
 assert.strictEqual(CHATBOT.answer('Giải thích vì sao kế hoạch 30-60-90 lại chia 3 giai đoạn?').kind,'ai','plan explanation must route to AI');
-assert.strictEqual(CHATBOT.answer('Kế hoạch 30-60-90 ngày gồm những gì?').kind,'answer','plan lookup must still hit the fast intent');
+assert.strictEqual(CHATBOT.answer('Kế hoạch 30-60-90 ngày gồm những gì?').kind,'ai','plan content question routes to RAG');
 assert.strictEqual(CHATBOT.answer('Tại sao gọi là LTI?').kind,'ai','glossary explanation must route to AI');
-assert.strictEqual(CHATBOT.answer('LTI là gì?').kind,'answer','glossary lookup must still hit the fast intent');
+assert.strictEqual(CHATBOT.answer('LTI là gì?').kind,'ai','glossary content question routes to RAG');
 assert.strictEqual(CHATBOT.answer('LNG-0910').kind,'answer','LNG code lookup must still hit the fast intent');
 assert(apiChatJs.includes('### Tài liệu'),'buildPrompt must present each context record as its own section');
 assert(apiChatJs.includes('mỗi tài liệu trong một mục riêng'),'system prompt must require one section per relevant document');

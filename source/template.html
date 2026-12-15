@@ -3671,31 +3671,14 @@ function chatbotAnswer(query){
  let nq=norm(query||'');
  if(!nq)return {kind:'empty',source:'doc',text:CHATBOT_EMPTY,results:[]};
  if(/tien luong|thu nhap|luong (hse|manager|nhan vien|thang)/.test(nq))return {kind:'oos',source:'doc',text:CHATBOT_OUT_OF_SCOPE,results:[]};
- if(/dung viec|dung cong viec/.test(nq)&&!chatbotIsExplain(nq)){
-  let idx=chatbotBuildIndex();
-  let docR=idx.recs.find(r=>r.kind==='doc'&&r.id==='NSRP-0001');
-  let deckR=idx.recs.find(r=>r.kind==='deck'&&r.id==='deck-g1');
-  let legalR=idx.recs.find(r=>r.kind==='legal'&&r.id==='ND16_20');
-  let a1=(DATA.orgChart.chartA.roles||[]).find(r=>r.code==='A1');
-  let lead='Theo tài liệu của dự án: Quy tắc Vàng của dự án và quyền dừng việc khi thấy không an toàn (LNG-0001).'+(a1?' Trưởng ban HSE: '+a1.duty+'.':'')+' Cơ sở: NĐ 207/2026/NĐ-CP Điều 16 khoản 20.';
-  let results=[];if(docR)results.push(chatbotResultLine(docR));if(deckR)results.push(chatbotResultLine(deckR));if(legalR)results.push(chatbotResultLine(legalR));
-  return {kind:'answer',source:'doc',text:lead,results:results};
- }
-  /* V5.13: fast intent tra cuu chinh xac ma LNG-xxxx (giu y hanh vi cu: mo dung tai lieu). */
- let lm=nq.match(/lng[- ]?(\d{4})/);
+ /* 15/12/2026 (anh Thắng chốt): câu hỏi NỘI DUNG đi thẳng RAG — gỡ mọi fast
+    intent nội dung (dừng việc, đếm người, kế hoạch 30-60-90, thuật ngữ) vì
+    chúng chặn mất câu chuyên môn và trả thẻ tóm tắt nông (câu dừng việc live
+    16:20 chỉ hiện đoạn Quy tắc Vàng, thiếu quy trình). Chỉ giữ tra cứu điều
+    hướng thuần túy: gõ đúng mã LNG-xxxx hoặc "mở/tìm/xem LNG-xxxx". Câu hỏi
+    có mã kèm nội dung ("LNG-0400 quy định Scafftag thế nào") đi RAG. */
+ let lm=nq.match(/^(?:mo|tim|xem|tai lieu)?\s*lng[- ]?(\d{4})\s*\??$/);
  if(lm){let it=nsrpItem('NSRP-'+lm[1]);if(it){let idx=chatbotBuildIndex();let rec=idx.recs.find(r=>r.kind==='doc'&&r.id===it.id);if(rec)return {kind:'answer',source:'doc',text:chatbotIntro(rec),results:[chatbotResultLine(rec)]};}}
- /* V5.13.5: fast intent dem so nguoi chi bat cau hoi dem thuan tuy ("bao nhieu
-    nguoi/nhan su/can bo") va KHONG chua tu hoi ly giai — cau "giai thich con so
-    23..." live v5.13.4 bi intent nay bat mat nen chi tra the tom tat, thieu
-    3.000/EPC 1:50/1:37; cau ly giai di duong AI. */
- if(/bao nhieu (nguoi|nhan su|can bo)/.test(nq)&&!chatbotIsExplain(nq)){let idx=chatbotBuildIndex();let org1=idx.recs.find(r=>r.id==='org-chart-p1'),org2=idx.recs.find(r=>r.id==='org-chart');let list=[org1,org2].filter(Boolean);if(list.length)return {kind:'answer',source:'doc',text:'Có hai phương án tổ chức trên site — Phương án 1 (đề xuất) 12 người ở cao điểm, Phương án 2 (thiết kế gốc) 23 người ở cao điểm:',results:list.map(r=>chatbotResultLine(r))};}
-  let planA=chatbotPlan3090(nq);if(planA)return planA;
- let termA=chatbotGlossaryAnswer(nq);if(termA)return termA;
- /* V5.13 RAG-first: moi cau khong khop fast intent (ma LNG, thuat ngu, so nguoi,
-    dung viec, ke hoach 30-60-90) deu di duong AI tu dong (kind 'ai'); chatbotSend
-    goi chatbotAskAI ngay, khong con nut bam. Danh sach offline chi dung lam du
-    phong khi AI goi that bai (chatbotOfflineList). */
- /* V5.13.2: dòng dẫn kind 'ai' phải đúng sự thật — trước đây luôn ghi "không tìm thấy" dù ngữ cảnh truy hồi thực ra CÓ bản ghi liên quan (ví dụ câu why-23 có org + budget trong ngữ cảnh). Nay kiểm tra ngữ cảnh trước: có bản ghi thì ghi "tìm thấy", chỉ ghi "không tìm thấy" khi ngữ cảnh thực sự rỗng. */
  let aiCtx=[];try{aiCtx=chatbotRagContext(query)}catch(e){aiCtx=[]}
  return {kind:'ai',source:'doc',text:(aiCtx&&aiCtx.length>0)?CHATBOT_AI_FOUND:CHATBOT_NO_MATCH,results:[]};
 }

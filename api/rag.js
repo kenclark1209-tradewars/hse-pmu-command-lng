@@ -79,7 +79,7 @@ for (let i = 0; i < N; i++) {
   for (const w of tf.keys()) df.set(w, (df.get(w) || 0) + 1);
 }
 const avgLen = totalLen / Math.max(N, 1);
-const foldedText = CH.map((c) => fold(c.x));
+const foldedText = CH.map((c) => fold(c.x).replace(/\s+/g, " "));
 
 function idf(w) {
   const n = df.get(w) || 0;
@@ -112,33 +112,49 @@ function retrieve(question, opts) {
   // Phrase bonus: exact folded phrase fragments from question present in chunk title/section
   const phrases = [];
   for (let i = 0; i + 1 < qToks.length; i++) phrases.push(qToks[i] + " " + qToks[i + 1]);
-  if (/dung|ngung|stop work/.test(foldedQ)) phrases.push("dung viec", "stop work", "quy tac vang", "ngung viec");
+  if (/dung|ngung|stop work/.test(foldedQ)) phrases.push("dung viec", "stop work", "quy tac vang", "ngung viec", "ngung su dung", "thong bao hanh vi", "dieu kien khong an toan", "khac phuc", "kiem tra lai", "the do", "bao cao cho giam sat", "dinh chi", "tam dung");
+  if (/ptw|giay phep/.test(foldedQ)) phrases.push("giay phep lam viec", "ptw", "cap phep", "hieu luc");
+  if (/loto|khoa cach ly|dien/.test(foldedQ)) phrases.push("loto", "khoa cach ly", "gan the", "nguon nang luong");
+  if (/khong gian han che|confined/.test(foldedQ)) phrases.push("khong gian han che", "do khi", "canh gioi", "cuu ho");
+  if (/nang ha|can cau|cau/.test(foldedQ)) phrases.push("nang ha", "ke hoach nang", "tai trong", "nguoi ra tin hieu");
   if (/lel|chay no|khong gian han che/.test(foldedQ)) phrases.push("lel", "gioi han chay no", "thu khi");
   const ranked = [];
   for (let i = 0; i < N; i++) {
     if (scores[i] <= 0) continue;
     let s = scores[i];
-    const head = fold(CH[i].t + " " + CH[i].s);
+    const head = fold(CH[i].t + " " + CH[i].s).replace(/\s+/g, " ");
     for (const p of phrases) {
-      if (head.includes(p)) s += 2.2;
+      if (head.includes(p)) s += 3.5;
       let cnt = 0, pos = foldedText[i].indexOf(p);
       while (pos !== -1 && cnt < 3) { cnt++; pos = foldedText[i].indexOf(p, pos + p.length); }
-      s += cnt * 1.8;
+      s += cnt * 3.2;
     }
     if (CH[i].k === "legal") s *= 1.05;
+    // Câu dừng việc: đoạn chứa đúng cụm "dừng việc" là bằng chứng lõi
+    // (Quy tắc Vàng, quyền nhà thầu phụ, quyền chủ đầu tư) — thưởng mạnh
+    // để không bị đoạn pháp lý/JSA chung chung đẩy ra khỏi ngữ cảnh.
+    if (/dung|ngung|stop work/.test(foldedQ)) {
+      if (foldedText[i].includes("dung viec")) s += 14;
+      if (head.includes("quy tac vang")) s += 8;
+      if (foldedText[i].includes("ngung su dung")) s += 5;
+    }
     ranked.push([s, i]);
   }
   ranked.sort((a, b2) => b2[0] - a[0]);
   const out = [];
   const perDoc = new Map();
+  let legalCount = 0;
+  const legalQuestion = /luat|nghi dinh|phap ly|dieu \d|qcvn/.test(foldedQ);
   let chars = 0;
   for (const [s, i] of ranked) {
     if (out.length >= o.maxChunks || chars >= o.maxChars) break;
     const c = CH[i];
     const key = c.d || c.c;
     if ((perDoc.get(key) || 0) >= o.perDoc) continue;
+    if (c.k === "legal" && !legalQuestion && legalCount >= 4) continue;
     if (chars + c.x.length > o.maxChars && out.length >= 6) continue;
     perDoc.set(key, (perDoc.get(key) || 0) + 1);
+    if (c.k === "legal") legalCount += 1;
     chars += c.x.length;
     out.push({ chunk: c, score: Math.round(s * 100) / 100 });
   }
