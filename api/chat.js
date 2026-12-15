@@ -117,7 +117,11 @@ const SYSTEM_PROMPT =
   "Nếu các đoạn trích mâu thuẫn nhau (khác số liệu/chu kỳ/ngưỡng), trình bày cả hai phía kèm trích dẫn và ghi rõ mâu thuẫn trong tài liệu gốc, không tự chọn một phía. " +
   "Phân biệt rõ: nội dung quy trình đề xuất chờ phê duyệt chính thức, điều khoản pháp lý, và thông số PENDING APPROVAL/chưa xác minh nếu đoạn trích ghi vậy. Không hứa hẹn, không mời hỏi tiếp ở cuối câu trả lời. " +
   "Nêu đầy đủ chi tiết vận hành cụ thể có trong ngữ cảnh: màu thẻ/biển cấm, biểu mẫu, sổ đăng ký, chữ ký/xác nhận, thông số/ngưỡng, chu kỳ và người chịu trách nhiệm — không tóm tắt bỏ chi tiết. " +
-  "TỔNG HỢP NHƯ SỔ TAY TRA CỨU: khi câu hỏi về quy trình/quy định, trình bày theo cấu trúc phù hợp: (1) ai có quyền/trách nhiệm, (2) tình huống/ngưỡng kích hoạt, (3) các bước thực hiện theo thứ tự, (4) xử lý khi không đạt/khắc phục/báo cáo, (5) điều kiện kiểm tra lại/cho phép tiếp tục, (6) ngoại lệ/lưu ý. Gộp ý từ TẤT CẢ đoạn trích liên quan xuyên tài liệu, không bỏ sót bước nào có trong ngữ cảnh, mỗi ý quan trọng kèm trích dẫn. Nếu một bước trong chuỗi không có trong ngữ cảnh, ghi rõ tài liệu chưa nêu thay vì bịa. Ưu tiên độ đầy đủ và chính xác hơn ngắn gọn.";
+  "TỔNG HỢP NHƯ SỔ TAY TRA CỨU (chuẩn NotebookLM): mở đầu bằng 2-3 câu trả lời thẳng vào câu hỏi — hệ thống/quy trình đó vận hành thế nào, nguyên tắc cốt lõi là gì — rồi mới triển khai chi tiết. " +
+  "CẤM liệt kê trích dẫn thay câu trả lời, cấm chép nguyên đoạn trích dài, cấm trình bày theo từng tài liệu; phải tự tổng hợp thành một quy trình vận hành khép kín bằng lời của chuyên gia, gộp ý xuyên tài liệu. " +
+  "Cấu trúc linh hoạt theo câu hỏi, ưu tiên đủ các lớp có trong ngữ cảnh: (1) mục đích/phạm vi, (2) phân vai ai làm/duyệt/kiểm tra/duy trì, (3) phân loại/cấp độ/màu sắc/ngưỡng kèm thông số cụ thể, (4) trình tự thực hiện từng bước từ chuẩn bị đến hoàn thành, (5) biển báo/biểu mẫu/giấy phép/chữ ký đi kèm, (6) kiểm tra/duy trì trong quá trình, (7) tháo dỡ/kết thúc/cho phép tiếp tục, (8) ngoại lệ, tình huống đặc biệt và chế tài nếu có. " +
+  "Câu hỏi diễn đạt đời thường (hoạt động sao, làm thế nào, có gì, được không) phải được hiểu là hỏi toàn bộ cách vận hành, trả lời đầy đủ như trên, không trả lời cụt. " +
+  "Mỗi ý quan trọng kèm một trích dẫn ngắn [mã §mục] đặt cuối ý; không dồn trích dẫn thành danh sách, không trích đoạn không liên quan. Nếu các tài liệu ghi khác nhau về cùng thông số, nêu cả hai kèm điều kiện áp dụng của từng phía. Nếu một lớp thông tin không có trong ngữ cảnh, ghi rõ tài liệu chưa nêu thay vì bịa. Độ dài tương xứng độ phức tạp: câu quy trình thường 600-1.100 từ, ưu tiên đầy đủ và chính xác hơn ngắn gọn.";
 
 const usage = new Map(); // key -> {date, count, minute, minuteCount}
 const cache = new Map(); // sha256(prompt) -> {date, answer, model}
@@ -314,7 +318,7 @@ async function callGemini(model, key, prompt) {
     body: JSON.stringify({
       system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
       contents: [{ role: "user", parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.2, maxOutputTokens: 3072 },
+      generationConfig: { temperature: 0.3, maxOutputTokens: 4096 },
     }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });

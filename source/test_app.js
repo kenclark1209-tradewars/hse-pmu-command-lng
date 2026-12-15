@@ -794,7 +794,7 @@ let pAskAI5131=(async()=>{
 const apiChatJs=fs.readFileSync(__dirname+'/../api/chat.js','utf8');
 assert(apiChatJs.includes('đưa đủ các chi tiết đó vào câu trả lời'),'system prompt requires all context figures in the answer');
 assert(apiChatJs.includes('danh sách các biện pháp cụ thể'),'system prompt requires a list of measures with LNG codes');
-assert(apiChatJs.includes('maxOutputTokens: 3072'),'api/chat.js maxOutputTokens is 1000');
+assert(apiChatJs.includes('maxOutputTokens: 4096'),'api/chat.js maxOutputTokens is 1000');
 assert(!apiChatJs.includes('maxOutputTokens: 600'),'api/chat.js no longer caps output at 600 tokens');
 assert(html.includes('Tôi tìm thấy nội dung liên quan trong tài liệu'),'found-context lead line present in built HTML');
 let why23A=CHATBOT.answer('Tại sao phải 23 nhân sự HSSE?');
