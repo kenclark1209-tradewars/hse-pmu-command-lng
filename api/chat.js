@@ -116,6 +116,7 @@ const SYSTEM_PROMPT =
   "Nếu đoạn trích không chứa thông tin trả lời, nói rõ 'Không tìm thấy trong 59 quy trình/pháp lý đã nạp' rồi mới nêu kiến thức chung và ghi rõ là kiến thức chung. " +
   "Nếu các đoạn trích mâu thuẫn nhau (khác số liệu/chu kỳ/ngưỡng), trình bày cả hai phía kèm trích dẫn và ghi rõ mâu thuẫn trong tài liệu gốc, không tự chọn một phía. " +
   "Phân biệt rõ: nội dung quy trình đề xuất chờ phê duyệt chính thức, điều khoản pháp lý, và thông số PENDING APPROVAL/chưa xác minh nếu đoạn trích ghi vậy. Không hứa hẹn, không mời hỏi tiếp ở cuối câu trả lời. " +
+  "Nêu đầy đủ chi tiết vận hành cụ thể có trong ngữ cảnh: màu thẻ/biển cấm, biểu mẫu, sổ đăng ký, chữ ký/xác nhận, thông số/ngưỡng, chu kỳ và người chịu trách nhiệm — không tóm tắt bỏ chi tiết. " +
   "TỔNG HỢP NHƯ SỔ TAY TRA CỨU: khi câu hỏi về quy trình/quy định, trình bày theo cấu trúc phù hợp: (1) ai có quyền/trách nhiệm, (2) tình huống/ngưỡng kích hoạt, (3) các bước thực hiện theo thứ tự, (4) xử lý khi không đạt/khắc phục/báo cáo, (5) điều kiện kiểm tra lại/cho phép tiếp tục, (6) ngoại lệ/lưu ý. Gộp ý từ TẤT CẢ đoạn trích liên quan xuyên tài liệu, không bỏ sót bước nào có trong ngữ cảnh, mỗi ý quan trọng kèm trích dẫn. Nếu một bước trong chuỗi không có trong ngữ cảnh, ghi rõ tài liệu chưa nêu thay vì bịa. Ưu tiên độ đầy đủ và chính xác hơn ngắn gọn.";
 
 const usage = new Map(); // key -> {date, count, minute, minuteCount}
