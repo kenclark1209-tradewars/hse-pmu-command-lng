@@ -63,21 +63,23 @@
 // Chưa có key thì endpoint trả {ok:false, reason:'no_key'} và app vẫn chạy bằng bot offline.
 
 const crypto = require("crypto");
+let ragRetrieve = null;
+try { ragRetrieve = require("./rag.js").retrieve; } catch (e) { ragRetrieve = null; }
 
 const PRIMARY_MODEL = process.env.GEMINI_MODEL_PRIMARY || "gemini-3.5-flash-lite";
 const FALLBACK_MODEL = process.env.GEMINI_MODEL_FALLBACK || "gemma-4-31b-it";
 const MAX_PER_SESSION_PER_DAY = 30;
 const MAX_PER_IP_PER_DAY = 60;
 const MAX_PER_IP_PER_MINUTE = 10;
-const MAX_CONTEXT_CHARS = 12000;
+const MAX_CONTEXT_CHARS = 48000;
 const MAX_QUESTION_CHARS = 500;
 const MAX_QUESTION_RAW_CHARS = 5000;
 const MAX_CONTEXT_RAW_CHARS = 60000;
-const MAX_CONTEXT_RECORDS = 5;
+const MAX_CONTEXT_RECORDS = 16;
 const MAX_TITLE_CHARS = 200;
 const MAX_SESSION_ID_CHARS = 128;
 const MAX_TRACKED_KEYS = 5000;
-const TIMEOUT_MS = 8000;
+const TIMEOUT_MS = 25000;
 const CACHE_MAX = 100;
 
 const DEFAULT_ALLOWED_HOSTS = ["thanghse.vercel.app", "localhost", "127.0.0.1", "::1"];
@@ -108,7 +110,12 @@ const SYSTEM_PROMPT =
   "Đáp án phải dùng và trích dẫn từng tài liệu trong ngữ cảnh có nội dung liên quan — " +
   "trình bày mỗi tài liệu trong một mục riêng ghi rõ mã LNG-xxxx của nó; không chỉ dùng tài liệu đầu tiên. " +
   "Không chuyển đổi số lao động thành tỉ lệ HSE hay bất kỳ tỉ lệ nào khác; chỉ trích số liệu đúng như trong ngữ cảnh. " +
-  "Khi câu hỏi về tỉ lệ nhân sự và ngữ cảnh có cả hai lớp (chủ đầu tư + EPC/nhà thầu), tính và nêu cả tỉ lệ tổng hợp hai lớp.";
+  "Khi câu hỏi về tỉ lệ nhân sự và ngữ cảnh có cả hai lớp (chủ đầu tư + EPC/nhà thầu), tính và nêu cả tỉ lệ tổng hợp hai lớp. " +
+  "RAG 59 QUY TRÌNH: ngữ cảnh là các đoạn trích truy hồi từ 59 quy trình LNG, pháp lý và biểu mẫu, mỗi đoạn ghi mã tài liệu và mục. " +
+  "Trả lời chi tiết, có cấu trúc (tiêu đề ngắn + gạch đầu dòng khi phù hợp), bám đúng đoạn trích; mỗi ý quan trọng kèm trích dẫn dạng [LNG-0400 §5.4] hoặc [NĐ 207/2026/NĐ-CP Điều 16] đúng mã/mục ghi ở đầu đoạn trích, không tự chế mã/mục. " +
+  "Nếu đoạn trích không chứa thông tin trả lời, nói rõ 'Không tìm thấy trong 59 quy trình/pháp lý đã nạp' rồi mới nêu kiến thức chung và ghi rõ là kiến thức chung. " +
+  "Nếu các đoạn trích mâu thuẫn nhau (khác số liệu/chu kỳ/ngưỡng), trình bày cả hai phía kèm trích dẫn và ghi rõ mâu thuẫn trong tài liệu gốc, không tự chọn một phía. " +
+  "Phân biệt rõ: nội dung quy trình đề xuất chờ phê duyệt chính thức, điều khoản pháp lý, và thông số PENDING APPROVAL/chưa xác minh nếu đoạn trích ghi vậy. Không hứa hẹn, không mời hỏi tiếp ở cuối câu trả lời.";
 
 const usage = new Map(); // key -> {date, count, minute, minuteCount}
 const cache = new Map(); // sha256(prompt) -> {date, answer, model}
@@ -272,7 +279,7 @@ function buildPrompt(question, context) {
     // v5.13.5: mỗi bản ghi một mục riêng "### Tài liệu N: <tiêu đề>" để model
     // thấy mỗi tài liệu là một nguồn riêng phải dùng (live v5.13.4 chỉ dùng
     // bản ghi đầu dù prompt đã yêu cầu trích tất cả).
-    const text = sanitizeUntrusted(c.text).slice(0, 5500);
+    const text = sanitizeUntrusted(c.text).slice(0, 6000);
     const heading = "### Tài liệu " + (i + 1) + ": " + title + "\n";
     const room = budget - heading.length;
     if (room <= 0) break;
@@ -305,7 +312,7 @@ async function callGemini(model, key, prompt) {
     body: JSON.stringify({
       system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
       contents: [{ role: "user", parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.2, maxOutputTokens: 1000 },
+      generationConfig: { temperature: 0.2, maxOutputTokens: 2048 },
     }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
@@ -350,14 +357,34 @@ async function handler(req, res) {
   const key = process.env.GEMINI_API_KEY || "";
   if (!key) return send(res, 200, { ok: false, reason: "no_key" });
 
-  const prompt = buildPrompt(question, body.context);
+  let ragCitations = [];
+  let effectiveContext = body.context;
+  if (ragRetrieve && body.prefer !== "client") {
+    try {
+      const hits = ragRetrieve(question, { maxChunks: 16, maxChars: 46000, perDoc: 5 });
+      if (hits && hits.length) {
+        effectiveContext = hits.map((h) => ({
+          title: h.chunk.c + " §" + h.chunk.s + " — " + h.chunk.t,
+          text: h.chunk.x,
+        }));
+        const seen = new Set();
+        for (const h of hits) {
+          const key = h.chunk.c + "|" + h.chunk.s;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          ragCitations.push({ id: h.chunk.d || "", code: h.chunk.c, title: h.chunk.t, section: h.chunk.s, kind: h.chunk.k });
+        }
+      }
+    } catch (e) { /* fall back to client context */ }
+  }
+  const prompt = buildPrompt(question, effectiveContext);
   // Cache khoá theo toàn prompt: cùng câu hỏi nhưng ngữ cảnh khác không dùng
   // chung đáp án (chống đầu độc cache bằng ngữ cảnh giả). Cache hit không tốn
   // quota model nên không tính vào rate-limit.
   const cacheKey = crypto.createHash("sha256").update(prompt).digest("hex");
   const hit = cache.get(cacheKey);
   if (hit && hit.date === today() && hit.answer) {
-    return send(res, 200, { ok: true, answer: hit.answer, model: hit.model, cached: true });
+    return send(res, 200, { ok: true, answer: hit.answer, model: hit.model, cached: true, citations: hit.citations || [], source: 'rag' });
   }
 
   if (overLimit(clientIp(req), sanitizeSessionId(body.sessionId))) {
@@ -389,10 +416,11 @@ async function handler(req, res) {
     const first = cache.keys().next().value;
     if (first) cache.delete(first);
   }
-  cache.set(cacheKey, { date: today(), answer, model });
-  return send(res, 200, { ok: true, answer, model, cached: false });
+  cache.set(cacheKey, { date: today(), answer, model, citations: ragCitations });
+  return send(res, 200, { ok: true, answer, model, cached: false, citations: ragCitations, source: ragCitations.length ? 'rag' : 'client' });
 }
 
 module.exports = handler;
+module.exports.config = { maxDuration: 60 };
 // Chỉ để test cục bộ (không lộ qua HTTP): gieo bộ đếm/kiểm tra prompt đóng khung.
 module.exports._internals = { usage, cache, buildPrompt, originAllowed, clientIp, today };
