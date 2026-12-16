@@ -1364,6 +1364,11 @@ console.log('PASS V6 fix2: CCC exitbar responsive rules, AI pill button, single 
  assert.strictEqual(chat._internals.outputTokensFor('LTI la gi?'),1536,'simple lookup gets small output cap');
  assert.strictEqual(chat._internals.outputTokensFor('Scafftag hoat dong sao?'),3072,'process question gets 3072 cap');
  assert.strictEqual(chat._internals.outputTokensFor('So sanh the xanh va the do khac nhau the nao?'),4096,'comparison gets 4096 cap');
+ assert.strictEqual(chat._internals.isScenario('Dang thi cong phat hien ro ri khi, co duoc lam tiep khong?'),true,'scenario question detected for expert analysis');
+ assert.strictEqual(chat._internals.outputTokensFor('Dang thi cong phat hien ro ri khi, co duoc lam tiep khong?'),4096,'scenario gets full expert output cap');
+ assert(apiChatJs.includes('THỨ BẬC KIỂM SOÁT'),'expert prompt carries hierarchy of controls');
+ assert(apiChatJs.includes('kiểm soát tới hạn'),'expert prompt carries critical controls');
+ assert(apiChatJs.includes('kiến thức HSE chung'),'expert prompt separates general knowledge from project rules');
  chat._internals.qCachePut('Scafftag hoat dong sao?','DAP AN','m',[]);
  assert(chat._internals.qCacheGet('scafftag hoat dong the nao?'),'normalized-question cache hits rephrased repeat');
  assert(!chat._internals.qCacheGet('Rao chan cong truong hoat dong the nao?'),'cache does not hit a different topic');
