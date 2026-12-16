@@ -761,6 +761,7 @@ let pAskAI5131=(async()=>{
   assert.strictEqual(CHATBOT.aiToday(),3,'successful AI answer bumps the count to 3');
   assert.strictEqual(fetchCalls.filter(u=>String(u).indexOf('/api/chat')>=0).length,1,'success path calls /api/chat once (enrichment may first fetch doc HTMLs, which this mock answers without .text so they fall back to DATA text)');
   // (b1) fetch ném lỗi mạng -> fallback được render, loading bị xóa, không đếm.
+  delete store['hse-ai-answers']; // 16/12: xoa cache dap an de test duong loi mang
   context.fetch=async function(){throw new Error('network down')};
   box.innerHTML='<div class="chatbot-msg bot"><p class="caption chatbot-ai-caption">Đang hỏi AI (Gemini) — trả lời theo tài liệu dự án + kiến thức HSE · tối đa 30 lượt/ngày · không cần đăng nhập</p></div>';
   await CHATBOT.askAI(q23);
@@ -769,6 +770,7 @@ let pAskAI5131=(async()=>{
   assert(!box.innerHTML.includes('chatbot-ai-caption'),'AI caption cleared after a network error');
   assert.strictEqual(CHATBOT.aiToday(),3,'failed AI call does not bump the count');
   // (b2) fetch timeout (AbortSignal) -> fallback nói rõ AI chậm quá 55 giây, loading bị xóa.
+  delete store['hse-ai-answers'];
   context.fetch=async function(){let e=new Error('aborted');e.name='TimeoutError';throw e};
   box.innerHTML='<div class="chatbot-msg bot"><p class="caption chatbot-ai-caption">Đang hỏi AI (Gemini) — trả lời theo tài liệu dự án + kiến thức HSE · tối đa 30 lượt/ngày · không cần đăng nhập</p></div>';
   await CHATBOT.askAI(q23);
@@ -778,6 +780,7 @@ let pAskAI5131=(async()=>{
   // (c) hết 30 lượt -> fallback hết lượt, không gọi fetch.
   for(let i=0;i<27;i++)CHATBOT.aiBump();
   assert.strictEqual(CHATBOT.aiToday(),30,'count reaches the 30/day session limit');
+  delete store['hse-ai-answers'];
   let callsBefore=fetchCalls.length;
   box.innerHTML='';
   await CHATBOT.askAI(q23);
@@ -794,7 +797,8 @@ let pAskAI5131=(async()=>{
 const apiChatJs=fs.readFileSync(__dirname+'/../api/chat.js','utf8');
 assert(apiChatJs.includes('đưa đủ các chi tiết đó vào câu trả lời'),'system prompt requires all context figures in the answer');
 assert(apiChatJs.includes('danh sách các biện pháp cụ thể'),'system prompt requires a list of measures with LNG codes');
-assert(apiChatJs.includes('maxOutputTokens: 4096'),'api/chat.js maxOutputTokens is 1000');
+assert(apiChatJs.includes('outputTokensFor'),'api/chat.js output tokens scale with question complexity');
+assert(apiChatJs.includes('return 4096')&&apiChatJs.includes('return 1536'),'complex questions keep 4096 cap, simple lookups 1536');
 assert(!apiChatJs.includes('maxOutputTokens: 600'),'api/chat.js no longer caps output at 600 tokens');
 assert(html.includes('Tôi tìm thấy nội dung liên quan trong tài liệu'),'found-context lead line present in built HTML');
 let why23A=CHATBOT.answer('Tại sao phải 23 nhân sự HSSE?');
@@ -870,9 +874,11 @@ assert(!apiChatJs.includes('slice(0, 2400)'),'proxy no longer cuts each record a
   box.innerHTML='<div class="chatbot-msg bot"><p class="caption chatbot-ai-caption">Đang hỏi AI (Gemini) — trả lời theo tài liệu dự án + kiến thức HSE · tối đa 30 lượt/ngày · không cần đăng nhập</p></div>';
   await CHATBOT.askAI(Q_HI);
   assert(box.innerHTML.includes('ĐÁP ÁN AI MÔ PHỎNG'),'mock AI answer is rendered for the working-at-height question');
-  let sentAll=sentCtx.map(c=>c.title+' '+c.text).join(' ');
-  assert(sentAll.includes('950'),'askAI sends the enriched context (950 mm) to /api/chat');
-  assert(sentCtx.some(c=>c.id==='NSRP-0400'),'askAI sends the LNG-0400 record to /api/chat');
+  // 16/12 toi uu quota: askAI chi gui ngu canh client gon, truy hoi 59 quy
+  // trinh do may chu (api/rag.js) lam; khong fetch toan van o client nua.
+  assert(sentCtx.length<=5,'askAI sends at most 5 light client records');
+  assert(sentCtx.reduce((a,c)=>a+c.text.length,0)<=8000,'askAI client context capped at 8000 chars');
+  assert(!fetchCalls.some(u=>u.indexOf('0510')>=0||u.indexOf('0400')>=0),'askAI no longer fetches full procedure HTML on the client');
   assert(!box.innerHTML.includes('chatbot-ai-loading'),'loading line cleared after the enriched AI answer');
   // (c) fetch HTML lỗi -> rơi về văn bản DATA, vẫn gửi được câu hỏi và render đáp án.
   context.fetch=async function(url,opts){
@@ -1340,3 +1346,32 @@ console.log('PASS V6 fix2: CCC exitbar responsive rules, AI pill button, single 
  click({jump:'source:Q19'});h=elements['#app'].innerHTML;
  assert(h.includes('QCVN 19:2022/BCT')&&h.includes('id="legalPanel"'),'jumpTo source opens its panel');
  console.log('PASS legal option C: 35 rows, 84 clauses, tiers A12/A-partial9/B12/C2, diacritic-free + in-doc search, filters keep each other, tier C honest offline state');}
+
+// 16/12/2026 toi uu quota + trinh bay de doc: markdown renderer, popup rong,
+// cache cau hoi chuan hoa phia server, du phong trich dan khi het quota.
+{
+ const md=CHATBOT.md('Mo dau thang **950 mm** [LNG-0510 §4.5].\n\n## Phan loai the\n- The **xanh**: duoc dung\n- The **do**: cam dung\n\n| Mau | Y nghia |\n|---|---|\n| Xanh | An toan |\n| Do | Cam |\n\n1. Kiem tra\n2. Gan the');
+ assert(md.includes('<strong>950 mm</strong>'),'md renders bold figures');
+ assert(md.includes('<h4>Phan loai the</h4>'),'md renders section headings');
+ assert(md.includes('<ul>')&&md.includes('<li>'),'md renders bullets');
+ assert(md.includes('<table>')&&md.includes('<td>Xanh</td>'),'md renders tables');
+ assert(md.includes('<ol>'),'md renders numbered steps');
+ assert(md.includes('chatbot-cite'),'md renders small citations');
+ assert(!CHATBOT.md('<script>alert(1)</script>').includes('<script>'),'md escapes raw HTML');
+ assert(html.includes('width:min(580px'),'popup widened to 580px on desktop');
+ assert(html.includes('font-size:14.5px'),'popup font enlarged for readability');
+ const chat=require(__dirname+'/../api/chat.js');
+ assert.strictEqual(chat._internals.outputTokensFor('LTI la gi?'),1536,'simple lookup gets small output cap');
+ assert.strictEqual(chat._internals.outputTokensFor('Scafftag hoat dong sao?'),3072,'process question gets 3072 cap');
+ assert.strictEqual(chat._internals.outputTokensFor('So sanh the xanh va the do khac nhau the nao?'),4096,'comparison gets 4096 cap');
+ chat._internals.qCachePut('Scafftag hoat dong sao?','DAP AN','m',[]);
+ assert(chat._internals.qCacheGet('scafftag hoat dong the nao?'),'normalized-question cache hits rephrased repeat');
+ assert(!chat._internals.qCacheGet('Rao chan cong truong hoat dong the nao?'),'cache does not hit a different topic');
+ const rag=require(__dirname+'/../api/rag.js');
+ const hits=rag.retrieve('Scafftag hoat dong sao?',{maxChunks:24,maxChars:46000,perDoc:6});
+ const fb=chat._internals.structuredFallback('Scafftag hoat dong sao?',hits);
+ assert(fb.includes('## LNG-')&&fb.includes('§'),'structured citation fallback built without model call');
+ const ctxText=hits.map(h=>h.chunk.x).join(' ').toLowerCase();
+ assert(/mặt xanh|thẻ xanh/.test(ctxText),'scafftag context carries green-face detail');
+ console.log('PASS 16/12 quota+readability: md renderer (heading/bold/bullet/table/cite, XSS-safe), popup 580px/14.5px, complexity token caps, normalized cache, citation fallback, scafftag color detail in context');
+}
