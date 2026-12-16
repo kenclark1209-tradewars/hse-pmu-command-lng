@@ -121,7 +121,8 @@ const SYSTEM_PROMPT =
   "CẤM liệt kê trích dẫn thay câu trả lời, cấm chép nguyên đoạn trích dài, cấm trình bày theo từng tài liệu; phải tự tổng hợp thành một quy trình vận hành khép kín bằng lời của chuyên gia, gộp ý xuyên tài liệu. " +
   "Cấu trúc linh hoạt theo câu hỏi, ưu tiên đủ các lớp có trong ngữ cảnh: (1) mục đích/phạm vi, (2) phân vai ai làm/duyệt/kiểm tra/duy trì, (3) phân loại/cấp độ/màu sắc/ngưỡng kèm thông số cụ thể, (4) trình tự thực hiện từng bước từ chuẩn bị đến hoàn thành, (5) biển báo/biểu mẫu/giấy phép/chữ ký đi kèm, (6) kiểm tra/duy trì trong quá trình, (7) tháo dỡ/kết thúc/cho phép tiếp tục, (8) ngoại lệ, tình huống đặc biệt và chế tài nếu có. " +
   "Câu hỏi diễn đạt đời thường (hoạt động sao, làm thế nào, có gì, được không) phải được hiểu là hỏi toàn bộ cách vận hành, trả lời đầy đủ như trên, không trả lời cụt. " +
-  "Mỗi ý quan trọng kèm một trích dẫn ngắn [mã §mục] đặt cuối ý; không dồn trích dẫn thành danh sách, không trích đoạn không liên quan. Nếu các tài liệu ghi khác nhau về cùng thông số, nêu cả hai kèm điều kiện áp dụng của từng phía. Nếu một lớp thông tin không có trong ngữ cảnh, ghi rõ tài liệu chưa nêu thay vì bịa. Độ dài tương xứng độ phức tạp: câu quy trình thường 600-1.100 từ, ưu tiên đầy đủ và chính xác hơn ngắn gọn.";
+  "Mỗi ý quan trọng kèm một trích dẫn ngắn [mã §mục] đặt cuối ý; không dồn trích dẫn thành danh sách, không trích đoạn không liên quan. Nếu các tài liệu ghi khác nhau về cùng thông số, nêu cả hai kèm điều kiện áp dụng của từng phía. Nếu một lớp thông tin không có trong ngữ cảnh, ghi rõ tài liệu chưa nêu thay vì bịa. Độ dài tương xứng độ phức tạp: câu quy trình thường 600-1.100 từ, ưu tiên đầy đủ và chính xác hơn ngắn gọn. " +
+  "TRÌNH BÀY DỄ ĐỌC (Markdown, giao diện sẽ dựng): mở đầu 2-3 câu trả lời thẳng, không tiêu đề cho đoạn mở đầu; sau đó các mục bằng tiêu đề ngắn dạng ## Tên mục (tối đa 6 mục, tên mục theo nội dung câu hỏi, không đánh số máy móc); mỗi mục đoạn ngắn 1-3 câu hoặc gạch đầu dòng ngắn bắt đầu bằng - , mỗi gạch một ý; bước trình tự dùng danh sách đánh số; khi phân loại/so sánh theo màu/cấp/ngưỡng thì dùng bảng Markdown gọn (tối đa 4 cột); bôi đậm **thông số, ngưỡng, màu thẻ và điểm chốt**; không viết đoạn văn dài quá 4 dòng, không lặp lại câu hỏi, không thêm mục rỗng.";
 
 const usage = new Map(); // key -> {date, count, minute, minuteCount}
 const cache = new Map(); // sha256(prompt) -> {date, answer, model}
@@ -285,7 +286,7 @@ function buildPrompt(question, context) {
     // v5.13.5: mỗi bản ghi một mục riêng "### Tài liệu N: <tiêu đề>" để model
     // thấy mỗi tài liệu là một nguồn riêng phải dùng (live v5.13.4 chỉ dùng
     // bản ghi đầu dù prompt đã yêu cầu trích tất cả).
-    const text = sanitizeUntrusted(c.text).slice(0, 6000);
+    const text = sanitizeUntrusted(c.text).replace(/\s*\n\s*/g, " ").replace(/ {2,}/g, " ").slice(0, 6000);
     const heading = "### Tài liệu " + (i + 1) + ": " + title + "\n";
     const room = budget - heading.length;
     if (room <= 0) break;
@@ -307,7 +308,72 @@ function buildPrompt(question, context) {
   return parts;
 }
 
-async function callGemini(model, key, prompt) {
+// Token dau ra theo do phuc tap: cau tra cuu ngan khong can tran 4096 (tran cao
+// khong ton quota neu model dung som, nhung cau don gian de bi keo dai); cau quy
+// trinh/so sanh giu tran cao de du 8 lop.
+function outputTokensFor(question) {
+  const q = foldQ(question);
+  if (/so sanh|khac nhau|phan loai|tong hop|toan bo|day du/.test(q)) return 4096;
+  if (/hoat dong|the nao|ra sao|quy trinh|lam gi|can gi|khi nao|duoc khong|xu ly/.test(q) || q.length > 90) return 3072;
+  if (/la gi|o dau|bao nhieu|may|hieu luc/.test(q) && q.length <= 70) return 1536;
+  return 2560;
+}
+function foldQ(s) {
+  return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+}
+const QSTOP = new Set("la gi sao the nao ra lam co duoc khong khi nao ai dau bao nhieu cho biet hoi ve cua trong mot cac nay do thi ma o".split(" "));
+function qTokenSet(question) {
+  return new Set(foldQ(question).split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !QSTOP.has(w)));
+}
+// Cache theo cau hoi chuan hoa: cau hoi lap lai (khac dau/cach dien dat nhe,
+// Jaccard tap tu >= 0.85) dung lai dap an, 0 lan goi model. Chi ap dung khi
+// ngu canh do server truy hoi (xac dinh theo cau hoi) de khong dau doc cache.
+const qCache = []; // {tokens:Set, date, answer, model, citations}
+function qCacheGet(question) {
+  const toks = qTokenSet(question);
+  if (toks.size < 2) return null;
+  for (const e of qCache) {
+    if (e.date !== today()) continue;
+    let inter = 0;
+    for (const w of toks) if (e.tokens.has(w)) inter++;
+    const jac = inter / Math.max(1, toks.size + e.tokens.size - inter);
+    if (jac >= 0.85) return e;
+  }
+  return null;
+}
+function qCachePut(question, answer, model, citations) {
+  const toks = qTokenSet(question);
+  if (toks.size < 2) return;
+  qCache.push({ tokens: toks, date: today(), answer, model, citations });
+  while (qCache.length > CACHE_MAX) qCache.shift();
+}
+const inflight = new Map(); // cacheKey -> Promise (gop cau hoi trung dang chay)
+// Du phong khi quota can: tom tat trich dan co cau truc tu chinh doan truy hoi,
+// khong goi model, thay cho loi trang. Chi trich nguyen van cau chua tu khoa.
+function structuredFallback(question, hits) {
+  if (!hits || !hits.length) return "";
+  const byDoc = new Map();
+  for (const h of hits) {
+    if (!byDoc.has(h.chunk.c)) byDoc.set(h.chunk.c, []);
+    if (byDoc.get(h.chunk.c).length < 2) byDoc.get(h.chunk.c).push(h);
+  }
+  const lines = ["Lớp AI đang hết lượt miễn phí trong ít phút. Dưới đây là trích dẫn gốc liên quan nhất trong tài liệu để anh/chị dùng ngay (chưa qua tổng hợp AI):", ""];
+  let n = 0;
+  for (const [code, hs] of byDoc) {
+    if (n >= 6) break;
+    n++;
+    lines.push("## " + code + " — " + hs[0].chunk.t);
+    for (const h of hs) {
+      const txt = String(h.chunk.x || "").replace(/\s+/g, " ").trim().slice(0, 420);
+      lines.push("- " + txt + "… [" + code + " §" + h.chunk.s + "]");
+    }
+    lines.push("");
+  }
+  lines.push("Hỏi lại sau ít phút để nhận câu trả lời tổng hợp đầy đủ.");
+  return lines.join("\n");
+}
+
+async function callGemini(model, key, prompt, maxTokens) {
   const url =
     "https://generativelanguage.googleapis.com/v1beta/models/" +
     encodeURIComponent(model) +
@@ -318,7 +384,7 @@ async function callGemini(model, key, prompt) {
     body: JSON.stringify({
       system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
       contents: [{ role: "user", parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.3, maxOutputTokens: 4096 },
+      generationConfig: { temperature: 0.3, maxOutputTokens: maxTokens || 3072 },
     }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
@@ -327,6 +393,13 @@ async function callGemini(model, key, prompt) {
     const err = new Error("gemini http " + res.status);
     err.status = res.status;
     err.body = data;
+    try {
+      const det = (data && data.error && data.error.details) || [];
+      for (const d of det) {
+        const m = String(d.retryDelay || "").match(/([0-9.]+)s/);
+        if (m) err.retryAfterSec = parseFloat(m[1]);
+      }
+    } catch (e) {}
     throw err;
   }
   const text = (data && data.candidates && data.candidates[0] && data.candidates[0].content &&
@@ -364,18 +437,33 @@ async function handler(req, res) {
   if (!key) return send(res, 200, { ok: false, reason: "no_key" });
 
   let ragCitations = [];
+  let ragHits = [];
   let effectiveContext = body.context;
   if (ragRetrieve && body.prefer !== "client") {
     try {
       const hits = ragRetrieve(question, { maxChunks: 24, maxChars: 46000, perDoc: 6 });
       if (hits && hits.length) {
+        ragHits = hits;
         const ragCtx = hits.map((h) => ({
           title: h.chunk.c + " §" + h.chunk.s + " — " + h.chunk.t,
           text: h.chunk.x,
         }));
-        // Giữ ngữ cảnh client (tổ chức/ngân sách/thuật ngữ/kế hoạch 30-60-90
-        // không nằm trong chỉ mục server) gộp cùng đoạn RAG server.
-        const clientCtx = (Array.isArray(body.context) ? body.context : []).slice(0, 5);
+        // Ngu canh client chi giu phan server khong co (to chuc/ngan sach/thuat
+        // ngu): bo ban ghi trung ma tai lieu da truy hoi, tran 3 ban ghi/4.000
+        // ky tu — truoc day client gui toi 12.000 ky tu trung lap ngu canh server.
+        const ragCodes = new Set(hits.map((h) => h.chunk.c));
+        const clientCtx = [];
+        let clientChars = 0;
+        for (const c of (Array.isArray(body.context) ? body.context : [])) {
+          if (clientCtx.length >= 3 || clientChars >= 4000) break;
+          const code = String((c && (c.code || c.title)) || "");
+          const m = code.match(/LNG-(\d{4})/);
+          if (m && ragCodes.has("LNG-" + m[1])) continue;
+          const text = String((c && c.text) || "").slice(0, 4000 - clientChars);
+          if (!text) continue;
+          clientChars += text.length;
+          clientCtx.push({ title: c.title, text });
+        }
         effectiveContext = clientCtx.concat(ragCtx);
         const seen = new Set();
         for (const h of hits) {
@@ -387,50 +475,85 @@ async function handler(req, res) {
       }
     } catch (e) { /* fall back to client context */ }
   }
+  // Cache cau hoi chuan hoa (chi khi co ngu canh server xac dinh): 0 lan goi model.
+  if (ragHits.length) {
+    const qHit = qCacheGet(question);
+    if (qHit) {
+      return send(res, 200, { ok: true, answer: qHit.answer, model: qHit.model, cached: true, citations: qHit.citations || [], source: "rag", modelCalls: 0 });
+    }
+  }
   const prompt = buildPrompt(question, effectiveContext);
-  // Cache khoá theo toàn prompt: cùng câu hỏi nhưng ngữ cảnh khác không dùng
-  // chung đáp án (chống đầu độc cache bằng ngữ cảnh giả). Cache hit không tốn
-  // quota model nên không tính vào rate-limit.
   const cacheKey = crypto.createHash("sha256").update(prompt).digest("hex");
   const hit = cache.get(cacheKey);
   if (hit && hit.date === today() && hit.answer) {
-    return send(res, 200, { ok: true, answer: hit.answer, model: hit.model, cached: true, citations: hit.citations || [], source: 'rag' });
+    return send(res, 200, { ok: true, answer: hit.answer, model: hit.model, cached: true, citations: hit.citations || [], source: "rag", modelCalls: 0 });
   }
-
-  if (overLimit(clientIp(req), sanitizeSessionId(body.sessionId))) {
+  // Gop cau hoi trung dang chay: nguoi thu hai cho chung mot lan goi model.
+  if (inflight.has(cacheKey)) {
     try {
-      res.setHeader("Retry-After", "60");
-    } catch (e) {}
-    return send(res, 429, { ok: false, reason: "limit" });
+      const shared = await inflight.get(cacheKey);
+      return send(res, 200, Object.assign({}, shared, { cached: true, modelCalls: 0 }));
+    } catch (e) { /* roi xuong duong goi thuong */ }
+  }
+  if (overLimit(clientIp(req), sanitizeSessionId(body.sessionId))) {
+    try { res.setHeader("Retry-After", "60"); } catch (e) {}
+    const fb = structuredFallback(question, ragHits);
+    return send(res, 429, { ok: false, reason: "limit", fallbackAnswer: fb, citations: ragCitations });
   }
 
-  let answer = "";
-  let model = PRIMARY_MODEL;
-  try {
-    answer = await callGemini(PRIMARY_MODEL, key, prompt);
-  } catch (e) {
-    if (e && (e.status === 429 || (e.status >= 500 && e.status < 600))) {
-      try {
-        model = FALLBACK_MODEL;
-        answer = await callGemini(FALLBACK_MODEL, key, prompt);
-      } catch (e2) {
-        return send(res, 200, { ok: false, reason: e2 && e2.status === 429 ? "quota" : "error" });
+  const maxTokens = outputTokensFor(question);
+  const work = (async () => {
+    let modelCalls = 0;
+    let answer = "";
+    let model = PRIMARY_MODEL;
+    try {
+      modelCalls++;
+      answer = await callGemini(PRIMARY_MODEL, key, prompt, maxTokens);
+    } catch (e) {
+      // Quota theo phut (RPM): Google bao retryDelay ngan thi cho dung khoang
+      // do roi thu lai 1 lan; dai hon thi chuyen model du phong ngay, khong
+      // quay vong dot quota va khong de nguoi dung cho 90-190 giay.
+      if (e && e.status === 429 && e.retryAfterSec && e.retryAfterSec <= 8) {
+        await new Promise((r) => setTimeout(r, Math.ceil(e.retryAfterSec * 1000) + 300));
+        try {
+          modelCalls++;
+          answer = await callGemini(PRIMARY_MODEL, key, prompt, maxTokens);
+        } catch (eRetry) { e = eRetry; }
       }
-    } else {
-      return send(res, 200, { ok: false, reason: "error" });
+      if (!answer) {
+        if (e && (e.status === 429 || (e.status >= 500 && e.status < 600))) {
+          try {
+            model = FALLBACK_MODEL;
+            modelCalls++;
+            answer = await callGemini(FALLBACK_MODEL, key, prompt, maxTokens);
+          } catch (e2) {
+            const fb = structuredFallback(question, ragHits);
+            return { ok: false, reason: e2 && e2.status === 429 ? "quota" : "error", fallbackAnswer: fb, citations: ragCitations, modelCalls };
+          }
+        } else {
+          return { ok: false, reason: "error", fallbackAnswer: structuredFallback(question, ragHits), citations: ragCitations, modelCalls };
+        }
+      }
     }
+    if (!answer) return { ok: false, reason: "empty_answer", fallbackAnswer: structuredFallback(question, ragHits), citations: ragCitations, modelCalls };
+    if (cache.size >= CACHE_MAX) {
+      const first = cache.keys().next().value;
+      if (first) cache.delete(first);
+    }
+    cache.set(cacheKey, { date: today(), answer, model, citations: ragCitations });
+    if (ragHits.length) qCachePut(question, answer, model, ragCitations);
+    return { ok: true, answer, model, cached: false, citations: ragCitations, source: ragCitations.length ? "rag" : "client", modelCalls, promptChars: prompt.length, maxOutputTokens: maxTokens };
+  })();
+  inflight.set(cacheKey, work);
+  try {
+    const result = await work;
+    return send(res, 200, result);
+  } finally {
+    inflight.delete(cacheKey);
   }
-  if (!answer) return send(res, 200, { ok: false, reason: "empty_answer" });
-
-  if (cache.size >= CACHE_MAX) {
-    const first = cache.keys().next().value;
-    if (first) cache.delete(first);
-  }
-  cache.set(cacheKey, { date: today(), answer, model, citations: ragCitations });
-  return send(res, 200, { ok: true, answer, model, cached: false, citations: ragCitations, source: ragCitations.length ? 'rag' : 'client' });
 }
 
 module.exports = handler;
 module.exports.config = { maxDuration: 60 };
 // Chỉ để test cục bộ (không lộ qua HTTP): gieo bộ đếm/kiểm tra prompt đóng khung.
-module.exports._internals = { usage, cache, buildPrompt, originAllowed, clientIp, today };
+module.exports._internals = { usage, cache, buildPrompt, originAllowed, clientIp, today, outputTokensFor, qCacheGet, qCachePut, structuredFallback };

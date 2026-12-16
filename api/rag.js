@@ -165,6 +165,8 @@ function retrieve(question, opts) {
   if (/han|cat/.test(foldedQ)) phrases.push("han va cat", "cong viec nong", "canh gioi lua", "chat de chay", "giay phep cong viec nong");
   if (/dem|toi|chieu sang/.test(foldedQ)) phrases.push("ban dem", "chieu sang", "den chieu", "loi di bo");
   if (/moi vao|cong nhan moi|nhan vien moi|induction|hoi nhap/.test(foldedQ)) phrases.push("dao tao dinh huong", "induction", "the id", "ra vao cong truong", "kham suc khoe");
+  if (/the|mau|bien|tag|scafftag/.test(foldedQ)) phrases.push("mat xanh", "the xanh", "the do", "mau xanh", "mau do", "mau vang", "prohibition", "do not use", "safe for use", "cam su dung");
+  if (/hoat dong|the nao|ra sao|quy trinh|lam gi|can gi/.test(foldedQ)) phrases.push("ky luat", "dinh chi", "thu hoi the", "canh cao", "ngoai le", "truong hop dac biet", "thao do", "thao bo", "cho phep tiep tuc", "kiem tra lai");
   const ranked = [];
   for (let i = 0; i < N; i++) {
     if (scores[i] <= 0) continue;
@@ -225,6 +227,16 @@ function retrieve(question, opts) {
     // San lien quan: doan yeu hon nhieu so voi doan dau chi la nhieu, tru tai lieu loi
     if (out.length >= 10 && s < topScore * 0.22 && !coreDocs.has(CH[i].c)) continue;
     const c = CH[i];
+    // Khu trung gan nhu nguyen van (cung noi dung lap o nhieu tai lieu/bieu mau):
+    // doan trung chi ton token, khong them bang chung.
+    let dup = false;
+    for (const ci of chosen) {
+      const a = chunkTf[i], b2 = chunkTf[ci];
+      let inter = 0; const small = a.size < b2.size ? a : b2, big = small === a ? b2 : a;
+      for (const w of small.keys()) if (big.has(w)) inter++;
+      if (inter / Math.max(1, Math.min(a.size, b2.size)) > 0.88) { dup = true; break; }
+    }
+    if (dup) continue;
     const key = c.d || c.c;
     const cap = coreDocs.has(c.c) ? Math.max(o.perDoc, 12) : o.perDoc;
     if ((perDoc.get(key) || 0) >= cap) continue;
@@ -256,6 +268,40 @@ function retrieve(question, opts) {
       chars += nc.x.length;
       out.push({ chunk: nc, score: 0 });
     }
+  }
+  // Bo lop con thieu (che tai / ngoai le / thao-ket thuc / mau the-bien) tu
+  // chinh cac tai lieu da vao ngu canh: cau hoi quy trinh can du 8 lop, nhung
+  // doan che tai/ngoai le thuong diem BM25 thap vi khong chua tu khoa cau hoi.
+  // Chi thay doan yeu nhat khong phai tai lieu loi; khong tang tong so doan.
+  const LAYERS = [
+    /ky luat|dinh chi|thu hoi the|canh cao|che tai|xu ly vi pham/,
+    /ngoai le|truong hop dac biet|mien tru|chi ap dung khi/,
+    /thao do|thao bo|ket thuc|cho phep tiep tuc|lam lai|cap lai/,
+    /mat xanh|the xanh|the do|mau xanh|mau do|mau vang|prohibition|do not use|safe for use/,
+  ];
+  const ctxDocs = new Set(out.map((h) => h.chunk.c));
+  const ctxText = () => out.map((h) => foldedText[CH.indexOf(h.chunk)]).join(" ");
+  for (const layerRe of LAYERS) {
+    if (layerRe.test(ctxText())) continue;
+    let bestI = -1, bestS = -1;
+    for (let i = 0; i < N; i++) {
+      if (chosen.has(i) || !ctxDocs.has(CH[i].c)) continue;
+      if (!layerRe.test(foldedText[i])) continue;
+      const sc = scores[i] + (coreDocs.has(CH[i].c) ? 5 : 0);
+      if (sc > bestS) { bestS = sc; bestI = i; }
+    }
+    if (bestI < 0) continue;
+    // Thay doan yeu nhat (diem thap, khong phai tai lieu loi, khong phai doan ke 0 diem cua tai lieu loi)
+    let wi = -1, ws = Infinity;
+    for (let j = 0; j < out.length; j++) {
+      if (coreDocs.has(out[j].chunk.c)) continue;
+      if (out[j].score < ws) { ws = out[j].score; wi = j; }
+    }
+    if (wi < 0) continue;
+    chosen.delete(CH.indexOf(out[wi].chunk));
+    chars += CH[bestI].x.length - out[wi].chunk.x.length;
+    out[wi] = { chunk: CH[bestI], score: Math.round(bestS * 100) / 100 };
+    chosen.add(bestI);
   }
   // Sap ngu canh: tai lieu loi truoc (theo thu tu muc), roi tai lieu lien quan
   const secNum = (sec) => { const m = String(sec).match(/^(\d+(?:\.\d+)*)/); return m ? m[1].split(".").map(Number) : [999]; };
