@@ -53,7 +53,7 @@ const SYN = {
   rao: ["rao chan", "barricade", "bang canh bao", "bien bao"],
   chan: ["rao chan", "barricade"],
   bien: ["bien bao", "signage", "bien canh bao"],
-  bang: ["bang rao chan", "bang canh bao", "barrier tape"],
+  bang: ["bang rao chan", "bang canh bao", "barrier tape", "chung chi", "giay phep van hanh"],
   sat: ["sat lo", "dao dat", "ho dao", "chong do", "vach dao"],
   lo: ["sat lo", "lo ho", "tam che"],
   ho: ["ho dao", "dao dat", "ho mo"],
@@ -82,6 +82,26 @@ const SYN = {
   rung: ["rung dong", "do rung"],
   xe: ["thiet bi di dong", "xe tai", "giao thong"],
   chay2: ["phong chay"],
+  // Ngon ngu doi thuong / viet tat / cach goi khac thuat ngu tai lieu
+  mem: ["rao chan canh bao", "bang canh bao", "rao chan mem"],
+  cung: ["rao chan bao ve", "lan can", "rao chan cung"],
+  ham: ["khong gian han che", "ham kin", "be kin"],
+  ngat: ["bat tinh", "cuu ho", "cuu nan", "so cuu"],
+  cn: ["cong nhan", "nguoi lao dong"],
+  ko: ["khong"], k: ["khong"], dc: ["duoc"], vs: ["voi"],
+  kv: ["khu vuc"], tb: ["thiet bi"], qd: ["quy dinh"],
+  keo: ["nang ha", "buoc cap", "can cau"],
+  nut: ["bao ve thinh giac", "nut tai", "chup tai"],
+  song: ["nguon nuoc", "moi truong nuoc", "tran do"],
+  phuy: ["thung hoa chat", "tran do"],
+  thang: ["thang di dong", "thang leo"],
+  coppha: ["van khuon", "coffa"],
+  be: ["be tong"], tong: ["be tong"],
+  mayphat: ["may phat dien", "nguon dien tam"],
+  phat: ["may phat dien"],
+  kho: ["kho chua", "luu tru hoa chat"],
+  tai2: ["qua tai", "tai trong"],
+  qua: ["qua tai", "vuot tai trong"],
 };
 
 function fold(s) {
@@ -137,6 +157,11 @@ function retrieve(question, opts) {
     add(w, 1);
     if (suppress.has(w)) continue;
     for (const syn of SYN[w] || []) for (const sw of tokens(syn)) add(sw, 0.55);
+    // Sua loi go: token dai khong co trong tu dien chi muc -> tu gan nhat
+    // (khoang cach sua 1) duoc them voi trong so thap, vd "gian gjao".
+    if (w.length >= 5 && !df.has(w)) {
+      for (const cand of fuzzyCandidates(w)) add(cand, 0.7);
+    }
   }
   const scores = new Float64Array(N);
   const k1 = 1.4, b = 0.65;
@@ -158,7 +183,7 @@ function retrieve(question, opts) {
   if (/khong gian han che|confined/.test(foldedQ)) phrases.push("khong gian han che", "do khi", "canh gioi", "cuu ho");
   if (/nang ha|can cau|cau/.test(foldedQ)) phrases.push("nang ha", "ke hoach nang", "tai trong", "nguoi ra tin hieu");
   if (/lel|chay no|khong gian han che/.test(foldedQ)) phrases.push("lel", "gioi han chay no", "thu khi");
-  if (/rao chan|bien bao|barricade/.test(foldedQ)) phrases.push("rao chan", "bien bao", "bang rao chan", "rao chan canh bao", "rao chan bao ve", "tam che lo ho", "thao do", "mau do", "mau vang");
+  if (/rao|bien bao|barricade/.test(foldedQ)) phrases.push("rao chan", "bien bao", "bang rao chan", "rao chan canh bao", "rao chan bao ve", "tam che lo ho", "thao do", "mau do", "mau vang");
   if (/dao|ho sau|sat lo|vach/.test(foldedQ) && /ho|sau|sat|vach|dat/.test(foldedQ)) phrases.push("dao dat", "ho dao", "ho mo", "sat lo", "chong do", "giay phep dao", "thang thoat", "rao chan ho");
   if (/tran|do tran|hoa chat/.test(foldedQ)) phrases.push("tran do", "ngan chan", "lam sach", "bao cao su co", "chat thai nguy hai");
   if (/nong|say nang|nhiet/.test(foldedQ)) phrases.push("cang thang nhiet", "say nang", "so nhiet", "nghi ngoi", "nuoc uong");
@@ -318,4 +343,95 @@ function retrieve(question, opts) {
   return out;
 }
 
-module.exports = { retrieve, fold, tokens, chunkCount: N };
+// --- Hieu cau hoi: phan loai y dinh, tach y con, dieu kien, mo ho ---
+const vocabByLen = new Map();
+for (const w of df.keys()) {
+  if (w.length < 4) continue;
+  if (!vocabByLen.has(w.length)) vocabByLen.set(w.length, []);
+  vocabByLen.get(w.length).push(w);
+}
+function edit1(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++edits > 1) return false;
+    if (a.length > b.length) i++;
+    else if (b.length > a.length) j++;
+    else { i++; j++; }
+  }
+  return edits + (a.length - i) + (b.length - j) <= 1;
+}
+function fuzzyCandidates(w) {
+  const out = [];
+  for (const len of [w.length - 1, w.length, w.length + 1]) {
+    for (const cand of vocabByLen.get(len) || []) {
+      if (cand[0] === w[0] && edit1(w, cand)) { out.push(cand); if (out.length >= 3) return out; }
+    }
+  }
+  return out;
+}
+
+const GENERIC_Q = new Set(("quy dinh quy trinh the nao ra sao bao lau khi nao ai dau lam gi can gi xu ly the nao duoc khong co duoc khong cai nay cai do viec nay truong hop nay no").split(" "));
+function analyzeQuestion(question, hasHistory) {
+  const q = String(question || "").trim();
+  const f = fold(q);
+  const toks = tokens(q);
+  const contentToks = toks.filter((w) => !GENERIC_Q.has(w));
+  // Y dinh chinh
+  let intent = "tra_quy_dinh";
+  if (/so sanh|khac nhau|phan biet|cai nao tot|nen dung cai nao/.test(f)) intent = "so_sanh";
+  else if (/tinh huong|gia su|dang |gap |phat hien|bi |sap |co duoc lam tiep|dung hay|tiep tuc/.test(f) && /sao|khong|the nao|xu ly/.test(f)) intent = "tinh_huong_quyet_dinh";
+  else if (/bao nhieu|bao xa|bao lau|cach bao|may |nguong|gioi han|toi da|toi thieu/.test(f)) intent = "thong_so";
+  else if (/hoat dong|van hanh|trinh tu|cac buoc|lam the nao|thuc hien sao/.test(f)) intent = "quy_trinh_van_hanh";
+  else if (/\bai\b|trach nhiem|tham quyen|ky duyet|phe duyet/.test(f)) intent = "phan_vai_tham_quyen";
+  // Tach y con: dau phay/cham hoi va lien tu noi y
+  const parts = q.split(/[?;]|\s*,\s*(?=(?:ai|khi|can|co|phai|thi|mau|bao|the nao|ra sao)\b)|\s+(?:dong thoi|ngoai ra|ben canh do)\s+/i)
+    .map((p) => p.trim()).filter((p) => tokens(p).length >= 2);
+  const subQuestions = parts.length > 1 ? parts.slice(0, 4) : [q];
+  // Dieu kien / ngu canh trong cau
+  const conditions = [];
+  const condRe = /(khi|neu|truoc khi|sau khi|trong luc|gan|canh|tren|duoi|trong|ngoai)\s+[^,;?]{3,40}/gi;
+  let m; const fq = f;
+  while ((m = condRe.exec(fq)) && conditions.length < 4) conditions.push(m[0].trim());
+  const numbers = (q.match(/\d+(?:[.,]\d+)?\s*(?:m|cm|mm|kg|tan|db|kv|v|%|gio|ngay|phut|lel)?/gi) || []).slice(0, 6);
+  // Mo ho thieu du kien: khong co chu the noi dung va khong co lich su
+  const vague = !hasHistory && contentToks.length <= 1;
+  return {
+    intent, subQuestions, conditions, numbers, contentTokens: contentToks,
+    needsClarification: vague,
+    clarification: vague
+      ? "Anh/chị cho em biết rõ hơn để trả lời đúng ý: câu hỏi này về công việc/thiết bị/khu vực nào (ví dụ giàn giáo, cẩu kéo, đào hố, không gian hạn chế), và tình huống cụ thể ra sao?"
+      : "",
+  };
+}
+
+// Truy hoi nhieu vong theo y con: moi y con duoc dam bao phan doan rieng,
+// gop xen ke (round-robin) va khu trung, giu tran tong nhu truy hoi don.
+function retrieveMulti(question, opts, hasHistory) {
+  const o = Object.assign({ maxChunks: 24, maxChars: 46000, perDoc: 6 }, opts || {});
+  const analysis = analyzeQuestion(question, hasHistory);
+  if (analysis.subQuestions.length <= 1) {
+    return { hits: retrieve(question, o), analysis };
+  }
+  const perSub = Math.max(8, Math.ceil(o.maxChunks / analysis.subQuestions.length) + 4);
+  const lists = analysis.subQuestions.map((sq) =>
+    retrieve(sq + " ; " + question, { maxChunks: perSub, maxChars: Math.ceil(o.maxChars / analysis.subQuestions.length) + 6000, perDoc: o.perDoc }));
+  const out = [], seen = new Set();
+  let chars = 0, added = true;
+  for (let round = 0; added && out.length < o.maxChunks; round++) {
+    added = false;
+    for (const list of lists) {
+      if (out.length >= o.maxChunks) break;
+      const h = list[round];
+      if (!h) continue;
+      const key = h.chunk.c + "|" + h.chunk.s + "|" + h.chunk.x.slice(0, 60);
+      if (seen.has(key)) continue;
+      if (chars + h.chunk.x.length > o.maxChars && out.length >= 8) continue;
+      seen.add(key); chars += h.chunk.x.length; out.push(h); added = true;
+    }
+  }
+  return { hits: out, analysis };
+}
+
+module.exports = { retrieve, retrieveMulti, analyzeQuestion, fold, tokens, chunkCount: N };
