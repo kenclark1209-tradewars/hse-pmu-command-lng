@@ -743,6 +743,25 @@ body.ccc-mode .ccc-frame{flex:1;min-height:0;height:auto;border:0;border-radius:
 .chatbot-fab-label{cursor:pointer;font:inherit}
 .chatbot-fab{width:56px;height:56px;flex:none}
 .chatbot-panel{position:fixed;top:auto;bottom:88px;right:18px;width:min(400px,calc(100vw - 24px));height:min(600px,calc(100dvh - 112px));z-index:60}
+/* 16/12/2026: popup du rong + chu de doc nhu NotebookLM (PC/iPad/mobile) */
+.chatbot-panel{width:min(580px,calc(100vw - 24px));height:min(720px,calc(100dvh - 112px))}
+.chatbot-messages{padding:16px 18px;gap:12px}
+.chatbot-msg{max-width:100%;padding:13px 15px;font-size:14.5px;line-height:1.68}
+.chatbot-msg.user{max-width:88%}
+.chatbot-md p{margin:0 0 9px}
+.chatbot-md h4{margin:16px 0 7px;font-size:15px;line-height:1.4;color:var(--amber,#f4b63a)}
+.chatbot-md h4:first-child{margin-top:0}
+.chatbot-md ul,.chatbot-md ol{margin:4px 0 10px;padding-left:20px}
+.chatbot-md li{margin:0 0 5px}
+.chatbot-md strong{color:var(--text,#fff)}
+.chatbot-md .chatbot-cite{font-size:11px;color:var(--muted);white-space:nowrap}
+.chatbot-md .chatbot-tablewrap{overflow-x:auto;margin:6px 0 12px}
+.chatbot-md table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.5}
+.chatbot-md th,.chatbot-md td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.chatbot-md th{background:rgba(244,182,58,.12)}
+.chatbot-cites{margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+@media(max-width:1024px){.chatbot-panel{width:min(540px,calc(100vw - 24px))}}
+@media(max-width:760px){.chatbot-panel{width:calc(100vw - 16px);right:8px;height:min(640px,calc(100dvh - 150px))}.chatbot-messages{padding:12px}.chatbot-msg{font-size:14px;line-height:1.65;padding:11px 12px}}
 @media(max-width:760px){.chatbot-widget{right:12px;bottom:calc(76px + env(safe-area-inset-bottom))}.chatbot-panel{right:12px;bottom:calc(144px + env(safe-area-inset-bottom));width:calc(100vw - 24px);height:min(560px,calc(100dvh - 168px))}.chatbot-fab-label{display:block}}
 #app[data-v6view="training"][data-v6tab="home"] :is(#mod-tr-docs,#mod-tr-matrix,#mod-tr-plan,#mod-tr-modules,#mod-tr-records,#mod-tr-nd44){display:none}
 #app[data-v6view="training"][data-v6tab="docs"] :is(#mod-tr-intro,#mod-tr-common,#mod-tr-decks,#mod-tr-matrix,#mod-tr-plan,#mod-tr-modules,#mod-tr-records,#mod-tr-nd44){display:none}
@@ -3693,8 +3712,40 @@ function chatbotActionBtn(a){
  if(a.type==='task')return '<button type="button" class="btn small" data-task="'+esc(a.id)+'">Mở quy trình '+esc(a.id)+'</button>';
  return '';
 }
+function chatbotMdInline(t){
+ let h=esc(t);
+ h=h.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+ h=h.replace(/\[([^\]]{2,60})\]/g,'<span class="chatbot-cite">[$1]</span>');
+ return h;
+}
+function chatbotMd(text){
+ let lines=String(text||'').replace(/\r/g,'').split('\n'),out='',inUl=false,inOl=false,para=[];
+ function flushPara(){if(para.length){out+='<p>'+chatbotMdInline(para.join(' '))+'</p>';para=[]}}
+ function closeLists(){if(inUl){out+='</ul>';inUl=false}if(inOl){out+='</ol>';inOl=false}}
+ for(let i=0;i<lines.length;i++){
+  let ln=lines[i].trim();
+  if(!ln){flushPara();closeLists();continue}
+  let hm=ln.match(/^#{1,4}\s+(.+)$/);
+  if(hm){flushPara();closeLists();out+='<h4>'+chatbotMdInline(hm[1])+'</h4>';continue}
+  if(/^\|.*\|$/.test(ln)&&i+1<lines.length&&/^\|[\s:|-]+\|$/.test(lines[i+1].trim())){
+   flushPara();closeLists();
+   let head=ln.slice(1,-1).split('|').map(c=>c.trim());i++;
+   let rows=[];
+   while(i+1<lines.length&&/^\|.*\|$/.test(lines[i+1].trim())){i++;rows.push(lines[i].trim().slice(1,-1).split('|').map(c=>c.trim()))}
+   out+='<div class="chatbot-tablewrap"><table><thead><tr>'+head.map(c=>'<th>'+chatbotMdInline(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+chatbotMdInline(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+   continue;
+  }
+  let bm=ln.match(/^[-*•]\s+(.+)$/);
+  if(bm){flushPara();if(inOl){out+='</ol>';inOl=false}if(!inUl){out+='<ul>';inUl=true}out+='<li>'+chatbotMdInline(bm[1])+'</li>';continue}
+  let nm=ln.match(/^\d+[.)]\s+(.+)$/);
+  if(nm){flushPara();if(inUl){out+='</ul>';inUl=false}if(!inOl){out+='<ol>';inOl=true}out+='<li>'+chatbotMdInline(nm[1])+'</li>';continue}
+  closeLists();para.push(ln);
+ }
+ flushPara();closeLists();
+ return '<div class="chatbot-md">'+out+'</div>';
+}
 function chatbotRenderAnswer(a){
- let h='<p>'+esc(a.text)+'</p>';
+ let h=(a.source==='ai')?chatbotMd(a.text):'<p>'+esc(a.text)+'</p>';
  if(a.kind==='answer')h+=a.source==='ai'?'<p class="caption">Nguồn: Trợ lý RAG tra cứu 59 quy trình + pháp lý (Gemini) — đối chiếu lại với tài liệu trước khi áp dụng.</p>':'<p class="caption">Nguồn: Trả lời từ tài liệu</p>';
  if(a.citations&&a.citations.length){h+='<div class="chatbot-cites"><p class="caption"><b>Trích dẫn nguồn</b> — bấm để mở tài liệu:</p>'+a.citations.slice(0,10).map(c=>c.id?'<button type="button" class="btn small" data-nsrpdetail="'+esc(c.id)+'">'+esc(c.code)+' §'+esc(String(c.section||'').slice(0,42))+' ↗</button>':'<span class="tag">'+esc(c.code)+' '+esc(String(c.section||'').slice(0,42))+'</span>').join(' ')+'</div>';}
  if(a.kind==='ai')h+='<p class="caption chatbot-ai-caption">Đang hỏi AI (Gemini) — trả lời theo tài liệu dự án + kiến thức HSE · tối đa 30 lượt/ngày · không cần đăng nhập</p>';
@@ -3704,7 +3755,7 @@ function chatbotRenderAnswer(a){
   if(r.action)h+='<div class="btnrow" style="margin-top:6px">'+chatbotActionBtn(r.action)+'</div>';
   h+='</div>';
  }
- if(a.kind==='ai'||a.kind==='oos'||a.kind==='empty')h+='<div class="chatbot-chips">'+CHATBOT_SAMPLES.map(q=>'<button type="button" class="btn small chatbot-chip" data-action="chatbot-chip:'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div>';
+ if(a.kind==='oos'||a.kind==='empty')h+='<div class="chatbot-chips">'+CHATBOT_SAMPLES.map(q=>'<button type="button" class="btn small chatbot-chip" data-action="chatbot-chip:'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div>';
  return h;
 }
 let chatbotOpen=false,chatbotGreeted=false,chatbotLastQ='';
@@ -3760,6 +3811,7 @@ function chatbotAiClearLoading(){
  try{
   if(box&&typeof box.querySelectorAll==='function'){
    box.querySelectorAll('.chatbot-ai-loading,.chatbot-ai-caption').forEach(function(el){try{if(el&&typeof el.remove==='function')el.remove()}catch(e){}});
+   box.querySelectorAll('.chatbot-msg').forEach(function(el){try{if(el&&!String(el.textContent||'').trim()&&typeof el.remove==='function')el.remove()}catch(e){}});
    return;
   }
  }catch(e){}
@@ -3769,25 +3821,63 @@ function chatbotAiClearLoading(){
   }
  }catch(e){}
 }
+let chatbotAiInflight=null;
+function chatbotNormQ(q){return norm(q||'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function chatbotAnswerCacheGet(q){
+ let st=chatbotAiStore();if(!st)return null;
+ try{let o=JSON.parse(st.getItem('hse-ai-answers')||'{}');let e=o[chatbotNormQ(q)];
+  if(e&&e.answer&&Date.now()-e.at<86400000)return e;}catch(e){}
+ return null;
+}
+function chatbotAnswerCachePut(q,answer,citations){
+ let st=chatbotAiStore();if(!st)return;
+ try{let o=JSON.parse(st.getItem('hse-ai-answers')||'{}');
+  o[chatbotNormQ(q)]={answer:String(answer),citations:citations||[],at:Date.now()};
+  let keys=Object.keys(o);while(keys.length>30){delete o[keys.shift()]}
+  st.setItem('hse-ai-answers',JSON.stringify(o));}catch(e){}
+}
 async function chatbotAskAI(q){
  q=String(q||'').trim();if(!q)return;
  if(typeof location!=='undefined'&&location.protocol==='file:'){chatbotAiFallback(q,'Đang mở offline: trợ lý AI cần mạng (gọi máy chủ) nên không dùng được trong gói offline. Tra cứu ngoại tuyến bên dưới vẫn hoạt động.');return}
  if(typeof fetch!=='function'){chatbotAiFallback(q,'Lớp AI chưa dùng được trên trình duyệt này.');return}
+ // Cau hoi lap trong ngay: dung lai dap an da luu, 0 luot quota.
+ let cachedAns=chatbotAnswerCacheGet(q);
+ if(cachedAns){chatbotAddMsg('bot',chatbotRenderAnswer({kind:'answer',source:'ai',text:cachedAns.answer,results:[],citations:cachedAns.citations||[]}));return}
+ // Gop cau hoi trung dang chay, khong goi model hai lan.
+ if(chatbotAiInflight&&chatbotAiInflight.q===chatbotNormQ(q)){try{await chatbotAiInflight.p}catch(e){}return}
  let used=0;try{used=chatbotAiToday()}catch(e){used=0}
  if(used>=30){chatbotAiFallback(q,'Lớp AI đã hết 30 lượt hôm nay (giới hạn miễn phí). Hỏi lại vào ngày mai.');return}
  chatbotAddMsg('bot','<p class="chatbot-ai-loading">Đang tra cứu 59 quy trình + pháp lý và soạn câu trả lời kèm trích dẫn…</p>');
- let ctx=[];try{ctx=chatbotRagContext(q)}catch(e){ctx=[]}
- try{let full=await chatbotRagContextFull(q,ctx);if(full&&full.length)ctx=full;}catch(e){}
+ let waitTimer=null;
  try{
-  let sig;try{sig=(typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function')?AbortSignal.timeout(55000):undefined}catch(e){sig=undefined}
-  let resp=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,context:ctx,sessionId:chatbotSessionId()}),signal:sig});
-  let data=null;try{data=await resp.json()}catch(e){}
-  chatbotAiClearLoading();
-  if(data&&data.ok&&data.answer){chatbotAiBump();chatbotAddMsg('bot',chatbotRenderAnswer({kind:'answer',source:'ai',text:String(data.answer),results:[],citations:data.citations||[]}))}
-  else{let why=data&&data.reason==='limit'?'Lớp AI đã hết 30 lượt hôm nay.':data&&data.reason==='no_key'?'Lớp AI chưa được bật (chưa có key trên máy chủ).':'Lớp AI tạm hết lượt hoặc gặp lỗi.';chatbotAiFallback(q,why)}
- }catch(e){chatbotAiClearLoading();let slow=e&&e.name==='TimeoutError';chatbotAiFallback(q,slow?'Lớp AI phản hồi chậm quá 55 giây, chưa kịp trả lời. Hỏi lại sau ít phút.':'Lớp AI tạm không gọi được (mất mạng hoặc máy chủ chưa bật).')}
+  let t0=Date.now();
+  waitTimer=setInterval(function(){
+   let el=document.querySelector&&document.querySelector('.chatbot-ai-loading');
+   if(el){let sec=Math.round((Date.now()-t0)/1000);
+    el.textContent=sec<15?'Đang tra cứu 59 quy trình + pháp lý và soạn câu trả lời kèm trích dẫn… ('+sec+' giây)':
+     'Lớp AI miễn phí đang bận (giới hạn lượt theo phút) — vẫn đang chờ, thường xong trong dưới 1 phút. Đừng gửi lại câu hỏi để tránh tốn lượt. ('+sec+' giây)';}
+  },1000);
+ }catch(e){}
+ // Chi gui ngu canh client gon (to chuc/ngan sach/thuat ngu); truy hoi 59 quy
+ // trinh do may chu lam, khong fetch toan van tai lieu o client nua (cham +
+ // trung lap ngu canh server, ton token).
+ let ctx=[];try{ctx=chatbotRagContext(q).slice(0,5).map(c=>({title:c.title,text:String(c.text||'').slice(0,1600),code:c.code||''}))}catch(e){ctx=[]}
+ let run=(async function(){
+  try{
+   let sig;try{sig=(typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function')?AbortSignal.timeout(55000):undefined}catch(e){sig=undefined}
+   let resp=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,context:ctx,sessionId:chatbotSessionId()}),signal:sig});
+   let data=null;try{data=await resp.json()}catch(e){}
+   chatbotAiClearLoading();
+   if(data&&data.ok&&data.answer){if(!data.cached)chatbotAiBump();chatbotAnswerCachePut(q,data.answer,data.citations||[]);chatbotAddMsg('bot',chatbotRenderAnswer({kind:'answer',source:'ai',text:String(data.answer),results:[],citations:data.citations||[]}))}
+   else if(data&&data.fallbackAnswer){chatbotAddMsg('bot',chatbotRenderAnswer({kind:'answer',source:'ai',text:String(data.fallbackAnswer),results:[],citations:data.citations||[]}))}
+   else{let why=data&&data.reason==='limit'?'Lớp AI đã hết lượt hôm nay hoặc đang quá tải theo phút.':data&&data.reason==='no_key'?'Lớp AI chưa được bật (chưa có key trên máy chủ).':data&&data.reason==='quota'?'Lớp AI tạm hết lượt miễn phí, hỏi lại sau ít phút.':'Lớp AI tạm gặp lỗi.';chatbotAiFallback(q,why)}
+  }catch(e){chatbotAiClearLoading();let slow=e&&e.name==='TimeoutError';chatbotAiFallback(q,slow?'Lớp AI phản hồi chậm quá 55 giây, chưa kịp trả lời. Hỏi lại sau ít phút.':'Lớp AI tạm không gọi được (mất mạng hoặc máy chủ chưa bật).')}
+  finally{if(waitTimer)clearInterval(waitTimer);if(chatbotAiInflight&&chatbotAiInflight.q===chatbotNormQ(q))chatbotAiInflight=null}
+ })();
+ chatbotAiInflight={q:chatbotNormQ(q),p:run};
+ await run;
 }
-window.HSE_CHATBOT={search:chatbotSearch,answer:chatbotAnswer,askAI:chatbotAskAI,ragContext:chatbotRagContext,ragContextFull:chatbotRagContextFull,keywordWindows:chatbotKeywordWindows,offlineList:chatbotOfflineList,aiToday:chatbotAiToday,aiBump:chatbotAiBump,sessionId:chatbotSessionId,aiClearLoading:chatbotAiClearLoading,version:'V5.14.1-pilot'};
+window.HSE_CHATBOT={search:chatbotSearch,answer:chatbotAnswer,askAI:chatbotAskAI,ragContext:chatbotRagContext,ragContextFull:chatbotRagContextFull,keywordWindows:chatbotKeywordWindows,offlineList:chatbotOfflineList,aiToday:chatbotAiToday,aiBump:chatbotAiBump,sessionId:chatbotSessionId,aiClearLoading:chatbotAiClearLoading,md:chatbotMd,normQ:chatbotNormQ,version:'V5.14.1-pilot'};
 window.HSE_TRAINING={setDocs:function(d){trainingDocsCache=d;chatbotIndex=null;},setImages:function(f,a){trainingImgCache[f]=a;},docs:trainingDocsAll,version:'V5.14.1-pilot'};
 
 render();
