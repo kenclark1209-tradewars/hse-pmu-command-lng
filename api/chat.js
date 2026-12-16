@@ -311,6 +311,17 @@ function standaloneQuery(question, history) {
   const pronoun = /\b(no|do|nay|the|vay)\b/.test(folded);
   const followUp = FOLLOWUP_RE.test(folded) || tokens.size <= 5 || (pronoun && tokens.size <= 8);
   if (!followUp) return { query: q, followUp: false }; // doi chu de ro rang
+  // Quay lai chu de cu: chi lay luot nguoi dung cu khop tu khoa chu de trong
+  // cau hien tai, khong keo chu de vua doi sang vao truy hoi.
+  if (/(quay lai|luc nay|truoc do)/.test(folded)) {
+    let best = null, bestScore = 0;
+    for (const t of userTurns) {
+      const tt = qTokenSet(t); let score = 0;
+      for (const w of tokens) if (tt.has(w)) score++;
+      if (score > bestScore) { bestScore = score; best = t; }
+    }
+    if (best && bestScore >= 1) return { query: best + " ; " + q, followUp: true };
+  }
   // Chu the = 2 cau hoi nguoi dung gan nhat (chu de dang ban), cau hien tai cuoi.
   const topics = userTurns.slice(-2);
   return { query: topics.join(" ; ") + " ; " + q, followUp: true };
