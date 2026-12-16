@@ -3725,7 +3725,7 @@ function chatbotMd(text){
  for(let i=0;i<lines.length;i++){
   let ln=lines[i].trim();
   if(!ln){flushPara();closeLists();continue}
-  let hm=ln.match(/^#{1,4}\s+(.+)$/);
+  let hm=ln.match(/^#{1,4}\s+(?:#{1,4}\s+)?(.+)$/);
   if(hm){flushPara();closeLists();out+='<h4>'+chatbotMdInline(hm[1])+'</h4>';continue}
   if(/^\|.*\|$/.test(ln)&&i+1<lines.length&&/^\|[\s:|-]+\|$/.test(lines[i+1].trim())){
    flushPara();closeLists();
