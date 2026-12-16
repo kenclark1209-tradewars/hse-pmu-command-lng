@@ -1369,6 +1369,11 @@ console.log('PASS V6 fix2: CCC exitbar responsive rules, AI pill button, single 
  assert(apiChatJs.includes('THỨ BẬC KIỂM SOÁT'),'expert prompt carries hierarchy of controls');
  assert(apiChatJs.includes('kiểm soát tới hạn'),'expert prompt carries critical controls');
  assert(apiChatJs.includes('kiến thức HSE chung'),'expert prompt separates general knowledge from project rules');
+ assert(apiChatJs.includes('KHUNG CHUẨN NEBOSH'),'prompt carries NEBOSH framework');
+ assert(apiChatJs.includes('không tuyên bố có chứng chỉ NEBOSH'),'prompt forbids claiming NEBOSH certification');
+ assert(apiChatJs.includes('Đánh giá rủi ro theo 5 bước'),'prompt carries 5-step risk assessment');
+ assert(apiChatJs.includes('PDCA'),'prompt carries PDCA management system');
+ assert(apiChatJs.includes('nguyên tắc NEBOSH chung'),'prompt labels NEBOSH general principles separately');
  chat._internals.qCachePut('Scafftag hoat dong sao?','DAP AN','m',[]);
  assert(chat._internals.qCacheGet('scafftag hoat dong the nao?'),'normalized-question cache hits rephrased repeat');
  assert(!chat._internals.qCacheGet('Rao chan cong truong hoat dong the nao?'),'cache does not hit a different topic');
